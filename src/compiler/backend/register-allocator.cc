@@ -89,9 +89,8 @@ class LiveRangeBoundArray {
     start_ = zone->NewArray<LiveRangeBound>(max_child_count);
     length_ = 0;
     LiveRangeBound* curr = start_;
-    // Normally, spilled ranges do not need connecting moves, because the spill
-    // location has been assigned at definition. For ranges spilled in deferred
-    // blocks, that is not the case, so we need to connect the spilled children.
+    // The primary loop in ResolveControlFlow is not responsible for inserting
+    // connecting moves for spilled ranges.
     for (LiveRange *i = range; i != nullptr; i = i->next(), ++curr, ++length_) {
       new (curr) LiveRangeBound(i, i->spilled());
     }
@@ -861,7 +860,7 @@ struct TopLevelLiveRange::SpillMoveInsertionList : ZoneObject {
       : gap_index(gap_index), operand(operand), next(next) {}
   const int gap_index;
   InstructionOperand* const operand;
-  SpillMoveInsertionList* const next;
+  SpillMoveInsertionList* next;
 };
 
 TopLevelLiveRange::TopLevelLiveRange(int vreg, MachineRepresentation rep)
@@ -872,11 +871,12 @@ TopLevelLiveRange::TopLevelLiveRange(int vreg, MachineRepresentation rep)
       spill_operand_(nullptr),
       spill_move_insertion_locations_(nullptr),
       spilled_in_deferred_blocks_(false),
+      has_preassigned_slot_(false),
+      late_spilling_selected_(false),
       spill_start_index_(kMaxInt),
       last_pos_(nullptr),
       last_child_covers_(this),
-      splinter_(nullptr),
-      has_preassigned_slot_(false) {
+      splinter_(nullptr) {
   bits_ |= SpillTypeField::encode(SpillType::kNoSpillType);
 }
 
@@ -894,8 +894,7 @@ void TopLevelLiveRange::RecordSpillLocation(Zone* zone, int gap_index,
 }
 
 void TopLevelLiveRange::CommitSpillMoves(TopTierRegisterAllocationData* data,
-                                         const InstructionOperand& op,
-                                         bool might_be_duplicated) {
+                                         const InstructionOperand& op) {
   DCHECK_IMPLIES(op.IsConstant(),
                  GetSpillMoveInsertionLocations(data) == nullptr);
   InstructionSequence* sequence = data->code();
@@ -906,10 +905,26 @@ void TopLevelLiveRange::CommitSpillMoves(TopTierRegisterAllocationData* data,
     Instruction* instr = sequence->InstructionAt(to_spill->gap_index);
     ParallelMove* move =
         instr->GetOrCreateParallelMove(Instruction::START, zone);
+    move->AddMove(*to_spill->operand, op);
+  }
+}
+
+void TopLevelLiveRange::FilterSpillMoves(TopTierRegisterAllocationData* data,
+                                         const InstructionOperand& op) {
+  DCHECK_IMPLIES(op.IsConstant(),
+                 GetSpillMoveInsertionLocations(data) == nullptr);
+  bool might_be_duplicated = has_slot_use() || spilled();
+  InstructionSequence* sequence = data->code();
+
+  SpillMoveInsertionList* previous = nullptr;
+  for (SpillMoveInsertionList* to_spill = GetSpillMoveInsertionLocations(data);
+       to_spill != nullptr; previous = to_spill, to_spill = to_spill->next) {
+    Instruction* instr = sequence->InstructionAt(to_spill->gap_index);
+    ParallelMove* move = instr->GetParallelMove(Instruction::START);
     // Skip insertion if it's possible that the move exists already as a
     // constraint move from a fixed output register to a slot.
-    if (might_be_duplicated || has_preassigned_slot()) {
-      bool found = false;
+    bool found = false;
+    if (move != nullptr && (might_be_duplicated || has_preassigned_slot())) {
       for (MoveOperands* move_op : *move) {
         if (move_op->IsEliminated()) continue;
         if (move_op->source().Equals(*to_spill->operand) &&
@@ -919,10 +934,14 @@ void TopLevelLiveRange::CommitSpillMoves(TopTierRegisterAllocationData* data,
           break;
         }
       }
-      if (found) continue;
     }
-    if (!has_preassigned_slot()) {
-      move->AddMove(*to_spill->operand, op);
+    if (found || has_preassigned_slot()) {
+      // Remove the item from the list.
+      if (previous == nullptr) {
+        spill_move_insertion_locations_ = to_spill->next;
+      } else {
+        previous->next = to_spill->next;
+      }
     }
   }
 }
@@ -1785,8 +1804,10 @@ void TopTierRegisterAllocationData::MarkAllocated(MachineRepresentation rep,
 bool TopTierRegisterAllocationData::IsBlockBoundary(
     LifetimePosition pos) const {
   return pos.IsFullStart() &&
-         code()->GetInstructionBlock(pos.ToInstructionIndex())->code_start() ==
-             pos.ToInstructionIndex();
+         (static_cast<size_t>(pos.ToInstructionIndex()) ==
+              code()->instructions().size() ||
+          code()->GetInstructionBlock(pos.ToInstructionIndex())->code_start() ==
+              pos.ToInstructionIndex());
 }
 
 ConstraintBuilder::ConstraintBuilder(TopTierRegisterAllocationData* data)
@@ -2677,6 +2698,7 @@ void LiveRangeBuilder::BuildLiveRanges() {
                             ? range->GetSpillRange()
                             : data()->AssignSpillRangeToLiveRange(
                                   range, SpillMode::kSpillAtDefinition);
+    TRACE("preassigned slot: value %d stack:%d\n", range->vreg(), slot_id);
     spill->set_assigned_slot(slot_id);
   }
 #ifdef DEBUG
@@ -4750,14 +4772,16 @@ void SpillSlotLocator::LocateSpillSlots() {
     CHECK_EQ(live_ranges_size,
              data()->live_ranges().size());  // TODO(neis): crbug.com/831822
     if (range == nullptr || range->IsEmpty()) continue;
-    // We care only about ranges which spill in the frame.
+    // We care only about ranges which spill at the definition.
     if (!range->HasSpillRange() ||
-        range->IsSpilledOnlyInDeferredBlocks(data())) {
+        range->IsSpilledOnlyInDeferredBlocks(data()) ||
+        range->late_spilling_selected()) {
       continue;
     }
     TopLevelLiveRange::SpillMoveInsertionList* spills =
         range->GetSpillMoveInsertionLocations(data());
-    DCHECK_NOT_NULL(spills);
+    // There might be no spills here because they were deemed not necessary; see
+    // FilterSpillMoves.
     for (; spills != nullptr; spills = spills->next) {
       code->GetInstructionBlock(spills->gap_index)->mark_needs_frame();
     }
@@ -4825,6 +4849,8 @@ void OperandAssigner::AssignSpillSlots() {
     // Allocate a new operand referring to the spill slot.
     if (!range->HasSlot()) {
       int index = data()->frame()->AllocateSpillSlot(range->byte_width());
+      TRACE("Assigned spill slot: value %d slot %d\n",
+            range->live_ranges()[0]->TopLevel()->vreg(), index);
       range->set_assigned_slot(index);
     }
   }
@@ -4865,12 +4891,12 @@ void OperandAssigner::CommitAssignment() {
       // blocks, we let ConnectLiveRanges and ResolveControlFlow find the blocks
       // where a spill operand is expected, and then finalize by inserting the
       // spills in the deferred blocks dominators.
-      if (!top_range->IsSpilledOnlyInDeferredBlocks(data())) {
-        // Spill at definition if the range isn't spilled only in deferred
-        // blocks.
-        top_range->CommitSpillMoves(
-            data(), spill_operand,
-            top_range->has_slot_use() || top_range->spilled());
+      if (!top_range->IsSpilledOnlyInDeferredBlocks(data()) &&
+          !top_range->HasGeneralSpillRange()) {
+        // Spill at definition if the range isn't spilled in a way that will be
+        // handled later..
+        top_range->FilterSpillMoves(data(), spill_operand);
+        top_range->CommitSpillMoves(data(), spill_operand);
       }
     }
   }
@@ -4990,7 +5016,8 @@ void ReferenceMapPopulator::PopulateReferenceMaps() {
 
       // Check if the live range is spilled and the safe point is after
       // the spill position.
-      int spill_index = range->IsSpilledOnlyInDeferredBlocks(data())
+      int spill_index = range->IsSpilledOnlyInDeferredBlocks(data()) ||
+                                range->late_spilling_selected()
                             ? cur->Start().ToInstructionIndex()
                             : range->spill_start_index();
 
@@ -5025,6 +5052,613 @@ bool LiveRangeConnector::CanEagerlyResolveControlFlow(
   return block->predecessors()[0].IsNext(block->rpo_number());
 }
 
+class BitIterator {
+ public:
+  BitIterator(int start, uint64_t bits) : start_(start), bits_(bits) {}
+  class State {
+   public:
+    State(int start, uint64_t bits) : current_(start), bits_(bits) {
+      CheckEnd();
+    }
+    int operator*() {
+      DCHECK_NE(bits_, 0);
+      return current_ +
+             static_cast<int>(base::bits::CountTrailingZeros64(bits_));
+    }
+    State& operator++() {
+      DCHECK_NE(bits_, 0);
+      int offset =
+          static_cast<int>(base::bits::CountTrailingZeros64(bits_)) + 1;
+      // Shifting right by the full value size is undefined behavior.
+      bits_ = offset == 64 ? 0 : bits_ >> offset;
+      current_ += offset;
+      CheckEnd();
+      return *this;
+    }
+    bool operator==(const State& other) {
+      return bits_ == other.bits_ && current_ == other.current_;
+    }
+    bool operator!=(const State& other) { return !(*this == other); }
+
+   private:
+    // Make all end states identical.
+    void CheckEnd() {
+      if (bits_ == 0) current_ = 0;
+    }
+    int current_;
+    uint64_t bits_;
+  };
+  State begin() { return {start_, bits_}; }
+  State end() { return {0, 0}; }
+
+ private:
+  int start_;
+  uint64_t bits_;
+};
+
+// SpillTable is an implementation of an algorithm to find optimal spill
+// insertion positions, where optimal is defined as:
+//
+// 1. Spills needed by deferred code don't affect non-deferred code.
+// 2. No control-flow path spills the same value more than once in non-deferred
+//    blocks.
+// 3. Where possible based on #2, control-flow paths through non-deferred code
+//    that don't need the value to be on the stack don't execute any spills.
+// 4. The fewest number of spill instructions is written to meet these rules.
+class SpillTable {
+ public:
+  SpillTable(LiveRangeFinder* finder, TopTierRegisterAllocationData* data,
+             Zone* zone)
+      : finder_(finder),
+        data_(data),
+        maps_(zone->NewArray<ZoneUnorderedMap<int, Entry>>(
+            data->code()->instruction_blocks().size())) {
+    for (size_t i = 0; i < data->code()->instruction_blocks().size(); ++i) {
+      // Default bucket count is 100, which would make this data structure very
+      // large for simple functions.
+      new (&maps_[i]) ZoneUnorderedMap<int, Entry>(zone, /*bucket_count=*/2);
+    }
+  }
+
+  bool Add(TopLevelLiveRange* range) {
+    InstructionSequence* code = data_->code();
+    RpoNumber top_start_block =
+        code->GetInstructionBlock(range->Start().ToInstructionIndex())
+            ->rpo_number();
+
+    // The algorithm used below depends on the definition being in a
+    // non-deferred block.
+    DCHECK(!code->GetInstructionBlock(range->Start().ToInstructionIndex())
+                ->IsDeferred());
+
+    for (const LiveRange* child = range; child != nullptr;
+         child = child->next()) {
+      if (child->spilled()) {
+        // Add every block that contains part of this live range.
+        for (UseInterval* interval = child->first_interval();
+             interval != nullptr; interval = interval->next()) {
+          RpoNumber start_block =
+              code->GetInstructionBlock(interval->start().ToInstructionIndex())
+                  ->rpo_number();
+          if (start_block == top_start_block) {
+            // Can't do late spilling if the first spill is within the
+            // definition block.
+            return false;
+          }
+          LifetimePosition end = interval->end();
+          int end_instruction = end.ToInstructionIndex();
+          if (data()->IsBlockBoundary(end)) {
+            --end_instruction;
+          }
+          RpoNumber end_block =
+              code->GetInstructionBlock(end_instruction)->rpo_number();
+          while (start_block <= end_block) {
+            TRACE(
+                "Add to spill worklist due to spilled interval: range %d at "
+                "B%d\n",
+                range->vreg(), start_block.ToInt());
+            SetSpillRequired(code->InstructionBlockAt(start_block),
+                             range->vreg(), top_start_block);
+            start_block = start_block.Next();
+          }
+        }
+      } else {
+        for (const UsePosition* pos = child->first_pos(); pos != nullptr;
+             pos = pos->next()) {
+          if (pos->type() != UsePositionType::kRequiresSlot) continue;
+          InstructionBlock* block =
+              code->GetInstructionBlock(pos->pos().ToInstructionIndex());
+          RpoNumber block_number = block->rpo_number();
+          if (block_number == top_start_block) {
+            // Can't do late spilling if the first spill is within the
+            // definition block.
+            return false;
+          }
+          TRACE("Add to spill worklist due to slot usage: range %d at B%d\n",
+                range->vreg(), block_number.ToInt());
+          SetSpillRequired(block, range->vreg(), top_start_block);
+        }
+      }
+    }
+
+    DebugAddTopLevelLiveRange(range);
+    SetDefinition(top_start_block, range->vreg());
+
+    return true;  // Late spilling option is not yet discarded.
+  }
+
+  void CommitSpills() {
+    if (data()->is_trace_alloc()) std::cout << *this;
+    FirstBackwardPass();
+    if (data()->is_trace_alloc()) std::cout << *this;
+    ForwardPass();
+    if (data()->is_trace_alloc()) std::cout << *this;
+    SecondBackwardPass();
+    if (data()->is_trace_alloc()) std::cout << *this;
+  }
+
+ private:
+  // The data is a sparse array of two bits for each block and each value.
+  // Each Entry represents 64 contiguous values at a particular block, as
+  // an attempt to trade-off between memory usage in pathological cases and
+  // speed in simple cases.
+  class Entry {
+   public:
+    explicit Entry(bool visited = false)
+#ifdef DEBUG
+        : visited_(visited)
+#endif
+    {
+    }
+
+    void SetSpillRequired(int vreg) {
+      DCHECK(!visited_);
+      uint64_t bit = uint64_t{1} << (vreg & kVregMask);
+      first_bit_ |= bit;
+      second_bit_ |= bit;
+    }
+
+    void SetDefinition(int vreg) {
+      DCHECK(!visited_);
+      uint64_t bit = uint64_t{1} << (vreg & kVregMask);
+      first_bit_ |= bit;
+      DCHECK_EQ(second_bit_ & bit, 0);
+    }
+
+    uint64_t SpillRequired() const { return first_bit_ & second_bit_; }
+
+    // For all of the bits set in the mask, update the state of this entry.
+    void SetSpillRequiredMask(uint64_t mask) {
+      DCHECK(visited_);
+      first_bit_ |= mask;
+      second_bit_ |= mask;
+    }
+
+    uint64_t SpillRequiredInNonDeferredSuccessor() const {
+      return ~first_bit_ & second_bit_;
+    }
+
+    // For all of the bits set in the mask, update the state of this entry.
+    void SetSpillRequiredInNonDeferredSuccessor(uint64_t mask) {
+      first_bit_ &= ~mask;
+      second_bit_ |= mask;
+    }
+
+    uint64_t SpillRequiredInDeferredSuccessor() const {
+      DCHECK(visited_);
+      return first_bit_ & ~second_bit_;
+    }
+
+    // For all of the bits set in the mask, update the state of this entry.
+    void SetSpillRequiredInDeferredSuccessor(uint64_t mask) {
+      DCHECK(visited_);
+      first_bit_ |= mask;
+      second_bit_ &= ~mask;
+    }
+
+    uint64_t ContainsDefinition() const {
+      DCHECK(!visited_);
+      return first_bit_ & ~second_bit_;
+    }
+
+    uint64_t MightContainDefinition() const {
+      DCHECK(visited_);
+      return ~first_bit_ & ~second_bit_;
+    }
+
+    bool HasAnyData() const { return first_bit_ != 0 || second_bit_ != 0; }
+
+    // Transforms the representation of definition blocks during the first
+    // traversal, so we can use only two bits per value.
+    void UpdateDefinitionRepresentation() {
+      uint64_t defs = ContainsDefinition();
+      first_bit_ &= ~defs;
+      second_bit_ &= ~defs;
+#ifdef DEBUG
+      visited_ = true;
+#endif
+    }
+
+   private:
+    // The following values can be encoded per (value, block) pair:
+    // - 0,0: the value doesn't need to be on-stack in this block
+    //        -OR-
+    //        the value is defined in this block (if visited_ is true and any
+    //        successor's value is not also 0,0)
+    // - 1,1: the value needs to be on-stack in this block
+    // - 0,1: the value doesn't need to be on-stack in this block, but some
+    //        non-deferred successor needs it
+    // - 1,0: the value doesn't need to be on-stack in this block, but some
+    //        deferred successor needs it
+    //        -OR-
+    //        the value is defined in this block (if visited_ is false)
+    uint64_t first_bit_ = 0;
+    uint64_t second_bit_ = 0;
+
+#ifdef DEBUG
+    // We limit memory to two bits of state per block by repurposing the (1,0)
+    // value to represent the definition block until the first pass visits that
+    // block, and repurposing (0,0) afterward. This boolean lets us ensure that
+    // we aren't misusing those overlapping states.
+    bool visited_;
+#endif
+
+    friend std::ostream& operator<<(std::ostream& os, const SpillTable& table);
+  };
+
+  static constexpr int kVregShift = 6;
+  static constexpr int kVregsPerEntry = 1 << kVregShift;
+  static constexpr int kVregMask = kVregsPerEntry - 1;
+
+  TopTierRegisterAllocationData* data() const { return data_; }
+
+  void SetSpillRequired(InstructionBlock* block, int vreg,
+                        RpoNumber top_start_block) {
+    // Spilling in loops is bad, so if the block is non-deferred and nested
+    // within a loop that the definition point is outside of, then mark the loop
+    // top instead.
+    if (!block->IsDeferred()) {
+      while (block->loop_header().IsValid() &&
+             block->loop_header() > top_start_block) {
+        block = data()->code()->InstructionBlockAt(block->loop_header());
+      }
+    }
+
+    Entry& entry = LookupOrCreate(block->rpo_number(), vreg);
+    entry.SetSpillRequired(vreg);
+  }
+
+  void SetDefinition(RpoNumber block, int vreg) {
+    Entry& entry = LookupOrCreate(block, vreg);
+    entry.SetDefinition(vreg);
+  }
+
+  Entry& LookupOrCreate(RpoNumber block, int vreg) {
+    return maps_[block.ToSize()][vreg >> kVregShift];
+  }
+
+  // Entry* LookupOrNull(RpoNumber block, int vreg) {
+  //   auto& map = maps_[block.ToSize()];
+  //   auto& it = map.find(vreg >> kVregShift);
+  //   return it == map.end() ? nullptr : &it->second;
+  // }
+
+  const Entry& LookupOrNoSpillRequired(RpoNumber block, int vreg) const {
+    static const Entry default_entry(/*visited=*/true);
+    const auto& map = maps_[block.ToSize()];
+    const auto& it = map.find(vreg >> kVregShift);
+    return it == map.end() ? default_entry : it->second;
+  }
+
+  // The first backward pass is responsible for marking blocks which do not
+  // themselves need the value to be on the stack, but which do have successors
+  // requiring the value to be on the stack.
+  void FirstBackwardPass() {
+    // Due to post-order traversal, all successors already have their values set
+    // appropriately. Ignore loop back-edges; anything that the loop header
+    // needs spilled will be spilled either in the loop header itself or
+    // sometime before entering the loop.
+    InstructionSequence* code = data()->code();
+    for (int i = static_cast<int>(code->instruction_blocks().size()) - 1;
+         i >= 0; --i) {
+      RpoNumber block_id = RpoNumber::FromInt(i);
+      InstructionBlock* block = code->instruction_blocks()[i];
+      DCHECK_EQ(block_id, block->rpo_number());
+
+      for (auto& pair : maps_[i]) {
+        int vreg = pair.first << kVregShift;
+        Entry& entry = pair.second;
+
+        // State that will be accumulated from successors.
+        uint64_t non_deferred_successor_needs_spill = 0;
+        uint64_t deferred_successor_needs_spill = 0;
+
+        for (RpoNumber successor_id : block->successors()) {
+          // Ignore loop back-edges.
+          if (successor_id <= block_id) continue;
+
+          InstructionBlock* successor = code->InstructionBlockAt(successor_id);
+          const Entry& successor_entry =
+              LookupOrNoSpillRequired(successor_id, vreg);
+          if (successor->IsDeferred()) {
+            deferred_successor_needs_spill |= successor_entry.SpillRequired();
+          } else {
+            non_deferred_successor_needs_spill |=
+                successor_entry.SpillRequired();
+          }
+          deferred_successor_needs_spill |=
+              successor_entry.SpillRequiredInDeferredSuccessor();
+          non_deferred_successor_needs_spill |=
+              successor_entry.SpillRequiredInNonDeferredSuccessor();
+        }
+
+        // Starting state of the current block.
+        uint64_t defs = entry.ContainsDefinition();
+        uint64_t needs_spill = entry.SpillRequired();
+
+        // Info about successors doesn't get to override existing info about
+        // definitions and spills required by this block itself.
+        deferred_successor_needs_spill &= ~(defs | needs_spill);
+        non_deferred_successor_needs_spill &= ~(defs | needs_spill);
+
+        // Unset the definition markings, since that same bit pattern will be
+        // interpreted differently later on.
+        entry.UpdateDefinitionRepresentation();
+
+        entry.SetSpillRequiredInDeferredSuccessor(
+            deferred_successor_needs_spill);
+        entry.SetSpillRequiredInNonDeferredSuccessor(
+            non_deferred_successor_needs_spill);
+
+        // If the current block has any data that predecessors might care about,
+        // then ensure the predecessor map entries exist so we iterate them.
+        if (entry.HasAnyData()) {
+          for (RpoNumber predecessor_id : block->predecessors()) {
+            // Ignore loop back-edges.
+            if (predecessor_id >= block_id) continue;
+
+            LookupOrCreate(predecessor_id, vreg);
+          }
+        }
+      }
+    }
+  }
+
+  // The forward pass is responsible for selecting merge points that should
+  // require the value to be on the stack.
+  void ForwardPass() {
+    // Due to RPO traversal, all predecessors already have their values set
+    // appropriately. Ignore loop back-edges; anything that the loop header
+    // needs spilled will be spilled either in the loop header itself or
+    // sometime before entering the loop.
+    InstructionSequence* code = data()->code();
+    for (int i = 0; i < static_cast<int>(code->instruction_blocks().size());
+         ++i) {
+      RpoNumber block_id = RpoNumber::FromInt(i);
+      InstructionBlock* block = code->instruction_blocks()[i];
+      DCHECK_EQ(block_id, block->rpo_number());
+
+      // Deferred blocks don't need to participate in the forward pass, because
+      // their spills all get pulled forward to the earliest possible deferred
+      // block (where a non-deferred block jumps to a deferred block), and
+      // decisions about spill requirements for non-deferred blocks don't take
+      // deferred blocks into account.
+      if (block->IsDeferred()) continue;
+
+      for (auto& pair : maps_[i]) {
+        int vreg = pair.first << kVregShift;
+        Entry& entry = pair.second;
+
+        // State that will be accumulated from predecessors.
+        uint64_t non_deferred_predecessor_needs_spill = 0;
+        uint64_t all_non_deferred_predecessors_need_spill =
+            static_cast<uint64_t>(int64_t{-1});
+
+        for (RpoNumber predecessor_id : block->predecessors()) {
+          // Ignore loop back-edges.
+          if (predecessor_id >= block_id) continue;
+
+          InstructionBlock* predecessor =
+              code->InstructionBlockAt(predecessor_id);
+          if (predecessor->IsDeferred()) continue;
+          const Entry& predecessor_entry =
+              LookupOrNoSpillRequired(predecessor_id, vreg);
+          non_deferred_predecessor_needs_spill |=
+              predecessor_entry.SpillRequired();
+          all_non_deferred_predecessors_need_spill &=
+              predecessor_entry.SpillRequired();
+        }
+
+        // Starting state of the current block.
+        uint64_t spill_required_in_non_deferred_successor =
+            entry.SpillRequiredInNonDeferredSuccessor();
+        uint64_t spill_required_in_any_successor =
+            spill_required_in_non_deferred_successor |
+            entry.SpillRequiredInDeferredSuccessor();
+
+        // If all of the predecessors agree that a spill is required, then a
+        // spill is required. Note that we don't set anything for values that
+        // currently have no markings in this block, to avoid pushing data too
+        // far down the graph and confusing the next backward pass.
+        entry.SetSpillRequiredMask(spill_required_in_any_successor &
+                                   non_deferred_predecessor_needs_spill &
+                                   all_non_deferred_predecessors_need_spill);
+
+        // If only some of the predecessors require a spill, but some successor
+        // of this block also requires a spill, then this merge point requires a
+        // spill. This ensures that no control-flow path through non-deferred
+        // blocks ever has to spill twice.
+        entry.SetSpillRequiredMask(spill_required_in_non_deferred_successor &
+                                   non_deferred_predecessor_needs_spill);
+      }
+    }
+  }
+
+  // The second backward pass is responsible for propagating the spill
+  // requirements to the earliest block where all successors can agree a spill
+  // is required. It also emits the actual spill instructions.
+  void SecondBackwardPass() {
+    // Due to post-order traversal, all successors already have their values set
+    // appropriately. Ignore loop back-edges; anything that the loop header
+    // needs spilled will be spilled either in the loop header itself or
+    // sometime before entering the loop.
+    InstructionSequence* code = data()->code();
+    for (int i = static_cast<int>(code->instruction_blocks().size()) - 1;
+         i >= 0; --i) {
+      RpoNumber block_id = RpoNumber::FromInt(i);
+      InstructionBlock* block = code->instruction_blocks()[i];
+      DCHECK_EQ(block_id, block->rpo_number());
+
+      for (auto& pair : maps_[i]) {
+        int vreg = pair.first << kVregShift;
+        Entry& entry = pair.second;
+
+        // State that will be accumulated from successors.
+        uint64_t non_deferred_successor_needs_spill = 0;
+        uint64_t deferred_successor_needs_spill = 0;
+        uint64_t all_non_deferred_successors_need_spill =
+            static_cast<uint64_t>(int64_t{-1});
+
+        for (RpoNumber successor_id : block->successors()) {
+          // Ignore loop back-edges.
+          if (successor_id <= block_id) continue;
+
+          InstructionBlock* successor = code->InstructionBlockAt(successor_id);
+          const Entry& successor_entry =
+              LookupOrNoSpillRequired(successor_id, vreg);
+          if (successor->IsDeferred()) {
+            deferred_successor_needs_spill |= successor_entry.SpillRequired();
+          } else {
+            non_deferred_successor_needs_spill |=
+                successor_entry.SpillRequired();
+            all_non_deferred_successors_need_spill &=
+                successor_entry.SpillRequired();
+          }
+        }
+
+        // Starting state of the current block.
+        uint64_t possible_defs = entry.MightContainDefinition();
+
+        // If all of the successors of a definition need the value to be
+        // spilled, then it should obviously be spilled at the definition.
+        uint64_t spill_at_def = possible_defs &
+                                non_deferred_successor_needs_spill &
+                                all_non_deferred_successors_need_spill;
+        for (int vreg_to_spill : BitIterator(vreg, spill_at_def)) {
+          TopLevelLiveRange* top = data()->live_ranges()[vreg_to_spill];
+          DebugMarkSpilledAtDefinition(top);
+          top->CommitSpillMoves(data(), top->GetSpillRangeOperand());
+        }
+
+        if (block->IsDeferred()) {
+          DCHECK_EQ(spill_at_def, 0);  // No defs in deferred blocks.
+          // Any deferred successor needing a spill is sufficient to make the
+          // current block need a spill.
+          entry.SetSpillRequiredMask(deferred_successor_needs_spill);
+        }
+
+        // Propagate data upward if there are non-deferred successors and they
+        // all need a spill, regardless of whether the current block is
+        // deferred.
+        entry.SetSpillRequiredMask(~possible_defs &
+                                   non_deferred_successor_needs_spill &
+                                   all_non_deferred_successors_need_spill);
+
+        // Iterate the successors again to find out which ones require spills at
+        // their beginnings, and insert those spills.
+        for (RpoNumber successor_id : block->successors()) {
+          // Ignore loop back-edges.
+          if (successor_id <= block_id) continue;
+
+          InstructionBlock* successor = code->InstructionBlockAt(successor_id);
+          const Entry& successor_entry =
+              LookupOrNoSpillRequired(successor_id, vreg);
+          for (int vreg_to_spill :
+               BitIterator(vreg, successor_entry.SpillRequired() &
+                                     ~entry.SpillRequired() & ~spill_at_def)) {
+            TopLevelLiveRange* top = data()->live_ranges()[vreg_to_spill];
+            DebugMarkSpilledNotAtDefinition(top);
+            LiveRangeBoundArray* array = finder_->ArrayFor(vreg_to_spill);
+            LifetimePosition pred_end =
+                LifetimePosition::InstructionFromInstructionIndex(
+                    block->last_instruction_index());
+            LiveRangeBound* bound = array->Find(pred_end);
+            InstructionOperand pred_op = bound->range_->GetAssignedOperand();
+            DCHECK(pred_op.IsAnyRegister());
+            data()->AddGapMove(successor->first_instruction_index(),
+                               Instruction::GapPosition::START, pred_op,
+                               top->GetSpillRangeOperand());
+            successor->mark_needs_frame();
+            top->MarkLateSpillingSelected();
+            DCHECK_EQ(successor->PredecessorCount(), 1);
+          }
+        }
+      }
+    }
+  }
+
+  void DebugAddTopLevelLiveRange(TopLevelLiveRange* top) {
+#ifdef DEBUG
+    selected_spills_[top->vreg()] = SelectedSpill::kUnknown;
+#endif
+  }
+
+  void DebugMarkSpilledAtDefinition(TopLevelLiveRange* top) {
+#ifdef DEBUG
+    auto it = selected_spills_.find(top->vreg());
+    CHECK_NE(it, selected_spills_.end());
+    CHECK_EQ(it->second, SelectedSpill::kUnknown);
+    it->second = SelectedSpill::kAtDefinition;
+#endif
+  }
+
+  void DebugMarkSpilledNotAtDefinition(TopLevelLiveRange* top) {
+#ifdef DEBUG
+    auto it = selected_spills_.find(top->vreg());
+    CHECK_NE(it, selected_spills_.end());
+    CHECK_NE(it->second, SelectedSpill::kAtDefinition);
+    it->second = SelectedSpill::kNotAtDefinition;
+#endif
+  }
+
+  LiveRangeFinder* finder_;
+  TopTierRegisterAllocationData* data_;
+
+  // An array, by block, of dictionaries, by virtual register number, containing
+  // the portion of the logical sparse array that contains data. An array of
+  // separate dictionaries lets us easily iterate only the live stuff in each
+  // block.
+  ZoneUnorderedMap<int, Entry>* maps_;
+
+#ifdef DEBUG
+  // In order to make sure nothing ends up getting spilled both at the
+  // definition and elsewhere, keep an extra map in debug mode.
+  enum class SelectedSpill {
+    kUnknown,
+    kAtDefinition,
+    kNotAtDefinition,
+  };
+  std::unordered_map<int, SelectedSpill> selected_spills_;
+#endif
+
+  friend std::ostream& operator<<(std::ostream& os, const SpillTable& table);
+};
+
+std::ostream& operator<<(std::ostream& os, const SpillTable& table) {
+  os << "Spill table:\n";
+  for (int i = 0;
+       i < static_cast<int>(table.data()->code()->instruction_blocks().size());
+       ++i) {
+    const auto& map = table.maps_[i];
+    for (const auto& pair : map) {
+      os << "Block B" << i << ", vreg " << pair.first << ": " << std::hex
+         << pair.second.first_bit_ << ", " << pair.second.second_bit_
+         << std::dec << "\n";
+    }
+  }
+  return os;
+}
+
 void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
   // Lazily linearize live ranges in memory for fast lookup.
   LiveRangeFinder finder(data(), local_zone);
@@ -5057,7 +5691,10 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
           LifetimePosition block_end =
               LifetimePosition::GapFromInstructionIndex(block->code_end());
           const LiveRange* current = result.cur_cover_;
-          // TODO(herhut): This is not the successor if we have control flow!
+          // Note that this is not the successor if we have control flow!
+          // However, in the following condition, we only refer to it if it
+          // begins in the current block, in which case we can safely declare it
+          // to be the successor.
           const LiveRange* successor = current->next();
           if (current->End() < block_end &&
               (successor == nullptr || successor->spilled())) {
@@ -5098,18 +5735,48 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
     }
   }
 
-  // At this stage, we collected blocks needing a spill operand from
-  // ConnectRanges and from ResolveControlFlow. Time to commit the spills for
-  // deferred blocks.
+  // At this stage, we collected blocks needing a spill operand due to reloads
+  // from ConnectRanges and from ResolveControlFlow. Time to commit the spills
+  // for deferred blocks.
   const size_t live_ranges_size = data()->live_ranges().size();
+  SpillTable spill_table(&finder, data(), local_zone);
   for (TopLevelLiveRange* top : data()->live_ranges()) {
     CHECK_EQ(live_ranges_size,
              data()->live_ranges().size());  // TODO(neis): crbug.com/831822
-    if (top == nullptr || top->IsEmpty() ||
-        !top->IsSpilledOnlyInDeferredBlocks(data()))
-      continue;
-    CommitSpillsInDeferredBlocks(top, finder.ArrayFor(top->vreg()), local_zone);
+    if (top == nullptr || top->IsEmpty()) continue;
+    if (top->IsSpilledOnlyInDeferredBlocks(data())) {
+      CommitSpillsInDeferredBlocks(top, finder.ArrayFor(top->vreg()),
+                                   local_zone);
+    } else if (top->HasGeneralSpillRange()) {
+      InstructionOperand spill_operand = top->GetSpillRangeOperand();
+      top->FilterSpillMoves(data(), spill_operand);
+      if (top->GetSpillMoveInsertionLocations(data()) == nullptr) {
+        // Hooray, there's nothing to do! The value was already moved on-stack
+        // somehow!
+        continue;
+      }
+      // If the range starts out spilled, then there's no sense in doing
+      // anything other than spilling at the definition. Also, if the range
+      // starts out deferred, then the logic to select the most-dominating
+      // deferred block as the insertion point would cause incorrect behavior,
+      // so the value must be spilled at the definition.
+      if (top->spilled() ||
+          data()
+              ->code()
+              ->InstructionAt(top->Start().ToInstructionIndex())
+              ->block()
+              ->IsDeferred()) {
+        top->CommitSpillMoves(data(), spill_operand);
+        continue;
+      }
+      // Add all of the blocks needing spills to the big table.
+      if (!spill_table.Add(top)) {
+        top->CommitSpillMoves(data(), spill_operand);
+        continue;
+      }
+    }
   }
+  spill_table.CommitSpills();
 }
 
 int LiveRangeConnector::ResolveControlFlow(const InstructionBlock* block,
@@ -5166,6 +5833,8 @@ void LiveRangeConnector::ConnectRanges(Zone* local_zone) {
         DCHECK(block->IsDeferred());
         // Performing a reload in this block, meaning the spill operand must
         // be defined here.
+        TRACE("Add to spill worklist due to reload: range %d at B%d\n",
+              top_range->vreg(), block->rpo_number().ToInt());
         top_range->GetListOfBlocksRequiringSpillOperands(data())->Add(
             block->rpo_number().ToInt());
       }
@@ -5246,6 +5915,11 @@ void LiveRangeConnector::CommitSpillsInDeferredBlocks(
          pos = pos->next()) {
       if (pos->type() != UsePositionType::kRequiresSlot && !child->spilled())
         continue;
+      TRACE("Add to spill worklist due to slot usage: range %d at B%d\n",
+            range->vreg(),
+            code->GetInstructionBlock(pos->pos().ToInstructionIndex())
+                ->rpo_number()
+                .ToInt());
       range->AddBlockRequiringSpillOperand(
           code->GetInstructionBlock(pos->pos().ToInstructionIndex())
               ->rpo_number(),
