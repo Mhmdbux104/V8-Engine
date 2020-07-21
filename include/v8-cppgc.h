@@ -17,9 +17,9 @@ class JSMember;
 
 namespace internal {
 
+class JSMemberBase;
 class JSMemberBaseExtractor;
 
-// TODO(chromium:1056170): Provide implementation based on global handles.
 class JSMemberBase {
  public:
   /**
@@ -31,18 +31,25 @@ class JSMemberBase {
   /**
    * Clears the reference. IsEmpty() will return true after this call.
    */
-  V8_INLINE void Reset();
+  inline void Reset();
 
  private:
-  static internal::Address New(v8::Isolate* isolate, internal::Address* object,
-                               internal::Address* slot);
-  static void Delete(internal::Address* slot);
+  static internal::Address New(v8::Isolate* isolate, internal::Address* slot);
+  static void Delete(internal::Address object);
+  static void Copy(const internal::Address* from_slot,
+                   internal::Address* to_slot);
+  static void Move(internal::Address* from_slot, internal::Address* to_slot);
 
   JSMemberBase() = default;
 
-  JSMemberBase(v8::Isolate* isolate, internal::Address* object)
-      : val_(New(isolate, object, &this->val_)) {}
+  JSMemberBase(v8::Isolate* isolate, internal::Address* slot)
+      : val_(New(isolate, slot)) {}
 
+  inline JSMemberBase& CopyImpl(const JSMemberBase& other);
+  inline JSMemberBase& MoveImpl(JSMemberBase&& other);
+  inline bool EqualImpl(const JSMemberBase& other) const;
+
+  // val_ points to a GlobalHandles node.
   internal::Address val_ = kNullAddress;
 
   template <typename T>
@@ -50,10 +57,36 @@ class JSMemberBase {
   friend class v8::internal::JSMemberBaseExtractor;
 };
 
+JSMemberBase& JSMemberBase::CopyImpl(const JSMemberBase& other) {
+  if (this != &other) {
+    Reset();
+    if (!other.IsEmpty()) {
+      Copy(&other.val_, &val_);
+    }
+  }
+  return *this;
+}
+
+JSMemberBase& JSMemberBase::MoveImpl(JSMemberBase&& other) {
+  if (this != &other) {
+    Move(&other.val_, &val_);
+  }
+  return *this;
+}
+
 void JSMemberBase::Reset() {
   if (IsEmpty()) return;
-  Delete(reinterpret_cast<internal::Address*>(val_));
+  Delete(val_);
   val_ = kNullAddress;
+}
+
+bool JSMemberBase::EqualImpl(const JSMemberBase& other) const {
+  v8::internal::Address* a = reinterpret_cast<v8::internal::Address*>(val_);
+  v8::internal::Address* b =
+      reinterpret_cast<v8::internal::Address*>(other.val_);
+  if (a == nullptr) return b == nullptr;
+  if (b == nullptr) return false;
+  return *a == *b;
 }
 
 }  // namespace internal
@@ -62,8 +95,6 @@ void JSMemberBase::Reset() {
  * A traced handle without destructor that clears the handle. The handle may
  * only be used in GarbageCollected objects and must be processed in a Trace()
  * method.
- *
- * TODO(chromium:1056170): Implementation.
  */
 template <typename T>
 class JSMember : public internal::JSMemberBase {
@@ -76,13 +107,80 @@ class JSMember : public internal::JSMemberBase {
   template <typename U,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
   JSMember(Isolate* isolate, Local<U> that)
-      : internal::JSMemberBase(isolate, that.val_) {}
+      : internal::JSMemberBase(
+            isolate, reinterpret_cast<internal::Address*>(that.val_)) {}
 
-  // Heterogeneous construction.
-  // TODO(chromium:1056170): Implementation.
+  JSMember(const JSMember& other) { CopyImpl(other); }
+
   template <typename U,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
-  JSMember(const JSMember<U>& other) {}  // NOLINT
+  JSMember(const JSMember<U>& other) {  // NOLINT
+    CopyImpl(other);
+  }
+
+  JSMember(JSMember&& other) { MoveImpl(std::move(other)); }
+
+  template <typename U,
+            typename = std::enable_if_t<std::is_base_of<T, U>::value>>
+  JSMember(JSMember<U>&& other) {  // NOLINT
+    MoveImpl(std::move(other));
+  }
+
+  JSMember& operator=(const JSMember& other) { return CopyImpl(other); }
+
+  template <typename U,
+            typename = std::enable_if_t<std::is_base_of<T, U>::value>>
+  JSMember& operator=(const JSMember<U>& other) {
+    return CopyImpl(other);
+  }
+
+  JSMember& operator=(JSMember&& other) { return MoveImpl(other); }
+
+  template <typename U,
+            typename = std::enable_if_t<std::is_base_of<T, U>::value>>
+  JSMember& operator=(JSMember<U>&& other) {
+    return MoveImpl(other);
+  }
+
+  template <class U, typename = std::enable_if_t<std::is_base_of<T, U>::value ||
+                                                 std::is_base_of<U, T>::value>>
+  bool operator==(const Local<U>& other) const {
+    internal::Address* a = reinterpret_cast<internal::Address*>(val_);
+    internal::Address* b = reinterpret_cast<internal::Address*>(other.val_);
+    if (a == nullptr) return b == nullptr;
+    if (b == nullptr) return false;
+    return *a == *b;
+  }
+
+  template <class U, typename = std::enable_if_t<std::is_base_of<T, U>::value ||
+                                                 std::is_base_of<U, T>::value>>
+  bool operator!=(const Local<U>& other) const {
+    return !(*this == other);
+  }
+
+  template <class U, typename = std::enable_if_t<std::is_base_of<T, U>::value ||
+                                                 std::is_base_of<U, T>::value>>
+  bool operator==(const JSMember<U>& other) const {
+    return EqualImpl(other);
+  }
+
+  template <class U, typename = std::enable_if_t<std::is_base_of<T, U>::value ||
+                                                 std::is_base_of<U, T>::value>>
+  bool operator!=(const JSMember<U>& other) const {
+    return !(*this == other);
+  }
+
+  T* operator->() const { return reinterpret_cast<T*>(val_); }
+  T* operator*() const { return reinterpret_cast<T*>(val_); }
+
+  using internal::JSMemberBase::Reset;
+
+  template <typename U,
+            typename = std::enable_if_t<std::is_base_of<T, U>::value>>
+  void Reset(v8::Isolate* isolate, Local<U> that) {
+    Reset();
+    val_ = New(isolate, reinterpret_cast<internal::Address*>(that.val_));
+  }
 };
 
 class JSVisitor : public cppgc::Visitor {

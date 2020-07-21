@@ -299,6 +299,8 @@ class Local {
                                 const TracedReferenceBase<T>& that);
 
  private:
+  template <class F>
+  friend class JSMember;
   friend class Utils;
   template<class F> friend class Eternal;
   template<class F> friend class PersistentBase;
