@@ -16,6 +16,40 @@
       "revId": "3a4f46db18cda81dddb3b321f2cf2e5c7cc1a683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14acb9c9_671fd433",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-21T07:35:36Z",
+      "side": 1,
+      "message": "My bad, Maya. I should\u0027ve said \"kV8Value\" here, to match the API\u0027s v8::Value (since for non-receiver arguments we let even primitive values through).",
+      "revId": "3a4f46db18cda81dddb3b321f2cf2e5c7cc1a683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c25b7c3_ab8828c7",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27360,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-21T07:35:36Z",
+      "side": 1,
+      "message": "How do we know that it\u0027s safe to do\nGetAlignedPointerFromInternalField(kV8WrapperObjectIndex)\non any object for which this returns true?",
+      "revId": "3a4f46db18cda81dddb3b321f2cf2e5c7cc1a683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

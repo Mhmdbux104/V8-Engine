@@ -106,6 +106,24 @@
       "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc416fc1_b4aed03d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-21T07:35:36Z",
+      "side": 0,
+      "message": "So it did work for Smi as api object argument before?\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-call-reducer.cc;drc\u003dca1e6573e42724040cc68a6f92724f0ebe9973fa;l\u003d3514?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "parentUuid": "10aab736_efbc2390",
+      "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
