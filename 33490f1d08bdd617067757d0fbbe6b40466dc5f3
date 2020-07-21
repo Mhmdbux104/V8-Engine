@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "b1a7d28a_bcd20b4e",
+        "filename": "tools/cppgc/gen_cmake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-21T09:21:20Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you need to traverse dependencies for parse additional fields. Why can\u0027t you parse them the same way you parse the sources field? (as a best-effort kind of thing)",
+      "parentUuid": "35a44362_967982ae",
+      "range": {
+        "startLine": 124,
+        "startChar": 20,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "33490f1d08bdd617067757d0fbbe6b40466dc5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6cfd889_346c960a",
         "filename": "tools/cppgc/gen_cmake.py",
         "patchSetId": 2

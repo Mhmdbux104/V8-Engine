@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "209f9eb3_f4fd181e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-21T09:21:20Z",
+      "side": 1,
+      "message": "Should we add some simple tests to make sure the script generates the expected outputs?",
+      "revId": "28c6d7c5512a6fd861c270093f59949895ec714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76cbd77b_1965a40f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-21T09:21:20Z",
+      "side": 1,
+      "message": "Why do you think the amalgamated approach is preferable?",
+      "parentUuid": "06c73202_fcc3f5bc",
+      "revId": "28c6d7c5512a6fd861c270093f59949895ec714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a1cea26_e84183a3",
         "filename": "tools/cppgc/gen_cmake.py",
         "patchSetId": 5
