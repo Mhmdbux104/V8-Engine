@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "f06c3060_56167270",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-21T09:15:49Z",
+      "side": 1,
+      "message": "Don\u0027t we want to store data (entries) only within App Class and Timeline Class and pass only the filtered data to panels",
+      "parentUuid": "f16fc4fb_389c81ef",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22d3687a_d761e847",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 5
