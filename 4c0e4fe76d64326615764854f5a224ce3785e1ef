@@ -70,6 +70,24 @@
       "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b36756_c00f2c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2020-07-21T18:40:38Z",
+      "side": 1,
+      "message": "Right, but on platform-posix.cc, OS::AllocatePageSize() calls sysconf(_SC_PAGESIZE) while OS::CommitPageSize() calls getpagesize(). That looks a bit weird to me.",
+      "parentUuid": "050887da_d02f7726",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
