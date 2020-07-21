@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15faad25_00411ec6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-21T17:10:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "278b8279_3890a499",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "930ee40f_ffb5458c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "49f3b6c3_a5c7f2bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-21T17:10:49Z",
+      "side": 1,
+      "message": "Great point, thanks! I\u0027ve updated the message builder to include only the innermost macro on release builds. I agree that disabling the messages entirely in release builds makes sense, but perhaps that could be a separate change.",
+      "parentUuid": "74fa95a9_f43492e9",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed95808b_b74ac89e",
         "filename": "src/compiler/code-assembler.h",
         "patchSetId": 1
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "7331f26a_64bd975e",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-21T17:10:49Z",
+      "side": 1,
+      "message": "Good idea, thanks. I looked but didn\u0027t find any reasonable place accessible from all three of those components.",
+      "parentUuid": "ed95808b_b74ac89e",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4020406f_64fb1903",
         "filename": "src/compiler/raw-machine-assembler.h",
         "patchSetId": 1
@@ -101,6 +155,24 @@
       "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7855ed11_15e67078",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-21T17:10:49Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "4020406f_64fb1903",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
