@@ -16,6 +16,24 @@
       "revId": "011b65a54d3dfe80715fd3c54b8420fce87310a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da3039e8_c38ffce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-21T14:38:03Z",
+      "side": 1,
+      "message": "We still do the receiver type checks in js-call-reducer (during compile time), so I think no. The embedder doesn\u0027t have to perform any heavy checks.",
+      "parentUuid": "5fa573cd_ede79b55",
+      "revId": "011b65a54d3dfe80715fd3c54b8420fce87310a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
