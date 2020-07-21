@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 import {defineCustomElement, V8CustomElement} from './helper.mjs';
+import {kChunkWidth, kChunkHeight} from './map-processor.mjs';
 
 defineCustomElement('timeline-panel', (templateText) =>
  class TimelinePanel extends V8CustomElement {
@@ -9,6 +10,10 @@ defineCustomElement('timeline-panel', (templateText) =>
     super(templateText);
     this.timelineOverview.addEventListener(
         'mousemove', e => this.handleTimelineIndicatorMove(e));
+    // TODO(zcankara) Timeline view
+    setInterval(this.updateOverviewWindow(), 50);
+    this.createBackgroundCanvas();
+    this.isLocked = false;
   }
 
   get timelineOverview() {
@@ -34,6 +39,11 @@ defineCustomElement('timeline-panel', (templateText) =>
   // Timeline related View component methods
   createBackgroundCanvas(){
     this.backgroundCanvas = document.createElement('canvas');
+  }
+
+  getBackgroundCanvas(){
+    if(!this.backgroundCanvas) console.error("backgroundCanvas not instantiated!");
+    return this.backgroundCanvas;
   }
 
   handleTimelineIndicatorMove(event) {
@@ -126,6 +136,117 @@ defineCustomElement('timeline-panel', (templateText) =>
     }
     // pink/violet (primary)
     return '#9B6EDC';
+  }
+
+  // TODO(zcankara) Timeline colors
+  updateTimeline(timelineChunks, startTime, endTime, timelineChunkSizes, isMapSelected) {
+    let chunksNode = this.timelineChunks;
+    this.removeAllChildren(chunksNode);
+    let chunks = timelineChunks;
+    let max = chunks.max(each => each.size());
+    let start = startTime;
+    let end = endTime;
+    let duration = end - start;
+    const timeToPixel = chunks.length * kChunkWidth / duration;
+    let addTimestamp = (time, name) => {
+      let timeNode = this.div('timestamp');
+      timeNode.innerText = name;
+      timeNode.style.left = ((time - start) * timeToPixel) + 'px';
+      chunksNode.appendChild(timeNode);
+    };
+    let backgroundTodo = [];
+    for (let i = 0; i < chunks.length; i++) {
+      let chunk = chunks[i];
+      let height = (chunk.size() / max * kChunkHeight);
+      chunk.height = height;
+      if (chunk.isEmpty()) continue;
+      let node = this.div();
+      node.className = 'chunk';
+      node.style.left = (i * kChunkWidth) + 'px';
+      node.style.height = height + 'px';
+      node.chunk = chunk;
+      node.addEventListener('mousemove', e => this.handleChunkMouseMove(e));
+      node.addEventListener('click', e => this.handleChunkClick(e));
+      node.addEventListener('dblclick', e => this.handleChunkDoubleClick(e));
+      backgroundTodo.push([chunk, node])
+      chunksNode.appendChild(node);
+      chunk.markers.forEach(marker => addTimestamp(marker.time, marker.name));
+    }
+    this.asyncSetTimelineChunkBackground(backgroundTodo)
+
+    // Put a time marker roughly every 20 chunks.
+    let expected = duration / chunks.length * 20;
+    let interval = (10 ** Math.floor(Math.log10(expected)));
+    let correction = Math.log10(expected / interval);
+    correction = (correction < 0.33) ? 1 : (correction < 0.75) ? 2.5 : 5;
+    interval *= correction;
+
+    let time = start;
+    while (time < end) {
+      addTimestamp(time, ((time - start) / 1000) + ' ms');
+      time += interval;
+    }
+    this.drawOverview(timelineChunkSizes);
+    this.redraw(chunks.length, isMapSelected);
+  }
+
+  handleChunkMouseMove(event) {
+    if (this.isLocked) return false;
+    let chunk = event.target.chunk;
+    if (!chunk) return;
+    // topmost map (at chunk.height) == map #0.
+    let relativeIndex =
+        Math.round(event.layerY / event.target.offsetHeight * chunk.size());
+    let map = chunk.at(relativeIndex);
+    this.dispatchEvent(new CustomEvent(
+      'stateChangeMap', {bubbles: true, composed: true, detail: map}));
+  }
+
+  handleChunkClick(event) {
+    this.isLocked = !this.isLocked;
+  }
+
+  handleChunkDoubleClick(event) {
+    this.isLocked = true;
+    let chunk = event.target.chunk;
+    if (!chunk) return;
+    this.dispatchEvent(new CustomEvent(
+      'showMaps', {bubbles: true, composed: true, detail: chunk}));
+  }
+
+  drawOverview(timelineChunkSizes) {
+    const height = 50;
+    const kFactor = 2;
+    let canvas = this.getBackgroundCanvas();
+    let ctx = canvas.getContext('2d');
+    let chunks = timelineChunkSizes;
+    let max = chunks.max();
+    ctx.clearRect(0, 0, canvas.width, height);
+    ctx.fillStyle = 'white';
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+    for (let i = 0; i < chunks.length; i++) {
+      ctx.lineTo(i / kFactor, height - chunks[i] / max * height);
+    }
+    ctx.lineTo(chunks.length, height);
+    ctx.strokeStyle = 'white';
+    ctx.stroke();
+    ctx.closePath();
+    ctx.fill();
+    let imageData = canvas.toDataURL('image/webp', 0.2);
+    this.timelineOverview.style.backgroundImage =
+        'url(' + imageData + ')';
+  }
+
+  redraw(chunksLength, isMapSelected) {
+    let canvas = this.timelineCanvas;
+    canvas.width = (chunksLength + 1) * kChunkWidth;
+    canvas.height = kChunkHeight;
+    let ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, kChunkHeight);
+    if (!isMapSelected) return;
+    this.dispatchEvent(new CustomEvent(
+      'drawEdges', {bubbles: true, composed: true, detail: ctx}));
   }
 
 });
