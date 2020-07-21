@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "201a2c4f_51320942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-21T09:47:02Z",
+      "side": 1,
+      "message": "It would trivially allow to support any other build system in future as it merely needs to build ~3 files that have fixed names.",
+      "parentUuid": "76cbd77b_1965a40f",
+      "revId": "28c6d7c5512a6fd861c270093f59949895ec714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a1cea26_e84183a3",
         "filename": "tools/cppgc/gen_cmake.py",
         "patchSetId": 5
