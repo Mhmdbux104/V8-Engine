@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "095e6341_2d4fd74c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-21T10:02:45Z",
+      "side": 1,
+      "message": "Thanks Sathya! As I said I am not very familiar with this code. I defer the actual review to Georg. From my side it looks good. ",
+      "revId": "c9bd0d88157b9dbdf3b325a4c2f6664df2886512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
