@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f494bf1_0bbad4ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-21T16:25:26Z",
+      "side": 1,
+      "message": "ptal, revised CL wrt. naming and added another bailout",
+      "revId": "52a7710c3e27bc777b0fba22a3f359f3225fb80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
