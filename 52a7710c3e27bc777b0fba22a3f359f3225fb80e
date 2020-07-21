@@ -16,6 +16,23 @@
       "revId": "52a7710c3e27bc777b0fba22a3f359f3225fb80e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "313fe85e_40185047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-21T16:38:51Z",
+      "side": 1,
+      "message": "PS2 lgtm, thanks!",
+      "revId": "52a7710c3e27bc777b0fba22a3f359f3225fb80e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
