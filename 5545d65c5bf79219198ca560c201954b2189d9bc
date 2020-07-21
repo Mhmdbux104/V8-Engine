@@ -33,6 +33,24 @@
       "revId": "5545d65c5bf79219198ca560c201954b2189d9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812227a0_d016afd5",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-21T10:14:46Z",
+      "side": 1,
+      "message": "I\u0027m not aware of a way to do this, sorry. I\u0027m not even sure if we store this anywhere nowadays.",
+      "parentUuid": "b3781e50_a52be5a5",
+      "revId": "5545d65c5bf79219198ca560c201954b2189d9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
