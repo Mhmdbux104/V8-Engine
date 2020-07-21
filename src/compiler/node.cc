@@ -55,8 +55,11 @@ void Node::OutOfLineInputs::ExtractFrom(Use* old_use_ptr, Node** old_input_ptr,
 struct NodeWithOutOfLineInputs {};
 struct NodeWithInLineInputs {};
 
-Node* Node::New(Zone* zone, NodeId id, const Operator* op, int input_count,
-                Node* const* inputs, bool has_extensible_inputs) {
+template <typename NodePtrT>
+Node* Node::NewImpl(Zone* zone, NodeId id, const Operator* op, int input_count,
+                    NodePtrT const* inputs, bool has_extensible_inputs) {
+  // Node uses compressed pointers, so zone must support pointer compression.
+  DCHECK_IMPLIES(COMPRESS_ZONES_BOOL, zone->supports_compression());
   DCHECK_GE(input_count, 0);
 
   Node** input_ptr;
@@ -125,7 +128,6 @@ Node* Node::New(Zone* zone, NodeId id, const Operator* op, int input_count,
   node->Verify();
   return node;
 }
-
 
 Node* Node::Clone(Zone* zone, NodeId id, const Node* node) {
   int const input_count = node->InputCount();
