@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "4c337f4b_0fa97f06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-21T23:42:21Z",
+      "side": 1,
+      "message": "Actually what I meant was to have some small BUILD.gn input files, run them through the script and compare the output to some expected output.\nI think gen_cmake_test.py is more of a unittest, while what I had in mind is more of a end-to-end test.\nwdyt?",
+      "parentUuid": "b056b1fc_8959e442",
+      "revId": "28c6d7c5512a6fd861c270093f59949895ec714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a1cea26_e84183a3",
         "filename": "tools/cppgc/gen_cmake.py",
         "patchSetId": 5
