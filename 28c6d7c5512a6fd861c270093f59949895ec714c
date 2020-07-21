@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "51aa15bf_68822b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-21T09:57:54Z",
+      "side": 1,
+      "message": "On the other hand, it makes the code less readable and makes keeping a commit history on the mirror redundant (since the actual code in the mirror doesn\u0027t match the code in the commits).\nI agree that we shouldn\u0027t support developing on the mirror itself, but I also don\u0027t think we should make it harder to understand what the library does.\nWe can take this discussion offline since it\u0027s relevant to this CL anyway.",
+      "parentUuid": "201a2c4f_51320942",
+      "revId": "28c6d7c5512a6fd861c270093f59949895ec714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a1cea26_e84183a3",
         "filename": "tools/cppgc/gen_cmake.py",
         "patchSetId": 5
