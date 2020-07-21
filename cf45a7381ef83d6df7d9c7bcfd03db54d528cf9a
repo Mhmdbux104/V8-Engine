@@ -16,6 +16,74 @@
       "revId": "cf45a7381ef83d6df7d9c7bcfd03db54d528cf9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61b7c3af_e06d3461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-21T17:04:13Z",
+      "side": 1,
+      "message": "LGTM, but didn\u0027t check the test carefully (Manos is doing a full review anyway).\nJust nits and one question.",
+      "revId": "cf45a7381ef83d6df7d9c7bcfd03db54d528cf9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "970a39d9_7fdfe5b4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5452,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-21T17:04:13Z",
+      "side": 1,
+      "message": "These vectors will have 0-3 elements. Should we use base::SmallVector then instead of allocating in the zone?",
+      "revId": "cf45a7381ef83d6df7d9c7bcfd03db54d528cf9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b232f4_9a3d89b7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5457,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-21T17:04:13Z",
+      "side": 1,
+      "message": "nit: Since the {IsI32(...)} is used in all branches, we could pull it out of the branches and compute it once, a few lines above.",
+      "revId": "cf45a7381ef83d6df7d9c7bcfd03db54d528cf9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd99e2d_75670ecc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5507,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-21T17:04:13Z",
+      "side": 1,
+      "message": "huh? what is this line doing?",
+      "revId": "cf45a7381ef83d6df7d9c7bcfd03db54d528cf9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
