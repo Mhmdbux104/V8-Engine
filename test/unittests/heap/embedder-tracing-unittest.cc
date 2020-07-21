@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 #include "src/heap/embedder-tracing.h"
+
+#include "include/v8-cppgc.h"
 #include "src/heap/heap.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
@@ -222,6 +224,133 @@ TEST_F(LocalEmbedderHeapTracerWithIsolate, DestructorClearsIsolate) {
     EXPECT_EQ(isolate(), reinterpret_cast<Isolate*>(remote_tracer.isolate()));
   }
   EXPECT_EQ(nullptr, remote_tracer.isolate());
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, JSMemberResetFromLocal) {
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+
+  v8::JSMember<v8::Object> member;
+  {
+    v8::HandleScope handles(v8_isolate());
+    v8::Local<v8::Object> local =
+        v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+    member.Reset(v8_isolate(), local);
+    EXPECT_EQ(member, local);
+  }
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, JSMemberConstructFromLocal) {
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+
+  {
+    v8::HandleScope handles(v8_isolate());
+    v8::Local<v8::Object> local =
+        v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+    v8::JSMember<v8::Object> member(v8_isolate(), local);
+    EXPECT_EQ(member, local);
+  }
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, JSMemberReset) {
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+
+  {
+    v8::HandleScope handles(v8_isolate());
+    v8::Local<v8::Object> local =
+        v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+    v8::JSMember<v8::Object> member(v8_isolate(), local);
+    EXPECT_EQ(member, local);
+    EXPECT_TRUE(!member.IsEmpty());
+    member.Reset();
+    EXPECT_TRUE(member.IsEmpty());
+  }
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, JSMemberCopy) {
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+
+  {
+    v8::HandleScope handles(v8_isolate());
+    v8::Local<v8::Object> local =
+        v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+    v8::JSMember<v8::Object> member(v8_isolate(), local);
+    v8::JSMember<v8::Object> member_copy1(member);
+    v8::JSMember<v8::Object> member_copy2 = member;
+    EXPECT_EQ(member, local);
+    EXPECT_EQ(member_copy1, local);
+    EXPECT_EQ(member_copy2, local);
+  }
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, JSMemberCopyHeterogenous) {
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+
+  {
+    v8::HandleScope handles(v8_isolate());
+    v8::Local<v8::Object> local =
+        v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+    v8::JSMember<v8::Object> member(v8_isolate(), local);
+    v8::JSMember<v8::Value> member_copy1(member);
+    v8::JSMember<v8::Value> member_copy2 = member;
+    EXPECT_EQ(member, local);
+    EXPECT_EQ(member_copy1, local);
+    EXPECT_EQ(member_copy2, local);
+  }
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, JSMemberMove) {
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+
+  {
+    v8::HandleScope handles(v8_isolate());
+    v8::Local<v8::Object> local =
+        v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+    v8::JSMember<v8::Object> member(v8_isolate(), local);
+    v8::JSMember<v8::Object> member_moved1(std::move(member));
+    v8::JSMember<v8::Object> member_moved2 = std::move(member_moved1);
+    EXPECT_TRUE(member.IsEmpty());
+    EXPECT_TRUE(member_moved1.IsEmpty());
+    EXPECT_EQ(member_moved2, local);
+  }
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, JSMemberMoveHeterogenous) {
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+
+  {
+    v8::HandleScope handles(v8_isolate());
+    v8::Local<v8::Object> local =
+        v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+    v8::JSMember<v8::Object> member1(v8_isolate(), local);
+    v8::JSMember<v8::Value> member_moved1(std::move(member1));
+    v8::JSMember<v8::Object> member2(v8_isolate(), local);
+    v8::JSMember<v8::Object> member_moved2 = std::move(member2);
+    EXPECT_TRUE(member1.IsEmpty());
+    EXPECT_EQ(member_moved1, local);
+    EXPECT_TRUE(member2.IsEmpty());
+    EXPECT_EQ(member_moved2, local);
+  }
+}
+
+TEST_F(LocalEmbedderHeapTracerWithIsolate, JSMemberEquality) {
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+
+  {
+    v8::HandleScope handles(v8_isolate());
+    v8::Local<v8::Object> local =
+        v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+    v8::JSMember<v8::Object> member1(v8_isolate(), local);
+    v8::JSMember<v8::Object> member2(v8_isolate(), local);
+    EXPECT_EQ(member1, member2);
+  }
 }
 
 }  // namespace heap
