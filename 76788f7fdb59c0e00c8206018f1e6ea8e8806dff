@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "f16fc4fb_389c81ef",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:05:40Z",
+      "side": 1,
+      "message": "For consistency every panel should have entries_ with all entries and selectedEntries_ or filteredEntries_.\nSee https://docs.google.com/presentation/d/1jLw43342vIcbOWGSVyWIr6f7t4IbUdx6_9wv5sjU0pA/edit#slide\u003did.g8c39d69e85_0_18",
+      "parentUuid": "18c282cb_c75b3f48",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22d3687a_d761e847",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 5
