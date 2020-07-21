@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24b055f0_15e07a97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-21T13:55:50Z",
+      "side": 1,
+      "message": "ClusterFuzz: the gift that keeps on giving. No security impact here though, we\u0027d just run into a CHECK, and need --wasm-staging to even get that far.\n\nPTAL.",
+      "revId": "703831c479ed11ab7f4cb379c5c215153a9083f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
