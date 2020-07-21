@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "bde78deb_484d2068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-21T10:26:17Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "cc1204be636129d064d0937145a6d7d77cf37770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35050744_e77478e8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-21T10:26:17Z",
+      "side": 1,
+      "message": "To follow the style above, this would be:\nif (V8_UNLIKELY(opcode !\u003d kExprS128Const)) {\n  errorf(...);\n  break;\n}\n...",
+      "revId": "cc1204be636129d064d0937145a6d7d77cf37770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8836d461_4e81b647",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
@@ -101,6 +135,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "76d02f7b_1460c0a6",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 46
+      },
+      "revId": "cc1204be636129d064d0937145a6d7d77cf37770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fae1f83_844ce730",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-21T10:26:17Z",
+      "side": 1,
+      "message": "I still think it\u0027s *techically* not required. But it makes it even more obvious that only the lowest byte of the constant will be written.",
+      "parentUuid": "d93f41db_5afc64fe",
       "range": {
         "startLine": 446,
         "startChar": 0,
