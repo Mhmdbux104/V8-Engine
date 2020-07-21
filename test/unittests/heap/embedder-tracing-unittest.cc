@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/heap/embedder-tracing.h"
+
 #include "src/heap/heap.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
