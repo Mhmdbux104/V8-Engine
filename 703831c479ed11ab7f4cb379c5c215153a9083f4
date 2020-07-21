@@ -68,6 +68,23 @@
       "revId": "703831c479ed11ab7f4cb379c5c215153a9083f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b3eca3e_f4977a69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-21T14:19:30Z",
+      "side": 1,
+      "message": "If you expect flakes, then it\u0027s better not to add a test. I thought the test would always fail to allocate the memory, and therefore fail reliably.",
+      "revId": "703831c479ed11ab7f4cb379c5c215153a9083f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
