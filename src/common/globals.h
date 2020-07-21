@@ -1519,6 +1519,13 @@ inline std::ostream& operator<<(std::ostream& os,
   return os;
 }
 
+enum class ConcurrencyMode { kNotConcurrent, kConcurrent };
+
+enum class CompilationTarget : uint8_t {
+  kTurbofan,
+  kNativeContextIndependent,
+};
+
 enum class OptimizationMarker {
   kLogFirstExecution,
   kNone,
@@ -1560,8 +1567,6 @@ inline std::ostream& operator<<(std::ostream& os,
 }
 
 enum class BlockingBehavior { kBlock, kDontBlock };
-
-enum class ConcurrencyMode { kNotConcurrent, kConcurrent };
 
 #define FOR_EACH_ISOLATE_ADDRESS_NAME(C)                       \
   C(Handler, handler)                                          \
