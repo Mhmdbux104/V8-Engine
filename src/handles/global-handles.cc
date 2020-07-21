@@ -1221,20 +1221,11 @@ void GlobalHandles::IterateWeakRootsIdentifyFinalizers(
 
 void GlobalHandles::IdentifyWeakUnmodifiedObjects(
     WeakSlotCallback is_unmodified) {
-  LocalEmbedderHeapTracer* const tracer =
-      isolate()->heap()->local_embedder_heap_tracer();
   for (TracedNode* node : traced_young_nodes_) {
     if (node->IsInUse()) {
       DCHECK(node->is_root());
       if (is_unmodified(node->location())) {
-        v8::Value* value = ToApi<v8::Value>(node->handle());
-        if (node->has_destructor()) {
-          node->set_root(tracer->IsRootForNonTracingGC(
-              *reinterpret_cast<v8::TracedGlobal<v8::Value>*>(&value)));
-        } else {
-          node->set_root(tracer->IsRootForNonTracingGC(
-              *reinterpret_cast<v8::TracedReference<v8::Value>*>(&value)));
-        }
+        node->set_root(true);
       }
     }
   }
