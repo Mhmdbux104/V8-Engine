@@ -2669,11 +2669,7 @@ void Isolate::ThreadDataTable::RemoveAllThreads() {
 
 class TracingAccountingAllocator : public AccountingAllocator {
  public:
-  explicit TracingAccountingAllocator(Isolate* isolate) : isolate_(isolate) {
-#ifdef V8_ENABLE_PRECISE_ZONE_STATS
-    type_stats_ = std::make_unique<TypeStats>();
-#endif
-  }
+  explicit TracingAccountingAllocator(Isolate* isolate) : isolate_(isolate) {}
   ~TracingAccountingAllocator() = default;
 
  protected:
@@ -2692,7 +2688,7 @@ class TracingAccountingAllocator : public AccountingAllocator {
     base::MutexGuard lock(&mutex_);
 #ifdef V8_ENABLE_PRECISE_ZONE_STATS
     if (FLAG_trace_zone_type_stats) {
-      type_stats_->MergeWith(*zone->type_stats());
+      type_stats_.MergeWith(zone->type_stats());
     }
 #endif
     UpdateMemoryTrafficAndReportMemoryUsage(zone->segment_bytes_allocated());
@@ -2701,7 +2697,7 @@ class TracingAccountingAllocator : public AccountingAllocator {
 
 #ifdef V8_ENABLE_PRECISE_ZONE_STATS
     if (FLAG_trace_zone_type_stats && active_zones_.empty()) {
-      type_stats_->Dump();
+      type_stats_.Dump();
     }
 #endif
   }
@@ -2793,7 +2789,7 @@ class TracingAccountingAllocator : public AccountingAllocator {
   base::Mutex mutex_;
   std::unordered_set<const Zone*> active_zones_;
 #ifdef V8_ENABLE_PRECISE_ZONE_STATS
-  std::unique_ptr<TypeStats> type_stats_;
+  TypeStats type_stats_;
 #endif
   std::ostringstream buffer_;
   // This value is increased on both allocations and deallocations.
