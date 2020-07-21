@@ -114,6 +114,30 @@
     },
     {
       "key": {
+        "uuid": "c85abaeb_9528a272",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-21T16:28:53Z",
+      "side": 1,
+      "message": "I\u0027ve changed the implementation now so that the target memory for remapping is now allocated via PageAllocator::AllocatePagesAtAndDetach.\n\nThis removes the memory from the PageAllocator (in all cases where this would return true, we\u0027re talking about BoundedPageAllocator) so it can\u0027t be reallocated but is no longer accounted for by that PageAllocator in any way. (My sharing patch will now also not increment MemoryAllocator::size_ for remapped memory).\n\nSharedMemoryMapping will then free the pages when destroyed.",
+      "parentUuid": "08d1847c_b379a27d",
+      "range": {
+        "startLine": 402,
+        "startChar": 55,
+        "endLine": 403,
+        "endChar": 41
+      },
+      "revId": "c5e7304ff285a0b44a0a4d931a2fb62ca892273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2dece6c_c103e149",
         "filename": "src/base/page-allocator.cc",
         "patchSetId": 2
@@ -134,6 +158,30 @@
       "revId": "c5e7304ff285a0b44a0a4d931a2fb62ca892273b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "640c2378_9da6611d",
+        "filename": "src/base/page-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-21T16:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2dece6c_c103e149",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "c5e7304ff285a0b44a0a4d931a2fb62ca892273b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
