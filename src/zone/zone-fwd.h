@@ -25,6 +25,12 @@ class ZoneList;
 template <typename T>
 using ZonePtrList = ZoneList<T*>;
 
+template <typename T>
+using FullZonePtr = T*;
+
+template <typename T>
+class CompressedZonePtr;
+
 #ifdef V8_COMPRESS_ZONES
 static_assert(kSystemPointerSize == 8,
               "Zone compression requires 64-bit architectures");
@@ -38,6 +44,10 @@ constexpr size_t kZoneReservationAlignment = static_cast<size_t>(4) * GB;
 constexpr size_t kZoneReservationSize = 1;
 constexpr size_t kZoneReservationAlignment = 1;
 #endif  // V8_COMPRESS_ZONES
+
+// The flags controlling whether zones that will be used for allocating
+// TurboFan graphs should be compressed or not.
+static constexpr bool kCompressGraphZone = COMPRESS_ZONES_BOOL;
 
 }  // namespace internal
 }  // namespace v8
