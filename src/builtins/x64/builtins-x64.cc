@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/objects/js-objects.h"
+#include "src/wasm/object-access.h"
 #if V8_TARGET_ARCH_X64
 
 #include "src/api/api-arguments.h"
@@ -3171,6 +3173,115 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   __ popq(scratch1);
   __ popq(rcx);
   __ ret(0);
+}
+
+void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
+  // -- rbp: stack base pointer
+  // -- rsp: stack pointer
+  // -- rsi: context (param)
+  // -- rdi: closure (param)
+  // -- r13: dedicated register for the base value in V8
+
+  // Set up the stackframe.
+  __ EnterFrame(StackFrame::JS_TO_WASM);
+
+  // Preserve the parameters on the stack.
+  __ Push(rsi);
+  __ Push(rdi);
+
+  __ subq(rsp, Immediate(0x8));
+
+  // DecompressAnyTagged => rbx: Node* shared
+  MemOperand closure_and_offset(MemOperand(
+      rdi, wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction()));
+  __ LoadAnyTaggedField(rbx, closure_and_offset);
+
+  // DecompressAnyTagged => rbx: Node* function_data
+  MemOperand shared_and_offset(MemOperand(
+      rbx, SharedFunctionInfo::kFunctionDataOffset - kHeapObjectTag));
+  __ LoadAnyTaggedField(rbx, shared_and_offset);
+
+  // DecompressAnyTagged => rsi: Node* instance_node
+  MemOperand functiondata_and_offset(MemOperand(
+      rbx, WasmExportedFunctionData::kInstanceOffset - kHeapObjectTag));
+  __ LoadAnyTaggedField(rsi, functiondata_and_offset);
+
+  int isolateRootOffset =
+      wasm::ObjectAccess::ToTagged(WasmInstanceObject::kIsolateRootOffset);
+
+  // BuildModifyThreadInWasmFlag(true) => rdx: Node* isolate_root
+  MemOperand instance_and_offset(MemOperand(rsi, isolateRootOffset));
+  __ movq(rdx, instance_and_offset);
+
+  // BuildModifyThreadInWasmFlag(true) => rdx: Node* thread_in_wasm_flag_addr
+  MemOperand isolate_and_offset(
+      MemOperand(rdx, Isolate::thread_in_wasm_flag_address_offset()));
+  __ movq(rdx, isolate_and_offset);
+
+  // Entering Wasm code
+  MemOperand thread_in_wasm_flag_addr(MemOperand(rdx, 0x0));
+  __ movl(thread_in_wasm_flag_addr, Immediate(0x1));
+
+  // => rdx: Node* jump_table_start
+  instance_and_offset = MemOperand(
+      rsi,
+      wasm::ObjectAccess::ToTagged(WasmInstanceObject::kJumpTableStartOffset));
+  __ movq(rdx, instance_and_offset);
+
+  // DecompressTaggedSigned => rbx: Node* jump_table_offset
+  functiondata_and_offset = MemOperand(
+      rbx, WasmExportedFunctionData::kJumpTableOffsetOffset - kHeapObjectTag);
+  __ DecompressTaggedSigned(rbx, functiondata_and_offset);
+
+  __ sarq(rbx, Immediate(0x1));
+
+  // Sign extension
+  __ movsxlq(rbx, rbx);
+
+  // => rbx: function entry
+  __ addq(rbx, rdx);
+
+  // Save instance_node on the stack.
+  // I still don't know why -0x18.
+  int32_t magic_constant = -0x18;
+  MemOperand save_instance(MemOperand(rbp, magic_constant));
+  __ movq(save_instance, rsi);
+
+  // Wasm instance (instance_node) should be passed in register rdx.
+  __ movq(rdx, rsi);
+
+  __ call(rbx);
+
+  // Restore rbx to instance_node.
+  save_instance = MemOperand(rbp, magic_constant);
+  __ movq(rbx, save_instance);
+
+  // BuildModifyThreadInWasmFlag(false) => rdx: Node* isolate_root
+  instance_and_offset = MemOperand(rbx, isolateRootOffset);
+  __ movq(rdx, instance_and_offset);
+
+  // BuildModifyThreadInWasmFlag(false) => rdx: Node* thread_in_wasm_flag_addr
+  isolate_and_offset =
+      MemOperand(rdx, Isolate::thread_in_wasm_flag_address_offset());
+  __ movq(rdx, isolate_and_offset);
+
+  // Leaving Wasm code.
+  thread_in_wasm_flag_addr = MemOperand(rdx, 0x0);
+  __ movl(thread_in_wasm_flag_addr, Immediate(0x0));
+
+  // => rbx: isolate_root
+  instance_and_offset = MemOperand(rbx, isolateRootOffset);
+  __ movq(rbx, instance_and_offset);
+
+  // => rax: undefined_value_node
+  isolate_and_offset = MemOperand(
+      rbx, IsolateData::root_slot_offset(RootIndex::kUndefinedValue));
+  __ movq(rax, isolate_and_offset);
+
+  // Deconstrunct the stack frame.
+  __ LeaveFrame(StackFrame::JS_TO_WASM);
+
+  __ ret(0x8);
 }
 
 namespace {
