@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c4f8794_f90ec3e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-21T07:22:54Z",
+      "side": 1,
+      "message": "Thanks for the comments, PTAL again.\n\nThe failing reverse_jsargs bot is unrelated, it\u0027s an infra issue, filed a bug already.",
+      "revId": "3a4f46db18cda81dddb3b321f2cf2e5c7cc1a683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

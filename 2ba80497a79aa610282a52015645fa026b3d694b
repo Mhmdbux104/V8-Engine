@@ -88,6 +88,24 @@
       "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10aab736_efbc2390",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-21T07:22:54Z",
+      "side": 0,
+      "message": "Added a Proxy test for a non-receiver, the rest are already present.\n\nAck about letting the proxy through. Regarding the Smi - where do we do the conversion to JSPrimitiveWrapper?\n\nAck about the tests with the access checks, will add a TODO for myself.",
+      "parentUuid": "c821a316_3884394b",
+      "revId": "2ba80497a79aa610282a52015645fa026b3d694b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
