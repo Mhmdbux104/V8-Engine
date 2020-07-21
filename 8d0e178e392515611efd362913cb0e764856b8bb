@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "504aacce_5f44e207",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-21T10:03:24Z",
+      "side": 1,
+      "message": "nit: else if should be on the above line\n \n if {\n  ...\n } else if {\n  ...\n }",
+      "revId": "8d0e178e392515611efd362913cb0e764856b8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dca91713_a34bbf65",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-21T10:03:24Z",
+      "side": 1,
+      "message": "nit: prefer const over let",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 7
+      },
+      "revId": "8d0e178e392515611efd362913cb0e764856b8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03569f10_e4e2b502",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-21T10:03:24Z",
+      "side": 1,
+      "message": "nit:\n  const dataModel \u003d  {startTime, endTime};",
+      "revId": "8d0e178e392515611efd362913cb0e764856b8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5429c37_cc97af18",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-21T10:03:24Z",
+      "side": 1,
+      "message": "nit: formatting",
+      "revId": "8d0e178e392515611efd362913cb0e764856b8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd664d1_3cc26343",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-21T10:03:24Z",
+      "side": 1,
+      "message": "nit: formatting",
+      "revId": "8d0e178e392515611efd362913cb0e764856b8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7551315d_d49b34bc",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-21T10:03:24Z",
+      "side": 1,
+      "message": "when you move the map filtering to the App component, how will this work with a single entries field? I think you\u0027ll need `this.mapEntries` and `this.icEntries` now. And then you can refactor that once you create a Timeline class to become this.mapEvents.entries and this.icEvents.entries where this.mapEvents and this.icEvents are instances of Timeline class.",
+      "revId": "8d0e178e392515611efd362913cb0e764856b8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8063f413_65c0d3bb",
+        "filename": "tools/system-analyzer/map-model.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-21T10:03:24Z",
+      "side": 1,
+      "message": "I just realized a bunch of private fields have prefix `_` and others have suffix `_`\n\nWe should just use `this.#entries` - that\u0027s the javascript standard way. You can do that in a follow up CL",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "8d0e178e392515611efd362913cb0e764856b8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
