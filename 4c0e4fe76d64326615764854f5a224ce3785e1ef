@@ -52,6 +52,24 @@
       "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "050887da_d02f7726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2020-07-21T18:38:22Z",
+      "side": 1,
+      "message": "\u003e And since we\u0027r asking questions: What\u0027s the difference between `OS::AllocatePageSize()` and `OS::CommitPageSize()`?\n\nMy guess is that this comes from Windows, where the allocation granularity is coarser than the protection boundary. That is, you can allocate blocks in (I think) 16kB multiples, but the pages are all 4kB and you can operate on them at this finer granularity. I can\u0027t think of another OS that works this way, but Windows does (at least on important architectures).\n\n\u003e Are there platforms where `getpagesize()` returns something different from `sysconf(_SC_PAGESIZE)`?\n\nShouldn\u0027t be, but I think getpagesize was dropped from POSIX, so you\u0027ll find some systems where 0, 1, or 2 of these are implemented.",
+      "parentUuid": "921870db_56875dee",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
