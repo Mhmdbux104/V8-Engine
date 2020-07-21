@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5d50fa1b_7066ccac",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-21T08:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14acb9c9_671fd433",
+      "revId": "3a4f46db18cda81dddb3b321f2cf2e5c7cc1a683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c25b7c3_ab8828c7",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 18
@@ -47,6 +65,24 @@
       "writtenOn": "2020-07-21T07:35:36Z",
       "side": 1,
       "message": "How do we know that it\u0027s safe to do\nGetAlignedPointerFromInternalField(kV8WrapperObjectIndex)\non any object for which this returns true?",
+      "revId": "3a4f46db18cda81dddb3b321f2cf2e5c7cc1a683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "774a786c_52631197",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 27360,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-21T08:26:09Z",
+      "side": 1,
+      "message": "Added a helper that does a check for the offset of the field. The instance type checks should be enough for the rest.",
+      "parentUuid": "7c25b7c3_ab8828c7",
       "revId": "3a4f46db18cda81dddb3b321f2cf2e5c7cc1a683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
