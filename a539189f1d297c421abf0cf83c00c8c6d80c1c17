@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3668eab8_b46945bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-21T16:12:06Z",
+      "side": 1,
+      "message": "LGTM with a couple of final comments, thanks!",
+      "revId": "a539189f1d297c421abf0cf83c00c8c6d80c1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9c870b4_58e48431",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-21T16:12:06Z",
+      "side": 1,
+      "message": "I\u0027d prefer we just use IsForCachingOnly directly instead of the duplicated functions below, maybe even better as IsForNativeContextIndependentCachingOnly to differentiate from OptimizedCodeCache. I think making it explicit, and maybe adding a comment to the call sights as to why we don\u0027t do something NCI cached code would be clearer than the extra functions.",
+      "revId": "a539189f1d297c421abf0cf83c00c8c6d80c1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c4f2a4_5c469afe",
+        "filename": "src/common/globals.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-21T16:12:06Z",
+      "side": 1,
+      "message": "I think this can live in compiler.h",
+      "revId": "a539189f1d297c421abf0cf83c00c8c6d80c1c17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
