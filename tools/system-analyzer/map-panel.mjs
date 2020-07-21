@@ -133,7 +133,7 @@ defineCustomElement('map-panel', (templateText) =>
   }
 
   showMaps(list) {
-    this.state.view.isLocked = true;
+    this.state.mapView.isLocked = true;
     this._showMaps(list);
   }
 

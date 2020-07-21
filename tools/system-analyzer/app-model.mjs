@@ -10,14 +10,31 @@ import {div, removeAllChildren, $} from './helper.mjs';
 class State {
   constructor(mapPanelId, timelinePanelId) {
     this._nofChunks = 400;
+    this.kFactor = 2;
     this._map = undefined;
     this._timeline = undefined;
     this._chunks = undefined;
-    this._view = new View(this, mapPanelId, timelinePanelId);
-    //TODO(zcankara) Depreciate the view
     this.mapPanel_ = $(mapPanelId);
-    this._navigation = new Navigation(this, this.view);
+    this.timelinePanel_ = $(timelinePanelId);
+    this._mapView = new MapView(this, mapPanelId);
+    this._navigation = new Navigation(this);
+    this.timelinePanel_.addEventListener(
+      'stateChangeMap', e => this.stateChangeMap(e));
+    this.timelinePanel_.addEventListener(
+      'showMaps', e => this.showMaps(e));
+    this.timelinePanel_.addEventListener(
+      'drawEdges', e => this.drawEdges(e));
   }
+  stateChangeMap(e){
+    this.map = e.detail;
+  }
+  showMaps(e){
+    this.mapPanel_.showMaps(e.detail.getUniqueTransitions());
+  }
+  drawEdges(e){
+    this.mapView.drawEdges(e.detail);
+  }
+
   set filteredEntries(value) {
     this._filteredEntries = value;
     if (this._filteredEntries) {
@@ -33,7 +50,11 @@ class State {
   set timeline(value) {
     this._timeline = value;
     this.updateChunks();
-    this.view.updateTimeline();
+    let canvas = this.timelinePanel.getBackgroundCanvas();
+    canvas.height = 50;
+    canvas.width = window.innerWidth;
+    let timelineChunkSizes = this.timeline.chunkSizes(canvas.width * this.kFactor)
+    this.timelinePanel.updateTimeline(this.chunks, this.timeline.startTime, this.timeline.endTime, timelineChunkSizes, this.map);
     this.mapPanel_.updateStats(this.timeline);
   }
   get chunks() {
@@ -45,13 +66,22 @@ class State {
   set nofChunks(count) {
     this._nofChunks = count;
     this.updateChunks();
-    this.view.updateTimeline();
+    let canvas = this.timelinePanel.getBackgroundCanvas();
+    canvas.height = 50;
+    canvas.width = window.innerWidth;
+    let timelineChunkSizes = this.timeline.chunkSizes(canvas.width * this.kFactor)
+    console.log("start: ", this.timeline.startTime);
+    console.log("start: ", this.timeline.endTime);
+    this.timelinePanel.updateTimeline(this.chunks, this.timeline.startTime, this.timeline.endTime, timelineChunkSizes, this.map);
   }
   get mapPanel() {
     return this.mapPanel_;
   }
-  get view() {
-    return this._view
+  get timelinePanel() {
+    return this.timelinePanel_;
+  }
+  get mapView() {
+    return this._mapView;
   }
   get navigation() {
     return this._navigation
@@ -60,10 +90,11 @@ class State {
     return this._map
   }
   set map(value) {
+    if(!value) return;
     this._map = value;
     this._navigation.updateUrl();
     this.mapPanel_.showMap(this.map);
-    this.view.redraw();
+    this.timelinePanel.redraw(this.chunks.length, this.map);
   }
   updateChunks() {
     this._chunks = this._timeline.chunks(this._nofChunks);
@@ -77,9 +108,8 @@ class State {
 }
 
 class Navigation {
-  constructor(state, view) {
+  constructor(state) {
     this.state = state;
-    this.view = view;
   }
   get map() {
     return this.state.map
@@ -152,15 +182,11 @@ class Navigation {
   }
 }
 
-class View {
-  constructor(state, mapPanelId, timelinePanelId) {
+class MapView {
+  constructor(state, mapPanelId) {
     this.mapPanel_ = $(mapPanelId);
-    this.timelinePanel_ = $(timelinePanelId);
     this.state = state;
-    setInterval(this.timelinePanel_.updateOverviewWindow(), 50);
-    this.timelinePanel_.createBackgroundCanvas();
     this.mapPanel_.transitionView = state;
-
     this.isLocked = false;
     this._filteredEntries = [];
   }
@@ -172,121 +198,6 @@ class View {
   }
   get map() {
     return this.state.map
-  }
-
-  updateTimeline() {
-    let chunksNode = this.timelinePanel_.timelineChunks;
-    removeAllChildren(chunksNode);
-    let chunks = this.chunks;
-    let max = chunks.max(each => each.size());
-    let start = this.timeline.startTime;
-    let end = this.timeline.endTime;
-    let duration = end - start;
-    const timeToPixel = chunks.length * kChunkWidth / duration;
-    let addTimestamp = (time, name) => {
-      let timeNode = div('timestamp');
-      timeNode.innerText = name;
-      timeNode.style.left = ((time - start) * timeToPixel) + 'px';
-      chunksNode.appendChild(timeNode);
-    };
-    let backgroundTodo = [];
-    for (let i = 0; i < chunks.length; i++) {
-      let chunk = chunks[i];
-      let height = (chunk.size() / max * kChunkHeight);
-      chunk.height = height;
-      if (chunk.isEmpty()) continue;
-      let node = div();
-      node.className = 'chunk';
-      node.style.left = (i * kChunkWidth) + 'px';
-      node.style.height = height + 'px';
-      node.chunk = chunk;
-      node.addEventListener('mousemove', e => this.handleChunkMouseMove(e));
-      node.addEventListener('click', e => this.handleChunkClick(e));
-      node.addEventListener('dblclick', e => this.handleChunkDoubleClick(e));
-      backgroundTodo.push([chunk, node])
-      chunksNode.appendChild(node);
-      chunk.markers.forEach(marker => addTimestamp(marker.time, marker.name));
-    }
-
-
-    this.timelinePanel_.asyncSetTimelineChunkBackground(backgroundTodo)
-
-    // Put a time marker roughly every 20 chunks.
-    let expected = duration / chunks.length * 20;
-    let interval = (10 ** Math.floor(Math.log10(expected)));
-    let correction = Math.log10(expected / interval);
-    correction = (correction < 0.33) ? 1 : (correction < 0.75) ? 2.5 : 5;
-    interval *= correction;
-
-    let time = start;
-    while (time < end) {
-      addTimestamp(time, ((time - start) / 1000) + ' ms');
-      time += interval;
-    }
-    this.drawOverview();
-    this.redraw();
-  }
-
-
-  handleChunkMouseMove(event) {
-    if (this.isLocked) return false;
-    let chunk = event.target.chunk;
-    if (!chunk) return;
-    // topmost map (at chunk.height) == map #0.
-    let relativeIndex =
-        Math.round(event.layerY / event.target.offsetHeight * chunk.size());
-    let map = chunk.at(relativeIndex);
-    this.state.map = map;
-  }
-
-  handleChunkClick(event) {
-    this.isLocked = !this.isLocked;
-  }
-
-  handleChunkDoubleClick(event) {
-    this.isLocked = true;
-    let chunk = event.target.chunk;
-    if (!chunk) return;
-    this.mapPanel_.showMaps(chunk.getUniqueTransitions());
-  }
-
-  drawOverview() {
-    const height = 50;
-    const kFactor = 2;
-    //let canvas = this.backgroundCanvas;
-    let canvas = this.timelinePanel_.backgroundCanvas;
-    canvas.height = height;
-    canvas.width = window.innerWidth;
-    let ctx = canvas.getContext('2d');
-    let chunks = this.state.timeline.chunkSizes(canvas.width * kFactor);
-    let max = chunks.max();
-
-    ctx.clearRect(0, 0, canvas.width, height);
-    ctx.fillStyle = 'white';
-    ctx.beginPath();
-    ctx.moveTo(0, height);
-    for (let i = 0; i < chunks.length; i++) {
-      ctx.lineTo(i / kFactor, height - chunks[i] / max * height);
-    }
-    ctx.lineTo(chunks.length, height);
-    ctx.strokeStyle = 'white';
-    ctx.stroke();
-    ctx.closePath();
-    ctx.fill();
-    let imageData = canvas.toDataURL('image/webp', 0.2);
-    this.timelinePanel_.timelineOverview.style.backgroundImage =
-        'url(' + imageData + ')';
-  }
-
-  redraw() {
-    let canvas = this.timelinePanel_.timelineCanvas;
-    canvas.width = (this.chunks.length + 1) * kChunkWidth;
-    canvas.height = kChunkHeight;
-    let ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, canvas.width, kChunkHeight);
-    if (!this.state.map) return;
-    //TODO(zcankara) Redraw the IC events on canvas.
-    this.drawEdges(ctx);
   }
 
   setMapStyle(map, ctx) {
