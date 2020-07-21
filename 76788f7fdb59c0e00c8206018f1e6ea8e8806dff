@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "18c282cb_c75b3f48",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-21T04:43:04Z",
+      "side": 1,
+      "message": "In index.mjs, loadICLogFile(fileData) line: 85\nthis.icPanel_.filteredEntries \u003d entries; //how I assign all entries at start\n\nthen I do filtering outside of the ic-panel. \nI can get rid of entries seems like not used anymore :D",
+      "parentUuid": "2b29981e_22e9c923",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22d3687a_d761e847",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 5
@@ -56,6 +80,24 @@
       "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2b0d3f2_2486aea8",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-21T04:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22d3687a_d761e847",
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "e1ce315a_5c82552a",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-21T04:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4ee93a3_91660457",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 8
+      },
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4e350db_6c26a48f",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 5
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "94de08a9_88f4103f",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-21T04:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e350db_6c26a48f",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 83
+      },
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86603945_8eb6621a",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 5
@@ -125,6 +215,30 @@
       "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce591c9_102fa00f",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-21T04:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86603945_8eb6621a",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 67
+      },
+      "revId": "76788f7fdb59c0e00c8206018f1e6ea8e8806dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
