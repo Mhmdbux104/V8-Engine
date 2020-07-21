@@ -16,6 +16,24 @@
       "revId": "055c785828d8e4175277a11282bc19abe68aa0ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27a212d_81548da5",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-07-21T09:10:04Z",
+      "side": 1,
+      "message": "Done on https://crrev.com/c/2308335/2",
+      "parentUuid": "8c277776_f12da68c",
+      "revId": "055c785828d8e4175277a11282bc19abe68aa0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
