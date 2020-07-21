@@ -22,8 +22,9 @@ function formatSeconds(millis) {
   return (millis * kMillis2Seconds).toFixed(2) + 's';
 }
 
-function defineCustomElement(name, generator) {
+function defineCustomElement(name, generator, directory = undefined) {
   let htmlTemplatePath = name + '-template.html';
+  if(directory) htmlTemplatePath = directory + htmlTemplatePath;
   fetch(htmlTemplatePath)
       .then(stream => stream.text())
       .then(
