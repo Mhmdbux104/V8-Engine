@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed5ad11c_568b5433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-21T15:06:51Z",
+      "side": 1,
+      "message": "Manos: PTAL.\n\nClemens: for formal +1, and to double-check that the graph builder changes look okay.",
+      "revId": "cf45a7381ef83d6df7d9c7bcfd03db54d528cf9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
