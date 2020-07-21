@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "3f43b861_d5077064",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:31:13Z",
+      "side": 1,
+      "message": "Right, they have default handler properties that you inherited from HTMLElement: see https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement\n\nThere is -onloadend and -onloadstart which we could abuse",
+      "parentUuid": "d7137ef1_d616f3fd",
+      "revId": "1df2eaa8b3d503d4d91a053dc8416dfa550b62f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0a68988_7c9c4338",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 4
