@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef9aaa4d_eb34ce68",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:19:49Z",
+      "side": 1,
+      "message": "this should not be here.\nPlease move to timeline panel.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "39675a3164990e179b8c69fbbd1c5a06f2ecbe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f23d2b_49be7635",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:19:49Z",
+      "side": 1,
+      "message": "Let\u0027s update the event names and event handler names to match what we\u0027ve discussed.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 3
+      },
+      "revId": "39675a3164990e179b8c69fbbd1c5a06f2ecbe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664bf052_dc280826",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:19:49Z",
+      "side": 1,
+      "message": "see below, don\u0027t just duplicate code if you don\u0027t have to.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 128
+      },
+      "revId": "39675a3164990e179b8c69fbbd1c5a06f2ecbe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c305527_3c6f1724",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:19:49Z",
+      "side": 1,
+      "message": "Please remove debugging code.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "39675a3164990e179b8c69fbbd1c5a06f2ecbe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0caec80_25f41451",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:19:49Z",
+      "side": 1,
+      "message": "This seems like a nice piece of code for a separate helper method that should be in the timelinePanel itself.\n\nStore the chunks in the timeline panel.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 129
+      },
+      "revId": "39675a3164990e179b8c69fbbd1c5a06f2ecbe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "685b8d8e_ef11874b",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:19:49Z",
+      "side": 1,
+      "message": "avoid defensive code, just crash properly and fix in the call sites.",
+      "revId": "39675a3164990e179b8c69fbbd1c5a06f2ecbe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3bd4cc8_52a073e8",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:19:49Z",
+      "side": 1,
+      "message": "this should stay redraw(). Try to communicate as little as possible between the components with the least number of data possible.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 60
+      },
+      "revId": "39675a3164990e179b8c69fbbd1c5a06f2ecbe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3734ed9_110ac5be",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:19:49Z",
+      "side": 1,
+      "message": "Just return, this will crash at any call site.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 83
+      },
+      "revId": "39675a3164990e179b8c69fbbd1c5a06f2ecbe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77742f14_e5ff9a04",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-21T08:19:49Z",
+      "side": 1,
+      "message": "respect 80 char line width for code",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 89
+      },
+      "revId": "39675a3164990e179b8c69fbbd1c5a06f2ecbe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
