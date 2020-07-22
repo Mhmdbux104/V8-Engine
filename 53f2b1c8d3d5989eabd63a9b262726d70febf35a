@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "19191043_4eeba817",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-22T08:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d1db706_ce84c2ba",
+      "range": {
+        "startLine": 120,
+        "startChar": 62,
+        "endLine": 120,
+        "endChar": 71
+      },
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a73df51e_09279376",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 10
@@ -53,6 +77,24 @@
       "writtenOn": "2020-07-22T08:15:33Z",
       "side": 1,
       "message": "These are not used anywhere?",
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13f0a0f4_39509406",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-22T08:50:59Z",
+      "side": 1,
+      "message": "this.#mapEntries\nthis.#icEntries\nlooks for them... saw in the blog post link they also defined outside constructor. \n\nAny suggestions? Will have a clean up CL anyways",
+      "parentUuid": "a73df51e_09279376",
       "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "9752ef01_c577bd21",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-22T08:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a92530d_60e4a1f0",
+      "range": {
+        "startLine": 40,
+        "startChar": 31,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee45c0b2_19675d63",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 10
@@ -93,6 +159,30 @@
       "writtenOn": "2020-07-22T08:21:59Z",
       "side": 1,
       "message": "Let\u0027s do this in a separate CL",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00f92d74_0fdae255",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-22T08:50:59Z",
+      "side": 1,
+      "message": "The previous way of handling entries by having entries variable in App constructor was much worse. Can I refine this class in another CL rather than reverting to previous commit 😊",
+      "parentUuid": "ee45c0b2_19675d63",
       "range": {
         "startLine": 136,
         "startChar": 1,
