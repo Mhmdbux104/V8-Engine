@@ -6,6 +6,7 @@
 
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/heap/local-heap.h"
 
 namespace v8 {
 namespace internal {
@@ -17,6 +18,10 @@ void TickCounter::DoTick() {
   constexpr size_t kMaxTicks = 100000000;
   USE(kMaxTicks);
   DCHECK_LT(ticks_, kMaxTicks);
+
+  // Enter a safepoint in this thread if we were requested to do so.
+  LocalHeap* local_heap = LocalHeap::Current();
+  if (local_heap) local_heap->Safepoint();
 }
 
 }  // namespace internal
