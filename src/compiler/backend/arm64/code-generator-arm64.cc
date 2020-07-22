@@ -2977,7 +2977,7 @@ void CodeGenerator::AssembleConstructFrame() {
         if (call_descriptor->PushArgumentCount()) {
           __ Claim(required_slots + 1);  // Claim extra slot for argc.
           __ Str(kJavaScriptCallArgCountRegister,
-                 MemOperand(fp, OptimizedBuiltinFrameConstants::kArgCOffset));
+                 MemOperand(fp, StandardFrameConstants::kArgCOffset));
         } else {
           __ Claim(required_slots);
         }
