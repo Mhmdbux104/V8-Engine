@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "e05590fe_fa40e379",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T22:19:18Z",
+      "side": 1,
+      "message": "No, removed.",
+      "parentUuid": "08116d3b_d2212c0d",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b76ca846_345a31c8",
         "filename": "include/v8-cppgc.h",
         "patchSetId": 9
@@ -112,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "5a49673d_2e68c947",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T22:19:18Z",
+      "side": 1,
+      "message": "Done: Address* indeed fits a little better.\n\nThere\u0027s still casts there because we actually have a double indirection which is resolved through Utils::OpenHandle().\n\n(Local\u003c\u003e, Persistent\u003c\u003e, and so on all use T* because they are templatized.)",
+      "parentUuid": "b73c8bb2_6e40d323",
+      "range": {
+        "startLine": 1013,
+        "startChar": 34,
+        "endLine": 1013,
+        "endChar": 50
+      },
+      "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a808599e_f872b79e",
         "filename": "test/unittests/heap/js-member-unittest.cc",
         "patchSetId": 9
@@ -132,6 +180,30 @@
       "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e41af989_954e369a",
+        "filename": "test/unittests/heap/js-member-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T22:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a808599e_f872b79e",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
