@@ -16,6 +16,40 @@
       "revId": "90b7aecca4af4e7f4fbde949f03907f2512da961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07ffe202_c5b68715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-22T10:55:02Z",
+      "side": 1,
+      "message": "Thanks Santiago! one quick question in the comments.",
+      "revId": "90b7aecca4af4e7f4fbde949f03907f2512da961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67f6aab9_844bf300",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-22T10:55:02Z",
+      "side": 1,
+      "message": "IIUC, TIndex could be Smi or IntPtr right? Can\u0027t we use TNode\u003cBInt\u003e for that instead of using template? Also in the other changes below.",
+      "revId": "90b7aecca4af4e7f4fbde949f03907f2512da961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
