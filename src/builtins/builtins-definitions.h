@@ -216,6 +216,7 @@ namespace internal {
   TFH(LoadIC_StringLength, LoadWithVector)                                     \
   TFH(LoadIC_StringWrapperLength, LoadWithVector)                              \
   TFH(LoadIC_NoFeedback, LoadNoFeedback)                                       \
+  TFH(LoadWithReceiverIC, LoadWithVector)                                      \
   TFH(StoreGlobalIC_Slow, StoreWithVector)                                     \
   TFH(StoreIC_NoFeedback, Store)                                               \
   TFH(KeyedLoadIC_SloppyArguments, LoadWithVector)                             \
