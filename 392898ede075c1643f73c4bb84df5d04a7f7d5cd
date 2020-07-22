@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "b73c8bb2_6e40d323",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-22T21:32:03Z",
+      "side": 1,
+      "message": "Seems like having i::Address* would also make it consistent with Handle types and imply that val_ is not tagge, i.e. can be dereferenced in C++ way.",
+      "parentUuid": "cc9edc0b_b10baac6",
+      "range": {
+        "startLine": 1013,
+        "startChar": 34,
+        "endLine": 1013,
+        "endChar": 50
+      },
+      "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a808599e_f872b79e",
         "filename": "test/unittests/heap/js-member-unittest.cc",
         "patchSetId": 9
