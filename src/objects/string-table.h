@@ -89,6 +89,7 @@ class V8_EXPORT_PRIVATE StringTable
   static void EnsureCapacityForDeserialization(Isolate* isolate, int expected);
 
   DECL_CAST(StringTable)
+  DECL_PRINTER(StringTable)
 
   static const int kMaxEmptyFactor = 4;
   static const int kMinCapacity = 2048;

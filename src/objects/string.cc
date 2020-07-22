@@ -99,6 +99,12 @@ void String::MakeThin(Isolate* isolate, String internalized) {
 
   if (this->IsExternalString()) {
     if (internalized.IsExternalOneByteString()) {
+      if (!this->IsExternalOneByteString()) {
+        internalized.Print();
+        this->Print();
+        isolate->heap()->string_table().Print();
+        CHECK(this->IsExternalOneByteString());
+      }
       MigrateExternalStringResource<ExternalOneByteString>(isolate, *this,
                                                            internalized);
     } else if (internalized.IsExternalTwoByteString()) {
