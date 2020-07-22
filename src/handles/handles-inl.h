@@ -30,14 +30,16 @@ HandleBase::HandleBase(Address object, LocalHeap* local_heap)
 
 template <typename T>
 Handle<T> Handle<T>::New(T object, Isolate* isolate) {
-  return Handle(HandleScope::CreateHandle(isolate, object.ptr()));
+  return Handle(object.ptr());
 }
 
 template <typename T>
 template <typename S>
 const Handle<T> Handle<T>::cast(Handle<S> that) {
   T::cast(*FullObjectSlot(that.location()));
-  return Handle<T>(that.location_);
+  // This will invoke the Address* constructor and implicity deref one too many.
+  // So we convert it to an Address.
+  return Handle<T>(that.address());
 }
 
 template <typename T>
@@ -159,6 +161,7 @@ Handle<T> HandleScope::CloseAndEscape(Handle<T> handle_value) {
   return result;
 }
 
+#ifndef V8_CONSERVATIVE_STACK_SCANNING
 Address* HandleScope::CreateHandle(Isolate* isolate, Address value) {
   DCHECK(AllowHandleAllocation::IsAllowed());
   HandleScopeData* data = isolate->handle_scope_data();
@@ -182,6 +185,18 @@ Address* HandleScope::GetHandle(Isolate* isolate, Address value) {
   CanonicalHandleScope* canonical = data->canonical_scope;
   return canonical ? canonical->Lookup(value) : CreateHandle(isolate, value);
 }
+
+#elif V8_CONSERVATIVE_STACK_SCANNING // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+
+Address* HandleScope::CreateHandle(Isolate* isolate, Address value) {
+  DCHECK(AllowHandleAllocation::IsAllowed());
+  return bit_cast<Address*>(value);
+}
+
+Address* HandleScope::GetHandle(Isolate* isolate, Address value) {
+  return CreateHandle(isolate, value);
+}
+#endif
 
 #ifdef DEBUG
 inline SealHandleScope::SealHandleScope(Isolate* isolate) : isolate_(isolate) {

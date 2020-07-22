@@ -155,6 +155,7 @@ class ConsoleCallArguments;
 
 // --- Handles ---
 
+constexpr uintptr_t kTaggedNullAddress = 1;
 /**
  * An object reference managed by the v8 garbage collector.
  *
@@ -189,7 +190,7 @@ class ConsoleCallArguments;
 template <class T>
 class Local {
  public:
-  V8_INLINE Local() : val_(nullptr) {}
+  V8_INLINE Local() : val_(reinterpret_cast<T*>(kTaggedNullAddress)) {}
   template <class S>
   V8_INLINE Local(Local<S> that)
       : val_(reinterpret_cast<T*>(*that)) {
@@ -204,12 +205,12 @@ class Local {
   /**
    * Returns true if the handle is empty.
    */
-  V8_INLINE bool IsEmpty() const { return val_ == nullptr; }
+  V8_INLINE bool IsEmpty() const { return val_ == reinterpret_cast<T*>(kTaggedNullAddress); }
 
   /**
    * Sets the handle to be empty. IsEmpty() will then return true.
    */
-  V8_INLINE void Clear() { val_ = nullptr; }
+  V8_INLINE void Clear() { val_ = reinterpret_cast<T*>(kTaggedNullAddress); }
 
   V8_INLINE T* operator->() const { return val_; }
 
@@ -229,8 +230,8 @@ class Local {
   V8_INLINE bool operator==(const Local<S>& that) const {
     internal::Address* a = reinterpret_cast<internal::Address*>(this->val_);
     internal::Address* b = reinterpret_cast<internal::Address*>(that.val_);
-    if (a == nullptr) return b == nullptr;
-    if (b == nullptr) return false;
+    if (a == reinterpret_cast<internal::Address*>(kTaggedNullAddress)) return b == reinterpret_cast<internal::Address*>(kTaggedNullAddress);
+    if (b == reinterpret_cast<internal::Address*>(kTaggedNullAddress)) return false;
     return *a == *b;
   }
 
@@ -238,8 +239,8 @@ class Local {
       const PersistentBase<S>& that) const {
     internal::Address* a = reinterpret_cast<internal::Address*>(this->val_);
     internal::Address* b = reinterpret_cast<internal::Address*>(that.val_);
-    if (a == nullptr) return b == nullptr;
-    if (b == nullptr) return false;
+    if (a == reinterpret_cast<internal::Address*>(kTaggedNullAddress)) return b == reinterpret_cast<internal::Address*>(kTaggedNullAddress);
+    if (b == reinterpret_cast<internal::Address*>(kTaggedNullAddress)) return false;
     return *a == *b;
   }
 
@@ -360,14 +361,14 @@ using Handle = Local<T>;
 template <class T>
 class MaybeLocal {
  public:
-  V8_INLINE MaybeLocal() : val_(nullptr) {}
+  V8_INLINE MaybeLocal() : val_(reinterpret_cast<T*>(kTaggedNullAddress)) {}
   template <class S>
   V8_INLINE MaybeLocal(Local<S> that)
       : val_(reinterpret_cast<T*>(*that)) {
     static_assert(std::is_base_of<T, S>::value, "type check");
   }
 
-  V8_INLINE bool IsEmpty() const { return val_ == nullptr; }
+  V8_INLINE bool IsEmpty() const { return val_ == reinterpret_cast<T*>(kTaggedNullAddress); }
 
   /**
    * Converts this MaybeLocal<> to a Local<>. If this MaybeLocal<> is empty,
@@ -375,7 +376,7 @@ class MaybeLocal {
    */
   template <class S>
   V8_WARN_UNUSED_RESULT V8_INLINE bool ToLocal(Local<S>* out) const {
-    out->val_ = IsEmpty() ? nullptr : this->val_;
+    out->val_ = IsEmpty() ? reinterpret_cast<T*>(kTaggedNullAddress) : this->val_;
     return !IsEmpty();
   }
 
@@ -10694,7 +10695,7 @@ Local<T> Local<T>::New(Isolate* isolate, Local<T> that) {
 
 template <class T>
 Local<T> Local<T>::New(Isolate* isolate, const PersistentBase<T>& that) {
-  return New(isolate, that.val_);
+  return New(isolate, reinterpret_cast<T*>(*reinterpret_cast<internal::Address*>(that.val_)));
 }
 
 template <class T>
@@ -10704,11 +10705,11 @@ Local<T> Local<T>::New(Isolate* isolate, const TracedReferenceBase<T>& that) {
 
 template <class T>
 Local<T> Local<T>::New(Isolate* isolate, T* that) {
-  if (that == nullptr) return Local<T>();
+  if (that == reinterpret_cast<T*>(kTaggedNullAddress)) return Local<T>();
   T* that_ptr = that;
-  internal::Address* p = reinterpret_cast<internal::Address*>(that_ptr);
+  internal::Address p = reinterpret_cast<internal::Address>(that_ptr);
   return Local<T>(reinterpret_cast<T*>(HandleScope::CreateHandle(
-      reinterpret_cast<internal::Isolate*>(isolate), *p)));
+      reinterpret_cast<internal::Isolate*>(isolate), p)));
 }
 
 
@@ -10730,7 +10731,7 @@ Local<T> Eternal<T>::Get(Isolate* isolate) const {
 
 template <class T>
 Local<T> MaybeLocal<T>::ToLocalChecked() {
-  if (V8_UNLIKELY(val_ == nullptr)) V8::ToLocalEmpty();
+  if (V8_UNLIKELY(val_ == reinterpret_cast<T*>(kTaggedNullAddress))) V8::ToLocalEmpty();
   return Local<T>(val_);
 }
 
@@ -10748,7 +10749,7 @@ void* WeakCallbackInfo<T>::GetInternalField(int index) const {
 
 template <class T>
 T* PersistentBase<T>::New(Isolate* isolate, T* that) {
-  if (that == nullptr) return nullptr;
+  if (that == reinterpret_cast<T*>(kTaggedNullAddress)) return nullptr;
   internal::Address* p = reinterpret_cast<internal::Address*>(that);
   return reinterpret_cast<T*>(
       V8::GlobalizeReference(reinterpret_cast<internal::Isolate*>(isolate),
@@ -10801,7 +10802,7 @@ void PersistentBase<T>::Reset(Isolate* isolate,
   static_assert(std::is_base_of<T, S>::value, "type check");
   Reset();
   if (other.IsEmpty()) return;
-  this->val_ = New(isolate, other.val_);
+  this->val_ = New(isolate, reinterpret_cast<T*>(*reinterpret_cast<internal::Address*>(other.val_)));
 }
 
 
@@ -11859,13 +11860,13 @@ Local<Value> PropertyCallbackInfo<T>::Data() const {
 
 template<typename T>
 Local<Object> PropertyCallbackInfo<T>::This() const {
-  return Local<Object>(reinterpret_cast<Object*>(&args_[kThisIndex]));
+  return Local<Object>(reinterpret_cast<Object*>(args_[kThisIndex]));
 }
 
 
 template<typename T>
 Local<Object> PropertyCallbackInfo<T>::Holder() const {
-  return Local<Object>(reinterpret_cast<Object*>(&args_[kHolderIndex]));
+  return Local<Object>(reinterpret_cast<Object*>(args_[kHolderIndex]));
 }
 
 

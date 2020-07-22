@@ -115,13 +115,12 @@ MAKE_TO_LOCAL(ScriptOrModuleToLocal, Script, ScriptOrModule)
 #define MAKE_OPEN_HANDLE(From, To)                                    \
   v8::internal::Handle<v8::internal::To> Utils::OpenHandle(           \
       const v8::From* that, bool allow_empty_handle) {                \
-    DCHECK(allow_empty_handle || that != nullptr);                    \
     DCHECK(that == nullptr ||                                         \
            v8::internal::Object(                                      \
-               *reinterpret_cast<const v8::internal::Address*>(that)) \
+               reinterpret_cast<const v8::internal::Address>(that)) \
                .Is##To());                                            \
     return v8::internal::Handle<v8::internal::To>(                    \
-        reinterpret_cast<v8::internal::Address*>(                     \
+        reinterpret_cast<v8::internal::Address>(                     \
             const_cast<v8::From*>(that)));                            \
   }
 
