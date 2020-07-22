@@ -57,6 +57,10 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
                       Permission access) override;
 
   // Allocates pages at given address, returns true on success.
+  bool AllocatePagesAtAndDetach(void* address, size_t size,
+                                Permission access) override;
+
+  // Allocates pages at given address, returns true on success.
   bool AllocatePagesAt(Address address, size_t size, Permission access);
 
   bool FreePages(void* address, size_t size) override;
