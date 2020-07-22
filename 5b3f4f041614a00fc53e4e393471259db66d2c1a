@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "3d75fb30_3dcd1865",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-22T15:06:45Z",
+      "side": 1,
+      "message": "So the caller of RemapTo first calls ReserveForSharedMemoryMapping. I guess that makes sense and keeps it explicit.",
+      "parentUuid": "296a35db_7ed3335f",
+      "range": {
+        "startLine": 416,
+        "startChar": 8,
+        "endLine": 416,
+        "endChar": 39
+      },
+      "revId": "5b3f4f041614a00fc53e4e393471259db66d2c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ce3fd7c_1c776bd3",
         "filename": "include/v8-platform.h",
         "patchSetId": 6
@@ -62,6 +86,30 @@
       "revId": "5b3f4f041614a00fc53e4e393471259db66d2c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a75778d8_acc77468",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-22T15:06:45Z",
+      "side": 1,
+      "message": "We could still always reserve the range by going via the PageAllocator as that on Linux anyway will stop further reservations there.\n\nWith the BoundedPageAllocator I guess that\u0027s already happened.\n\nAlso I suppose if we\u0027re just reserving memory then access is unnecessary and if it does reserve memory then it should be kNoAccess.",
+      "parentUuid": "5ce3fd7c_1c776bd3",
+      "range": {
+        "startLine": 430,
+        "startChar": 15,
+        "endLine": 430,
+        "endChar": 39
+      },
+      "revId": "5b3f4f041614a00fc53e4e393471259db66d2c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
