@@ -110,6 +110,30 @@
       "revId": "5b3f4f041614a00fc53e4e393471259db66d2c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e49c9cd6_70577490",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-22T15:26:27Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "a75778d8_acc77468",
+      "range": {
+        "startLine": 430,
+        "startChar": 15,
+        "endLine": 430,
+        "endChar": 39
+      },
+      "revId": "5b3f4f041614a00fc53e4e393471259db66d2c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
