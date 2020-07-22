@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6a4a68d_27f02980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T08:15:33Z",
+      "side": 1,
+      "message": "Looks much better, thanks!",
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d1db706_ce84c2ba",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T08:15:33Z",
+      "side": 1,
+      "message": "The entry is stored on the `tr` element in line 118, doesn\u0027t that mean you can look it up in the handleMapClick directly using event.target.entry?",
+      "range": {
+        "startLine": 120,
+        "startChar": 62,
+        "endLine": 120,
+        "endChar": 71
+      },
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a73df51e_09279376",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T08:15:33Z",
+      "side": 1,
+      "message": "These are not used anywhere?",
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a92530d_60e4a1f0",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T08:15:33Z",
+      "side": 1,
+      "message": "What is `this.timeline`? I can\u0027t find this defined anywhere",
+      "range": {
+        "startLine": 40,
+        "startChar": 31,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
