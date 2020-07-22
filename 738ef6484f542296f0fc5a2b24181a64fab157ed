@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9e055af5_9d77f70c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T11:52:04Z",
+      "side": 1,
+      "message": "Are you suggesting using a different sentinel? If so what would you prefer?",
+      "parentUuid": "34353c35_c6184aa7",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "669e2cb4_889dbd60",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 8
@@ -50,6 +68,24 @@
       "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5622cd1c_3114077a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T11:52:04Z",
+      "side": 1,
+      "message": "Added a TODO to update this based on performance measurements. Would like to land this for now",
+      "parentUuid": "669e2cb4_889dbd60",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "6f610d22_ebb633cc",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T11:52:04Z",
+      "side": 1,
+      "message": "I think having a check in the compiler makes sense. I don\u0027t I can add it now, I\u0027ll add that once your CL lands.",
+      "parentUuid": "50eba315_73ef5556",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "147b1d3e_01015663",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 8
@@ -84,6 +138,24 @@
       "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0823e6_389f54f0",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T11:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "147b1d3e_01015663",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "4cecf792_02fea31c",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T11:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "944becbe_e5a202b2",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38540210_f8577524",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 8
@@ -118,6 +208,24 @@
       "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ed7e85_163c4ca5",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T11:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38540210_f8577524",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
