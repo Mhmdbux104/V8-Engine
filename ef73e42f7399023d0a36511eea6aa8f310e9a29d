@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e430a60f_11bdeba4",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-22T15:43:35Z",
+      "side": 1,
+      "message": "That\u0027s currently accessible from r-m-a but not c-a. C-a includes a comment saying, \"Do not include anything from src/compiler here!\". Should I disregard that advice and add this new include file anyway?",
+      "parentUuid": "74c56fd2_1d6f443d",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4020406f_64fb1903",
         "filename": "src/compiler/raw-machine-assembler.h",
         "patchSetId": 1
