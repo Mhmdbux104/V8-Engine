@@ -11,17 +11,41 @@ import './map-panel.mjs';
 import './log-file-reader.mjs';
 
 class App {
+  #mapEntries;
+  #icEntries;
   constructor(mapPanelId, timelinePanelId, icPanelId) {
     this.mapPanelId_ =  mapPanelId;
     this.timelinePanelId_ =  timelinePanelId;
     this.icPanelId_ =  icPanelId;
     this.icPanel_ = this.$(icPanelId);
     document.addEventListener('keydown', e => this.handleKeyDown(e));
+    this.icPanel_.addEventListener(
+      'ictimefilter', e => this.handleICTimeFilter(e));
+    this.icPanel_.addEventListener(
+      'mapclick', e => this.handleMapClick(e));
+    this.icPanel_.addEventListener(
+      'filepositionclick', e => this.handleFilePositionClick(e));
   }
+
+  handleMapClick(event) {
+     //TODO(zcankara) Direct the event based on the key and value
+     console.log("map: ", event.detail);
+  }
+  handleFilePositionClick(event) {
+    //TODO(zcankara) Direct the event based on the key and value
+    console.log("filePosition: ", event.detail);
+  }
+
+  handleICTimeFilter(event) {
+    let filteredEntries =  this.timeline.icEntries.filter(e => e.time >= event.detail.startTime && e.time <= event.detail.endTime);
+    console.log("filtered entries: ", filteredEntries);
+    this.icPanel_.filteredEntries = filteredEntries;
+  }
+
 
   $(id) { return document.querySelector(id); }
 
-    handleKeyDown(event) {
+  handleKeyDown(event) {
     let nav = document.state.navigation;
     switch(event.key) {
       case "ArrowUp":
@@ -68,7 +92,8 @@ class App {
       let icProcessor = new CustomIcProcessor();
       icProcessor.processString(fileData.chunk);
       let entries = icProcessor.entries;
-      this.icPanel_.entries = entries;
+      this.#icEntries = new Timeline(entries);
+      this.icPanel_.filteredEntries = entries;
       this.icPanel_.count.innerHTML = entries.length;
     }
     reader.readAsText(fileData.file);
@@ -83,7 +108,8 @@ class App {
     let fileData = e.detail;
     document.state = new State(this.mapPanelId_, this.timelinePanelId_);
     try {
-      document.state.timeline = this.handleLoadTextMapProcessor(fileData.chunk);
+      this.#mapEntries = new Timeline(this.handleLoadTextMapProcessor(fileData.chunk));
+      document.state.timeline = this.#mapEntries.entries;
     } catch (error) {
       console.log(error);
     }
@@ -104,6 +130,20 @@ class App {
     if(!e.detail) return;
     // Set selected IC events on the View
     document.state.filteredEntries = e.detail;
+  }
+}
+
+//TODO(zcankara) Improve the dummy class
+class Timeline {
+  #entries;
+  constructor(entries) {
+    this.#entries = entries;
+  }
+  get entries(){
+    return this.#entries;
+  }
+  set entries(value){
+    this.#entries = value;
   }
 }
 
