@@ -34,6 +34,24 @@
       "revId": "183f480d4260ecb67489ac06f2e45fecdef437fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f5bf843_635ec082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-07-22T12:52:15Z",
+      "side": 1,
+      "message": "How would that look like in practice here? It’s easy to add overloads for both `v8::Value` and `v8::Data`, but those would conflict because the compiler wouldn’t know which one to pick.\n\nAnd adding the method under a different name is possible of course, but that kind of defeats the purpose?\n\nI feel like it might be easier to temporarily disable this feature in v8/node?",
+      "parentUuid": "df181769_df5c1da3",
+      "revId": "183f480d4260ecb67489ac06f2e45fecdef437fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
