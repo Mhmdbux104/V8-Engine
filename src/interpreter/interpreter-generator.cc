@@ -551,6 +551,21 @@ IGNITION_HANDLER(LdaNamedPropertyNoFeedback, InterpreterAssembler) {
   Dispatch();
 }
 
+IGNITION_HANDLER(LdaNamedSuperProperty, InterpreterAssembler) {
+  TNode<Object> receiver = LoadRegisterAtOperandIndex(0);
+  TNode<Object> home_object = LoadRegisterAtOperandIndex(1);
+  TNode<Object> name = LoadConstantPoolEntryAtOperandIndex(2);
+  TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(3);
+  TNode<HeapObject> feedback_vector = LoadFeedbackVector();
+  TNode<Context> context = GetContext();
+
+  TVARIABLE(Object, var_result);
+  var_result = CallBuiltin(Builtins::kLoadWithReceiverIC, context, receiver, home_object, name, slot,
+                           feedback_vector);
+  SetAccumulator(var_result.value());
+  Dispatch();
+}
+
 // KeyedLoadIC <object> <slot>
 //
 // Calls the KeyedLoadIC at FeedBackVector slot <slot> for <object> and the key

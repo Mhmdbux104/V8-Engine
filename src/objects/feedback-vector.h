@@ -42,6 +42,7 @@ enum class FeedbackSlotKind {
   kLoadProperty,
   kLoadGlobalNotInsideTypeof,
   kLoadGlobalInsideTypeof,
+  kLoadSuperProperty,
   kLoadKeyed,
   kHasKeyed,
   kStoreGlobalStrict,
@@ -371,6 +372,10 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
 
   FeedbackSlot AddLoadICSlot() {
     return AddSlot(FeedbackSlotKind::kLoadProperty);
+  }
+
+  FeedbackSlot AddLoadSuperPropertyICSlot() {
+    return AddSlot(FeedbackSlotKind::kLoadSuperProperty);
   }
 
   FeedbackSlot AddLoadGlobalICSlot(TypeofMode typeof_mode) {

@@ -830,6 +830,13 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedProperty(
   return *this;
 }
 
+BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedSuperProperty(
+    Register object, Register home_object, const AstRawString* name, int feedback_slot) {
+   size_t name_index = GetConstantPoolEntry(name);
+   OutputLdaNamedSuperProperty(object, home_object, name_index, feedback_slot);
+   return *this;
+}
+
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedPropertyNoFeedback(
     Register object, const AstRawString* name) {
   size_t name_index = GetConstantPoolEntry(name);
