@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "385d58df_12cd4a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-22T20:41:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "61f4dfd57df523b86c63648408a267f73c7e3bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4b0558b_030f87c7",
         "filename": "include/cppgc/default-platform.h",
         "patchSetId": 5
