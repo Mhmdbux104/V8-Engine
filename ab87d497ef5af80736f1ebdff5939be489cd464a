@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad4e5ff3_41753329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T08:33:22Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "ab87d497ef5af80736f1ebdff5939be489cd464a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f8ebc2b_349437aa",
+        "filename": "samples/cppgc/platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T08:33:22Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 203,
+        "startChar": 10,
+        "endLine": 203,
+        "endChar": 21
+      },
+      "revId": "ab87d497ef5af80736f1ebdff5939be489cd464a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1358c382_1505a7e2",
+        "filename": "samples/cppgc/platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T08:33:22Z",
+      "side": 1,
+      "message": "cppgc (create alias if needed)",
+      "range": {
+        "startLine": 203,
+        "startChar": 31,
+        "endLine": 203,
+        "endChar": 33
+      },
+      "revId": "ab87d497ef5af80736f1ebdff5939be489cd464a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
