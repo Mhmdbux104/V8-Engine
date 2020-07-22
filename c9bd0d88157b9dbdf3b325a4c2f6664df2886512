@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "284c02f9_4fcb6085",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T14:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081d6954_dc3144f5",
+      "revId": "c9bd0d88157b9dbdf3b325a4c2f6664df2886512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e27aa366_fbbd539a",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 3
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "45483bf2_0df3ff7a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T14:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27aa366_fbbd539a",
+      "revId": "c9bd0d88157b9dbdf3b325a4c2f6664df2886512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7be2ad1_97482f56",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 3
@@ -67,6 +103,24 @@
       "revId": "c9bd0d88157b9dbdf3b325a4c2f6664df2886512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "674be870_63d5ad63",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T14:07:58Z",
+      "side": 1,
+      "message": "Hmm, agreed. I guess bailout just generally means \"don\u0027t throw away code yet\" and there are two kinds of bailouts. I don\u0027t have a better suggestion either.",
+      "parentUuid": "b7be2ad1_97482f56",
+      "revId": "c9bd0d88157b9dbdf3b325a4c2f6664df2886512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
