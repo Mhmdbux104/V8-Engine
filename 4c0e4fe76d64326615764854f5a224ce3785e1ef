@@ -108,6 +108,23 @@
     },
     {
       "key": {
+        "uuid": "643ada4f_ef134628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T08:09:13Z",
+      "side": 1,
+      "message": "lgtm as fix but I\u0027d like to ensure that we don\u0027t make our mess here worse :) \n\nJakob: Do we have better patterns for cross-building snapshot. Looking through the platform I see that we mostly do not care but have the occasional #ifdef that may be relevant for cross-building snapshots.\n\nE.g., would it make sense to have another compile-time guard for cross-builds for snapshots, to indicate that behavior. Something along the lines of\n  size_t AllocatePageSize() {\n  #ifdef CROSS_SNAPSHOT\n    return AllocatePageSizeForSnapshot();\n  #else  // !CROSS_SNAPSHOT\n    return sysconf(_SC_PAGESIZE);\n  #endif // !CROSS_SNAPSHOT\n  }\n\n  size_t AllocatePagesizeForSnapshot() {\n  #ifdef TARGET_OS_MACOS\n    return ...;\n  #else\n  #error \"Unsupported arch for cross-building\"\n  #endif\n  }",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3df3601d_790ae6b1",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
