@@ -151,6 +151,8 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {  // NOLINT
       NativeContext::cast(*this).NativeContextPrint(os);
       break;
     case HASH_TABLE_TYPE:
+      ObjectHashTable::cast(*this).ObjectHashTablePrint(os);
+      break;
     case ORDERED_HASH_MAP_TYPE:
     case ORDERED_HASH_SET_TYPE:
     case ORDERED_NAME_DICTIONARY_TYPE:
@@ -160,7 +162,7 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {  // NOLINT
       FixedArray::cast(*this).FixedArrayPrint(os);
       break;
     case STRING_TABLE_TYPE:
-      ObjectHashTable::cast(*this).ObjectHashTablePrint(os);
+      StringTable::cast(*this).StringTablePrint(os);
       break;
     case NUMBER_DICTIONARY_TYPE:
       NumberDictionary::cast(*this).NumberDictionaryPrint(os);
@@ -737,9 +739,16 @@ void PrintHashTableWithHeader(std::ostream& os, T table, const char* type) {
 
   os << "\n - elements: {";
   for (InternalIndex i : table.IterateEntries()) {
-    os << '\n'
-       << std::setw(12) << i.as_int() << ": " << Brief(table.KeyAt(i)) << " -> "
-       << Brief(table.ValueAt(i));
+    os << '\n' << std::setw(12) << i.as_int() << ": " << Brief(table.KeyAt(i));
+    if (T::kEntrySize > 1) {
+      os << " -> ";
+      for (int j = 1; j < T::kEntrySize; ++j) {
+        if (j > 1) {
+          os << ", ";
+        }
+        table.get(T::EntryToIndex(i) + j);
+      }
+    }
   }
   os << "\n }\n";
 }
@@ -820,6 +829,10 @@ void NumberDictionary::NumberDictionaryPrint(std::ostream& os) {
 
 void EphemeronHashTable::EphemeronHashTablePrint(std::ostream& os) {
   PrintHashTableWithHeader(os, *this, "EphemeronHashTable");
+}
+
+void StringTable::StringTablePrint(std::ostream& os) {
+  PrintHashTableWithHeader(os, *this, "StringTable");
 }
 
 void ObjectBoilerplateDescription::ObjectBoilerplateDescriptionPrint(
