@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1291c71c_056bbb60",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4192,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-22T08:23:44Z",
+      "side": 0,
+      "message": "Moved methods to .h since they are templates needed in src/ic/accessor-assembler.cc",
+      "range": {
+        "startLine": 4192,
+        "startChar": 0,
+        "endLine": 4192,
+        "endChar": 0
+      },
+      "revId": "a35dde0814b715691eadd0a22ded0f5a0aa96cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
