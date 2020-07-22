@@ -16,6 +16,23 @@
       "revId": "c811a54ee19b6aa17df0cc7f08045db1476b4e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3693a983_eda50368",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-22T09:10:38Z",
+      "side": 1,
+      "message": "Sorry, just only saw this now: \nboth here and below, don\u0027t send innerHTML (strings) around, but actual objects.",
+      "revId": "c811a54ee19b6aa17df0cc7f08045db1476b4e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
