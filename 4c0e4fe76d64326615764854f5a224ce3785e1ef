@@ -125,6 +125,42 @@
     },
     {
       "key": {
+        "uuid": "eef31a05_b8297193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-22T08:28:33Z",
+      "side": 1,
+      "message": "Oh sorry I missed this comment. Yes I agree it looks like we got lucky in all other cases. \n\nmlippautz, do you know more about `OS::AllocatePageSize()` vs. `OS::CommitPageSize()`?",
+      "parentUuid": "94b36756_c00f2c65",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2903890_1ddefa9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-22T08:28:33Z",
+      "side": 1,
+      "message": "In general, we\u0027ve only started adding explicit support for cross builds fairly recently (mostly: the --target-arch, --target-os mksnapshot args, the V8_TARGET_X macros). Support currently exists only for existing use cases. From time to time, something new comes up and we extend our support. A more thorough/systematic approach would definitely be nice 😊\n\nRe the CROSS_SNAPSHOT, yep something like that makes sense.",
+      "parentUuid": "643ada4f_ef134628",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3df3601d_790ae6b1",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
