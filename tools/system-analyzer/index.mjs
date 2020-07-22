@@ -11,17 +11,44 @@ import './map-panel.mjs';
 import './log-file-reader.mjs';
 
 class App {
+  #timeline;
   constructor(mapPanelId, timelinePanelId, icPanelId) {
+    this.#timeline = new Timeline();
     this.mapPanelId_ =  mapPanelId;
     this.timelinePanelId_ =  timelinePanelId;
     this.icPanelId_ =  icPanelId;
     this.icPanel_ = this.$(icPanelId);
     document.addEventListener('keydown', e => this.handleKeyDown(e));
+    this.icPanel_.addEventListener(
+      'ictimefilter', e => this.handleICTimeFilter(e));
+    this.icPanel_.addEventListener(
+      'mapclick', e => this.handleMapClick(e));
+    this.icPanel_.addEventListener(
+      'filepositionclick', e => this.handleFilePositionClick(e));
   }
+  get timeline(){
+    return this.#timeline;
+  }
+
+  handleMapClick(event) {
+     //TODO(zcankara) Direct the event based on the key and value
+     console.log("map: ", event.detail);
+  }
+  handleFilePositionClick(event) {
+    //TODO(zcankara) Direct the event based on the key and value
+    console.log("filePosition: ", event.detail);
+  }
+
+  handleICTimeFilter(event) {
+    let filteredEntries =  this.timeline.icEntries.filter(e => e.time >= event.detail.startTime && e.time <= event.detail.endTime);
+    console.log("filtered entries: ", filteredEntries);
+    this.icPanel_.filteredEntries = filteredEntries;
+  }
+
 
   $(id) { return document.querySelector(id); }
 
-    handleKeyDown(event) {
+  handleKeyDown(event) {
     let nav = document.state.navigation;
     switch(event.key) {
       case "ArrowUp":
@@ -68,7 +95,8 @@ class App {
       let icProcessor = new CustomIcProcessor();
       icProcessor.processString(fileData.chunk);
       let entries = icProcessor.entries;
-      this.icPanel_.entries = entries;
+      this.timeline.icEntries = entries;
+      this.icPanel_.filteredEntries = entries;
       this.icPanel_.count.innerHTML = entries.length;
     }
     reader.readAsText(fileData.file);
@@ -104,6 +132,34 @@ class App {
     if(!e.detail) return;
     // Set selected IC events on the View
     document.state.filteredEntries = e.detail;
+  }
+}
+
+//TODO(zcankara) Improve the dummy class
+class Timeline {
+  constructor() {
+
+  }
+  #timeline;
+  #mapEntries;
+  #icEntries;
+  set timeline(value){
+    this.#timeline = value;
+  }
+  get timeline(){
+    return this.#timeline;
+  }
+  set mapEntries(value){
+    this.#mapEntries = value;
+  }
+  get mapEntries(){
+    return this.#mapEntries;
+  }
+  set icEntries(value){
+    this.#icEntries = value;
+  }
+  get icEntries(){
+    return this.#icEntries;
   }
 }
 
