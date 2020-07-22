@@ -520,6 +520,19 @@ void Code::set_embedded_objects_cleared(bool flag) {
   code_data_container().set_kind_specific_flags(updated);
 }
 
+CompilationTarget Code::compilation_target() const {
+  DCHECK(kind() == OPTIMIZED_FUNCTION);
+  int32_t flags = code_data_container().kind_specific_flags();
+  return CompilationTargetField::decode(flags);
+}
+
+void Code::set_compilation_target(CompilationTarget target) {
+  DCHECK(kind() == OPTIMIZED_FUNCTION);
+  int32_t previous = code_data_container().kind_specific_flags();
+  int32_t updated = CompilationTargetField::update(previous, target);
+  code_data_container().set_kind_specific_flags(updated);
+}
+
 bool Code::deopt_already_counted() const {
   DCHECK(kind() == OPTIMIZED_FUNCTION);
   int32_t flags = code_data_container().kind_specific_flags();

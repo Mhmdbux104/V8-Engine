@@ -1519,6 +1519,13 @@ inline std::ostream& operator<<(std::ostream& os,
   return os;
 }
 
+enum class CompilationTarget : uint8_t {
+  kTurbofan = 0,
+  kNativeContextIndependent = 1,
+};
+static constexpr int kMaxCompilationTarget =
+    static_cast<int>(CompilationTarget::kNativeContextIndependent);
+
 enum class OptimizationMarker {
   kLogFirstExecution,
   kNone,

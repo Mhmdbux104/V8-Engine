@@ -520,6 +520,14 @@ MaybeHandle<Code> CodeGenerator::FinalizeCode() {
   CHECK_IMPLIES(info()->native_context_independent(),
                 code->IsNativeContextIndependent(isolate()));
 
+  // TODO(jgruber, v8:8888): Store the compilation target on `info`.
+  if (info()->code_kind() == Code::OPTIMIZED_FUNCTION) {
+    code->set_compilation_target(
+        info()->native_context_independent()
+            ? CompilationTarget::kNativeContextIndependent
+            : CompilationTarget::kTurbofan);
+  }
+
   isolate()->counters()->total_compiled_code_size()->Increment(
       code->raw_instruction_size());
 
