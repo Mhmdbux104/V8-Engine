@@ -250,6 +250,24 @@
     },
     {
       "key": {
+        "uuid": "dbcdc2d4_9762fe13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T16:57:58Z",
+      "side": 1,
+      "message": "(I am not the OWNER of the snapshotting code.)\n\n\u003e \u003e V8 will round up any allocation request to allocation page size when going through the platform.\n\u003e \n\u003e Won’t those will all be picking up the runtime value of the page size? That should always be correct.\n\nboth allocations, those for mksnapshot on host as well as those for allocating target snapshot memory will go through the same bottleneck. So, there\u0027s a way to choose guards and constant to make it go the wrong way.\n\nE.g. cross-snapshot from macos\u0026\u0026arm64 to macos\u0026\u0026intel using 4kB as constant may crash native mksnapshot because 4kB does not match arm64.\n\nThat\u0027s why I initially suggested special build guards. The more I think about this, the more it seems that we want a separate allocation mechanism for the actual snapshot memory using a hard-coded target config.\n\n\u003e \n\u003e What is the page size value that’s used by mksnapshot during snapshot generation used for?\n\u003e \n\u003e (Are allocation requests made directly from snapshotted code using the snapshot’s idea of the page size? It seems like that would be slightly fragile.)\n\nGood question: Jakob? \n\nMy guess is that it mksnapshot fully prepares pages for the target to be mapped in which is why we need to exactly know where we are running.",
+      "parentUuid": "1a52b9cf_25d409f8",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3df3601d_790ae6b1",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
