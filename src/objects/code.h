@@ -201,6 +201,11 @@ class Code : public HeapObject {
   inline bool deopt_already_counted() const;
   inline void set_deopt_already_counted(bool flag);
 
+  // [compilation_target]: For kind OPTIMIZED_FUNCTION tells the compilation
+  // target of the current code object.
+  inline CompilationTarget compilation_target() const;
+  inline void set_compilation_target(CompilationTarget target);
+
   // [is_promise_rejection]: For kind BUILTIN tells whether the
   // exception thrown by the code will lead to promise rejection or
   // uncaught if both this and is_exception_caught is set.
@@ -461,17 +466,20 @@ class Code : public HeapObject {
                 "Code::flags field exhausted");
 
   // KindSpecificFlags layout (STUB, BUILTIN and OPTIMIZED_FUNCTION)
-#define CODE_KIND_SPECIFIC_FLAGS_BIT_FIELDS(V, _) \
-  V(MarkedForDeoptimizationField, bool, 1, _)     \
-  V(EmbeddedObjectsClearedField, bool, 1, _)      \
-  V(DeoptAlreadyCountedField, bool, 1, _)         \
-  V(CanHaveWeakObjectsField, bool, 1, _)          \
-  V(IsPromiseRejectionField, bool, 1, _)          \
-  V(IsExceptionCaughtField, bool, 1, _)           \
+#define CODE_KIND_SPECIFIC_FLAGS_BIT_FIELDS(V, _)    \
+  V(MarkedForDeoptimizationField, bool, 1, _)        \
+  V(EmbeddedObjectsClearedField, bool, 1, _)         \
+  V(DeoptAlreadyCountedField, bool, 1, _)            \
+  V(CanHaveWeakObjectsField, bool, 1, _)             \
+  V(IsPromiseRejectionField, bool, 1, _)             \
+  V(IsExceptionCaughtField, bool, 1, _)              \
+  V(CompilationTargetField, CompilationTarget, 1, _) \
   V(DeoptCountField, int, 4, _)
   DEFINE_BIT_FIELDS(CODE_KIND_SPECIFIC_FLAGS_BIT_FIELDS)
 #undef CODE_KIND_SPECIFIC_FLAGS_BIT_FIELDS
   static_assert(DeoptCountField::kLastUsedBit < 32, "KindSpecificFlags full");
+
+  STATIC_ASSERT(kLastCompilationTarget < CompilationTargetField::kNumValues);
 
   // The {marked_for_deoptimization} field is accessed from generated code.
   static const int kMarkedForDeoptimizationBit =

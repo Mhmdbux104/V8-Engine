@@ -43,11 +43,6 @@ class WorkerThreadRuntimeCallStats;
 using UnoptimizedCompilationJobList =
     std::forward_list<std::unique_ptr<UnoptimizedCompilationJob>>;
 
-enum class CompilationTarget : uint8_t {
-  kTurbofan,
-  kNativeContextIndependent,
-};
-
 inline CompilationTarget DefaultCompilationTarget() {
   return FLAG_turbo_nci_as_highest_tier
              ? CompilationTarget::kNativeContextIndependent
