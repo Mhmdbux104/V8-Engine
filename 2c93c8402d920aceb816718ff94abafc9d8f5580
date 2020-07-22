@@ -16,6 +16,23 @@
       "revId": "2c93c8402d920aceb816718ff94abafc9d8f5580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a6ef06_61436833",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27852,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-22T15:24:26Z",
+      "side": 1,
+      "message": "Signature is another thing. Here you only requested access checks.",
+      "revId": "2c93c8402d920aceb816718ff94abafc9d8f5580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
