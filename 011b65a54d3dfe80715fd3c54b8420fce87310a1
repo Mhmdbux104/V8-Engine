@@ -52,6 +52,24 @@
       "revId": "011b65a54d3dfe80715fd3c54b8420fce87310a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2288095_f381a636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-22T08:53:02Z",
+      "side": 1,
+      "message": "Thanks for the detailed explanation, Georg! It\u0027s absolutely correct and yes, my tests currently cover only 1). I\u0027ve left a TODO to design tests that exercise 2) and 3) too, but I might need some advice on those.",
+      "parentUuid": "730dcbca_e1db7db3",
+      "revId": "011b65a54d3dfe80715fd3c54b8420fce87310a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
