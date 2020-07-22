@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "5fe85345_d1ada3e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T08:38:10Z",
+      "side": 1,
+      "message": "I think it should be sysconf(_SC_PAGESIZE) because getpagesize() is deprecated (and maybe even removed from POSIX?)\n\nAllocatePageSize vs CommitPageSize in general: IIRC, then Windows has different granularity for allocating and committing memory.",
+      "parentUuid": "eef31a05_b8297193",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3df3601d_790ae6b1",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
