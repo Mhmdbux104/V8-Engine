@@ -4718,6 +4718,22 @@ void BytecodeGenerator::VisitNamedSuperPropertyLoad(Property* property,
   RegisterAllocationScope register_scope(this);
   SuperPropertyReference* super_property =
       property->obj()->AsSuperPropertyReference();
+  RegisterList args = register_allocator()->NewRegisterList(2);
+  BuildThisVariableLoad();
+  builder()->StoreAccumulatorInRegister(args[0]);
+  VisitForRegisterValue(super_property->home_object(), args[1]);
+  builder()->SetExpressionPosition(property);
+  builder()->LoadNamedSuperProperty(
+            args[0], args[1], property->key()->AsLiteral()->AsRawPropertyName(),
+            feedback_index(feedback_spec()->AddLoadICSlot()));
+  if (opt_receiver_out.is_valid()) {
+    builder()->MoveRegister(args[0], opt_receiver_out);
+  }
+
+  /*
+  RegisterAllocationScope register_scope(this);
+  SuperPropertyReference* super_property =
+      property->obj()->AsSuperPropertyReference();
   RegisterList args = register_allocator()->NewRegisterList(3);
   BuildThisVariableLoad();
   builder()->StoreAccumulatorInRegister(args[0]);
@@ -4731,7 +4747,7 @@ void BytecodeGenerator::VisitNamedSuperPropertyLoad(Property* property,
 
   if (opt_receiver_out.is_valid()) {
     builder()->MoveRegister(args[0], opt_receiver_out);
-  }
+  }*/
 }
 
 void BytecodeGenerator::VisitKeyedSuperPropertyLoad(Property* property,
