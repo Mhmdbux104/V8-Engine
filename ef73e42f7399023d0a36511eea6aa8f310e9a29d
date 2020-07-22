@@ -141,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "74c56fd2_1d6f443d",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-22T05:36:40Z",
+      "side": 1,
+      "message": "Would src/compiler/globals.h work? rma and ca could include that (perhaps already do), and csa includes ca.",
+      "parentUuid": "7331f26a_64bd975e",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4020406f_64fb1903",
         "filename": "src/compiler/raw-machine-assembler.h",
         "patchSetId": 1
