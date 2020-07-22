@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "290056a5_ba050d5f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-22T12:43:02Z",
+      "side": 1,
+      "message": "I guess so, but I\u0027m still unsure if we should have the additional persistent handle or just reuse the existing (currently still non-persistent) handle.\n\nWe might also want to address the issue with source position iteration first, since it\u0027s blocking the introduction of safepoints.",
+      "parentUuid": "8200436f_b072127f",
+      "revId": "abecd921a04f9e69fa6ff2d24f4f393549dd6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0e300c7_106e0278",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 3
