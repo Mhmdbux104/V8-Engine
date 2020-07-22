@@ -39,6 +39,23 @@
       "revId": "4fec80ba64bbdcde20eb8fa579d5046adf5eb965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f1f2e4_20cdf821",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-22T12:37:16Z",
+      "side": 1,
+      "message": "Instead of creating a new bound method for every single div, we should create one bound method and use it everywhere. This can be done by using the class fields syntax to create bound handleMapClick like this:\n  handleMapClick \u003d e \u003d\u003e { this.dispatchEvent(...); }\n\n\nI think this is ok for now but a TODO to optimize this later if necessary.",
+      "revId": "4fec80ba64bbdcde20eb8fa579d5046adf5eb965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
