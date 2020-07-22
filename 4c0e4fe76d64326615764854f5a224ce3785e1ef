@@ -214,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "3e48b9db_b3f77d33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T15:08:39Z",
+      "side": 1,
+      "message": "\u003e Can you speak to these questions too?\n\u003e \n\u003e \u003e Yeah. Are there practical implications of getting the page size too small aside\n\u003e \u003e from the DCHECK?\n\u003e \u003e\n\nV8 will round up any allocation request to allocation page size when going through the platform.\n\nThis is necessary as some system APIs may hard fail when getting the wrong size. Extreme example: mmap may fail if requested 2k bytes.  \n\n\u003e \u003e On the other side, what\u0027s the penalty for setting the page size here larger than\n\u003e \u003e it may be at runtime?\n\u003e \n\u003e Background: on native x86_64, Apple uses 4kB pages. On arm64, they use 16kB pages. The wrinkle is that their binary translation scheme runs x86_64 code on arm64, in an environment that’s mostly the same as native x86_64, except pages are still 16kB.\n\u003e \n\u003e In general, we do want to be able to run Chrome under translation.\n\u003e \n\u003e Some things that are sensitive to page size can pick up the correct value at runtime. Building the snapshot would require this value at build time, though.\n\u003e \n\u003e Now, expanding on the questions above:\n\u003e \n\u003e If we optimize for native x86_64 and leave the page size for the x86_64 snapshot at 4kB, will anything bad happen at runtime when using this snapshot on a system that actually has 16kB pages?\n\u003e \n\nYep, it may fail, see above.\n\n\u003e If, on the other hand, we set the page size for the snapshot to 16kB, so that nothing bad happens when running x86_64 code under translation on arm64, is there any penalty that we’d expect when running on a real x86_64 machine with smaller 4kB pages?\n\nIIUC, that should _only_ result in address space fragmentation.",
+      "parentUuid": "a36fdeab_91683edf",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3df3601d_790ae6b1",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
@@ -248,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "ddf3e8c3_607b92b1",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T15:08:39Z",
+      "side": 1,
+      "message": "+1 that\u0027s why I would propose another build time flag to guard all of this (see some comment above).",
+      "parentUuid": "7d811fac_92d79c4e",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ebeea7b_ed57c91a",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
@@ -276,6 +312,24 @@
       "writtenOn": "2020-07-22T13:32:27Z",
       "side": 1,
       "message": "Since CommitPageSize stores the result in a static variable, and since we’ve said that getpagesize() and sysconf(_SC_PAGESIZE) should be the same thing, one of these two functions should call the other one, which uses a static.\n\n(Or we can say that the overhead of one more function call is low enough, and the computation of this value is cheap enough, that we can dispense with the static altogether.)",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228d8f83_6c66c062",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T15:08:39Z",
+      "side": 1,
+      "message": "Usually the overhead of getting memory from the OS (which ultimately happens in those paths) should dominate anything else.",
+      "parentUuid": "8d512161_22451d2c",
       "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
