@@ -16,6 +16,57 @@
       "revId": "c9bd0d88157b9dbdf3b325a4c2f6664df2886512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081d6954_dc3144f5",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-22T12:31:31Z",
+      "side": 1,
+      "message": "Please either define the next function in terms of this one, or merge them into one with an optional DeoptimizeKind (defaulting to kEager).",
+      "revId": "c9bd0d88157b9dbdf3b325a4c2f6664df2886512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27aa366_fbbd539a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-22T12:31:31Z",
+      "side": 1,
+      "message": "Please move this out of the switch.",
+      "revId": "c9bd0d88157b9dbdf3b325a4c2f6664df2886512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7be2ad1_97482f56",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-22T12:31:31Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing that we now have \"bailout-soft\" and \"bailout\". But I don\u0027t have a better suggestion at the moment.",
+      "revId": "c9bd0d88157b9dbdf3b325a4c2f6664df2886512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
