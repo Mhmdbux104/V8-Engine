@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bc5a032_e5624cdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-22T09:58:39Z",
+      "side": 1,
+      "message": "compiler lgtm",
+      "revId": "b30e380407c4d302a8d34e03ec00610bcc426ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7ccb44c_b477a8cd",
+        "filename": "test/unittests/compiler/machine-operator-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-22T09:58:39Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 5
+      },
+      "revId": "b30e380407c4d302a8d34e03ec00610bcc426ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7422042_d4d2fbdd",
+        "filename": "test/unittests/compiler/value-numbering-reducer-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-22T09:58:39Z",
+      "side": 1,
+      "message": "Why reorder includes like that?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 49
+      },
+      "revId": "b30e380407c4d302a8d34e03ec00610bcc426ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
