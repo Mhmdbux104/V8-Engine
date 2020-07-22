@@ -34,6 +34,24 @@
       "revId": "011b65a54d3dfe80715fd3c54b8420fce87310a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "730dcbca_e1db7db3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-22T08:45:01Z",
+      "side": 1,
+      "message": "Here\u0027s the full story: We perform the fast-api-call optimization only in the following situations.\n1. The function template info says it accepts any receiver (I believe this means no access checks are needed) and its signature is undefined.\n3. The function template info says it accepts any receiver and the receiver is guaranteed to match the signature (possibly guarded by map checks).\n2. The receiver is guaranteed to not need access checks and is guaranteed to match the signature.\n\nI believe the tests cover only (1) so far.",
+      "parentUuid": "da3039e8_c38ffce4",
+      "revId": "011b65a54d3dfe80715fd3c54b8420fce87310a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
