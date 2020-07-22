@@ -16,6 +16,52 @@
       "revId": "06f2d4b592f1aceaa69c7bc48f8969bae63361c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d83eed7_ea635082",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-22T08:48:15Z",
+      "side": 1,
+      "message": "let\u0027s move this code as well to the timeline view, and remove the event triggering.",
+      "range": {
+        "startLine": 183,
+        "startChar": 3,
+        "endLine": 309,
+        "endChar": 3
+      },
+      "revId": "06f2d4b592f1aceaa69c7bc48f8969bae63361c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a91300d_5ab523cf",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-22T08:48:15Z",
+      "side": 1,
+      "message": "If you use private properties then don\u0027t add a public getter, that defeats the purpose.\n\nMaybe let\u0027s do the private symbol migrations in a separate CL but across all components.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "06f2d4b592f1aceaa69c7bc48f8969bae63361c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
