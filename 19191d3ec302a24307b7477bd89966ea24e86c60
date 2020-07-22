@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "849a7926_8c279dfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-22T10:10:37Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "19191d3ec302a24307b7477bd89966ea24e86c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a5af946_866a1cf7",
+        "filename": "test/intl/regress-1107661.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-22T10:10:37Z",
+      "side": 1,
+      "message": "nit: 80 columns, here and below.",
+      "range": {
+        "startLine": 7,
+        "startChar": 80,
+        "endLine": 7,
+        "endChar": 82
+      },
+      "revId": "19191d3ec302a24307b7477bd89966ea24e86c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
