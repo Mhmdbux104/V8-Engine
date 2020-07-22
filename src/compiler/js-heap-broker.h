@@ -199,6 +199,10 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
       CompilationDependencies* dependencies = nullptr,
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
 
+  MinimorphicPropertyAccessInfo GetPropertyAccessInfo(
+      MinimorphicPropertyAccessFeedback const& feedback,
+      SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
+
   StringRef GetTypedArrayStringTag(ElementsKind kind);
 
   bool ShouldBeSerializedForCompilation(const SharedFunctionInfoRef& shared,
@@ -284,6 +288,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   ZoneUnorderedMap<PropertyAccessTarget, PropertyAccessInfo,
                    PropertyAccessTarget::Hash, PropertyAccessTarget::Equal>
       property_access_infos_;
+  ZoneUnorderedMap<int, MinimorphicPropertyAccessInfo>
+      minimorphic_property_access_infos_;
 
   ZoneVector<ObjectData*> typed_array_string_tags_;
 

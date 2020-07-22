@@ -126,6 +126,20 @@ PropertyAccessInfo PropertyAccessInfo::StringLength(Zone* zone,
                             {{receiver_map}, zone});
 }
 
+// static
+MinimorphicPropertyAccessInfo MinimorphicPropertyAccessInfo::DataField(
+    int offset, bool is_inobject, Representation field_representation,
+    Type field_type) {
+  return MinimorphicPropertyAccessInfo(kDataField, offset, is_inobject,
+                                       field_representation, field_type);
+}
+
+// static
+MinimorphicPropertyAccessInfo MinimorphicPropertyAccessInfo::Invalid() {
+  return MinimorphicPropertyAccessInfo(kInvalid, -1, false,
+                                       Representation::None(), Type::None());
+}
+
 PropertyAccessInfo::PropertyAccessInfo(Zone* zone)
     : kind_(kInvalid),
       receiver_maps_(zone),
@@ -174,6 +188,15 @@ PropertyAccessInfo::PropertyAccessInfo(
   DCHECK_IMPLIES(!transition_map.is_null(),
                  field_owner_map.address() == transition_map.address());
 }
+
+MinimorphicPropertyAccessInfo::MinimorphicPropertyAccessInfo(
+    Kind kind, int offset, bool is_inobject,
+    Representation field_representation, Type field_type)
+    : kind_(kind),
+      is_inobject_(is_inobject),
+      offset_(offset),
+      field_representation_(field_representation),
+      field_type_(field_type) {}
 
 bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
                                AccessMode access_mode, Zone* zone) {
@@ -478,6 +501,21 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
   }
   return PropertyAccessInfo::AccessorConstant(zone(), receiver_map, accessor,
                                               holder);
+}
+
+MinimorphicPropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
+    MinimorphicPropertyAccessFeedback const& feedback) const {
+  ZoneVector<CompilationDependency const*> dependencies(zone());
+  DCHECK(feedback.handler()->IsSmi());
+  int handler = Smi::cast(*feedback.handler()).value();
+  bool is_inobject = LoadHandler::IsInobjectBits::decode(handler);
+  bool is_double = LoadHandler::IsDoubleBits::decode(handler);
+  int offset = LoadHandler::FieldIndexBits::decode(handler) * kTaggedSize;
+  Representation field_rep =
+      is_double ? Representation::Double() : Representation::Tagged();
+  Type field_type = is_double ? Type::Number() : Type::Any();
+  return MinimorphicPropertyAccessInfo::DataField(offset, is_inobject,
+                                                  field_rep, field_type);
 }
 
 PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(

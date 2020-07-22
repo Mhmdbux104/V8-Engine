@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_PROCESSED_FEEDBACK_H_
 #define V8_COMPILER_PROCESSED_FEEDBACK_H_
 
+#include "src/compiler/feedback-source.h"
 #include "src/compiler/heap-refs.h"
 
 namespace v8 {
@@ -38,6 +39,7 @@ class ProcessedFeedback : public ZoneObject {
     kNamedAccess,
     kRegExpLiteral,
     kTemplateObject,
+    kMinimorphicPropertyAccess,
   };
   Kind kind() const { return kind_; }
 
@@ -52,6 +54,7 @@ class ProcessedFeedback : public ZoneObject {
   GlobalAccessFeedback const& AsGlobalAccess() const;
   InstanceOfFeedback const& AsInstanceOf() const;
   NamedAccessFeedback const& AsNamedAccess() const;
+  MinimorphicPropertyAccessFeedback const& AsMinimorphicPropertyAccess() const;
   LiteralFeedback const& AsLiteral() const;
   RegExpLiteralFeedback const& AsRegExpLiteral() const;
   TemplateObjectFeedback const& AsTemplateObject() const;
@@ -166,6 +169,26 @@ class NamedAccessFeedback : public ProcessedFeedback {
  private:
   NameRef const name_;
   ZoneVector<Handle<Map>> const maps_;
+};
+
+class MinimorphicPropertyAccessFeedback : public ProcessedFeedback {
+ public:
+  MinimorphicPropertyAccessFeedback(NameRef const& name,
+                                    FeedbackSlotKind slot_kind,
+                                    bool is_monomorphic,
+                                    FeedbackSource const& feedback_source,
+                                    Handle<Object> handler);
+
+  NameRef const& name() const { return name_; }
+  bool is_monomorphic() const { return is_monomorphic_; }
+  Handle<Object> handler() const { return handler_; }
+  FeedbackSource const& feedback_source() const { return feedback_source_; }
+
+ private:
+  NameRef const name_;
+  bool is_monomorphic_;
+  FeedbackSource feedback_source_;
+  Handle<Object> handler_;
 };
 
 class CallFeedback : public ProcessedFeedback {
