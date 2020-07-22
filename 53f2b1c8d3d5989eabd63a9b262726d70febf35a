@@ -215,6 +215,30 @@
       "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62186df5_95ef1452",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-22T08:56:57Z",
+      "side": 1,
+      "message": "Previously you just had an Array, now you have just have an indirection via Timeline. I don\u0027t see anything else change, did I miss something?\n\nYou\u0027re adding another Timeline class (besides the existing one) which I don\u0027t think is necessary.",
+      "parentUuid": "00f92d74_0fdae255",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
