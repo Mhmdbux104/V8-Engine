@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "176e15aa_0beb7454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-22T09:07:40Z",
+      "side": 1,
+      "message": "I reverted Timeline Class to issue in another CL 😊 Would be amazing if we can land this one 😊",
+      "revId": "c811a54ee19b6aa17df0cc7f08045db1476b4e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
