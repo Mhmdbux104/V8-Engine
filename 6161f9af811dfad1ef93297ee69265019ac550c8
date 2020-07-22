@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78046053_13ff2830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-22T10:56:22Z",
+      "side": 1,
+      "message": "Wanted to point out still haven\u0027t depreciated Map View completely in this CL because map panel holds the state data. The CL about map panel solves this issue making Map panel state object independent. Thanks 😊",
+      "revId": "6161f9af811dfad1ef93297ee69265019ac550c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
