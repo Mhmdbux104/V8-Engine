@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21dfb12e_92c32417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-22T10:39:57Z",
+      "side": 1,
+      "message": "lgtm with two nits",
+      "revId": "5b3f4f041614a00fc53e4e393471259db66d2c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "296a35db_7ed3335f",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-22T10:39:57Z",
+      "side": 1,
+      "message": "Instead of passing the allocator here, could the caller of RemapTo ensure that new_address is in the state ready for remapping?\n\nThis would avoid mixing of different page allocators in the API.",
+      "range": {
+        "startLine": 416,
+        "startChar": 8,
+        "endLine": 416,
+        "endChar": 39
+      },
+      "revId": "5b3f4f041614a00fc53e4e393471259db66d2c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ce3fd7c_1c776bd3",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-22T10:39:57Z",
+      "side": 1,
+      "message": "How about naming this PrepareForSharedMemoryMapping or ReserveForSharedMemoryMapping?\n\nThe page allocator doesn\u0027t have to allocate the pages, it needs to ensure that the address range is ready for remapping. For some allocators it could be a no-op (e.g. if the allocator doesn\u0027t own the specified address range). The bounded page allocator needs to remove the address range from the free list on Linux/Android and additionally release the range on Windows.",
+      "range": {
+        "startLine": 430,
+        "startChar": 15,
+        "endLine": 430,
+        "endChar": 39
+      },
+      "revId": "5b3f4f041614a00fc53e4e393471259db66d2c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
