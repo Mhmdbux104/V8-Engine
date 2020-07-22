@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6dbb9bf_ac556e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-22T13:45:03Z",
+      "side": 1,
+      "message": "Nice work! Just a couple of comments.",
+      "revId": "fad2fa72d7ec75cd49e63dc09bc097d3741a78cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f79ec59_32245e5c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5467,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-22T13:45:03Z",
+      "side": 1,
+      "message": "I think the branches have been flipped, i.e., we should set the control to the case where the object is indeed an i31, and the cast fails.",
+      "revId": "fad2fa72d7ec75cd49e63dc09bc097d3741a78cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce69d1db_9aa5c094",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5471,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-07-22T13:45:03Z",
+      "side": 1,
+      "message": "Why do we need to compute this? Isn\u0027t it known statically?",
+      "revId": "fad2fa72d7ec75cd49e63dc09bc097d3741a78cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
