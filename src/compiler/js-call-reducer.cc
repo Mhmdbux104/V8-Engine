@@ -3608,11 +3608,12 @@ Reduction JSCallReducer::ReduceCallApiFunction(
 
   if (FLAG_turbo_fast_api_calls && c_function != kNullAddress) {
     const CFunctionInfo* c_signature = function_template_info.c_signature();
+    // The ConvertReceiver node needs to be connected in the effect chain.
+    Node* new_effect =
+        receiver->opcode() == IrOpcode::kConvertReceiver ? receiver : effect;
     FastApiCallReducerAssembler a(jsgraph(), graph()->zone(), node, c_function,
                                   c_signature, function_template_info, receiver,
-                                  holder, shared, target, argc,
-                                  receiver /* The ConvertReceiver node needs to
-                                  be connected in the effect chain.*/);
+                                  holder, shared, target, argc, new_effect);
     Node* fast_call_subgraph = a.ReduceFastApiCall();
     ReplaceWithSubgraph(&a, fast_call_subgraph);
 
