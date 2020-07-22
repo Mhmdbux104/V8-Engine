@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dc71dc0_c1efdf34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T19:33:55Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "61f4dfd57df523b86c63648408a267f73c7e3bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4b0558b_030f87c7",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T19:33:55Z",
+      "side": 1,
+      "message": "nit: Mention that background tasks are implemented using std::thread.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "61f4dfd57df523b86c63648408a267f73c7e3bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cafa90e_70119195",
+        "filename": "samples/cppgc/cppgc-standalone.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T19:33:55Z",
+      "side": 1,
+      "message": "nit: stand-alone example",
+      "range": {
+        "startLine": 59,
+        "startChar": 36,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "61f4dfd57df523b86c63648408a267f73c7e3bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
