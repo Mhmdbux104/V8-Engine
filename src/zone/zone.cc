@@ -35,6 +35,9 @@ Zone::Zone(AccountingAllocator* allocator, const char* name,
       name_(name),
       supports_compression_(support_compression) {
   allocator_->TraceZoneCreation(this);
+#ifdef V8_ENABLE_PRECISE_ZONE_STATS
+  type_stats_ = std::make_unique<TypeStats>();
+#endif
 }
 
 Zone::~Zone() {

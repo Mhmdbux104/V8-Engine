@@ -61,7 +61,7 @@ class V8_EXPORT_PRIVATE Zone final {
     size = RoundUp(size, kAlignmentInBytes);
 #ifdef V8_ENABLE_PRECISE_ZONE_STATS
     if (V8_UNLIKELY(TracingFlags::is_zone_stats_enabled())) {
-      type_stats_.AddAllocated<TypeTag>(size);
+      type_stats_->AddAllocated<TypeTag>(size);
     }
     allocation_size_for_tracing_ += size;
 #endif
@@ -88,7 +88,7 @@ class V8_EXPORT_PRIVATE Zone final {
     size = RoundUp(size, kAlignmentInBytes);
 #ifdef V8_ENABLE_PRECISE_ZONE_STATS
     if (V8_UNLIKELY(TracingFlags::is_zone_stats_enabled())) {
-      type_stats_.AddDeallocated<TypeTag>(size);
+      type_stats_->AddDeallocated<TypeTag>(size);
     }
 #endif
 
@@ -170,7 +170,7 @@ class V8_EXPORT_PRIVATE Zone final {
   AccountingAllocator* allocator() const { return allocator_; }
 
 #ifdef V8_ENABLE_PRECISE_ZONE_STATS
-  const TypeStats& type_stats() const { return type_stats_; }
+  const TypeStats* type_stats() const { return type_stats_.get(); }
 #endif
 
  private:
@@ -219,7 +219,7 @@ class V8_EXPORT_PRIVATE Zone final {
   bool sealed_ = false;
 
 #ifdef V8_ENABLE_PRECISE_ZONE_STATS
-  TypeStats type_stats_;
+  std::unique_ptr<TypeStats> type_stats_;
   size_t allocation_size_for_tracing_ = 0;
 #endif
 };
