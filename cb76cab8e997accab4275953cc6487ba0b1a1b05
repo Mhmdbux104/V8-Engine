@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33899dab_7a73890b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-22T17:24:02Z",
+      "side": 1,
+      "message": "I added MinimorphicPropertyAccess(Feedback,Info) and also reworked the code a bit so we can share the code between Minimorphic and the normal property accesses. PTAL. \n\nThanks,\nMythri",
+      "revId": "cb76cab8e997accab4275953cc6487ba0b1a1b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fd2acc7_77deb6b5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4820,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-22T17:24:02Z",
+      "side": 1,
+      "message": "Michael, Here we are reading ic_state after we have extracted the maps and handlers. I am not sure if that would be allowed with concurrent reads from the Heap. I can change it to maps_and_handlers.size() \u003d\u003d 1 if that is safer. This is just a heuristic and we won\u0027t generate incorrect code even if we get this wrong. This is used in DynamicMapChecks to omit handling monomorphic cases when we are already in polymorphic case since transitions from Poly -\u003e Mono aren\u0027t frequent. We still handle that case by deopting.",
+      "revId": "cb76cab8e997accab4275953cc6487ba0b1a1b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e882315e_ea8f78be",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-22T17:24:02Z",
+      "side": 1,
+      "message": "I am not sure this is the right logical entity to convert to a function. This is needed from minimorphic and the normal property access.",
+      "revId": "cb76cab8e997accab4275953cc6487ba0b1a1b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
