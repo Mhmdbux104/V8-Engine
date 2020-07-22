@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "ea379c6b_a19e03ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-22T21:24:55Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "61f4dfd57df523b86c63648408a267f73c7e3bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4b0558b_030f87c7",
         "filename": "include/cppgc/default-platform.h",
         "patchSetId": 5
@@ -59,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "02814bc7_d27fe2d7",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-22T21:24:55Z",
+      "side": 1,
+      "message": "I\u0027ve specified it for DefaultPlatform below, because DefaultTaskRunner only deals with foreground tasks",
+      "parentUuid": "b4b0558b_030f87c7",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "61f4dfd57df523b86c63648408a267f73c7e3bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cafa90e_70119195",
         "filename": "samples/cppgc/cppgc-standalone.cc",
         "patchSetId": 5
@@ -79,6 +120,30 @@
       "revId": "61f4dfd57df523b86c63648408a267f73c7e3bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "060e038f_74f250d3",
+        "filename": "samples/cppgc/cppgc-standalone.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-22T21:24:55Z",
+      "side": 1,
+      "message": "thanks :)",
+      "parentUuid": "0cafa90e_70119195",
+      "range": {
+        "startLine": 59,
+        "startChar": 36,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "61f4dfd57df523b86c63648408a267f73c7e3bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
