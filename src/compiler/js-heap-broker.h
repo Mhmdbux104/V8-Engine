@@ -107,7 +107,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   enum BrokerMode { kDisabled, kSerializing, kSerialized, kRetired };
   BrokerMode mode() const { return mode_; }
-  void InitializeLocalHeap();
+  LocalHeap* InitializeLocalHeap();
   void TearDownLocalHeap();
   void StopSerializing();
   void Retire();

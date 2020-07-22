@@ -910,14 +910,20 @@ class PipelineRunScope {
 // LocalHeapScope encapsulates the liveness of the brokers's LocalHeap.
 class LocalHeapScope {
  public:
-  explicit LocalHeapScope(JSHeapBroker* broker) : broker_(broker) {
-    broker_->InitializeLocalHeap();
+  explicit LocalHeapScope(JSHeapBroker* broker, OptimizedCompilationInfo* info)
+      : broker_(broker), info_(info) {
+    LocalHeap* local_heap = broker_->InitializeLocalHeap();
+    info_->tick_counter().AttachLocalHeap(local_heap);
   }
 
-  ~LocalHeapScope() { broker_->TearDownLocalHeap(); }
+  ~LocalHeapScope() {
+    info_->tick_counter().DetachLocalHeap();
+    broker_->TearDownLocalHeap();
+  }
 
  private:
   JSHeapBroker* broker_;
+  OptimizedCompilationInfo* info_;
 };
 
 PipelineStatistics* CreatePipelineStatistics(Handle<Script> script,
@@ -1150,7 +1156,7 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
   // Ensure that the RuntimeCallStats table is only available during execution
   // and not during finalization as that might be on a different thread.
   PipelineJobScope scope(&data_, stats);
-  LocalHeapScope local_heap_scope(data_.broker());
+  LocalHeapScope local_heap_scope(data_.broker(), data_.info());
   if (data_.broker()->is_concurrent_inlining()) {
     if (!pipeline_.CreateGraph()) {
       return AbortOptimization(BailoutReason::kGraphBuildingFailed);
@@ -2858,7 +2864,7 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
   Deoptimizer::EnsureCodeForDeoptimizationEntries(isolate);
 
   pipeline.Serialize();
-  LocalHeapScope local_heap_scope(data.broker());
+  LocalHeapScope local_heap_scope(data.broker(), data.info());
   if (!pipeline.CreateGraph()) return MaybeHandle<Code>();
   if (!pipeline.OptimizeGraph(&linkage)) return MaybeHandle<Code>();
   pipeline.AssembleCode(&linkage);

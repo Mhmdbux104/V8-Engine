@@ -2445,10 +2445,11 @@ std::string JSHeapBroker::Trace() const {
   return oss.str();
 }
 
-void JSHeapBroker::InitializeLocalHeap() {
+LocalHeap* JSHeapBroker::InitializeLocalHeap() {
   DCHECK(ph_);
   DCHECK(!local_heap_);
   local_heap_.emplace(isolate_->heap(), std::move(ph_));
+  return &(*local_heap_);
 }
 
 void JSHeapBroker::TearDownLocalHeap() {
