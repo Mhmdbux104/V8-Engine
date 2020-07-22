@@ -4718,19 +4718,17 @@ void BytecodeGenerator::VisitNamedSuperPropertyLoad(Property* property,
   RegisterAllocationScope register_scope(this);
   SuperPropertyReference* super_property =
       property->obj()->AsSuperPropertyReference();
-  RegisterList args = register_allocator()->NewRegisterList(3);
+  auto receiver_register = register_allocator()->NewRegister();
   BuildThisVariableLoad();
-  builder()->StoreAccumulatorInRegister(args[0]);
-  VisitForRegisterValue(super_property->home_object(), args[1]);
-
+  builder()->StoreAccumulatorInRegister(receiver_register);
+  auto home_object_register = register_allocator()->NewRegister();
+  VisitForRegisterValue(super_property->home_object(), home_object_register);
   builder()->SetExpressionPosition(property);
-  builder()
-      ->LoadLiteral(property->key()->AsLiteral()->AsRawPropertyName())
-      .StoreAccumulatorInRegister(args[2])
-      .CallRuntime(Runtime::kLoadFromSuper, args);
-
+  builder()->LoadNamedSuperProperty(
+            receiver_register, home_object_register, property->key()->AsLiteral()->AsRawPropertyName(),
+            feedback_index(feedback_spec()->AddLoadICSlot()));
   if (opt_receiver_out.is_valid()) {
-    builder()->MoveRegister(args[0], opt_receiver_out);
+    builder()->MoveRegister(receiver_register, opt_receiver_out);
   }
 }
 
