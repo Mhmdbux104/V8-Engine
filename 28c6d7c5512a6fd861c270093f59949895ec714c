@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "5f75bdd2_e17883be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-22T08:47:11Z",
+      "side": 1,
+      "message": "I\u0027d suggest to avoid investing heavily in something where we don\u0027t know how long it will last.",
+      "parentUuid": "9c1e450d_d0be276c",
+      "revId": "28c6d7c5512a6fd861c270093f59949895ec714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a1cea26_e84183a3",
         "filename": "tools/cppgc/gen_cmake.py",
         "patchSetId": 5
