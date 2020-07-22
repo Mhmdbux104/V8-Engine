@@ -1,0 +1,115 @@
+
+About to run:
+git diff --no-index \
+  "out/old" \
+  "out/new"
+diff --git a/out/old/luci-scheduler.cfg b/out/new/luci-scheduler.cfg
+index 94ef282..cf9985e 100644
+--- a/out/old/luci-scheduler.cfg
++++ b/out/new/luci-scheduler.cfg
+@@ -22,7 +22,7 @@ job: <
+   >
+   acls: <
+     role: OWNER
+-    granted_to: "group:project-v8-sheriffs"
++    granted_to: "group:project-v8-admins"
+   >
+   buildbucket: <
+     server: "cr-buildbucket.appspot.com"
+@@ -38,7 +38,7 @@ job: <
+   >
+   acls: <
+     role: OWNER
+-    granted_to: "group:project-v8-sheriffs"
++    granted_to: "group:project-v8-admins"
+   >
+   buildbucket: <
+     server: "cr-buildbucket.appspot.com"
+@@ -54,7 +54,7 @@ job: <
+   >
+   acls: <
+     role: OWNER
+-    granted_to: "group:project-v8-sheriffs"
++    granted_to: "group:project-v8-admins"
+   >
+   buildbucket: <
+     server: "cr-buildbucket.appspot.com"
+@@ -70,7 +70,7 @@ job: <
+   >
+   acls: <
+     role: OWNER
+-    granted_to: "group:project-v8-sheriffs"
++    granted_to: "group:project-v8-admins"
+   >
+   buildbucket: <
+     server: "cr-buildbucket.appspot.com"
+@@ -86,7 +86,7 @@ job: <
+   >
+   acls: <
+     role: OWNER
+-    granted_to: "group:project-v8-sheriffs"
++    granted_to: "group:project-v8-admins"
+   >
+   buildbucket: <
+     server: "cr-buildbucket.appspot.com"
+@@ -102,7 +102,7 @@ job: <
+   >
+   acls: <
+     role: OWNER
+-    granted_to: "group:project-v8-sheriffs"
++    granted_to: "group:project-v8-admins"
+   >
+   buildbucket: <
+     server: "cr-buildbucket.appspot.com"
+@@ -118,7 +118,7 @@ job: <
+   >
+   acls: <
+     role: OWNER
+-    granted_to: "group:project-v8-sheriffs"
++    granted_to: "group:project-v8-admins"
+   >
+   triggering_policy: <
+     kind: GREEDY_BATCHING
+@@ -204,10 +204,6 @@ job: <
+     role: OWNER
+     granted_to: "group:project-v8-admins"
+   >
+-  acls: <
+-    role: TRIGGERER
+-    granted_to: "user:v8-ci-builder@chops-service-accounts.iam.gserviceaccount.com"
+-  >
+   buildbucket: <
+     server: "cr-buildbucket.appspot.com"
+     bucket: "luci.v8.ci"
+@@ -6083,22 +6079,6 @@ job: <
+     builder: "v8_odroid_arm_rel_ng_triggered"
+   >
+ >
+-job: <
+-  id: "v8_verify_flakes"
+-  schedule: "with 3h interval"
+-  acls: <
+-    granted_to: "group:all"
+-  >
+-  acls: <
+-    role: OWNER
+-    granted_to: "group:project-v8-admins"
+-  >
+-  buildbucket: <
+-    server: "cr-buildbucket.appspot.com"
+-    bucket: "luci.v8.try.triggered"
+-    builder: "v8_verify_flakes"
+-  >
+->
+ job: <
+   id: "v8_win64_asan_rel_ng_triggered"
+   schedule: "triggered"
+@@ -6492,7 +6472,7 @@ trigger: <
+   >
+   acls: <
+     role: OWNER
+-    granted_to: "group:project-v8-sheriffs"
++    granted_to: "group:project-v8-admins"
+   >
+   triggers: "Auto-tag"
+   gitiles: <
