@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aedd00f_1629cd6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-22T08:22:39Z",
+      "side": 1,
+      "message": "Backmerge to 8.5, to allow embedders to implement Platform::PostJob before switching to 8.6, where wasm compilation won\u0027t work without implementing that API.\n\nUnmodified cherry-pick, landing with TBR.",
+      "revId": "63f75a8ea1bd3bbda1cc03eeee4abea0824c2d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
