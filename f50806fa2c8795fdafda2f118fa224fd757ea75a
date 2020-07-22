@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00fb7d97_d5f95270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-22T17:17:40Z",
+      "side": 1,
+      "message": "I presume the latter is effective but not efficient?",
+      "revId": "f50806fa2c8795fdafda2f118fa224fd757ea75a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f5443c5_1a7f6f5a",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-22T17:17:40Z",
+      "side": 1,
+      "message": "This entire pattern of trying 4x with a random address is a little weird. As discussed offline the GetRandomMmapAddr() has as benefit that it helps predictable mode; perhaps we could put it behind that flag to make it more obvious? And have a comment that Random is even less random in predictable mode?",
+      "revId": "f50806fa2c8795fdafda2f118fa224fd757ea75a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

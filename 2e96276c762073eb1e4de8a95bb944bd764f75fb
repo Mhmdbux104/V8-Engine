@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceb9a960_04c28fec",
+        "filename": "src/zone/zone.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-22T17:17:40Z",
+      "side": 0,
+      "message": "Why was this dropped?",
+      "revId": "2e96276c762073eb1e4de8a95bb944bd764f75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
