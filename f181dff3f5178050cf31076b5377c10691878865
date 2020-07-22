@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d262774_0119ad26",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-22T08:22:37Z",
+      "side": 0,
+      "message": "drive-by cleanup",
+      "range": {
+        "startLine": 392,
+        "startChar": 35,
+        "endLine": 393,
+        "endChar": 7
+      },
+      "revId": "f181dff3f5178050cf31076b5377c10691878865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
