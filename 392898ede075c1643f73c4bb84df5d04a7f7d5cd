@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "08116d3b_d2212c0d",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-22T21:04:16Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b76ca846_345a31c8",
         "filename": "include/v8-cppgc.h",
         "patchSetId": 9
@@ -35,6 +58,75 @@
         "startChar": 70,
         "endLine": 171,
         "endChar": 71
+      },
+      "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9edc0b_b10baac6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-22T21:04:16Z",
+      "side": 1,
+      "message": "These casts (here and below) that reinterpret everything as a pointer are kind of weird. Can you comment on why you add to do it like that? Why can\u0027t JSMemberBase hold i::Address* (which I think would make the casts redundant)?",
+      "range": {
+        "startLine": 1013,
+        "startChar": 34,
+        "endLine": 1013,
+        "endChar": 50
+      },
+      "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a808599e_f872b79e",
+        "filename": "test/unittests/heap/js-member-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-22T21:04:16Z",
+      "side": 1,
+      "message": "EXPECT_FALSE?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2051825a_5a994c54",
+        "filename": "test/unittests/heap/js-member-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-22T21:04:16Z",
+      "side": 1,
+      "message": "All the tests check equality but no test checks in-equality. operator\u003d\u003d that always returns true might satisfy them. Can you add a test for in-equality (here and below)?",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 13
       },
       "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
