@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "0a7df412_9032a9f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-22T13:45:47Z",
+      "side": 1,
+      "message": "Take a look at ReduceFastApiCall, it\u0027s easy to see which conditions need to be met so that we don\u0027t insert this operator.",
+      "parentUuid": "0f1197df_d5bc4073",
+      "revId": "3367123c2f863cc031b7fa84112e0810d010d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c87b4240_6da1ee63",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "No, I can\u0027t, because if receiver was a ConverReceiver node, then it needs to be wired in the effect chain (as the code was originally doing).",
       "parentUuid": "c87b4240_6da1ee63",
+      "range": {
+        "startLine": 3616,
+        "startChar": 64,
+        "endLine": 3616,
+        "endChar": 74
+      },
+      "revId": "3367123c2f863cc031b7fa84112e0810d010d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c11d09_28350820",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3616,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-22T13:45:47Z",
+      "side": 1,
+      "message": "That\u0027s exactly why we update \"effect\" when inserting the ConvertReceiver operator.",
+      "parentUuid": "3103bb30_0f4f8f72",
       "range": {
         "startLine": 3616,
         "startChar": 64,
