@@ -88,6 +88,40 @@
       "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd9f5f4_b171760c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-22T05:46:38Z",
+      "side": 1,
+      "message": "Thanks! Leaving this to mlippautz as a base owner, just two comments below.",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3df3601d_790ae6b1",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-22T05:46:38Z",
+      "side": 1,
+      "message": "Two points:\n\n1. defined(__APPLE) could be expressed by V8_OS_MACOSX\n2. Do we really want to check the host OS and the target arch? Otherwise you could use V8_TARGET_OS_MACOSX.",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
