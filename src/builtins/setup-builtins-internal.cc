@@ -176,6 +176,7 @@ Code BuildWithCodeStubAssemblerCS(Isolate* isolate, int32_t builtin_index,
                                   CodeAssemblerGenerator generator,
                                   CallDescriptors::Key interface_descriptor,
                                   const char* name) {
+  // if (name == std::string("CallWithSpread")) FLAG_trace_turbo_alloc = true;
   HandleScope scope(isolate);
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
@@ -193,6 +194,7 @@ Code BuildWithCodeStubAssemblerCS(Isolate* isolate, int32_t builtin_index,
   Handle<Code> code = compiler::CodeAssembler::GenerateCode(
       &state, BuiltinAssemblerOptions(isolate, builtin_index),
       ProfileDataFromFile::TryRead(name));
+  // FLAG_trace_turbo_alloc = false;
   return *code;
 }
 
