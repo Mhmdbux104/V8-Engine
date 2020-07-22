@@ -148,6 +148,29 @@
     },
     {
       "key": {
+        "uuid": "c82bf715_3e3ced76",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-22T08:51:31Z",
+      "side": 1,
+      "message": "nit: respect 80 char line width",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 87
+      },
+      "revId": "53f2b1c8d3d5989eabd63a9b262726d70febf35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee45c0b2_19675d63",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 10
