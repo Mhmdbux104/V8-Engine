@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7454c20e_32339c51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-22T13:06:00Z",
+      "side": 1,
+      "message": "Mythri and Georg, ptal. Ross fyi, feel free to comment as well.",
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
