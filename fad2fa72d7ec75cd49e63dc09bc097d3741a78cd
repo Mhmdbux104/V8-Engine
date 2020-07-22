@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "6f6b070f_0b543189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-22T13:53:31Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Landing.",
+      "revId": "fad2fa72d7ec75cd49e63dc09bc097d3741a78cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f79ec59_32245e5c",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -36,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "1c86fc33_8d76147c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5467,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-22T13:53:31Z",
+      "side": 1,
+      "message": "That\u0027s what line 5507 is for: the {IfTrue} gets merged into the \"cast failed\" control node. Up here, setting control to \"not an i31\" is correct; in particular the map load in line 5485 must not be executed on i31s (because it would segfault).",
+      "parentUuid": "3f79ec59_32245e5c",
+      "revId": "fad2fa72d7ec75cd49e63dc09bc097d3741a78cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce69d1db_9aa5c094",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -50,6 +85,24 @@
       "revId": "fad2fa72d7ec75cd49e63dc09bc097d3741a78cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c35460_7251b722",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5471,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-22T13:53:31Z",
+      "side": 1,
+      "message": "Well, yes, but the static \"knowledge\" is the code we humans put into the decoder, and like a DCHECK this verifies that we got the static logic correct :-)\nSee the implementation of {AssertFalse} above: this would crash in Debug mode if the check failed.",
+      "parentUuid": "ce69d1db_9aa5c094",
+      "revId": "fad2fa72d7ec75cd49e63dc09bc097d3741a78cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
