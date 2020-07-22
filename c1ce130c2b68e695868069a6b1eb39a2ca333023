@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "4e40d725_85696505",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-22T11:16:24Z",
+      "side": 1,
+      "message": "Done! I found that click listener attached to td so get the parent and accessed the entry",
+      "parentUuid": "a7388d2c_ba9d8c14",
+      "revId": "c1ce130c2b68e695868069a6b1eb39a2ca333023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe5b92b1_b0b5e8ed",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 14
@@ -56,6 +74,30 @@
       "revId": "c1ce130c2b68e695868069a6b1eb39a2ca333023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc09ec53_e72b18bb",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-22T11:16:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe5b92b1_b0b5e8ed",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 57
+      },
+      "revId": "c1ce130c2b68e695868069a6b1eb39a2ca333023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
