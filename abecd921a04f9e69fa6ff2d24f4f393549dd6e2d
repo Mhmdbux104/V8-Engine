@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "4aafd796_54ebf904",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-22T13:53:38Z",
+      "side": 1,
+      "message": "As we discussed before, right now we\u0027re iterating source positions using the table\u0027s raw object address, so when the table moves the iterator is no longer safe to use.",
+      "parentUuid": "bbc37eb0_f0f81363",
+      "revId": "abecd921a04f9e69fa6ff2d24f4f393549dd6e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0e300c7_106e0278",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 3
