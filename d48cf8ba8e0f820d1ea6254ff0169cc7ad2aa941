@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29d5f612_8087ce22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-23T12:58:37Z",
+      "side": 1,
+      "message": "Tobias, PTAL at the PS1 vs PS2 diff which fixes an issue with GCC. I\u0027ve taken the ALIGNAS macro from chromium\u0027s base/compiler_specific.h implementation.",
+      "revId": "d48cf8ba8e0f820d1ea6254ff0169cc7ad2aa941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
