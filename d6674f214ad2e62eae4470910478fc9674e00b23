@@ -1,0 +1,452 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8931c36f_4dc2952c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "inter-block sounds like between different blocks, isn\u0027t it \"intra-block\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de6ebfd_5e4abc44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "Thank you! LGTM. I only have a bunch of minor comments and some questions where I had difficulty to understand the code.",
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1694c52_94e1d89f",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "Could we DCHECK that the register is valid here? I saw uses of this (RegisterState::HasRegisterData) where an invalid index would lead to harder to debug out-of-bounds accesses.",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "094f707d_ae2a07e1",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "can",
+      "range": {
+        "startLine": 277,
+        "startChar": 49,
+        "endLine": 277,
+        "endChar": 52
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4ce7f10_8f99ee22",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "there seems to be a word missing after |allocated|",
+      "range": {
+        "startLine": 296,
+        "startChar": 39,
+        "endLine": 296,
+        "endChar": 54
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2125d397_249455df",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "uses",
+      "range": {
+        "startLine": 321,
+        "startChar": 44,
+        "endLine": 321,
+        "endChar": 47
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f820a2f5_a266a7e2",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "What is the meaning of this instr_index()? Is it something like an instruction dominating all uses of this register reachable from the current point?",
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c138fd7_51e09952",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "Does turning a single bool into a bitfield really save anything?",
+      "range": {
+        "startLine": 358,
+        "startChar": 4,
+        "endLine": 358,
+        "endChar": 38
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06836bcb_0d456f83",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "If I understand it right, the reason this invariant is maintained even though a register can have many uses is that SinglePassRegisterAllocator::AllocateUse commits and thereby resets the register state before re-allocating it for every use. I find this a bit counter-intuitive.",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 389,
+        "endChar": 26
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07ec7fa4_2cdfb2a1",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "I don\u0027t understand where this condition comes in in the code.",
+      "range": {
+        "startLine": 413,
+        "startChar": 49,
+        "endLine": 415,
+        "endChar": 12
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5dc00cd_c5621ae2",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "I think it would be helpful if this comment explained the difference between SinglePassRegisterAllocator and FastRegisterAllocator. If I get it right, then it\u0027s mostly that FastRegisterAllocator uses two copies of SinglePassRegisterAllocator for floating-point and general purpose registers respectively.",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 23
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85901194_81f166f4",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "2 typos",
+      "range": {
+        "startLine": 604,
+        "startChar": 17,
+        "endLine": 604,
+        "endChar": 32
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a1b6c48_4490bf99",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "What is the difference between the registers stored in RegisterState, in_use_at_*_bits_, assigned_registers, and allocated_register_bits_? I think assigned_registers is global, while the others seem to be related to the current position in the code, but I don\u0027t understand their difference.",
+      "range": {
+        "startLine": 824,
+        "startChar": 34,
+        "endLine": 824,
+        "endChar": 50
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b987e414_bd216c58",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "GetUnblockedRegister() sounds like there is no choice. How about ChooseRegisterToSpill()? The same applies to GetFreeRegister().",
+      "range": {
+        "startLine": 906,
+        "startChar": 43,
+        "endLine": 906,
+        "endChar": 63
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c07e3d27_3ba5f326",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "I don\u0027t understand how the comment relates to the code. Where is the second register that would conflict?",
+      "range": {
+        "startLine": 977,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 60
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61891371_26b1326a",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "The AllocateRegister function does a bit little given it\u0027s name (especially if compared to AllocateRegisters, but also if compared to for example AllocateUse), as it only does some bookkeeping for SinglePassRegisterAllocator state. I don\u0027t have a concrete counter-proposal, but having so many Allocate* functions with very different scope is a bit confusing.",
+      "range": {
+        "startLine": 1003,
+        "startChar": 2,
+        "endLine": 1003,
+        "endChar": 18
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab9f52d_6d20164e",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this works. We treat the input as a spilled use of the output?",
+      "range": {
+        "startLine": 1201,
+        "startChar": 4,
+        "endLine": 1202,
+        "endChar": 66
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c8243f7_e97d22aa",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "Is this the same as the following?\n\n UnallocatedOperand unconstrained_input(\n       UnallocatedOperand::REGISTER_OR_SLOT, input_vreg);\n MoveOperands* move_ops \u003d data()-\u003eAddGapMove(instr_index, Instruction::END,\n                                  unconstrained_input, PendingOperand());\n\nIf so, we could remove the AddPendingOperandGapMove function.",
+      "range": {
+        "startLine": 1207,
+        "startChar": 4,
+        "endLine": 1211,
+        "endChar": 79
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f30af737_e87d98ec",
+        "filename": "src/compiler/backend/fast-register-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "|",
+      "range": {
+        "startLine": 52,
+        "startChar": 36,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d8096e_6181888d",
+        "filename": "src/compiler/backend/fast-register-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-23T11:59:25Z",
+      "side": 1,
+      "message": "to determine what?",
+      "range": {
+        "startLine": 97,
+        "startChar": 42,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
