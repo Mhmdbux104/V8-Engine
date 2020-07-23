@@ -64,6 +64,7 @@
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/js-weak-refs-inl.h"
 #include "src/objects/module-inl.h"
+#include "src/objects/object-list-macros.h"
 #include "src/objects/promise-inl.h"
 #include "src/objects/prototype.h"
 #include "src/objects/slots.h"
@@ -2450,9 +2451,6 @@ void Isolate::PopPromise() {
 }
 
 namespace {
-bool InternalPromiseHasUserDefinedRejectHandler(Isolate* isolate,
-                                                Handle<JSPromise> promise);
-
 bool PromiseHandlerCheck(Isolate* isolate, Handle<JSReceiver> handler,
                          Handle<JSReceiver> deferred_promise) {
   // Recurse to the forwarding Promise, if any. This may be due to
@@ -2464,75 +2462,68 @@ bool PromiseHandlerCheck(Isolate* isolate, Handle<JSReceiver> handler,
   // Otherwise, this is a real reject handler for the Promise.
   Handle<Symbol> key = isolate->factory()->promise_forwarding_handler_symbol();
   Handle<Object> forwarding_handler = JSReceiver::GetDataProperty(handler, key);
-  if (forwarding_handler->IsUndefined(isolate)) {
-    return true;
-  }
-
-  if (!deferred_promise->IsJSPromise()) {
-    return true;
-  }
-
-  return InternalPromiseHasUserDefinedRejectHandler(
-      isolate, Handle<JSPromise>::cast(deferred_promise));
+  if (forwarding_handler->IsUndefined(isolate)) return true;
+  return isolate->PromiseHasUserDefinedRejectHandler(
+      Handle<JSPromise>::cast(deferred_promise));
 }
 
-bool InternalPromiseHasUserDefinedRejectHandler(Isolate* isolate,
-                                                Handle<JSPromise> promise) {
-  // If this promise was marked as being handled by a catch block
-  // in an async function, then it has a user-defined reject handler.
-  if (promise->handled_hint()) return true;
-
-  // If this Promise is subsumed by another Promise (a Promise resolved
-  // with another Promise, or an intermediate, hidden, throwaway Promise
-  // within async/await), then recurse on the outer Promise.
-  // In this case, the dependency is one possible way that the Promise
-  // could be resolved, so it does not subsume the other following cases.
-  Handle<Symbol> key = isolate->factory()->promise_handled_by_symbol();
-  Handle<Object> outer_promise_obj = JSObject::GetDataProperty(promise, key);
-  if (outer_promise_obj->IsJSPromise() &&
-      InternalPromiseHasUserDefinedRejectHandler(
-          isolate, Handle<JSPromise>::cast(outer_promise_obj))) {
-    return true;
-  }
-
-  if (promise->status() == Promise::kPending) {
-    for (Handle<Object> current(promise->reactions(), isolate);
-         !current->IsSmi();) {
-      Handle<PromiseReaction> reaction = Handle<PromiseReaction>::cast(current);
-      Handle<HeapObject> promise_or_capability(
-          reaction->promise_or_capability(), isolate);
-      if (!promise_or_capability->IsUndefined(isolate)) {
-        Handle<JSPromise> promise = Handle<JSPromise>::cast(
-            promise_or_capability->IsJSPromise()
-                ? promise_or_capability
-                : handle(Handle<PromiseCapability>::cast(promise_or_capability)
-                             ->promise(),
-                         isolate));
-        if (reaction->reject_handler().IsUndefined(isolate)) {
-          if (InternalPromiseHasUserDefinedRejectHandler(isolate, promise)) {
-            return true;
-          }
-        } else {
-          Handle<JSReceiver> current_handler(
-              JSReceiver::cast(reaction->reject_handler()), isolate);
-          if (PromiseHandlerCheck(isolate, current_handler, promise)) {
-            return true;
-          }
+bool InternalPromiseReactionsHaveUserDefinedRejectionHandler(
+    Isolate* isolate, Handle<JSPromise> promise) {
+  Handle<Object> current(promise->reactions(), isolate);
+  while (!current->IsSmi()) {
+    Handle<PromiseReaction> reaction = Handle<PromiseReaction>::cast(current);
+    Handle<HeapObject> promise_or_capability(reaction->promise_or_capability(),
+                                             isolate);
+    if (!promise_or_capability->IsUndefined(isolate)) {
+      Handle<JSPromise> promise = Handle<JSPromise>::cast(
+          promise_or_capability->IsJSPromise()
+              ? promise_or_capability
+              : handle(Handle<PromiseCapability>::cast(promise_or_capability)
+                           ->promise(),
+                       isolate));
+      if (reaction->reject_handler().IsUndefined(isolate)) {
+        if (isolate->PromiseHasUserDefinedRejectHandler(promise)) {
+          return true;
+        }
+      } else {
+        Handle<JSReceiver> current_handler(
+            JSReceiver::cast(reaction->reject_handler()), isolate);
+        if (!current_handler->IsJSPromise()) return true;
+        if (PromiseHandlerCheck(isolate, current_handler, promise)) {
+          return true;
         }
       }
-      current = handle(reaction->next(), isolate);
     }
+    current = handle(reaction->next(), isolate);
   }
-
   return false;
 }
 
 }  // namespace
 
-bool Isolate::PromiseHasUserDefinedRejectHandler(Handle<Object> promise) {
-  if (!promise->IsJSPromise()) return false;
-  return InternalPromiseHasUserDefinedRejectHandler(
-      this, Handle<JSPromise>::cast(promise));
+bool Isolate::PromiseHasUserDefinedRejectHandler(Handle<JSPromise> promise) {
+  // If this Promise is subsumed by another Promise (a Promise resolved
+  // with another Promise, or an intermediate, hidden, throwaway Promise
+  // within async/await), then recurse on the outer Promise.
+  // In this case, the dependency is one possible way that the Promise
+  // could be resolved, so it does not subsume the other following cases.
+  Handle<Symbol> key = factory()->promise_handled_by_symbol();
+
+  Handle<JSPromise> current = promise;
+  while (true) {
+    // If this promise was marked as being handled by a catch block
+    // in an async function, then it has a user-defined reject handler.
+    if (current->handled_hint()) return true;
+    Handle<Object> outer_promise_obj = JSObject::GetDataProperty(promise, key);
+    if (!outer_promise_obj->IsJSPromise()) break;
+    current = Handle<JSPromise>::cast(outer_promise_obj);
+    if (current->status() != Promise::kPending) return false;
+    if (InternalPromiseReactionsHaveUserDefinedRejectionHandler(this,
+                                                                current)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 Handle<Object> Isolate::GetPromiseOnStackOnThrow() {
@@ -2591,7 +2582,9 @@ Handle<Object> Isolate::GetPromiseOnStackOnThrow() {
         // assume that async function calls are awaited.
         if (!promise_on_stack) return retval;
         retval = promise_on_stack->promise();
-        if (PromiseHasUserDefinedRejectHandler(retval)) {
+        if (!retval->IsJSPromise()) return retval;
+        if (this->PromiseHasUserDefinedRejectHandler(
+                Handle<JSPromise>::cast(retval))) {
           return retval;
         }
         promise_on_stack = promise_on_stack->prev();
