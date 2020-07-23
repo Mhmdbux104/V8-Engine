@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7857f740_98fbdc86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-23T12:47:51Z",
+      "side": 1,
+      "message": "Thanks Mythri for catching the fact that it could be IntPtr instead of BInt.\nWe now have one less templated method and the CL is simpler too!",
+      "revId": "3c1ce54404596386b8e62c6db7bdacb14568fe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bb78b23_73455c2c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4200,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-23T12:47:51Z",
+      "side": 1,
+      "message": "Inlined ParameterToTagged since length is always IntPtrT.",
+      "range": {
+        "startLine": 4200,
+        "startChar": 59,
+        "endLine": 4200,
+        "endChar": 65
+      },
+      "revId": "3c1ce54404596386b8e62c6db7bdacb14568fe56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
