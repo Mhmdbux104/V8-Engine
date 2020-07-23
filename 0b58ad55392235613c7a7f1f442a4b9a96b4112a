@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb34b162_0909e3fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-23T10:09:37Z",
+      "side": 1,
+      "message": "ptal this is a quick fix needed for https://chromium-review.googlesource.com/c/v8/v8/+/2307217\n\nThis may also uncover other issues because until now tasks posted by V8 were not run in inspector tests.",
+      "revId": "0b58ad55392235613c7a7f1f442a4b9a96b4112a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
