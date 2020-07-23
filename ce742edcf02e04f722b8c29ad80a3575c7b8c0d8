@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "504555a7_cca7fbb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-23T13:04:11Z",
+      "side": 1,
+      "message": "Okay, without inline we need many more V8_EXPORT_PRIVATE decls. I added them in macros for convenience now but we\u0027ll probably want a better solution if we permanentize this.",
+      "revId": "ce742edcf02e04f722b8c29ad80a3575c7b8c0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
