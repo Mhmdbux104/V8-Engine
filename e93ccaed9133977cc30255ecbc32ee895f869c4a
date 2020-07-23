@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3451be4_c793ed24",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T18:59:21Z",
+      "side": 1,
+      "message": "80 char limit",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 98
+      },
+      "revId": "e93ccaed9133977cc30255ecbc32ee895f869c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a61ebd2_0b5d6429",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T18:59:21Z",
+      "side": 1,
+      "message": "future-cl: just assign timeline directly to the icPanel and let it handle the rest",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 75
+      },
+      "revId": "e93ccaed9133977cc30255ecbc32ee895f869c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "919f0293_07f9e60a",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T18:59:21Z",
+      "side": 1,
+      "message": "80 char limit",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 86
+      },
+      "revId": "e93ccaed9133977cc30255ecbc32ee895f869c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "651981f1_dee73daf",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T18:59:21Z",
+      "side": 1,
+      "message": "2 proposals to fix this:\na) just set transitions on the create timeline object and pass a single object along, or\nb) create a custom Timeline subclass here in the map processors which has the this finalize method on it\n\nIn either case, you can remove all the transition variables throughout the code and just pass along a single timeline object as s single source of thruth",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 33
+      },
+      "revId": "e93ccaed9133977cc30255ecbc32ee895f869c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc76587_a44fefa1",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T18:59:21Z",
+      "side": 1,
+      "message": "count and filter are generic methods that can live on the timeline",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "e93ccaed9133977cc30255ecbc32ee895f869c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0ed2c2_c46de207",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T18:59:21Z",
+      "side": 1,
+      "message": "... \u003d this.filter(...)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 45
+      },
+      "revId": "e93ccaed9133977cc30255ecbc32ee895f869c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "341b13de_208dbf7d",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T18:59:21Z",
+      "side": 1,
+      "message": "this does not belong here, maybe only leave a generic getBreakdown(map_fn) here,",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 3
+      },
+      "revId": "e93ccaed9133977cc30255ecbc32ee895f869c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
