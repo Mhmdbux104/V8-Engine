@@ -639,6 +639,7 @@ class JSReceiver;
 class JSArray;
 class JSFunction;
 class JSObject;
+class LocalIsolate;
 class MacroAssembler;
 class Map;
 class MapSpace;

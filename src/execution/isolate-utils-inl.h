@@ -9,6 +9,7 @@
 #include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/execution/local-isolate-wrapper.h"
+#include "src/execution/off-thread-isolate.h"
 #include "src/heap/heap-write-barrier-inl.h"
 
 namespace v8 {
