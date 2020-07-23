@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c098017b_193c7048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-23T12:30:38Z",
+      "side": 1,
+      "message": "PTAL. Also running a pinpoint job here https://pinpoint-dot-chromeperf.appspot.com/job/121b3e04920000.",
+      "revId": "79c30bb50ae0972e9c5a50a83a65c416fba6a1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
