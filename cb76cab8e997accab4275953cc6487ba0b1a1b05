@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5fa690fc_2ae122a1",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4820,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-07-23T05:36:56Z",
+      "side": 1,
+      "message": "No need to worry about it. In my CL I\u0027m setting it up so that we get 1 read per Nexus instance, and those values are cached.\n\nSo you can call ic_state() and other functions as often as you like from the background thread, but the values come from a single read (which also has a synchronization primitive, at least in the first version).",
+      "parentUuid": "2fd2acc7_77deb6b5",
+      "revId": "cb76cab8e997accab4275953cc6487ba0b1a1b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e882315e_ea8f78be",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 20
