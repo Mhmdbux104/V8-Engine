@@ -725,9 +725,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // on the contents of the Promise stack
   Handle<Object> GetPromiseOnStackOnThrow();
 
-  // Heuristically guess whether a Promise is handled by user catch handler
-  bool PromiseHasUserDefinedRejectHandler(Handle<Object> promise);
-
   class ExceptionScope {
    public:
     // Scope currently can only be used for regular exceptions,
