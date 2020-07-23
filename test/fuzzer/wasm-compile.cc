@@ -481,7 +481,16 @@ class WasmGenerator {
       Generate(sig->GetParam(i), data);
     }
     // Emit call.
-    builder_->EmitWithU32V(kExprCallFunction, func_index);
+    // If the return types of the callee happen to match the return types of the
+    // caller, generate a tail call.
+    if (std::equal(sig->returns().begin(), sig->returns().end(),
+                   builder_->signature()->returns().begin(),
+                   builder_->signature()->returns().end())) {
+      builder_->EmitWithU32V(kExprReturnCall, func_index);
+      return;
+    } else {
+      builder_->EmitWithU32V(kExprCallFunction, func_index);
+    }
     if (sig->return_count() == 0 && wanted_type != kWasmStmt) {
       // The call did not generate a value. Thus just generate it here.
       Generate(wanted_type, data);
