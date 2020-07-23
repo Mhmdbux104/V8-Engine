@@ -16,6 +16,23 @@
       "revId": "b55239c97245d42d11babc24e199d595cc357ffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55d881a6_9d0bf970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-23T09:28:11Z",
+      "side": 1,
+      "message": "Adding @yangguo as samples/ owner",
+      "revId": "b55239c97245d42d11babc24e199d595cc357ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
