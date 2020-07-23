@@ -16,6 +16,23 @@
       "revId": "4af417ba1d2deedffc3be535c841d408b6c80ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "112b2057_7c3b05cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-07-23T17:02:10Z",
+      "side": 1,
+      "message": "That simple, huh... dunno why I thought there might be complications.\n\nLGTM.",
+      "revId": "4af417ba1d2deedffc3be535c841d408b6c80ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
