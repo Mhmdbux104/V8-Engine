@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "68ed2f45_f34f4616",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-23T18:28:57Z",
+      "side": 1,
+      "message": "Carried those to the State in app-model.js ✔",
+      "parentUuid": "d9d4c805_3784c478",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "412369c8_9d6ce47c",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 5
@@ -62,6 +86,30 @@
       "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3973d0ea_fa478ed7",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-23T18:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "412369c8_9d6ce47c",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "e8105a84_956ec22b",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-23T18:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d4a7293_4b0d715f",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb3bfd5b_0d45d1ed",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 5
@@ -102,6 +174,24 @@
       "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "376640bf_76a61698",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-23T18:28:57Z",
+      "side": 1,
+      "message": "I modified to return timeline ✔",
+      "parentUuid": "fb3bfd5b_0d45d1ed",
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "aceed6a8_3a75080b",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-23T18:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02512a97_2195d801",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 16
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b705aab_e9605c3a",
         "filename": "tools/system-analyzer/map-processor.mjs",
         "patchSetId": 5
@@ -148,6 +262,30 @@
       "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43eeae9a_d56be191",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-23T18:28:57Z",
+      "side": 1,
+      "message": "I noticed the transitions also used by the Stats panel. I added timeline methods related with transitions there",
+      "parentUuid": "0b705aab_e9605c3a",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 33
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +312,30 @@
     },
     {
       "key": {
+        "uuid": "1376e088_0e2b9c6b",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-23T18:28:57Z",
+      "side": 1,
+      "message": "Done. Carried to stats view",
+      "parentUuid": "80887ef0_31ca4605",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 668,
+        "endChar": 3
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1265ddc8_60b9e2cd",
         "filename": "tools/system-analyzer/map-processor.mjs",
         "patchSetId": 5
@@ -194,6 +356,30 @@
       "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e474ccd_b1c6e2d6",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-23T18:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1265ddc8_60b9e2cd",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 687,
+        "endChar": 13
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
