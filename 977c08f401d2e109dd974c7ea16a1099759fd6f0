@@ -16,6 +16,40 @@
       "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e05d51df_e24fca54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-23T10:59:53Z",
+      "side": 1,
+      "message": "Thanks Jakob! I am not too familiar with compiler code. lgtm on interpreter/ and runtime-profiler.",
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7f9aec3_38cca260",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-23T10:59:53Z",
+      "side": 1,
+      "message": "Given that we want to look at the current code on function + SFI when determining how to tier up in I was wondering if we could unify these two BytecodeBudgetInterrupt functions? I am also fine as is and we could decide later after we have actually implemented tiering up.",
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
