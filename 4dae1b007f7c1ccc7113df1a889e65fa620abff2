@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "ebec5e14_e1194a5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-23T13:18:45Z",
+      "side": 1,
+      "message": "When the *wasm* function has no parameters and no return value, not the JS function.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a36675c_f6f73006",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -30,6 +47,23 @@
       "writtenOn": "2020-07-23T11:01:53Z",
       "side": 1,
       "message": "Thanks, Eva! First round of comments, will take another look specifically at the wrapper code when the comments are addressed.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82304d0f_e8a238ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-23T13:18:45Z",
+      "side": 1,
+      "message": "Thanks Eva, looks quite good already! Some comments below.",
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "3d3cd200_c5dbf551",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3213,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-23T13:18:45Z",
+      "side": 1,
+      "message": "The operand names should at least be more explicit about what they point to IMO, e.g. \"instance_root_offset\" in this case, but inlining would also be fine.",
+      "parentUuid": "7071bb37_65998a45",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b1a9d16_030d08b0",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -149,6 +201,41 @@
       "writtenOn": "2020-07-23T11:01:53Z",
       "side": 1,
       "message": "This should be fixed before landing.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df52f4ef_48e0f5c0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3246,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-23T13:18:45Z",
+      "side": 1,
+      "message": "This just looks like the first available spill slot, reserved by the subq l.3193. [rbp-0x8] and [rbp-0x10] are already occupied by the first two pushes.\nWe could skip the subq before, and do a pushq(rsi)/popq(rbx) instead to save and restore the register, so that we don\u0027t have to hardcode an offset.",
+      "parentUuid": "8b1a9d16_030d08b0",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e84b80_51a14fc4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-23T13:18:45Z",
+      "side": 1,
+      "message": "That does not sound right, the instance register is rsi on x64 (see kWasmInstanceRegister in register-x64.h). Not sure why the mov is there in the TurboFan-generated wrapper, there might be something wrong here.\nWe should just skip this mov since the instance is already in rsi at this point.",
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
