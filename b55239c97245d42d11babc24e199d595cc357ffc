@@ -33,6 +33,23 @@
       "revId": "b55239c97245d42d11babc24e199d595cc357ffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089e2909_5142dd31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-07-23T09:30:45Z",
+      "side": 1,
+      "message": "Rubberstamp LGTM.\n\nPlease add one of you to v8/samples/OWNERS :)",
+      "revId": "b55239c97245d42d11babc24e199d595cc357ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
