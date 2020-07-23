@@ -103,6 +103,24 @@
       "revId": "90b7aecca4af4e7f4fbde949f03907f2512da961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daeb58da_d9f330cb",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-23T09:06:48Z",
+      "side": 1,
+      "message": "+1 to what Santiago said.\n\nI think templatization is a better way than BInt because when BInt is defined as IntPtrT the compiler will complain about duplicate signatures if we add BInt and IntPtrT overloads.\nIn some cases some TIndex are also UintPtrT, so templatization avoids duplication.\n\nTL;DR;: ParameterMode and BInt\nThe idea behind ParameterMode existence was to avoid some Smi untagging where it\u0027s possible and using Smi value in array element offset computation. BInt was introduced as a Torque alternative to bare Node* values since we needed a static type to tag TNode with.\nSo, BInt is basically \"a most suitable index type which can be used when we have or need a Smi value\" on current platform.\n\nIn many cases we already have UintPtrT/IntPtrT index values in our hands, so it doesn\u0027t make sense to require conversions to BInts to compute element offset, that\u0027s why we need separate IntPtrT/UintPtrT definitions.\n\nOnce we remove ParameterMode completely, we should consider using TaggedIndex instead of BInts as the former might give us more benefits.",
+      "parentUuid": "52588a7e_d00a3f8a",
+      "revId": "90b7aecca4af4e7f4fbde949f03907f2512da961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
