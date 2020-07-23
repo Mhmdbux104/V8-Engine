@@ -33,6 +33,24 @@
       "revId": "938ed34159441b6159b818bd6b5b3757c70df928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456d731a_c5015c10",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-23T10:18:10Z",
+      "side": 0,
+      "message": "Done. IMO it makes sense to remove it, but maybe not as a drive-by here without more discussion 😊",
+      "parentUuid": "02044e75_e8a77dd1",
+      "revId": "938ed34159441b6159b818bd6b5b3757c70df928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
