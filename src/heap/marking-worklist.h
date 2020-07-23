@@ -9,13 +9,13 @@
 #include <vector>
 
 #include "src/heap/marking.h"
-#include "src/heap/worklist.h"
+#include "src/heap/worklist2.h"
 #include "src/objects/heap-object.h"
 
 namespace v8 {
 namespace internal {
 
-using MarkingWorklist = Worklist<HeapObject, 64>;
+using MarkingWorklist = Worklist2<HeapObject, 64>;
 using EmbedderTracingWorklist = Worklist<HeapObject, 16>;
 
 // The index of the main thread task used by concurrent/parallel GC.
@@ -57,6 +57,11 @@ const int kMainThreadTask = 0;
 struct ContextWorklistPair {
   Address context;
   MarkingWorklist* worklist;
+};
+
+struct ContextWorklistLocalPair {
+  Address context;
+  MarkingWorklist::Local* worklist;
 };
 
 // A helper class that owns all marking worklists.
@@ -145,13 +150,13 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
   MarkingWorklists(int task_id, MarkingWorklistsHolder* holder);
 
   void Push(HeapObject object) {
-    bool success = active_->Push(task_id_, object);
+    bool success = active_->Push(object);
     USE(success);
     DCHECK(success);
   }
 
   bool Pop(HeapObject* object) {
-    if (active_->Pop(task_id_, object)) return true;
+    if (active_->Pop(object)) return true;
     if (!is_per_context_mode_) return false;
     // The active worklist is empty. Find any other non-empty worklist and
     // switch the active worklist to it.
@@ -159,12 +164,12 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
   }
 
   void PushOnHold(HeapObject object) {
-    bool success = on_hold_->Push(task_id_, object);
+    bool success = on_hold_->Push(object);
     USE(success);
     DCHECK(success);
   }
 
-  bool PopOnHold(HeapObject* object) { return on_hold_->Pop(task_id_, object); }
+  bool PopOnHold(HeapObject* object) { return on_hold_->Pop(object); }
 
   void PushEmbedder(HeapObject object) {
     bool success = embedder_->Push(task_id_, object);
@@ -199,17 +204,17 @@ class V8_EXPORT_PRIVATE MarkingWorklists {
  private:
   bool PopContext(HeapObject* object);
   Address SwitchToContextSlow(Address context);
-  MarkingWorklist* shared_;
-  MarkingWorklist* on_hold_;
+  MarkingWorklist::Local* shared_;
+  MarkingWorklist::Local* on_hold_;
   EmbedderTracingWorklist* embedder_;
-  MarkingWorklist* active_;
+  MarkingWorklist::Local* active_;
   Address active_context_;
   int task_id_;
   bool is_per_context_mode_;
   // Per-context worklists. For simplicity we treat the shared worklist as
   // the worklist of dummy kSharedContext.
-  std::vector<ContextWorklistPair> context_worklists_;
-  std::unordered_map<Address, MarkingWorklist*> worklist_by_context_;
+  std::vector<ContextWorklistLocalPair> context_worklists_;
+  std::unordered_map<Address, MarkingWorklistLocal*> worklist_by_context_;
 };
 
 }  // namespace internal
