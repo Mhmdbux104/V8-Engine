@@ -16,6 +16,23 @@
       "revId": "938ed34159441b6159b818bd6b5b3757c70df928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02044e75_e8a77dd1",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-07-23T10:11:01Z",
+      "side": 0,
+      "message": "Gosh, I love this comment (I use it as documentation...probably very out of date).\n\nIf it\u0027s still up to date I\u0027d vote to keep it.",
+      "revId": "938ed34159441b6159b818bd6b5b3757c70df928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
