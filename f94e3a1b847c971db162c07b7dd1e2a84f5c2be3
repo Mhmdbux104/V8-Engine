@@ -262,6 +262,24 @@
       "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "394c8053_a1d14424",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-07-23T13:01:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure, because the way it is declared, you could potentially still change where default_embedded_blob_code points to since EmbeddedData only takes a const uint8_t * and not a const uint8_t* const. I could add some attributes to EmbeddedData for the default embedded blob but I don\u0027t know if it\u0027s worth complicating the code for that.",
+      "parentUuid": "9b031ee0_74ab2829",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
