@@ -45,6 +45,29 @@
       "revId": "a35dde0814b715691eadd0a22ded0f5a0aa96cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d014ee3b_9b6741ef",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4208,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-23T13:15:51Z",
+      "side": 0,
+      "message": "Inlined since it was never called with this parameter (and therefore it was always kNone)",
+      "range": {
+        "startLine": 4208,
+        "startChar": 45,
+        "endLine": 4208,
+        "endChar": 66
+      },
+      "revId": "a35dde0814b715691eadd0a22ded0f5a0aa96cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
