@@ -16,6 +16,184 @@
       "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9d4c805_3784c478",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T16:14:29Z",
+      "side": 1,
+      "message": "this should be part of the separate state object, not directly the App",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412369c8_9d6ce47c",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T16:14:29Z",
+      "side": 1,
+      "message": "no defensive programming. You should not send the even in the first place if there is no data.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4a7293_4b0d715f",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T16:14:29Z",
+      "side": 1,
+      "message": "no defensive programming. You should not send the even in the first place if there is no data.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3bfd5b_0d45d1ed",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T16:14:29Z",
+      "side": 1,
+      "message": "let processString return the timeline, like the MapProcessor and remove the getter",
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02512a97_2195d801",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T16:14:29Z",
+      "side": 1,
+      "message": "Move to model/timeline.mjs file.",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 16
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b705aab_e9605c3a",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T16:14:29Z",
+      "side": 1,
+      "message": "this should be only be a temporary object in the MapProcessor",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 33
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80887ef0_31ca4605",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T16:14:29Z",
+      "side": 1,
+      "message": "This should be moved to the map view",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 668,
+        "endChar": 3
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1265ddc8_60b9e2cd",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T16:14:29Z",
+      "side": 1,
+      "message": "Move to model/timeline.mjs file.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 687,
+        "endChar": 13
+      },
+      "revId": "5b15a46775b1133536a668794b73f9652a09ea33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
