@@ -298,6 +298,24 @@
       "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95763e33_c4a95aee",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-07-23T13:48:52Z",
+      "side": 1,
+      "message": "I think for now emit the labels in embedded-file-writer.cc only when cfi is enabled and do the same when making the builtin symbols global is a good solution to avoid any conflicts, and we could keep the use of EmbeddedData::InstructionStartOfBuiltin and the integration with multisnapshot for another CL, since this one is already quite big, if that\u0027s ok with you.",
+      "parentUuid": "e833a4f5_b349e57a",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
