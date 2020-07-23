@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "0c756763_a8d46036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-23T14:01:21Z",
+      "side": 1,
+      "message": "Thanks Santiago! lgtm with a minor comment. Maybe we can also remove the TODO.\n\nSathya, do you think we can remove the TODO?\n\nThanks,\nMythri.",
+      "revId": "9e19c6724b78eb848c48ff91b76bbf3773b49c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30ce8d59_0b52283c",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 4
@@ -39,6 +56,23 @@
       "revId": "9e19c6724b78eb848c48ff91b76bbf3773b49c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61a172f6_acf28e65",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-23T14:01:21Z",
+      "side": 1,
+      "message": "Is this TODO still valid? I am not sure I fully understand this but given we don\u0027t have a mode anymore maybe this is already fixed?\n\n+Sathya",
+      "revId": "9e19c6724b78eb848c48ff91b76bbf3773b49c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
