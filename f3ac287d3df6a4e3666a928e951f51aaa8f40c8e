@@ -16,6 +16,40 @@
       "revId": "f3ac287d3df6a4e3666a928e951f51aaa8f40c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77239fdc_6adfc3d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T15:09:59Z",
+      "side": 1,
+      "message": "Nice, LGTM with a suggestion.",
+      "revId": "f3ac287d3df6a4e3666a928e951f51aaa8f40c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cb6d4a7_2a388f53",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T15:09:59Z",
+      "side": 1,
+      "message": "I think it would be slightly better to additionally flip a coin here, maybe reusing the byte we used above for getting the function index. Something like:\nbool use_return_call \u003d random_byte \u003e 127 \u0026\u0026 std::equal(...);",
+      "revId": "f3ac287d3df6a4e3666a928e951f51aaa8f40c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
