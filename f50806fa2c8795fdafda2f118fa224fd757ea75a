@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d256c3b_54620cae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-23T09:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00fb7d97_d5f95270",
+      "revId": "f50806fa2c8795fdafda2f118fa224fd757ea75a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f5443c5_1a7f6f5a",
         "filename": "src/zone/accounting-allocator.cc",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "f50806fa2c8795fdafda2f118fa224fd757ea75a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52611817_80e9d250",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-23T09:30:18Z",
+      "side": 1,
+      "message": "Indeed, 4 attempts seems to be an overkill here. We\u0027d be fine with any reservation with requested alignment and if the first attempt fails, most likely the second one will fail too. Done.\n\nRe random hint: actually it\u0027s not --predictable that affects the randomness, but rather --random-seed\u003dXX option. I think it\u0027s fine to leave it as is, it\u0027s kinda existing pattern of using PageAllocator class.",
+      "parentUuid": "3f5443c5_1a7f6f5a",
+      "revId": "f50806fa2c8795fdafda2f118fa224fd757ea75a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

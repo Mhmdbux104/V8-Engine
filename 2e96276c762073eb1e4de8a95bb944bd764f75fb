@@ -16,6 +16,24 @@
       "revId": "2e96276c762073eb1e4de8a95bb944bd764f75fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07256d42_94522071",
+        "filename": "src/zone/zone.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-23T09:30:18Z",
+      "side": 0,
+      "message": "The Zone\u0027s allocation position/limit and the Segment\u0027s size are Address and size_t. Thus this limitation looked artificial to me. But this cleanup doesn\u0027t actually belong to this CL, I\u0027ll land it separately.",
+      "parentUuid": "ceb9a960_04c28fec",
+      "revId": "2e96276c762073eb1e4de8a95bb944bd764f75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
