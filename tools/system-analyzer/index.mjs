@@ -15,6 +15,8 @@ class App {
     this.timelinePanelId_ =  timelinePanelId;
     this.icPanelId_ =  icPanelId;
     this.icPanel_ = this.$(icPanelId);
+    document.addEventListener('keydown', e => this.handleKeyDown(e));
+    this.fileLoaded = false;
     this.logFileReader_ = this.$(fileReaderId);
     this.logFileReader_.addEventListener('fileuploadstart',
       e => this.handleFileUpload(e));
@@ -28,6 +30,8 @@ class App {
     this.icPanel_.addEventListener(
       'filepositionclick', e => this.handleFilePositionClick(e));
     this.entries = undefined;
+    this.toggleSwitch = this.$('.theme-switch input[type="checkbox"]');
+    this.toggleSwitch.addEventListener('change', e => this.switchTheme(e));
   }
 
   handleFileUpload(e){
@@ -115,11 +119,13 @@ class App {
     let fileData = e.detail;
     document.state = new State(this.mapPanelId_, this.timelinePanelId_);
     try {
-      document.state.timeline = this.handleLoadTextMapProcessor(fileData.chunk);
+      document.state.timeline =
+        this.handleLoadTextMapProcessor(fileData.chunk);
     } catch (error) {
       console.log(error);
     }
     this.loadICLogFile(fileData);
+    this.fileLoaded = true;
   }
 
   handleMapAddressSearch(e) {
@@ -136,6 +142,12 @@ class App {
     // Set selected IC events on the View
     document.state.filteredEntries = e.detail;
   }
+
+  switchTheme(event) {
+    document.documentElement.dataset.theme =
+      event.target.checked ? 'dark' : 'light';
+  }
 }
+
 
 export {App};
