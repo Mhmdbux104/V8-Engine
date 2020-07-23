@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "061120c7_3758ea9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-23T15:03:21Z",
+      "side": 1,
+      "message": "Basing on the offline chat, this seems to be a good change. I am not familiar with this code though, so I am moving myself to CC",
+      "revId": "0705ec8e0f2d404689010d6570802730ef28d800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
