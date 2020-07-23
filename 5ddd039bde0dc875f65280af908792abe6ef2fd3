@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d55b927_4271d143",
+        "filename": "lib.star",
+        "patchSetId": 20
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1425877
+      },
+      "writtenOn": "2020-07-23T08:22:04Z",
+      "side": 1,
+      "message": "Probably would be nice to reuse this goma_props for builders outside of auto.star somehow.",
+      "revId": "5ddd039bde0dc875f65280af908792abe6ef2fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
