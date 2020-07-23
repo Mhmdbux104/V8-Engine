@@ -16,6 +16,23 @@
       "revId": "4b6442411653fb8649e660be0926fd48a59465e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31eeb69d_7bf68ec1",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-23T12:27:09Z",
+      "side": 1,
+      "message": "this would be the duration of each chunk, maybe rename it to chunkDurationMs? You see the first statement in Timeline.forEachChunkSize which calculates this.\n\nIf you\u0027re unsure about this, this would be the time to add tests for the model in tests/mjsunit/tools/system-analyzer to properly document the behaviour",
+      "revId": "4b6442411653fb8649e660be0926fd48a59465e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
