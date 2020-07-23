@@ -280,6 +280,24 @@
       "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e833a4f5_b349e57a",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-23T13:21:32Z",
+      "side": 1,
+      "message": "We could easily make EmbeddedData::code_ const (would have to remove the nulling out in Dispose, but that\u0027s okay). \n\nNo strong opinion, if all builder are happy I also don\u0027t mind making builtin symbols global.",
+      "parentUuid": "394c8053_a1d14424",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
