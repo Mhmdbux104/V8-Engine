@@ -244,6 +244,24 @@
       "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b031ee0_74ab2829",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-23T08:34:27Z",
+      "side": 1,
+      "message": "All the complexity in isolate.cc is to support our test suite, which sometimes swaps in a different embedded blob. \n\nBut instead of the mutable embedded_blob_code function (and friends), you could use DefaultEmbeddedBlobCode. Would that work?",
+      "parentUuid": "7ee1357e_e7f9d5f8",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
