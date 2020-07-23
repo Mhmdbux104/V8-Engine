@@ -2421,7 +2421,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ ConvertFloat32ToInt32(i.OutputRegister(0), i.InputDoubleRegister(0),
                                kRoundToZero);
       __ b(Condition(0xE), &done, Label::kNear);  // normal case
-      __ lghi(i.OutputRegister(0), Operand::Zero());
+      __ llilh(i.OutputRegister(0), Operand(32768));
+      //__ lghi(i.OutputRegister(0), Operand::Zero());
       __ bind(&done);
       break;
     }
