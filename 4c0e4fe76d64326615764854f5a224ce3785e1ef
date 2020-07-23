@@ -268,6 +268,24 @@
     },
     {
       "key": {
+        "uuid": "fb7267d5_c19210e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-23T06:17:33Z",
+      "side": 1,
+      "message": "\u003e \u003e What is the page size value that’s used by mksnapshot during snapshot generation used for?\n\u003e \u003e \n\u003e \u003e (Are allocation requests made directly from snapshotted code using the snapshot’s idea of the page size? It seems like that would be slightly fragile.)\n\u003e \n\u003e Good question: Jakob? \n\u003e \n\u003e My guess is that it mksnapshot fully prepares pages for the target to be mapped in which is why we need to exactly know where we are running.\n\nAfter sleeping on this:\n\nmksnapshot essentially does two things: it prepares the snapshot .blob files which will be mmapped by chromium at runtime; and it prepares the embedded.S file (for embedded builtins) which is compiled into the final binary. \n\nNeither of these preserves the mksnapshot-time value of the OS page size into runtime. It\u0027s perfectly valid for the mksnapshot-time and runtime values to differ since they run on different platforms in cross builds.\n\nDiscussed with mlippautz offline, we think the DCHECK should either be fixed (it should not be inside a V8_TARGET_ ifdef since it calls the *current* platform\u0027s `sysconf`), or just removed. Continuing discussion here: https://crrev.com/c/2314102.",
+      "parentUuid": "dbcdc2d4_9762fe13",
+      "revId": "4c0e4fe76d64326615764854f5a224ce3785e1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3df3601d_790ae6b1",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 1
