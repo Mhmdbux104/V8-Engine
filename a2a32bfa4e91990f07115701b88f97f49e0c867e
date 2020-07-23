@@ -86,6 +86,30 @@
       "revId": "a2a32bfa4e91990f07115701b88f97f49e0c867e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15944dd6_bc2fdac3",
+        "filename": "src/wasm/simd-shuffle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-23T21:48:03Z",
+      "side": 1,
+      "message": "I changed just this, and the caller in instruction-selector. Will do the rename when cleaning up instruction-selector later.",
+      "parentUuid": "dc0a2321_886837c5",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "a2a32bfa4e91990f07115701b88f97f49e0c867e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
