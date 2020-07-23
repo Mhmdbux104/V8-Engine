@@ -226,6 +226,24 @@
       "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee1357e_e7f9d5f8",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-07-23T08:20:08Z",
+      "side": 1,
+      "message": "The thing is, we need the list to be read-only, as well as the pointer to it, and the way we do now guarantees that it will be in read only memory. I\u0027m not sure how to do that with EmbeddedData::InstructionStartOfBuiltin because the embedded blob comes from a pointer that could be overwritten, as well as the Metadata pointer used in InstructionStartOfBuiltin. However it might work if there was a way to make the current_embedded_blob pointer read only, do you think this could be possible? The code in isolate.cc that deals with this is a bit difficult to understand so I\u0027m not sure how this would work. And anyway for the multisnapshot build, currently cfi is not compatible with multisnapshot, so I could just make the symbols global only if cfi is enabled, to avoid any conflicts.",
+      "parentUuid": "6f14de83_c848a69f",
+      "revId": "f94e3a1b847c971db162c07b7dd1e2a84f5c2be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
