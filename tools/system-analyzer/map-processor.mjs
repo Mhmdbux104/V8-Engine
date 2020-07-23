@@ -113,7 +113,19 @@ class MapProcessor extends LogReader {
 
   finalize() {
     // TODO(cbruni): print stats;
-    this.timeline_.finalize();
+    let id = 0;
+    this.timeline_.forEach(map => {
+      if (map.isRoot()) id = map.finalizeRootMap(id + 1);
+      if (map.edge && map.edge.name) {
+        let edge = map.edge;
+        let list = this.timeline_.transitions.get(edge.name);
+        if (list === undefined) {
+          this.timeline_.transitions.set(edge.name, [edge]);
+        } else {
+          list.push(edge);
+        }
+      }
+    });
     return this.timeline_;
   }
 
@@ -503,22 +515,38 @@ class Edge {
 }
 
 // ===========================================================================
-class Marker {
-  constructor(time, name) {
-    this.time = parseInt(time);
-    this.name = name;
-  }
-}
-
-// ===========================================================================
 class Timeline {
+  #values;
+  #filteredValues;
   constructor() {
-    this.values = [];
+    this.#values = [];
     this.transitions = new Map();
-    this.markers = [];
     this.startTime = 0;
     this.endTime = 0;
   }
+  //TODO(zcankara) Use it as a interface
+  get all(){
+    return this.#values;
+  }
+  get selection(){
+    return this.#filteredValues;
+  }
+  set selection(value){
+    this.#filteredValues = value;
+  }
+  selectTimeRange(start, end){
+    this.#filteredValues =  this.all.filter(
+      e => e.time >= start && e.time <= end);
+  }
+  getChunks(windowSizeMs){
+    //TODO(zcankara) Fill this one
+    return this.chunkSizes(windowSizeMs);
+  }
+  get values(){
+    //TODO(zcankara) Not to break something delete later
+    return this.#values;
+  }
+
 
   push(map) {
     let time = map.time;
@@ -526,9 +554,9 @@ class Timeline {
       // Invalid insertion order, might happen without --single-process,
       // finding insertion point.
       let insertionPoint = this.find(time);
-      this.values.splice(insertionPoint, map);
+      this.#values.splice(insertionPoint, map);
     } else {
-      this.values.push(map);
+      this.#values.push(map);
     }
     if (time > 0) {
       this.endTime = Math.max(this.endTime, time);
@@ -540,29 +568,8 @@ class Timeline {
     }
   }
 
-  addMarker(time, message) {
-    this.markers.push(new Marker(time, message));
-  }
-
-  finalize() {
-    let id = 0;
-    this.forEach(map => {
-      if (map.isRoot()) id = map.finalizeRootMap(id + 1);
-      if (map.edge && map.edge.name) {
-        let edge = map.edge;
-        let list = this.transitions.get(edge.name);
-        if (list === undefined) {
-          this.transitions.set(edge.name, [edge]);
-        } else {
-          list.push(edge);
-        }
-      }
-    });
-    this.markers.sort((a, b) => b.time - a.time);
-  }
-
   at(index) {
-    return this.values[index]
+    return this.#values[index]
   }
 
   isEmpty() {
@@ -570,15 +577,15 @@ class Timeline {
   }
 
   size() {
-    return this.values.length
+    return this.#values.length
   }
 
   first() {
-    return this.values.first()
+    return this.#values.first()
   }
 
   last() {
-    return this.values.last()
+    return this.#values.last()
   }
 
   duration() {
@@ -606,11 +613,9 @@ class Timeline {
 
   chunks(count) {
     let chunks = [];
-    let emptyMarkers = [];
     this.forEachChunkSize(count, (start, end, startTime, endTime) => {
-      let items = this.values.slice(start, end);
-      let markers = this.markersAt(startTime, endTime);
-      chunks.push(new Chunk(chunks.length, startTime, endTime, items, markers));
+      let items = this.#values.slice(start, end);
+      chunks.push(new Chunk(chunks.length, startTime, endTime, items));
     });
     return chunks;
   }
@@ -619,17 +624,11 @@ class Timeline {
     const first = this.find(start);
     if (first < 0) return [];
     const last = this.find(end, first);
-    return this.values.slice(first, last);
+    return this.#values.slice(first, last);
   }
 
   find(time, offset = 0) {
-    return this.basicFind(this.values, each => each.time - time, offset);
-  }
-
-  markersAt(startTime, endTime) {
-    let start = this.basicFind(this.markers, each => each.time - startTime);
-    let end = this.basicFind(this.markers, each => each.time - endTime, start);
-    return this.markers.slice(start, end);
+    return this.basicFind(this.#values, each => each.time - time, offset);
   }
 
   basicFind(array, cmp, offset = 0) {
@@ -647,19 +646,20 @@ class Timeline {
     return min;
   }
 
+
   count(filter) {
-    return this.values.reduce((sum, each) => {
+    return this.#values.reduce((sum, each) => {
       return sum + (filter(each) === true ? 1 : 0);
     }, 0);
   }
 
   filter(predicate) {
-    return this.values.filter(predicate);
+    return this.#values.filter(predicate);
   }
 
   filterUniqueTransitions(filter) {
     // Returns a list of Maps whose parent is not in the list.
-    return this.values.filter(map => {
+    return this.#values.filter(map => {
       if (filter(map) === false) return false;
       let parent = map.parent();
       if (parent === undefined) return true;
@@ -668,15 +668,15 @@ class Timeline {
   }
 
   depthHistogram() {
-    return this.values.histogram(each => each.depth);
+    return this.#values.histogram(each => each.depth);
   }
 
   fanOutHistogram() {
-    return this.values.histogram(each => each.children.length);
+    return this.#values.histogram(each => each.children.length);
   }
 
   forEach(fn) {
-    return this.values.forEach(fn)
+    return this.#values.forEach(fn)
   }
 }
 
@@ -685,12 +685,11 @@ class Timeline {
 
 // ===========================================================================
 class Chunk {
-  constructor(index, start, end, items, markers) {
+  constructor(index, start, end, items) {
     this.index = index;
     this.start = start;
     this.end = end;
     this.items = items;
-    this.markers = markers;
     this.height = 0;
   }
 
@@ -792,4 +791,4 @@ class ArgumentsProcessor extends BaseArgumentsProcessor {
   }
 }
 
-export { MapProcessor, V8Map, kChunkWidth, kChunkHeight};
+export { MapProcessor, V8Map, Timeline, kChunkWidth, kChunkHeight};

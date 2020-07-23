@@ -191,7 +191,6 @@ defineCustomElement('timeline-panel', (templateText) =>
       node.addEventListener('dblclick', e => this.handleChunkDoubleClick(e));
       backgroundTodo.push([chunk, node])
       chunksNode.appendChild(node);
-      chunk.markers.forEach(marker => addTimestamp(marker.time, marker.name));
     }
     this.asyncSetTimelineChunkBackground(backgroundTodo)
 
