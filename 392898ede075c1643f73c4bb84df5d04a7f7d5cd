@@ -227,6 +227,30 @@
       "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50ff3de4_40cd343c",
+        "filename": "test/unittests/heap/js-member-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-23T07:51:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2051825a_5a994c54",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 13
+      },
+      "revId": "392898ede075c1643f73c4bb84df5d04a7f7d5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
