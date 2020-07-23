@@ -52,6 +52,41 @@
       "revId": "183f480d4260ecb67489ac06f2e45fecdef437fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "422a2846_14df845e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-23T07:55:04Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "183f480d4260ecb67489ac06f2e45fecdef437fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06c7c1e3_c6f46dea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-23T07:55:04Z",
+      "side": 1,
+      "message": "I see, thanks.\n\nThis may introduce similar issues for other embedders that override the method. On the other hand, EmbedderGraph is provided by V8, so it is unlikely that embedders override the method.\n\nSince there is no way to avoid potential breakage while preserving the method name, let\u0027s go ahead with this and disable the feature in node and v8/node as you suggested. For v8/node please follow the steps in https://v8.dev/docs/node-integration",
+      "parentUuid": "4f5bf843_635ec082",
+      "revId": "183f480d4260ecb67489ac06f2e45fecdef437fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
