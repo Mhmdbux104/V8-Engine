@@ -10,7 +10,11 @@ import './timeline-panel.mjs';
 import './map-panel.mjs';
 import './log-file-reader.mjs';
 class App {
+  #mapEntries;
+  #icEntries;
+  #timeSelection;
   constructor(fileReaderId, mapPanelId, timelinePanelId, icPanelId) {
+    this.#timeSelection = {start: 0, end: Infinity};
     this.mapPanelId_ =  mapPanelId;
     this.timelinePanelId_ =  timelinePanelId;
     this.icPanelId_ =  icPanelId;
@@ -27,26 +31,28 @@ class App {
       'mapclick', e => this.handleMapClick(e));
     this.icPanel_.addEventListener(
       'filepositionclick', e => this.handleFilePositionClick(e));
-    this.entries = undefined;
   }
 
   handleFileUpload(e){
     this.$('#container').style.display = 'none';
   }
   handleMapClick(e) {
+    if(!e.detail.key) return;
      //TODO(zcankara) Direct the event based on the key and value
      console.log("map: ", e.detail.key);
   }
   handleFilePositionClick(e) {
+    if(!e.detail.key) return;
     //TODO(zcankara) Direct the event based on the key and value
     console.log("filePosition: ", e.detail.key);
   }
 
   handleICTimeFilter(event) {
-    let filteredEntries =  this.entries.filter(
-      e => e.time >= event.detail.startTime && e.time <= event.detail.endTime);
-    console.log("filtered entries: ", filteredEntries);
-    this.icPanel_.filteredEntries = filteredEntries;
+    if(!(event.detail.startTime && event.detail.endTime)) return;
+    this.#timeSelection.start = event.detail.startTime;
+    this.#timeSelection.end = event.detail.endTime;
+    this.#icEntries.selectTimeRange(this.#timeSelection.start, this.#timeSelection.end);
+    this.icPanel_.filteredEntries = this.#icEntries.selection;
   }
 
 
@@ -99,9 +105,9 @@ class App {
       let icProcessor = new CustomIcProcessor();
       icProcessor.processString(fileData.chunk);
       let entries = icProcessor.entries;
-      this.entries = entries;
-      this.icPanel_.filteredEntries = entries;
-      this.icPanel_.count.innerHTML = entries.length;
+      this.#icEntries = new Timeline(entries);
+      this.icPanel_.filteredEntries = this.#icEntries.all;
+      this.icPanel_.count.innerHTML = this.#icEntries.all.length;
     }
     reader.readAsText(fileData.file);
     this.icPanel_.initGroupKeySelect();
@@ -115,7 +121,9 @@ class App {
     let fileData = e.detail;
     document.state = new State(this.mapPanelId_, this.timelinePanelId_);
     try {
-      document.state.timeline = this.handleLoadTextMapProcessor(fileData.chunk);
+      let timeline = this.handleLoadTextMapProcessor(fileData.chunk);
+      this.#mapEntries = new Timeline(timeline.values);
+      document.state.timeline = timeline;
     } catch (error) {
       console.log(error);
     }
@@ -135,6 +143,35 @@ class App {
     if(!e.detail) return;
     // Set selected IC events on the View
     document.state.filteredEntries = e.detail;
+  }
+}
+
+class Timeline {
+  #entries;
+  #filteredEntries;
+  constructor(entries) {
+    this.#entries = entries;
+  }
+  get all(){
+    return this.#entries;
+  }
+  set all(value){
+    this.#entries = value;
+  }
+  get selection(){
+    return this.#filteredEntries;
+  }
+  set selection(value){
+    this.#filteredEntries = value;
+  }
+  selectTimeRange(start, end){
+    this.#filteredEntries =  this.all.filter(
+      e => e.time >= start && e.time <= end);
+  }
+  getChunks(windowSizeMs){
+    //TODO(zcankara) What is windowSizeMs
+    //TODO(zcankara) How can I handle chunks, they processed in Timeline Class of Map Processor.mjs
+    // any recommendations about making this class a wrapper of that class?
   }
 }
 
