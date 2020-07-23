@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c7d93ca_b6c49f2a",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4196,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-07-23T19:56:02Z",
+      "side": 1,
+      "message": "Hello,\n\nIf we wanted to port this change to PPC/S390, which of these ifdefs need be chosen? are these\nput in place based on the way machine instructions get around overflow?\n\nI noticed \"i \u003c lower_bound\" above has to be set to INT32_MIN in all architectures but\"i \u003e\u003d upper_bound\" is machine dependent?",
+      "revId": "51b53dd3eef1bca9095b3096bcd0ecc9793b918e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
