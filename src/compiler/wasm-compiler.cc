@@ -6974,7 +6974,15 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
                                   env->enabled_features);
   builder.BuildWasmImportCallWrapper(kind);
 
-  const char* func_name = "wasm-to-js";
+  // Build a name in the form "wasm-to-js-<kind>-<signature>".
+  constexpr size_t kMaxNameLen = 128;
+  char func_name[kMaxNameLen];
+  int name_prefix_len = SNPrintF(VectorOf(func_name, kMaxNameLen),
+                                 "wasm-to-js-%d-", static_cast<int>(kind));
+  size_t signature_len =
+      PrintSignature(VectorOf(func_name, kMaxNameLen) + name_prefix_len, sig);
+  std::replace(func_name, func_name + name_prefix_len + signature_len, ':',
+               '-');
 
   // Schedule and compile to machine code.
   CallDescriptor* incoming =
