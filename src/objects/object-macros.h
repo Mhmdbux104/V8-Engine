@@ -16,6 +16,19 @@
 
 #include "src/base/memory.h"
 
+// TODO(v8:10749): When we've had a chance to collect performance impact,
+// either move towards using _NONINLINE versions everywhere, or revert back to
+// inline use and remove _NONINLINE macros.
+#define OBJECT_CONSTRUCTORS_NONINLINE(Type, ...)   \
+ public:                                           \
+  constexpr Type() : __VA_ARGS__() {}              \
+                                                   \
+ protected:                                        \
+  template <typename TFieldType, int kFieldOffset> \
+  friend class TaggedField;                        \
+                                                   \
+  explicit Type(Address ptr)
+
 // Since this changes visibility, it should always be last in a class
 // definition.
 #define OBJECT_CONSTRUCTORS(Type, ...)             \
@@ -27,6 +40,9 @@
   friend class TaggedField;                        \
                                                    \
   explicit inline Type(Address ptr)
+
+#define OBJECT_CONSTRUCTORS_IMPL_NONINLINE(Type, Super) \
+  Type::Type(Address ptr) : Super(ptr) { SLOW_DCHECK(Is##Type()); }
 
 #define OBJECT_CONSTRUCTORS_IMPL(Type, Super) \
   inline Type::Type(Address ptr) : Super(ptr) { SLOW_DCHECK(Is##Type()); }
@@ -84,6 +100,10 @@
   inline type name() const;     \
   inline type name(const Isolate* isolate) const;
 
+#define DECL_GETTER_NONINLINE(name, type) \
+  type name() const;                      \
+  type name(const Isolate* isolate) const;
+
 #define DEF_GETTER(holder, name, type)                     \
   type holder::name() const {                              \
     const Isolate* isolate = GetIsolateForPtrCompr(*this); \
@@ -95,6 +115,14 @@
   DECL_GETTER(name, type)            \
   inline void set_##name(type value, \
                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+#define DECL_ACCESSORS_NONINLINE(name, type) \
+  DECL_GETTER_NONINLINE(name, type)          \
+  void set_##name(type value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+#define DECL_CAST_NONINLINE(Type)  \
+  static Type cast(Object object); \
+  static Type unchecked_cast(Object object) { return bit_cast<Type>(object); }
 
 #define DECL_CAST(Type)                                 \
   V8_INLINE static Type cast(Object object);            \
@@ -481,6 +509,20 @@
   void DeoptimizationData::Set##name(int i, type value) {       \
     set(IndexForEntry(i) + k##name##Offset, value);             \
   }
+
+#define TQ_OBJECT_CONSTRUCTORS_NONINLINE(Type)     \
+ public:                                           \
+  constexpr Type() = default;                      \
+                                                   \
+ protected:                                        \
+  template <typename TFieldType, int kFieldOffset> \
+  friend class TaggedField;                        \
+                                                   \
+  explicit Type(Address ptr);                      \
+  friend class TorqueGenerated##Type<Type, Super>;
+
+#define TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(Type) \
+  Type::Type(Address ptr) : TorqueGenerated##Type<Type, Type::Super>(ptr) {}
 
 #define TQ_OBJECT_CONSTRUCTORS(Type)               \
  public:                                           \
