@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "bb10e615_a5d7d6a9",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-07-23T15:00:04Z",
+      "side": 1,
+      "message": "Thanks for the advice!\n\nsrc/compiler/globals.h doesn\u0027t contain anything very big or complex, so I agree that including it in code-assembler.h seems not terrible. However, I\u0027d rather not undercut the message prohibiting include files from src/compiler; if there\u0027s one such file, it might appear that the restriction doesn\u0027t matter and invite more.\n\nsrc/common/globals.h has AssemblerDebugInfo, which is used in r-m-a, c-a, c-s-a, and schedule, so I guess AssemblerDebugInfo serves as a precedent for putting things in src/common/globals.h when they just need to be accessible from a few compiler files.",
+      "parentUuid": "699780bf_98893d3f",
+      "revId": "ef73e42f7399023d0a36511eea6aa8f310e9a29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4020406f_64fb1903",
         "filename": "src/compiler/raw-machine-assembler.h",
         "patchSetId": 1
