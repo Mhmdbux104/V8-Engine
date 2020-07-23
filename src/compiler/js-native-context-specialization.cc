@@ -1050,6 +1050,63 @@ Reduction JSNativeContextSpecialization::ReduceJSStoreGlobal(Node* node) {
   }
 }
 
+void JSNativeContextSpecialization::MergeExceptionNodes(
+    Node* if_exception, ZoneVector<Node*>* if_exceptions) {
+  int const if_exception_count = static_cast<int>(if_exceptions->size());
+  Node* merge = graph()->NewNode(common()->Merge(if_exception_count),
+                                 if_exception_count, &if_exceptions->front());
+  if_exceptions->push_back(merge);
+  Node* ephi =
+      graph()->NewNode(common()->EffectPhi(if_exception_count),
+                       if_exception_count + 1, &if_exceptions->front());
+  Node* phi = graph()->NewNode(
+      common()->Phi(MachineRepresentation::kTagged, if_exception_count),
+      if_exception_count + 1, &if_exceptions->front());
+  ReplaceWithValue(if_exception, phi, ephi, merge);
+}
+
+Reduction JSNativeContextSpecialization::ReduceMinimorphicPropertyAccess(
+    Node* node, Node* value,
+    MinimorphicPropertyAccessFeedback const& feedback) {
+  Node* receiver = NodeProperties::GetValueInput(node, 0);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  MinimorphicPropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
+      feedback, should_disallow_heap_access()
+                    ? SerializationPolicy::kAssumeSerialized
+                    : SerializationPolicy::kSerializeIfNeeded);
+  if (access_info.IsInvalid()) return NoChange();
+
+  ZoneVector<Node*> if_exception_nodes(zone());
+  ZoneVector<Node*>* if_exceptions = nullptr;
+  Node* if_exception = nullptr;
+  if (NodeProperties::IsExceptionalCall(node, &if_exception)) {
+    if_exceptions = &if_exception_nodes;
+  }
+
+  PropertyAccessBuilder access_builder(jsgraph(), broker(), nullptr);
+  effect = graph()->NewNode(
+      simplified()->DynamicCheckMaps(
+          feedback.handler(), feedback.feedback_source(),
+          feedback.is_monomorphic()
+              ? DynamicCheckMapsParameters::ICState::kMonomorphic
+              : DynamicCheckMapsParameters::ICState::kPolymorphic),
+      receiver, effect, control);
+  value = access_builder.BuildMinimorphicLoadDataField(
+      feedback.name(), access_info, receiver, &effect, &control);
+
+  // Properly rewire IfException edges if {node} is inside a try-block.
+  if (!if_exception_nodes.empty()) {
+    DCHECK_NOT_NULL(if_exception);
+    DCHECK_EQ(if_exceptions, &if_exception_nodes);
+    MergeExceptionNodes(if_exception, if_exceptions);
+  }
+
+  ReplaceWithValue(node, value, effect, control);
+  return Replace(value);
+}
+
 Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     Node* node, Node* value, NamedAccessFeedback const& feedback,
     AccessMode access_mode, Node* key) {
@@ -1320,17 +1377,7 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
   if (!if_exception_nodes.empty()) {
     DCHECK_NOT_NULL(if_exception);
     DCHECK_EQ(if_exceptions, &if_exception_nodes);
-    int const if_exception_count = static_cast<int>(if_exceptions->size());
-    Node* merge = graph()->NewNode(common()->Merge(if_exception_count),
-                                   if_exception_count, &if_exceptions->front());
-    if_exceptions->push_back(merge);
-    Node* ephi =
-        graph()->NewNode(common()->EffectPhi(if_exception_count),
-                         if_exception_count + 1, &if_exceptions->front());
-    Node* phi = graph()->NewNode(
-        common()->Phi(MachineRepresentation::kTagged, if_exception_count),
-        if_exception_count + 1, &if_exceptions->front());
-    ReplaceWithValue(if_exception, phi, ephi, merge);
+    MergeExceptionNodes(if_exception, if_exceptions);
   }
 
   ReplaceWithValue(node, value, effect, control);
@@ -1892,6 +1939,11 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
     case ProcessedFeedback::kNamedAccess:
       return ReduceNamedAccess(node, value, feedback.AsNamedAccess(),
                                access_mode, key);
+    case ProcessedFeedback::kMinimorphicPropertyAccess:
+      DCHECK(access_mode == AccessMode::kLoad);
+      DCHECK(key == nullptr);
+      return ReduceMinimorphicPropertyAccess(
+          node, value, feedback.AsMinimorphicPropertyAccess());
     case ProcessedFeedback::kElementAccess:
       DCHECK_EQ(feedback.AsElementAccess().keyed_mode().access_mode(),
                 access_mode);

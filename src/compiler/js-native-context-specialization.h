@@ -102,6 +102,9 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
   Reduction ReduceNamedAccess(Node* node, Node* value,
                               NamedAccessFeedback const& processed,
                               AccessMode access_mode, Node* key = nullptr);
+  Reduction ReduceMinimorphicPropertyAccess(
+      Node* node, Node* value,
+      MinimorphicPropertyAccessFeedback const& feedback);
   Reduction ReduceGlobalAccess(Node* node, Node* receiver, Node* value,
                                NameRef const& name, AccessMode access_mode,
                                Node* key = nullptr);
@@ -200,6 +203,10 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
   // the previously recorded {name} feedback.
   Node* BuildCheckEqualsName(NameRef const& name, Node* value, Node* effect,
                              Node* control);
+
+  // Merges the exception nodes from the try-catch blocks.
+  void MergeExceptionNodes(Node* if_exception,
+                           ZoneVector<Node*>* if_exceptions);
 
   // Checks if we can turn the hole into undefined when loading an element
   // from an object with one of the {receiver_maps}; sets up appropriate
