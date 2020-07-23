@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7992e8fa_364da569",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "nit: This title is a bit too long. Also, \"generic wrapper\" would just be two words, no?\nI would propose: [wasm] Add a generic js-to-wasm wrapper\n\n(see http://go/chromium-commit-messages for background on good commit messages)",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a36675c_f6f73006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Thanks, Eva! First round of comments, will take another look specifically at the wrapper code when the comments are addressed.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fca0584b_48a1eb09",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Can we place a TODO here, either assigned to yourself, or pointing at the bug?\n(same for other platforms)",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d15f3a40_aa7ef092",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Please check which of these includes are really needed, and move them down to the other includes.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b272ac_4e49a382",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Is this the root register? Can we just say that instead?",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823fee13_1f7c7a61",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Please write small constants (8, 1, 0) as decimal numbers.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af8e16c_6a596217",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "This should be \"isolate_root_offset\".",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7071bb37_65998a45",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3213,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "These comments might have been useful while writing this code, but I don\u0027t think they are useful for future readers. Can we replace them by a line saying what the code actually does?\n\nAlso, the MemOperands should just be inlined into the operation in most cases IMO.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1a9d16_030d08b0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3246,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "This should be fixed before landing.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4178326_4d80759a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3270,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "This line is redundant.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b2080b_a3406c41",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Why was this changed?",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "554e2d68_80ec14b8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "this should be more specific, maybe \"use generic js-to-wasm wrapper instead of per-signature wrappers\".",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb9e773_fc2455fa",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Why is this include needed?",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbaf487c_28c7d863",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Can we remove this, and just skip the test on all platforms that don\u0027t implement the generic wrapper yet?",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "542febd8_9dba8e98",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Since you already wrap individual tests in these nice functions, you should also print their name, such that on a failure it\u0027s more easy to see which specific test fails.\nJust add this as a first statement in each test:\nprint(arguments.callee.name);",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d59d7690_df671f0a",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Please make this a proper sentence with punctuation, i.e. \"This wrapper works just with an empty signature for now.\".",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5eca2b6_67a80146",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714f637f_4e06612d",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-23T11:01:53Z",
+      "side": 1,
+      "message": "nit: You could also just use \"kExprUnreachable\" as the function body.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
