@@ -10,7 +10,11 @@ import './timeline-panel.mjs';
 import './map-panel.mjs';
 import './log-file-reader.mjs';
 class App {
+  #mapTimeline;
+  #icTimeline;
+  #timeSelection;
   constructor(fileReaderId, mapPanelId, timelinePanelId, icPanelId) {
+    this.#timeSelection = {start: 0, end: Infinity};
     this.mapPanelId_ =  mapPanelId;
     this.timelinePanelId_ =  timelinePanelId;
     this.icPanelId_ =  icPanelId;
@@ -27,26 +31,27 @@ class App {
       'mapclick', e => this.handleMapClick(e));
     this.icPanel_.addEventListener(
       'filepositionclick', e => this.handleFilePositionClick(e));
-    this.entries = undefined;
   }
 
   handleFileUpload(e){
     this.$('#container').style.display = 'none';
   }
   handleMapClick(e) {
+    if(!e.detail.key) return;
      //TODO(zcankara) Direct the event based on the key and value
      console.log("map: ", e.detail.key);
   }
   handleFilePositionClick(e) {
+    if(!e.detail.key) return;
     //TODO(zcankara) Direct the event based on the key and value
     console.log("filePosition: ", e.detail.key);
   }
 
   handleICTimeFilter(event) {
-    let filteredEntries =  this.entries.filter(
-      e => e.time >= event.detail.startTime && e.time <= event.detail.endTime);
-    console.log("filtered entries: ", filteredEntries);
-    this.icPanel_.filteredEntries = filteredEntries;
+    this.#timeSelection.start = event.detail.startTime;
+    this.#timeSelection.end = event.detail.endTime;
+    this.#icTimeline.selectTimeRange(this.#timeSelection.start, this.#timeSelection.end);
+    this.icPanel_.filteredEntries = this.#icTimeline.selection;
   }
 
 
@@ -98,10 +103,9 @@ class App {
     reader.onload = (evt) => {
       let icProcessor = new CustomIcProcessor();
       icProcessor.processString(fileData.chunk);
-      let entries = icProcessor.entries;
-      this.entries = entries;
-      this.icPanel_.filteredEntries = entries;
-      this.icPanel_.count.innerHTML = entries.length;
+      this.#icTimeline = icProcessor.timeline;
+      this.icPanel_.filteredEntries = this.#icTimeline.all;
+      this.icPanel_.count.innerHTML = this.#icTimeline.all.length;
     }
     reader.readAsText(fileData.file);
     this.icPanel_.initGroupKeySelect();
@@ -115,7 +119,8 @@ class App {
     let fileData = e.detail;
     document.state = new State(this.mapPanelId_, this.timelinePanelId_);
     try {
-      document.state.timeline = this.handleLoadTextMapProcessor(fileData.chunk);
+      this.#mapTimeline = this.handleLoadTextMapProcessor(fileData.chunk);
+      document.state.timeline = this.#mapTimeline;
     } catch (error) {
       console.log(error);
     }
