@@ -21,6 +21,34 @@ defineCustomElement('stats-panel', (templateText) =>
   get timeline(){
     return this.timeline_;
   }
+  //TODO(zcankare) Depreciate timeline
+  set transitions(value){
+    this.transitions_ = value;
+  }
+
+  get transitions(){
+    return this.transitions_;
+  }
+
+  count(filter) {
+    return this.timeline.all.reduce((sum, each) => {
+      return sum + (filter(each) === true ? 1 : 0);
+    }, 0);
+  }
+
+  filter(predicate) {
+    return this.timeline.all.filter(predicate);
+  }
+
+  filterUniqueTransitions(filter) {
+    // Returns a list of Maps whose parent is not in the list.
+    return this.timeline.all.filter(map => {
+      if (filter(map) === false) return false;
+      let parent = map.parent();
+      if (parent === undefined) return true;
+      return filter(parent) === false;
+    });
+  }
 
   update() {
     this.removeAllChildren(this.stats);
@@ -54,7 +82,6 @@ defineCustomElement('stats-panel', (templateText) =>
     tableNode.innerHTML =
         '<thead><tr><td>Color</td><td>Type</td><td>Count</td><td>Percent</td></tr></thead>';
     let name, filter;
-    //TODO(zc) timeline
     let total = this.timeline.size();
     pairs.forEach(([name, color, filter]) => {
       let row = this.tr();
@@ -67,13 +94,13 @@ defineCustomElement('stats-panel', (templateText) =>
         // lazily compute the stats
         let node = e.target.parentNode;
         if (node.maps == undefined) {
-          node.maps = this.timeline.filterUniqueTransitions(filter);
+          node.maps = this.filterUniqueTransitions(filter);
         }
         this.dispatchEvent(new CustomEvent(
           'change', {bubbles: true, composed: true, detail: node.maps}));
       };
       row.appendChild(this.td(name));
-      let count = this.timeline.count(filter);
+      let count = this.count(filter);
       row.appendChild(this.td(count));
       let percent = Math.round(count / total * 1000) / 10;
       row.appendChild(this.td(percent.toFixed(1) + '%'));
@@ -84,7 +111,7 @@ defineCustomElement('stats-panel', (templateText) =>
 
   updateNamedTransitionsStats() {
     let tableNode = this.table('transitionTable');
-    let nameMapPairs = Array.from(this.timeline.transitions.entries());
+    let nameMapPairs = Array.from(this.transitions.entries());
     tableNode.innerHTML =
         '<thead><tr><td>Propery Name</td><td>#</td></tr></thead>';
     nameMapPairs.sort((a, b) => b[1].length - a[1].length).forEach(([
