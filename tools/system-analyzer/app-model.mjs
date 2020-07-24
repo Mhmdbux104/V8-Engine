@@ -43,7 +43,7 @@ class State {
   set timeline(value) {
     this._timeline = value;
     this.timelinePanel.timelineEntries = value;
-    this.timelinePanel.updateTimeline(this.map);
+    //this.timelinePanel.updateTimeline();
     this.mapPanel_.updateStats(this.timeline);
   }
   get chunks() {
@@ -54,7 +54,7 @@ class State {
   }
   set nofChunks(count) {
     this.timelinePanel.nofChunks = count;
-    this.timelinePanel.updateTimeline(this.map);
+    //this.timelinePanel.updateTimeline(this.map);
   }
   get mapPanel() {
     return this.mapPanel_;
