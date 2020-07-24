@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5ec4fb7d_fa1edc2a",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe82912_5f14b734",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71139a8d_5224d5f9",
         "filename": "src/compiler/access-info.h",
         "patchSetId": 21
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a1e363d6_b52ed34a",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done. I also renamed MinimorphicPropertyAccessFeedback to MinimorphicLoadPropertyAccessFeedback to be consistent. If they are too long please let me know. I can maybe drop Access?",
+      "parentUuid": "082b8beb_4d5f6cc4",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "feeb8a86_225ec30a",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 21
@@ -85,6 +121,24 @@
       "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95dc7673_3607b958",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4776,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feeb8a86_225ec30a",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "cb5ea5bc_c139b8cb",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4788,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a33bce_50c44906",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edda366e_341a761c",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 21
@@ -119,6 +191,24 @@
       "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c66650_0b4307df",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4791,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edda366e_341a761c",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "a8224187_dfa1dec3",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4825,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6215da46_047273d1",
+      "range": {
+        "startLine": 4825,
+        "startChar": 7,
+        "endLine": 4825,
+        "endChar": 11
+      },
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08b41bfe_e9cd454b",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 21
@@ -165,6 +279,30 @@
       "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df8a8c5c_46a277c2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5296,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b41bfe_e9cd454b",
+      "range": {
+        "startLine": 5296,
+        "startChar": 32,
+        "endLine": 5296,
+        "endChar": 50
+      },
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "58f9d16f_6a65d9d6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 5305,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4753fccb_15deb84c",
+      "range": {
+        "startLine": 5305,
+        "startChar": 25,
+        "endLine": 5305,
+        "endChar": 55
+      },
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9092df72_76d9afa4",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 21
@@ -205,6 +367,24 @@
       "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de192187_49bdab1a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Thanks! I didn\u0027t fully understand this earlier. Now I see we pass if_exception_nodes and it gets filled in by some of the paths on BuildPropertyLoad. I removed this and also the function.",
+      "parentUuid": "9092df72_76d9afa4",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -225,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "4cb20e1d_15793800",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b56011_4c0fce22",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f71c422_48823952",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 21
@@ -239,6 +437,24 @@
       "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1e3a4f_720d2765",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1946,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f71c422_48823952",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -259,6 +475,24 @@
     },
     {
       "key": {
+        "uuid": "0a93e90b_07c0abb6",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74572e7e_7024f5ed",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f5ab2ad_53c7c87d",
         "filename": "src/compiler/processed-feedback.h",
         "patchSetId": 21
@@ -276,6 +510,24 @@
     },
     {
       "key": {
+        "uuid": "198fa979_172a13b9",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f5ab2ad_53c7c87d",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56d60839_4431b6d1",
         "filename": "src/compiler/processed-feedback.h",
         "patchSetId": 21
@@ -287,6 +539,30 @@
       "writtenOn": "2020-07-24T06:51:26Z",
       "side": 1,
       "message": "Why is the Name() a ref but the Handler is a Handle\u003c\u003e ? Can we make them consistent?",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 9
+      },
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45c20e5f_5467ea6d",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "In the case of Handler, we only need the Handle to generate the code, we don\u0027t look into any of the internal state. Currently it is just an Smi but even in future when we go to DataHandler we would need a handle only to generate code. So we don\u0027t need to serialize them. TurboFan doesn\u0027t need these handlers at all so we don\u0027t serialize them currently. That is why I haven\u0027t created a HandlerRef. I think it is OK to use Handle\u003c\u003e for handler to avoid unnecessary serialization. Let me know if it sounds OK.",
+      "parentUuid": "56d60839_4431b6d1",
       "range": {
         "startLine": 183,
         "startChar": 2,
@@ -316,6 +592,24 @@
     },
     {
       "key": {
+        "uuid": "c9810cfc_be31f6e6",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd8b1f0_ef7360eb",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37ea946d_28eaca06",
         "filename": "src/compiler/property-access-builder.cc",
         "patchSetId": 21
@@ -330,6 +624,24 @@
       "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "917f9eda_eb47bf2e",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ea946d_28eaca06",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -350,6 +662,24 @@
     },
     {
       "key": {
+        "uuid": "1f4ad3d4_8c8ad468",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3061,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e82dd7_cbd3ecd7",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e2bdcab_1379a974",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 21
@@ -367,6 +697,24 @@
     },
     {
       "key": {
+        "uuid": "4ad708ac_dbe2e3f7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "I will do that in a follow up cl and will land it just after I land this cl. I just wanted them to be two different cls, so if there is any problem it is easier to revert the flag flip cl and fix anything that is broken and reenable it again. That just saves a bit of rebasing problems and also would help Sathya to progress while I fix any breakages.",
+      "parentUuid": "3e2bdcab_1379a974",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "488599c1_ef835c3b",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 21
@@ -378,6 +726,24 @@
       "writtenOn": "2020-07-23T17:56:27Z",
       "side": 1,
       "message": "What is this about?",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9781f7f2_80492f51",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:36:19Z",
+      "side": 1,
+      "message": "Thanks for asking. I realized when I looked at it again that I should have returned an empty handler for this case. For StoreDataPropertyInLiteralKind, we don\u0027t have any handlers. We just store map and name: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/feedback-vector.cc;l\u003d928",
+      "parentUuid": "488599c1_ef835c3b",
       "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
