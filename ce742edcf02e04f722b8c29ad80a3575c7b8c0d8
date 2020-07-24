@@ -16,6 +16,23 @@
       "revId": "ce742edcf02e04f722b8c29ad80a3575c7b8c0d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bcc07aa_f6b4abc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-24T07:26:45Z",
+      "side": 1,
+      "message": "I added the android-binary-size bot, and it looks like this gives a _massive_ drop in src/wasm size.",
+      "revId": "ce742edcf02e04f722b8c29ad80a3575c7b8c0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
