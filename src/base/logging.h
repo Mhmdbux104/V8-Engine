@@ -344,6 +344,7 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 #define CHECK_GT(lhs, rhs) CHECK_OP(GT, >, lhs, rhs)
 #define CHECK_NULL(val) CHECK((val) == nullptr)
 #define CHECK_NOT_NULL(val) CHECK((val) != nullptr)
+#define CHECK_NOT_TAGGED_NULL(val) CHECK(reinterpret_cast<uintptr_t>(val) != 1)
 #define CHECK_IMPLIES(lhs, rhs) \
   CHECK_WITH_MSG(!(lhs) || (rhs), #lhs " implies " #rhs)
 
@@ -362,6 +363,7 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 #define DCHECK_LE(lhs, rhs) DCHECK_OP(LE, <=, lhs, rhs)
 #define DCHECK_NULL(val) DCHECK((val) == nullptr)
 #define DCHECK_NOT_NULL(val) DCHECK((val) != nullptr)
+#define DCHECK_NOT_TAGGED_NULL(val) DCHECK(reinterpret_cast<uintptr_t>(val) != 1)
 #define DCHECK_IMPLIES(lhs, rhs) \
   DCHECK_WITH_MSG(!(lhs) || (rhs), #lhs " implies " #rhs)
 #else
