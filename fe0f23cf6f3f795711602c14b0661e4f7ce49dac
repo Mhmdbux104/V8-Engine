@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "8f31e7d4_cbd56482",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-24T11:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f5e94c_35f49d01",
+      "revId": "fe0f23cf6f3f795711602c14b0661e4f7ce49dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a2fbdf7_82cc6571",
         "filename": "tools/system-analyzer/ic-processor.mjs",
         "patchSetId": 8
@@ -85,6 +103,24 @@
       "revId": "fe0f23cf6f3f795711602c14b0661e4f7ce49dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b67bb3b_05ff9ada",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-24T11:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506ccab5_ecd5d9c5",
+      "revId": "fe0f23cf6f3f795711602c14b0661e4f7ce49dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +161,24 @@
       "revId": "fe0f23cf6f3f795711602c14b0661e4f7ce49dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b37f08_800b4f64",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-24T11:00:48Z",
+      "side": 1,
+      "message": "Ack! Following Law of Demeter :D",
+      "parentUuid": "f2027852_2867a83a",
+      "revId": "fe0f23cf6f3f795711602c14b0661e4f7ce49dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
