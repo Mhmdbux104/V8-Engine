@@ -55,7 +55,10 @@ globalThis.app = new App("#log-file-reader", "#map-panel", "#timeline-panel", "#
       <br></br>
     </section>
     <div id="container" style="display: none;">
-      <timeline-panel id="timeline-panel"></timeline-panel>
+      <timeline-panel id="timeline-panel">
+        <timeline-track id="maps-track" class="timelineTrack"></timeline-track>
+        <timeline-track id="ic-track" class="timelineTrack"></timeline-track>
+      </timeline-panel>
       <map-panel id="map-panel" onclick="app.handleMapAddressSearch(event)" onchange="app.handleShowMaps(event)"></map-panel>
       <ic-panel id="ic-panel" onchange="app.handleSelectIc(event)"></ic-panel>
     </div>
