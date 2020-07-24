@@ -16,6 +16,23 @@
       "revId": "d361e3827e9bd685a7dfbd8815d70b44f7613a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd9b51ce_4da3742c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-07-24T15:02:12Z",
+      "side": 1,
+      "message": "Ach, crazy! Thanks Z. LGTM.",
+      "revId": "d361e3827e9bd685a7dfbd8815d70b44f7613a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
