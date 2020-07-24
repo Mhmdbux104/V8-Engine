@@ -16,6 +16,75 @@
       "revId": "5a5a04e26e2c3c410a84d2030b13358d166abf98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e683a4d9_791a5f6f",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T11:49:34Z",
+      "side": 1,
+      "message": "future cleanup: Just set a single property\n\n   this.icPanel_.timeline \u003d document.state.icTimeline\n\nand update the panel data in the timeline setter",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 75
+      },
+      "revId": "5a5a04e26e2c3c410a84d2030b13358d166abf98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec82aa4_6cc8b720",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T11:49:34Z",
+      "side": 1,
+      "message": "nit: rename #filteredValues to #selection (fine with separate CL)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "5a5a04e26e2c3c410a84d2030b13358d166abf98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039e895b_bccd8faa",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T11:49:34Z",
+      "side": 1,
+      "message": "nit: replace map with event\nnit: getUniqueTransitions is map-specific, please move it to the map view (Add a Chunk.filter method to do so)",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "5a5a04e26e2c3c410a84d2030b13358d166abf98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
