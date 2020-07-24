@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fef78bcb_6a4de6f9",
+        "filename": "test/mjsunit/wasm/simd-globals.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-07-24T00:15:42Z",
+      "side": 1,
+      "message": "Would this test have passed before, when only a ptrs worth of data was initialized? If so, it might be worthwhile to test another lane, or all of them.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "af1895b007b08ab42718a024dde1e920fefd4e67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
