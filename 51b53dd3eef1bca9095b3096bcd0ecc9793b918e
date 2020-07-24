@@ -70,6 +70,24 @@
       "revId": "51b53dd3eef1bca9095b3096bcd0ecc9793b918e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af803bb7_84024954",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4196,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-07-24T18:22:43Z",
+      "side": 1,
+      "message": "Thanks again,\n\nOn ppc and s390 it\u0027s similar to ARM, except when the input is NAN in which case it will be like x64, here is the port:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2318045",
+      "parentUuid": "bda465fd_622f8bb7",
+      "revId": "51b53dd3eef1bca9095b3096bcd0ecc9793b918e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
