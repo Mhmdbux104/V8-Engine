@@ -50,6 +50,24 @@
       "revId": "f3ac287d3df6a4e3666a928e951f51aaa8f40c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42aee2c8_66dea907",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-24T11:08:39Z",
+      "side": 1,
+      "message": "Done, I like the idea.",
+      "parentUuid": "4cb6d4a7_2a388f53",
+      "revId": "f3ac287d3df6a4e3666a928e951f51aaa8f40c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
