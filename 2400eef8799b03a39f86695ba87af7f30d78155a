@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "2054e87f_f260a5d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T08:53:53Z",
+      "side": 1,
+      "message": "lgtm, thanks Mythri!",
+      "revId": "2400eef8799b03a39f86695ba87af7f30d78155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5c37e15_c53aa84a",
         "filename": "test/mjsunit/compiler/test-dynamic-map-checks-poly-mono.js",
         "patchSetId": 10
@@ -98,6 +115,24 @@
       "writtenOn": "2020-07-24T05:55:42Z",
       "side": 1,
       "message": "This causes a bailout to the interpreter, right? Is that actually necessary? Altough the feedback state changed to polymorphic, the handler for the old map is still the same.",
+      "revId": "2400eef8799b03a39f86695ba87af7f30d78155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd41b768_674fa721",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T08:53:53Z",
+      "side": 1,
+      "message": "We need to update the feedback vector to hold the new map and this is done in the IC miss.\n\nFor some cases, this could be done in a runtime function that adds the map and then continues back from the optimized code, but we haven\u0027t done that for the initial implementation.",
+      "parentUuid": "897e437f_4d826189",
       "revId": "2400eef8799b03a39f86695ba87af7f30d78155a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
