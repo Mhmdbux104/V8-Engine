@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f507217_bfe98165",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Indeed, done.",
+      "parentUuid": "8931c36f_4dc2952c",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8de6ebfd_5e4abc44",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "bda04c68_03bf106e",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "d1694c52_94e1d89f",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "094f707d_ae2a07e1",
         "filename": "src/compiler/backend/fast-register-allocator.cc",
         "patchSetId": 7
@@ -85,6 +133,30 @@
       "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67af7dcc_6ae2ade5",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094f707d_ae2a07e1",
+      "range": {
+        "startLine": 277,
+        "startChar": 49,
+        "endLine": 277,
+        "endChar": 52
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "d62e6748_9126f0b2",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4ce7f10_8f99ee22",
+      "range": {
+        "startLine": 296,
+        "startChar": 39,
+        "endLine": 296,
+        "endChar": 54
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2125d397_249455df",
         "filename": "src/compiler/backend/fast-register-allocator.cc",
         "patchSetId": 7
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "07a08508_acbd4cbf",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2125d397_249455df",
+      "range": {
+        "startLine": 321,
+        "startChar": 44,
+        "endLine": 321,
+        "endChar": 47
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f820a2f5_a266a7e2",
         "filename": "src/compiler/backend/fast-register-allocator.cc",
         "patchSetId": 7
@@ -148,6 +268,24 @@
       "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063046a7_acbd6e4c",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "This is the latest (in instruction stream order) use of the register for it\u0027s current in-progress allocation. It\u0027s used for two things, the point at which to add a gap move if the register is spilled, and the instruction to extend a vreg\u0027s spill range too if it is spilled. I\u0027ve added a comment and changed the name to last_use_instr_index",
+      "parentUuid": "f820a2f5_a266a7e2",
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +312,30 @@
     },
     {
       "key": {
+        "uuid": "b7e48aaf_da8cce3d",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Probably not, although we do end up with 3 of these, but even then it\u0027s not probably not saving anything so I\u0027ll avoid making it a bitfield.",
+      "parentUuid": "0c138fd7_51e09952",
+      "range": {
+        "startLine": 358,
+        "startChar": 4,
+        "endLine": 358,
+        "endChar": 38
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06836bcb_0d456f83",
         "filename": "src/compiler/backend/fast-register-allocator.cc",
         "patchSetId": 7
@@ -194,6 +356,30 @@
       "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20e42178_e202bb61",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Yes that\u0027s exactly right, there can be many pending uses of a register, but only a single use at a time since a new one will commit the previous one. I\u0027ve added a comment here stating that.",
+      "parentUuid": "06836bcb_0d456f83",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 389,
+        "endChar": 26
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +406,30 @@
     },
     {
       "key": {
+        "uuid": "fd8e320c_cd75fdf3",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Ahh this is leftover from when we add inter-block allocation. I\u0027ve removed this part of the comment for now, will add it back in the later CL where it hopefully makes more sense :).",
+      "parentUuid": "07ec7fa4_2cdfb2a1",
+      "range": {
+        "startLine": 413,
+        "startChar": 49,
+        "endLine": 415,
+        "endChar": 12
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5dc00cd_c5621ae2",
         "filename": "src/compiler/backend/fast-register-allocator.cc",
         "patchSetId": 7
@@ -240,6 +450,30 @@
       "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a85ea5aa_13f1fbd1",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5dc00cd_c5621ae2",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 23
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +500,30 @@
     },
     {
       "key": {
+        "uuid": "d34b0344_090d5bc3",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85901194_81f166f4",
+      "range": {
+        "startLine": 604,
+        "startChar": 17,
+        "endLine": 604,
+        "endChar": 32
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a1b6c48_4490bf99",
         "filename": "src/compiler/backend/fast-register-allocator.cc",
         "patchSetId": 7
@@ -286,6 +544,30 @@
       "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40cd4858_3117a562",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "assigned_registers is global (it\u0027s not needed for register allocation, but is required for the rest of the pipeline, see frame()-\u003eSetAllocated(Double)Registers(...).\n\nThe allocated_register_bits_ are the registers that are currently allocated at the current position in the code. \n\nThe in_use_at_*_bits are the registers that are currently assigned to operands in the current instruction (required either only for the start of the instruction, only at the end, or both depending on whether they are set in *_start_bits or *_end_bits). These in_use registers can\u0027t be reassigned / spilled for the current instruction otherwise their current use in that instruction would be invalid, but we reset both these bitvectors in EndInstruction enabling them to be reassigned for the next instruction we process.",
+      "parentUuid": "0a1b6c48_4490bf99",
+      "range": {
+        "startLine": 824,
+        "startChar": 34,
+        "endLine": 824,
+        "endChar": 50
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -312,6 +594,30 @@
     },
     {
       "key": {
+        "uuid": "59b7e862_15f08d11",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Sounds good. Renamed all Get*Register to Choose*Register and GetUnblockedRegister-\u003e ChooseRegisterToSpill.",
+      "parentUuid": "b987e414_bd216c58",
+      "range": {
+        "startLine": 906,
+        "startChar": 43,
+        "endLine": 906,
+        "endChar": 63
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c07e3d27_3ba5f326",
         "filename": "src/compiler/backend/fast-register-allocator.cc",
         "patchSetId": 7
@@ -332,6 +638,30 @@
       "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bcbdd56_8dcc2484",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Ahh I think this comment moved from the callsite accidentally. Removed.",
+      "parentUuid": "c07e3d27_3ba5f326",
+      "range": {
+        "startLine": 977,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 60
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -358,6 +688,30 @@
     },
     {
       "key": {
+        "uuid": "556a6aff_ff2fdbe4",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Good point, renamed to AssignRegister",
+      "parentUuid": "61891371_26b1326a",
+      "range": {
+        "startLine": 1003,
+        "startChar": 2,
+        "endLine": 1003,
+        "endChar": 18
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ab9f52d_6d20164e",
         "filename": "src/compiler/backend/fast-register-allocator.cc",
         "patchSetId": 7
@@ -378,6 +732,30 @@
       "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bcb2e16_41183e2b",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "It\u0027s confusing indeed. The register policy requires that we use exactly the same operand for the input as the output, so if the output was spilled then we need to use the output\u0027s vreg\u0027s spill slot as this input operand. Clarified the comment.",
+      "parentUuid": "4ab9f52d_6d20164e",
+      "range": {
+        "startLine": 1201,
+        "startChar": 4,
+        "endLine": 1202,
+        "endChar": 66
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -404,6 +782,30 @@
     },
     {
       "key": {
+        "uuid": "82a40e09_a06e7ae9",
+        "filename": "src/compiler/backend/fast-register-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "It is, but we use AddPendingOperandGapMove later in the series and I think it is clearer in those cases. I\u0027ll replace as you suggest here and add back AddPendingOperandGapMove when its used later and we can discuss then.",
+      "parentUuid": "1c8243f7_e97d22aa",
+      "range": {
+        "startLine": 1207,
+        "startChar": 4,
+        "endLine": 1211,
+        "endChar": 79
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f30af737_e87d98ec",
         "filename": "src/compiler/backend/fast-register-allocator.h",
         "patchSetId": 7
@@ -427,6 +829,30 @@
     },
     {
       "key": {
+        "uuid": "a19dbee2_4a40086d",
+        "filename": "src/compiler/backend/fast-register-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f30af737_e87d98ec",
+      "range": {
+        "startLine": 52,
+        "startChar": 36,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1d8096e_6181888d",
         "filename": "src/compiler/backend/fast-register-allocator.h",
         "patchSetId": 7
@@ -447,6 +873,30 @@
       "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6796b523_f6eba141",
+        "filename": "src/compiler/backend/fast-register-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-24T11:09:58Z",
+      "side": 1,
+      "message": "Fixed in preceeding CL.",
+      "parentUuid": "d1d8096e_6181888d",
+      "range": {
+        "startLine": 97,
+        "startChar": 42,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "d6674f214ad2e62eae4470910478fc9674e00b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
