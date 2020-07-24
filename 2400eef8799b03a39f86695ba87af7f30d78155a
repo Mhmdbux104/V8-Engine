@@ -16,6 +16,91 @@
       "revId": "2400eef8799b03a39f86695ba87af7f30d78155a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5c37e15_c53aa84a",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-poly-mono.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-24T05:55:42Z",
+      "side": 1,
+      "message": "Please split into two lines.",
+      "revId": "2400eef8799b03a39f86695ba87af7f30d78155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b32d13a_7bb20c78",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-wrong-handler.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-24T05:55:42Z",
+      "side": 1,
+      "message": "Please split into two lines.",
+      "revId": "2400eef8799b03a39f86695ba87af7f30d78155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b655763_433ca958",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-wrong-handler1.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-24T05:55:42Z",
+      "side": 1,
+      "message": "Please split into two lines.",
+      "revId": "2400eef8799b03a39f86695ba87af7f30d78155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88284369_af52cf0b",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-24T05:55:42Z",
+      "side": 1,
+      "message": "Please split into two lines.",
+      "revId": "2400eef8799b03a39f86695ba87af7f30d78155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "897e437f_4d826189",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-24T05:55:42Z",
+      "side": 1,
+      "message": "This causes a bailout to the interpreter, right? Is that actually necessary? Altough the feedback state changed to polymorphic, the handler for the old map is still the same.",
+      "revId": "2400eef8799b03a39f86695ba87af7f30d78155a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
