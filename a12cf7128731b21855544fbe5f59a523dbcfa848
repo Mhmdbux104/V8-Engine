@@ -16,6 +16,211 @@
       "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a545919_5430c773",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "At this point we have _timeline, #icTimeline and #mapTimeline.. will _timeline be removed later?",
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1883e68c_26033bb4",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "these can be moved above the the constructor too",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b09be27_5d261594",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "this can be done above where you define the timeline.\n  #timeline \u003d new Timeline()",
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e86cc1_f1de4604",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "This can be initialized above when defining this",
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61e7b9a_31946f82",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "nit: \"must be set\"",
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e7d9fed_4bfcf8c7",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "Please delete dead code",
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a196de3_0202f635",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "Please format correctly",
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c4a90b_0539287a",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "Please add semicolons to this file correctly",
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f699645_194f6e5a",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "This should be a private method. Maybe just call it find, I don\u0027t know what basicFind means",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 11
+      },
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d2d055_c163a2a0",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "Is this used anywhere else? Can it be inlined directly here?",
+      "range": {
+        "startLine": 221,
+        "startChar": 11,
+        "endLine": 221,
+        "endChar": 20
+      },
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfef1949_fb201c81",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T07:17:41Z",
+      "side": 1,
+      "message": "nit: use const, not let",
+      "revId": "a12cf7128731b21855544fbe5f59a523dbcfa848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
