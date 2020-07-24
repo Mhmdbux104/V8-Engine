@@ -22,6 +22,30 @@
       "revId": "af1895b007b08ab42718a024dde1e920fefd4e67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3db60f4_00c81725",
+        "filename": "test/mjsunit/wasm/simd-globals.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-24T03:41:16Z",
+      "side": 1,
+      "message": "Unlikely, since it\u0027s garbage values, so the chance is 0x1 / 0xff, but still problematic. Good suggestion, I\u0027ve added checks for each lane, and also some comments to say why this test exists.",
+      "parentUuid": "fef78bcb_6a4de6f9",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "af1895b007b08ab42718a024dde1e920fefd4e67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
