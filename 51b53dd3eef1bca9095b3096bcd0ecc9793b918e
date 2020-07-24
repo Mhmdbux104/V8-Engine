@@ -34,6 +34,24 @@
       "revId": "51b53dd3eef1bca9095b3096bcd0ecc9793b918e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4cbb68_b5d5a314",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4196,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-07-24T13:02:46Z",
+      "side": 1,
+      "message": "Thanks for the information,\n\nMy second question was about these two \"if\" statements:\n\nif (i \u003c lower_bound) and if (i \u003e\u003d upper_bound).\n\nThe result of the later depends on the machine it seems, on x64 and IA_32 its expecting INT32_MIN, and on ARM it\u0027s expecting INT32_MAX. However \"if (i \u003c lower_bound)\" expects INT32_MIN in any architecture since it has no ifdefs.\n\nSo I was confirming if underflow/overflow behaviour is  machine dependent (the result may differ), or if V8 expects a static result for them all.",
+      "parentUuid": "aa46dd5e_e1221c2b",
+      "revId": "51b53dd3eef1bca9095b3096bcd0ecc9793b918e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
