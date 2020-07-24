@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dfe87cc7_eff27c29",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-24T09:10:42Z",
+      "side": 1,
+      "message": "I don\u0027t understand. How can there be an instruction after a Goto?",
+      "range": {
+        "startLine": 1884,
+        "startChar": 6,
+        "endLine": 1884,
+        "endChar": 24
+      },
+      "revId": "cb514cacfcb8125eb77116d9a10bd1420ac2a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5a789b2_5c42e817",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 5
