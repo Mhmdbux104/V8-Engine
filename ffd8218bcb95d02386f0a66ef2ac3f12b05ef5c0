@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "029011c8_11493511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T12:47:06Z",
+      "side": 1,
+      "message": "Igor, I updated ExtractMapsAndHandlers as we discussed. PTAL. ",
+      "revId": "ffd8218bcb95d02386f0a66ef2ac3f12b05ef5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
