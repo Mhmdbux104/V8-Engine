@@ -52,6 +52,24 @@
       "revId": "51b53dd3eef1bca9095b3096bcd0ecc9793b918e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda465fd_622f8bb7",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4196,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-24T14:32:18Z",
+      "side": 1,
+      "message": "The test checks that the generated code produces the default result of the architecture\u0027s conversion instruction. On x64 and ia32, the default result for both overflow and underflow is INT32_MIN, whereas on arm and arm64, the default result is INT32_MAX for an overflow and INT32_MIN for an underflow. I don\u0027t know how PPC deals with overflows and underflows. Depending on the behavior of PPC, you should add it either to the one or the other.",
+      "parentUuid": "ce4cbb68_b5d5a314",
+      "revId": "51b53dd3eef1bca9095b3096bcd0ecc9793b918e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
