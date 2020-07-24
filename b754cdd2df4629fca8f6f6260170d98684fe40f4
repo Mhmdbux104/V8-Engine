@@ -16,6 +16,259 @@
       "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed5c366b_23879df3",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "setting the same data on all timeline-tracks seems a bit weird.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "897bb4ac_c7fcabb7",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "for (const track of this.timelineTracks) {",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 33
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5dd2b17_0d6dd800",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "- this should never happen, track.data should not contain a string.\n- updateTimeline should not be called before setting data on all tracks",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 43
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2fff5e4_e01bb2bb",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "don\u0027t call methods, set properties",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 44
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f15d2c9_ac13814e",
+        "filename": "tools/system-analyzer/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "timeline/timeline-track",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0986de_42126dfd",
+        "filename": "tools/system-analyzer/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "Let\u0027s drop the overview, it adds complexity and is tricky to make understandable with multiple tracks",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e93dbbf6_ff488b28",
+        "filename": "tools/system-analyzer/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "remove, just set .data directly from javascript",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d55a8504_c534b480",
+        "filename": "tools/system-analyzer/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "map is specific to the map timeline-track, this should be selectedEntry or so",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e9415c5_f74ad684",
+        "filename": "tools/system-analyzer/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "getTransitionBreakdown is specific to maps, what you want it breakdown my an arbitrary property of the Event, we can use .type by default.",
+      "range": {
+        "startLine": 123,
+        "startChar": 12,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9489aca5_be877081",
+        "filename": "tools/system-analyzer/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "let\u0027s drop all the map specific code from the default timeline-track, you can create a subclass with deals with map specifics later (though that well be mostly drawing the connections)",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 3
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64266566_ffbf390e",
+        "filename": "tools/system-analyzer/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:54:41Z",
+      "side": 1,
+      "message": "let\u0027s drop all the map specific code from the default timeline-track, you can create a subclass with deals with map specifics later (though that well be mostly drawing the connections)",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 3
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
