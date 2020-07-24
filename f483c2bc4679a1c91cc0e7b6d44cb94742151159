@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "c5d0d7dd_76ef061c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:38:55Z",
+      "side": 1,
+      "message": "Igor, PTAL at a minor change in feedbac-vector.cc. We used to call ExtractMapsAndHandlers only from ic.cc earlier. StoreDataPropertyInLiteral doesn\u0027t go through ic.cc, so it was safe. Now, I use it from TF too, so this fix was needed.\n\nThanks,\nMythri",
+      "revId": "f483c2bc4679a1c91cc0e7b6d44cb94742151159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1435d4e8_ab906612",
         "filename": "src/compiler/node-properties.cc",
         "patchSetId": 22
@@ -30,6 +47,23 @@
       "writtenOn": "2020-07-24T10:35:18Z",
       "side": 1,
       "message": "Can you explain this addition?",
+      "revId": "f483c2bc4679a1c91cc0e7b6d44cb94742151159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0489bae_c9d8be08",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:38:55Z",
+      "side": 1,
+      "message": "Igor could you PTAL at this: For StoreDataPropertyInLiteral we don\u0027t store a handler: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/feedback-vector.cc;l\u003d928",
       "revId": "f483c2bc4679a1c91cc0e7b6d44cb94742151159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
