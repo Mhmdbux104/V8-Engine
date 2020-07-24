@@ -7,6 +7,8 @@
 
 #include <cstddef>
 
+#include "src/heap/local-heap.h"
+
 namespace v8 {
 namespace internal {
 
@@ -16,10 +18,13 @@ namespace internal {
 class TickCounter {
  public:
   void DoTick();
+  void AttachLocalHeap(LocalHeap* local_heap);
+  void DetachLocalHeap();
   size_t CurrentTicks() const { return ticks_; }
 
  private:
   size_t ticks_ = 0;
+  LocalHeap* local_heap_ = nullptr;
 };
 
 }  // namespace internal
