@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5a789b2_5c42e817",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T08:31:27Z",
+      "side": 1,
+      "message": "nit: BuildIsMapDeprecated",
+      "range": {
+        "startLine": 1911,
+        "startChar": 31,
+        "endLine": 1911,
+        "endChar": 49
+      },
+      "revId": "cb514cacfcb8125eb77116d9a10bd1420ac2a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b9c5c1_570c9a67",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T08:31:27Z",
+      "side": 1,
+      "message": "nit: if_feedback_vector_or_megamorphic",
+      "range": {
+        "startLine": 1964,
+        "startChar": 10,
+        "endLine": 1964,
+        "endChar": 19
+      },
+      "revId": "cb514cacfcb8125eb77116d9a10bd1420ac2a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c398408_d0e98880",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T08:31:27Z",
+      "side": 1,
+      "message": "Should we do this first and then do the initial monomorphic check like how CheckMaps works?",
+      "revId": "cb514cacfcb8125eb77116d9a10bd1420ac2a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b631f2a7_eaa62d4d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T08:31:27Z",
+      "side": 1,
+      "message": "Can you refactor this out to BuildMonomorphicCheck?",
+      "range": {
+        "startLine": 1994,
+        "startChar": 0,
+        "endLine": 2007,
+        "endChar": 0
+      },
+      "revId": "cb514cacfcb8125eb77116d9a10bd1420ac2a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
