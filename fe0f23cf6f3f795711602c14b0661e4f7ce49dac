@@ -108,6 +108,23 @@
       "revId": "fe0f23cf6f3f795711602c14b0661e4f7ce49dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2027852_2867a83a",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-24T09:44:11Z",
+      "side": 1,
+      "message": "nit: this.timeline.filter\n\nhttps://en.wikipedia.org/wiki/Law_of_Demeter",
+      "revId": "fe0f23cf6f3f795711602c14b0661e4f7ce49dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
