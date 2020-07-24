@@ -1054,7 +1054,14 @@ int FeedbackNexus::ExtractMapsAndHandlers(
   } else if (feedback->GetHeapObjectIfWeak(&heap_object)) {
     MaybeObject handler = GetFeedbackExtra();
     if (!handler->IsCleared()) {
-      DCHECK(IC::IsHandler(handler));
+      DCHECK(IC::IsHandler(handler) ||
+             IsStoreDataPropertyInLiteralKind(kind()));
+      // For StoreDataPropertyInLiteral we don't have a handler. We store the
+      // name in the extra feedback slot.
+      if (IsStoreDataPropertyInLiteralKind(kind())) {
+        DCHECK(!IC::IsHandler(handler));
+        handler = MaybeObject();
+      }
       Handle<Map> map = handle(Map::cast(heap_object), isolate);
       if (try_update_deprecated &&
           !Map::TryUpdate(isolate, map).ToHandle(&map)) {
