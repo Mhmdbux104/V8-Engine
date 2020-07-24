@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 import {defineCustomElement, V8CustomElement} from './helper.mjs';
 import {kChunkWidth, kChunkHeight} from './map-processor.mjs';
+import './timeline-track.mjs';
 
 defineCustomElement('timeline-panel', (templateText) =>
  class TimelinePanel extends V8CustomElement {
@@ -41,6 +42,10 @@ defineCustomElement('timeline-panel', (templateText) =>
 
   set timelineEntries(value){
     this.#timelineEntries = value;
+    let tracks = this.timelineTracks;
+    for (const track of tracks) {
+      track.data = value;
+    }
     this.updateChunks();
   }
   get timelineEntries(){
@@ -65,6 +70,9 @@ defineCustomElement('timeline-panel', (templateText) =>
   }
   get map(){
     return this.#map;
+  }
+  get timelineTracks(){
+    return this.$("slot").assignedNodes();
   }
 
   handleTimelineIndicatorMove(event) {
@@ -161,6 +169,12 @@ defineCustomElement('timeline-panel', (templateText) =>
 
   // TODO(zcankara) Timeline colors
   updateTimeline(isMapSelected) {
+    let tracks = this.timelineTracks;
+    for (const track of tracks) {
+      if(track.data !== "[object Object]"){
+        track.updateTimeline(isMapSelected);
+      }
+    }
     let chunksNode = this.timelineChunks;
     this.removeAllChildren(chunksNode);
     let chunks = this.chunks;
