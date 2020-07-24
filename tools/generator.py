@@ -303,5 +303,5 @@ if __name__ == '__main__':
   os.system('lucicfg fmt')
   os.system('lucicfg generate main.star')
   original_files ="cr-buildbucket.cfg luci-scheduler.cfg commit-queue.cfg luci-milo.cfg"
-  os.system('lucicfg semanticdiff --output-dir out main.star %s> out/diff.txt' % original_files)
+  os.system('lucicfg semanticdiff --output-dir out starlark/main.star %s> out/diff.txt' % original_files)
   os.system('wc -l out/diff.txt')
