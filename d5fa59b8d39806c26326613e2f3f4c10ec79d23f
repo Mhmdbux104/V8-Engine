@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f04c07ad_80296602",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-24T11:17:13Z",
+      "side": 1,
+      "message": "Thanks, LGTM with a suggestion.",
+      "revId": "d5fa59b8d39806c26326613e2f3f4c10ec79d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d17ac50c_50f58c48",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6984,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-24T11:17:13Z",
+      "side": 1,
+      "message": "I would propose to pass the delimiter character to PrintSignature directly instead of replacing it afterwards.",
+      "revId": "d5fa59b8d39806c26326613e2f3f4c10ec79d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
