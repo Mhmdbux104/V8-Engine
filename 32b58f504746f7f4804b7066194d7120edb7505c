@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "91e11f26_d7ce7853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T06:51:26Z",
+      "side": 1,
+      "message": "I like this approach a lot, thanks Mythri! 👍 LGTM",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfe82912_5f14b734",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 21
@@ -30,6 +47,24 @@
       "writtenOn": "2020-07-23T17:56:27Z",
       "side": 1,
       "message": "Please add a comment here or somewhere more fitting that this is all about loads, not stores.",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082b8beb_4d5f6cc4",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T06:51:26Z",
+      "side": 1,
+      "message": "Maybe this should be called MinimimorphicLoadPropertyAccessInfo to make it explicit in the name",
+      "parentUuid": "71139a8d_5224d5f9",
       "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -235,6 +270,29 @@
       "writtenOn": "2020-07-23T17:56:27Z",
       "side": 1,
       "message": "Please keep sorted (modulo kInsufficient).",
+      "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d60839_4431b6d1",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T06:51:26Z",
+      "side": 1,
+      "message": "Why is the Name() a ref but the Handler is a Handle\u003c\u003e ? Can we make them consistent?",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 9
+      },
       "revId": "32b58f504746f7f4804b7066194d7120edb7505c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
