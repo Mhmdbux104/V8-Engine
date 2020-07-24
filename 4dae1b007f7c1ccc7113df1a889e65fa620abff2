@@ -121,6 +121,24 @@
     },
     {
       "key": {
+        "uuid": "064b116e_b0f04100",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-24T06:27:18Z",
+      "side": 1,
+      "message": "Yes, this is the root register.",
+      "parentUuid": "d0b272ac_4e49a382",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "823fee13_1f7c7a61",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -132,6 +150,29 @@
       "writtenOn": "2020-07-23T11:01:53Z",
       "side": 1,
       "message": "Please write small constants (8, 1, 0) as decimal numbers.",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c20ebc_cad7a9a6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-24T06:27:18Z",
+      "side": 1,
+      "message": "DecompressAnyTagged does not have meaning here, as {LoadAnyTaggedField} takes care of it. I think it\u0027s enough to comment here with \"// rbx: SharedFunctionInfo\". The \"Node*\" is also TurboFan specific, so it does not provide much value here.\n\nYou could also make a variable, and use that variable instead of rbx, e.g.\nRegister shared_function_info \u003d rbx;",
+      "range": {
+        "startLine": 3195,
+        "startChar": 5,
+        "endLine": 3195,
+        "endChar": 27
+      },
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
