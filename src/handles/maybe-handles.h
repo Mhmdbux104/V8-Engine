@@ -46,22 +46,22 @@ class MaybeHandle final {
 
   V8_INLINE MaybeHandle(T object, Isolate* isolate);
 
-  V8_INLINE void Assert() const { DCHECK_NOT_NULL(location_); }
-  V8_INLINE void Check() const { CHECK_NOT_NULL(location_); }
+  V8_INLINE void Assert() const { DCHECK_NOT_TAGGED_NULL(location_); }
+  V8_INLINE void Check() const { CHECK_NOT_TAGGED_NULL(location_); }
 
   V8_INLINE Handle<T> ToHandleChecked() const {
     Check();
-    return Handle<T>(location_);
+    return Handle<T>(address());
   }
 
   // Convert to a Handle with a type that can be upcasted to.
   template <typename S>
   V8_WARN_UNUSED_RESULT V8_INLINE bool ToHandle(Handle<S>* out) const {
-    if (location_ == nullptr) {
+    if (address() == kTaggedNullAddress) {
       *out = Handle<T>::null();
       return false;
     } else {
-      *out = Handle<T>(location_);
+      *out = Handle<T>(address());
       return true;
     }
   }
@@ -72,10 +72,10 @@ class MaybeHandle final {
     return reinterpret_cast<Address>(location_);
   }
 
-  bool is_null() const { return location_ == nullptr; }
+  bool is_null() const { return address() == kTaggedNullAddress; }
 
  protected:
-  Address* location_ = nullptr;
+  Address* location_ = bit_cast<Address*>(kTaggedNullAddress);
 
   // MaybeHandles of different classes are allowed to access each
   // other's location_.

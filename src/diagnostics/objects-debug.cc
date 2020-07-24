@@ -599,6 +599,7 @@ void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {
     int expected_field_index = 0;
     for (InternalIndex descriptor :
          InternalIndex::Range(number_of_descriptors())) {
+      /* Object key = Object(*reinterpret_cast<Address*>((GetDescriptorSlot(descriptor.as_int()) + kEntryKeyIndex).address())); */
       Object key = *(GetDescriptorSlot(descriptor.as_int()) + kEntryKeyIndex);
       // number_of_descriptors() may be out of sync with the actual descriptors
       // written during descriptor array construction.
