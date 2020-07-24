@@ -53,6 +53,63 @@
     },
     {
       "key": {
+        "uuid": "ca3a92dd_38b39ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-24T06:30:20Z",
+      "side": 1,
+      "message": "I don\u0027t have a good intuition about the consequences of using the same counter as the interpreted code. I could imagine this leading to some strange situations where optimization of interpreted code is competing with tier-up of nci-optimized code (of the same function).",
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e23d0baf_844dfa07",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-24T06:30:20Z",
+      "side": 1,
+      "message": "Don\u0027t you need to use the negative here?",
+      "range": {
+        "startLine": 3494,
+        "startChar": 29,
+        "endLine": 3494,
+        "endChar": 65
+      },
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42cbec75_c0a28264",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-24T06:30:20Z",
+      "side": 1,
+      "message": "This would be a good place to describe what the operator does (esp. what the delta parameter is).",
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7f9aec3_38cca260",
         "filename": "src/runtime/runtime-internal.cc",
         "patchSetId": 2
