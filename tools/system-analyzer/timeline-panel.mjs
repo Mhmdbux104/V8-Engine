@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 import {defineCustomElement, V8CustomElement} from './helper.mjs';
 import {kChunkWidth, kChunkHeight} from './map-processor.mjs';
+import './timeline/timeline-track.mjs';
 
 defineCustomElement('timeline-panel', (templateText) =>
  class TimelinePanel extends V8CustomElement {
@@ -17,7 +18,7 @@ defineCustomElement('timeline-panel', (templateText) =>
   #timelineEntries;
   #nofChunks = 400;
   #chunks;
-  #map;
+  #selectedEntry;
 
   get timelineOverview() {
     return this.$('#timelineOverview');
@@ -42,6 +43,10 @@ defineCustomElement('timeline-panel', (templateText) =>
   set timelineEntries(value){
     this.#timelineEntries = value;
     this.updateChunks();
+    this.updateTimeline();
+    for (const track of this.timelineTracks) {
+      track.data = value;
+    }
   }
   get timelineEntries(){
     return this.#timelineEntries;
@@ -49,6 +54,10 @@ defineCustomElement('timeline-panel', (templateText) =>
   set nofChunks(count){
     this.#nofChunks = count;
     this.updateChunks();
+    this.updateTimeline();
+    for (const track of this.timelineTracks) {
+      track.nofChunks = count;
+    }
   }
   get nofChunks(){
     return this.#nofChunks;
@@ -59,12 +68,19 @@ defineCustomElement('timeline-panel', (templateText) =>
   get chunks(){
     return this.#chunks;
   }
-  set map(value){
-    this.#map = value;
-    this.redraw(this.map);
+  set selectedEntry(value){
+    this.#selectedEntry = value;
+    this.redraw();
+    for (const track of this.timelineTracks) {
+      track.map = value;
+    }
   }
-  get map(){
-    return this.#map;
+  get selectedEntry(){
+    return this.#selectedEntry;
+  }
+  get timelineTracks(){
+    return this.$("slot").assignedNodes().filter(
+      track => track.className);
   }
 
   handleTimelineIndicatorMove(event) {
@@ -159,8 +175,7 @@ defineCustomElement('timeline-panel', (templateText) =>
     return '#9B6EDC';
   }
 
-  // TODO(zcankara) Timeline colors
-  updateTimeline(isMapSelected) {
+  updateTimeline() {
     let chunksNode = this.timelineChunks;
     this.removeAllChildren(chunksNode);
     let chunks = this.chunks;
@@ -208,7 +223,7 @@ defineCustomElement('timeline-panel', (templateText) =>
       time += interval;
     }
     this.drawOverview();
-    this.redraw(isMapSelected);
+    this.redraw();
   }
 
   handleChunkMouseMove(event) {
@@ -261,13 +276,13 @@ defineCustomElement('timeline-panel', (templateText) =>
         'url(' + imageData + ')';
   }
 
-  redraw(isMapSelected) {
+  redraw() {
     let canvas = this.timelineCanvas;
     canvas.width = (this.chunks.length + 1) * kChunkWidth;
     canvas.height = kChunkHeight;
     let ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, kChunkHeight);
-    if (!isMapSelected) return;
+    if (!this.selectedEntry) return;
     this.drawEdges(ctx);
   }
 
@@ -309,14 +324,14 @@ defineCustomElement('timeline-panel', (templateText) =>
     const kMaxOutgoingEdges = 100;
     let nofEdges = 0;
     let stack = [];
-    let current = this.map;
+    let current = this.selectedEntry;
     while (current && nofEdges < kMaxOutgoingEdges) {
       nofEdges += current.children.length;
       stack.push(current);
       current = current.parent();
     }
     ctx.save();
-    this.drawOutgoingEdges(ctx, this.map, 3);
+    this.drawOutgoingEdges(ctx, this.selectedEntry, 3);
     ctx.restore();
 
     let labelOffset = 15;
@@ -339,7 +354,7 @@ defineCustomElement('timeline-panel', (templateText) =>
       ctx.restore();
     }
     // Mark selected map
-    this.markSelectedMap(ctx, this.map);
+    this.markSelectedMap(ctx, this.selectedEntry);
   }
 
   drawEdge(ctx, edge, showLabel = true, labelOffset = 20) {

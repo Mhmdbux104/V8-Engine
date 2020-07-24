@@ -22,7 +22,7 @@ class State {
       'sourcepositionsclick', e => this.handleClickSourcePositions(e));
   }
   handleMapChange(e){
-    this.map = e.detail;
+    this.selectedEntry = e.detail;
   }
   handleShowMaps(e){
     this.mapPanel_.mapEntries = e.detail.getUniqueTransitions();
@@ -43,7 +43,6 @@ class State {
   set timeline(value) {
     this._timeline = value;
     this.timelinePanel.timelineEntries = value;
-    this.timelinePanel.updateTimeline(this.map);
     this.mapPanel_.updateStats(this.timeline);
   }
   get chunks() {
@@ -54,7 +53,6 @@ class State {
   }
   set nofChunks(count) {
     this.timelinePanel.nofChunks = count;
-    this.timelinePanel.updateTimeline(this.map);
   }
   get mapPanel() {
     return this.mapPanel_;
@@ -65,19 +63,19 @@ class State {
   get navigation() {
     return this._navigation
   }
-  get map() {
-    return this.timelinePanel.map;
+  get selectedEntry() {
+    return this.timelinePanel.selectedEntry;
   }
-  set map(value) {
+  set selectedEntry(value) {
     if(!value) return;
-    this.timelinePanel.map = value;
+    this.timelinePanel.selectedEntry = value;
     this._navigation.updateUrl();
     this.mapPanel.map = value;
   }
   get entries() {
-    if (!this.map) return {};
+    if (!this.selectedEntry) return {};
     return {
-      map: this.map.id, time: this.map.time
+      selectedEntry: this.selectedEntry.id, time: this.selectedEntry.time
     }
   }
 
@@ -92,7 +90,7 @@ class State {
   }
 
   handleStateMapChange(e){
-    this.map = e.detail;
+    this.selectedEntry = e.detail;
   }
 
 }
@@ -101,11 +99,11 @@ class Navigation {
   constructor(state) {
     this.state = state;
   }
-  get map() {
-    return this.state.map
+  get selectedEntry() {
+    return this.state.selectedEntry
   }
-  set map(value) {
-    this.state.map = value
+  set selectedEntry(value) {
+    this.state.selectedEntry = value
   }
   get chunks() {
     return this.state.chunks
@@ -120,25 +118,25 @@ class Navigation {
   }
 
   selectNextEdge() {
-    if (!this.map) return;
-    if (this.map.children.length != 1) return;
-    this.map = this.map.children[0].to;
+    if (!this.selectedEntry) return;
+    if (this.selectedEntry.children.length != 1) return;
+    this.selectedEntry = this.selectedEntry.children[0].to;
   }
 
   selectPrevEdge() {
-    if (!this.map) return;
-    if (!this.map.parent()) return;
-    this.map = this.map.parent();
+    if (!this.selectedEntry) return;
+    if (!this.selectedEntry.parent()) return;
+    this.selectedEntry = this.selectedEntry.parent();
   }
 
-  selectDefaultMap() {
-    this.map = this.chunks[0].at(0);
+  selectDefaultSelectedEntry() {
+    this.selectedEntry = this.chunks[0].at(0);
   }
   moveInChunks(next) {
-    if (!this.map) return this.selectDefaultMap();
-    let chunkIndex = this.map.chunkIndex(this.chunks);
+    if (!this.selectedEntry) return this.selectDefaultSelectedEntry();
+    let chunkIndex = this.selectedEntry.chunkIndex(this.chunks);
     let chunk = this.chunks[chunkIndex];
-    let index = chunk.indexOf(this.map);
+    let index = chunk.indexOf(this.selectedEntry);
     if (next) {
       chunk = chunk.next(this.chunks);
     } else {
@@ -146,23 +144,23 @@ class Navigation {
     }
     if (!chunk) return;
     index = Math.min(index, chunk.size() - 1);
-    this.map = chunk.at(index);
+    this.selectedEntry = chunk.at(index);
   }
 
   moveInChunk(delta) {
-    if (!this.map) return this.selectDefaultMap();
-    let chunkIndex = this.map.chunkIndex(this.chunks)
+    if (!this.selectedEntry) return this.selectDefaultSelectedEntry();
+    let chunkIndex = this.selectedEntry.chunkIndex(this.chunks)
     let chunk = this.chunks[chunkIndex];
-    let index = chunk.indexOf(this.map) + delta;
-    let map;
+    let index = chunk.indexOf(this.selectedEntry) + delta;
+    let selectedEntry;
     if (index < 0) {
-      map = chunk.prev(this.chunks).last();
+      selectedEntry = chunk.prev(this.chunks).last();
     } else if (index >= chunk.size()) {
-      map = chunk.next(this.chunks).first()
+      selectedEntry = chunk.next(this.chunks).first()
     } else {
-      map = chunk.at(index);
+      selectedEntry = chunk.at(index);
     }
-    this.map = map;
+    this.selectedEntry = selectedEntry;
   }
 
   updateUrl() {
