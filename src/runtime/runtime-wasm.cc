@@ -66,13 +66,16 @@ Context GetNativeContextFromWasmInstanceOnStackTop(Isolate* isolate) {
 class ClearThreadInWasmScope {
  public:
   ClearThreadInWasmScope() {
-    DCHECK_EQ(trap_handler::IsTrapHandlerEnabled(),
-              trap_handler::IsThreadInWasm());
-    trap_handler::ClearThreadInWasm();
+    if (trap_handler::IsTrapHandlerEnabled()) {
+      DCHECK(trap_handler::IsThreadInWasm());
+      trap_handler::ClearThreadInWasm();
+    }
   }
   ~ClearThreadInWasmScope() {
-    DCHECK(!trap_handler::IsThreadInWasm());
-    trap_handler::SetThreadInWasm();
+    if (trap_handler::IsTrapHandlerEnabled()) {
+      DCHECK(!trap_handler::IsThreadInWasm());
+      trap_handler::SetThreadInWasm();
+    }
   }
 };
 

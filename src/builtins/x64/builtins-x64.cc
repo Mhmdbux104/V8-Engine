@@ -25,6 +25,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
 #include "src/wasm/baseline/liftoff-assembler-defs.h"
+#include "src/wasm/object-access.h"
 #include "src/wasm/wasm-linkage.h"
 #include "src/wasm/wasm-objects.h"
 
@@ -3171,6 +3172,106 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   __ popq(scratch1);
   __ popq(rcx);
   __ ret(0);
+}
+
+void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
+  // -- rbp: stack base pointer
+  // -- rsp: stack pointer
+  // -- rsi: context (param)
+  // -- rdi: closure (param)
+  // -- r13: root register
+
+  // Set up the stackframe.
+  __ EnterFrame(StackFrame::JS_TO_WASM);
+
+  // Preserve the parameters on the stack.
+  __ Push(rsi);
+  __ Push(rdi);
+
+  // rbx: SharedFunctionInfo
+  __ LoadAnyTaggedField(
+      rbx,
+      MemOperand(
+          rdi,
+          wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction()));
+
+  Register function_data = rbx;
+  __ LoadAnyTaggedField(
+      function_data, MemOperand(rbx, SharedFunctionInfo::kFunctionDataOffset -
+                                         kHeapObjectTag));
+
+  Register wasm_instance = rsi;
+  __ LoadAnyTaggedField(
+      wasm_instance,
+      MemOperand(function_data,
+                 WasmExportedFunctionData::kInstanceOffset - kHeapObjectTag));
+
+  int isolate_root_offset =
+      wasm::ObjectAccess::ToTagged(WasmInstanceObject::kIsolateRootOffset);
+
+  // rdx: isolate_root
+  __ movq(rdx, MemOperand(wasm_instance, isolate_root_offset));
+
+  // rdx: thread_in_wasm_flag_addr = rdx;
+  __ movq(rdx, MemOperand(rdx, Isolate::thread_in_wasm_flag_address_offset()));
+
+  // Entering Wasm code.
+  __ movl(MemOperand(rdx, 0), Immediate(1));
+
+  Register jump_table_start = rdx;
+  __ movq(jump_table_start,
+          MemOperand(wasm_instance,
+                     wasm::ObjectAccess::ToTagged(
+                         WasmInstanceObject::kJumpTableStartOffset)));
+
+  // rbx: jump_table_offset
+  Register jump_table_offset = rbx;
+  __ DecompressTaggedSigned(
+      jump_table_offset,
+      MemOperand(
+          function_data,
+          WasmExportedFunctionData::kJumpTableOffsetOffset - kHeapObjectTag));
+  function_data = no_reg;
+
+  __ sarl(jump_table_offset, Immediate(1));
+
+  // Sign extension.
+  __ movsxlq(jump_table_offset, jump_table_offset);
+
+  Register function_entry = rbx;
+  __ addq(function_entry, jump_table_start);
+  jump_table_offset = no_reg;
+  jump_table_start = no_reg;
+
+  // Save wasm_instance on the stack.
+  __ pushq(wasm_instance);
+
+  __ call(function_entry);
+  function_entry = no_reg;
+
+  // Restore wasm_instance.
+  __ popq(wasm_instance);
+
+  // rdx: isolate_root
+  __ movq(rdx, MemOperand(wasm_instance, isolate_root_offset));
+
+  // rdx: thread_in_wasm_flag_addr
+  __ movq(rdx, MemOperand(rdx, Isolate::thread_in_wasm_flag_address_offset()));
+
+  // Leaving Wasm code.
+  __ movl(MemOperand(rdx, 0), Immediate(0));
+
+  // rbx: isolate_root
+  __ movq(rbx, MemOperand(wasm_instance, isolate_root_offset));
+
+  // rax: undefined_value_node
+  __ movq(rax, MemOperand(rbx, IsolateData::root_slot_offset(
+                                   RootIndex::kUndefinedValue)));
+
+  // Deconstrunct the stack frame.
+  __ LeaveFrame(StackFrame::JS_TO_WASM);
+
+  __ ret(8);
 }
 
 namespace {
