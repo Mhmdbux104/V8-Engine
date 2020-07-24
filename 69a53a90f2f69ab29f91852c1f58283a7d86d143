@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55e1f400_1dbd56d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Thank you for the comments! \nI am not sure if I should use more/less variables for Registers in src/builtins/x64/builtins-x64.cc for readability. ",
+      "revId": "69a53a90f2f69ab29f91852c1f58283a7d86d143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

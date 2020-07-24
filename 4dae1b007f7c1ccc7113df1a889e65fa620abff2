@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4252fc1_8ec4e299",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "7992e8fa_364da569",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebec5e14_e1194a5d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b5079e_0039f010",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "ebec5e14_e1194a5d",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "462548ac_9fe1f4a6",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Ok, I added TODO pointing at the bug fo all platforms.",
+      "parentUuid": "fca0584b_48a1eb09",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d15f3a40_aa7ef092",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -101,6 +155,24 @@
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b782bed0_cabedc34",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Done. (only #include \"src/wasm/object-access.h\" is needed)",
+      "parentUuid": "d15f3a40_aa7ef092",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "67e48c69_965cac10",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Ok, done.",
+      "parentUuid": "064b116e_b0f04100",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "823fee13_1f7c7a61",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -153,6 +243,24 @@
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "998b6f99_10f63315",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "823fee13_1f7c7a61",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -179,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "503e30eb_6f364185",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Ok, I will make variables for registers if it won\u0027t get overwritten right in the next command.\n\nI don\u0027t know, if I should use more/less variables. \nFor example the Register wasm_instance - I think it\u0027s much easier to read. But for example maybe for jump_table_offset maybe I shouldn\u0027t create a variable, because maybe it\u0027s changed some lines below.\nAlso I didn\u0027t want to have unnecessary comments, but this way the comments are not so consistent.",
+      "parentUuid": "b9c20ebc_cad7a9a6",
+      "range": {
+        "startLine": 3195,
+        "startChar": 5,
+        "endLine": 3195,
+        "endChar": 27
+      },
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af8e16c_6a596217",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -193,6 +325,24 @@
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2727ff91_6ddb62f3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Yes, sure.",
+      "parentUuid": "9af8e16c_6a596217",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "d8bad821_5801204a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3213,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Yes, I inlined those MemOperands and added other (let\u0027s hope better) comments.",
+      "parentUuid": "3d3cd200_c5dbf551",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b1a9d16_030d08b0",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -266,6 +434,24 @@
     },
     {
       "key": {
+        "uuid": "a7f96bb9_fc8b5b23",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3246,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Yes, I use pushq and popq instead of mov operations.",
+      "parentUuid": "df52f4ef_48e0f5c0",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e84b80_51a14fc4",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -280,6 +466,24 @@
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ebb1ea_fbea8a51",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e84b80_51a14fc4",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -300,6 +504,24 @@
     },
     {
       "key": {
+        "uuid": "fd06c2c7_0bb5d164",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3270,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "d4178326_4d80759a",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13b2080b_a3406c41",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 7
@@ -314,6 +536,24 @@
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff789db9_595d331c",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "It looks like I don\u0027t even need builtins.h. I think this header file was added automatically (here and also in other files it happened). \nI also formatted the whole file (I was asked to before I do cl upload) and it automatically placed objects.h into line 34.",
+      "parentUuid": "13b2080b_a3406c41",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -334,6 +574,24 @@
     },
     {
       "key": {
+        "uuid": "135ea97b_cf2ea4d2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Sounds good, done.",
+      "parentUuid": "554e2d68_80ec14b8",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdb9e773_fc2455fa",
         "filename": "src/wasm/function-compiler.cc",
         "patchSetId": 7
@@ -351,6 +609,24 @@
     },
     {
       "key": {
+        "uuid": "ac9b8eb6_2712f5a4",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "I don\u0027t need builtins.h\nBut I need wasm-opcodes-inl.h because of impl (l.279).",
+      "parentUuid": "fdb9e773_fc2455fa",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbaf487c_28c7d863",
         "filename": "src/wasm/function-compiler.cc",
         "patchSetId": 7
@@ -362,6 +638,24 @@
       "writtenOn": "2020-07-23T11:01:53Z",
       "side": 1,
       "message": "Can we remove this, and just skip the test on all platforms that don\u0027t implement the generic wrapper yet?",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a7fd9d_7e9b7e8c",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "I think it\u0027s better this way.\n\nWith this solution we filter for which scenarios we want/don\u0027t want to use it. And at the moment we want to use the wrapper only for platform x64. Later, if the wrapper is going to be implemented on other platforms too, we would like to have also \"platform specific filters\".\n\nIf we disable the check and somebody would use the flag, it would just crash on other platforms.",
+      "parentUuid": "cbaf487c_28c7d863",
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -385,6 +679,24 @@
     },
     {
       "key": {
+        "uuid": "26e35603_f680787d",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Ok, done.",
+      "parentUuid": "542febd8_9dba8e98",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d59d7690_df671f0a",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 7
@@ -399,6 +711,24 @@
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77bb45c0_adbd865f",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "I decided it\u0027s better to delete this comment. 😄",
+      "parentUuid": "d59d7690_df671f0a",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -419,6 +749,24 @@
     },
     {
       "key": {
+        "uuid": "2dd5fca0_65c0ae1c",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "I deleted it here too.",
+      "parentUuid": "b5eca2b6_67a80146",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "714f637f_4e06612d",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 7
@@ -433,6 +781,24 @@
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab66631f_2f21bd6e",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-24T15:28:28Z",
+      "side": 1,
+      "message": "Nice, ok.",
+      "parentUuid": "714f637f_4e06612d",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
