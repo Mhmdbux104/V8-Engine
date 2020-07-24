@@ -91,6 +91,24 @@
       "revId": "9e19c6724b78eb848c48ff91b76bbf3773b49c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd1b8b2_72e3c347",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1927,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T06:35:06Z",
+      "side": 1,
+      "message": "Yeah, this can be removed. This was to make the length field be an int rather than a Smi and that\u0027s been long fixed.",
+      "parentUuid": "650f42e9_60d71401",
+      "revId": "9e19c6724b78eb848c48ff91b76bbf3773b49c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
