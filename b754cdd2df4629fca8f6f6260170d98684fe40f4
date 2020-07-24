@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31f6173a_58a39c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-24T06:25:40Z",
+      "side": 1,
+      "message": "It is successful for adding multiple timeline views. I would like to get feedback on how I will handle multiple view interactions before carrying timeline-panel.mjs logic into timeline-track.mjs. Thanks 😊",
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
