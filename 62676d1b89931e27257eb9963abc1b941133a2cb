@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6b1db04_46d2f584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-07-24T07:04:21Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nTrivial one before you hop on the vacation train. 😊\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "62676d1b89931e27257eb9963abc1b941133a2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
