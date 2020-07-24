@@ -110,6 +110,30 @@
       "revId": "a2a32bfa4e91990f07115701b88f97f49e0c867e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e7a3c69_833a09a2",
+        "filename": "src/wasm/simd-shuffle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-07-24T00:18:54Z",
+      "side": 1,
+      "message": "Sounds good, thanks!",
+      "parentUuid": "15944dd6_bc2fdac3",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "a2a32bfa4e91990f07115701b88f97f49e0c867e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
