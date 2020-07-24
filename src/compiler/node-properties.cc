@@ -391,6 +391,13 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMapsUnsafe(
         }
         break;
       }
+      case IrOpcode::kDynamicCheckMaps: {
+        Node* const object = GetValueInput(effect, 0);
+        if (IsSame(receiver, object)) {
+          return kNoReceiverMaps;
+        }
+        break;
+      }
       case IrOpcode::kJSCreate: {
         if (IsSame(receiver, effect)) {
           base::Optional<MapRef> initial_map = GetJSCreateMap(broker, receiver);
