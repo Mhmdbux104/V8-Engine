@@ -16,6 +16,74 @@
       "revId": "4198a816596300321977c99462e0ccec158c2c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d002029_87b31719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:15:16Z",
+      "side": 1,
+      "message": "Thanks Sathya! a non-owner lgtm from my side with just one more comment. I will also check with Toon about adding additional field in the polymorphic array since it impacts ICs too. We would do an extra check. \n\nDo you know why the bots aren\u0027t happy?",
+      "revId": "4198a816596300321977c99462e0ccec158c2c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d28780_f60e807a",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:15:16Z",
+      "side": 1,
+      "message": "Same as below.",
+      "revId": "4198a816596300321977c99462e0ccec158c2c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab466768_4c177d84",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:15:16Z",
+      "side": 1,
+      "message": "There should be only one entry after undefined right? Do you think there are cases where we might store undefined constant?",
+      "revId": "4198a816596300321977c99462e0ccec158c2c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d691d69f_760fa97f",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T10:15:16Z",
+      "side": 1,
+      "message": "Also here. Same as above.",
+      "revId": "4198a816596300321977c99462e0ccec158c2c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
