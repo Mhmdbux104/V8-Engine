@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "b2d5987f_2215b748",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-24T11:12:08Z",
+      "side": 1,
+      "message": "After an offline discussion, this won\u0027t be required since DynamicMapChecks itself doesn\u0027t change anything about the receiver. It should be safe to infer any information from earlier. If there were any operations that could cause side effects we would have bailed out.",
+      "parentUuid": "1435d4e8_ab906612",
+      "revId": "f483c2bc4679a1c91cc0e7b6d44cb94742151159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0489bae_c9d8be08",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 22
