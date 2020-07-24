@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bd72e43_aaca3a19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-24T09:53:56Z",
+      "side": 1,
+      "message": "Toon - we end up with a state where we have 5 maps in a polymorphic IC because of deprecated maps: https://cs.chromium.org/chromium/src/v8/src/ic/ic.cc?l\u003d600-601\u0026rcl\u003d5cdec88a9e3e230528eeb9c34c68437a24db4b89\n\nIs there a reason for this? Should we remove the deprecated maps directly here?",
+      "revId": "4198a816596300321977c99462e0ccec158c2c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
