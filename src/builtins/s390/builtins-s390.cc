@@ -115,31 +115,14 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ SmiTag(r2);
     __ Push(cp, r2);
     __ SmiUntag(r2);
+
     // The receiver for the builtin/api call.
     __ PushRoot(RootIndex::kTheHoleValue);
     // Set up pointer to last argument.
     __ la(r6, MemOperand(fp, StandardFrameConstants::kCallerSPOffset));
 
     // Copy arguments and receiver to the expression stack.
-    // r2: number of arguments
-    // r3: constructor function
-    // r4: address of last argument (caller sp)
-    // r5: new target
-    // cr0: condition indicating whether r2 is zero
-    // sp[0]: receiver
-    // sp[1]: receiver
-    // sp[2]: number of arguments (smi-tagged)
-    Label loop, no_args;
-    __ beq(&no_args);
-    __ ShiftLeftP(scratch, r2, Operand(kSystemPointerSizeLog2));
-    __ SubP(sp, sp, scratch);
-    __ LoadRR(r1, r2);
-    __ bind(&loop);
-    __ lay(scratch, MemOperand(scratch, -kSystemPointerSize));
-    __ LoadP(r0, MemOperand(scratch, r6));
-    __ StoreP(r0, MemOperand(scratch, sp));
-    __ BranchOnCount(r1, &loop);
-    __ bind(&no_args);
+    __ PushArray(r6, r2, r1, r0);
 
     // Call the function.
     // r2: number of arguments
@@ -273,31 +256,7 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
     __ bind(&enough_stack_space);
 
     // Copy arguments and receiver to the expression stack.
-    Label loop, no_args;
-    // ----------- S t a t e -------------
-    //  --                        r2: number of arguments (untagged)
-    //  --                        r5: new target
-    //  --                        r6: pointer to last argument
-    //  --                        cr0: condition indicating whether r2 is zero
-    //  --        sp[0*kSystemPointerSize]: implicit receiver
-    //  --        sp[1*kSystemPointerSize]: implicit receiver
-    //  --        sp[2*kSystemPointerSize]: padding
-    //  -- r3 and sp[3*kSystemPointerSize]: constructor function
-    //  --        sp[4*kSystemPointerSize]: number of arguments (tagged)
-    //  --        sp[5*kSystemPointerSize]: context
-    // -----------------------------------
-
-    __ ltgr(r2, r2);
-    __ beq(&no_args);
-    __ ShiftLeftP(r8, r2, Operand(kSystemPointerSizeLog2));
-    __ SubP(sp, sp, r8);
-    __ LoadRR(r1, r2);
-    __ bind(&loop);
-    __ lay(r8, MemOperand(r8, -kSystemPointerSize));
-    __ LoadP(r0, MemOperand(r8, r6));
-    __ StoreP(r0, MemOperand(r8, sp));
-    __ BranchOnCount(r1, &loop);
-    __ bind(&no_args);
+    __ PushArray(r6, r2, r1, r0);
 
     // Call the function.
     __ InvokeFunctionWithNewTarget(r3, r5, r2, CALL_FUNCTION);
@@ -1355,20 +1314,13 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
 }
 
 static void Generate_InterpreterPushArgs(MacroAssembler* masm,
-                                         Register num_args, Register index,
-                                         Register count, Register scratch) {
-  Label loop, skip;
-  __ CmpP(count, Operand::Zero());
-  __ beq(&skip);
-  __ AddP(index, index, Operand(kSystemPointerSize));  // Bias up for LoadPU
-  __ LoadRR(r0, count);
-  __ bind(&loop);
-  __ LoadP(scratch, MemOperand(index, -kSystemPointerSize));
-  __ lay(index, MemOperand(index, -kSystemPointerSize));
-  __ push(scratch);
-  __ SubP(r0, Operand(1));
-  __ bne(&loop);
-  __ bind(&skip);
+                                         Register num_args,
+                                         Register start_address,
+                                         Register scratch) {
+  __ SubP(scratch, num_args, Operand(1));
+  __ ShiftLeftP(scratch, scratch, Operand(kSystemPointerSizeLog2));
+  __ SubP(start_address, start_address, scratch);
+  __ PushArray(start_address, num_args, r1, r0);
 }
 
 // static
@@ -1396,7 +1348,7 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
   }
 
   // Push the arguments.
-  Generate_InterpreterPushArgs(masm, r5, r4, r5, r6);
+  Generate_InterpreterPushArgs(masm, r5, r4, r6);
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
     __ Pop(r4);                   // Pass the spread in a register
     __ SubP(r2, r2, Operand(1));  // Subtract one for spread
@@ -1440,7 +1392,7 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
   __ CmpP(r2, Operand::Zero());
   __ beq(&skip);
   Generate_StackOverflowCheck(masm, r2, ip, &stack_overflow);
-  Generate_InterpreterPushArgs(masm, r2, r6, r2, r7);
+  Generate_InterpreterPushArgs(masm, r2, r6, r7);
   __ bind(&skip);
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
