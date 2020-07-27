@@ -16,6 +16,24 @@
       "revId": "d4978cf2c61e78badddbe7efb6b68c318230a549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58391bdb_2db8d465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-27T11:03:31Z",
+      "side": 1,
+      "message": "If we see an A in a load, and then a B after the specific A was deprecated (for unrelated reasons). And If we remove A when we see B and then we optimize, we may deopt when an updated A comes in.. while if we keep the deprecated A, the optimizing compiler can TryUpdate it to the current A and generate good code.",
+      "parentUuid": "15bcd253_4db69c08",
+      "revId": "d4978cf2c61e78badddbe7efb6b68c318230a549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
