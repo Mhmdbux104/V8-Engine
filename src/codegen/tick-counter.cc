@@ -17,7 +17,17 @@ void TickCounter::DoTick() {
   constexpr size_t kMaxTicks = 100000000;
   USE(kMaxTicks);
   DCHECK_LT(ticks_, kMaxTicks);
+
+  // Enter a safepoint in this thread if we were requested to do so.
+  if (local_heap_) local_heap_->Safepoint();
 }
+
+void TickCounter::AttachLocalHeap(LocalHeap* local_heap) {
+  DCHECK_NOT_NULL(local_heap);
+  local_heap_ = local_heap;
+}
+
+void TickCounter::DetachLocalHeap() { local_heap_ = nullptr; }
 
 }  // namespace internal
 }  // namespace v8
