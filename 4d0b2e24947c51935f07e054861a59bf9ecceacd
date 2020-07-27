@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5cf32853_81c5b21c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "The comment needs to be updated.",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "845c9f27_a90fe8e2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -33,6 +56,239 @@
       "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3e42df3_3e62bdd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "lgtm for non-LsanPageAllocator and non-BoundedPageAllocator code.\nPlease consider delaying landing the changes for those two until the full interface is supported and as a separate CLs.\n\nAdded nits and suggestions to BoundedPageAllocator-related code. It would also be nice to have unittests for the new functionality.",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f952967_52e8764b",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "Thinking out loud, we might want to enable this for the whole reservation by default. As a result we\u0027ll be able to \n1) implement large page defragmentation by remmaping: http://crbug/1049549.\n2) avoid W^X access flipping by mapping the whole executable region as RW somewhere outside of the reservation. We\u0027d have to protect this address of a RW mapping somehow though.\n\nUlan, WDYT? Do we want (1)?\nDan, will it be possible to reserve 4Gb of address space as sharable memory on Windows?",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b332ff_d661da1d",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "DetachRegionAt() also does this. I think it should be done inside, otherwise if this call succeed then the next one will fail. We also need to ensure we set proper state value to the allocated region.",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0619b63_01a9e420",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "... and then \n  if (!...) return false;",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "789f5462_d59de8c4",
+        "filename": "src/base/bounded-page-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "Given that the the other two methods are not implemented yet I think you can delay landing the BoundedPageAllocator-related changes until the whole new interface is supported.",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c86e8085_ec121492",
+        "filename": "src/base/page-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "Suggestion for discussion: I think it might make sense to move ptr and size fields as const values to the base class and make the GetMemory()/GetSize() non-virtual.",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ef951a_0bd88d32",
+        "filename": "src/base/page-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "Same suggestion here.",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7484f515_18d6d751",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "Maybe just\n  RegionState state \u003d region-\u003estate();",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b36349_583df83e",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "... and then just\n  state);",
+      "range": {
+        "startLine": 92,
+        "startChar": 17,
+        "endLine": 92,
+        "endChar": 53
+      },
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4740330c_30bde8ac",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "Since AllocateRegionAt() succeeded, the region must already be marked as used, and therefore it should not be among the free regions.\n  DHCECK(region-\u003eis_used());",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a268d58_7069ed66",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "Please add RegionStateToString() with a switch.",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b67a972_858a527f",
+        "filename": "src/base/region-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "DCHECK_NE or !is_excluded()",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d33faf76_358c35eb",
+        "filename": "src/base/region-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T12:07:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
