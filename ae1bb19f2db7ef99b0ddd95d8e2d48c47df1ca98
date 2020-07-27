@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74e56c97_7a184bd1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-27T09:12:37Z",
+      "side": 1,
+      "message": "Why use a weak undefined constant rather than just undefined constant?\nThis check isn\u0027t necessary if we\u0027re performing the last map check.\nWhat about checking the length of the polymorphic array instead?",
+      "revId": "ae1bb19f2db7ef99b0ddd95d8e2d48c47df1ca98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176d04ef_9bbb5098",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1925,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-27T09:12:37Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make sense to first check whether the map matches before checking whether it\u0027s undefined? That should speed up (especially monomorphic) hits.",
+      "revId": "ae1bb19f2db7ef99b0ddd95d8e2d48c47df1ca98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74a2517_bbf197e1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 6316,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-07-27T09:12:37Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the COMPRESS_POINTERS_BOOL version was to avoid embedded 64bit constants to give pointer compression an edge in the generated code. Have you looked at the resulting assembly on relevant 64bit architectures?",
+      "revId": "ae1bb19f2db7ef99b0ddd95d8e2d48c47df1ca98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
