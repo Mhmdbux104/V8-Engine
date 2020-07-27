@@ -33,6 +33,24 @@
       "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4383a2af_4d4f3551",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T10:06:04Z",
+      "side": 1,
+      "message": "Ah, I missed the changes in feedback-vector.cc.",
+      "parentUuid": "5a489e30_12df204e",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
