@@ -76,6 +76,23 @@
     },
     {
       "key": {
+        "uuid": "d1467e23_130afd84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-27T13:51:14Z",
+      "side": 1,
+      "message": "Thanks, just addressing discussion points for now.",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f952967_52e8764b",
         "filename": "src/base/bounded-page-allocator.cc",
         "patchSetId": 7
@@ -96,6 +113,30 @@
       "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2f474c_f430e4eb",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-27T13:51:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this will do what you want on Windows. You can only map to memory you haven\u0027t reserved (which is super annoying). Additionally you can only unreserve the entire region.\n\nSo to create a shared memory mapping within the 4GB region, you\u0027d have to release the entire 4GB first, which makes this a non-starter. The intention with API on Windows is that we\u0027d reserve the 4GB, release it then do say 2 reservations either side of RO_SPACE and map RO_SPACE directly at that point. (This requires that it already be deserialized or written to a file). If any of these steps fail then we deallocate the entire Isolate and start again.\n\nSurely the first thing to do to address the fragmentation is to try moving the pages by copying. If it happens frequently enough and is damaging to performance you could then try mremap on linux/android as well as the mac equivalent, although you\u0027ve still got to rewrite pointers.\n\nMaybe Windows would consider adding a new API to give the equivalent, but I have a feeling that this is down to something intrinsic in their memory model.",
+      "parentUuid": "9f952967_52e8764b",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +205,24 @@
       "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e9b7a2e_1ca22dd9",
+        "filename": "src/base/page-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-27T13:51:14Z",
+      "side": 1,
+      "message": "Ultimately this would wrap something like https://source.chromium.org/chromium/chromium/src/+/master:base/memory/shared_memory_mapping.h;l\u003d29;drc\u003d8e721d89fb9dbf5ed62cfa43f44d3d27ee1776de which provides those fields. The object itself will need to have a virtual destructor so it can destroy that so all we\u0027d save is the vtable entries rather than the vtable at the cost of the fields themselves.\n\nAdditionally the virtual methods will be called only very infrequently so the virtual dispatch cost doesn\u0027t matter.",
+      "parentUuid": "c86e8085_ec121492",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
