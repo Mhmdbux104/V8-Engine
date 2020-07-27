@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "19daa91e_c9be7beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-27T12:25:52Z",
+      "side": 1,
+      "message": "I think it should be OK. There may be cases where the incoming receiver map is deprecated and the deprecated map was in feedback vector too but we fail to match because we limited it to only four maps. Maybe in such cases it might be OK to deopt to actually migrate the object.",
+      "parentUuid": "cd80869f_eccc4e0d",
+      "revId": "4198a816596300321977c99462e0ccec158c2c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81d28780_f60e807a",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 10
