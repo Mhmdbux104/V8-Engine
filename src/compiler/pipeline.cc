@@ -933,19 +933,17 @@ class PipelineRunScope {
 class LocalHeapScope {
  public:
   explicit LocalHeapScope(JSHeapBroker* broker, OptimizedCompilationInfo* info)
-      : broker_(broker), info_(info) {
+      : broker_(broker) {
     broker_->InitializeLocalHeap();
-    info_->tick_counter().AttachLocalHeap(broker_->local_heap());
+    info->tick_counter().AttachLocalHeap(broker_->local_heap());
   }
 
   ~LocalHeapScope() {
-    info_->tick_counter().DetachLocalHeap();
     broker_->TearDownLocalHeap();
   }
 
  private:
   JSHeapBroker* broker_;
-  OptimizedCompilationInfo* info_;
 };
 
 PipelineStatistics* CreatePipelineStatistics(Handle<Script> script,
@@ -1186,6 +1184,11 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
     }
   }
 
+  // Since we are not going to concurrently access the heap anymore, we can
+  // detach it from the tick counter and park it.
+  // data_.info()->tick_counter().DetachLocalHeap();
+  // ParkedScope parked_scope(data_.broker()->local_heap());
+
   bool success;
   if (FLAG_turboprop) {
     success = pipeline_.OptimizeGraphForMidTier(linkage_);
@@ -1193,6 +1196,9 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
     success = pipeline_.OptimizeGraph(linkage_);
   }
   if (!success) return FAILED;
+
+  // Re-park it
+  ParkedScope parked_scope(data_.broker()->local_heap());
 
   pipeline_.AssembleCode(linkage_);
 
@@ -2508,6 +2514,9 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   Run<TypedLoweringPhase>();
   RunPrintAndVerify(TypedLoweringPhase::phase_name());
 
+  data->info()->tick_counter().DetachLocalHeap();
+  ParkedScope parked_scope(data->broker()->local_heap());
+
   if (data->info()->loop_peeling()) {
     Run<LoopPeelingPhase>();
     RunPrintAndVerify(LoopPeelingPhase::phase_name(), true);
@@ -2617,6 +2626,9 @@ bool PipelineImpl::OptimizeGraphForMidTier(Linkage* linkage) {
   RunPrintAndVerify(TyperPhase::phase_name());
   Run<TypedLoweringPhase>();
   RunPrintAndVerify(TypedLoweringPhase::phase_name());
+
+  data->info()->tick_counter().DetachLocalHeap();
+  ParkedScope parked_scope(data->broker()->local_heap());
 
   // TODO(9684): Consider rolling this into the preceeding phase or not creating
   // LoopExit nodes at all.
@@ -2987,7 +2999,12 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
   pipeline.Serialize();
   LocalHeapScope local_heap_scope(data.broker(), data.info());
   if (!pipeline.CreateGraph()) return MaybeHandle<Code>();
+
+  // Since we are not going to concurrently access the heap anymore, we can
+  // detach it from the tick counter and park it.
   if (!pipeline.OptimizeGraph(&linkage)) return MaybeHandle<Code>();
+  // Re-park it
+  ParkedScope parked_scope(data.broker()->local_heap());
   pipeline.AssembleCode(&linkage);
   Handle<Code> code;
   if (pipeline.FinalizeCode(out_broker == nullptr).ToHandle(&code) &&
