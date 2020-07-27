@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0c4fa259_a82f00f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-27T11:56:21Z",
+      "side": 1,
+      "message": "Given that we might have more than 4 maps in some cases, how does this impact the loop unrolling? Do we want to order the maps such that the deprecated maps are seen only after all undeprecated maps, so that checking for 4 maps is still OK?",
+      "parentUuid": "6bd72e43_aaca3a19",
+      "revId": "4198a816596300321977c99462e0ccec158c2c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81d28780_f60e807a",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 10
