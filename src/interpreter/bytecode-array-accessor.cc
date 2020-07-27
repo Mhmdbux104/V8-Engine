@@ -14,60 +14,14 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-namespace {
-
-class OnHeapBytecodeArray final : public AbstractBytecodeArray {
- public:
-  explicit OnHeapBytecodeArray(Handle<BytecodeArray> bytecode_array)
-      : array_(bytecode_array) {}
-
-  int length() const override { return array_->length(); }
-
-  int parameter_count() const override { return array_->parameter_count(); }
-
-  uint8_t get(int index) const override { return array_->get(index); }
-
-  void set(int index, uint8_t value) override {
-    return array_->set(index, value);
-  }
-
-  Address GetFirstBytecodeAddress() const override {
-    return array_->GetFirstBytecodeAddress();
-  }
-
-  Handle<Object> GetConstantAtIndex(int index,
-                                    Isolate* isolate) const override {
-    return handle(array_->constant_pool().get(index), isolate);
-  }
-
-  bool IsConstantAtIndexSmi(int index) const override {
-    return array_->constant_pool().get(index).IsSmi();
-  }
-
-  Smi GetConstantAtIndexAsSmi(int index) const override {
-    return Smi::cast(array_->constant_pool().get(index));
-  }
-
- private:
-  Handle<BytecodeArray> array_;
-};
-
-}  // namespace
-
 BytecodeArrayAccessor::BytecodeArrayAccessor(
-    std::unique_ptr<AbstractBytecodeArray> bytecode_array, int initial_offset)
-    : bytecode_array_(std::move(bytecode_array)),
+    Handle<BytecodeArray> bytecode_array, int initial_offset)
+    : bytecode_array_(bytecode_array),
       bytecode_offset_(initial_offset),
       operand_scale_(OperandScale::kSingle),
       prefix_offset_(0) {
   UpdateOperandScale();
 }
-
-BytecodeArrayAccessor::BytecodeArrayAccessor(
-    Handle<BytecodeArray> bytecode_array, int initial_offset)
-    : BytecodeArrayAccessor(
-          std::make_unique<OnHeapBytecodeArray>(bytecode_array),
-          initial_offset) {}
 
 void BytecodeArrayAccessor::SetOffset(int offset) {
   bytecode_offset_ = offset;
@@ -257,15 +211,16 @@ Runtime::FunctionId BytecodeArrayAccessor::GetIntrinsicIdOperand(
 
 Handle<Object> BytecodeArrayAccessor::GetConstantAtIndex(
     int index, Isolate* isolate) const {
-  return bytecode_array()->GetConstantAtIndex(index, isolate);
+  AllowHandleAllocation allow_handles;
+  return handle(bytecode_array()->constant_pool().get(index), isolate);
 }
 
 bool BytecodeArrayAccessor::IsConstantAtIndexSmi(int index) const {
-  return bytecode_array()->IsConstantAtIndexSmi(index);
+  return bytecode_array()->constant_pool().get(index).IsSmi();
 }
 
 Smi BytecodeArrayAccessor::GetConstantAtIndexAsSmi(int index) const {
-  return bytecode_array()->GetConstantAtIndexAsSmi(index);
+  return Smi::cast(bytecode_array()->constant_pool().get(index));
 }
 
 Handle<Object> BytecodeArrayAccessor::GetConstantForIndexOperand(

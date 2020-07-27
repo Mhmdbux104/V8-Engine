@@ -85,9 +85,6 @@ class V8_EXPORT_PRIVATE AbstractBytecodeArray {
 
 class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
  public:
-  BytecodeArrayAccessor(std::unique_ptr<AbstractBytecodeArray> bytecode_array,
-                        int initial_offset);
-
   BytecodeArrayAccessor(Handle<BytecodeArray> bytecode_array,
                         int initial_offset);
 
@@ -100,9 +97,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
   int current_offset() const { return bytecode_offset_; }
   OperandScale current_operand_scale() const { return operand_scale_; }
   int current_prefix_offset() const { return prefix_offset_; }
-  AbstractBytecodeArray* bytecode_array() const {
-    return bytecode_array_.get();
-  }
+  Handle<BytecodeArray> bytecode_array() const { return bytecode_array_; }
 
   uint32_t GetFlagOperand(int operand_index) const;
   uint32_t GetUnsignedImmediateOperand(int operand_index) const;
@@ -149,7 +144,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
 
   void UpdateOperandScale();
 
-  std::unique_ptr<AbstractBytecodeArray> bytecode_array_;
+  Handle<BytecodeArray> bytecode_array_;
   int bytecode_offset_;
   OperandScale operand_scale_;
   int prefix_offset_;
