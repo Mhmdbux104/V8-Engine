@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "899ea280_2c8e5627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-27T15:24:04Z",
+      "side": 1,
+      "message": "PTAL. This is according to the plan in the design doc.\n\nFirst patch is a raw copy from internal repo. Next patches add V8 copyright headers and owners. Do we need any previous copyright headers? None of the files had any.\n\nShould we add any other references to where this fuzzer originally came from or original author?",
+      "revId": "86a1710fb4e2e6a81850dfef652575bbddff6bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
