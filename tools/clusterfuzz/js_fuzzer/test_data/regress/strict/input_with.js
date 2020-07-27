@@ -1,0 +1,3 @@
+with (Math) {
+  print(PI);
+}

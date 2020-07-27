@@ -1,0 +1,1 @@
+var fakeMjsunit = 'fake';

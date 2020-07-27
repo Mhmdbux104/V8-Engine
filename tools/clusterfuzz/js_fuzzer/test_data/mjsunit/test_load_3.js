@@ -1,0 +1,1 @@
+var testLoad3 = 'test_load_3';

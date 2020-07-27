@@ -1,0 +1,1 @@
+load("test_load_self.js");
