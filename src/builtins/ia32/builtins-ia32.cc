@@ -3266,6 +3266,11 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   __ ret(0);
 }
 
+// TODO(v8:10701): Implement for this platform.
+void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
+  __ Trap();
+}
+
 namespace {
 
 // Generates an Operand for saving parameters after PrepareCallApiFunction.

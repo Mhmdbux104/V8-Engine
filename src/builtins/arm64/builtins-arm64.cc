@@ -3699,6 +3699,11 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   __ Ret();
 }
 
+// TODO(v8:10701): Implement for this platform.
+void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
+  __ Trap();
+}
+
 namespace {
 
 // The number of register that CallApiFunctionAndReturn will need to save on
