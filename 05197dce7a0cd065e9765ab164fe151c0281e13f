@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5359053c_af0d27f6",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-27T08:47:21Z",
+      "side": 1,
+      "message": "I chose the same approach as the UMA implementation now, because it would be hard to figure out when the first read access in a thread is happening. So SetMetricsRecorder() now needs to be called before all potentially recording background threads are initialized.",
+      "parentUuid": "2aec8b58_a38d8604",
+      "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7b5a3a8_a459285b",
         "filename": "src/logging/metrics.h",
         "patchSetId": 18
@@ -148,6 +166,30 @@
       "side": 1,
       "message": "Got it, so this is more about letting the embedded recorder know when it is no longer safe to call Isolate::FromToken, that makes sense, thanks.",
       "parentUuid": "20c0be24_a5342d0d",
+      "range": {
+        "startLine": 33,
+        "startChar": 26,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "05197dce7a0cd065e9765ab164fe151c0281e13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed86ff90_577d59d1",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-27T08:47:21Z",
+      "side": 1,
+      "message": "I renamed the function as it does not unset the recorder anymore. This should make it clearer.",
+      "parentUuid": "86faf757_469f5ee8",
       "range": {
         "startLine": 33,
         "startChar": 26,

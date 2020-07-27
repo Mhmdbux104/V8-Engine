@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f4f8513_a3156fed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-27T08:47:21Z",
+      "side": 1,
+      "message": "Removed the atomic parachute and added a CHECK to avoid multiple calls to SetMetricsRecorder() as requested.",
+      "revId": "3a6aa0fc266643f73a09701e435598b14bfa0636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
