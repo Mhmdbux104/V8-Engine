@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c9d1aec_baecf8b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-27T15:39:38Z",
+      "side": 1,
+      "message": "Still addressing the comments tried to fully decouple the timeline panel from tracks 😊 Some feedback would be amazing 😄",
+      "revId": "910e8369fda350ab6f24aa69a314f64454c06ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
