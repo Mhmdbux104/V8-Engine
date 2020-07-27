@@ -34,6 +34,41 @@
       "revId": "d4978cf2c61e78badddbe7efb6b68c318230a549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3d66693_e1611042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-27T11:52:47Z",
+      "side": 1,
+      "message": "What if we try and update the deprecated map when we see B? I think it involves recomputing the handler which we may want to avoid. I am not sure what the overhead would be though. Not for this cl, but that\u0027s something we can consider doing though. For StoreElement we already do that. We Update the deprecated maps and recompute the handlers. Recomputing the handlers happens anyways so it was easier choice there. If we think this is reasonably important information to retain for optimizing compiler then it could be useful for other cases too.",
+      "parentUuid": "58391bdb_2db8d465",
+      "revId": "d4978cf2c61e78badddbe7efb6b68c318230a549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "879f2dcf_70889469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-27T11:52:47Z",
+      "side": 1,
+      "message": "lgtm. ",
+      "revId": "d4978cf2c61e78badddbe7efb6b68c318230a549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
