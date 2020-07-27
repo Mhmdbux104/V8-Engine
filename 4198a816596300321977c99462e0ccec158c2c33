@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "cd80869f_eccc4e0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-27T12:07:18Z",
+      "side": 1,
+      "message": "This sounds like a plan to me. How does this impact your deprecated map migration CL? I\u0027m guessing only the runtime code looks at the deprecated maps in those cases to do the migration so only doing 4 map-checks here would still be OK in those cases?",
+      "parentUuid": "0c4fa259_a82f00f1",
+      "revId": "4198a816596300321977c99462e0ccec158c2c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81d28780_f60e807a",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 10
