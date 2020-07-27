@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "59c34d4e_8e469a69",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T13:02:33Z",
+      "side": 1,
+      "message": "Nit: Node* value_map \u003d MakeWeak(__ LoadField(AccessBuilder::ForMap(), value));",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9dd703_7ad2fe5c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T13:02:33Z",
+      "side": 1,
+      "message": "Please add a CHECK_GT(FLAX_max_minimorphic_map_count, 0), this code will otherwise accept any map.",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a489e30_12df204e",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 14
@@ -51,6 +85,46 @@
       "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d731a316_365d45b0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T13:02:33Z",
+      "side": 1,
+      "message": "Since you\u0027re not generating a loop anymore, please rename this. Perhaps \"search_done\" or \"feedback_exhausted\".",
+      "range": {
+        "startLine": 1921,
+        "startChar": 12,
+        "endLine": 1921,
+        "endChar": 21
+      },
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a08fd4b_073671d8",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T13:02:33Z",
+      "side": 1,
+      "message": "Please keep sorted.",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
