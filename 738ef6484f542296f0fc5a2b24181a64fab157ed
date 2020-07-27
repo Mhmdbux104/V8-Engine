@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "fb588019_a9114340",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T09:50:50Z",
+      "side": 1,
+      "message": "Please combine the two instructions in one line and rename the var to value_map_weak or something to make it clear what\u0027s in the Node.",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34353c35_c6184aa7",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 8
@@ -48,6 +65,24 @@
       "side": 1,
       "message": "Are you suggesting using a different sentinel? If so what would you prefer?",
       "parentUuid": "34353c35_c6184aa7",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3bb99f5_34e3d0d5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T09:50:50Z",
+      "side": 1,
+      "message": "+1 to what Tobias said. Only maps and property cells are stored as weak references in feedback vectors.",
+      "parentUuid": "9e055af5_9d77f70c",
       "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
