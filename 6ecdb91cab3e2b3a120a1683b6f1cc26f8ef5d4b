@@ -16,6 +16,23 @@
       "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a489e30_12df204e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-27T10:02:16Z",
+      "side": 1,
+      "message": "BTW, are we always adding \"undefined\" terminator to the polymorphic arrays? Otherwise we could OOB-read a next objects\u0027s map as a maybe_map.",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
