@@ -16,6 +16,103 @@
       "revId": "54d283aa18a1cdd10a5b86c995db7159a4564d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40566d4b_8902fb24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-27T14:54:04Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "54d283aa18a1cdd10a5b86c995db7159a4564d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1dec795_b79aed08",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-27T14:54:04Z",
+      "side": 1,
+      "message": "nit: Let\u0027s write this as \"prior_code(...) \u003c\u003d code(...)\" for consistency with the next line.",
+      "revId": "54d283aa18a1cdd10a5b86c995db7159a4564d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5320d741_2e2e4001",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-27T14:54:04Z",
+      "side": 1,
+      "message": "nit: \"need\".",
+      "range": {
+        "startLine": 657,
+        "startChar": 5,
+        "endLine": 657,
+        "endChar": 10
+      },
+      "revId": "54d283aa18a1cdd10a5b86c995db7159a4564d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bebaad7_98ad4e3c",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-27T14:54:04Z",
+      "side": 1,
+      "message": "nit: \"module\".",
+      "range": {
+        "startLine": 675,
+        "startChar": 59,
+        "endLine": 675,
+        "endChar": 66
+      },
+      "revId": "54d283aa18a1cdd10a5b86c995db7159a4564d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91f60a24_a0aedc16",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-27T14:54:04Z",
+      "side": 1,
+      "message": "nit: Let\u0027s invert the values in the function directly, and call it e.g. \"test_can_tier_up\".",
+      "revId": "54d283aa18a1cdd10a5b86c995db7159a4564d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
