@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21ba0a51_c14d7a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-27T12:50:59Z",
+      "side": 1,
+      "message": "This is a follow up to your code review comment.\n\nIt\u0027s slightly messier than I thought, I had to move the member vars out of FutexEmulation which is meh. Let me know what you think, is this CL worth it? I don\u0027t have a strong opinion.",
+      "revId": "382be8d6ce27b04ee2ae7ff225a3fcff1cb9a68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
