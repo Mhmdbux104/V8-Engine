@@ -1005,7 +1005,7 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
   return 0;
 }
 
-int FeedbackNexus::ExtractMapsAndFeedback(
+int FeedbackNexus::ExtractMapsAndHandlers(
     std::vector<std::pair<Handle<Map>, MaybeObjectHandle>>* maps_and_handlers,
     bool try_update_deprecated) const {
   DCHECK(IsLoadICKind(kind()) ||
@@ -1056,6 +1056,12 @@ int FeedbackNexus::ExtractMapsAndFeedback(
     if (!handler->IsCleared()) {
       DCHECK(IC::IsHandler(handler) ||
              IsStoreDataPropertyInLiteralKind(kind()));
+      // For StoreDataPropertyInLiteral we don't have a handler. We store the
+      // name in the extra feedback slot.
+      if (IsStoreDataPropertyInLiteralKind(kind())) {
+        DCHECK(!IC::IsHandler(handler));
+        handler = MaybeObject();
+      }
       Handle<Map> map = handle(Map::cast(heap_object), isolate);
       if (try_update_deprecated &&
           !Map::TryUpdate(isolate, map).ToHandle(&map)) {
@@ -1068,23 +1074,6 @@ int FeedbackNexus::ExtractMapsAndFeedback(
   }
 
   return 0;
-}
-
-int FeedbackNexus::ExtractMapsAndHandlers(
-    std::vector<std::pair<Handle<Map>, MaybeObjectHandle>>* maps_and_handlers,
-    bool try_update_deprecated) const {
-  DCHECK(IsLoadICKind(kind()) ||
-         IsStoreICKind(kind()) | IsKeyedLoadICKind(kind()) ||
-         IsKeyedStoreICKind(kind()) || IsStoreOwnICKind(kind()) ||
-         IsStoreInArrayLiteralICKind(kind()) || IsKeyedHasICKind(kind()));
-  int num_maps =
-      ExtractMapsAndFeedback(maps_and_handlers, try_update_deprecated);
-#ifdef DEBUG
-  for (auto const& entry : *maps_and_handlers) {
-    DCHECK(IC::IsHandler(*entry.second));
-  }
-#endif
-  return num_maps;
 }
 
 MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
