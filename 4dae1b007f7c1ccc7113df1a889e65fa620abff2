@@ -698,6 +698,24 @@
     },
     {
       "key": {
+        "uuid": "ea146edc_c4d9237f",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:44:34Z",
+      "side": 1,
+      "message": "Yes, Andreas was ok with it.",
+      "parentUuid": "477a491a_5943cd81",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "542febd8_9dba8e98",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 7
