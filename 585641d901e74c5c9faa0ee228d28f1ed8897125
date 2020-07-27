@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4f2e176_edfd834b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-27T15:56:28Z",
+      "side": 1,
+      "message": "Georg PTAL\nUlan, Dominik FYI",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
