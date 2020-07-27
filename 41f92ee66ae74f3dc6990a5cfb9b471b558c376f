@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ddc2800_303b7aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-27T15:23:03Z",
+      "side": 1,
+      "message": "Nico PTAL\n\nThis one and one more to go :)",
+      "revId": "41f92ee66ae74f3dc6990a5cfb9b471b558c376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
