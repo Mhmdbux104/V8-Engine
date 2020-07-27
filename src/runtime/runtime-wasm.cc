@@ -65,15 +65,8 @@ Context GetNativeContextFromWasmInstanceOnStackTop(Isolate* isolate) {
 
 class ClearThreadInWasmScope {
  public:
-  ClearThreadInWasmScope() {
-    DCHECK_EQ(trap_handler::IsTrapHandlerEnabled(),
-              trap_handler::IsThreadInWasm());
-    trap_handler::ClearThreadInWasm();
-  }
-  ~ClearThreadInWasmScope() {
-    DCHECK(!trap_handler::IsThreadInWasm());
-    trap_handler::SetThreadInWasm();
-  }
+  ClearThreadInWasmScope() { trap_handler::ClearThreadInWasm(); }
+  ~ClearThreadInWasmScope() { trap_handler::SetThreadInWasm(); }
 };
 
 Object ThrowWasmError(Isolate* isolate, MessageTemplate message) {
