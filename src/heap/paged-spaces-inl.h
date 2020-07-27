@@ -96,17 +96,18 @@ bool PagedSpace::EnsureLabMain(int size_in_bytes, AllocationOrigin origin) {
   return RefillLabMain(size_in_bytes, origin);
 }
 
-AllocationResult PagedSpace::AllocateLinearly(int size_in_bytes) {
+AllocationResult PagedSpace::AllocateFastUnaligned(int size_in_bytes) {
   Address current_top = allocation_info_.top();
   Address new_top = current_top + size_in_bytes;
   if (new_top > allocation_info_.limit())
     return AllocationResult::Retry(identity());
   DCHECK_LE(new_top, allocation_info_.limit());
   allocation_info_.set_top(new_top);
+
   return AllocationResult(HeapObject::FromAddress(current_top));
 }
 
-AllocationResult PagedSpace::TryAllocateLinearlyAligned(
+AllocationResult PagedSpace::AllocateFastAligned(
     int size_in_bytes, AllocationAlignment alignment) {
   Address current_top = allocation_info_.top();
   int filler_size = Heap::GetFillToAlign(current_top, alignment);
@@ -126,16 +127,28 @@ AllocationResult PagedSpace::TryAllocateLinearlyAligned(
 
 AllocationResult PagedSpace::AllocateRawUnaligned(int size_in_bytes,
                                                   AllocationOrigin origin) {
+  AccountUsedMemoryInLab();
+
   if (!EnsureLabMain(size_in_bytes, origin)) {
     return AllocationResult::Retry(identity());
   }
-  AllocationResult result = AllocateLinearly(size_in_bytes);
+
+  AllocationResult result = AllocateFastUnaligned(size_in_bytes);
   DCHECK(!result.IsRetry());
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(result.ToObjectChecked().address(),
                                       size_in_bytes);
 
   if (FLAG_trace_allocations_origins) {
     UpdateAllocationOrigins(origin);
+  }
+
+  if (allocation_counter_.IsActive() &&
+      static_cast<size_t>(size_in_bytes) >= allocation_counter_.NextBytes()) {
+    DCHECK_EQ(result.ToAddress(), allocation_info_.start());
+    if (identity() == CODE_SPACE) {
+      heap()->UnprotectAndRegisterMemoryChunk(result.ToObject());
+    }
+    allocation_counter_.NotifyObject(result.ToAddress(), size_in_bytes);
   }
 
   return result;
@@ -145,6 +158,8 @@ AllocationResult PagedSpace::AllocateRawAligned(int size_in_bytes,
                                                 AllocationAlignment alignment,
                                                 AllocationOrigin origin) {
   DCHECK_EQ(identity(), OLD_SPACE);
+  AccountUsedMemoryInLab();
+
   int allocation_size = size_in_bytes;
   // We don't know exactly how much filler we need to align until space is
   // allocated, so assume the worst case.
@@ -153,14 +168,21 @@ AllocationResult PagedSpace::AllocateRawAligned(int size_in_bytes,
   if (!EnsureLabMain(allocation_size, origin)) {
     return AllocationResult::Retry(identity());
   }
-  AllocationResult result =
-      TryAllocateLinearlyAligned(size_in_bytes, alignment);
+  AllocationResult result = AllocateFastAligned(size_in_bytes, alignment);
   DCHECK(!result.IsRetry());
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(result.ToObjectChecked().address(),
                                       size_in_bytes);
 
   if (FLAG_trace_allocations_origins) {
     UpdateAllocationOrigins(origin);
+  }
+
+  if (allocation_counter_.IsActive() &&
+      static_cast<size_t>(size_in_bytes) >= allocation_counter_.NextBytes()) {
+    DCHECK_EQ(result.ToAddress(),
+              allocation_info_.start() +
+                  Heap::GetFillToAlign(allocation_info_.start(), alignment));
+    allocation_counter_.NotifyObject(result.ToAddress(), size_in_bytes);
   }
 
   return result;
@@ -172,9 +194,9 @@ AllocationResult PagedSpace::AllocateRaw(int size_in_bytes,
   AllocationResult result;
 
   if (alignment != kWordAligned) {
-    result = TryAllocateLinearlyAligned(size_in_bytes, alignment);
+    result = AllocateFastAligned(size_in_bytes, alignment);
   } else {
-    result = AllocateLinearly(size_in_bytes);
+    result = AllocateFastUnaligned(size_in_bytes);
   }
 
   if (!result.IsRetry()) {

@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_ALLOCATION_OBSERVER_H_
 #define V8_HEAP_ALLOCATION_OBSERVER_H_
 
+#include <cstdint>
+#include <unordered_map>
 #include <vector>
 
 #include "src/common/globals.h"
@@ -45,8 +47,6 @@ class AllocationCounter {
     paused_ = false;
   }
 
-  intptr_t GetNextInlineAllocationStepSize();
-
   void NotifyBytes(size_t allocated);
   void NotifyObject(Address soon_object, size_t object_size);
 
@@ -59,6 +59,8 @@ class AllocationCounter {
   bool IsPaused() { return paused_; }
 
   std::vector<AllocationObserver*> allocation_observers_;
+  std::unordered_map<AllocationObserver*, size_t> target_counters_;
+
   Heap* heap_;
   bool paused_;
 
@@ -71,21 +73,12 @@ class AllocationCounter {
 // Allows observation of allocations.
 class AllocationObserver {
  public:
-  explicit AllocationObserver(intptr_t step_size)
-      : step_size_(step_size), bytes_to_next_step_(step_size) {
+  explicit AllocationObserver(intptr_t step_size) : step_size_(step_size) {
     DCHECK_LE(kTaggedSize, step_size);
   }
   virtual ~AllocationObserver() = default;
 
-  // Called each time the observed space does an allocation step. This may be
-  // more frequently than the step_size we are monitoring (e.g. when there are
-  // multiple observers, or when page or space boundary is encountered.)
-  void AllocationStep(int bytes_allocated, Address soon_object, size_t size);
-
  protected:
-  intptr_t step_size() const { return step_size_; }
-  intptr_t bytes_to_next_step() const { return bytes_to_next_step_; }
-
   // Pure virtual method provided by the subclasses that gets called when at
   // least step_size bytes have been allocated. soon_object is the address just
   // allocated (but not yet initialized.) size is the size of the object as
@@ -103,10 +96,9 @@ class AllocationObserver {
   // Subclasses can override this method to make step size dynamic.
   virtual intptr_t GetNextStepSize() { return step_size_; }
 
-  intptr_t step_size_;
-  intptr_t bytes_to_next_step_;
-
  private:
+  intptr_t step_size_;
+
   friend class AllocationCounter;
   DISALLOW_COPY_AND_ASSIGN(AllocationObserver);
 };
