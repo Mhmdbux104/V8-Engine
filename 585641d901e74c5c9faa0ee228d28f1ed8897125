@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "302a6289_770afc1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T16:11:07Z",
+      "side": 1,
+      "message": "TF compilation",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d52bba51_9cfdb6cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T16:11:07Z",
+      "side": 1,
+      "message": "More than 0, correct :)",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4f2e176_edfd834b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -16,6 +56,91 @@
       "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5941d09_f0c6fe80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T16:11:07Z",
+      "side": 1,
+      "message": "lgtm with comments.\n+tebbi because he wrote the TickCounter.",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e68b5b2b_3f0ac334",
+        "filename": "src/codegen/tick-counter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T16:11:07Z",
+      "side": 1,
+      "message": "Perhaps this should be renamed to reflect the new functionality.",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09f036c1_b9bcab6b",
+        "filename": "src/codegen/tick-counter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T16:11:07Z",
+      "side": 1,
+      "message": "Nit: I\u0027d do\n\nDCHECK_NULL(local_heap_);\nlocal_heap_ \u003d local_heap;\nDCHECK_NOT_NULL(local_heap_);",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d68709_daae69bb",
+        "filename": "src/codegen/tick-counter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T16:11:07Z",
+      "side": 1,
+      "message": "A forward declaration should suffice.",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb79bf02_11145f49",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-27T16:11:07Z",
+      "side": 1,
+      "message": "Let\u0027s store only the TickCounter* here.",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
