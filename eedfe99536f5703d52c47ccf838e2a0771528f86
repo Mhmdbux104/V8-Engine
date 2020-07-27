@@ -16,6 +16,98 @@
       "revId": "eedfe99536f5703d52c47ccf838e2a0771528f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d89aa36_0e994d13",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-27T13:18:03Z",
+      "side": 1,
+      "message": "How about:\n\nreturn AddGapMove(instr_index, position, PendingOperand(), PendingOperand());",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "eedfe99536f5703d52c47ccf838e2a0771528f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84153517_44d196cd",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-27T13:18:03Z",
+      "side": 1,
+      "message": "Instead of changing the semantics of this Range class, couldn\u0027t we just not add the definition instruction to the range? I think this would be less confusing, since the Range class as is has strange semantics. For example,\n\n  range.AddInstr(i);\n  return range.Contains(i);\n\ncan return false.",
+      "range": {
+        "startLine": 120,
+        "startChar": 59,
+        "endLine": 120,
+        "endChar": 66
+      },
+      "revId": "eedfe99536f5703d52c47ccf838e2a0771528f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13283e07_624143ff",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-27T13:18:03Z",
+      "side": 1,
+      "message": "Can it happen that we add an instruction before it\u0027s definition location? Is the semantics of excluding the definition instruction still valid in this case, or should the range include this instruction in that case?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 3
+      },
+      "revId": "eedfe99536f5703d52c47ccf838e2a0771528f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4571be90_18d572f5",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-27T13:18:03Z",
+      "side": 1,
+      "message": "See my comment on the Range class, I really think we should avoid this.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 62
+      },
+      "revId": "eedfe99536f5703d52c47ccf838e2a0771528f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
