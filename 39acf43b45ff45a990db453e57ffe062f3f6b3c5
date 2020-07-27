@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d9e0cd6_ce3551e2",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "I would separate model (\u003d\u003d the actual state) from the UI.\n\n- App.state will have the model objects\n- App.view or App directly will contain the views",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e63d49c_6cb51def",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "No defensive programming please.\nJust throw an error if the input typ is not correct.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5472b7d6_4727ef6b",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "- No defensive programming please, just throw an error if the input type is not correct.\n- handleShowMaps implies plural which I would assume e.detail is an Array",
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "377cdf64_937b2383",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "Either clean this up properly (map / ic getter) or leave it with the map code for now and fix it later.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b69eeb65_b1f7824d",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "future cleanup: put in separate file and make and rip out support for map navigation for now (this has to be handled elsewhere most likely)",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 0
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956bea47_8d010ed7",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "please set a 80 char limit in your editor.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 92
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f40739_933f7966",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "nit: either store the id or actual component, not both",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415cfee8_12f14e73",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "80 char limit",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 107
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37be8668_c147d16f",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "you\u0027re setting this.id in the super class already.",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 19
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd1b237_ab27973f",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "no defensive programming please",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b835dd2d_d2228d4a",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "no defensive programming please",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cd379f_46149141",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "I would just assume that all nodes in \"slot\" are timeline tracks",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "194e8577_490d36e8",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T16:50:11Z",
+      "side": 1,
+      "message": "If there will be no additional code here you can simply replace TimelineTrackBase with TimelineTrack",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
