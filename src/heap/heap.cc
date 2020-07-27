@@ -5122,6 +5122,7 @@ void Heap::EnableInlineAllocation() {
   inline_allocation_disabled_ = false;
 
   // Update inline allocation limit for new space.
+  new_space()->AccountUsedMemoryInLab();
   new_space()->UpdateInlineAllocationLimit(0);
 }
 
@@ -5131,6 +5132,7 @@ void Heap::DisableInlineAllocation() {
   inline_allocation_disabled_ = true;
 
   // Update inline allocation limit for new space.
+  new_space()->AccountUsedMemoryInLab();
   new_space()->UpdateInlineAllocationLimit(0);
 
   // Update inline allocation limit for old spaces.
