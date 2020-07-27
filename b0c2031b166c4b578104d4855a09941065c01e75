@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "88db9203_3c812351",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T17:15:33Z",
+      "side": 1,
+      "message": "you\u0027ve change map to selectedEntry which makes this clearly more confusing now, so I would fix it for real in this CL.",
+      "parentUuid": "01e6a6d8_6c256721",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52beec23_de594b51",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 9
