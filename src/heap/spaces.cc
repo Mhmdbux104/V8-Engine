@@ -249,45 +249,15 @@ void Page::DestroyBlackAreaBackground(Address start, Address end) {
 
 void Space::AddAllocationObserver(AllocationObserver* observer) {
   allocation_counter_.AddAllocationObserver(observer);
-  StartNextInlineAllocationStep();
 }
 
 void Space::RemoveAllocationObserver(AllocationObserver* observer) {
   allocation_counter_.RemoveAllocationObserver(observer);
-  StartNextInlineAllocationStep();
 }
 
 void Space::PauseAllocationObservers() { allocation_counter_.Pause(); }
 
 void Space::ResumeAllocationObservers() { allocation_counter_.Resume(); }
-
-void Space::AllocationStep(int bytes_since_last, Address soon_object,
-                           int size) {
-  if (!allocation_counter_.IsActive()) {
-    return;
-  }
-
-  DCHECK(!heap()->allocation_step_in_progress());
-  heap()->set_allocation_step_in_progress(true);
-  heap()->CreateFillerObjectAt(soon_object, size, ClearRecordedSlots::kNo);
-  for (AllocationObserver* observer : allocation_counter_) {
-    observer->AllocationStep(bytes_since_last, soon_object, size);
-  }
-  heap()->set_allocation_step_in_progress(false);
-}
-
-void Space::AllocationStepAfterMerge(Address first_object_in_chunk, int size) {
-  if (!allocation_counter_.IsActive()) {
-    return;
-  }
-
-  DCHECK(!heap()->allocation_step_in_progress());
-  heap()->set_allocation_step_in_progress(true);
-  for (AllocationObserver* observer : allocation_counter_) {
-    observer->AllocationStep(size, first_object_in_chunk, size);
-  }
-  heap()->set_allocation_step_in_progress(false);
-}
 
 Address SpaceWithLinearArea::ComputeLimit(Address start, Address end,
                                           size_t min_size) {
@@ -299,10 +269,11 @@ Address SpaceWithLinearArea::ComputeLimit(Address start, Address end,
   } else if (SupportsInlineAllocation() && allocation_counter_.IsActive()) {
     // Generated code may allocate inline from the linear allocation area for.
     // To make sure we can observe these allocations, we use a lower limit.
-    size_t step = allocation_counter_.GetNextInlineAllocationStepSize();
+    size_t step = allocation_counter_.NextBytes();
+    DCHECK_NE(step, 0);
     size_t rounded_step =
         RoundSizeDownToObjectAlignment(static_cast<int>(step - 1));
-    return Min(static_cast<Address>(start + min_size + rounded_step), end);
+    return Min(static_cast<Address>(start + Max(min_size, rounded_step)), end);
   } else {
     // The entire node can be used as the linear allocation area.
     return end;
@@ -367,73 +338,38 @@ LocalAllocationBuffer& LocalAllocationBuffer::operator=(
   other.allocation_info_.Reset(kNullAddress, kNullAddress);
   return *this;
 }
-void SpaceWithLinearArea::StartNextInlineAllocationStep() {
-  if (heap()->allocation_step_in_progress()) {
-    // If we are mid-way through an existing step, don't start a new one.
-    return;
-  }
-
-  if (allocation_counter_.IsActive()) {
-    top_on_previous_step_ = top();
-    UpdateInlineAllocationLimit(0);
-  } else {
-    DCHECK_EQ(kNullAddress, top_on_previous_step_);
-  }
-}
 
 void SpaceWithLinearArea::AddAllocationObserver(AllocationObserver* observer) {
-  InlineAllocationStep(top(), top(), kNullAddress, 0);
+  AccountUsedMemoryInLab();
   Space::AddAllocationObserver(observer);
-  DCHECK_IMPLIES(top_on_previous_step_, allocation_counter_.IsActive());
+  UpdateInlineAllocationLimit(0);
 }
 
 void SpaceWithLinearArea::RemoveAllocationObserver(
     AllocationObserver* observer) {
-  Address top_for_next_step =
-      allocation_counter_.NumberAllocationObservers() == 1 ? kNullAddress
-                                                           : top();
-  InlineAllocationStep(top(), top_for_next_step, kNullAddress, 0);
+  AccountUsedMemoryInLab();
   Space::RemoveAllocationObserver(observer);
-  DCHECK_IMPLIES(top_on_previous_step_, allocation_counter_.IsActive());
-}
-
-void SpaceWithLinearArea::PauseAllocationObservers() {
-  // Do a step to account for memory allocated so far.
-  InlineAllocationStep(top(), kNullAddress, kNullAddress, 0);
-  Space::PauseAllocationObservers();
-  DCHECK_EQ(kNullAddress, top_on_previous_step_);
   UpdateInlineAllocationLimit(0);
 }
 
+void SpaceWithLinearArea::PauseAllocationObservers() {
+  AccountUsedMemoryInLab();
+  Space::PauseAllocationObservers();
+}
+
 void SpaceWithLinearArea::ResumeAllocationObservers() {
-  DCHECK_EQ(kNullAddress, top_on_previous_step_);
   Space::ResumeAllocationObservers();
-  StartNextInlineAllocationStep();
+  allocation_info_.MoveStartToTop();
+  UpdateInlineAllocationLimit(0);
 }
 
-void SpaceWithLinearArea::InlineAllocationStep(Address top,
-                                               Address top_for_next_step,
-                                               Address soon_object,
-                                               size_t size) {
-  if (heap()->allocation_step_in_progress()) {
-    // Avoid starting a new step if we are mid-way through an existing one.
-    return;
-  }
-
-  if (top_on_previous_step_) {
-    if (top < top_on_previous_step_) {
-      // Generated code decreased the top pointer to do folded allocations.
-      DCHECK_NE(top, kNullAddress);
-      DCHECK_EQ(Page::FromAllocationAreaAddress(top),
-                Page::FromAllocationAreaAddress(top_on_previous_step_));
-      top_on_previous_step_ = top;
-    }
-    int bytes_allocated = static_cast<int>(top - top_on_previous_step_);
-    AllocationStep(bytes_allocated, soon_object, static_cast<int>(size));
-    top_on_previous_step_ = top_for_next_step;
+void SpaceWithLinearArea::AccountUsedMemoryInLab() {
+  if (allocation_info_.top()) {
+    allocation_counter_.NotifyBytes(allocation_info_.top() -
+                                    allocation_info_.start());
+    allocation_info_.MoveStartToTop();
   }
 }
-
 
 int MemoryChunk::FreeListsLength() {
   int length = 0;
