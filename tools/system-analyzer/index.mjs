@@ -11,12 +11,16 @@ import './map-panel.mjs';
 import './log-file-reader.mjs';
 class App {
   #timeSelection = {start: 0, end: Infinity};
-  constructor(fileReaderId, mapPanelId, timelinePanelId, icPanelId) {
+  constructor(fileReaderId, mapPanelId, timelinePanelId, icPanelId, mapTrackId, icTrackId) {
     this.mapPanelId_ =  mapPanelId;
     this.timelinePanelId_ =  timelinePanelId;
     this.icPanelId_ =  icPanelId;
+    this.mapTrackId_ = mapTrackId;
+    this.icTrackId_ = icTrackId;
     this.icPanel_ = this.$(icPanelId);
     this.logFileReader_ = this.$(fileReaderId);
+    this.mapTrack_ = this.$(mapTrackId);
+    this.icTrack_ = this.$(icTrackId);
     this.logFileReader_.addEventListener('fileuploadstart',
       e => this.handleFileUpload(e));
     this.logFileReader_.addEventListener('fileuploadend',
@@ -45,9 +49,9 @@ class App {
   handleICTimeFilter(event) {
     this.#timeSelection.start = event.detail.startTime;
     this.#timeSelection.end = event.detail.endTime;
-    document.state.icTimeline.selectTimeRange(this.#timeSelection.start,
+    this.icTrack_.data.selectTimeRange(this.#timeSelection.start,
       this.#timeSelection.end);
-    this.icPanel_.filteredEntries = document.state.icTimeline.selection;
+    this.icPanel_.filteredEntries = this.icTrack_.data.selection;
   }
 
 
@@ -100,9 +104,9 @@ class App {
       let icProcessor = new CustomIcProcessor();
       //TODO(zcankara) Assign timeline directly to the ic panel
       //TODO(zcankara) Exe: this.icPanel_.timeline = document.state.icTimeline
-      document.state.icTimeline = icProcessor.processString(fileData.chunk);
-      this.icPanel_.filteredEntries = document.state.icTimeline.all;
-      this.icPanel_.count.innerHTML = document.state.icTimeline.all.length;
+      this.icTrack_.data = icProcessor.processString(fileData.chunk);
+      this.icPanel_.filteredEntries = this.icTrack_.data.all;
+      this.icPanel_.count.innerHTML = this.icTrack_.data.all.length;
     }
     reader.readAsText(fileData.file);
     this.icPanel_.initGroupKeySelect();
@@ -114,12 +118,13 @@ class App {
     this.$('#container').style.display = 'block';
     // instantiate the app logic
     let fileData = e.detail;
-    document.state = new State(this.mapPanelId_, this.timelinePanelId_);
+    document.state = new State(this.mapPanelId_, this.timelinePanelId_, this.mapTrackId_, this.icTrackId_);
     try {
       const timeline = this.handleLoadTextMapProcessor(fileData.chunk);
       // Transitions must be set before timeline for stats panel.
       document.state.transitions= timeline.transitions;
-      document.state.timeline = timeline;
+      this.mapTrack_.data = timeline;
+      document.state.mapTimeline = timeline;
     } catch (error) {
       console.log(error);
     }
@@ -128,7 +133,7 @@ class App {
 
   handleMapAddressSearch(e) {
     if(!e.detail.isValidMap) return;
-    document.state.map = e.detail.map;
+    document.state.selectedEntry = e.detail.map;
   }
 
   handleShowMaps(e) {
