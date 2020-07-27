@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6714e6ce_e8f0d1b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-27T14:35:34Z",
+      "side": 1,
+      "message": "Igor, PTAL at feedbac-vector.cc. I updated it as per our discussion.\n\nThanks,\nMythri.",
+      "revId": "6bc2a92bcf95b7fb930329ed55a1d0a101ed67cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
