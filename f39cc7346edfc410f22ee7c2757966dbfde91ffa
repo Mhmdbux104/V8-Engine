@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "228f49be_1ec20c27",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Ok, true.",
+      "parentUuid": "0bdd46f8_545940d8",
+      "range": {
+        "startLine": 3188,
+        "startChar": 0,
+        "endLine": 3189,
+        "endChar": 15
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15d17ca3_f9785df2",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "460698ef_eefbaa5a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Ok, thanks.",
+      "parentUuid": "15d17ca3_f9785df2",
+      "range": {
+        "startLine": 3212,
+        "startChar": 0,
+        "endLine": 3219,
+        "endChar": 44
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5eb1a90_ee50eaa5",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
@@ -99,6 +147,24 @@
     },
     {
       "key": {
+        "uuid": "8c4aa78e_5c9678a3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3227,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Yes, sure.",
+      "parentUuid": "f5eb1a90_ee50eaa5",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c67a0e93_82a6be32",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
@@ -113,6 +179,24 @@
       "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67552887_31a5c3cb",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3236,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "I added a comment: // Change from smi to integer.\nSo it removes the LSB that indicates, that it\u0027s a Smi by shifting the bits to the right.",
+      "parentUuid": "c67a0e93_82a6be32",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +223,30 @@
     },
     {
       "key": {
+        "uuid": "5b716525_c1fa296c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3241,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Ok, done.",
+      "parentUuid": "b656fdd6_099b7e29",
+      "range": {
+        "startLine": 3241,
+        "startChar": 28,
+        "endLine": 3241,
+        "endChar": 31
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddfb726e_c9567080",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
@@ -153,6 +261,24 @@
       "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "793d817c_d1b89790",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3244,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "It\u0027s just for caution, so that we don\u0027t use the variable after we created an alias.",
+      "parentUuid": "ddfb726e_c9567080",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -179,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "c4f1a907_8f23f872",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3262,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Ok, done.",
+      "parentUuid": "8f7e45d6_53e56b0b",
+      "range": {
+        "startLine": 3255,
+        "startChar": 0,
+        "endLine": 3262,
+        "endChar": 44
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cbf1a90_4488610e",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
@@ -202,6 +352,30 @@
     },
     {
       "key": {
+        "uuid": "0a20808d_0e0b4eb4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3269,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Ok, I put it in one block and named the registers and deleted comments.",
+      "parentUuid": "2cbf1a90_4488610e",
+      "range": {
+        "startLine": 3264,
+        "startChar": 0,
+        "endLine": 3269,
+        "endChar": 65
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b6259b6_4ffa5abc",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 10
@@ -216,6 +390,24 @@
       "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df4ebf2_cc48d411",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Ok, we checked twice the same condition and DCHECK in ClearThreadInWasmScope and ClearThreadInWasm, so I deleted it from here. (I made the same mistake in the destructor too)\n\nThis whole change was made because the trap handler could change according to a flag at runtime.",
+      "parentUuid": "3b6259b6_4ffa5abc",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -251,6 +443,24 @@
       "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e166be43_bb5d4a4a",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "I removed that header file and changed the signature check.\nI wanted to add functions that would iterate through the parameters and returns in the future, but I got errors saying unused function (see all the errors of Patchset 12).",
+      "parentUuid": "70b4cc5e_dc317a3c",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

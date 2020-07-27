@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1aa1398c_126bd52e",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3038,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll put these inside.",
+      "parentUuid": "df8a3302_99012fb1",
+      "revId": "69a53a90f2f69ab29f91852c1f58283a7d86d143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7bb0549_5209f753",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 9
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "efe3201e_2ec4e8d4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3194,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "e7bb0549_5209f753",
+      "range": {
+        "startLine": 3194,
+        "startChar": 6,
+        "endLine": 3194,
+        "endChar": 9
+      },
+      "revId": "69a53a90f2f69ab29f91852c1f58283a7d86d143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60acd0c0_ae2a5e37",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 9
@@ -79,6 +121,30 @@
       "revId": "69a53a90f2f69ab29f91852c1f58283a7d86d143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bfd9aa8_e78ae098",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3216,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-07-27T18:41:16Z",
+      "side": 1,
+      "message": "Yes, I changed the comments.",
+      "parentUuid": "60acd0c0_ae2a5e37",
+      "range": {
+        "startLine": 3216,
+        "startChar": 34,
+        "endLine": 3216,
+        "endChar": 41
+      },
+      "revId": "69a53a90f2f69ab29f91852c1f58283a7d86d143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
