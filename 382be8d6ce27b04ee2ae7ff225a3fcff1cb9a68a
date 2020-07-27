@@ -16,6 +16,63 @@
       "revId": "382be8d6ce27b04ee2ae7ff225a3fcff1cb9a68a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaea89cb_734e69b4",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-27T13:31:09Z",
+      "side": 1,
+      "message": "Should this class also be in the anonymous namespace?",
+      "revId": "382be8d6ce27b04ee2ae7ff225a3fcff1cb9a68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ecf652_1167df8f",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-27T13:31:09Z",
+      "side": 1,
+      "message": "I think at other places similar global variable start with \"g_\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "382be8d6ce27b04ee2ae7ff225a3fcff1cb9a68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114c765b_7d883318",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-27T13:31:09Z",
+      "side": 1,
+      "message": "Same with this class.",
+      "revId": "382be8d6ce27b04ee2ae7ff225a3fcff1cb9a68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
