@@ -332,7 +332,7 @@ class V8Map extends Event {
     return transitions;
   }
 
-  getType() {
+  get type() {
     return this.edge === void 0 ? 'new' : this.edge.type;
   }
 
