@@ -12,6 +12,18 @@ namespace internal {
 
 void AllocationCounter::AddAllocationObserver(AllocationObserver* observer) {
   allocation_observers_.push_back(observer);
+  intptr_t step_size = observer->GetNextStepSize();
+  size_t target_counter = current_counter_ + step_size;
+  target_counters_[observer] = current_counter_ + step_size;
+
+  if (allocation_observers_.size() == 1) {
+    DCHECK_EQ(current_counter_, next_counter_);
+    next_counter_ = target_counter;
+  } else {
+    size_t missing_bytes = next_counter_ - current_counter_;
+    next_counter_ =
+        current_counter_ + Min(static_cast<intptr_t>(missing_bytes), step_size);
+  }
 }
 
 void AllocationCounter::RemoveAllocationObserver(AllocationObserver* observer) {
@@ -19,16 +31,20 @@ void AllocationCounter::RemoveAllocationObserver(AllocationObserver* observer) {
                       allocation_observers_.end(), observer);
   DCHECK(allocation_observers_.end() != it);
   allocation_observers_.erase(it);
-}
 
-intptr_t AllocationCounter::GetNextInlineAllocationStepSize() {
-  intptr_t next_step = 0;
-  for (AllocationObserver* observer : allocation_observers_) {
-    next_step = next_step ? Min(next_step, observer->bytes_to_next_step())
-                          : observer->bytes_to_next_step();
+  if (allocation_observers_.size() == 0) {
+    prev_counter_ = current_counter_ = next_counter_ = 0;
+  } else {
+    size_t step_size = 0;
+
+    for (AllocationObserver* observer : allocation_observers_) {
+      size_t target_counter = target_counters_[observer];
+      size_t left_in_step = target_counter - current_counter_;
+      step_size = step_size ? Min(step_size, left_in_step) : left_in_step;
+    }
+
+    next_counter_ = current_counter_ + step_size;
   }
-  DCHECK(!HasAllocationObservers() || next_step > 0);
-  return next_step;
 }
 
 void AllocationCounter::NotifyBytes(size_t allocated) {
@@ -36,7 +52,7 @@ void AllocationCounter::NotifyBytes(size_t allocated) {
     return;
   }
 
-  DCHECK_LE(allocated, next_counter_ - current_counter_);
+  DCHECK_LT(allocated, next_counter_ - current_counter_);
   current_counter_ += allocated;
 }
 
@@ -45,36 +61,34 @@ void AllocationCounter::NotifyObject(Address soon_object, size_t object_size) {
     return;
   }
 
-  DCHECK_GT(object_size, next_counter_ - current_counter_);
-  size_t bytes_since_last_step = current_counter_ - prev_counter_;
+  DCHECK_GE(object_size, next_counter_ - current_counter_);
   DCHECK(!heap_->allocation_step_in_progress());
   heap_->set_allocation_step_in_progress(true);
   DCHECK(soon_object);
   heap_->CreateFillerObjectAt(soon_object, static_cast<int>(object_size),
                               ClearRecordedSlots::kNo);
-  intptr_t next_step = 0;
+  size_t step_size = 0;
+  bool step_run = false;
   for (AllocationObserver* observer : allocation_observers_) {
-    observer->AllocationStep(static_cast<int>(bytes_since_last_step),
-                             soon_object, object_size);
-    next_step = next_step ? Min(next_step, observer->bytes_to_next_step())
-                          : observer->bytes_to_next_step();
+    size_t target_counter = target_counters_[observer];
+
+    if (target_counter - current_counter_ <= object_size) {
+      observer->Step(static_cast<int>(current_counter_ - prev_counter_),
+                     soon_object, object_size);
+      size_t observer_step_size = observer->GetNextStepSize();
+      target_counter = target_counters_[observer] =
+          current_counter_ + object_size + observer_step_size;
+      step_run = true;
+    }
+
+    size_t left_in_step = target_counter - current_counter_;
+    step_size = step_size ? Min(step_size, left_in_step) : left_in_step;
   }
+  CHECK(step_run);
   heap_->set_allocation_step_in_progress(false);
 
   prev_counter_ = current_counter_;
-  next_counter_ = current_counter_ + object_size + next_step;
-}
-
-void AllocationObserver::AllocationStep(int bytes_allocated,
-                                        Address soon_object, size_t size) {
-  DCHECK_GE(bytes_allocated, 0);
-  bytes_to_next_step_ -= bytes_allocated;
-  if (bytes_to_next_step_ <= 0) {
-    Step(static_cast<int>(step_size_ - bytes_to_next_step_), soon_object, size);
-    step_size_ = GetNextStepSize();
-    bytes_to_next_step_ = step_size_;
-  }
-  DCHECK_GE(bytes_to_next_step_, 0);
+  next_counter_ = current_counter_ + step_size;
 }
 
 PauseAllocationObserversScope::PauseAllocationObserversScope(Heap* heap)
