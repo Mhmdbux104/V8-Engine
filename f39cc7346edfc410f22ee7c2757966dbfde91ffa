@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5447e458_a465cb77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "Thanks, this is in a pretty good shape now. Just some last comments (had a closer look at the actual wrapper code now), otherwise LGTM.",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15d17ca3_f9785df2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "This is one logical block of code. To make this clear to the reader, I would recommend one comment to say what it does, then just the three lines, e.g.\n\n// Set thread_in_wasm_flag.\n__ movq(rdx, ...);\n__ movq(rdx, ...);\n__ movl(...)",
+      "range": {
+        "startLine": 3212,
+        "startChar": 0,
+        "endLine": 3219,
+        "endChar": 44
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5eb1a90_ee50eaa5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3227,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "This comment just translates the code in the next line. Such comments are not helpful, thus we should skip it.",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c67a0e93_82a6be32",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "What is this doing?",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b656fdd6_099b7e29",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3241,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "Please use \"jump_table_offset\" here to make it clear that we purposely reuse that register.",
+      "range": {
+        "startLine": 3241,
+        "startChar": 28,
+        "endLine": 3241,
+        "endChar": 31
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7e45d6_53e56b0b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3262,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "Again, this should be one block.",
+      "range": {
+        "startLine": 3255,
+        "startChar": 0,
+        "endLine": 3262,
+        "endChar": 44
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cbf1a90_4488610e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3269,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "1) This should also be one block.\n2) It should not mention nodes, which are a TurboFan construct.\n3) It could say that \"rax\" is the return register.\n\n// rax (return register) \u003d undefined\n__ movq(rbx, ...)\n__ movq(rax, ...)",
+      "range": {
+        "startLine": 3264,
+        "startChar": 0,
+        "endLine": 3269,
+        "endChar": 65
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b6259b6_4ffa5abc",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "Why was this change needed? The check for {IsTrapHandlerEnabled} is already part of {ClearThreadInWasm}.",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283a3366_f553ba4e",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "Sorry, I have to ask again: Why was this include added? I don\u0027t see any use in the new code, and scrolling over the existing code also didn\u0027t reveal anything obvious.",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

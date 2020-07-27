@@ -557,6 +557,24 @@
     },
     {
       "key": {
+        "uuid": "d123fa37_7cb9670d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "Yeah, automatic includes don\u0027t work well in v8, because of our weird header conventions (with \"-inl\" headers and so on).\nI would recommend to turn off all such features in the IDE.\n\nFor formatting of source code files, you can use \"git cl format\", which will only reformat the lines that were actually changed in the CL. That\u0027s better than reformatting the whole file because it keeps the change history intact and keeps unrelated changes out of the CL (seems like this was not a problem here, but can generally happen).",
+      "parentUuid": "ff789db9_595d331c",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "554e2d68_80ec14b8",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 7
@@ -656,6 +674,24 @@
       "side": 1,
       "message": "I think it\u0027s better this way.\n\nWith this solution we filter for which scenarios we want/don\u0027t want to use it. And at the moment we want to use the wrapper only for platform x64. Later, if the wrapper is going to be implemented on other platforms too, we would like to have also \"platform specific filters\".\n\nIf we disable the check and somebody would use the flag, it would just crash on other platforms.",
       "parentUuid": "cbaf487c_28c7d863",
+      "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477a491a_5943cd81",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-27T08:03:04Z",
+      "side": 1,
+      "message": "Fine for me, if it\u0027s fine for Andreas. Long-term, the wrapper should support all functions on all platforms anyway, then we can get rid of this code again.",
+      "parentUuid": "06a7fd9d_7e9b7e8c",
       "revId": "4dae1b007f7c1ccc7113df1a889e65fa620abff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
