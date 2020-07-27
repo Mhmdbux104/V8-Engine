@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "0bdd46f8_545940d8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-27T12:03:43Z",
+      "side": 1,
+      "message": "Can you try to avoid these two pushes? It seems like the values never get popped anyways.",
+      "range": {
+        "startLine": 3188,
+        "startChar": 0,
+        "endLine": 3189,
+        "endChar": 15
+      },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15d17ca3_f9785df2",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
@@ -173,6 +196,24 @@
       "writtenOn": "2020-07-27T08:03:04Z",
       "side": 1,
       "message": "Sorry, I have to ask again: Why was this include added? I don\u0027t see any use in the new code, and scrolling over the existing code also didn\u0027t reveal anything obvious.",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70b4cc5e_dc317a3c",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-27T12:03:43Z",
+      "side": 1,
+      "message": "It is because of the use of \"impl::kSig_v_v\" in line 278.\n\nEva, could you already replace the signature check with the generic version we talked about, where you iterate over the signature\u0027s parameters and returns. With that you could avoid this include.",
+      "parentUuid": "283a3366_f553ba4e",
       "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

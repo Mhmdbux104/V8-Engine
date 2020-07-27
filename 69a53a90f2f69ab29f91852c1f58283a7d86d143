@@ -16,6 +16,69 @@
       "revId": "69a53a90f2f69ab29f91852c1f58283a7d86d143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df8a3302_99012fb1",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3038,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-27T12:03:43Z",
+      "side": 1,
+      "message": "Nit. I think this comment would be better inside the function.",
+      "revId": "69a53a90f2f69ab29f91852c1f58283a7d86d143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bb0549_5209f753",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3194,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-27T12:03:43Z",
+      "side": 1,
+      "message": "I think you could also introduce variables for rbx and rdi here.",
+      "range": {
+        "startLine": 3194,
+        "startChar": 6,
+        "endLine": 3194,
+        "endChar": 9
+      },
+      "revId": "69a53a90f2f69ab29f91852c1f58283a7d86d143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60acd0c0_ae2a5e37",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3216,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-27T12:03:43Z",
+      "side": 1,
+      "message": "Nit: delete \"\u003d rdx;\"",
+      "range": {
+        "startLine": 3216,
+        "startChar": 34,
+        "endLine": 3216,
+        "endChar": 41
+      },
+      "revId": "69a53a90f2f69ab29f91852c1f58283a7d86d143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
