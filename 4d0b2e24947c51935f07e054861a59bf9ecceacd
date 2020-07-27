@@ -140,6 +140,30 @@
     },
     {
       "key": {
+        "uuid": "da583407_38b9ac4e",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-27T14:16:45Z",
+      "side": 1,
+      "message": "The first step in solving the fragmentation would be to segregate normal and large pages in the 4GB region so that the normal pages don\u0027t get into the way of large page allocation.\n\nI agree with trying simple copying before more advanced remapping and then making a fast copy implementation on Linux/Android/Mac based on remapping.",
+      "parentUuid": "6c2f474c_f430e4eb",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19b332ff_d661da1d",
         "filename": "src/base/bounded-page-allocator.cc",
         "patchSetId": 7
