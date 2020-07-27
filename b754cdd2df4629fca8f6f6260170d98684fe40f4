@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "b3e2c4f9_9f1ec4e3",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:54:23Z",
+      "side": 1,
+      "message": "It sends out a time range select event: see slides https://docs.google.com/presentation/d/1jLw43342vIcbOWGSVyWIr6f7t4IbUdx6_9wv5sjU0pA/edit#slide\u003did.g8c39d69e85_0_28 \n\nAnd then the updating is handled in the App by setting the current selection on every timeline model object and more importantly, setting the selection on ever custom-element component.",
+      "parentUuid": "50ad1de4_62fb4be7",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "b754cdd2df4629fca8f6f6260170d98684fe40f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "897bb4ac_c7fcabb7",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 4
