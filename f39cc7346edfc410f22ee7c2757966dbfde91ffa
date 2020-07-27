@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "b1f45477_d2197510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-27T15:18:23Z",
+      "side": 1,
+      "message": "Just one question, otherwise also LGTM after other comments are addressed.",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bdd46f8_545940d8",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
@@ -116,6 +133,23 @@
         "endLine": 3241,
         "endChar": 31
       },
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddfb726e_c9567080",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3244,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-07-27T15:18:23Z",
+      "side": 1,
+      "message": "What is the purpose of these two lines? Same question below.",
       "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
