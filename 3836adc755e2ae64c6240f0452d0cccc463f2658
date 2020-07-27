@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e05b991_5a3a44c8",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-27T14:32:24Z",
+      "side": 1,
+      "message": "Can we reach a point where the updated map is not in sync with the handler? Don\u0027t we have to recompute the handler for the new map here?",
+      "revId": "3836adc755e2ae64c6240f0452d0cccc463f2658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
