@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1d0fc0f_d01ad256",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "Does using \u0027entries\u0027 in all panels and components that only use one kind of entries sound better?\n\n this.timelinePanel.entries \u003d ...",
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc81bef_4c366c12",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "this.timelinePanel.entries \u003d",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870b3db8_3e38799f",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "you will have different kinds of selected entries, maps, ics, source positions.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52beec23_de594b51",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "this does not make sense, you just pick the first one. you should only access the canvas from within the timeline-track component",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634a6f95_28bedccd",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "these two functions don\u0027t make much sense. \nYou set the values directly on the specific timeline tracks from the outside not from inside the timeline-panel",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e8d012_871880f9",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "again, assigning the same value to all timeline tracks does not make sense",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "665443d5_60779e84",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "Just iterate over all tracks, don\u0027t distinguish between map and non map timeline tracks. You want to keep the code as generic as possible so you can easily add different kind of tracks without having to change any code in outer components",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e957f664_a44c394f",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "this does not work, you have multiple selected entries.\nAnd setting the selected entry should be done from the outside on the timeline-track directly.",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62bc32d7_1e86aaf9",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "remove and make all code that depends on it use the timelineTracks getter",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff8f23ee_104b5559",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "this is map specific and does not belong here",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 78
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7288196_e594a8fe",
+        "filename": "tools/system-analyzer/timeline/timeline-track-base.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "I prefer having a fully functional base implementation that you can just plug in.\n\nSome timeline-tracks will have to override the template, most of them should not need to.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e3db6e_7062ac98",
+        "filename": "tools/system-analyzer/timeline/timeline-track-base.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "why are you defining hex values here?\nWhat happened with themes?",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 84
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b21c77a_10e39c74",
+        "filename": "tools/system-analyzer/timeline/timeline-track-base.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "transitionTypeToColor is not generic, this should be categoryColor or something",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67997b52_622871bc",
+        "filename": "tools/system-analyzer/timeline/timeline-track-map-template.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "duplication. Please always try do deduplicate code and text if you can within reasonable time.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 6
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7613e2c9_73668eb6",
+        "filename": "tools/system-analyzer/timeline/timeline-track-map.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "entries and selectedEntry should be on the base timeline-track class.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 3
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b86d10d_038cf56a",
+        "filename": "tools/system-analyzer/timeline/timeline-track-map.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "Please move duplicated code to the base class.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241a0fdb_74021486",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-27T08:08:22Z",
+      "side": 1,
+      "message": "TimelineTrack should be the default (base) component.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 48
+      },
+      "revId": "b0c2031b166c4b578104d4855a09941065c01e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
