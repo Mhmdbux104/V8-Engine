@@ -16,6 +16,57 @@
       "revId": "3a6aa0fc266643f73a09701e435598b14bfa0636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ca7312b_ec7d7c4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-27T11:28:34Z",
+      "side": 1,
+      "message": "LGTM with two final comments. Thanks.",
+      "revId": "3a6aa0fc266643f73a09701e435598b14bfa0636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c62671ec_7f6f978c",
+        "filename": "include/v8.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 9148,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-27T11:28:34Z",
+      "side": 1,
+      "message": "nit - could you add a comment that this should be done when initializing the isolate and only called once per isolate",
+      "revId": "3a6aa0fc266643f73a09701e435598b14bfa0636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43452cf_f5019330",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-27T11:28:34Z",
+      "side": 1,
+      "message": "Could we move most of the implementation (or at least the implementation that needs v8-platform, e.g., all the DelayMainThreadEvent and task runner getter) to the cc file to avoid pulling in more than is needed to the .h file.",
+      "revId": "3a6aa0fc266643f73a09701e435598b14bfa0636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
