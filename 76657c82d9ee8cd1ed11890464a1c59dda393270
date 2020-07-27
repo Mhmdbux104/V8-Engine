@@ -16,6 +16,46 @@
       "revId": "76657c82d9ee8cd1ed11890464a1c59dda393270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2adb2b26_755f5599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-27T13:39:07Z",
+      "side": 1,
+      "message": "lgtm (with a nit), as in, I think this is a correct transformation of the previous code :P",
+      "revId": "76657c82d9ee8cd1ed11890464a1c59dda393270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9bf41b_50623648",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-27T13:39:07Z",
+      "side": 1,
+      "message": "I think this commit is out of place now, since \"the other following cases\" have been refactored away.",
+      "range": {
+        "startLine": 2521,
+        "startChar": 0,
+        "endLine": 2522,
+        "endChar": 73
+      },
+      "revId": "76657c82d9ee8cd1ed11890464a1c59dda393270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
