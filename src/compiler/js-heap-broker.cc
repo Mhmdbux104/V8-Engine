@@ -4813,7 +4813,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
   if (!CanUseFeedback(nexus)) return NewInsufficientFeedback(kind);
 
   std::vector<MapAndHandler> maps_and_handlers;
-  nexus.ExtractMapsAndFeedback(&maps_and_handlers);
+  nexus.ExtractMapsAndHandlers(&maps_and_handlers);
 
   base::Optional<NameRef> name =
       static_name.has_value() ? static_name : GetNameFeedback(nexus);

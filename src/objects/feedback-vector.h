@@ -659,9 +659,6 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   int ExtractMapsAndHandlers(std::vector<MapAndHandler>* maps_and_handlers,
                              bool try_update_deprecated = false) const;
   MaybeObjectHandle FindHandlerForMap(Handle<Map> map) const;
-  int ExtractMapsAndFeedback(
-      std::vector<std::pair<Handle<Map>, MaybeObjectHandle>>* maps_and_handlers,
-      bool try_update_deprecated = false) const;
 
   bool IsCleared() const {
     InlineCacheState state = ic_state();
