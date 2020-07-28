@@ -1,0 +1,227 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1cfcb8_6935c1df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "Mostly looks good to me",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca7af4d8_72126627",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "why is this not private? Add TODO if you\u0027re going to change it in another CL.",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab12abfb_11e58528",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "what will this do in the future?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0857a210_2c934c81",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "What\u0027s the diff between a mapselect event and a mapchange event?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4884427_b9610054",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "why not selectDefaultMap? why did the naming change?",
+      "range": {
+        "startLine": 150,
+        "startChar": 31,
+        "endLine": 150,
+        "endChar": 47
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa49e77_b3438ff3",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "remove this default value, and check for undefined below instead",
+      "range": {
+        "startLine": 251,
+        "startChar": 22,
+        "endLine": 251,
+        "endChar": 27
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52404aba_7ee875d8",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "Pls remove commented code",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb48cb8b_b5b0a882",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "Please remove commented code",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be682d43_bf723f22",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "If this is an empty array then you\u0027ll index out of bounds",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b8e6ba_92996bc2",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "If this is an empty array then you\u0027ll index out of bounds",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d460477_2298ee21",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-28T11:30:04Z",
+      "side": 1,
+      "message": "is this required? will anyone other than timeline track access this?",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
