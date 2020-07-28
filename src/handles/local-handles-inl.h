@@ -36,6 +36,7 @@ LocalHandleScope::LocalHandleScope(LocalHeap* local_heap) {
 
 LocalHandleScope::~LocalHandleScope() {
   LocalHandles* handles = local_heap_->handles();
+  Address* old_next = handles->scope_.next;
   Address* old_limit = handles->scope_.limit;
 
   handles->scope_.next = prev_next_;
@@ -43,11 +44,18 @@ LocalHandleScope::~LocalHandleScope() {
   handles->scope_.level--;
 
   if (old_limit != handles->scope_.limit) {
-    handles->RemoveBlocks();
+    handles->RemoveUnusedBlocks(old_next);
     old_limit = handles->scope_.limit;
+#ifdef ENABLE_HANDLE_ZAPPING
+    LocalHandles::ZapRange(handles->scope_.next, old_limit);
+#endif
+  } else {
+#ifdef ENABLE_HANDLE_ZAPPING
+    LocalHandles::ZapRange(handles->scope_.next, old_next);
+#else
+    USE(old_next);
+#endif
   }
-
-  // TODO(dinfuehr): Zap handles
 
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(
       handles->scope_.next,
