@@ -939,6 +939,7 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   CreateClosureParameters const& p = n.Parameters();
   SharedFunctionInfoRef shared(broker(), p.shared_info());
   FeedbackCellRef feedback_cell = n.GetFeedbackCellRefChecked(broker());
+  // Here we create a HeapObjectRef and we access the heap.
   HeapObjectRef code(broker(), p.code());
   Effect effect = n.effect();
   Control control = n.control();

@@ -2462,6 +2462,9 @@ void JSHeapBroker::StopSerializing() {
 
 #ifdef DEBUG
 void JSHeapBroker::PrintRefsAnalysis() const {
+  // Also here we access the heap and can't have it parked. This is called when
+  // retiring the JSHeapBroker, which happens in FinalizeCode.
+
   // Usage counts
   size_t used_total = 0, unused_total = 0, identity_used_total = 0;
   for (RefsMap::Entry* ref = refs_->Start(); ref != nullptr;
