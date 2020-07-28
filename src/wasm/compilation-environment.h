@@ -113,7 +113,9 @@ class CompilationState {
   V8_EXPORT_PRIVATE std::shared_ptr<WireBytesStorage> GetWireBytesStorage()
       const;
 
-  void AddCallback(callback_t);
+  V8_EXPORT_PRIVATE void AddCallback(callback_t);
+
+  void InitializeAfterDeserialization();
 
   bool failed() const;
   V8_EXPORT_PRIVATE bool baseline_compilation_finished() const;

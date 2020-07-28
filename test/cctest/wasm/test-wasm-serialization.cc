@@ -148,6 +148,21 @@ class WasmSerializationTest {
       // Check that the native module exists at this point.
       CHECK(weak_native_module.lock());
 
+      // Wait for top-tier compilation to finish. The semaphore will either be
+      // signalled immediately if compilation already finished, or will be
+      // signalled later.
+      auto top_tier_finished_semaphore = std::make_shared<base::Semaphore>(0);
+      auto* compilation_state =
+          module_object->native_module()->compilation_state();
+      // The callback captures a shared ptr to the semaphore.
+      compilation_state->AddCallback(
+          [top_tier_finished_semaphore](CompilationEvent event) {
+            if (event == CompilationEvent::kFinishedTopTierCompilation) {
+              top_tier_finished_semaphore->Signal();
+            }
+          });
+      top_tier_finished_semaphore->Wait();
+
       v8::Local<v8::Object> v8_module_obj =
           v8::Utils::ToLocal(Handle<JSObject>::cast(module_object));
       CHECK(v8_module_obj->IsWasmModuleObject());
@@ -322,6 +337,26 @@ UNINITIALIZED_TEST(CompiledWasmModulesTransfer) {
   }
   original_native_module.reset();
   from_isolate->Dispose();
+}
+
+TEST(TierDownAfterDeserialization) {
+  WasmSerializationTest test;
+
+  Isolate* isolate = CcTest::i_isolate();
+  HandleScope scope(isolate);
+  Handle<WasmModuleObject> module_object;
+  CHECK(test.Deserialize().ToHandle(&module_object));
+
+  auto* native_module = module_object->native_module();
+  CHECK_EQ(1, native_module->module()->functions.size());
+  WasmCodeRefScope code_ref_scope;
+  auto turbofan_code = native_module->GetCode(0);
+  CHECK_EQ(ExecutionTier::kTurbofan, turbofan_code->tier());
+
+  isolate->wasm_engine()->TierDownAllModulesPerIsolate(isolate);
+
+  auto liftoff_code = native_module->GetCode(0);
+  CHECK_EQ(ExecutionTier::kLiftoff, liftoff_code->tier());
 }
 
 }  // namespace test_wasm_serialization

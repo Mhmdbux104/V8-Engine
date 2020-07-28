@@ -6,6 +6,7 @@
 #define V8_WASM_WASM_TIER_H_
 
 #include <cstdint>
+#include <iostream>
 
 namespace v8 {
 namespace internal {
@@ -30,6 +31,10 @@ inline const char* ExecutionTierToString(ExecutionTier tier) {
     case ExecutionTier::kNone:
       return "none";
   }
+}
+
+inline std::ostream& operator<<(std::ostream& oss, ExecutionTier tier) {
+  return oss << ExecutionTierToString(tier);
 }
 
 // {kForDebugging} is used for default tiered-down code, {kWithBreakpoints} if
