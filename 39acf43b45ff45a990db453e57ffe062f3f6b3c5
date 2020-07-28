@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "86ad4b7d_fc1ea0d5",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T07:47:37Z",
+      "side": 1,
+      "message": "Ok, can do that in the next CL. Will State acknowledge the View changes about the selected events etc? Currently it seems like State model don\u0027t hold much data but must only handles the selectedEvents and chunks.",
+      "parentUuid": "1657475e_e1849ba8",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e63d49c_6cb51def",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 13
@@ -485,6 +509,30 @@
     },
     {
       "key": {
+        "uuid": "03442b1b_1ecc6224",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T07:47:37Z",
+      "side": 1,
+      "message": "Ack. Added TODO for the next CL",
+      "parentUuid": "10a40be5_ad4935da",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 19
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bd1b237_ab27973f",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 13
@@ -647,6 +695,30 @@
       "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1253df67_3a3f4672",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T07:47:37Z",
+      "side": 1,
+      "message": "Done! Thanks 😊",
+      "parentUuid": "e45bea8e_f053aa34",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
