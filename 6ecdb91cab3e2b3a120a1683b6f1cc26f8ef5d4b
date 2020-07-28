@@ -128,6 +128,24 @@
     },
     {
       "key": {
+        "uuid": "4b830822_3569b109",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-28T14:14:56Z",
+      "side": 1,
+      "message": "I think TF generates different deopt_infos for polymorphic checks too. So maybe it\u0027s OK as is.",
+      "parentUuid": "bab11e23_df6e666a",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "336b2387_3fb3ea38",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 14
