@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "1824c6a8_5e3f2f1f",
+        "filename": "tools/cppgc/copy.bara.sky",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-28T20:39:16Z",
+      "side": 1,
+      "message": "For now I think v8-dev@googlegroups.com is fine.",
+      "parentUuid": "e0da0aa6_a7f285e8",
+      "range": {
+        "startLine": 38,
+        "startChar": 35,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "353ffabd36739d1535f4f06e130cf22c6b242508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bde51219_82b1933a",
         "filename": "tools/cppgc/export_to_github.sh",
         "patchSetId": 1
