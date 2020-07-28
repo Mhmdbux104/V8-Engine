@@ -2738,6 +2738,7 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
     const char* debug_name, int32_t builtin_index,
     PoisoningMitigationLevel poisoning_level, const AssemblerOptions& options,
     const ProfileDataFromFile* profile_data) {
+      fprintf(stderr, "GenerateCodeForStub %s\n", debug_name);
   OptimizedCompilationInfo info(CStrVector(debug_name), graph->zone(), kind);
   info.set_builtin_index(builtin_index);
 
