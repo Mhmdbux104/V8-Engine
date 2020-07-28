@@ -461,6 +461,24 @@
       "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "033d440a_8523530e",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-28T06:23:55Z",
+      "side": 1,
+      "message": "Ah, thanks, that\u0027s much nicer indeed!\nThe \"unused function\" error was produced on all non-x64 architectures, because the only use is inside the \"#if V8_TARGET_ARCH_X64\" block.\nBut I think with the current (simple) check it\u0027s totally fine as it is. We can still introduce a separate function later, but then I would propose to move the whole check into one function, i.e. \"bool use_generic_wrapper(const FunctionSig*)\". This would also check the flag then, and be used on all platforms.",
+      "parentUuid": "e166be43_bb5d4a4a",
+      "revId": "f39cc7346edfc410f22ee7c2757966dbfde91ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
