@@ -16,6 +16,75 @@
       "revId": "828a8221380c1893ec2b66869ddff0a5f7af5754",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ea3206a_eba17f03",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-28T11:45:09Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "828a8221380c1893ec2b66869ddff0a5f7af5754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5772befa_9d88b453",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-28T11:45:09Z",
+      "side": 1,
+      "message": "For now this is ok, but I think the overview should contain an overview of all events to make sense.\n\nThe current approach does not make much sense with multiple tracks anymore. We will have to think about it:\n\n- no overview\n- one overview per track that does not scroll\n- one combined overview for all tracks (which sums up all data)",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "828a8221380c1893ec2b66869ddff0a5f7af5754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fb82aa5_3351593f",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-28T11:45:09Z",
+      "side": 1,
+      "message": "Once the theme color lands, use the names from the CSSColor",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 78
+      },
+      "revId": "828a8221380c1893ec2b66869ddff0a5f7af5754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
