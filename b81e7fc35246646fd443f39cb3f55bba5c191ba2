@@ -16,6 +16,40 @@
       "revId": "b81e7fc35246646fd443f39cb3f55bba5c191ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14fa890_c6e29cf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-28T15:06:59Z",
+      "side": 1,
+      "message": "Nice and easy! Thanks, LGTM (one nit).",
+      "revId": "b81e7fc35246646fd443f39cb3f55bba5c191ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53b00f7c_92e2f0d8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-28T15:06:59Z",
+      "side": 1,
+      "message": "You should add a \": bool\" to make this an actual boolean enum.",
+      "revId": "b81e7fc35246646fd443f39cb3f55bba5c191ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
