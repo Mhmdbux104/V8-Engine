@@ -29,9 +29,9 @@ bool FullObjectSlot::contains_value(Address raw_value) const {
   return base::AsAtomicPointer::Relaxed_Load(location()) == raw_value;
 }
 
-const Object FullObjectSlot::operator*() const { return Object(*location()); }
+const Object FullObjectSlot::operator*() const { return Object(bit_cast<Address>(location())); }
 
-void FullObjectSlot::store(Object value) const { *location() = value.ptr(); }
+void FullObjectSlot::store(Object value) { update_ptr(value.ptr()); }
 
 Object FullObjectSlot::Acquire_Load() const {
   return Object(base::AsAtomicPointer::Acquire_Load(location()));

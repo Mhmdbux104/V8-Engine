@@ -71,6 +71,7 @@ void ReadOnlySerializer::FinalizeSerialization() {
   // Check that every object on read-only heap is reachable (and was
   // serialized).
   ReadOnlyHeapObjectIterator iterator(isolate()->read_only_heap());
+  printf("Size: %lu\n", serialized_objects_.size());
   for (HeapObject object = iterator.Next(); !object.is_null();
        object = iterator.Next()) {
     CHECK(serialized_objects_.count(object));

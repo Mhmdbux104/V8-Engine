@@ -45,14 +45,14 @@ class CustomArguments : public CustomArgumentsBase {
     return reinterpret_cast<Isolate*>((*slot_at(T::kIsolateIndex)).ptr());
   }
 
-  inline FullObjectSlot slot_at(int index) {
+  inline FullObjectSlot& slot_at(int index) {
     // This allows index == T::kArgsLength so "one past the end" slots
     // can be retrieved for iterating purposes.
     DCHECK_LE(static_cast<unsigned>(index),
               static_cast<unsigned>(T::kArgsLength));
-    return FullObjectSlot(values_ + index);
+    return values_[index];
   }
-  Address values_[T::kArgsLength];
+  FullObjectSlot values_[T::kArgsLength];
 };
 
 // Note: Calling args.Call() sets the return value on args. For multiple
