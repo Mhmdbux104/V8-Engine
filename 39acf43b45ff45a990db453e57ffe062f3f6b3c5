@@ -413,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "10a40be5_ad4935da",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-28T07:18:20Z",
+      "side": 1,
+      "message": "Oh I got confused. Ok we will have to fix this.\nCurrently you\u0027re passing in the the ID/address as type, which is clearly wrong (you\u0027re overwriting `get type` here).\n\nfor a separate cl: Let\u0027s remove the type instance variable from Event and just leave #time and a empty getters for type which has to be implemented by the subclasses.",
+      "parentUuid": "89c20a1c_5f35cb71",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 19
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bd1b237_ab27973f",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 13
