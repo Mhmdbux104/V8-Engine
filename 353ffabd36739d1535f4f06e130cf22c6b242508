@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "fddf1da1_2adcc1d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-28T15:34:12Z",
+      "side": 1,
+      "message": "Thanks for taking a look",
+      "revId": "353ffabd36739d1535f4f06e130cf22c6b242508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6adcc0a3_d1946450",
         "filename": "tools/cppgc/copy.bara.sky",
         "patchSetId": 1
@@ -30,6 +47,30 @@
       "writtenOn": "2020-07-28T15:16:40Z",
       "side": 1,
       "message": "Why do we need to export clang-format and clang-tidy?",
+      "range": {
+        "startLine": 6,
+        "startChar": 6,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "353ffabd36739d1535f4f06e130cf22c6b242508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec185321_226463e6",
+        "filename": "tools/cppgc/copy.bara.sky",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-28T15:34:12Z",
+      "side": 1,
+      "message": "Hm, I initially thought why not? But since we don\u0027t plan to use the repo for development, seems like it\u0027s not needed indeed.",
+      "parentUuid": "6adcc0a3_d1946450",
       "range": {
         "startLine": 6,
         "startChar": 6,
@@ -89,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "e0da0aa6_a7f285e8",
+        "filename": "tools/cppgc/copy.bara.sky",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-28T15:34:12Z",
+      "side": 1,
+      "message": "@mlippautz, any thoughts on this?",
+      "parentUuid": "1a2dff33_1acfbfda",
+      "range": {
+        "startLine": 38,
+        "startChar": 35,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "353ffabd36739d1535f4f06e130cf22c6b242508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bde51219_82b1933a",
         "filename": "tools/cppgc/export_to_github.sh",
         "patchSetId": 1
@@ -109,6 +174,30 @@
       "revId": "353ffabd36739d1535f4f06e130cf22c6b242508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d806388d_c0067d3d",
+        "filename": "tools/cppgc/export_to_github.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-07-28T15:34:12Z",
+      "side": 1,
+      "message": "yeah, it was intentional, so that it is used only once (and can stay in script for demonstration purposes).",
+      "parentUuid": "bde51219_82b1933a",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "353ffabd36739d1535f4f06e130cf22c6b242508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
