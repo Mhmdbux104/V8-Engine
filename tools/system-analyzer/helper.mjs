@@ -122,6 +122,24 @@ function transitionTypeToColor(type) {
   return CSSColor.primaryColor;
 }
 
+function getColorById(idx){
+  switch (idx) {
+    case "0":
+      return CSSColor.green;
+    case "1":
+      return CSSColor.violet;
+    case "2":
+      return CSSColor.orange;
+    case "3":
+      return CSSColor.yellow;
+    case "4":
+      return CSSColor.primaryColor;
+    case "5":
+      return CSSColor.red;
+  }
+  return CSSColor.primaryColor;
+}
+
 
 function div(classes) {
   let node = document.createElement('div');
@@ -175,4 +193,4 @@ class V8CustomElement extends HTMLElement {
 }
 
 export {defineCustomElement, V8CustomElement, removeAllChildren,
-   $, div, transitionTypeToColor, CSSColor};
+   $, div, transitionTypeToColor, CSSColor, getColorById};
