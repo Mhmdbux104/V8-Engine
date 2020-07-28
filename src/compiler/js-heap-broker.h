@@ -212,7 +212,12 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   template <typename T>
   Handle<T> NewPersistentHandle(T obj) {
-    return ph_->NewHandle(obj);
+    if (local_heap_) {
+      return local_heap_->NewPersistentHandle(obj);
+    } else {
+      DCHECK(ph_);
+      return ph_->NewHandle(obj);
+    }
   }
 
   template <typename T>
