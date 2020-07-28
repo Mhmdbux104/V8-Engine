@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "6cd102c3_3e74ba2c",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-28T11:47:06Z",
+      "side": 1,
+      "message": "yes, separate CL.\n\nApp.view or the App class itself will play the controller part mostly and App.state is the model. So no event handling there but just basic model manipulations.\n\nhttps://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller",
+      "parentUuid": "86ad4b7d_fc1ea0d5",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e63d49c_6cb51def",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 13
