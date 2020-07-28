@@ -136,6 +136,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& LoadNamedPropertyNoFeedback(Register object,
                                                     const AstRawString* name);
 
+  BytecodeArrayBuilder& LoadNamedSuperProperty(Register object,
+                                               Register home_object,
+                                               const AstRawString* name,
+                                               int feedback_slot);
   // Keyed load property. The key should be in the accumulator.
   BytecodeArrayBuilder& LoadKeyedProperty(Register object, int feedback_slot);
 
