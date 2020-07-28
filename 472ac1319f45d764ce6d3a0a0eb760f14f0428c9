@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c66eb5f_46cd9263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T16:23:12Z",
+      "side": 1,
+      "message": "I found the following private class fields by searching for underscore notation. 😄",
+      "revId": "472ac1319f45d764ce6d3a0a0eb760f14f0428c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
