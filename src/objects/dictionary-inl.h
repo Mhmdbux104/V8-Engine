@@ -5,10 +5,10 @@
 #ifndef V8_OBJECTS_DICTIONARY_INL_H_
 #define V8_OBJECTS_DICTIONARY_INL_H_
 
-#include "src/objects/dictionary.h"
-
 #include "src/execution/isolate-utils-inl.h"
+#include "src/execution/off-thread-isolate-inl.h"
 #include "src/numbers/hash-seed-inl.h"
+#include "src/objects/dictionary.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/oddball.h"
@@ -265,6 +265,11 @@ Handle<Object> NumberDictionaryBaseShape::AsHandle(OffThreadIsolate* isolate,
   return isolate->factory()->NewNumberFromUint<AllocationType::kOld>(key);
 }
 
+Handle<Object> NumberDictionaryBaseShape::AsHandle(LocalIsolate* isolate,
+                                                   uint32_t key) {
+  return isolate->factory()->NewNumberFromUint<AllocationType::kOld>(key);
+}
+
 Handle<Map> NumberDictionary::GetMap(ReadOnlyRoots roots) {
   return roots.number_dictionary_map_handle();
 }
@@ -304,6 +309,12 @@ Handle<Object> NameDictionaryShape::AsHandle(Isolate* isolate,
 }
 
 Handle<Object> NameDictionaryShape::AsHandle(OffThreadIsolate* isolate,
+                                             Handle<Name> key) {
+  DCHECK(key->IsUniqueName());
+  return key;
+}
+
+Handle<Object> NameDictionaryShape::AsHandle(LocalIsolate* isolate,
                                              Handle<Name> key) {
   DCHECK(key->IsUniqueName());
   return key;

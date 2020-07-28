@@ -115,6 +115,7 @@ class PendingCompilationErrorHandler {
 
     void SetString(Handle<String> string, Isolate* isolate);
     void SetString(Handle<String> string, OffThreadIsolate* isolate);
+    void SetString(Handle<String> string, LocalIsolate* isolate);
 
     int start_position_;
     int end_position_;

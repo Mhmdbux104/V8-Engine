@@ -2455,6 +2455,9 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
   if (options == kConsumeCodeCache) {
     source->cached_data->rejected = script_data->rejected();
   }
+  if (!maybe_function_info.is_null()) {
+    CHECK(maybe_function_info.ToHandleChecked()->IsSharedFunctionInfo());
+  }
   delete script_data;
   has_pending_exception = !maybe_function_info.ToHandle(&result);
   RETURN_ON_FAILED_EXECUTION(UnboundScript);

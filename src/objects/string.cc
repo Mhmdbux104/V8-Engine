@@ -758,6 +758,9 @@ template Handle<FixedArray> String::CalculateLineEnds(Isolate* isolate,
 template Handle<FixedArray> String::CalculateLineEnds(OffThreadIsolate* isolate,
                                                       Handle<String> src,
                                                       bool include_ending_line);
+template Handle<FixedArray> String::CalculateLineEnds(LocalIsolate* isolate,
+                                                      Handle<String> src,
+                                                      bool include_ending_line);
 
 bool String::SlowEquals(String other) {
   DisallowHeapAllocation no_gc;

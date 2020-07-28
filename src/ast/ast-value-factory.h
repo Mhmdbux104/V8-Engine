@@ -61,6 +61,7 @@ class AstRawString final : public ZoneObject {
 
   void Internalize(Isolate* isolate);
   void Internalize(OffThreadIsolate* isolate);
+  void Internalize(LocalIsolate* isolate);
 
   // Access the physical representation:
   bool is_one_byte() const { return is_one_byte_; }

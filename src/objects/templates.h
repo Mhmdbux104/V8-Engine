@@ -123,6 +123,14 @@ class FunctionTemplateInfo
     // don't need an off-thread implementation of this.
     UNREACHABLE();
   }
+  static Handle<SharedFunctionInfo> GetOrCreateSharedFunctionInfo(
+      LocalIsolate* isolate, Handle<FunctionTemplateInfo> info,
+      Handle<Name> maybe_name) {
+    // We don't support streaming compilation of scripts with natives, so we
+    // don't need an off-thread implementation of this.
+    UNREACHABLE();
+  }
+
   // Returns parent function template or a null FunctionTemplateInfo.
   inline FunctionTemplateInfo GetParent(Isolate* isolate);
   // Returns true if |object| is an instance of this function template.

@@ -24,6 +24,16 @@ Handle<T> LocalHeap::NewPersistentHandle(Handle<T> object) {
   return NewPersistentHandle(*object);
 }
 
+template <typename T>
+MaybeHandle<T> LocalHeap::NewPersistentMaybeHandle(
+    MaybeHandle<T> maybe_handle) {
+  Handle<T> handle;
+  if (maybe_handle.ToHandle(&handle)) {
+    return NewPersistentHandle(handle);
+  }
+  return kNullMaybeHandle;
+}
+
 }  // namespace internal
 }  // namespace v8
 

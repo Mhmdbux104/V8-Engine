@@ -3094,6 +3094,8 @@ template void Parser::HandleSourceURLComments(Isolate* isolate,
                                               Handle<Script> script);
 template void Parser::HandleSourceURLComments(OffThreadIsolate* isolate,
                                               Handle<Script> script);
+template void Parser::HandleSourceURLComments(LocalIsolate* isolate,
+                                              Handle<Script> script);
 
 void Parser::UpdateStatistics(Isolate* isolate, Handle<Script> script) {
   // Move statistics to Isolate.

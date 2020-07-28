@@ -19,7 +19,10 @@ class StringTableKey {
   virtual ~StringTableKey() = default;
   inline StringTableKey(uint32_t hash_field, int length);
 
-  virtual Handle<String> AsHandle(Isolate* isolate) = 0;
+  // The individual keys will have their own AsHandle, we shouldn't call the
+  // base version.
+  Handle<String> AsHandle(Isolate* isolate) = delete;
+
   uint32_t hash_field() const {
     DCHECK_NE(0, hash_field_);
     return hash_field_;
@@ -45,7 +48,7 @@ class V8_EXPORT_PRIVATE StringTableShape : public BaseShape<StringTableKey*> {
 
   static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
 
-  static inline Handle<Object> AsHandle(Isolate* isolate, Key key);
+  static inline Handle<Object> AsHandle(Isolate* isolate, Key key) = delete;
 
   static const int kPrefixSize = 0;
   static const int kEntrySize = 1;
@@ -68,8 +71,9 @@ class V8_EXPORT_PRIVATE StringTable
   // Find string in the string table. If it is not there yet, it is
   // added. The return value is the string found.
   static Handle<String> LookupString(Isolate* isolate, Handle<String> key);
+  template <typename StringTableKey, typename LocalIsolate>
+  static Handle<String> LookupKey(LocalIsolate* isolate, StringTableKey* key);
   template <typename StringTableKey>
-  static Handle<String> LookupKey(Isolate* isolate, StringTableKey* key);
   static Handle<String> AddKeyNoResize(Isolate* isolate,
                                        Handle<StringTable> table,
                                        StringTableKey* key);

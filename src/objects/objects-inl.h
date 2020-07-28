@@ -94,6 +94,9 @@ IS_TYPE_FUNCTION_DEF(SmallOrderedHashTable)
   bool Object::Is##Type(OffThreadIsolate* isolate) const {       \
     return Is##Type(ReadOnlyRoots(isolate));                     \
   }                                                              \
+  bool Object::Is##Type(LocalIsolate* isolate) const {           \
+    return Is##Type(ReadOnlyRoots(isolate));                     \
+  }                                                              \
   bool Object::Is##Type(ReadOnlyRoots roots) const {             \
     return *this == roots.Value();                               \
   }                                                              \
@@ -104,6 +107,9 @@ IS_TYPE_FUNCTION_DEF(SmallOrderedHashTable)
     return Object::Is##Type(isolate);                            \
   }                                                              \
   bool HeapObject::Is##Type(OffThreadIsolate* isolate) const {   \
+    return Object::Is##Type(isolate);                            \
+  }                                                              \
+  bool HeapObject::Is##Type(LocalIsolate* isolate) const {       \
     return Object::Is##Type(isolate);                            \
   }                                                              \
   bool HeapObject::Is##Type(ReadOnlyRoots roots) const {         \
