@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1657475e_e1849ba8",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-28T07:25:14Z",
+      "side": 1,
+      "message": "- As per Sathya as well: App.state will only contain model code, nothing UI related\n\n- There will be only App.state \u003d new State()",
+      "parentUuid": "9e7a74f8_37785792",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e63d49c_6cb51def",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 13
@@ -222,6 +246,30 @@
       "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67362302_3124b950",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-28T07:25:14Z",
+      "side": 1,
+      "message": "sure, let\u0027s do this in a future cl.",
+      "parentUuid": "32c7ae19_0501fad0",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 0
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -566,6 +614,30 @@
       "side": 1,
       "message": "$(\"slot\") returns a list which contains TextNodes and timeline-tracks together that\u0027s why I needed to differentiate",
       "parentUuid": "06cd379f_46149141",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "39acf43b45ff45a990db453e57ffe062f3f6b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e45bea8e_f053aa34",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-28T07:25:14Z",
+      "side": 1,
+      "message": "How about just returning everything that is not a text node?\n\nSee https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeType",
+      "parentUuid": "55f3f0d0_186a8342",
       "range": {
         "startLine": 52,
         "startChar": 0,
