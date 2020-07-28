@@ -16,6 +16,57 @@
       "revId": "f4835682ebb1e3576f7ff2d221b48244c3bd358b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17e0bcf2_1682abab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-28T18:01:44Z",
+      "side": 1,
+      "message": "Added comments.",
+      "revId": "f4835682ebb1e3576f7ff2d221b48244c3bd358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f121b747_74fa5e04",
+        "filename": "src/handles/local-handles-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-28T18:01:44Z",
+      "side": 1,
+      "message": "We could simplify this logic and zap the whole block.",
+      "revId": "f4835682ebb1e3576f7ff2d221b48244c3bd358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12bc5e98_49b57666",
+        "filename": "src/handles/local-handles.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-28T18:01:44Z",
+      "side": 1,
+      "message": "We could simplify this logic and simply zap the whole block",
+      "revId": "f4835682ebb1e3576f7ff2d221b48244c3bd358b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
