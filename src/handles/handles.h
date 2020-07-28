@@ -264,6 +264,7 @@ class HandleScope {
   friend class DeferredHandleScope;
   friend class HandleScopeImplementer;
   friend class Isolate;
+  friend class LocalHandles;
 
   DISALLOW_COPY_AND_ASSIGN(HandleScope);
 };
