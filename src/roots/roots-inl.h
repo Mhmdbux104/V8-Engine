@@ -7,6 +7,7 @@
 
 #include "src/execution/isolate.h"
 #include "src/execution/local-isolate-wrapper.h"
+#include "src/execution/local-isolate.h"
 #include "src/execution/off-thread-isolate.h"
 #include "src/handles/handles.h"
 #include "src/heap/read-only-heap.h"
@@ -70,6 +71,9 @@ ReadOnlyRoots::ReadOnlyRoots(Isolate* isolate)
           isolate->roots_table().read_only_roots_begin().address())) {}
 
 ReadOnlyRoots::ReadOnlyRoots(OffThreadIsolate* isolate)
+    : ReadOnlyRoots(isolate->factory()->read_only_roots()) {}
+
+ReadOnlyRoots::ReadOnlyRoots(LocalIsolate* isolate)
     : ReadOnlyRoots(isolate->factory()->read_only_roots()) {}
 
 ReadOnlyRoots::ReadOnlyRoots(LocalHeapWrapper heap)

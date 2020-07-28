@@ -22,6 +22,7 @@ class DeferredHandles;
 class HandleScopeImplementer;
 class Isolate;
 class LocalHeap;
+class LocalIsolate;
 class OffThreadIsolate;
 template <typename T>
 class MaybeHandle;
@@ -42,6 +43,7 @@ class HandleBase {
   V8_INLINE explicit HandleBase(Address* location) : location_(location) {}
   V8_INLINE explicit HandleBase(Address object, Isolate* isolate);
   V8_INLINE explicit HandleBase(Address object, OffThreadIsolate* isolate);
+  V8_INLINE explicit HandleBase(Address object, LocalIsolate* isolate);
   V8_INLINE explicit HandleBase(Address object, LocalHeap* local_heap);
 
   // Check if this handle refers to the exact same object as the other handle.
@@ -124,6 +126,7 @@ class Handle final : public HandleBase {
 
   V8_INLINE Handle(T object, Isolate* isolate);
   V8_INLINE Handle(T object, OffThreadIsolate* isolate);
+  V8_INLINE Handle(T object, LocalIsolate* isolate);
   V8_INLINE Handle(T object, LocalHeap* local_heap);
 
   // Allocate a new handle for the object, do not canonicalize.

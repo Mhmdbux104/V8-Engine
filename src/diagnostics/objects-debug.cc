@@ -819,6 +819,10 @@ void SharedFunctionInfo::SharedFunctionInfoVerify(OffThreadIsolate* isolate) {
   this->SharedFunctionInfoVerify(ReadOnlyRoots(isolate));
 }
 
+void SharedFunctionInfo::SharedFunctionInfoVerify(LocalIsolate* isolate) {
+  this->SharedFunctionInfoVerify(ReadOnlyRoots(isolate));
+}
+
 void SharedFunctionInfo::SharedFunctionInfoVerify(ReadOnlyRoots roots) {
   Object value = name_or_scope_info();
   if (value.IsScopeInfo()) {

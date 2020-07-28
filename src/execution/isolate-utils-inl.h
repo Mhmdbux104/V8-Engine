@@ -9,6 +9,7 @@
 #include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/execution/local-isolate-wrapper.h"
+#include "src/execution/off-thread-isolate.h"
 #include "src/heap/heap-write-barrier-inl.h"
 
 namespace v8 {
@@ -25,6 +26,14 @@ inline const Isolate* GetIsolateForPtrCompr(HeapObject object) {
 inline const Isolate* GetIsolateForPtrCompr(const Isolate* isolate) {
 #ifdef V8_COMPRESS_POINTERS
   return isolate;
+#else
+  return nullptr;
+#endif  // V8_COMPRESS_POINTERS
+}
+
+inline const Isolate* GetIsolateForPtrCompr(const LocalIsolate* isolate) {
+#ifdef V8_COMPRESS_POINTERS
+  return isolate->GetIsolateForPtrCompr();
 #else
   return nullptr;
 #endif  // V8_COMPRESS_POINTERS

@@ -35,7 +35,8 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/maybe-handles.h"
 #include "src/heap/heap-inl.h"
-#include "src/heap/off-thread-factory-inl.h"
+#include "src/heap/local-factory-inl.h"
+#include "src/heap/local-heap-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/log-inl.h"
@@ -288,9 +289,7 @@ CompilationJob::Status UnoptimizedCompilationJob::FinalizeJob(
 }
 
 CompilationJob::Status UnoptimizedCompilationJob::FinalizeJob(
-    Handle<SharedFunctionInfo> shared_info, OffThreadIsolate* isolate) {
-  DisallowHeapAccess no_heap_access;
-
+    Handle<SharedFunctionInfo> shared_info, LocalIsolate* isolate) {
   // Delegate to the underlying implementation.
   DCHECK_EQ(state(), State::kReadyToFinalize);
   ScopedTimer t(&time_taken_to_finalize_);
@@ -537,7 +536,7 @@ void InstallCoverageInfo(Isolate* isolate, Handle<SharedFunctionInfo> shared,
   isolate->debug()->InstallCoverageInfo(shared, coverage_info);
 }
 
-void InstallCoverageInfo(OffThreadIsolate* isolate,
+void InstallCoverageInfo(LocalIsolate* isolate,
                          Handle<SharedFunctionInfo> shared,
                          Handle<CoverageInfo> coverage_info) {
   // We should only have coverage info when finalizing on the main thread.
@@ -655,7 +654,7 @@ CompilationJob::Status FinalizeSingleUnoptimizedCompilationJob(
         job->time_taken_to_finalize());
   }
   DCHECK_IMPLIES(status == CompilationJob::RETRY_ON_MAIN_THREAD,
-                 (std::is_same<LocalIsolate, OffThreadIsolate>::value));
+                 (std::is_same<LocalIsolate, LocalIsolate>::value));
   return status;
 }
 
@@ -1311,12 +1310,11 @@ RuntimeCallCounterId RuntimeCallCounterIdForCompileBackground(
 
 MaybeHandle<SharedFunctionInfo> CompileAndFinalizeOnBackgroundThread(
     ParseInfo* parse_info, AccountingAllocator* allocator,
-    Handle<Script> script, OffThreadIsolate* isolate,
+    Handle<Script> script, LocalIsolate* isolate,
     FinalizeUnoptimizedCompilationDataList*
         finalize_unoptimized_compilation_data_list,
     DeferredFinalizationJobDataList*
         jobs_to_retry_finalization_on_main_thread) {
-  DisallowHeapAccess no_heap_access;
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompileCodeBackground");
   RuntimeCallTimerScope runtimeTimer(
@@ -1376,6 +1374,20 @@ MaybeHandle<SharedFunctionInfo> CompileToplevel(
 
 }  // namespace
 
+FinalizeUnoptimizedCompilationData::FinalizeUnoptimizedCompilationData(
+    LocalIsolate* isolate, Handle<SharedFunctionInfo> function_handle,
+    base::TimeDelta time_taken_to_execute,
+    base::TimeDelta time_taken_to_finalize)
+    : time_taken_to_execute_(time_taken_to_execute),
+      time_taken_to_finalize_(time_taken_to_finalize),
+      function_handle_(isolate->heap()->NewPersistentHandle(function_handle)) {}
+
+DeferredFinalizationJobData::DeferredFinalizationJobData(
+    LocalIsolate* isolate, Handle<SharedFunctionInfo> function_handle,
+    std::unique_ptr<UnoptimizedCompilationJob> job)
+    : function_handle_(isolate->heap()->NewPersistentHandle(function_handle)),
+      job_(std::move(job)) {}
+
 BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* streamed_data,
                                              Isolate* isolate)
     : flags_(UnoptimizedCompileFlags::ForToplevelCompile(
@@ -1408,7 +1420,7 @@ BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* streamed_data,
       FLAG_finalize_streaming_on_background && !flags_.block_coverage_enabled();
   if (finalize_on_background_thread()) {
     off_thread_isolate_ =
-        std::make_unique<OffThreadIsolate>(isolate, info_->zone());
+        std::make_unique<LocalIsolate>(isolate, info_->zone());
   }
 }
 
@@ -1488,10 +1500,6 @@ class OffThreadParseInfoScope {
 }  // namespace
 
 void BackgroundCompileTask::Run() {
-  DisallowHeapAllocation no_allocation;
-  DisallowHandleAllocation no_handles;
-  DisallowHeapAccess no_heap_access;
-
   TimedHistogramScope timer(timer_);
   base::Optional<OffThreadParseInfoScope> off_thread_scope(
       base::in_place, info_.get(), worker_thread_runtime_call_stats_,
@@ -1525,10 +1533,10 @@ void BackgroundCompileTask::Run() {
   } else {
     DCHECK(info_->flags().is_toplevel());
 
-    OffThreadIsolate* isolate = off_thread_isolate();
+    LocalIsolate* isolate = off_thread_isolate();
     isolate->PinToCurrentThread();
 
-    OffThreadHandleScope handle_scope(isolate);
+    LocalHandleScope handle_scope(isolate);
 
     info_->ast_value_factory()->Internalize(isolate);
 
@@ -1551,14 +1559,9 @@ void BackgroundCompileTask::Run() {
       PreparePendingException(isolate, info_.get());
     }
 
-    outer_function_sfi_ = isolate->TransferHandle(maybe_result);
-    script_ = isolate->TransferHandle(script);
-
-    {
-      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
-                   "V8.FinalizeCodeBackground.Finish");
-      isolate->FinishOffThread();
-    }
+    outer_function_sfi_ =
+        isolate->heap()->NewPersistentMaybeHandle(maybe_result);
+    script_ = isolate->heap()->NewPersistentHandle(script);
 
     {
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
@@ -2773,8 +2776,6 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                    "V8.OffThreadFinalization.Publish");
 
-      task->off_thread_isolate()->Publish(isolate);
-
       script = task->script();
 
       // We might not have been able to finalize all jobs on the background
@@ -2784,11 +2785,20 @@ Compiler::GetSharedFunctionInfoForStreamedScript(
               task->jobs_to_retry_finalization_on_main_thread(),
               task->compile_state()->pending_error_handler(),
               task->finalize_unoptimized_compilation_data())) {
-        maybe_result = task->outer_function_sfi();
+        Handle<SharedFunctionInfo> result;
+        if (task->outer_function_sfi().ToHandle(&result)) {
+          maybe_result = handle(*result, isolate);
+        }
       }
 
       script->set_source(*source);
       script->set_origin_options(origin_options);
+
+      // The one post-hoc fix-up: Add the script to the script list.
+      Handle<WeakArrayList> scripts = isolate->factory()->script_list();
+      scripts = WeakArrayList::Append(isolate, scripts,
+                                      MaybeObjectHandle::Weak(script));
+      isolate->heap()->SetRootScriptList(*scripts);
     } else {
       ParseInfo* parse_info = task->info();
       DCHECK(parse_info->flags().is_toplevel());
@@ -2903,6 +2913,8 @@ template Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
     FunctionLiteral* literal, Handle<Script> script, Isolate* isolate);
 template Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
     FunctionLiteral* literal, Handle<Script> script, OffThreadIsolate* isolate);
+template Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
+    FunctionLiteral* literal, Handle<Script> script, LocalIsolate* isolate);
 
 // static
 MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,

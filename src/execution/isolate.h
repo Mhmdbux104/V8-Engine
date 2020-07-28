@@ -622,6 +622,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // Mutex for accessing the string table.
   base::Mutex* string_table_mutex() { return &string_table_mutex_; }
+  FullObjectSlot string_table_slot() {
+    return roots_table().slot(RootIndex::kStringTable);
+  }
 
   Address get_address_from_id(IsolateAddressId id);
 

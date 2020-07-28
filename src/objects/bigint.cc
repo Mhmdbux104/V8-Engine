@@ -418,10 +418,12 @@ template <typename LocalIsolate>
 Handle<BigInt> BigInt::Zero(LocalIsolate* isolate, AllocationType allocation) {
   return MutableBigInt::Zero(isolate, allocation);
 }
-template Handle<BigInt> BigInt::Zero<Isolate>(Isolate* isolate,
-                                              AllocationType allocation);
-template Handle<BigInt> BigInt::Zero<OffThreadIsolate>(
-    OffThreadIsolate* isolate, AllocationType allocation);
+template Handle<BigInt> BigInt::Zero(Isolate* isolate,
+                                     AllocationType allocation);
+template Handle<BigInt> BigInt::Zero(OffThreadIsolate* isolate,
+                                     AllocationType allocation);
+template Handle<BigInt> BigInt::Zero(LocalIsolate* isolate,
+                                     AllocationType allocation);
 
 Handle<BigInt> BigInt::UnaryMinus(Isolate* isolate, Handle<BigInt> x) {
   // Special case: There is no -0n.
@@ -1952,13 +1954,15 @@ MaybeHandle<FreshlyAllocatedBigInt> BigInt::AllocateFor(
     return MaybeHandle<FreshlyAllocatedBigInt>();
   }
 }
-template MaybeHandle<FreshlyAllocatedBigInt> BigInt::AllocateFor<Isolate>(
+template MaybeHandle<FreshlyAllocatedBigInt> BigInt::AllocateFor(
     Isolate* isolate, int radix, int charcount, ShouldThrow should_throw,
     AllocationType allocation);
-template MaybeHandle<FreshlyAllocatedBigInt>
-BigInt::AllocateFor<OffThreadIsolate>(OffThreadIsolate* isolate, int radix,
-                                      int charcount, ShouldThrow should_throw,
-                                      AllocationType allocation);
+template MaybeHandle<FreshlyAllocatedBigInt> BigInt::AllocateFor(
+    OffThreadIsolate* isolate, int radix, int charcount,
+    ShouldThrow should_throw, AllocationType allocation);
+template MaybeHandle<FreshlyAllocatedBigInt> BigInt::AllocateFor(
+    LocalIsolate* isolate, int radix, int charcount, ShouldThrow should_throw,
+    AllocationType allocation);
 
 template <typename LocalIsolate>
 Handle<BigInt> BigInt::Finalize(Handle<FreshlyAllocatedBigInt> x, bool sign) {
@@ -1970,6 +1974,8 @@ Handle<BigInt> BigInt::Finalize(Handle<FreshlyAllocatedBigInt> x, bool sign) {
 template Handle<BigInt> BigInt::Finalize<Isolate>(
     Handle<FreshlyAllocatedBigInt>, bool);
 template Handle<BigInt> BigInt::Finalize<OffThreadIsolate>(
+    Handle<FreshlyAllocatedBigInt>, bool);
+template Handle<BigInt> BigInt::Finalize<LocalIsolate>(
     Handle<FreshlyAllocatedBigInt>, bool);
 
 // The serialization format MUST NOT CHANGE without updating the format

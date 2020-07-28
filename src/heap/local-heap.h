@@ -41,6 +41,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
   inline Handle<T> NewPersistentHandle(T object);
   template <typename T>
   inline Handle<T> NewPersistentHandle(Handle<T> object);
+  template <typename T>
+  inline MaybeHandle<T> NewPersistentMaybeHandle(MaybeHandle<T> object);
   std::unique_ptr<PersistentHandles> DetachPersistentHandles();
 #ifdef DEBUG
   bool ContainsPersistentHandle(Address* location);

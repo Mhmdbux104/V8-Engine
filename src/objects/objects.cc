@@ -38,6 +38,7 @@
 #include "src/execution/protectors-inl.h"
 #include "src/heap/factory-inl.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/local-factory-inl.h"
 #include "src/heap/off-thread-factory-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/ic/ic.h"
@@ -72,6 +73,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-details.h"
 #include "src/roots/roots.h"
+#include "src/snapshot/deserializer.h"
 #include "src/utils/identity-map.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-break-iterator.h"
@@ -4306,6 +4308,9 @@ template Handle<DescriptorArray> DescriptorArray::Allocate(
 template Handle<DescriptorArray> DescriptorArray::Allocate(
     OffThreadIsolate* isolate, int nof_descriptors, int slack,
     AllocationType allocation);
+template Handle<DescriptorArray> DescriptorArray::Allocate(
+    LocalIsolate* isolate, int nof_descriptors, int slack,
+    AllocationType allocation);
 
 void DescriptorArray::Initialize(EnumCache enum_cache,
                                  HeapObject undefined_value,
@@ -4761,6 +4766,8 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void Script::InitLineEnds(
     Isolate* isolate, Handle<Script> script);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void Script::InitLineEnds(
     OffThreadIsolate* isolate, Handle<Script> script);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void Script::InitLineEnds(
+    LocalIsolate* isolate, Handle<Script> script);
 
 bool Script::GetPositionInfo(Handle<Script> script, int position,
                              PositionInfo* info, OffsetFlag offset_flag) {
@@ -4946,6 +4953,8 @@ template MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
     Isolate* isolate, int function_literal_id);
 template MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
     OffThreadIsolate* isolate, int function_literal_id);
+template MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
+    LocalIsolate* isolate, int function_literal_id);
 
 Script::Iterator::Iterator(Isolate* isolate)
     : iterator_(isolate->heap()->script_list()) {}
@@ -5617,7 +5626,7 @@ class InternalizedStringKey final : public StringTableKey {
 
   bool IsMatch(String string) override { return string_->SlowEquals(string); }
 
-  Handle<String> AsHandle(Isolate* isolate) override {
+  Handle<String> AsHandle(Isolate* isolate) {
     // Internalize the string if possible.
     MaybeHandle<Map> maybe_map =
         isolate->factory()->InternalizedStringMapForString(string_);
@@ -5981,8 +5990,9 @@ Handle<String> StringTable::LookupString(Isolate* isolate,
 }
 
 // static
-template <typename StringTableKey>
-Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
+template <typename StringTableKey, typename LocalIsolate>
+Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                      StringTableKey* key) {
   // String table lookups are allowed to be concurrent, assuming that:
   //
   //   - The Heap access is allowed to be concurrent (using LocalHeap or
@@ -6018,10 +6028,10 @@ Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
   // writes are rarer than reads.
 
   ReadOnlyRoots roots(isolate);
+  const Isolate* ptr_cmp_isolate = GetIsolateForPtrCompr(isolate);
   // Take the explicit slot to the string table, so that we can read/write it
   // with acquire/release semantics.
-  FullObjectSlot string_table_slot =
-      isolate->roots_table().slot(RootIndex::kStringTable);
+  FullObjectSlot string_table_slot = isolate->string_table_slot();
 
   Handle<String> new_string;
   while (true) {
@@ -6083,7 +6093,7 @@ Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
       base::MutexGuard table_write_guard(isolate->string_table_mutex());
 
       // Reload the table, now as a Handle, in case someone else changed it.
-      Handle<StringTable> reloaded_table = isolate->factory()->string_table();
+      Handle<StringTable> reloaded_table(string_table_slot.location());
 
       // Someone else updated the table slot, they probably resized so we should
       // invalidate our new table if there is one.
@@ -6101,7 +6111,7 @@ Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
                                           table->NumberOfElements() + 1)) {
             continue;
           }
-          table->Rehash(isolate, *new_table);
+          table->Rehash(ptr_cmp_isolate, *new_table);
           string_table_slot.Release_Store(*new_table);
           table = new_table;
         }
@@ -6114,8 +6124,8 @@ Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
         continue;
       }
 
-      InternalIndex entry =
-          table->FindEntryOrInsertionEntry(isolate, roots, key, key->hash());
+      InternalIndex entry = table->FindEntryOrInsertionEntry(
+          ptr_cmp_isolate, roots, key, key->hash());
 
       // Check one last time if the key is present in the table, in case it was
       // added after the check
@@ -6141,7 +6151,17 @@ template Handle<String> StringTable::LookupKey(Isolate* isolate,
 template Handle<String> StringTable::LookupKey(Isolate* isolate,
                                                SeqTwoByteSubStringKey* key);
 
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               OneByteStringKey* key);
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               TwoByteStringKey* key);
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               SeqOneByteSubStringKey* key);
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               SeqTwoByteSubStringKey* key);
+
 // static
+template <typename StringTableKey>
 Handle<String> StringTable::AddKeyNoResize(Isolate* isolate,
                                            Handle<StringTable> table,
                                            StringTableKey* key) {
@@ -6161,6 +6181,9 @@ Handle<String> StringTable::AddKeyNoResize(Isolate* isolate,
 
   return Handle<String>::cast(string);
 }
+
+template Handle<String> StringTable::AddKeyNoResize(
+    Isolate* isolate, Handle<StringTable> table, StringTableInsertionKey* key);
 
 int StringTable::ComputeCapacityWithCautiousShrink(int current_capacity,
                                                    int at_least_room_for) {
@@ -7559,13 +7582,19 @@ Address Smi::LexicographicCompare(Isolate* isolate, Smi x, Smi y) {
   template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) Handle<DERIVED>        \
   HashTable<DERIVED, SHAPE>::New(OffThreadIsolate*, int, AllocationType,    \
                                  MinimumCapacity);                          \
+  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) Handle<DERIVED>        \
+  HashTable<DERIVED, SHAPE>::New(LocalIsolate*, int, AllocationType,        \
+                                 MinimumCapacity);                          \
                                                                             \
   template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) Handle<DERIVED>        \
   HashTable<DERIVED, SHAPE>::EnsureCapacity(Isolate*, Handle<DERIVED>, int, \
                                             AllocationType);                \
   template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) Handle<DERIVED>        \
   HashTable<DERIVED, SHAPE>::EnsureCapacity(                                \
-      OffThreadIsolate*, Handle<DERIVED>, int, AllocationType);
+      OffThreadIsolate*, Handle<DERIVED>, int, AllocationType);             \
+  template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) Handle<DERIVED>        \
+  HashTable<DERIVED, SHAPE>::EnsureCapacity(LocalIsolate*, Handle<DERIVED>, \
+                                            int, AllocationType);
 
 #define EXTERN_DEFINE_OBJECT_BASE_HASH_TABLE(DERIVED, SHAPE) \
   EXTERN_DEFINE_HASH_TABLE(DERIVED, SHAPE)                   \
@@ -7582,6 +7611,9 @@ Address Smi::LexicographicCompare(Isolate* isolate, Smi x, Smi y) {
       InternalIndex*);                                                         \
   template V8_EXPORT_PRIVATE Handle<DERIVED> Dictionary<DERIVED, SHAPE>::Add(  \
       OffThreadIsolate* isolate, Handle<DERIVED>, Key, Handle<Object>,         \
+      PropertyDetails, InternalIndex*);                                        \
+  template V8_EXPORT_PRIVATE Handle<DERIVED> Dictionary<DERIVED, SHAPE>::Add(  \
+      LocalIsolate* isolate, Handle<DERIVED>, Key, Handle<Object>,             \
       PropertyDetails, InternalIndex*);
 
 #define EXTERN_DEFINE_BASE_NAME_DICTIONARY(DERIVED, SHAPE)                     \
@@ -7595,6 +7627,9 @@ Address Smi::LexicographicCompare(Isolate* isolate, Smi x, Smi y) {
   template V8_EXPORT_PRIVATE Handle<DERIVED>                                   \
   BaseNameDictionary<DERIVED, SHAPE>::New(OffThreadIsolate*, int,              \
                                           AllocationType, MinimumCapacity);    \
+  template V8_EXPORT_PRIVATE Handle<DERIVED>                                   \
+  BaseNameDictionary<DERIVED, SHAPE>::New(LocalIsolate*, int, AllocationType,  \
+                                          MinimumCapacity);                    \
                                                                                \
   template Handle<DERIVED>                                                     \
   BaseNameDictionary<DERIVED, SHAPE>::AddNoUpdateNextEnumerationIndex(         \
@@ -7603,6 +7638,10 @@ Address Smi::LexicographicCompare(Isolate* isolate, Smi x, Smi y) {
   template Handle<DERIVED>                                                     \
   BaseNameDictionary<DERIVED, SHAPE>::AddNoUpdateNextEnumerationIndex(         \
       OffThreadIsolate* isolate, Handle<DERIVED>, Key, Handle<Object>,         \
+      PropertyDetails, InternalIndex*);                                        \
+  template Handle<DERIVED>                                                     \
+  BaseNameDictionary<DERIVED, SHAPE>::AddNoUpdateNextEnumerationIndex(         \
+      LocalIsolate* isolate, Handle<DERIVED>, Key, Handle<Object>,             \
       PropertyDetails, InternalIndex*);
 
 EXTERN_DEFINE_HASH_TABLE(StringTable, StringTableShape)

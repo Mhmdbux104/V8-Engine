@@ -63,11 +63,6 @@ uint32_t StringTableShape::Hash(ReadOnlyRoots roots, Key key) {
   return key->hash();
 }
 
-Handle<Object> StringTableShape::AsHandle(Isolate* isolate,
-                                          StringTableKey* key) {
-  return key->AsHandle(isolate);
-}
-
 uint32_t StringTableShape::HashForObject(ReadOnlyRoots roots, Object object) {
   return String::cast(object).Hash();
 }

@@ -13,6 +13,7 @@
 #include "src/ast/scopes.h"
 #include "src/base/functional.h"
 #include "src/execution/isolate.h"
+#include "src/heap/local-factory-inl.h"
 #include "src/heap/off-thread-factory-inl.h"
 #include "src/objects/objects-inl.h"
 
@@ -182,6 +183,9 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     MaybeHandle<Object> ConstantArrayBuilder::At(
         size_t index, OffThreadIsolate* isolate) const;
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    MaybeHandle<Object> ConstantArrayBuilder::At(size_t index,
+                                                 LocalIsolate* isolate) const;
 
 template <typename LocalIsolate>
 Handle<FixedArray> ConstantArrayBuilder::ToFixedArray(LocalIsolate* isolate) {
@@ -219,6 +223,9 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     Handle<FixedArray> ConstantArrayBuilder::ToFixedArray(
         OffThreadIsolate* isolate);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    Handle<FixedArray> ConstantArrayBuilder::ToFixedArray(
+        LocalIsolate* isolate);
 
 size_t ConstantArrayBuilder::Insert(Smi smi) {
   auto entry = smi_map_.find(smi);
@@ -411,6 +418,8 @@ template Handle<Object> ConstantArrayBuilder::Entry::ToHandle(
     Isolate* isolate) const;
 template Handle<Object> ConstantArrayBuilder::Entry::ToHandle(
     OffThreadIsolate* isolate) const;
+template Handle<Object> ConstantArrayBuilder::Entry::ToHandle(
+    LocalIsolate* isolate) const;
 
 }  // namespace interpreter
 }  // namespace internal

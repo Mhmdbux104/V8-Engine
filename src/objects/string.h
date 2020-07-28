@@ -211,6 +211,9 @@ class String : public TorqueGeneratedString<String, Name> {
   static inline Handle<String> Flatten(
       OffThreadIsolate* isolate, Handle<String> string,
       AllocationType allocation = AllocationType::kYoung);
+  static inline Handle<String> Flatten(
+      LocalIsolate* isolate, Handle<String> string,
+      AllocationType allocation = AllocationType::kYoung);
 
   // Tries to return the content of a flat string as a structure holding either
   // a flat vector of char or of uc16.

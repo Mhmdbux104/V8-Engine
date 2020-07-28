@@ -607,6 +607,7 @@ class SharedFunctionInfo : public HeapObject {
   DECL_PRINTER(SharedFunctionInfo)
   DECL_VERIFIER(SharedFunctionInfo)
   void SharedFunctionInfoVerify(OffThreadIsolate* isolate);
+  void SharedFunctionInfoVerify(LocalIsolate* isolate);
 #ifdef OBJECT_PRINT
   void PrintSourceCode(std::ostream& os);
 #endif
