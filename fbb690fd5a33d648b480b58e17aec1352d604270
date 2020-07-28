@@ -33,6 +33,98 @@
       "revId": "fbb690fd5a33d648b480b58e17aec1352d604270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de044dde_3bde7d91",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3232,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-28T07:43:30Z",
+      "side": 1,
+      "message": "Nit: I think both these instructions are to convert from smi to int64. Maybe you can move them together and remove the \"Sign extension\" comment.",
+      "range": {
+        "startLine": 3228,
+        "startChar": 1,
+        "endLine": 3232,
+        "endChar": 51
+      },
+      "revId": "fbb690fd5a33d648b480b58e17aec1352d604270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ffa03ad_27c8d908",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3249,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-28T07:43:30Z",
+      "side": 1,
+      "message": "Further above you already reused the isolate_root for another value. I think you should clear the value of isolate_root above, and reassign a new register here.",
+      "range": {
+        "startLine": 3249,
+        "startChar": 10,
+        "endLine": 3249,
+        "endChar": 22
+      },
+      "revId": "fbb690fd5a33d648b480b58e17aec1352d604270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2e40e83_41aab6b0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-28T07:43:30Z",
+      "side": 1,
+      "message": "Same as for isolate_root: the register has been used for different purposes in the meantime, so it\u0027s better to clear it above and re-assign it here again.",
+      "range": {
+        "startLine": 3251,
+        "startChar": 6,
+        "endLine": 3251,
+        "endChar": 30
+      },
+      "revId": "fbb690fd5a33d648b480b58e17aec1352d604270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad020691_6287d42e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3255,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-07-28T07:43:30Z",
+      "side": 1,
+      "message": "Why do you have to load isolate_root here again? Isn\u0027t is already loaded in 3249? I think you can just reuse the value loaded above.",
+      "range": {
+        "startLine": 3255,
+        "startChar": 2,
+        "endLine": 3255,
+        "endChar": 15
+      },
+      "revId": "fbb690fd5a33d648b480b58e17aec1352d604270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
