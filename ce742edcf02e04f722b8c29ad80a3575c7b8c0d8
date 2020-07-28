@@ -33,6 +33,24 @@
       "revId": "ce742edcf02e04f722b8c29ad80a3575c7b8c0d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4143ba5b_3586a186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-28T05:19:07Z",
+      "side": 1,
+      "message": "Interesting, clemens fyi.",
+      "parentUuid": "3bcc07aa_f6b4abc2",
+      "revId": "ce742edcf02e04f722b8c29ad80a3575c7b8c0d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
