@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "06b8451b_8b4142d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-28T09:22:54Z",
+      "side": 1,
+      "message": "super nit: [compiler][x64]",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "5d5a077805ec01eb81060fcfeaad46b987cfcf6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44b0ae92_e88fab8e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -13,6 +36,23 @@
       "writtenOn": "2020-07-28T08:25:19Z",
       "side": 1,
       "message": "PTAL. I don\u0027t really understand the representations in the presence of pointer compression.",
+      "revId": "5d5a077805ec01eb81060fcfeaad46b987cfcf6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c05c3e5_3ca49e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-28T09:22:54Z",
+      "side": 1,
+      "message": "LGTM, thanks for catching it!\n\n\u003e I don\u0027t really understand the representations in the presence of pointer compression.\n\nBetween Tagged and Compressed the difference is that Tagged has been decompressed (i.e added the root in the top bits) while compressed has not (and has undefined values in the top bits). We skip decompression iff we are sure that the top bits are going to be ignored always. Then, the lower bits of those are always the same and that\u0027s why we can safely to a cmpl without decompressing.\n\nAs a note, all known Smis are compressed (i.e TaggedSigned \u003d\u003d\u003d CompressedSigned) since we always ignore the top bits on a Smi. That\u0027s why there is no \u0027CompressedSigned\u0027 representation.",
       "revId": "5d5a077805ec01eb81060fcfeaad46b987cfcf6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
