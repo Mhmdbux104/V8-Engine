@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bccae9e_574ff070",
+        "filename": "src/codegen/tick-counter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-28T14:19:44Z",
+      "side": 1,
+      "message": "Looks like this might be performance critical. I think LocalHeap::Safepoint() and LocalHeap::IsSafepointRequested() should be defined in the header to enable inlining. Perhaps also this function, btw.",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "cc982bc1274fd59db1ee3c189fc6345744afbe1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cce357c_fe2771aa",
+        "filename": "src/codegen/tick-counter.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-07-28T14:19:44Z",
+      "side": 1,
+      "message": "The description doesn\u0027t quite fit anymore, since the main use is now to mark Safepoint locations.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "cc982bc1274fd59db1ee3c189fc6345744afbe1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
