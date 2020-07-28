@@ -22,6 +22,30 @@
       "revId": "2093dba948a3c6f9d7acc1fa6c51c61065bd8c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d464fe8_3c08ec90",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-28T15:17:54Z",
+      "side": 0,
+      "message": "No, Safepoint() is already the slow path and quite rare. I don\u0027t think it\u0027s necessary to inline it.",
+      "parentUuid": "bb8e4bc8_2776c5d4",
+      "range": {
+        "startLine": 114,
+        "startChar": 16,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "2093dba948a3c6f9d7acc1fa6c51c61065bd8c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
