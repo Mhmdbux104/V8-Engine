@@ -153,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "4c6ac019_3acf9a27",
+        "filename": "src/codegen/tick-counter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-28T09:55:48Z",
+      "side": 1,
+      "message": "Fine with me.",
+      "parentUuid": "9e3553af_741a6773",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09f036c1_b9bcab6b",
         "filename": "src/codegen/tick-counter.cc",
         "patchSetId": 7
@@ -223,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "7670bde5_208b70f6",
+        "filename": "src/codegen/tick-counter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-28T09:55:48Z",
+      "side": 1,
+      "message": "I think that\u0027s a good principle to follow.",
+      "parentUuid": "a7235729_12f3d389",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb79bf02_11145f49",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 7
@@ -252,6 +288,24 @@
       "side": 1,
       "message": "tick_counter() returns a TickCounter\u0026, i.e it\u0027s not a pointer.\nAre we okay with breaking the abstraction and turning that into a pointer?",
       "parentUuid": "cb79bf02_11145f49",
+      "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04dd4312_65f5c9d4",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-28T09:55:48Z",
+      "side": 1,
+      "message": "I don\u0027t perceive this as breaking the abstraction. You can also store it as TickCounter\u0026, that makes the lifetime assumption clearer, though I\u0027m not sure what the style guide says about it. I believe I have done it in the past.",
+      "parentUuid": "ece876a3_2e8da335",
       "revId": "585641d901e74c5c9faa0ee228d28f1ed8897125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
