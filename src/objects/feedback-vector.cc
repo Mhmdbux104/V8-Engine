@@ -151,6 +151,8 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
       return "LoadGlobalInsideTypeof";
     case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
       return "LoadGlobalNotInsideTypeof";
+    case FeedbackSlotKind::kLoadSuperProperty:
+      return "LoadSuperProperty";
     case FeedbackSlotKind::kLoadKeyed:
       return "LoadKeyed";
     case FeedbackSlotKind::kHasKeyed:
@@ -291,6 +293,7 @@ Handle<FeedbackVector> FeedbackVector::New(
         break;
       case FeedbackSlotKind::kCloneObject:
       case FeedbackSlotKind::kLoadProperty:
+      case FeedbackSlotKind::kLoadSuperProperty:
       case FeedbackSlotKind::kLoadKeyed:
       case FeedbackSlotKind::kHasKeyed:
       case FeedbackSlotKind::kStoreNamedSloppy:
@@ -531,6 +534,7 @@ bool FeedbackNexus::Clear() {
     case FeedbackSlotKind::kStoreInArrayLiteral:
     case FeedbackSlotKind::kStoreOwnNamed:
     case FeedbackSlotKind::kLoadProperty:
+    case FeedbackSlotKind::kLoadSuperProperty:
     case FeedbackSlotKind::kLoadKeyed:
     case FeedbackSlotKind::kHasKeyed:
     case FeedbackSlotKind::kStoreGlobalSloppy:
@@ -626,6 +630,7 @@ InlineCacheState FeedbackNexus::ic_state() const {
     case FeedbackSlotKind::kStoreInArrayLiteral:
     case FeedbackSlotKind::kStoreOwnNamed:
     case FeedbackSlotKind::kLoadProperty:
+    case FeedbackSlotKind::kLoadSuperProperty:
     case FeedbackSlotKind::kLoadKeyed:
     case FeedbackSlotKind::kHasKeyed: {
       if (feedback == MaybeObject::FromObject(
