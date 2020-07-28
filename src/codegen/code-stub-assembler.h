@@ -2126,43 +2126,111 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // * If |source_elements_kind| is given, the function will try to use the
   // runtime elements kind of source to make copy faster. More specifically, it
   // can skip write barriers.
+  template <typename TIndex>
   TNode<FixedArrayBase> ExtractFixedArray(
-      TNode<FixedArrayBase> source, Node* first, Node* count = nullptr,
-      Node* capacity = nullptr,
-      ExtractFixedArrayFlags extract_flags =
-          ExtractFixedArrayFlag::kAllFixedArrays,
-      ParameterMode parameter_mode = INTPTR_PARAMETERS,
-      TVariable<BoolT>* var_holes_converted = nullptr,
-      base::Optional<TNode<Int32T>> source_elements_kind = base::nullopt);
-
-  TNode<FixedArrayBase> ExtractFixedArray(
-      TNode<FixedArrayBase> source, TNode<Smi> first, TNode<Smi> count,
-      base::Optional<TNode<Smi>> capacity,
+      TNode<FixedArrayBase> source, base::Optional<TNode<TIndex>> first,
+      base::Optional<TNode<TIndex>> count = base::nullopt,
+      base::Optional<TNode<TIndex>> capacity = base::nullopt,
       ExtractFixedArrayFlags extract_flags =
           ExtractFixedArrayFlag::kAllFixedArrays,
       TVariable<BoolT>* var_holes_converted = nullptr,
       base::Optional<TNode<Int32T>> source_elements_kind = base::nullopt) {
-    // TODO(solanes): just use capacity when ExtractFixedArray is fully
-    // converted.
-    Node* capacity_node = capacity ? static_cast<Node*>(*capacity) : nullptr;
-    return ExtractFixedArray(source, first, count, capacity_node, extract_flags,
-                             SMI_PARAMETERS, var_holes_converted,
-                             source_elements_kind);
-  }
+    static_assert(std::is_same<TIndex, Smi>::value ||
+                      std::is_same<TIndex, IntPtrT>::value,
+                  "Only Smi or IntPtrT first, count, and capacity are allowed");
+    DCHECK(extract_flags & ExtractFixedArrayFlag::kFixedArrays ||
+           extract_flags & ExtractFixedArrayFlag::kFixedDoubleArrays);
+    // If we want to replace holes, ExtractFixedArrayFlag::kDontCopyCOW should
+    // not be used, because that disables the iteration which detects holes.
+    DCHECK_IMPLIES(var_holes_converted != nullptr,
+                   !(extract_flags & ExtractFixedArrayFlag::kDontCopyCOW));
+    HoleConversionMode convert_holes =
+        var_holes_converted != nullptr ? HoleConversionMode::kConvertToUndefined
+                                       : HoleConversionMode::kDontConvert;
+    TVARIABLE(FixedArrayBase, var_result);
+    const AllocationFlags allocation_flags =
+        (extract_flags & ExtractFixedArrayFlag::kNewSpaceAllocationOnly)
+            ? CodeStubAssembler::kNone
+            : CodeStubAssembler::kAllowLargeObjectAllocation;
+    if (!first) {
+      first = IntPtrOrSmiConstant<TIndex>(0);
+    }
+    if (!count) {
+      count = IntPtrOrSmiSub(
+          TaggedToParameter<TIndex>(LoadFixedArrayBaseLength(source)), *first);
 
-  TNode<FixedArrayBase> ExtractFixedArray(
-      TNode<FixedArrayBase> source, TNode<IntPtrT> first, TNode<IntPtrT> count,
-      base::Optional<TNode<IntPtrT>> capacity,
-      ExtractFixedArrayFlags extract_flags =
-          ExtractFixedArrayFlag::kAllFixedArrays,
-      TVariable<BoolT>* var_holes_converted = nullptr,
-      base::Optional<TNode<Int32T>> source_elements_kind = base::nullopt) {
-    // TODO(solanes): just use capacity when ExtractFixedArray is fully
-    // converted.
-    Node* capacity_node = capacity ? static_cast<Node*>(*capacity) : nullptr;
-    return ExtractFixedArray(source, first, count, capacity_node, extract_flags,
-                             INTPTR_PARAMETERS, var_holes_converted,
-                             source_elements_kind);
+      CSA_ASSERT(this, IntPtrOrSmiLessThanOrEqual(
+                           IntPtrOrSmiConstant<TIndex>(0), *count));
+    }
+    if (!capacity) {
+      capacity = *count;
+    } else {
+      CSA_ASSERT(this, Word32BinaryNot(IntPtrOrSmiGreaterThan(
+                           IntPtrOrSmiAdd(*first, *count), *capacity)));
+    }
+
+    Label if_fixed_double_array(this), empty(this), done(this, &var_result);
+    TNode<Map> source_map = LoadMap(source);
+    GotoIf(IntPtrOrSmiEqual(IntPtrOrSmiConstant<TIndex>(0), *capacity), &empty);
+
+    if (extract_flags & ExtractFixedArrayFlag::kFixedDoubleArrays) {
+      if (extract_flags & ExtractFixedArrayFlag::kFixedArrays) {
+        GotoIf(IsFixedDoubleArrayMap(source_map), &if_fixed_double_array);
+      } else {
+        CSA_ASSERT(this, IsFixedDoubleArrayMap(source_map));
+      }
+    }
+
+    ParameterMode parameter_mode =
+        std::is_same<TIndex, Smi>::value ? SMI_PARAMETERS : INTPTR_PARAMETERS;
+    if (extract_flags & ExtractFixedArrayFlag::kFixedArrays) {
+      // Here we can only get |source| as FixedArray, never FixedDoubleArray.
+      // PACKED_ELEMENTS is used to signify that the source is a FixedArray.
+      TNode<FixedArray> to_elements = ExtractToFixedArray(
+          source, *first, *count, *capacity, source_map, PACKED_ELEMENTS,
+          allocation_flags, extract_flags, parameter_mode, convert_holes,
+          var_holes_converted, source_elements_kind);
+      var_result = to_elements;
+      Goto(&done);
+    }
+
+    if (extract_flags & ExtractFixedArrayFlag::kFixedDoubleArrays) {
+      BIND(&if_fixed_double_array);
+      Comment("Copy FixedDoubleArray");
+
+      if (convert_holes == HoleConversionMode::kConvertToUndefined) {
+        TNode<FixedArrayBase> to_elements = ExtractFixedDoubleArrayFillingHoles(
+            source, *first, *count, *capacity, source_map, var_holes_converted,
+            allocation_flags, extract_flags, parameter_mode);
+        var_result = to_elements;
+      } else {
+        // We use PACKED_DOUBLE_ELEMENTS to signify that both the source and
+        // the target are FixedDoubleArray. That it is PACKED or HOLEY does not
+        // matter.
+        ElementsKind kind = PACKED_DOUBLE_ELEMENTS;
+        TNode<FixedArrayBase> to_elements = AllocateFixedArray(
+            kind, *capacity, parameter_mode, allocation_flags, source_map);
+        FillFixedArrayWithValue(kind, to_elements, *count, *capacity,
+                                RootIndex::kTheHoleValue, parameter_mode);
+        CopyElements(kind, to_elements, IntPtrConstant(0), source,
+                     ParameterToIntPtr(*first, parameter_mode),
+                     ParameterToIntPtr(*count, parameter_mode));
+        var_result = to_elements;
+      }
+
+      Goto(&done);
+    }
+
+    BIND(&empty);
+    {
+      Comment("Copy empty array");
+
+      var_result = EmptyFixedArrayConstant();
+      Goto(&done);
+    }
+
+    BIND(&done);
+    return var_result.value();
   }
 
   // Copy a portion of an existing FixedArray or FixedDoubleArray into a new
@@ -2244,11 +2312,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<FixedArrayBase> CloneFixedArray(
       TNode<FixedArrayBase> source,
       ExtractFixedArrayFlags flags =
-          ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW) {
-    ParameterMode mode = OptimalParameterMode();
-    return ExtractFixedArray(source, IntPtrOrSmiConstant(0, mode), nullptr,
-                             nullptr, flags, mode);
-  }
+          ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW);
 
   // Loads an element from |array| of |from_kind| elements by given |offset|
   // (NOTE: not index!), does a hole check if |if_hole| is provided and
