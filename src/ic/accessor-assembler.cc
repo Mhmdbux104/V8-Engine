@@ -3779,6 +3779,21 @@ void AccessorAssembler::GenerateLoadGlobalICTrampoline(TypeofMode typeof_mode) {
   TailCallStub(callable, context, name, slot, vector);
 }
 
+void AccessorAssembler::GenerateLoadWithReceiverIC() {
+  using Descriptor = LoadWithReceiverAndVectorDescriptor;
+
+  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TNode<Object> object = CAST(Parameter(Descriptor::kObject));
+  TNode<Object> name = CAST(Parameter(Descriptor::kName));
+  /*TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
+  TNode<HeapObject> vector = CAST(Parameter(Descriptor::kVector));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));*/
+  // Runtime super property load call
+  TailCallRuntime(Runtime::kLoadFromSuper, receiver, object, name);
+  // LoadICParameters p(context, receiver, name, slot, vector);
+  // KeyedLoadIC(&p, LoadAccessMode::kLoad);
+}
+
 void AccessorAssembler::GenerateKeyedLoadIC() {
   using Descriptor = LoadWithVectorDescriptor;
 
