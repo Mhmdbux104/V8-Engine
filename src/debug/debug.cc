@@ -1884,9 +1884,17 @@ void Debug::OnDebugBreak(Handle<FixedArray> break_points_hit) {
 
   std::vector<int> inspector_break_points_hit;
   int inspector_break_points_count = 0;
+
+  if (IsAutoStepping()) {
+    printf("Is auto stepping!\n");
+    PrepareStep(StepAction::StepNext);
+    return;
+  };
+
   // This array contains breakpoints installed using JS debug API.
   for (int i = 0; i < break_points_hit->length(); ++i) {
     BreakPoint break_point = BreakPoint::cast(break_points_hit->get(i));
+
     inspector_break_points_hit.push_back(break_point.id());
     ++inspector_break_points_count;
   }
@@ -1933,6 +1941,39 @@ bool Debug::IsBlackboxed(Handle<SharedFunctionInfo> shared) {
     debug_info->set_computed_debug_is_blackboxed(true);
   }
   return debug_info->debug_is_blackboxed();
+}
+
+bool Debug::IsAutoStepping() {
+  // TODO: check here, we changed it to return false from
+  // if (!debug_delegate_) return !shared->IsSubjectToDebugging();
+  if (!debug_delegate_) return false;
+  SuppressDebug while_processing(this);
+  HandleScope handle_scope(isolate_);
+  PostponeInterruptsScope no_interrupts(isolate_);
+  DisableBreak no_recursive_break(this);
+
+  StackTraceFrameIterator iterator(isolate_);
+  StandardFrame* frame = iterator.frame();
+  FrameSummary summary = FrameSummary::GetTop(frame);
+  Handle<Object> script_obj = summary.script();
+
+  if (!script_obj->IsScript()) return false;
+
+  Handle<Script> script = Handle<Script>::cast(script_obj);
+  summary.EnsureSourcePositionsAvailable();
+  int source_position = summary.SourcePosition();
+  int line =
+      Script::GetLineNumber(script, source_position) - script->line_offset();
+  int column = Script::GetColumnNumber(script, source_position) -
+               (line == 0 ? script->column_offset() : 0);
+
+  return debug_delegate_->IsAutoStepping(ToApiHandle<debug::Script>(script),
+                                         line, column);
+
+  // String16 scriptId = String16::fromInteger(script->id());
+
+  // is_blackboxed = debug_delegate_->IsFunctionBlackboxed(
+  //         ToApiHandle<debug::Script>(script), start, end);
 }
 
 bool Debug::AllFramesOnStackAreBlackboxed() {

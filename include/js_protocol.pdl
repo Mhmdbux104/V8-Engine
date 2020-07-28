@@ -79,6 +79,11 @@ domain Debugger
       # Column number in the script (0-based).
       optional integer columnNumber
 
+  experimental type LocationRange extends object
+    properties
+      Location start
+      Location end
+
   # Location in the source code.
   experimental type ScriptPosition extends object
     properties
@@ -478,6 +483,8 @@ domain Debugger
 
   # Steps over the statement.
   command stepOver
+    parameters
+      experimental array of LocationRange locationRanges
 
   # Fired when breakpoint is resolved to an actual script and location.
   event breakpointResolved

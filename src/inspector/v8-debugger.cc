@@ -434,6 +434,8 @@ void V8Debugger::handleProgramBreak(
     v8::debug::PrepareStep(m_isolate, v8::debug::StepOut);
     return;
   }
+  printf("v8-debugger.cc: handling program break\n");
+  printf("v8-debugger.cc: breakpointIds size: %zu\n", breakpointIds.size());
   m_targetContextGroupId = 0;
   m_pauseOnNextCallRequested = false;
   m_pauseOnAsyncCall = false;
@@ -570,6 +572,31 @@ bool V8Debugger::IsFunctionBlackboxed(v8::Local<v8::debug::Script> script,
         allBlackboxed &= agent->isFunctionBlackboxed(scriptId, start, end);
       });
   return hasAgents && allBlackboxed;
+}
+
+bool V8Debugger::IsAutoStepping(v8::Local<v8::debug::Script> script, int line,
+                                int column) {
+  printf("v8-debugger.cc: IsAutoStepping().\n");
+  printf("v8-debugger.cc: script %d, line: %d, column %d\n", script->Id(), line,
+         column);
+  int contextId;
+  if (!script->ContextId().To(&contextId)) return false;
+  bool hasAgents = false;
+  bool allStepOver = true;
+  String16 scriptId = String16::fromInteger(script->Id());
+  m_inspector->forEachSession(
+      m_inspector->contextGroupId(contextId),
+      [&hasAgents, &allStepOver, &scriptId, line,
+       column](V8InspectorSessionImpl* session) {
+        V8DebuggerAgentImpl* agent = session->debuggerAgent();
+        if (!agent->enabled()) return;
+        hasAgents = true;
+        const bool oneAgent =
+            agent->isSameLocationAsBefore(scriptId, line, column);
+        printf("v8-debugger.cc: same location?: %d\n", oneAgent);
+        allStepOver &= oneAgent;
+      });
+  return hasAgents && allStepOver;
 }
 
 void V8Debugger::AsyncEventOccurred(v8::debug::DebugAsyncActionType type,

@@ -387,6 +387,7 @@ Response V8DebuggerAgentImpl::disable() {
   }
   m_blackboxedPositions.clear();
   m_blackboxPattern.reset();
+  m_autoSteppingLocationRanges.clear();
   resetBlackboxedStateCache();
   m_scripts.clear();
   m_cachedScriptIds.clear();
@@ -844,6 +845,26 @@ bool V8DebuggerAgentImpl::isFunctionBlackboxed(const String16& scriptId,
          std::distance(ranges.begin(), itStartRange) % 2;
 }
 
+bool V8DebuggerAgentImpl::isSameLocationAsBefore(const String16& scriptId,
+                                                 int line, int column) {
+  printf("v8-debugger-agent-impl.cc: In isSameLocationAsBefore()\n");
+  auto it = m_autoSteppingLocationRanges.find(scriptId);
+  if (it == m_autoSteppingLocationRanges.end()) return false;
+
+  const std::vector<std::pair<int, int>>& ranges = it->second;
+  auto itLowerBound =
+      std::lower_bound(ranges.begin(), ranges.end(),
+                       std::make_pair(line, column), positionComparator);
+  const bool shouldStepOver = std::distance(ranges.begin(), itLowerBound) % 2;
+  printf("Stepping over: %d\n", shouldStepOver);
+  if (!shouldStepOver) {
+    // We hit a different breakpoint, remove the current list
+    // of locations to skip.
+    m_autoSteppingLocationRanges.clear();
+  }
+  return shouldStepOver;
+}
+
 bool V8DebuggerAgentImpl::acceptsPause(bool isOOMBreak) const {
   return enabled() && (isOOMBreak || !m_skipAllPauses);
 }
@@ -1078,8 +1099,53 @@ Response V8DebuggerAgentImpl::resume(Maybe<bool> terminateOnResume) {
   return Response::Success();
 }
 
-Response V8DebuggerAgentImpl::stepOver() {
+bool isValidLocation(protocol::Debugger::Location& location) {
+  return location.getLineNumber() >= 0 && location.getColumnNumber(0) >= 0;
+}
+
+Response V8DebuggerAgentImpl::stepOver(
+    std::unique_ptr<protocol::Array<protocol::Debugger::LocationRange>>
+        in_locationRanges) {
   if (!isPaused()) return Response::ServerError(kDebuggerNotPaused);
+  printf("Adding ranges to skip\n");
+  for (std::unique_ptr<protocol::Debugger::LocationRange>& location :
+       *in_locationRanges) {
+    protocol::Debugger::Location* start = location->getStart();
+    protocol::Debugger::Location* end = location->getEnd();
+    String16 scriptId = start->getScriptId();
+    printf("Start %d, %d, End %d, %d\n", start->getLineNumber(),
+           start->getColumnNumber(0), end->getLineNumber(),
+           end->getColumnNumber(0));
+    auto it = m_scripts.find(scriptId);
+    if (it == m_scripts.end())
+      return Response::ServerError("No script with passed id.");
+    if (start->getScriptId() != end->getScriptId())
+      return Response::ServerError(
+          "start and end location need to have the same scriptId.");
+    if (!isValidLocation(*start))
+      return Response::ServerError(
+          "start.lineNumber and start.columnNumber must be greater than 0.");
+    if (!isValidLocation(*end))
+      return Response::ServerError(
+          "end.lineNumber and end.columnNumber must be greater than 0.");
+
+    if (start->getLineNumber() > end->getLineNumber() ||
+        (start->getLineNumber() == end->getLineNumber() &&
+         start->getColumnNumber(0) >= end->getColumnNumber(0)))
+      return Response::ServerError("start and end must define a valid range.");
+
+    if (m_autoSteppingLocationRanges.find(scriptId) ==
+        m_autoSteppingLocationRanges.end()) {
+      m_autoSteppingLocationRanges[scriptId] =
+          std::vector<std::pair<int, int>>();
+    }
+    m_autoSteppingLocationRanges[scriptId].push_back(
+        std::make_pair(start->getLineNumber(), start->getColumnNumber(0)));
+    m_autoSteppingLocationRanges[scriptId].push_back(
+        std::make_pair(end->getLineNumber(), end->getColumnNumber(0)));
+  }
+  // TODO: check that locations are sorted
+
   m_session->releaseObjectGroup(kBacktraceObjectGroup);
   m_debugger->stepOverStatement(m_session->contextGroupId());
   return Response::Success();
@@ -1861,6 +1927,7 @@ void V8DebuggerAgentImpl::removeBreakpointFor(v8::Local<v8::Function> function,
 void V8DebuggerAgentImpl::reset() {
   if (!enabled()) return;
   m_blackboxedPositions.clear();
+  m_autoSteppingLocationRanges.clear();
   resetBlackboxedStateCache();
   m_scripts.clear();
   m_cachedScriptIds.clear();

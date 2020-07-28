@@ -274,6 +274,7 @@ class V8_EXPORT_PRIVATE Debug {
                               std::vector<BreakLocation>* locations);
 
   bool IsBlackboxed(Handle<SharedFunctionInfo> shared);
+  bool IsAutoStepping();
 
   bool CanBreakAtEntry(Handle<SharedFunctionInfo> shared);
 

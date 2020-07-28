@@ -99,7 +99,9 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
                            protocol::Binary* bytecode) override;
   Response pause() override;
   Response resume(Maybe<bool> terminateOnResume) override;
-  Response stepOver() override;
+  Response stepOver(
+      std::unique_ptr<protocol::Array<protocol::Debugger::LocationRange>>
+          in_locationRanges) override;
   Response stepInto(Maybe<bool> inBreakOnAsyncCall) override;
   Response stepOut() override;
   Response pauseOnAsyncCall(std::unique_ptr<protocol::Runtime::StackTraceId>
@@ -159,6 +161,8 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   bool isFunctionBlackboxed(const String16& scriptId,
                             const v8::debug::Location& start,
                             const v8::debug::Location& end);
+
+  bool isSameLocationAsBefore(const String16& scriptId, int line, int column);
 
   bool acceptsPause(bool isOOMBreak) const;
 
@@ -236,6 +240,9 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   std::unique_ptr<V8Regex> m_blackboxPattern;
   std::unordered_map<String16, std::vector<std::pair<int, int>>>
       m_blackboxedPositions;
+
+  std::unordered_map<String16, std::vector<std::pair<int, int>>>
+      m_autoSteppingLocationRanges;
 
   DISALLOW_COPY_AND_ASSIGN(V8DebuggerAgentImpl);
 };

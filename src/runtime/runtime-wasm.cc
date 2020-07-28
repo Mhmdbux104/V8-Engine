@@ -474,6 +474,7 @@ RUNTIME_FUNCTION(Runtime_WasmDebugBreak) {
   WasmFrame* frame = frame_finder.frame();
   auto* debug_info = frame->native_module()->GetDebugInfo();
   if (debug_info->IsStepping(frame)) {
+    printf("runtime-wasm.cc: Is stepping\n");
     debug_info->ClearStepping(isolate);
     isolate->debug()->ClearStepping();
     isolate->debug()->OnDebugBreak(isolate->factory()->empty_fixed_array());

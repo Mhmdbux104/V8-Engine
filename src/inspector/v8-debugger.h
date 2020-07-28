@@ -209,6 +209,8 @@ class V8Debugger : public v8::debug::DebugDelegate,
   bool IsFunctionBlackboxed(v8::Local<v8::debug::Script> script,
                             const v8::debug::Location& start,
                             const v8::debug::Location& end) override;
+  bool IsAutoStepping(v8::Local<v8::debug::Script> script, int line,
+                      int column) override;
 
   int currentContextGroupId();
   bool asyncStepOutOfFunction(int targetContextGroupId, bool onlyAtReturn);
