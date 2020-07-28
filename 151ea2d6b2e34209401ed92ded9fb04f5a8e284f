@@ -16,6 +16,40 @@
       "revId": "151ea2d6b2e34209401ed92ded9fb04f5a8e284f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "919a658a_a0758642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-28T16:13:57Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one comment.",
+      "revId": "151ea2d6b2e34209401ed92ded9fb04f5a8e284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93546777_78c2f321",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3799,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-28T16:13:57Z",
+      "side": 1,
+      "message": "Please keep these as DCHECK_EQ, even though they are in an \"#ifdef DEBUG\" scope now. DCHECKs take a slightly different path than CHECKs, e.g. some embedders patch (i.e. \"catch\") DCHECK failures via their own callback.",
+      "revId": "151ea2d6b2e34209401ed92ded9fb04f5a8e284f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
