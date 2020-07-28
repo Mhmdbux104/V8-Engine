@@ -56,6 +56,30 @@
       "revId": "41f92ee66ae74f3dc6990a5cfb9b471b558c376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d95e7bf_272bf1a2",
+        "filename": "test/cctest/test-concurrent-transition-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-28T12:19:39Z",
+      "side": 1,
+      "message": "Done. Also updated the other tests to follow this.",
+      "parentUuid": "04b4f379_7e819e26",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 51
+      },
+      "revId": "41f92ee66ae74f3dc6990a5cfb9b471b558c376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
