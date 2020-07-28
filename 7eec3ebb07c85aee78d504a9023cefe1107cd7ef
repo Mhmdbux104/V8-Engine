@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ea729e4b_7b732d71",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Done then 😄",
+      "parentUuid": "ca7af4d8_72126627",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab12abfb_11e58528",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 16
@@ -62,6 +86,30 @@
       "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96dd581e_da84afd0",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Was trying some stuff removed now :D",
+      "parentUuid": "ab12abfb_11e58528",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "35532ebd_033f0821",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "It seems like only the event listeners attached seem different now I unified the names. Thanks 😊",
+      "parentUuid": "0857a210_2c934c81",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4884427_b9610054",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 16
@@ -108,6 +180,30 @@
       "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320f8f86_4cdeef23",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Done! Accidental name change 😞",
+      "parentUuid": "f4884427_b9610054",
+      "range": {
+        "startLine": 150,
+        "startChar": 31,
+        "endLine": 150,
+        "endChar": 47
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "f851bd1b_311a0257",
+        "filename": "tools/system-analyzer/helper.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Changed and removed it, I did not liked accessing colors from index",
+      "parentUuid": "3126c1e8_d24d802e",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 1
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaa49e77_b3438ff3",
         "filename": "tools/system-analyzer/map-processor.mjs",
         "patchSetId": 16
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "e2386e90_d2ff90d3",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaa49e77_b3438ff3",
+      "range": {
+        "startLine": 251,
+        "startChar": 22,
+        "endLine": 251,
+        "endChar": 27
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52404aba_7ee875d8",
         "filename": "tools/system-analyzer/timeline-panel-template.html",
         "patchSetId": 16
@@ -174,6 +318,24 @@
     },
     {
       "key": {
+        "uuid": "d66f5ff6_20a5ac62",
+        "filename": "tools/system-analyzer/timeline-panel-template.html",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52404aba_7ee875d8",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb48cb8b_b5b0a882",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 16
@@ -188,6 +350,24 @@
       "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "240907c2_3efc36d6",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb48cb8b_b5b0a882",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -214,6 +394,30 @@
     },
     {
       "key": {
+        "uuid": "69531021_ac1b1259",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be682d43_bf723f22",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66b8e6ba_92996bc2",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 16
@@ -228,6 +432,24 @@
       "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14fcc73d_2ab93f72",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b8e6ba_92996bc2",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +470,24 @@
     },
     {
       "key": {
+        "uuid": "6a040f02_0622d773",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "Timeline track uses it but other than that no one will access it. Should I remove and use this.#timeline within this class?",
+      "parentUuid": "3d460477_2298ee21",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7aca8c6_c632cef0",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 16
@@ -262,6 +502,24 @@
       "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "436e05af_c1c7ae6d",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-28T12:47:39Z",
+      "side": 1,
+      "message": "I got rid of that and only use transitionTypeToColor function to get colors from types",
+      "parentUuid": "f7aca8c6_c632cef0",
+      "revId": "7eec3ebb07c85aee78d504a9023cefe1107cd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
