@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11fbe8e9_5cf252e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-28T12:54:57Z",
+      "side": 1,
+      "message": "PTAL. ",
+      "revId": "074016ad4033a9581cb464a4ce206090c441d953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43998ca8_a13d2f0f",
+        "filename": "test/mjsunit/regress/regress-385565.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-28T12:54:57Z",
+      "side": 1,
+      "message": "Georg, WDYT about changing this test to work with dynamic map checks. With dynamic map checks we need two calls before we actually deopt. First time we bailout to runtime which updates the feedback vector and the second time we check the handler has changed and deopt. Adding another call here shouldn\u0027t disturb what we are trying to test. I am not entirely sure if we want to do this though. I am happy to skip these tests for turboprop.",
+      "revId": "074016ad4033a9581cb464a4ce206090c441d953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef87ef6_2c7abfb3",
+        "filename": "test/mjsunit/regress/regress-unlink-closures-on-deopt.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-28T12:54:57Z",
+      "side": 1,
+      "message": "Same as my earlier comment.",
+      "revId": "074016ad4033a9581cb464a4ce206090c441d953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
