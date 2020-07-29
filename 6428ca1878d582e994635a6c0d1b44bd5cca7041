@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "428ab5c3_63209570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-29T09:47:23Z",
+      "side": 1,
+      "message": "Nico PTAL.\n\nLast TransitionArray test!",
+      "revId": "6428ca1878d582e994635a6c0d1b44bd5cca7041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
