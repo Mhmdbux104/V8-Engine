@@ -552,14 +552,16 @@
       "flags": ["--allow-natives-syntax"],
       "resources": [
 	      "toNumber.js",
-	      "toLocaleString.js"
+        "toLocaleString.js",
+        "toHexString.js"
       ],
       "results_regexp": "^%s\\-Numbers\\(Score\\): (.+)$",
       "tests": [
         {"name": "Constructor"},
         {"name": "UnaryPlus"},
         {"name": "ParseFloat"},
-        {"name": "toLocaleString"}
+        {"name": "toLocaleString"},
+        {"name": "toHexString"}
       ]
     },
     {
