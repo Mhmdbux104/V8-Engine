@@ -16,6 +16,23 @@
       "revId": "4395bbff2865a7359abad9d055d90bef7cad30f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "159b17ba_b2bae958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-29T13:36:40Z",
+      "side": 1,
+      "message": "lgtm (as discussed offline this is done to be consistent with zapping of other handle types)",
+      "revId": "4395bbff2865a7359abad9d055d90bef7cad30f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
