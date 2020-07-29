@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "b94f9bfa_901e5352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-29T13:03:55Z",
+      "side": 1,
+      "message": "Thanks! deoptimizer lgtm",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89637c42_a49e72c9",
         "filename": "src/deoptimizer/arm64/deoptimizer-arm64.cc",
         "patchSetId": 5
@@ -98,6 +115,29 @@
       "writtenOn": "2020-07-29T13:00:32Z",
       "side": 1,
       "message": "I don\u0027t think we need to special case this for CFI - we could just always check that the deoptimizer is using a valid return address irrespective of whether CFI is enabled but only do the signing if CFI is enabled. If so, no need for these extra files, just have IsValidReturnAddress in deoptimizer.cc instead",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0aa44d6_f687fea6",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-29T13:03:55Z",
+      "side": 1,
+      "message": "how about \"bottommost caller\" here to distinguish from line 77.",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 34
+      },
       "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
