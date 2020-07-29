@@ -16,6 +16,29 @@
       "revId": "a22041680296c7077ad07494ee121fd96d9d6158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab1d5d7f_1088e89d",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T10:46:14Z",
+      "side": 1,
+      "message": "I prefer not storing any view-related elements in the State, but in the App (which is the controller)\n\n\nApp.state will contain the current selection and timeline objects.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "a22041680296c7077ad07494ee121fd96d9d6158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
