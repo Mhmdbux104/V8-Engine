@@ -20,8 +20,10 @@ Register JavaScriptFrame::context_register() { return cp; }
 Register JavaScriptFrame::constant_pool_pointer_register() { UNREACHABLE(); }
 
 int InterpreterFrameConstants::RegisterStackSlotCount(int register_count) {
-  // Round up to a multiple of two, to make the frame a multiple of 16 bytes.
-  return RoundUp(register_count, 2);
+  // Round down to a multiple of two + 1, to make the frame a multiple of 16
+  // bytes. Note that we already have one alignment padding in the interpreter
+  // frame.
+  return RoundDown(register_count, 2) + 1;
 }
 
 int BuiltinContinuationFrameConstants::PaddingSlotCount(int register_count) {
