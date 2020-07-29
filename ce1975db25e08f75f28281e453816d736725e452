@@ -16,6 +16,29 @@
       "revId": "ce1975db25e08f75f28281e453816d736725e452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fd94174_5f421dfd",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3738,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-29T10:02:42Z",
+      "side": 1,
+      "message": "Does this actually need to construct the Optional directly? I think it should create it implicitly from the TNode\u003cBInt\u003e because it\u0027s an rvalue:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/base/optional.h;l\u003d499;drc\u003d09fd7c717c08af5aaf2df1e0fe732cbe0bb87f11?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nSame for many others in this CL.",
+      "range": {
+        "startLine": 3738,
+        "startChar": 6,
+        "endLine": 3738,
+        "endChar": 64
+      },
+      "revId": "ce1975db25e08f75f28281e453816d736725e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
