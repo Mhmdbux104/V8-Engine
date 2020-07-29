@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26a18868_160443da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-29T13:00:32Z",
+      "side": 1,
+      "message": "A couple of high level comments, thanks.",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89637c42_a49e72c9",
+        "filename": "src/deoptimizer/arm64/deoptimizer-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-29T13:00:32Z",
+      "side": 1,
+      "message": "Please use \"if (ENABLE_CONTROL_FLOW_INTEGRITY_BOOL) {...}\"",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98f37701_f3e7c573",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-29T13:00:32Z",
+      "side": 1,
+      "message": "Can we just move this logic into pointer-authentication-arm64.h rather than adding a new header for the single function.",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e41aef3_c6e0f3b0",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-29T13:00:32Z",
+      "side": 1,
+      "message": "Can we just use SignPCWithSP here instead of replicating the code here please?",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cecbbd6e_2e8470ee",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-29T13:00:32Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the check be done before the signing?",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc8729b_3cd3afe6",
+        "filename": "src/deoptimizer/deoptimizer-cfi-empty.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-29T13:00:32Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to special case this for CFI - we could just always check that the deoptimizer is using a valid return address irrespective of whether CFI is enabled but only do the signing if CFI is enabled. If so, no need for these extra files, just have IsValidReturnAddress in deoptimizer.cc instead",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
