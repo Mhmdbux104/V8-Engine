@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "9ed66fe3_7f884b7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-07-29T12:19:00Z",
+      "side": 1,
+      "message": "Thanks for the comment Ross!",
+      "revId": "d1932eed17e9a40e51622c407ebbed4cc7cc677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8af9545d_620ee40a",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 3
@@ -47,6 +64,24 @@
       "writtenOn": "2020-07-29T12:05:19Z",
       "side": 1,
       "message": "Should this not be the arg count?",
+      "revId": "d1932eed17e9a40e51622c407ebbed4cc7cc677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440ab89e_b705a4b2",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-07-29T12:19:00Z",
+      "side": 1,
+      "message": "More or less... I only need the argument count in standard frames. For interpreter frames, I am pushing a 0 (for padding) instead, in order to have the same structure, because the code seems to assume some StandarFrameConstants \u003d\u003d InterpreterFrameConstants. Should I break this invariant instead?",
+      "parentUuid": "8af9545d_620ee40a",
       "revId": "d1932eed17e9a40e51622c407ebbed4cc7cc677f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
