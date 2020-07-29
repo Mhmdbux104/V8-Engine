@@ -146,6 +146,9 @@ class JSTypeHintLowering {
   LoweringResult ReduceLoadNamedOperation(const Operator* op, Node* obj,
                                           Node* effect, Node* control,
                                           FeedbackSlot slot) const;
+  LoweringResult ReduceLoadNamedWithReceiverOperation(const Operator* op, Node* receiver, Node* object,
+                                          Node* effect, Node* control,
+                                          FeedbackSlot slot) const;
   LoweringResult ReduceLoadKeyedOperation(const Operator* op, Node* obj,
                                           Node* key, Node* effect,
                                           Node* control,

@@ -183,6 +183,7 @@ namespace compiler {
   V(LdaLookupSlot)                    \
   V(LdaLookupSlotInsideTypeof)        \
   V(LdaNamedProperty)                 \
+  V(LdaNamedSuperProperty)            \
   V(LdaNamedPropertyNoFeedback)       \
   V(LdaNull)                          \
   V(Ldar)                             \
@@ -3230,6 +3231,17 @@ void SerializerForBackgroundCompilation::VisitLdaNamedProperty(
                iterator->GetConstantForIndexOperand(1, broker()->isolate()));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
   ProcessNamedPropertyAccess(receiver, name, slot, AccessMode::kLoad);
+}
+
+void SerializerForBackgroundCompilation::VisitLdaNamedSuperProperty(
+    BytecodeArrayIterator* iterator) {
+  //Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
+  Hints* object = &register_hints(iterator->GetRegisterOperand(1));
+  NameRef name(broker(),
+               iterator->GetConstantForIndexOperand(2, broker()->isolate()));
+  FeedbackSlot slot = iterator->GetSlotOperand(3);
+  // FIXME: is this correct?
+  ProcessNamedPropertyAccess(object, name, slot, AccessMode::kLoad);
 }
 
 // TODO(neis): Do feedback-independent serialization also for *NoFeedback

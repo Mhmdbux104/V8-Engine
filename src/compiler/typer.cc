@@ -1305,6 +1305,8 @@ Type Typer::Visitor::TypeJSLoadProperty(Node* node) {
 
 Type Typer::Visitor::TypeJSLoadNamed(Node* node) { return Type::NonInternal(); }
 
+Type Typer::Visitor::TypeJSLoadNamedWithReceiver(Node* node) { return Type::NonInternal(); }
+
 Type Typer::Visitor::TypeJSLoadGlobal(Node* node) {
   return Type::NonInternal();
 }
