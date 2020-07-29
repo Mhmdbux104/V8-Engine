@@ -63,6 +63,30 @@
       "revId": "ce1975db25e08f75f28281e453816d736725e452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eff0c30_238bf38f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3738,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-29T10:43:21Z",
+      "side": 1,
+      "message": "I know we discussed the nullopt one but couldn\u0027t remember this one.",
+      "parentUuid": "bcda225e_ef5e0bb5",
+      "range": {
+        "startLine": 3738,
+        "startChar": 6,
+        "endLine": 3738,
+        "endChar": 64
+      },
+      "revId": "ce1975db25e08f75f28281e453816d736725e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
