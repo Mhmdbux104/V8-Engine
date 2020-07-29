@@ -103,6 +103,24 @@
       "revId": "d1932eed17e9a40e51622c407ebbed4cc7cc677f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "243fe795_f6ff4cbc",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-07-29T14:44:37Z",
+      "side": 1,
+      "message": "Not quite (I think). I am trying to add the argument count to all frame with a variadic number of arguments. Such that we are able to tear down the frame later (when we don\u0027t have an adaptor frame). I will actually write another CL (before land this one) removing the adaptor frame to see if I need the argument count in the InterpreterFrame or not. If I don\u0027t I will remove this padding. Wdyt?",
+      "parentUuid": "8d2363cf_a3996638",
+      "revId": "d1932eed17e9a40e51622c407ebbed4cc7cc677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
