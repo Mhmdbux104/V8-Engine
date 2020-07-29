@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "c9b1e420_b59a5d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-29T08:30:51Z",
+      "side": 1,
+      "message": "This depends on the pipeline architecture and how tier-up is implemented. With the current design (Ignition -\u003e TF with cached NCI) I think we are okay: even if NCI and bytecode compete to tier up, the result is the same. TF code will be generated and swapped in through standard mechanisms once it becomes available. We\u0027ll have to keep this in mind in the future though. See also the upcoming CL implementing tier-up.",
+      "parentUuid": "ca3a92dd_38b39ba3",
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e23d0baf_844dfa07",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 2
@@ -93,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "8d706da2_92bf3c9a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-29T08:30:51Z",
+      "side": 1,
+      "message": "Yes! Thanks good catch.",
+      "parentUuid": "e23d0baf_844dfa07",
+      "range": {
+        "startLine": 3494,
+        "startChar": 29,
+        "endLine": 3494,
+        "endChar": 65
+      },
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42cbec75_c0a28264",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 2
@@ -110,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "3f67a792_72effc88",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-29T08:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42cbec75_c0a28264",
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7f9aec3_38cca260",
         "filename": "src/runtime/runtime-internal.cc",
         "patchSetId": 2
@@ -121,6 +181,24 @@
       "writtenOn": "2020-07-23T10:59:53Z",
       "side": 1,
       "message": "Given that we want to look at the current code on function + SFI when determining how to tier up in I was wondering if we could unify these two BytecodeBudgetInterrupt functions? I am also fine as is and we could decide later after we have actually implemented tiering up.",
+      "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e573b4_fffed95c",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-29T08:30:51Z",
+      "side": 1,
+      "message": "I think it\u0027s possible, but currently prefer the dedicated entry points; the one from bytecode requires the JSFunction (for EnsureFeedbackVector), whereas the one from code only needs the feedback cell, which may be slightly more convenient for codegen (since we just updated the interrupt budget on it).\n\nI\u0027m open to changing this but would like to have a better picture of what tier-up will look like first :)",
+      "parentUuid": "a7f9aec3_38cca260",
       "revId": "977c08f401d2e109dd974c7ea16a1099759fd6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
