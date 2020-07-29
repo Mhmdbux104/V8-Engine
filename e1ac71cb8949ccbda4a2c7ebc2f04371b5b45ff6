@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26c20d98_1be0e70a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-29T17:53:59Z",
+      "side": 1,
+      "message": "Thanks 😊 Separated State Class from View related property calls 😄  ",
+      "revId": "e1ac71cb8949ccbda4a2c7ebc2f04371b5b45ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
