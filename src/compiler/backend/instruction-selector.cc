@@ -3182,17 +3182,6 @@ void InstructionSelector::SwapShuffleInputs(Node* node) {
   node->ReplaceInput(1, input0);
 }
 
-void InstructionSelector::CanonicalizeShuffleForTesting(bool inputs_equal,
-                                                        uint8_t* shuffle,
-                                                        bool* needs_swap,
-                                                        bool* is_swizzle) {
-  wasm::CanonicalizeShuffle(inputs_equal, shuffle, needs_swap, is_swizzle);
-}
-
-bool InstructionSelector::TryMatchIdentityForTesting(const uint8_t* shuffle) {
-  return TryMatchIdentity(shuffle);
-}
-
 // static
 bool InstructionSelector::TryMatch32x4Shuffle(const uint8_t* shuffle,
                                               uint8_t* shuffle32x4) {

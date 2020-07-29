@@ -5,6 +5,7 @@
 #ifndef V8_WASM_SIMD_SHUFFLE_H_
 #define V8_WASM_SIMD_SHUFFLE_H_
 
+#include "src/base/macros.h"
 #include "src/common/globals.h"
 
 namespace v8 {
@@ -16,15 +17,15 @@ namespace wasm {
 // swizzle. Returns canonicalized |shuffle|, |needs_swap|, and |is_swizzle|.
 // If |needs_swap| is true, inputs must be swapped. If |is_swizzle| is true,
 // the second input can be ignored.
-void CanonicalizeShuffle(bool inputs_equal, uint8_t* shuffle, bool* needs_swap,
-                         bool* is_swizzle);
+V8_EXPORT_PRIVATE void CanonicalizeShuffle(bool inputs_equal, uint8_t* shuffle,
+                                           bool* needs_swap, bool* is_swizzle);
 
-bool TryMatchIdentity(const uint8_t* shuffle);
+V8_EXPORT_PRIVATE bool TryMatchIdentity(const uint8_t* shuffle);
 
 // Tries to match a byte shuffle to a scalar splat operation. Returns the
 // index of the lane if successful.
 template <int LANES>
-bool TryMatchSplat(const uint8_t* shuffle, int* index) {
+V8_EXPORT_PRIVATE bool TryMatchSplat(const uint8_t* shuffle, int* index) {
   const int kBytesPerLane = kSimd128Size / LANES;
   // Get the first lane's worth of bytes and check that indices start at a
   // lane boundary and are consecutive.
@@ -45,13 +46,15 @@ bool TryMatchSplat(const uint8_t* shuffle, int* index) {
   return true;
 }
 
-bool TryMatch32x4Shuffle(const uint8_t* shuffle, uint8_t* shuffle32x4);
+V8_EXPORT_PRIVATE bool TryMatch32x4Shuffle(const uint8_t* shuffle,
+                                           uint8_t* shuffle32x4);
 
-bool TryMatch16x8Shuffle(const uint8_t* shuffle, uint8_t* shuffle16x8);
+V8_EXPORT_PRIVATE bool TryMatch16x8Shuffle(const uint8_t* shuffle,
+                                           uint8_t* shuffle16x8);
 
-bool TryMatchConcat(const uint8_t* shuffle, uint8_t* offset);
+V8_EXPORT_PRIVATE bool TryMatchConcat(const uint8_t* shuffle, uint8_t* offset);
 
-bool TryMatchBlend(const uint8_t* shuffle);
+V8_EXPORT_PRIVATE bool TryMatchBlend(const uint8_t* shuffle);
 
 }  // namespace wasm
 }  // namespace internal
