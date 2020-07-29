@@ -262,8 +262,6 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   TNode<Object> JSCallRuntime2(Runtime::FunctionId function_id,
                                TNode<Object> arg0, TNode<Object> arg1,
                                FrameState frame_state);
-  // Used in special cases in which we are certain CreateArray does not throw.
-  TNode<JSArray> CreateArrayNoThrow(TNode<Object> ctor, TNode<Number> size);
 
   TNode<JSArray> AllocateEmptyJSArray(ElementsKind kind,
                                       const NativeContextRef& native_context);
@@ -1089,13 +1087,6 @@ TNode<Object> JSCallReducerAssembler::JSCallRuntime2(
   });
 }
 
-TNode<JSArray> JSCallReducerAssembler::CreateArrayNoThrow(TNode<Object> ctor,
-                                                          TNode<Number> size) {
-  return AddNode<JSArray>(graph()->NewNode(
-      javascript()->CreateArray(1, MaybeHandle<AllocationSite>()), ctor, ctor,
-      size, ContextInput(), FrameStateInput(), effect(), control()));
-}
-
 TNode<JSArray> JSCallReducerAssembler::AllocateEmptyJSArray(
     ElementsKind kind, const NativeContextRef& native_context) {
   // TODO(jgruber): Port AllocationBuilder to JSGraphAssembler.
@@ -1527,7 +1518,22 @@ TNode<JSArray> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeMap(
   // parameters.
   TNode<Object> array_ctor =
       Constant(native_context.GetInitialJSArrayMap(kind).GetConstructor());
-  TNode<JSArray> a = CreateArrayNoThrow(array_ctor, original_length);
+
+  TNode<JSArray> a;
+  {
+    Node* checkpoint_params[] = {receiver, fncallback, this_arg,
+                                 original_length};
+    FrameState pre_loop_frame_state =
+        CreateJavaScriptBuiltinContinuationFrameState(
+            jsgraph(), shared, Builtins::kArrayMapPreLoopLazyDeoptContinuation,
+            target, context, checkpoint_params, arraysize(checkpoint_params),
+            outer_frame_state, ContinuationFrameStateMode::LAZY);
+    // This CreateArray operation cannot throw.
+    a = AddNode<JSArray>(graph()->NewNode(
+        javascript()->CreateArray(1, MaybeHandle<AllocationSite>()), array_ctor,
+        array_ctor, original_length, ContextInput(), pre_loop_frame_state,
+        effect(), control()));
+  }
 
   MapFrameStateParams frame_state_params{
       jsgraph(), shared,     context,  target, outer_frame_state,
