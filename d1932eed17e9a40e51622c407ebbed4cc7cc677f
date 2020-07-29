@@ -121,6 +121,24 @@
       "revId": "d1932eed17e9a40e51622c407ebbed4cc7cc677f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc9f8ed4_fa1dcb04",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-29T14:50:19Z",
+      "side": 1,
+      "message": "Interpreter frames definitely have a variable number of arguments - it depends how many args were passed to the JS function which can be different to the number the function expects to get - so they will definitely need this and logic in InterpreterEntryTrampoline and some other places to tear down the frame if you are removing the adaptor frame.",
+      "parentUuid": "243fe795_f6ff4cbc",
+      "revId": "d1932eed17e9a40e51622c407ebbed4cc7cc677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
