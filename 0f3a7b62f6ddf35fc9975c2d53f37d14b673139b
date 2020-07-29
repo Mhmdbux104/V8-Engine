@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a1d4d50_e8e1b03f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-29T23:20:36Z",
+      "side": 1,
+      "message": "Hey Bill, I saw that you reviewed the 2 dependent changes, thanks! Pinging this in case it got lost (this should go in first).",
+      "revId": "0f3a7b62f6ddf35fc9975c2d53f37d14b673139b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
