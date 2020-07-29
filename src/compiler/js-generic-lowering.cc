@@ -315,6 +315,37 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
   }
 }
 
+void JSGenericLowering::LowerJSLoadNamedWithReceiver(Node* node) {
+  // FIXME: this
+  JSLoadNamedWithReceiverNode n(node);
+  NamedAccess const& p = n.Parameters();
+  FrameState frame_state = n.frame_state();
+  FrameState outer_state = frame_state.outer_frame_state();
+  STATIC_ASSERT(n.FeedbackVectorIndex() == 1);
+  if (!p.feedback().IsValid()) {
+    n->RemoveInput(n.FeedbackVectorIndex());
+    node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.name()));
+    ReplaceWithBuiltinCall(node, Builtins::kGetProperty); // FIXME
+  } else if (outer_state->opcode() != IrOpcode::kFrameState) {
+    n->RemoveInput(n.FeedbackVectorIndex());
+    node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.name()));
+    node->InsertInput(zone(), 2,
+                      jsgraph()->TaggedIndexConstant(p.feedback().index()));
+    ReplaceWithBuiltinCall(
+        node, ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
+                  ? Builtins::kLoadICTrampoline_Megamorphic // FIXME
+                  : Builtins::kLoadICTrampoline); // FIXME
+  } else {
+    node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.name()));
+    node->InsertInput(zone(), 2,
+                      jsgraph()->TaggedIndexConstant(p.feedback().index()));
+    ReplaceWithBuiltinCall(
+        node, ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
+                  ? Builtins::kLoadIC_Megamorphic // FIXME
+                  : Builtins::kLoadIC); // FIXME
+  }
+}
+
 void JSGenericLowering::LowerJSLoadGlobal(Node* node) {
   JSLoadGlobalNode n(node);
   const LoadGlobalParameters& p = n.Parameters();

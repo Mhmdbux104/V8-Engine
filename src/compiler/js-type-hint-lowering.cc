@@ -524,6 +524,18 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceLoadNamedOperation(
   return LoweringResult::NoChange();
 }
 
+JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceLoadNamedWithReceiverOperation(
+    const Operator* op, Node* receiver, Node* object, Node* effect, Node* control,
+    FeedbackSlot slot) const {
+  DCHECK_EQ(IrOpcode::kJSLoadNamedWithReceiver, op->opcode());
+  if (Node* node = TryBuildSoftDeopt(
+          slot, effect, control,
+          DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess)) {
+    return LoweringResult::Exit(node);
+  }
+  return LoweringResult::NoChange();
+}
+
 JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceLoadKeyedOperation(
     const Operator* op, Node* obj, Node* key, Node* effect, Node* control,
     FeedbackSlot slot) const {
