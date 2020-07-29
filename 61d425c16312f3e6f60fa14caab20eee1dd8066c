@@ -33,6 +33,75 @@
       "revId": "61d425c16312f3e6f60fa14caab20eee1dd8066c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f12ee31a_62a04b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-29T12:33:25Z",
+      "side": 1,
+      "message": "Alternatively, a flag that deopts at each of these deopt points with a certain probability (based on some random seed). It\u0027d certainly be nice to get coverage here, other than the very fragile and complex tests that try to recreate deopt points just from JS.",
+      "parentUuid": "0b12ea56_657605ac",
+      "revId": "61d425c16312f3e6f60fa14caab20eee1dd8066c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09b2deee_70cf06eb",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-29T12:33:25Z",
+      "side": 1,
+      "message": "fyi, instead of the `try {} label {}` style one could use the more lightweight syntax\n\n Cast\u003cCallable\u003e(callback) otherwise ThrowTypeError(...);",
+      "revId": "61d425c16312f3e6f60fa14caab20eee1dd8066c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d1eb40a_e2ab926b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-29T12:33:25Z",
+      "side": 1,
+      "message": "These newer gasm-style reductions use a different style, see below  MapFrameStateParams and MapLoopLazyFrameState. So here, please create MapFrameStateParams (fill in `a` once it exists), and add a new helper `MapPreLoopLazyFrameState`.",
+      "revId": "61d425c16312f3e6f60fa14caab20eee1dd8066c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18bb8892_8195331c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-07-29T12:33:25Z",
+      "side": 1,
+      "message": "Please keep this inside the CreateArrayNoThrow helper (and add the FrameState param). The point of using gasm here is to hide the manual graph()/effect/control manipulations, for a more readable implementation, something like:\n\n MapFrameStateParams frame_state_params{...};\n TNode\u003cJSArray\u003e a \u003d CreateArrayNoThrow(array_ctor, original_length,\n        MapPreLoopLazyFrameState(...));\n frame_state_params.a \u003d a;",
+      "revId": "61d425c16312f3e6f60fa14caab20eee1dd8066c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
