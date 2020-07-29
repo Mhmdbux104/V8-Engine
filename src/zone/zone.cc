@@ -7,6 +7,7 @@
 #include <cstring>
 #include <memory>
 
+#include "src/base/platform/platform.h"
 #include "src/init/v8.h"
 #include "src/sanitizer/asan.h"
 #include "src/utils/utils.h"
