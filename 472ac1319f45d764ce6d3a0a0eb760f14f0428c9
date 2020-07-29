@@ -16,6 +16,75 @@
       "revId": "472ac1319f45d764ce6d3a0a0eb760f14f0428c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbfe333a_56379057",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T10:44:39Z",
+      "side": 1,
+      "message": "future-cl: entries is never set",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "472ac1319f45d764ce6d3a0a0eb760f14f0428c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e13c1d5_2bb49720",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T10:44:39Z",
+      "side": 1,
+      "message": "I think you can move these initialisers as well to the where you declare the private fields.",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "472ac1319f45d764ce6d3a0a0eb760f14f0428c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e12faca_950228ad",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T10:44:39Z",
+      "side": 1,
+      "message": "future cl: setting property should trigger update",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "472ac1319f45d764ce6d3a0a0eb760f14f0428c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
