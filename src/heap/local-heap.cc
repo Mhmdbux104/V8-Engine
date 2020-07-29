@@ -75,6 +75,7 @@ bool LocalHeap::ContainsLocalHandle(Address* location) {
 
 bool LocalHeap::IsHandleDereferenceAllowed() {
   DCHECK_EQ(LocalHeap::Current(), this);
+  base::MutexGuard guard(&state_mutex_);
   return state_ == ThreadState::Running;
 }
 #endif
