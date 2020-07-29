@@ -10,6 +10,7 @@
 
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
+#include "src/codegen/tick-counter.h"
 #include "src/execution/isolate.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/concurrent-allocator.h"
@@ -117,9 +118,12 @@ class V8_EXPORT_PRIVATE LocalHeap {
   friend class Heap;
   friend class GlobalSafepoint;
   friend class ParkedScope;
+  friend class UnparkedScope;
   friend class ConcurrentAllocator;
 };
 
+// Scope that explicitly parks LocalHeap prohibiting access to the heap and the
+// creation of Handles.
 class ParkedScope {
  public:
   explicit ParkedScope(LocalHeap* local_heap) : local_heap_(local_heap) {
@@ -130,6 +134,31 @@ class ParkedScope {
 
  private:
   LocalHeap* local_heap_;
+};
+
+// Scope that explicitly allows access to the LocalHeap, even when it was parked
+// explicitly before. Used, for example, when printing the graph with
+// --trace-turbo.
+class UnparkedScope {
+ public:
+  explicit UnparkedScope(LocalHeap* local_heap, TickCounter& tick_counter)
+      : local_heap_(local_heap), tick_counter_(&tick_counter) {
+    if (local_heap_ != nullptr) {
+      local_heap_->Unpark();
+      tick_counter_->AttachLocalHeap(local_heap_);
+    }
+  }
+
+  ~UnparkedScope() {
+    if (local_heap_ != nullptr) {
+      tick_counter_->DetachLocalHeap();
+      local_heap_->Park();
+    }
+  }
+
+ private:
+  LocalHeap* local_heap_;
+  TickCounter* tick_counter_;
 };
 
 class ParkedMutexGuard {

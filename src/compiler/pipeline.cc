@@ -819,7 +819,12 @@ void PrintCode(Isolate* isolate, Handle<Code> code,
 
 void TraceScheduleAndVerify(OptimizedCompilationInfo* info, PipelineData* data,
                             Schedule* schedule, const char* phase_name) {
+  LocalHeap* local_heap =
+      data->broker() != nullptr ? data->broker()->local_heap() : nullptr;
+  DCHECK_NOT_NULL(data->info());
+
   if (info->trace_turbo_json()) {
+    UnparkedScope scope(local_heap, info->tick_counter());
     AllowHandleDereference allow_deref;
     TurboJsonFile json_of(info, std::ios_base::app);
     json_of << "{\"name\":\"" << phase_name << "\",\"type\":\"schedule\""
@@ -833,6 +838,7 @@ void TraceScheduleAndVerify(OptimizedCompilationInfo* info, PipelineData* data,
     json_of << "\"},\n";
   }
   if (info->trace_turbo_graph() || FLAG_trace_turbo_scheduler) {
+    UnparkedScope scope(local_heap, info->tick_counter());
     AllowHandleDereference allow_deref;
     CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
     tracing_scope.stream()
@@ -1179,20 +1185,25 @@ PipelineCompilationJob::Status PipelineCompilationJob::ExecuteJobImpl(
   // Ensure that the RuntimeCallStats table is only available during execution
   // and not during finalization as that might be on a different thread.
   PipelineJobScope scope(&data_, stats);
-  LocalHeapScope local_heap_scope(data_.broker(), data_.info());
-  if (data_.broker()->is_concurrent_inlining()) {
-    if (!pipeline_.CreateGraph()) {
-      return AbortOptimization(BailoutReason::kGraphBuildingFailed);
+  {
+    LocalHeapScope local_heap_scope(data_.broker(), data_.info());
+    if (data_.broker()->is_concurrent_inlining()) {
+      if (!pipeline_.CreateGraph()) {
+        return AbortOptimization(BailoutReason::kGraphBuildingFailed);
+      }
     }
-  }
 
-  bool success;
-  if (FLAG_turboprop) {
-    success = pipeline_.OptimizeGraphForMidTier(linkage_);
-  } else {
-    success = pipeline_.OptimizeGraph(linkage_);
+    data_.info()->tick_counter().DetachLocalHeap();
+    ParkedScope parked_scope(data_.broker()->local_heap());
+
+    bool success;
+    if (FLAG_turboprop) {
+      success = pipeline_.OptimizeGraphForMidTier(linkage_);
+    } else {
+      success = pipeline_.OptimizeGraph(linkage_);
+    }
+    if (!success) return FAILED;
   }
-  if (!success) return FAILED;
 
   pipeline_.AssembleCode(linkage_);
 
@@ -2365,8 +2376,12 @@ struct PrintGraphPhase {
   void Run(PipelineData* data, Zone* temp_zone, const char* phase) {
     OptimizedCompilationInfo* info = data->info();
     Graph* graph = data->graph();
+    LocalHeap* local_heap =
+        data->broker() != nullptr ? data->broker()->local_heap() : nullptr;
+    DCHECK_NOT_NULL(data->info());
 
     if (info->trace_turbo_json()) {  // Print JSON.
+      UnparkedScope scope(local_heap, data->info()->tick_counter());
       AllowHandleDereference allow_deref;
 
       TurboJsonFile json_of(info, std::ios_base::app);
@@ -2384,12 +2399,14 @@ struct PrintGraphPhase {
             &info->tick_counter(), data->profile_data());
       }
 
+      UnparkedScope scope(local_heap, data->info()->tick_counter());
       AllowHandleDereference allow_deref;
       CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
       tracing_scope.stream()
           << "-- Graph after " << phase << " -- " << std::endl
           << AsScheduledGraph(schedule);
     } else if (info->trace_turbo_graph()) {  // Simple textual RPO.
+      UnparkedScope scope(local_heap, data->info()->tick_counter());
       AllowHandleDereference allow_deref;
       CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
       tracing_scope.stream()
@@ -2520,7 +2537,14 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   // automatically typed when they are created.
   Run<TyperPhase>(data->CreateTyper());
   RunPrintAndVerify(TyperPhase::phase_name());
-  Run<TypedLoweringPhase>();
+
+  {
+    DCHECK_NOT_NULL(data->broker());
+    DCHECK_NOT_NULL(data->info());
+    UnparkedScope scope(data->broker()->local_heap(),
+                        data->info()->tick_counter());
+    Run<TypedLoweringPhase>();
+  }
   RunPrintAndVerify(TypedLoweringPhase::phase_name());
 
   if (data->info()->loop_peeling()) {
@@ -2630,7 +2654,14 @@ bool PipelineImpl::OptimizeGraphForMidTier(Linkage* linkage) {
   // automatically typed when they are created.
   Run<TyperPhase>(data->CreateTyper());
   RunPrintAndVerify(TyperPhase::phase_name());
-  Run<TypedLoweringPhase>();
+
+  {
+    DCHECK_NOT_NULL(data->broker());
+    DCHECK_NOT_NULL(data->info());
+    UnparkedScope scope(data->broker()->local_heap(),
+                        data->info()->tick_counter());
+    Run<TypedLoweringPhase>();
+  }
   RunPrintAndVerify(TypedLoweringPhase::phase_name());
 
   // TODO(9684): Consider rolling this into the preceeding phase or not creating
@@ -3000,9 +3031,13 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
   Deoptimizer::EnsureCodeForDeoptimizationEntries(isolate);
 
   pipeline.Serialize();
-  LocalHeapScope local_heap_scope(data.broker(), data.info());
-  if (!pipeline.CreateGraph()) return MaybeHandle<Code>();
-  if (!pipeline.OptimizeGraph(&linkage)) return MaybeHandle<Code>();
+  {
+    LocalHeapScope local_heap_scope(data.broker(), data.info());
+    if (!pipeline.CreateGraph()) return MaybeHandle<Code>();
+    data.info()->tick_counter().DetachLocalHeap();
+    ParkedScope parked_scope(data.broker()->local_heap());
+    if (!pipeline.OptimizeGraph(&linkage)) return MaybeHandle<Code>();
+  }
   pipeline.AssembleCode(&linkage);
   Handle<Code> code;
   if (pipeline.FinalizeCode(out_broker == nullptr).ToHandle(&code) &&
@@ -3257,6 +3292,10 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
   }
   if (verify_stub_graph) {
     if (FLAG_trace_verify_csa) {
+      LocalHeap* local_heap =
+          data->broker() != nullptr ? data->broker()->local_heap() : nullptr;
+      DCHECK_NOT_NULL(data->info());
+      UnparkedScope scope(local_heap, data->info()->tick_counter());
       AllowHandleDereference allow_deref;
       CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
       tracing_scope.stream()
@@ -3288,6 +3327,10 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
   }
 
   if (info()->trace_turbo_json() && !data->MayHaveUnverifiableGraph()) {
+    LocalHeap* local_heap =
+        data->broker() != nullptr ? data->broker()->local_heap() : nullptr;
+    DCHECK_NOT_NULL(data->info());
+    UnparkedScope scope(local_heap, data->info()->tick_counter());
     AllowHandleDereference allow_deref;
     TurboCfgFile tcf(isolate());
     tcf << AsC1V("CodeGen", data->schedule(), data->source_positions(),
@@ -3526,6 +3569,10 @@ namespace {
 void TraceSequence(OptimizedCompilationInfo* info, PipelineData* data,
                    const char* phase_name) {
   if (info->trace_turbo_json()) {
+    LocalHeap* local_heap =
+        data->broker() != nullptr ? data->broker()->local_heap() : nullptr;
+    DCHECK_NOT_NULL(data->info());
+    UnparkedScope scope(local_heap, data->info()->tick_counter());
     AllowHandleDereference allow_deref;
     TurboJsonFile json_of(info, std::ios_base::app);
     json_of << "{\"name\":\"" << phase_name << "\",\"type\":\"sequence\""
@@ -3536,6 +3583,10 @@ void TraceSequence(OptimizedCompilationInfo* info, PipelineData* data,
             << "}},\n";
   }
   if (info->trace_turbo_graph()) {
+    LocalHeap* local_heap =
+        data->broker() != nullptr ? data->broker()->local_heap() : nullptr;
+    DCHECK_NOT_NULL(data->info());
+    UnparkedScope scope(local_heap, data->info()->tick_counter());
     AllowHandleDereference allow_deref;
     CodeTracer::StreamScope tracing_scope(data->GetCodeTracer());
     tracing_scope.stream() << "----- Instruction sequence " << phase_name
