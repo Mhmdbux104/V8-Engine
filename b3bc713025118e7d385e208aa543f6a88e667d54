@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fdc64f0_f13a0709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-29T11:59:01Z",
+      "side": 1,
+      "message": "Thanks for this, way better indeed! LGTM % nit.",
+      "revId": "b3bc713025118e7d385e208aa543f6a88e667d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5393dcc1_0aa2b7d9",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-29T11:59:01Z",
+      "side": 1,
+      "message": "If those bytecodes are indeed never reached by the serializer, then they better be added to the UNREACHABLE_ list.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "b3bc713025118e7d385e208aa543f6a88e667d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
