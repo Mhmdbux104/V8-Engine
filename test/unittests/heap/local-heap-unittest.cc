@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/heap/local-heap.h"
+
 #include "src/heap/heap.h"
 #include "src/heap/safepoint.h"
 #include "test/unittests/test-utils.h"
