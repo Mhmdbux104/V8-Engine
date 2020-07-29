@@ -10,33 +10,23 @@ import './timeline-panel.mjs';
 import './map-panel.mjs';
 import './log-file-reader.mjs';
 class App {
-  #timeSelection = {start: 0, end: Infinity};
-  #mapPanel;
-  #timelinePanel;
-  #icPanel;
-  #mapTrack;
-  #icTrack;
   #logFileReader;
   constructor(fileReaderId, mapPanelId, timelinePanelId,
       icPanelId, mapTrackId, icTrackId) {
     this.#logFileReader = this.$(fileReaderId);
-    this.#mapPanel = this.$(mapPanelId);
-    this.#timelinePanel = this.$(timelinePanelId);
-    this.#icPanel = this.$(icPanelId);
-    this.#mapTrack = this.$(mapTrackId);
-    this.#icTrack = this.$(icTrackId);
-
+    document.state = new State(mapPanelId, timelinePanelId,
+        icPanelId, mapTrackId, icTrackId);
     this.#logFileReader.addEventListener('fileuploadstart',
       e => this.handleFileUpload(e));
     this.#logFileReader.addEventListener('fileuploadend',
       e => this.handleDataUpload(e));
     document.addEventListener('keydown', e => this.handleKeyDown(e));
-    this.#icPanel.addEventListener(
-      'ictimefilter', e => this.handleICTimeFilter(e));
-    this.#icPanel.addEventListener(
-      'mapclick', e => this.handleMapClick(e));
-    this.#icPanel.addEventListener(
-      'filepositionclick', e => this.handleFilePositionClick(e));
+    document.state.icPanel.addEventListener(
+      'ictimefilter', e => document.state.handleICTimeFilter(e));
+    document.state.icPanel.addEventListener(
+      'mapclick', e => document.state.handleMapClick(e));
+    document.state.icPanel.addEventListener(
+      'filepositionclick', e => document.state.handleFilePositionClick(e));
     this.toggleSwitch = this.$('.theme-switch input[type="checkbox"]');
     this.toggleSwitch.addEventListener('change', e => this.switchTheme(e));
   }
@@ -44,23 +34,6 @@ class App {
   handleFileUpload(e){
     this.$('#container').style.display = 'none';
   }
-  handleMapClick(e) {
-     //TODO(zcankara) Direct the event based on the key and value
-     console.log("map: ", e.detail.key);
-  }
-  handleFilePositionClick(e) {
-    //TODO(zcankara) Direct the event based on the key and value
-    console.log("filePosition: ", e.detail.key);
-  }
-
-  handleICTimeFilter(event) {
-    this.#timeSelection.start = event.detail.startTime;
-    this.#timeSelection.end = event.detail.endTime;
-    this.#icTrack.data.selectTimeRange(this.#timeSelection.start,
-      this.#timeSelection.end);
-    this.#icPanel.filteredEntries = this.#icTrack.data.selection;
-  }
-
 
   $(id) { return document.querySelector(id); }
 
@@ -111,12 +84,12 @@ class App {
       let icProcessor = new CustomIcProcessor();
       //TODO(zcankara) Assign timeline directly to the ic panel
       //TODO(zcankara) Exe: this.#icPanel.timeline = document.state.icTimeline
-      this.#icTrack.data = icProcessor.processString(fileData.chunk);
-      this.#icPanel.filteredEntries = this.#icTrack.data.all;
-      this.#icPanel.count.innerHTML = this.#icTrack.data.all.length;
+      document.state.icTrack.data = icProcessor.processString(fileData.chunk);
+      document.state.icPanel.filteredEntries = document.state.icTrack.data.all;
+      document.state.icPanel.count.innerHTML = document.state.icTrack.data.all.length;
     }
     reader.readAsText(fileData.file);
-    this.#icPanel.initGroupKeySelect();
+    document.state.icPanel.initGroupKeySelect();
   }
 
   // call when a new file uploaded
@@ -125,13 +98,11 @@ class App {
     this.$('#container').style.display = 'block';
     // instantiate the app logic
     let fileData = e.detail;
-    document.state = new State(this.#mapPanel, this.#timelinePanel,
-      this.#mapTrack, this.#icTrack);
     try {
       const timeline = this.handleLoadTextMapProcessor(fileData.chunk);
       // Transitions must be set before timeline for stats panel.
       document.state.transitions= timeline.transitions;
-      this.#mapTrack.data = timeline;
+      document.state.mapTrack.data = timeline;
       document.state.mapTimeline = timeline;
     } catch (error) {
       console.log(error);
@@ -147,12 +118,6 @@ class App {
 
   handleShowMaps(e) {
     document.state.mapPanel.mapEntries = e.detail;
-  }
-
-  handleSelectIc(e){
-    if(!e.detail) return;
-    //TODO(zcankara) Send filtered entries to State
-    console.log("filtered IC entried: ", e.detail)
   }
 
   switchTheme(event) {
