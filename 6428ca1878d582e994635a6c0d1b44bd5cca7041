@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "3244ce71_39649525",
+        "filename": "test/cctest/test-concurrent-transition-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-29T10:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a84cd4d_349bd306",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "6428ca1878d582e994635a6c0d1b44bd5cca7041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0a2db98_cc237444",
         "filename": "test/cctest/test-concurrent-transition-array.cc",
         "patchSetId": 1
@@ -62,6 +86,30 @@
       "revId": "6428ca1878d582e994635a6c0d1b44bd5cca7041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ac782f_fb9ee5f4",
+        "filename": "test/cctest/test-concurrent-transition-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-29T10:56:31Z",
+      "side": 1,
+      "message": "The problem relies that it is so similar, yet it has differences e.g PROPERTY_TRANSITION vs SIMPLE_TRANSITION, amount of name/maps created. Since it is only test code I think it is fine to have it duplicated.",
+      "parentUuid": "c0a2db98_cc237444",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 59
+      },
+      "revId": "6428ca1878d582e994635a6c0d1b44bd5cca7041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
