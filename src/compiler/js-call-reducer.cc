@@ -952,7 +952,8 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     inputs[cursor++] = holder_;
     inputs[cursor++] = receiver_;
     for (int i = 0; i < arity_; ++i) {
-      inputs[cursor++] = Argument(i);
+      inputs[cursor++] =
+          TNode<Object>::UncheckedCast(graph()->CloneNode((Node*)Argument(i)));
     }
     inputs[cursor++] = ContextInput();
     inputs[cursor++] = continuation_frame_state;

@@ -1019,6 +1019,36 @@ class RepresentationSelector {
     return MachineRepresentation::kTagged;
   }
 
+  // Warning: this runs in O(n^2) where n is the number of uses.
+  UseInfo VisitParameter(Node* node) {
+    Node::Uses uses = node->uses();
+    for (auto it = uses.begin(); it != uses.end(); ++it) {
+      Node* use = *it;
+      if (use->opcode() != IrOpcode::kCall &&
+          use->opcode() != IrOpcode::kFastApiCall)
+        continue;
+
+      const CallDescriptor* call_descriptor = nullptr;
+      if (use->opcode() == IrOpcode::kCall) {
+        call_descriptor = CallDescriptorOf(use->op());
+      } else {
+        CHECK(use->opcode() == IrOpcode::kFastApiCall);
+        FastApiCallParameters const& op_params =
+            FastApiCallParametersOf(use->op());
+        call_descriptor = op_params.descriptor();
+      }
+      int params = static_cast<int>(call_descriptor->ParameterCount());
+
+      for (int i = 1; i <= params; i++) {
+        if (NodeProperties::GetValueInput(use, i - 1) != node) continue;
+
+        return TruncatingUseInfoFromRepresentation(
+            call_descriptor->GetInputType(i).representation());
+      }
+    }
+    return UseInfo::AnyTagged();
+  }
+
   // Helper for handling selects.
   template <Phase T>
   void VisitSelect(Node* node, Truncation truncation,
@@ -1168,7 +1198,7 @@ class RepresentationSelector {
         return MachineType::AnyTagged();
       }
 
-      DCHECK(type.Is(TypeCache::Get()->kSafeInteger));
+      // DCHECK(type.Is(TypeCache::Get()->kSafeInteger));
       return MachineType(rep, MachineSemantic::kInt64);
     }
     MachineType machine_type(rep, DeoptValueSemanticOf(type));
@@ -1737,7 +1767,10 @@ class RepresentationSelector {
       case CTypeInfo::Type::kBool:
         return UseInfo::Bool();
       case CTypeInfo::Type::kInt32:
+        return UseInfo::CheckedSigned32AsWord32(kIdentifyZeros, feedback);
       case CTypeInfo::Type::kUint32:
+        // TODO(mslekova): Create a CheckedUnsigned32AsWord32 to avoid
+        // behaviour different from the int32 case.
       case CTypeInfo::Type::kFloat32:
         return UseInfo::CheckedNumberAsWord32(feedback);
       case CTypeInfo::Type::kInt64:
@@ -1825,6 +1858,7 @@ class RepresentationSelector {
 
     if (lower<T>()) InsertUnreachableIfNecessary<T>(node);
 
+    UseInfo info = UseInfo::AnyTagged();
     switch (node->opcode()) {
       //------------------------------------------------------------------
       // Common operators.
@@ -1836,8 +1870,8 @@ class RepresentationSelector {
         return VisitLeaf<T>(node, MachineRepresentation::kTagged);
       case IrOpcode::kParameter:
         // TODO(titzer): use representation from linkage.
-        return VisitUnop<T>(node, UseInfo::None(),
-                            MachineRepresentation::kTagged);
+        info = VisitParameter(node);
+        return VisitUnop<T>(node, UseInfo::None(), info.representation());
       case IrOpcode::kInt32Constant:
         return VisitLeaf<T>(node, MachineRepresentation::kWord32);
       case IrOpcode::kInt64Constant:

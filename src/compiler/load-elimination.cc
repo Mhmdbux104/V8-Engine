@@ -774,6 +774,7 @@ Reduction LoadElimination::ReduceCompareMaps(Node* node) {
   if (state->LookupMaps(object, &object_maps)) {
     if (maps.contains(object_maps)) {
       Node* value = jsgraph()->TrueConstant();
+      printf("Replacing %d with %d\n", node->opcode(), value->opcode());
       ReplaceWithValue(node, value, effect);
       return Replace(value);
     }
@@ -793,6 +794,7 @@ Reduction LoadElimination::ReduceEnsureWritableFastElements(Node* node) {
   ZoneHandleSet<Map> fixed_array_maps(factory()->fixed_array_map());
   if (state->LookupMaps(elements, &elements_maps) &&
       fixed_array_maps.contains(elements_maps)) {
+    printf("Replacing %d with %d\n", node->opcode(), elements->opcode());
     ReplaceWithValue(node, elements, effect);
     return Replace(elements);
   }
@@ -916,6 +918,7 @@ Reduction LoadElimination::ReduceLoadField(Node* node,
     if (state->LookupMaps(object, &object_maps) && object_maps.size() == 1) {
       Node* value = jsgraph()->HeapConstant(object_maps[0]);
       NodeProperties::SetType(value, Type::OtherInternal());
+      printf("Replacing %d with %d\n", node->opcode(), value->opcode());
       ReplaceWithValue(node, value, effect);
       return Replace(value);
     }
@@ -950,6 +953,8 @@ Reduction LoadElimination::ReduceLoadField(Node* node,
                                  replacement, effect, control);
             NodeProperties::SetType(replacement, replacement_type);
           }
+          printf("Replacing %d with %d\n", node->opcode(),
+                 replacement->opcode());
           ReplaceWithValue(node, replacement, effect);
           return Replace(replacement);
         }
@@ -1085,6 +1090,8 @@ Reduction LoadElimination::ReduceLoadElement(Node* node) {
         // these two types here once we properly handle {Type::None} everywhere.
         if (!replacement->IsDead() && NodeProperties::GetType(replacement)
                                           .Is(NodeProperties::GetType(node))) {
+          printf("Replacing %d with %d\n", node->opcode(),
+                 replacement->opcode());
           ReplaceWithValue(node, replacement, effect);
           return Replace(replacement);
         }

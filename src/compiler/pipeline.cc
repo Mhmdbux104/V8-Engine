@@ -2509,10 +2509,10 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
     RunPrintAndVerify(LoopExitEliminationPhase::phase_name(), true);
   }
 
-  if (FLAG_turbo_load_elimination) {
-    Run<LoadEliminationPhase>();
-    RunPrintAndVerify(LoadEliminationPhase::phase_name());
-  }
+  // if (FLAG_turbo_load_elimination) {
+  //   Run<LoadEliminationPhase>();
+  //   RunPrintAndVerify(LoadEliminationPhase::phase_name());
+  // }
   data->DeleteTyper();
 
   if (FLAG_turbo_escape) {
@@ -2556,8 +2556,8 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   data->BeginPhaseKind("V8.TFBlockBuilding");
 
   // Run early optimization pass.
-  Run<EarlyOptimizationPhase>();
-  RunPrintAndVerify(EarlyOptimizationPhase::phase_name(), true);
+  // Run<EarlyOptimizationPhase>();
+  // RunPrintAndVerify(EarlyOptimizationPhase::phase_name(), true);
 
   Run<EffectControlLinearizationPhase>();
   RunPrintAndVerify(EffectControlLinearizationPhase::phase_name(), true);
