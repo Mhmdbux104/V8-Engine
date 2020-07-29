@@ -224,7 +224,7 @@ class Worker : public std::enable_shared_from_this<Worker> {
 
   // Protects reading / writing task_runner_. (The TaskRunner itself doesn't
   // need locking, but accessing the Worker's data member does.)
-  base::Mutex worker_mutex_;
+  base::SharedMutex worker_mutex_;
 
   // Only accessed by the worker thread.
   Isolate* isolate_ = nullptr;
