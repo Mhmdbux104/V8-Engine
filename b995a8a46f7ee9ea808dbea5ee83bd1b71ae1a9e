@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8662227_0254915e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-07-29T06:31:54Z",
+      "side": 1,
+      "message": "marismiglans8@gmail, why did you add Victor as a reviewer? Looks like a mistake, did you mean to add him to another CL instead?",
+      "revId": "b995a8a46f7ee9ea808dbea5ee83bd1b71ae1a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
