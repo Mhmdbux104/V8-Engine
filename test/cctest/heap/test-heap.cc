@@ -27,6 +27,7 @@
 
 #include <stdlib.h>
 
+#include <memory>
 #include <utility>
 
 #include "src/api/api-inl.h"
@@ -39,6 +40,7 @@
 #include "src/execution/execution.h"
 #include "src/execution/off-thread-isolate.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/persistent-handles.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/factory.h"
 #include "src/heap/gc-tracer.h"
