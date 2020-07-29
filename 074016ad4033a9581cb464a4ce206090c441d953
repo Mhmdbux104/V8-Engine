@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "5f2e25df_8ddf9fc0",
+        "filename": "test/mjsunit/regress/regress-385565.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-29T07:08:34Z",
+      "side": 1,
+      "message": "I\u0027d be okay with changing these two tests, but the question is more general, right? We could add an %DynamicMapChecksEnabled() function and then make the second call conditional.",
+      "parentUuid": "43998ca8_a13d2f0f",
+      "revId": "074016ad4033a9581cb464a4ce206090c441d953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aef87ef6_2c7abfb3",
         "filename": "test/mjsunit/regress/regress-unlink-closures-on-deopt.js",
         "patchSetId": 4
