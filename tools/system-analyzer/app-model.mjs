@@ -2,79 +2,51 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { V8Map } from './map-processor.mjs';
+import { $ } from './helper.mjs';
+
 
 class State {
-  #mapPanel;
-  #timelinePanel;
-  #mapTrack;
-  #icTrack;
+  #view;
+  #navigation;
   #map;
   #ic;
-  #navigation;
-  constructor(mapPanel, timelinePanel, mapTrack, icTrack) {
-    this.#mapPanel = mapPanel;
-    this.#timelinePanel = timelinePanel;
-    this.#mapTrack = mapTrack;
-    this.#icTrack = icTrack;
+  constructor(view) {
+    this.#view = view;
     this.#navigation = new Navigation(this);
-    this.#timelinePanel.addEventListener(
-      'mapchange', e => this.handleMapChange(e));
-    this.#timelinePanel.addEventListener(
-      'showmaps', e => this.handleShowMaps(e));
-    this.#mapPanel.addEventListener(
-      'mapchange', e => this.handleMapChange(e));
-    this.#mapPanel.addEventListener(
-      'selectmapdblclick', e => this.handleDblClickSelectMap(e));
-    this.#mapPanel.addEventListener(
-      'sourcepositionsclick', e => this.handleClickSourcePositions(e));
+  }
+  get view(){
+    this.#view;
   }
   get chunks(){
     //TODO(zcankara) for timeline dependency
-    return this.#mapTrack.chunks;
+    return this.#view.mapTrack.chunks;
   }
-  handleMapChange(e){
-    if (!(e.detail instanceof V8Map)) return;
-    this.map = e.detail;
-  }
-  handleStateMapChange(e){
-    this.map = e.detail;
-  }
-  handleShowMaps(e){
-    if (!(e.detail instanceof V8Map)) return;
-    this.#mapPanel.mapEntries = e.detail.filter();
-  }
+  // TODO Carry those to the view
+
   set transitions(value) {
-    this.#mapPanel.transitions = value;
+    this.#view.mapPanel.transitions = value;
   }
   set mapTimeline(value) {
-    this.#mapPanel.timeline = value;
+    this.#view.mapPanel.timeline = value;
   }
   get nofChunks() {
-    return this.timelinePanel.nofChunks;
+    return this.#view.timelinePanel.nofChunks;
   }
   set nofChunks(count) {
-    this.timelinePanel.nofChunks = count;
-  }
-  get mapPanel() {
-    return this.#mapPanel;
-  }
-  get timelinePanel() {
-    return this.#timelinePanel;
+    this.#view.timelinePanel.nofChunks = count;
   }
   get navigation() {
     return this.#navigation
   }
-
   get map() {
     return this.#map;
   }
   set map(value) {
     if(!value) return;
     this.#map = value;
-    this.#mapTrack.selectedEntry = value;
+    this.#view.mapTrack.selectedEntry = value;
     this.#navigation.updateUrl();
-    this.mapPanel.map = value;
+    this.#view.mapPanel.map = value;
   }
   get ic() {
     return this.#ic;
@@ -83,22 +55,43 @@ class State {
     if(!value) return;
     this.#ic = value;
   }
-
   get entries() {
     if (!this.map) return {};
     return {
       map: this.map.id, time: this.map.time
     }
   }
+}
 
-  handleClickSourcePositions(e){
-    //TODO(zcankara) Handle source position
-    console.log("source position map detail: ", e.detail);
+// Handles the panels
+class View{
+  #mapPanel;
+  #timelinePanel;
+  #mapTrack;
+  #icTrack;
+  #icPanel;
+  constructor(mapPanelId, timelinePanelId,
+    icPanelId, mapTrackId, icTrackId){
+    this.#mapPanel = $(mapPanelId);
+    this.#timelinePanel = $(timelinePanelId);
+    this.#mapTrack = $(mapTrackId);
+    this.#icTrack = $(icTrackId);
+    this.#icPanel = $(icPanelId);
   }
-
-  handleDblClickSelectMap(e){
-    //TODO(zcankara) Handle double clicked map
-    console.log("double clicked map: ", e.detail);
+  get mapPanel() {
+    return this.#mapPanel;
+  }
+  get timelinePanel() {
+    return this.#timelinePanel;
+  }
+  get mapTrack() {
+    return this.#mapTrack;
+  }
+  get icTrack() {
+    return this.#icTrack;
+  }
+  get icPanel() {
+    return this.#icPanel;
   }
 }
 
@@ -177,4 +170,4 @@ class Navigation {
   }
 }
 
-export { State };
+export { State, View };
