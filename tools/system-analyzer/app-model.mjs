@@ -2,79 +2,32 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { V8Map } from './map-processor.mjs';
-
 class State {
-  #mapPanel;
-  #timelinePanel;
-  #mapTrack;
-  #icTrack;
+
   #map;
   #ic;
-  #navigation;
-  constructor(mapPanel, timelinePanel, mapTrack, icTrack) {
-    this.#mapPanel = mapPanel;
-    this.#timelinePanel = timelinePanel;
-    this.#mapTrack = mapTrack;
-    this.#icTrack = icTrack;
-    this.#navigation = new Navigation(this);
-    this.#timelinePanel.addEventListener(
-      'mapchange', e => this.handleMapChange(e));
-    this.#timelinePanel.addEventListener(
-      'showmaps', e => this.handleShowMaps(e));
-    this.#mapPanel.addEventListener(
-      'mapchange', e => this.handleMapChange(e));
-    this.#mapPanel.addEventListener(
-      'selectmapdblclick', e => this.handleDblClickSelectMap(e));
-    this.#mapPanel.addEventListener(
-      'sourcepositionsclick', e => this.handleClickSourcePositions(e));
+  #nofChunks;
+  #chunks;
+  constructor() {
+  }
+  set chunks(value){
+    this.#chunks = value;
   }
   get chunks(){
-    //TODO(zcankara) for timeline dependency
-    return this.#mapTrack.chunks;
-  }
-  handleMapChange(e){
-    if (!(e.detail instanceof V8Map)) return;
-    this.map = e.detail;
-  }
-  handleStateMapChange(e){
-    this.map = e.detail;
-  }
-  handleShowMaps(e){
-    if (!(e.detail instanceof V8Map)) return;
-    this.#mapPanel.mapEntries = e.detail.filter();
-  }
-  set transitions(value) {
-    this.#mapPanel.transitions = value;
-  }
-  set mapTimeline(value) {
-    this.#mapPanel.timeline = value;
+    return this.#chunks;
   }
   get nofChunks() {
-    return this.timelinePanel.nofChunks;
+    return this.#nofChunks;
   }
   set nofChunks(count) {
-    this.timelinePanel.nofChunks = count;
+    this.#nofChunks = count;
   }
-  get mapPanel() {
-    return this.#mapPanel;
-  }
-  get timelinePanel() {
-    return this.#timelinePanel;
-  }
-  get navigation() {
-    return this.#navigation
-  }
-
   get map() {
     return this.#map;
   }
   set map(value) {
     if(!value) return;
     this.#map = value;
-    this.#mapTrack.selectedEntry = value;
-    this.#navigation.updateUrl();
-    this.mapPanel.map = value;
   }
   get ic() {
     return this.#ic;
@@ -83,28 +36,18 @@ class State {
     if(!value) return;
     this.#ic = value;
   }
-
   get entries() {
     if (!this.map) return {};
     return {
       map: this.map.id, time: this.map.time
     }
   }
-
-  handleClickSourcePositions(e){
-    //TODO(zcankara) Handle source position
-    console.log("source position map detail: ", e.detail);
-  }
-
-  handleDblClickSelectMap(e){
-    //TODO(zcankara) Handle double clicked map
-    console.log("double clicked map: ", e.detail);
-  }
 }
 
 class Navigation {
-  constructor(state) {
+  constructor(state, view) {
     this.state = state;
+    this.view = view;
   }
   get map() {
     return this.state.map
@@ -116,28 +59,29 @@ class Navigation {
     return this.state.chunks
   }
 
-  increaseTimelineResolution() {
-    this.state.nofChunks *= 1.5;
-  }
-
-  decreaseTimelineResolution() {
-    this.state.nofChunks /= 1.5;
-  }
-
   selectNextEdge() {
     if (!this.map) return;
     if (this.map.children.length != 1) return;
     this.map = this.map.children[0].to;
+    this.view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.view.mapPanel.map = this.map;
   }
 
   selectPrevEdge() {
     if (!this.map) return;
     if (!this.map.parent()) return;
     this.map = this.map.parent();
+    this.view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.view.mapPanel.map = this.map;
   }
 
   selectDefaultMap() {
     this.map = this.chunks[0].at(0);
+    this.view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.view.mapPanel.map = this.map;
   }
   moveInChunks(next) {
     if (!this.map) return this.selectDefaultMap();
@@ -152,6 +96,9 @@ class Navigation {
     if (!chunk) return;
     index = Math.min(index, chunk.size() - 1);
     this.map = chunk.at(index);
+    this.view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.view.mapPanel.map = this.map;
   }
 
   moveInChunk(delta) {
@@ -168,6 +115,9 @@ class Navigation {
       map = chunk.at(index);
     }
     this.map = map;
+    this.view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.view.mapPanel.map = this.map;
   }
 
   updateUrl() {
@@ -177,4 +127,4 @@ class Navigation {
   }
 }
 
-export { State };
+export { State, Navigation };

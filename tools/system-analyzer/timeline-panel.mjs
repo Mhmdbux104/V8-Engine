@@ -36,11 +36,14 @@ defineCustomElement('timeline-panel', (templateText) =>
     if(!this.timelineTracks || !this.timelineTracks.length) return;
     return this.timelineTracks[0].timeline;
   }
-
   set nofChunks(count){
     for (const track of this.timelineTracks) {
       track.nofChunks = count;
     }
+  }
+  get nofChunks(){
+    if(!this.timelineTracks || !this.timelineTracks.length) return;
+    return this.timelineTracks[0].nofChunks;
   }
   get timelineTracks(){
     return this.$("slot").assignedNodes().filter(
