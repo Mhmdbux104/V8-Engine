@@ -16,6 +16,201 @@
       "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4081e03_57138f4d",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T14:34:34Z",
+      "side": 1,
+      "message": "let\u0027s just store and modify the model in the state class.\nNo references to the UI components which are clearly view-related.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ec3cfe_1b3ad808",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T14:34:34Z",
+      "side": 1,
+      "message": "I would drop this for now, also, it\u0027s in app-model.mjs",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 1
+      },
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "449767fe_14c504c3",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T14:34:34Z",
+      "side": 1,
+      "message": "this would be part of #view as well.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 47
+      },
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc7255d_a869cdc5",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T14:34:34Z",
+      "side": 1,
+      "message": "I\u0027m fine with dropping an explicit view class and just do all of that work directly in the App class.\n\nSince #view is also just a data container, I\u0027d just use an object literal for simplicity:\n\n  this.#view \u003d {\n    icPanel: $(icPanelId),\n    ...\n  }",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4baf6185_35a87e0c",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T14:34:34Z",
+      "side": 1,
+      "message": "The state or model, does not refer to the view in my opinion.\n\n this.state \u003d new State();\n\nI got convinced by Sathya to drop document.state completely and only have document.app.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152b8570_dc65a266",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T14:34:34Z",
+      "side": 1,
+      "message": "future-cl: these events should become more consistent to what we\u0027ve discussed in the slides.\n\nThere should be clear select/show events and the naming should be as consistent as possible.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 65
+      },
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ddfd9f_dc105ead",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T14:34:34Z",
+      "side": 1,
+      "message": "throw errors don\u0027t just silently continue, this is a major source of bugs in any application since you avoid fixing the root cause of your problem.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 45
+      },
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc32f61e_d8301027",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T14:34:34Z",
+      "side": 1,
+      "message": "console.assert instead of the just continuing",
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea529e96_a4ef2d62",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-07-29T14:34:34Z",
+      "side": 1,
+      "message": "this should never happen, if it does, it should be fixed in the component that sends the event",
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
