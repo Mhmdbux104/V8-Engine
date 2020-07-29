@@ -39,6 +39,30 @@
       "revId": "ce1975db25e08f75f28281e453816d736725e452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcda225e_ef5e0bb5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3738,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-29T10:41:06Z",
+      "side": 1,
+      "message": "It fails to compile. I feel like we dicussed a similar thing on another CL. For the nullopt ones it says:\n` candidate template ignored: could not match \u0027Optional\u003cTNode\u003ctype-parameter-0-0\u003e\u003e\u0027 against \u0027v8::base::nullopt_t\u0027 `\n\nFor the TNode ones it says:\n` candidate template ignored: could not match \u0027Optional\u0027 against \u0027TNode\u0027 `",
+      "parentUuid": "2fd94174_5f421dfd",
+      "range": {
+        "startLine": 3738,
+        "startChar": 6,
+        "endLine": 3738,
+        "endChar": 64
+      },
+      "revId": "ce1975db25e08f75f28281e453816d736725e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
