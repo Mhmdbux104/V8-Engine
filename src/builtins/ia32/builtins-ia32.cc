@@ -1052,6 +1052,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ mov(ebp, esp);
   __ push(esi);  // Callee's context.
   __ push(edi);  // Callee's JS function.
+  __ push(Immediate(0));  // Padding. The arguments count in a standard frame.
 
   // Get the bytecode array from the function object and load it into
   // kInterpreterBytecodeArrayRegister.

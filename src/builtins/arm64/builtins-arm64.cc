@@ -1267,7 +1267,9 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ Bind(&push_stack_frame);
   FrameScope frame_scope(masm, StackFrame::MANUAL);
   __ Push<TurboAssembler::kSignLR>(lr, fp, cp, closure);
-  __ Add(fp, sp, StandardFrameConstants::kFixedFrameSizeFromFp);
+  __ Sub(fp, sp, StandardFrameConstants::kFunctionOffset);
+
+  __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
 
   // Reset code age.
   // Reset code age and the OSR arming. The OSR field and BytecodeAgeOffset are
@@ -1283,9 +1285,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ Mov(kInterpreterBytecodeOffsetRegister,
          Operand(BytecodeArray::kHeaderSize - kHeapObjectTag));
 
-  // Push bytecode array and Smi tagged bytecode array offset.
-  __ SmiTag(x0, kInterpreterBytecodeOffsetRegister);
-  __ Push(kInterpreterBytecodeArrayRegister, x0);
+  // Push argc padding (zero), bytecode array, Smi tagged bytecode array offset
+  // and an undefined (to properly align the stack pointer).
+  __ SmiTag(x6, kInterpreterBytecodeOffsetRegister);
+  __ Push(xzr, kInterpreterBytecodeArrayRegister, x6,
+          kInterpreterAccumulatorRegister);
 
   // Allocate the local and temporary register file on the stack.
   Label stack_overflow;
@@ -1308,11 +1312,9 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
     // Note: there should always be at least one stack slot for the return
     // register in the register file.
     Label loop_header;
-    __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
     __ Lsr(x11, x11, kSystemPointerSizeLog2);
-    // Round up the number of registers to a multiple of 2, to align the stack
-    // to 16 bytes.
-    __ Add(x11, x11, 1);
+    // Round down (since we already have an undefined in the stack) the number
+    // of registers to a multiple of 2, to align the stack to 16 bytes.
     __ Bic(x11, x11, 1);
     __ PushMultipleTimes(kInterpreterAccumulatorRegister, x11);
     __ Bind(&loop_header);
