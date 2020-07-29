@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10b9b702_ee5c3f00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-29T13:26:57Z",
+      "side": 1,
+      "message": "lgtm once the last comments addressed",
+      "revId": "d9be948b07547830ecc4a6c230bdfe8f83afc990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0a60bc6_b8d93f12",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-29T13:26:57Z",
+      "side": 1,
+      "message": "Please remove the block:\n  Region* region \u003d ...\n  region-\u003eset_excluded();",
+      "revId": "d9be948b07547830ecc4a6c230bdfe8f83afc990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7701c1e0_6e3d989c",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-29T13:26:57Z",
+      "side": 1,
+      "message": "We don\u0027t need this since the region is already allocated above and therefore it\u0027s not in the set of free regions.\nBTW, it would be nicer to pass a required region state to AllocateRegionAt, thus we\u0027ll be able to avoid the second lookup.",
+      "revId": "d9be948b07547830ecc4a6c230bdfe8f83afc990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

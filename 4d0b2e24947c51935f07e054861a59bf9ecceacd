@@ -188,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "834deedb_75231862",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-29T13:26:57Z",
+      "side": 1,
+      "message": "What I meant here is we could always reserve a shareable 4Gb region if that\u0027s supported instead of non-shareable VirtualMemory if there are no OS limitations on shareable memory sizes.\n\nIndeed, we can start solving the fragmentation issue with copying.",
+      "parentUuid": "da583407_38b9ac4e",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19b332ff_d661da1d",
         "filename": "src/base/bounded-page-allocator.cc",
         "patchSetId": 7
@@ -290,6 +314,24 @@
       "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e63960_b7669728",
+        "filename": "src/base/bounded-page-allocator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-29T13:26:57Z",
+      "side": 1,
+      "message": "I meant we might want to DCHECK that the platform page allocator actually CanAllocateSharedPages() before we will be calling ReserveForSharedMemoryMapping() on a bounded page allocator.",
+      "parentUuid": "30d7612e_55eab0c6",
+      "revId": "4d0b2e24947c51935f07e054861a59bf9ecceacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
