@@ -2678,6 +2678,13 @@ bool PipelineImpl::OptimizeGraphForMidTier(Linkage* linkage) {
   Run<ScheduledMachineLoweringPhase>();
   RunPrintAndVerify(ScheduledMachineLoweringPhase::phase_name(), true);
 
+  // The DecompressionOptimizationPhase only performs NodeProperties::ChangeOp,
+  // which causes the node's instruction selection to avoid decompression (i.e
+  // does not drop any nodes). Then, it is safe to run after we already have a
+  // schedule.
+  Run<DecompressionOptimizationPhase>();
+  RunPrintAndVerify(DecompressionOptimizationPhase::phase_name(), true);
+
   data->source_positions()->RemoveDecorator();
   if (data->info()->trace_turbo_json()) {
     data->node_origins()->RemoveDecorator();
