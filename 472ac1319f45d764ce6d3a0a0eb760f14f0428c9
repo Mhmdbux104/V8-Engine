@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "4250a8e6_d4ed9518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-29T10:52:26Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "472ac1319f45d764ce6d3a0a0eb760f14f0428c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbfe333a_56379057",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 4
@@ -36,6 +53,23 @@
         "endLine": 11,
         "endChar": 11
       },
+      "revId": "472ac1319f45d764ce6d3a0a0eb760f14f0428c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db1a3b0_5ce3c334",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-29T10:52:26Z",
+      "side": 1,
+      "message": "this constructor is not necessary",
       "revId": "472ac1319f45d764ce6d3a0a0eb760f14f0428c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
