@@ -16,6 +16,23 @@
       "revId": "1bad71d78a5a7630af6b7099a1bc10e5f66aceb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10e6c963_6e4442d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-07-29T18:13:37Z",
+      "side": 1,
+      "message": "Hm, this seems to fix the shared compile build, but is wrong for windows.",
+      "revId": "1bad71d78a5a7630af6b7099a1bc10e5f66aceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
