@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8811a889_7d1cfc0d",
+        "filename": "test/mjsunit/regress/regress-385565.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-29T11:14:19Z",
+      "side": 1,
+      "message": "Thanks Georg! That\u0027s a good idea. I did it and updated the tests. Thanks!",
+      "parentUuid": "5f2e25df_8ddf9fc0",
+      "revId": "074016ad4033a9581cb464a4ce206090c441d953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aef87ef6_2c7abfb3",
         "filename": "test/mjsunit/regress/regress-unlink-closures-on-deopt.js",
         "patchSetId": 4
@@ -103,6 +121,24 @@
       "revId": "074016ad4033a9581cb464a4ce206090c441d953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4105b1ba_127ce8d2",
+        "filename": "test/mjsunit/regress/regress-unlink-closures-on-deopt.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-29T11:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef87ef6_2c7abfb3",
+      "revId": "074016ad4033a9581cb464a4ce206090c441d953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

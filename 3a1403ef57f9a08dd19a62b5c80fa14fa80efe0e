@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de69efcc_37eba392",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-29T11:14:19Z",
+      "side": 1,
+      "message": "Thanks Georg! I added %DynamicMapChecksEnabled and updated tests to use it.",
+      "revId": "3a1403ef57f9a08dd19a62b5c80fa14fa80efe0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
