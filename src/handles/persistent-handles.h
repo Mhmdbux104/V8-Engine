@@ -22,8 +22,7 @@ class Heap;
 // thread-safe and the isolate tracks all PersistentHandles containers.
 class PersistentHandles {
  public:
-  V8_EXPORT_PRIVATE explicit PersistentHandles(
-      Isolate* isolate, size_t block_size = kHandleBlockSize);
+  V8_EXPORT_PRIVATE explicit PersistentHandles(Isolate* isolate);
   V8_EXPORT_PRIVATE ~PersistentHandles();
 
   PersistentHandles(const PersistentHandles&) = delete;
@@ -66,7 +65,6 @@ class PersistentHandles {
 
   Isolate* isolate_;
   std::vector<Address*> blocks_;
-  const size_t block_size_;
 
   Address* block_next_;
   Address* block_limit_;
@@ -78,8 +76,9 @@ class PersistentHandles {
   std::set<Address*> ordered_blocks_;
 #endif
 
-  friend class PersistentHandlesList;
+  friend class HandleScopeImplementer;
   friend class LocalHeap;
+  friend class PersistentHandlesList;
 };
 
 class PersistentHandlesList {
@@ -100,6 +99,24 @@ class PersistentHandlesList {
   PersistentHandles* persistent_handles_head_ = nullptr;
 
   friend class PersistentHandles;
+};
+
+class PersistentHandlesScope {
+ public:
+  explicit PersistentHandlesScope(Isolate* isolate);
+  ~PersistentHandlesScope();
+
+  std::unique_ptr<PersistentHandles> Detach();
+
+ private:
+  Address* prev_limit_;
+  Address* prev_next_;
+  HandleScopeImplementer* const impl_;
+
+#ifdef DEBUG
+  bool handles_detached_ = false;
+  int prev_level_;
+#endif
 };
 
 }  // namespace internal

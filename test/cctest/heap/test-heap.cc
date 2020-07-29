@@ -27,6 +27,7 @@
 
 #include <stdlib.h>
 
+#include <memory>
 #include <utility>
 
 #include "src/api/api-inl.h"
@@ -39,6 +40,7 @@
 #include "src/execution/execution.h"
 #include "src/execution/off-thread-isolate.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/persistent-handles.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/factory.h"
 #include "src/heap/gc-tracer.h"
@@ -3757,6 +3759,57 @@ TEST(DeferredHandles) {
   DummyVisitor visitor;
   isolate->handle_scope_implementer()->Iterate(&visitor);
   deferred.Detach();
+}
+
+class CounterDummyVisitor : public RootVisitor {
+ public:
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) override {
+    counter += end - start;
+  }
+  size_t counter = 0;
+};
+
+TEST(PersistentHandles) {
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  Heap* heap = isolate->heap();
+  v8::HandleScope scope(reinterpret_cast<v8::Isolate*>(isolate));
+  HandleScopeData* data = isolate->handle_scope_data();
+
+  CounterDummyVisitor v1;
+  isolate->handle_scope_implementer()->Iterate(&v1);
+  size_t handles_in_empty_scope = v1.counter;
+
+  Handle<Object> init(ReadOnlyRoots(heap).empty_string(), isolate);
+  Address* old_limit = data->limit;
+
+  CounterDummyVisitor v2;
+  isolate->handle_scope_implementer()->Iterate(&v2);
+  CHECK_EQ(v2.counter, handles_in_empty_scope + 1);
+
+  std::unique_ptr<PersistentHandles> ph;
+
+  {
+    PersistentHandlesScope persistent_scope(isolate);
+    handle(ReadOnlyRoots(heap).empty_string(), isolate);
+    CHECK_NE(old_limit, data->limit);
+
+    CounterDummyVisitor v3;
+    isolate->handle_scope_implementer()->Iterate(&v3);
+    CHECK_EQ(v3.counter, handles_in_empty_scope + 2);
+    ph = persistent_scope.Detach();
+  }
+
+  ph->NewHandle(ReadOnlyRoots(heap).empty_string());
+
+  CounterDummyVisitor v4;
+  ph->Iterate(&v4);
+  CHECK_EQ(v4.counter, 2);
+
+  CounterDummyVisitor v5;
+  isolate->handle_scope_implementer()->Iterate(&v5);
+  CHECK_EQ(v5.counter, handles_in_empty_scope + 1);
 }
 
 static void TestFillersFromDeferredHandles(bool promote) {
