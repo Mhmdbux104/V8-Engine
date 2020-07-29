@@ -33,6 +33,46 @@
       "revId": "647495ec4e13669635d54bfef93f23476a39dc9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2df70bf2_e1e1d98a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-29T16:57:50Z",
+      "side": 1,
+      "message": "LGTM with a comment nit, thanks.",
+      "revId": "647495ec4e13669635d54bfef93f23476a39dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7418b19_52f0a063",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2684,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-29T16:57:50Z",
+      "side": 1,
+      "message": "updates node\u0027s operations but does not otherwise rewrite the graph, thus it is safe to run on a scheduled graph.",
+      "range": {
+        "startLine": 2681,
+        "startChar": 45,
+        "endLine": 2684,
+        "endChar": 14
+      },
+      "revId": "647495ec4e13669635d54bfef93f23476a39dc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
