@@ -88,7 +88,22 @@ namespace compiler {
 #define IGNORED_BYTECODE_LIST(V)      \
   V(IncBlockCounter)                  \
   V(ThrowSuperAlreadyCalledIfNotHole) \
-  V(ThrowSuperNotCalledIfHole)
+  V(ThrowSuperNotCalledIfHole)        \
+  V(DebugBreakWide)                   \
+  V(DebugBreakExtraWide)              \
+  V(DebugBreak0)                      \
+  V(DebugBreak1)                      \
+  V(DebugBreak2)                      \
+  V(DebugBreak3)                      \
+  V(DebugBreak4)                      \
+  V(DebugBreak5)                      \
+  V(DebugBreak6)                      \
+  V(CollectTypeProfile)               \
+  V(CallRuntimeForPair)               \
+  V(ToObject)                         \
+  V(SuspendGenerator)                 \
+  V(ResumeGenerator)                  \
+  V(Debugger)
 
 #define UNREACHABLE_BYTECODE_LIST(V) \
   V(ExtraWide)                       \
@@ -1296,8 +1311,6 @@ void SerializerForBackgroundCompilation::TraverseBytecode() {
     break;
       SUPPORTED_BYTECODE_LIST(DEFINE_BYTECODE_CASE)
 #undef DEFINE_BYTECODE_CASE
-      default:
-        break;
     }
   }
 
