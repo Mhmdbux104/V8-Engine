@@ -16,6 +16,92 @@
       "revId": "e1ac71cb8949ccbda4a2c7ebc2f04371b5b45ff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d82b9cb7_e7891f93",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-29T18:37:05Z",
+      "side": 1,
+      "message": "Should this be private?",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "e1ac71cb8949ccbda4a2c7ebc2f04371b5b45ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd983a1c_31a289d1",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-29T18:37:05Z",
+      "side": 1,
+      "message": "Why is this being stored on the document rather than the globalThis?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 8
+      },
+      "revId": "e1ac71cb8949ccbda4a2c7ebc2f04371b5b45ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8849a2_74e90a36",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-29T18:37:05Z",
+      "side": 1,
+      "message": "Should this be private?",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "e1ac71cb8949ccbda4a2c7ebc2f04371b5b45ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c6f40c3_53ae394a",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-29T18:37:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this throw? Is it possible that there are no tracks? I don\u0027t think we should return undefined here.",
+      "revId": "e1ac71cb8949ccbda4a2c7ebc2f04371b5b45ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
