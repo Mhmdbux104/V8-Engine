@@ -16,6 +16,23 @@
       "revId": "61d425c16312f3e6f60fa14caab20eee1dd8066c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b12ea56_657605ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-29T10:11:46Z",
+      "side": 1,
+      "message": "We could think about adding something like %LazyDeoptOnNthRuntimeAllocation(n) for testing these situations.",
+      "revId": "61d425c16312f3e6f60fa14caab20eee1dd8066c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
