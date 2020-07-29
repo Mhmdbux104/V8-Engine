@@ -3,7 +3,9 @@
 // found in the LICENSE file.
 
 #include "src/base/region-allocator.h"
+
 #include "src/base/bits.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 
 namespace v8 {
@@ -18,7 +20,7 @@ constexpr int kMaxRandomizationAttempts = 3;
 
 RegionAllocator::RegionAllocator(Address memory_region_begin,
                                  size_t memory_region_size, size_t page_size)
-    : whole_region_(memory_region_begin, memory_region_size, false),
+    : whole_region_(memory_region_begin, memory_region_size, Region::kFree),
       region_size_in_pages_(size() / page_size),
       max_load_for_randomization_(
           static_cast<size_t>(size() * kMaxLoadFactorForRandomization)),
@@ -47,7 +49,7 @@ RegionAllocator::AllRegionsSet::iterator RegionAllocator::FindRegion(
     Address address) {
   if (!whole_region_.contains(address)) return all_regions_.end();
 
-  Region key(address, 0, false);
+  Region key(address, 0, Region::kFree);
   AllRegionsSet::iterator iter = all_regions_.upper_bound(&key);
   // Regions in |all_regions_| are compared by end() values and key's end()
   // points exactly to the address we are querying, so the upper_bound will
@@ -63,7 +65,7 @@ void RegionAllocator::FreeListAddRegion(Region* region) {
 }
 
 RegionAllocator::Region* RegionAllocator::FreeListFindRegion(size_t size) {
-  Region key(0, size, false);
+  Region key(0, size, Region::kFree);
   auto iter = free_regions_.lower_bound(&key);
   return iter == free_regions_.end() ? nullptr : *iter;
 }
@@ -85,10 +87,11 @@ RegionAllocator::Region* RegionAllocator::Split(Region* region,
   DCHECK_GT(region->size(), new_size);
 
   // Create new region and put it to the lists after the |region|.
-  bool used = region->is_used();
+  DCHECK(!region->is_excluded());
+  Region::RegionState state = region->state();
   Region* new_region =
-      new Region(region->begin() + new_size, region->size() - new_size, used);
-  if (!used) {
+      new Region(region->begin() + new_size, region->size() - new_size, state);
+  if (state == Region::kFree) {
     // Remove region from the free list before updating it's size.
     FreeListRemoveRegion(region);
   }
@@ -96,7 +99,7 @@ RegionAllocator::Region* RegionAllocator::Split(Region* region,
 
   all_regions_.insert(new_region);
 
-  if (!used) {
+  if (state == Region::kFree) {
     FreeListAddRegion(region);
     FreeListAddRegion(new_region);
   }
@@ -194,6 +197,19 @@ bool RegionAllocator::AllocateRegionAt(Address requested_address, size_t size) {
   return true;
 }
 
+bool RegionAllocator::DetachRegionAt(Address requested_address, size_t size) {
+  if (!AllocateRegionAt(requested_address, size)) return false;
+  Region* region;
+  {
+    AllRegionsSet::iterator region_iter = FindRegion(requested_address);
+    DCHECK(region_iter != all_regions_.end());
+    region = *region_iter;
+  }
+  FreeListRemoveRegion(region);
+  region->set_excluded();
+  return true;
+}
+
 size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
   DCHECK(IsAligned(new_size, page_size_));
 
@@ -268,10 +284,25 @@ bool RegionAllocator::IsFree(Address address, size_t size) {
   return !region->is_used() && region->contains(address, size);
 }
 
+// static
+const char* RegionAllocator::Region::RegionStateToString(
+    RegionAllocator::Region::RegionState state) {
+  switch (state) {
+    case RegionState::kFree:
+      return "free";
+    case RegionState::kExcluded:
+      return "excluded";
+    case RegionState::kUsed:
+      return "used";
+    default:
+      UNREACHABLE();
+  }
+}
+
 void RegionAllocator::Region::Print(std::ostream& os) const {
   std::ios::fmtflags flags = os.flags(std::ios::hex | std::ios::showbase);
   os << "[" << begin() << ", " << end() << "), size: " << size();
-  os << ", " << (is_used() ? "used" : "free");
+  os << ", " << RegionState(state_);
   os.flags(flags);
 }
 
