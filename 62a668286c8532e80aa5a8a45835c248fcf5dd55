@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7007a578_4234f44d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-29T14:04:15Z",
+      "side": 1,
+      "message": "Thanks 😊 Tried to make the model close to the one in the slides without introducing any bugs. It would be great if you can provide additional feedback on the CL for me to refactor it. 😄",
+      "revId": "62a668286c8532e80aa5a8a45835c248fcf5dd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
