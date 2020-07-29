@@ -16,6 +16,46 @@
       "revId": "707d3fa1d782ad6a59b150939942872948847396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "188ac813_673437c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-29T19:36:39Z",
+      "side": 1,
+      "message": "lgtm, good catch!",
+      "revId": "707d3fa1d782ad6a59b150939942872948847396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "052cb3d3_47a17e34",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-29T19:36:39Z",
+      "side": 1,
+      "message": "Please either add a comment or adjust the name to reflect that the test is expected to fail.",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 66
+      },
+      "revId": "707d3fa1d782ad6a59b150939942872948847396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
