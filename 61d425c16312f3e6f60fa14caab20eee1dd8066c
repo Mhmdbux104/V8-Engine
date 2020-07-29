@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8e37764_7cefd934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-29T09:47:03Z",
+      "side": 1,
+      "message": "PTAL.\n\nI\u0027ve tried hard to make a regression test but failed. This is extremely hard to hit and the clusterfuzz repro is extremely fragile. Even after simplifying and tweaking it, the bug only triggered when running the code in isolation - not with mjsunit.js together.\n\nOf course I have verified locally that the faulty behavior is gone after the change.",
+      "revId": "61d425c16312f3e6f60fa14caab20eee1dd8066c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
