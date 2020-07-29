@@ -87,6 +87,30 @@
       "revId": "ce1975db25e08f75f28281e453816d736725e452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b50cd0af_ce051a7c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3738,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-29T10:47:31Z",
+      "side": 1,
+      "message": "It does feel odd though, like I shouldn\u0027t need to do it. It seems to be a failure/gap in the template argument deduction in the c++ compiler.",
+      "parentUuid": "3eff0c30_238bf38f",
+      "range": {
+        "startLine": 3738,
+        "startChar": 6,
+        "endLine": 3738,
+        "endChar": 64
+      },
+      "revId": "ce1975db25e08f75f28281e453816d736725e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
