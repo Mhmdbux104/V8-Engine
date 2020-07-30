@@ -11,6 +11,7 @@ namespace v8 {
 namespace base {
 
 using Address = RegionAllocator::Address;
+using RegionState = RegionAllocator::RegionState;
 using v8::internal::KB;
 using v8::internal::MB;
 
@@ -348,6 +349,29 @@ TEST(RegionAllocatorTest, TrimRegion) {
   // Check that the whole region is free and can be fully allocated.
   CHECK_EQ(ra.free_size(), kSize);
   CHECK_EQ(ra.AllocateRegion(kSize), kBegin);
+}
+
+TEST(RegionAllocatorTest, AllocateExcluded) {
+  const size_t kPageSize = 4 * KB;
+  const size_t kPageCount = 64;
+  const size_t kSize = kPageSize * kPageCount;
+  const Address kBegin = static_cast<Address>(kPageSize * 153);
+
+  RegionAllocator ra(kBegin, kSize, kPageSize);
+
+  Address address = kBegin + 13 * kPageSize;
+  size_t size = 37 * kPageSize;
+  CHECK(ra.AllocateRegionAt(address, size, RegionState::kExcluded));
+
+  CHECK(!ra.IsFree(address, size));
+  CHECK(!ra.AllocateRegionAt(address, size));
+  auto region_iter = ra.FindRegion(address);
+
+  CHECK((*region_iter)->is_excluded());
+  CHECK(!(*region_iter)->is_free());
+  CHECK_EQ((*region_iter)->state(), RegionState::kExcluded);
+
+  CHECK(!ra.FreeRegion(address));
 }
 
 }  // namespace base
