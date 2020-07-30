@@ -16,6 +16,75 @@
       "revId": "238bc5975eab4fc7e1bd5a67f548d5d416305aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4b8dae_6795c87b",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-30T15:15:41Z",
+      "side": 1,
+      "message": "use Array.prototype.push?",
+      "range": {
+        "startLine": 76,
+        "startChar": 56,
+        "endLine": 76,
+        "endChar": 62
+      },
+      "revId": "238bc5975eab4fc7e1bd5a67f548d5d416305aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bdff743_fdc7ba76",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-30T15:15:41Z",
+      "side": 1,
+      "message": "nit: entries?",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "238bc5975eab4fc7e1bd5a67f548d5d416305aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0f3fe6_7ed9cd91",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-30T15:15:41Z",
+      "side": 1,
+      "message": "Why do we need to pass all the entries here? How will this event be handled?",
+      "range": {
+        "startLine": 107,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "238bc5975eab4fc7e1bd5a67f548d5d416305aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
