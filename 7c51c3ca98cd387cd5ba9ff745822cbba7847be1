@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ea3f0af_a42d2f0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-30T07:51:25Z",
+      "side": 1,
+      "message": "Sorry for the churn. I refactored the code a bit and also added tests and verified they are working.\nHopefully this code would be slightly easier to follow.\n \nCurrently we only migrate deprecated maps on monomorphic state. With the current code, it isn\u0027t \nnecessary to migrate them for polymorphic. ICs don\u0027t drop deprecated maps from the feedback vector, so\ncheck maps always pass. Sathya is doing some changes which might change this behaviour (checking only\nfor first 4 maps). We can introduce the migration to polymorphic case when necessary. It is just\n5-6 lines of code. I had it in an earlier patchset (patchset 6 has it and patchset 8 removes it) \nbut removed it since it isn\u0027t useful now.\n\nPTAL. ",
+      "revId": "7c51c3ca98cd387cd5ba9ff745822cbba7847be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
