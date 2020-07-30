@@ -559,9 +559,6 @@
   # https://crbug.com/v8/10688
   'language/expressions/optional-chaining/eval-optional-call': [FAIL],
 
-  # https://bugs.chromium.org/p/v8/issues/detail?id=10768
-  'built-ins/Reflect/Symbol.toStringTag': [FAIL],
-
   # https://bugs.chromium.org/p/v8/issues/detail?id=10769
   'language/expressions/template-literal/invalid-legacy-octal-escape-sequence-8': [FAIL],
   'language/literals/string/legacy-non-octal-escape-sequence-8-strict': [FAIL],
