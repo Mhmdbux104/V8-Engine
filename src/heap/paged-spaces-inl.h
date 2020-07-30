@@ -6,6 +6,7 @@
 #define V8_HEAP_PAGED_SPACES_INL_H_
 
 #include "src/common/globals.h"
+#include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/paged-spaces.h"
 #include "src/objects/code-inl.h"
@@ -96,18 +97,20 @@ bool PagedSpace::EnsureLabMain(int size_in_bytes, AllocationOrigin origin) {
   return RefillLabMain(size_in_bytes, origin);
 }
 
-AllocationResult PagedSpace::AllocateLinearly(int size_in_bytes) {
+AllocationResult PagedSpace::AllocateFastUnaligned(int size_in_bytes) {
   Address current_top = allocation_info_.top();
   Address new_top = current_top + size_in_bytes;
   if (new_top > allocation_info_.limit())
     return AllocationResult::Retry(identity());
   DCHECK_LE(new_top, allocation_info_.limit());
   allocation_info_.set_top(new_top);
+
   return AllocationResult(HeapObject::FromAddress(current_top));
 }
 
-AllocationResult PagedSpace::TryAllocateLinearlyAligned(
-    int size_in_bytes, AllocationAlignment alignment) {
+AllocationResult PagedSpace::AllocateFastAligned(
+    int size_in_bytes, int* aligned_size_in_bytes,
+    AllocationAlignment alignment) {
   Address current_top = allocation_info_.top();
   int filler_size = Heap::GetFillToAlign(current_top, alignment);
 
@@ -116,6 +119,8 @@ AllocationResult PagedSpace::TryAllocateLinearlyAligned(
     return AllocationResult::Retry(identity());
 
   allocation_info_.set_top(new_top);
+  if (aligned_size_in_bytes)
+    *aligned_size_in_bytes = filler_size + size_in_bytes;
   if (filler_size > 0) {
     Heap::PrecedeWithFiller(ReadOnlyRoots(heap()),
                             HeapObject::FromAddress(current_top), filler_size);
@@ -126,10 +131,13 @@ AllocationResult PagedSpace::TryAllocateLinearlyAligned(
 
 AllocationResult PagedSpace::AllocateRawUnaligned(int size_in_bytes,
                                                   AllocationOrigin origin) {
+  AllocationStepAccounting();
+
   if (!EnsureLabMain(size_in_bytes, origin)) {
     return AllocationResult::Retry(identity());
   }
-  AllocationResult result = AllocateLinearly(size_in_bytes);
+
+  AllocationResult result = AllocateFastUnaligned(size_in_bytes);
   DCHECK(!result.IsRetry());
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(result.ToObjectChecked().address(),
                                       size_in_bytes);
@@ -137,6 +145,9 @@ AllocationResult PagedSpace::AllocateRawUnaligned(int size_in_bytes,
   if (FLAG_trace_allocations_origins) {
     UpdateAllocationOrigins(origin);
   }
+
+  RunAllocationStep(result.ToAddress(), size_in_bytes, size_in_bytes,
+                    size_in_bytes);
 
   return result;
 }
@@ -145,6 +156,8 @@ AllocationResult PagedSpace::AllocateRawAligned(int size_in_bytes,
                                                 AllocationAlignment alignment,
                                                 AllocationOrigin origin) {
   DCHECK_EQ(identity(), OLD_SPACE);
+  AllocationStepAccounting();
+
   int allocation_size = size_in_bytes;
   // We don't know exactly how much filler we need to align until space is
   // allocated, so assume the worst case.
@@ -153,8 +166,9 @@ AllocationResult PagedSpace::AllocateRawAligned(int size_in_bytes,
   if (!EnsureLabMain(allocation_size, origin)) {
     return AllocationResult::Retry(identity());
   }
+  int aligned_size_in_bytes;
   AllocationResult result =
-      TryAllocateLinearlyAligned(size_in_bytes, alignment);
+      AllocateFastAligned(size_in_bytes, &aligned_size_in_bytes, alignment);
   DCHECK(!result.IsRetry());
   MSAN_ALLOCATED_UNINITIALIZED_MEMORY(result.ToObjectChecked().address(),
                                       size_in_bytes);
@@ -162,6 +176,9 @@ AllocationResult PagedSpace::AllocateRawAligned(int size_in_bytes,
   if (FLAG_trace_allocations_origins) {
     UpdateAllocationOrigins(origin);
   }
+
+  RunAllocationStep(result.ToAddress(), size_in_bytes, aligned_size_in_bytes,
+                    allocation_size);
 
   return result;
 }
@@ -172,9 +189,9 @@ AllocationResult PagedSpace::AllocateRaw(int size_in_bytes,
   AllocationResult result;
 
   if (alignment != kWordAligned) {
-    result = TryAllocateLinearlyAligned(size_in_bytes, alignment);
+    result = AllocateFastAligned(size_in_bytes, nullptr, alignment);
   } else {
-    result = AllocateLinearly(size_in_bytes);
+    result = AllocateFastUnaligned(size_in_bytes);
   }
 
   if (!result.IsRetry()) {
