@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a1544a8_6ddb642d",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T14:52:13Z",
+      "side": 1,
+      "message": "Unfortunately, no. The only working alternative is a definition in the global scope.",
+      "parentUuid": "71aed39b_66f2ab23",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 66
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bae31cab_b213b830",
         "filename": "src/zone/zone-compression.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f12153_1f3fe4e4",
+        "filename": "src/zone/zone-compression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T14:52:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bae31cab_b213b830",
+      "range": {
+        "startLine": 33,
+        "startChar": 45,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f523dd77_af292c99",
+        "filename": "src/zone/zone-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T14:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0eb44b1_43098203",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "561e06d9_2a2d4cb7",
         "filename": "src/zone/zone-type-traits.h",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b262d1f4_495b793a",
+        "filename": "src/zone/zone-type-traits.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T14:52:13Z",
+      "side": 1,
+      "message": "I\u0027m thinking about also adding typedefs for containers of compressed pointers there. Will ZonePtrTraits still be fine in this case?",
+      "parentUuid": "561e06d9_2a2d4cb7",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd24d26c_a10426d5",
         "filename": "src/zone/zone-type-traits.h",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907f2ad0_095f52dd",
+        "filename": "src/zone/zone-type-traits.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T14:52:13Z",
+      "side": 1,
+      "message": "This predicate is mostly for checking that a container of compressed pointers is being allocated in a zone that supports pointer compression.\nI think reference is not a problem (we will not have containers of references), but I\u0027ll add a partial specialization for const just in case.",
+      "parentUuid": "fd24d26c_a10426d5",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
