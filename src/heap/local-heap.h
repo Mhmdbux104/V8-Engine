@@ -10,6 +10,7 @@
 
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
+#include "src/codegen/tick-counter.h"
 #include "src/execution/isolate.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/concurrent-allocator.h"
@@ -117,9 +118,12 @@ class V8_EXPORT_PRIVATE LocalHeap {
   friend class Heap;
   friend class GlobalSafepoint;
   friend class ParkedScope;
+  friend class UnparkedScope;
   friend class ConcurrentAllocator;
 };
 
+// Scope that explicitly parks LocalHeap prohibiting access to the heap and the
+// creation of Handles.
 class ParkedScope {
  public:
   explicit ParkedScope(LocalHeap* local_heap) : local_heap_(local_heap) {
@@ -127,6 +131,20 @@ class ParkedScope {
   }
 
   ~ParkedScope() { local_heap_->Unpark(); }
+
+ private:
+  LocalHeap* local_heap_;
+};
+
+// Scope that explicitly unparks LocalHeap allowing access to the heap and the
+// creation of Handles.
+class UnparkedScope {
+ public:
+  explicit UnparkedScope(LocalHeap* local_heap) : local_heap_(local_heap) {
+    local_heap_->Unpark();
+  }
+
+  ~UnparkedScope() { local_heap_->Park(); }
 
  private:
   LocalHeap* local_heap_;
