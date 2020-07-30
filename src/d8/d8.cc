@@ -1726,6 +1726,7 @@ void Shell::WorkerNew(const v8::FunctionCallbackInfo<v8::Value>& args) {
   args.Holder()->SetInternalField(0, v8::Integer::New(isolate, 0));
 
   {
+    if (!allow_new_workers_) return;
     // Don't allow workers to create more workers if the main thread
     // is waiting for existing running workers to terminate.
     base::MutexGuard lock_guard(workers_mutex_.Pointer());
@@ -3001,16 +3002,24 @@ class ProcessMessageTask : public i::CancelableTask {
   std::unique_ptr<SerializationData> data_;
 };
 
-void Worker::PostMessage(std::unique_ptr<SerializationData> data) {
+void Worker::PostTask(std::function<void()> task_poster) {
   // Hold the worker_mutex_ so that the worker thread can't delete task_runner_
   // after we've checked running_.
-  base::MutexGuard lock_guard(&worker_mutex_);
-  if (!running_.load()) {
-    return;
-  }
-  std::unique_ptr<v8::Task> task(new ProcessMessageTask(
-      task_manager_, shared_from_this(), std::move(data)));
-  task_runner_->PostNonNestableTask(std::move(task));
+  // It's ok to just grab a shared lock, because it's ok if mutiple threads post
+  // tasks concurrently, since the task_runner_ is thread-safe anyway.
+  // Also, it's ok to exit if we fail to grab the lock. If that is the case, we
+  // must be in the tear-down phase, and running_is about to be set to false
+  // anyway.
+  if (!worker_mutex_.TryLockShared()) return;
+  if (running_.load()) task_poster();
+  worker_mutex_.UnlockShared();
+}
+
+void Worker::PostMessage(std::unique_ptr<SerializationData> data) {
+  PostTask([this, &data]() {
+    task_runner_->PostNonNestableTask(std::make_unique<ProcessMessageTask>(
+        task_manager_, shared_from_this(), std::move(data)));
+  });
 }
 
 class TerminateTask : public i::CancelableTask {
@@ -3043,16 +3052,11 @@ std::unique_ptr<SerializationData> Worker::GetMessage() {
 }
 
 void Worker::Terminate() {
-  // Hold the worker_mutex_ so that the worker thread can't delete task_runner_
-  // after we've checked running_.
-  base::MutexGuard lock_guard(&worker_mutex_);
-  if (!running_.load()) {
-    return;
-  }
-  // Post a task to wake up the worker thread.
-  std::unique_ptr<v8::Task> task(
-      new TerminateTask(task_manager_, shared_from_this()));
-  task_runner_->PostTask(std::move(task));
+  PostTask([this]() {
+    // Post a task to wake up the worker thread.
+    task_runner_->PostTask(
+        std::make_unique<v8::TerminateTask>(task_manager_, shared_from_this()));
+  });
 }
 
 void Worker::WaitForThread() {
@@ -3109,12 +3113,9 @@ void Worker::ExecuteInThread() {
   Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = Shell::array_buffer_allocator;
   isolate_ = Isolate::New(create_params);
-  {
-    base::MutexGuard lock_guard(&worker_mutex_);
-    task_runner_ = g_default_platform->GetForegroundTaskRunner(isolate_);
-    task_manager_ =
-        reinterpret_cast<i::Isolate*>(isolate_)->cancelable_task_manager();
-  }
+  task_runner_ = g_default_platform->GetForegroundTaskRunner(isolate_);
+  task_manager_ =
+      reinterpret_cast<i::Isolate*>(isolate_)->cancelable_task_manager();
   // The Worker is now ready to receive messages.
   started_semaphore_.Signal();
 
@@ -3176,7 +3177,8 @@ void Worker::ExecuteInThread() {
   {
     // Hold the mutex to ensure running_ and task_runner_ change state
     // atomically (see Worker::PostMessage which reads them).
-    base::MutexGuard lock_guard(&worker_mutex_);
+    base::SharedMutexGuard<base::MutexSharedType::kExclusive> lock_guard(
+        &worker_mutex_);
     running_.store(false);
     task_runner_.reset();
     task_manager_ = nullptr;
@@ -3755,12 +3757,9 @@ class Serializer : public ValueSerializer::Delegate {
         Throw(isolate_, "ArrayBuffer could not be transferred");
         return Nothing<bool>();
       }
-
-      auto backing_store = array_buffer->GetBackingStore();
-      data_->backing_stores_.push_back(std::move(backing_store));
+      data_->backing_stores_.push_back(array_buffer->GetBackingStore());
       array_buffer->Detach();
     }
-
     return Just(true);
   }
 
@@ -3920,7 +3919,6 @@ void Shell::WaitForRunningWorkers() {
   }
 
   // Now that all workers are terminated, we can re-enable Worker creation.
-  base::MutexGuard lock_guard(workers_mutex_.Pointer());
   DCHECK(running_workers_.empty());
   allow_new_workers_ = true;
 }
