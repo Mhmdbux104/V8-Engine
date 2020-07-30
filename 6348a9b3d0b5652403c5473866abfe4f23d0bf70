@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71aed39b_66f2ab23",
+        "filename": "src/zone/accounting-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-30T14:14:48Z",
+      "side": 1,
+      "message": "would this work in the header if it were constexpr?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 66
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bae31cab_b213b830",
+        "filename": "src/zone/zone-compression.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-30T14:14:48Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be 1 when zone compression is off?",
+      "range": {
+        "startLine": 33,
+        "startChar": 45,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0eb44b1_43098203",
+        "filename": "src/zone/zone-list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-30T14:14:48Z",
+      "side": 1,
+      "message": "nit: left over",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561e06d9_2a2d4cb7",
+        "filename": "src/zone/zone-type-traits.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-30T14:14:48Z",
+      "side": 1,
+      "message": "Maybe this should be ZonePtrTraits? I recall that we were considering adding a ZoneTraits for determining if a type is allowed to be allocated in a Zone.",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd24d26c_a10426d5",
+        "filename": "src/zone/zone-type-traits.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-30T14:14:48Z",
+      "side": 1,
+      "message": "might this miss things like \"const CompressedZonePtr\u003cT\u003e\u0026\", and if yes, is that a problem?",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
