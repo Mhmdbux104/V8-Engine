@@ -40,6 +40,7 @@ class BasicBlock;
   V(ChangeInt32ToFloat64)                \
   V(ChangeInt32ToInt64)                  \
   V(ChangeInt64ToFloat64)                \
+  V(ChangeUint64ToFloat64)               \
   V(ChangeUint32ToFloat64)               \
   V(ChangeUint32ToUint64)                \
   V(Float64Abs)                          \
@@ -48,6 +49,7 @@ class BasicBlock;
   V(Float64SilenceNaN)                   \
   V(RoundFloat64ToInt32)                 \
   V(TruncateFloat64ToInt64)              \
+  V(TruncateFloat64ToUint64)             \
   V(TruncateFloat64ToWord32)             \
   V(TruncateInt64ToInt32)                \
   V(Word32ReverseBytes)                  \
