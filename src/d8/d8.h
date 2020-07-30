@@ -194,6 +194,7 @@ class Worker : public std::enable_shared_from_this<Worker> {
 
   void ProcessMessage(std::unique_ptr<SerializationData> data);
   void ProcessMessages();
+  void PostTask(std::function<void()> task_poster);
 
   class WorkerThread : public base::Thread {
    public:
@@ -224,7 +225,7 @@ class Worker : public std::enable_shared_from_this<Worker> {
 
   // Protects reading / writing task_runner_. (The TaskRunner itself doesn't
   // need locking, but accessing the Worker's data member does.)
-  base::Mutex worker_mutex_;
+  base::SharedMutex worker_mutex_;
 
   // Only accessed by the worker thread.
   Isolate* isolate_ = nullptr;
