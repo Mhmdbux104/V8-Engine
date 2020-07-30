@@ -27347,6 +27347,19 @@ struct GetDeoptValue<int64_t> {
 };
 
 template <>
+struct GetDeoptValue<uint64_t> {
+  static Maybe<uint64_t> Get(v8::Local<v8::Value> value,
+                             v8::Local<v8::Context> context) {
+    Maybe<double> result = value->NumberValue(context);
+    if (result.IsNothing()) {
+      return v8::Nothing<uint64_t>();
+    } else {
+      return v8::Just<uint64_t>(static_cast<uint64_t>(result.ToChecked()));
+    }
+  }
+};
+
+template <>
 struct GetDeoptValue<bool> {
   static Maybe<bool> Get(v8::Local<v8::Value> value,
                          v8::Local<v8::Context> context) {
@@ -27752,6 +27765,43 @@ TEST(FastApiCalls) {
   CallAndCheck<int64_t>(static_cast<int64_t>(i::Smi::kMaxValue) + 1,
                         Behavior::kNoException, ApiCheckerResult::kFastCalled,
                         v8_num(static_cast<int64_t>(i::Smi::kMaxValue) + 1));
+  CallAndCheck<int64_t>(std::numeric_limits<int64_t>::min(),
+                        Behavior::kNoException, ApiCheckerResult::kFastCalled,
+                        v8_num(std::numeric_limits<int64_t>::min()));
+  // The following test tests for (int64 max / 2 + 1), because that's a power
+  // of 2 and can be represented precisely with a double. Otherwise we get a
+  // difference between the two values.
+  CallAndCheck<int64_t>((std::numeric_limits<int64_t>::max() >> 1) + 1,
+                        Behavior::kNoException, ApiCheckerResult::kFastCalled,
+                        v8_num(static_cast<double>(
+                            (std::numeric_limits<int64_t>::max() >> 1) + 1)));
+  CallAndCheck<int64_t>(
+      std::numeric_limits<int64_t>::max(), Behavior::kNoException,
+      ApiCheckerResult::kSlowCalled,
+      v8_num(static_cast<double>(std::numeric_limits<int64_t>::max())));
+  CallAndCheck<int64_t>(
+      std::numeric_limits<int64_t>::max(), Behavior::kNoException,
+      ApiCheckerResult::kSlowCalled,
+      v8_num(static_cast<double>(std::numeric_limits<int64_t>::max()) + 1));
+
+  CallAndCheck<uint64_t>(static_cast<uint64_t>(i::Smi::kMaxValue) + 1,
+                         Behavior::kNoException, ApiCheckerResult::kFastCalled,
+                         v8_num(static_cast<uint64_t>(i::Smi::kMaxValue) + 1));
+  CallAndCheck<uint64_t>(std::numeric_limits<uint64_t>::min(),
+                         Behavior::kNoException, ApiCheckerResult::kFastCalled,
+                         v8_num(std::numeric_limits<uint64_t>::min()));
+  // The following tests test for (uint64 max / 2 + 1) and (uint64 max - 32767)
+  // because those can be represented precisely with a double. Otherwise we get
+  // a difference between the two values.
+  CallAndCheck<uint64_t>((std::numeric_limits<uint64_t>::max() >> 1) + 1,
+                         Behavior::kNoException, ApiCheckerResult::kFastCalled,
+                         v8_num(static_cast<double>(
+                             (std::numeric_limits<uint64_t>::max() >> 1) + 1)));
+  CallAndCheck<uint64_t>(std::numeric_limits<uint64_t>::max() - 32767,
+                         Behavior::kNoException, ApiCheckerResult::kFastCalled,
+                         v8_num(static_cast<double>(
+                             std::numeric_limits<uint64_t>::max() - 32767)));
+
 #endif  // V8_TARGET_ARCH_X64
 
   CallAndCheck<bool>(false, Behavior::kNoException,

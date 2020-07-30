@@ -1544,6 +1544,8 @@ void InstructionSelector::VisitNode(Node* node) {
       return MarkAsFloat64(node), VisitChangeInt64ToFloat64(node);
     case IrOpcode::kChangeUint32ToFloat64:
       return MarkAsFloat64(node), VisitChangeUint32ToFloat64(node);
+    case IrOpcode::kChangeUint64ToFloat64:
+      return MarkAsFloat64(node), VisitChangeUint64ToFloat64(node);
     case IrOpcode::kChangeFloat64ToInt32:
       return MarkAsWord32(node), VisitChangeFloat64ToInt32(node);
     case IrOpcode::kChangeFloat64ToInt64:
@@ -1561,6 +1563,8 @@ void InstructionSelector::VisitNode(Node* node) {
       }
     case IrOpcode::kTruncateFloat64ToInt64:
       return MarkAsWord64(node), VisitTruncateFloat64ToInt64(node);
+    case IrOpcode::kTruncateFloat64ToUint64:
+      return MarkAsWord64(node), VisitTruncateFloat64ToUint64(node);
     case IrOpcode::kTruncateFloat64ToUint32:
       return MarkAsWord32(node), VisitTruncateFloat64ToUint32(node);
     case IrOpcode::kTruncateFloat32ToInt32:
@@ -2496,6 +2500,10 @@ void InstructionSelector::VisitChangeFloat64ToUint64(Node* node) {
 }
 
 void InstructionSelector::VisitTruncateFloat64ToInt64(Node* node) {
+  UNIMPLEMENTED();
+}
+
+void InstructionSelector::VisitTruncateFloat64ToUint64(Node* node) {
   UNIMPLEMENTED();
 }
 
