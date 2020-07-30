@@ -4676,11 +4676,12 @@ bool ElementAccessFeedback::HasOnlyStringMaps(JSHeapBroker* broker) const {
 
 MinimorphicLoadPropertyAccessFeedback::MinimorphicLoadPropertyAccessFeedback(
     NameRef const& name, FeedbackSlotKind slot_kind, bool is_monomorphic,
-    Handle<Object> handler)
+    Handle<Object> handler, bool has_migration_target_maps)
     : ProcessedFeedback(kMinimorphicPropertyAccess, slot_kind),
       name_(name),
       is_monomorphic_(is_monomorphic),
-      handler_(handler) {
+      handler_(handler),
+      has_migration_target_maps_(has_migration_target_maps) {
   DCHECK(IsLoadICKind(slot_kind));
 }
 
@@ -4779,6 +4780,15 @@ MaybeObjectHandle TryGetMinimorphicHandler(
   }
   return initial_handler;
 }
+
+bool HasMigrationTargets(const std::vector<MapAndHandler>& maps_and_handlers) {
+  for (MapAndHandler map_and_handler : maps_and_handlers) {
+    if (map_and_handler.first->is_migration_target()) {
+      return true;
+    }
+  }
+  return false;
+}
 }  // namespace
 
 bool JSHeapBroker::CanUseFeedback(const FeedbackNexus& nexus) const {
@@ -4807,7 +4817,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
   MaybeObjectHandle handler = TryGetMinimorphicHandler(maps_and_handlers, kind);
   if (!handler.is_null()) {
     return *zone()->New<MinimorphicLoadPropertyAccessFeedback>(
-        *name, kind, nexus.ic_state() == MONOMORPHIC, handler.object());
+        *name, kind, nexus.ic_state() == MONOMORPHIC, handler.object(),
+        HasMigrationTargets(maps_and_handlers));
   }
 
   MapHandles maps;
