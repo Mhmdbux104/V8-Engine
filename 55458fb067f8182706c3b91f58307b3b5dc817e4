@@ -2,6 +2,126 @@
   "comments": [
     {
       "key": {
+        "uuid": "3eb3531e_a97ceb25",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T07:36:00Z",
+      "side": 1,
+      "message": "its",
+      "range": {
+        "startLine": 273,
+        "startChar": 47,
+        "endLine": 273,
+        "endChar": 51
+      },
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b117be5_f0c66a48",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T07:36:00Z",
+      "side": 1,
+      "message": "I think you mean |value_map|.",
+      "range": {
+        "startLine": 274,
+        "startChar": 38,
+        "endLine": 274,
+        "endChar": 45
+      },
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099fd5d8_7aca9f84",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T07:36:00Z",
+      "side": 1,
+      "message": "Please rename this to is_not_deprecated while you\u0027re here.",
+      "range": {
+        "startLine": 1779,
+        "startChar": 8,
+        "endLine": 1779,
+        "endChar": 25
+      },
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dea3d55_d1a10732",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T07:36:00Z",
+      "side": 1,
+      "message": "(map_check_failed !\u003d nullptr) please, otherwise this is easy to misunderstand.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "530c32ed_6a0fe62c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T07:36:00Z",
+      "side": 1,
+      "message": "Just inline this below.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61bfb489_2fbed9dc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T07:36:00Z",
+      "side": 1,
+      "message": "\"Check again if map matches.\" or \"Check if map matches now.\" or \"Check if new map matches.\"",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc6be6b3_5a2340f7",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 6
