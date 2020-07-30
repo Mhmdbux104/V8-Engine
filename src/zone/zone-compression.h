@@ -41,6 +41,12 @@ struct ZoneCompression {
     return reinterpret_cast<Address>(zone_pointer) & ~kOffsetMask;
   }
 
+  inline static bool CheckSameBase(const void* p1, const void* p2) {
+    if (p1 == nullptr || p2 == nullptr) return true;
+    CHECK_EQ(base_of(p1), base_of(p2));
+    return true;
+  }
+
   inline static uint32_t Compress(const void* value) {
     Address raw_value = reinterpret_cast<Address>(value);
     uint32_t compressed_value = static_cast<uint32_t>(raw_value & kOffsetMask);
