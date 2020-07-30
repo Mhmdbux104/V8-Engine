@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c2a4603_a032d291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-30T10:11:48Z",
+      "side": 1,
+      "message": "Thanks!\n\n+Clemens for sanitizer OWNERS",
+      "revId": "c26e46bac134c615b109eb995a6a8ed66fd46397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
