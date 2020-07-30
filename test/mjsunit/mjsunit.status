@@ -73,10 +73,6 @@
   # Enable once multi-byte prefixed opcodes are correctly handled
   'regress/wasm/regress-1065599': [SKIP],
 
-  # BUG(v8:9506): times out.
-  'wasm/shared-memory-worker-explicit-gc-stress': [PASS, SLOW],
-  'wasm/shared-memory-worker-gc-stress': [PASS, SLOW],
-
   ##############################################################################
   # Tests where variants make no sense.
   'd8/enable-tracing': [PASS, NO_VARIANTS],
@@ -198,10 +194,6 @@
   'big-array-literal': [SKIP],
   'big-object-literal': [SKIP],
 
-  # Too slow in debug mode BUG(v8:9506): times out.
-  'wasm/shared-memory-worker-explicit-gc-stress': [SKIP],
-  'wasm/shared-memory-worker-gc-stress': [SKIP],
-
   # For these tests, making them as slow is enough:
   'numops-fuzz-part*': [SLOW],
 
@@ -288,10 +280,6 @@
   # Too slow for gc stress.
   'asm/embenchen/box2d': [SKIP],
 
-  # Too slow for gc stress, BUG(v8:9506): times out.
-  'wasm/shared-memory-worker-explicit-gc-stress': [SKIP],
-  'wasm/shared-memory-worker-gc-stress': [SKIP],
-
   # BUG(v8:4237)
   'regress/regress-3976': [SKIP],
 
@@ -299,7 +287,6 @@
   'array-constructor': [PASS, SLOW],
   'json': [PASS, SLOW],
   'large-object-literal-slow-elements': [PASS, SLOW],
-  'harmony/sharedarraybuffer-worker-gc-stress': [PASS, SLOW],
 
   # BUG(v8:4779): Crashes flakily with stress mode on arm64.
   'array-splice': [PASS, SLOW, ['arch == arm64', NO_VARIANTS]],
@@ -633,9 +620,6 @@
   'math-floor-part1': [PASS, SLOW],
   'regress/regress-430201': [SKIP],
   'regress/regress-500980': [PASS, SLOW],
-
-  # BUG(v8:9506): times out.
-  'wasm/shared-memory-worker-explicit-gc-stress': [SKIP],
 }],  # 'tsan == True'
 
 ##############################################################################
