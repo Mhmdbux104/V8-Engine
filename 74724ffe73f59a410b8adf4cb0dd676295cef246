@@ -16,6 +16,92 @@
       "revId": "74724ffe73f59a410b8adf4cb0dd676295cef246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b05fcc7_3d3a20b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-30T12:26:05Z",
+      "side": 1,
+      "message": "LGTM modulo few minor things.\n\nThanks!",
+      "revId": "74724ffe73f59a410b8adf4cb0dd676295cef246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb2b79d3_dc6edab6",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-30T12:26:05Z",
+      "side": 1,
+      "message": "DCHECK_NE(kind, Kind::NUMBER_OF_KINDS); ?",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 2
+      },
+      "revId": "74724ffe73f59a410b8adf4cb0dd676295cef246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab6b37c1_d0b1c2bc",
+        "filename": "src/objects/code.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-30T12:26:05Z",
+      "side": 1,
+      "message": "This is redundant",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 64
+      },
+      "revId": "74724ffe73f59a410b8adf4cb0dd676295cef246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0192b40a_9544d700",
+        "filename": "src/objects/code.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-30T12:26:05Z",
+      "side": 1,
+      "message": "I understand that the first check verifies the current size with the given fields and the second check is the maximum size we can have due to the underlying type? I don\u0027t think we need the second check, but if you want to keep it, make it clear that this is from the underlying type (e.g. something like \u003c\u003d sizeof(int32_t) * 8).\n\nSame above.",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 78
+      },
+      "revId": "74724ffe73f59a410b8adf4cb0dd676295cef246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
