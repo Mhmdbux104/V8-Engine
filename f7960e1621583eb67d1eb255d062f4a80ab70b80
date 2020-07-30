@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76b50d40_81f38c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-30T21:36:11Z",
+      "side": 1,
+      "message": "Note the trigger of the parent builder is not happy about this removal:\nhttps://ci.chromium.org/p/v8/builders/ci/Linux%20Debug%20Builder/14608\n\nThis connection has to be removed as well.",
+      "revId": "f7960e1621583eb67d1eb255d062f4a80ab70b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
