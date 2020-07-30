@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "620e9588_d1160269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-30T11:05:35Z",
+      "side": 1,
+      "message": "Thanks! Decided to implement functionalities of the timeline panel in small CLs. ",
+      "revId": "238bc5975eab4fc7e1bd5a67f548d5d416305aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
