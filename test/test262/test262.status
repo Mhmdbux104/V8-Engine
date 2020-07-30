@@ -453,9 +453,6 @@
   # https://bugs.chromium.org/p/v8/issues/detail?id=7472
   'intl402/NumberFormat/currency-digits': [FAIL],
 
-  # https://github.com/tc39/test262/pull/2711
-  'intl402/DisplayNames/length': [FAIL],
-
   # https://bugs.chromium.org/p/v8/issues/detail?id=7831
   'language/statements/generators/generator-created-after-decl-inst': [FAIL],
   'language/expressions/generators/generator-created-after-decl-inst': [FAIL],
@@ -516,8 +513,9 @@
   'intl402/Locale/constructor-options-region-valid': [FAIL],
 
   # http://crbug/v8/6891
-  'intl402/Segmenter/prototype/segment/segment-tostring': [FAIL],
   'intl402/Segmenter/prototype/segment/segment-word-iterable': [FAIL],
+  'intl402/Segmenter/prototype/segment/segment-grapheme-iterable': [FAIL],
+  'intl402/Segmenter/prototype/segment/segment-sentence-iterable': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=9818
   'built-ins/AsyncFunction/proto-from-ctor-realm': [FAIL],
@@ -560,6 +558,13 @@
 
   # https://crbug.com/v8/10688
   'language/expressions/optional-chaining/eval-optional-call': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=10768
+  'built-ins/Reflect/Symbol.toStringTag': [FAIL],
+
+  # https://bugs.chromium.org/p/v8/issues/detail?id=10769
+  'language/expressions/template-literal/invalid-legacy-octal-escape-sequence-8': [FAIL],
+  'language/literals/string/legacy-non-octal-escape-sequence-8-strict': [FAIL],
 
   ######################## NEEDS INVESTIGATION ###########################
 
