@@ -16,6 +16,23 @@
       "revId": "c26e46bac134c615b109eb995a6a8ed66fd46397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7b63902_77084b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-07-30T17:18:18Z",
+      "side": 1,
+      "message": "src/sanitizer LGTM",
+      "revId": "c26e46bac134c615b109eb995a6a8ed66fd46397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
