@@ -16,6 +16,92 @@
       "revId": "7d8a0dacd80c8dffcef80cb0312e6c815ddb3824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7028fe96_ab1cfc2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-30T08:19:25Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "7d8a0dacd80c8dffcef80cb0312e6c815ddb3824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07ae54b1_2033fe3b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 11191,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-30T08:19:25Z",
+      "side": 1,
+      "message": "An equivalent assertion seems more readable: if prev_limit is within the block, then prev_limit must be the block limit.\n\nDCHECK_IMPLIES(block_start \u003c\u003d prev_limit \u0026\u0026 prev_limit \u003c\u003d block_limit, prev_limit \u003d\u003d block_limit)",
+      "range": {
+        "startLine": 11191,
+        "startChar": 4,
+        "endLine": 11191,
+        "endChar": 10
+      },
+      "revId": "7d8a0dacd80c8dffcef80cb0312e6c815ddb3824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f16fbfa_f037c876",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 11212,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-30T08:19:25Z",
+      "side": 1,
+      "message": "This cannot happen because we added one new block at the start of the scope.",
+      "range": {
+        "startLine": 11211,
+        "startChar": 4,
+        "endLine": 11212,
+        "endChar": 34
+      },
+      "revId": "7d8a0dacd80c8dffcef80cb0312e6c815ddb3824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "399ce1eb_69799d69",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 11217,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-30T08:19:25Z",
+      "side": 1,
+      "message": "This makes the previous assertion redundant.",
+      "range": {
+        "startLine": 11217,
+        "startChar": 1,
+        "endLine": 11217,
+        "endChar": 52
+      },
+      "revId": "7d8a0dacd80c8dffcef80cb0312e6c815ddb3824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
