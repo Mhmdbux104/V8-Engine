@@ -16,6 +16,24 @@
       "revId": "5ddd039bde0dc875f65280af908792abe6ef2fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ecfe3a3_1bca74a1",
+        "filename": "lib.star",
+        "patchSetId": 20
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2020-07-30T09:42:13Z",
+      "side": 1,
+      "message": "Will do this in another CL. Thanks!",
+      "parentUuid": "5d55b927_4271d143",
+      "revId": "5ddd039bde0dc875f65280af908792abe6ef2fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
