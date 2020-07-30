@@ -16,6 +16,24 @@
       "revId": "0bc3cca50b456700b76c66b956b00bc1958ed908",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b236e6_71147fac",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27771,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-30T15:28:50Z",
+      "side": 1,
+      "message": "That\u0027s a limitation of the test, as I\u0027m comparing against a v8::Value which happens to hold a Number. As we already discussed in some of the other threads, the default int64 type will perform conversions as described by the WebIDL spec. If we want to have conversions to and from full precision BigInt, we\u0027d add a separate type to the interface and one would e.g. mark the parameters with a \"conversion policy\" of some kind.",
+      "parentUuid": "78268265_84e5c62b",
+      "revId": "0bc3cca50b456700b76c66b956b00bc1958ed908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
