@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc6be6b3_5a2340f7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4817,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to define the HasMigrationTargets helper on vector\u003cMapAndHandler\u003e and avoid the additional vector.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "497bb768_b128158c",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "Forgot to mention last time: please make these all const.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c089ad9_8374c856",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "const",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b31caae7_677d698c",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "I think style guide requires a name.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb89d782_2f95e662",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps-polymorphic.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "o3?",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7be2249_d8b9d380",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps-polymorphic.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "Previous comments apply to this test too.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03bebd72_e7d434a1",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "Please split long line.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffe29d0_e3fdd180",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "Deprecates o\u0027s map.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809b53c5_07e78576",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "Please capitalize here and below.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84db02eb_3b8ca118",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-30T06:56:25Z",
+      "side": 1,
+      "message": "I think we should move this as close as possible to the call that triggered the first optimization.",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
