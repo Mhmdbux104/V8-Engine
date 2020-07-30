@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3644b5d3_e79440ef",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-30T09:18:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a60bc6_b8d93f12",
+      "revId": "d9be948b07547830ecc4a6c230bdfe8f83afc990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7701c1e0_6e3d989c",
         "filename": "src/base/region-allocator.cc",
         "patchSetId": 10
@@ -50,6 +68,24 @@
       "revId": "d9be948b07547830ecc4a6c230bdfe8f83afc990",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a678af7_38126775",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-07-30T09:18:58Z",
+      "side": 1,
+      "message": "In fact it even crashes with FreeListRemoveRegion in (as I discovered when I merged back into my other change).\n\nI\u0027ve moved RegionState out of Region (which is private to RegionAllocator) to expose it as part of RegionAllocator\u0027s API.",
+      "parentUuid": "7701c1e0_6e3d989c",
+      "revId": "d9be948b07547830ecc4a6c230bdfe8f83afc990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
