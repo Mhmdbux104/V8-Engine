@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f64d2cf_a231ae52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-30T10:21:16Z",
+      "side": 1,
+      "message": "Georg, PTAL thanks. This is necessary for support on Arm with non-simple fp aliasing.\nTobias, FYI.",
+      "revId": "8010530d5eb3243363b313966f4788dcf3eae284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
