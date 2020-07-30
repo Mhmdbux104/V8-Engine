@@ -112,7 +112,6 @@ class V8_EXPORT_PRIVATE Space : public BaseSpace {
  public:
   Space(Heap* heap, AllocationSpace id, FreeList* free_list)
       : BaseSpace(heap, id),
-        allocation_counter_(heap),
         free_list_(std::unique_ptr<FreeList>(free_list)) {
     external_backing_store_bytes_ =
         new std::atomic<size_t>[ExternalBackingStoreType::kNumTypes];
@@ -138,13 +137,6 @@ class V8_EXPORT_PRIVATE Space : public BaseSpace {
   virtual void ResumeAllocationObservers();
 
   virtual void StartNextInlineAllocationStep() {}
-
-  void AllocationStep(int bytes_since_last, Address soon_object, int size);
-
-  // An AllocationStep equivalent to be called after merging a contiguous
-  // chunk of an off-thread space into this space. The chunk is treated as a
-  // single allocation-folding group.
-  void AllocationStepAfterMerge(Address first_object_in_chunk, int size);
 
   // Returns size of objects. Can differ from the allocated size
   // (e.g. see OldLargeObjectSpace).
@@ -381,6 +373,8 @@ class LinearAllocationArea {
     set_limit(limit);
   }
 
+  void MoveStartToTop() { start_ = top_; }
+
   V8_INLINE Address start() const { return start_; }
 
   V8_INLINE void set_top(Address top) {
@@ -490,7 +484,7 @@ class LocalAllocationBuffer {
 class SpaceWithLinearArea : public Space {
  public:
   SpaceWithLinearArea(Heap* heap, AllocationSpace id, FreeList* free_list)
-      : Space(heap, id, free_list), top_on_previous_step_(0) {
+      : Space(heap, id, free_list) {
     allocation_info_.Reset(kNullAddress, kNullAddress);
   }
 
@@ -520,6 +514,12 @@ class SpaceWithLinearArea : public Space {
   // area bounded by [start, end), this function computes the limit to use to
   // allow proper observation based on existing observers. min_size specifies
   // the minimum size that the limited area should have.
+  V8_EXPORT_PRIVATE void AllocationStepAccounting();
+  V8_EXPORT_PRIVATE void RunAllocationStep(Address soon_object,
+                                           size_t size_in_bytes,
+                                           size_t aligned_size_in_bytes,
+                                           size_t allocation_size);
+
   Address ComputeLimit(Address start, Address end, size_t min_size);
   V8_EXPORT_PRIVATE virtual void UpdateInlineAllocationLimit(
       size_t min_size) = 0;
@@ -529,22 +529,8 @@ class SpaceWithLinearArea : public Space {
   void PrintAllocationsOrigins();
 
  protected:
-  // If we are doing inline allocation in steps, this method performs the 'step'
-  // operation. top is the memory address of the bump pointer at the last
-  // inline allocation (i.e. it determines the numbers of bytes actually
-  // allocated since the last step.) top_for_next_step is the address of the
-  // bump pointer where the next byte is going to be allocated from. top and
-  // top_for_next_step may be different when we cross a page boundary or reset
-  // the space.
-  // TODO(ofrobots): clarify the precise difference between this and
-  // Space::AllocationStep.
-  void InlineAllocationStep(Address top, Address top_for_next_step,
-                            Address soon_object, size_t size);
-  V8_EXPORT_PRIVATE void StartNextInlineAllocationStep() override;
-
   // TODO(ofrobots): make these private after refactoring is complete.
   LinearAllocationArea allocation_info_;
-  Address top_on_previous_step_;
 
   size_t allocations_origins_[static_cast<int>(
       AllocationOrigin::kNumberOfAllocationOrigins)] = {0};
