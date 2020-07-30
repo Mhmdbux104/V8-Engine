@@ -287,6 +287,7 @@ std::ostream& operator<<(std::ostream& os, NamedAccess const& p) {
 
 NamedAccess const& NamedAccessOf(const Operator* op) {
   DCHECK(op->opcode() == IrOpcode::kJSLoadNamed ||
+         op->opcode() == IrOpcode::kJSLoadNamedWithReceiver ||
          op->opcode() == IrOpcode::kJSStoreNamed);
   return OpParameter<NamedAccess>(op);
 }
@@ -914,6 +915,20 @@ const Operator* JSOperatorBuilder::LoadNamed(Handle<Name> name,
   return zone()->New<Operator1<NamedAccess>>(           // --
       IrOpcode::kJSLoadNamed, Operator::kNoProperties,  // opcode
       "JSLoadNamed",                                    // name
+      kArity, 1, 1, 1, 1, 2,                            // counts
+      access);                                          // parameter
+}
+
+const Operator* JSOperatorBuilder::LoadNamedWithReceiver(Handle<Name> name,
+                                             const FeedbackSource& feedback) {
+  static constexpr int kReceiver = 1;
+  static constexpr int kObject = 1;
+  static constexpr int kFeedbackVector = 1;
+  static constexpr int kArity = kReceiver + kObject + kFeedbackVector;
+  NamedAccess access(LanguageMode::kSloppy, name, feedback);
+  return zone()->New<Operator1<NamedAccess>>(           // --
+      IrOpcode::kJSLoadNamedWithReceiver, Operator::kNoProperties,  // opcode
+      "JSLoadNamedWithReceiver",                               // name
       kArity, 1, 1, 1, 1, 2,                            // counts
       access);                                          // parameter
 }

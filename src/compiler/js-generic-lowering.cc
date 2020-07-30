@@ -315,6 +315,15 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
   }
 }
 
+void JSGenericLowering::LowerJSLoadNamedWithReceiver(Node* node) {
+  JSLoadNamedWithReceiverNode n(node);
+  NamedAccess const& p = n.Parameters();
+  STATIC_ASSERT(n.FeedbackVectorIndex() == 2);
+  n->RemoveInput(n.FeedbackVectorIndex());
+  node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.name()));
+  ReplaceWithRuntimeCall(node, Runtime::kLoadFromSuper);
+}
+
 void JSGenericLowering::LowerJSLoadGlobal(Node* node) {
   JSLoadGlobalNode n(node);
   const LoadGlobalParameters& p = n.Parameters();
