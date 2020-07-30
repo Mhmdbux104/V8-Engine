@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c60e850_59182d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T09:34:43Z",
+      "side": 1,
+      "message": "lgtm with nits\nThanks!",
+      "revId": "b9c8c75722914367bce5fb6d7af83ea655a305fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d00399_83dbf8f1",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T09:34:43Z",
+      "side": 1,
+      "message": "DCHECK_NE(region_state, kFree);",
+      "revId": "b9c8c75722914367bce5fb6d7af83ea655a305fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9448d388_d95c1e95",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T09:34:43Z",
+      "side": 1,
+      "message": "is_free()",
+      "revId": "b9c8c75722914367bce5fb6d7af83ea655a305fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "727305da_34344299",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T09:34:43Z",
+      "side": 1,
+      "message": "is_free()",
+      "revId": "b9c8c75722914367bce5fb6d7af83ea655a305fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a06989b_86810a62",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-07-30T09:34:43Z",
+      "side": 1,
+      "message": "Let\u0027s call this state kAllocated.",
+      "range": {
+        "startLine": 283,
+        "startChar": 39,
+        "endLine": 283,
+        "endChar": 44
+      },
+      "revId": "b9c8c75722914367bce5fb6d7af83ea655a305fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
