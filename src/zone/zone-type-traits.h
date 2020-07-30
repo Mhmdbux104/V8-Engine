@@ -7,6 +7,10 @@
 
 #include "src/common/globals.h"
 
+#ifdef V8_COMPRESS_ZONES
+#include "src/zone/compressed-zone-ptr.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -47,9 +51,8 @@ struct ZoneTypeTraits<false> {
 
 template <>
 struct ZoneTypeTraits<true> {
-  // TODO(ishell): use CompressedZonePtr<T> here
   template <typename T>
-  using Ptr = FullZonePtr<T>;
+  using Ptr = CompressedZonePtr<T>;
 };
 
 // This requirement is necessary for being able to use memcopy in containers
