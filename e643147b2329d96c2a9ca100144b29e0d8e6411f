@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6938bbc0_207f559a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-30T09:00:23Z",
+      "side": 1,
+      "message": "PTALA, I\u0027ve refactored the DCHECKs.",
+      "revId": "e643147b2329d96c2a9ca100144b29e0d8e6411f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
