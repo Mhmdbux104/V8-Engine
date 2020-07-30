@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "174032a3_137a564d",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-30T08:11:58Z",
+      "side": 1,
+      "message": "Added a TODO. Will the user need to specify timeline track when using this method or will it store a list of all chunks of the timeline tracks?",
+      "parentUuid": "1a3e878a_a7638910",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a903a62_8adabcef",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39affb9f_14eeb0e0",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-30T08:11:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a903a62_8adabcef",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "54163a53_0f1bdcbc",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-30T08:11:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba66f6a4_291590dc",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36d2446a_074c5fa5",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 11
@@ -82,6 +154,30 @@
       "writtenOn": "2020-07-30T07:36:26Z",
       "side": 1,
       "message": "let\u0027s just rip this out as it doesn\u0027t work with multiple tracks right now.\n\nI think all interactions from here should not set any component data here but send an event instead and let the App handle the actions.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 1
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4dafbbf_e9707044",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-30T08:11:58Z",
+      "side": 1,
+      "message": "It helps me to debug some stuff, Can I keep it until we find a way how to handle navigation?",
+      "parentUuid": "36d2446a_074c5fa5",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "32229ec7_909f6b17",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-30T08:11:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aefd05c_f11da38c",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3852f477_8969c24e",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 11
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "9114570e_9e9366e1",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-30T08:11:58Z",
+      "side": 1,
+      "message": "Ack. Will the property data of the State object is a list containing all timeline tracks data. Or will there be seperate properties such as icData and mapData",
+      "parentUuid": "3852f477_8969c24e",
+      "range": {
+        "startLine": 159,
+        "startChar": 43,
+        "endLine": 159,
+        "endChar": 71
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "837f76f4_193481ab",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 11
@@ -151,6 +295,30 @@
       "writtenOn": "2020-07-30T07:36:26Z",
       "side": 1,
       "message": "why would this ever happen?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 5
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64f4788c_ee20e468",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-07-30T08:11:58Z",
+      "side": 1,
+      "message": "If we don\u0027t have any timeline tracks in timeline panel, we have same checks above for get timeline and get timelineCanvas. Still I think a better check for this method would be to check whether any data properly uploaded to the timeline-track. What do you think, should I modify it or get rid of the check since it seems trivial.",
+      "parentUuid": "837f76f4_193481ab",
       "range": {
         "startLine": 43,
         "startChar": 0,
