@@ -82,12 +82,34 @@ struct WasmModulesPerIsolate {
  * providing its implementation and have the virtual methods overwritten
  * for the events it cares about.
  */
-class Recorder {
+class V8_EXPORT Recorder {
  public:
+  // A unique identifier for a context in this Isolate.
+  // It is guaranteed to not be reused throughout the lifetime of the Isolate.
+  class ContextId {
+   public:
+    ContextId() : id_(kEmptyId) {}
+
+    bool IsEmpty() const { return id_ == kEmptyId; }
+    static const ContextId Empty() { return ContextId{kEmptyId}; }
+
+    bool operator==(const ContextId& other) const { return id_ == other.id_; }
+    bool operator!=(const ContextId& other) const { return id_ != other.id_; }
+
+   private:
+    friend class ::v8::Context;
+    friend class ::v8::internal::Isolate;
+
+    explicit ContextId(uintptr_t id) : id_(id) {}
+
+    static constexpr uintptr_t kEmptyId = 0;
+    uintptr_t id_;
+  };
+
   virtual ~Recorder() = default;
 
 #define ADD_MAIN_THREAD_EVENT(E) \
-  virtual void AddMainThreadEvent(const E& event, v8::Context::Token token) {}
+  virtual void AddMainThreadEvent(const E& event, ContextId context_id) {}
   V8_MAIN_THREAD_METRICS_EVENTS(ADD_MAIN_THREAD_EVENT)
 #undef ADD_MAIN_THREAD_EVENT
 
@@ -97,6 +119,12 @@ class Recorder {
 #undef ADD_THREAD_SAFE_EVENT
 
   virtual void NotifyIsolateDisposal() {}
+
+  // Return the context with the given id or an empty handle if the context
+  // was already garbage collected.
+  static MaybeLocal<Context> GetContext(Isolate* isolate, ContextId id);
+  // Return the unique id corresponding to the given context.
+  static ContextId GetContextId(Local<Context> context);
 };
 
 }  // namespace metrics
