@@ -547,6 +547,24 @@
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e457019_4e54db8d",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27845,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-31T13:54:41Z",
+      "side": 1,
+      "message": "Okay, now that we use the double value, there\u0027s no overflow, is there? Or are you saying that relying on the fact that the \"overflowed\" value will be wrapped to 2\u0027s complement is unsafe?",
+      "parentUuid": "cf5e6051_667103aa",
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
