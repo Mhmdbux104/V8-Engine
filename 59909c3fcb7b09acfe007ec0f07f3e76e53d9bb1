@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "cd3d3615_78e8c8c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T10:13:59Z",
+      "side": 1,
+      "message": "I made the changes on a local branch but haven\u0027t pushed yet to make the comments still easily available.",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4c9c7b6_c26dfd52",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 15
@@ -82,6 +99,54 @@
     },
     {
       "key": {
+        "uuid": "48fe5892_0148d32b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T10:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c9c7b6_c26dfd52",
+      "range": {
+        "startLine": 796,
+        "startChar": 49,
+        "endLine": 796,
+        "endChar": 79
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc908647_830cff3e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T10:13:59Z",
+      "side": 1,
+      "message": "Updated to UnparkedScopeIfNeeded\n\nFYI I was emulating AllowHandleAllocationIf which does not take a bool (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d91;drc\u003d2f42dd8c6ad5c8626a0e16702f346986ed6d6dcb)",
+      "parentUuid": "5d3a5949_8cc53dc0",
+      "range": {
+        "startLine": 796,
+        "startChar": 11,
+        "endLine": 796,
+        "endChar": 26
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e5453d_f34e65ee",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 15
@@ -105,6 +170,30 @@
     },
     {
       "key": {
+        "uuid": "a95fc7bc_4f10428a",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T10:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e5453d_f34e65ee",
+      "range": {
+        "startLine": 797,
+        "startChar": 8,
+        "endLine": 797,
+        "endChar": 39
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71c54eaf_06c45825",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 15
@@ -116,6 +205,24 @@
       "writtenOn": "2020-07-31T08:40:42Z",
       "side": 1,
       "message": "I would find it cleaner if instead of detaching and re-attaching the local heap to the tick counter, the Safepoint operation would simply be a no-op if the heap is already parked.",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d085036_7ef855ba",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T10:13:59Z",
+      "side": 1,
+      "message": "That could be an option.\n+Dominik, WDYT about changing Safepoint()?",
+      "parentUuid": "71c54eaf_06c45825",
       "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -162,6 +269,24 @@
     },
     {
       "key": {
+        "uuid": "7fc4fcd9_ce6bd0c6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T10:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83d674b7_00ee3c94",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14fb3bac_54fc8365",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 15
@@ -197,6 +322,30 @@
       "side": 1,
       "message": "Just for my understanding: what failed without the scope?",
       "parentUuid": "14fb3bac_54fc8365",
+      "range": {
+        "startLine": 3056,
+        "startChar": 0,
+        "endLine": 3056,
+        "endChar": 3
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70b38904_31c23d27",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3056,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T10:13:59Z",
+      "side": 1,
+      "message": "It was alive when calling FinalizeCode and since it was parked we couldn\u0027t access the heap there (and we needed to).\nIf we need the LocalHeap to be alive in FinalizeCode we would need to add more UnparkScopeIfNeeded scopes. Since for the moment we don\u0027t need to, theses braces benefit us.",
+      "parentUuid": "9e168a15_0d849827",
       "range": {
         "startLine": 3056,
         "startChar": 0,
@@ -249,6 +398,24 @@
     },
     {
       "key": {
+        "uuid": "41c18197_d9760958",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T10:13:59Z",
+      "side": 1,
+      "message": "Unpark() already checks that the LocalHeap is parked (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/local-heap.cc;l\u003d96;drc\u003d750e969931daa47c0f4983a607189867d275ed8f). Park() is analogous.",
+      "parentUuid": "95c3e490_bfeb45ab",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd200274_bd9d11bc",
         "filename": "src/heap/local-heap.h",
         "patchSetId": 15
@@ -263,6 +430,24 @@
       "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d370a1_42ba5eee",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T10:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd200274_bd9d11bc",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
