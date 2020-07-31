@@ -16,6 +16,23 @@
       "revId": "defd5b8d62f2f3e381be01a35a9ad90ec1e6f3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ee10df4_f356e0fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-07-31T12:27:43Z",
+      "side": 1,
+      "message": "lgtm\n\nForgot earlier: why can we not set/reset/copy/move a reference in a loop and kick of concurrent marking to test the scenario?\n\n(No need to implement now but we may want this for the library references.)",
+      "revId": "defd5b8d62f2f3e381be01a35a9ad90ec1e6f3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
