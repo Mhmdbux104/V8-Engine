@@ -898,6 +898,38 @@ TEST(Torque, UnusedImplicit) {
                 "Test6(Smi): Smi\n  Test6(implicit Smi)(Smi): Smi"));
 }
 
+TEST(Torque, ImplicitTemplateParameterInference) {
+  ExpectSuccessfulCompilation(R"(
+    macro Foo(_x: Map) {}
+    macro Foo(_x: Smi) {}
+    macro GenericMacro<T: type>(implicit x: T)() {
+      Foo(x);
+    }
+    @export
+    macro Test1(implicit x: Smi)() { GenericMacro(); }
+    @export
+    macro Test2(implicit x: Map)() { GenericMacro();  }
+  )");
+
+  ExpectFailingCompilation(
+      R"(
+    macro Foo(implicit x: Map)() {}
+    macro Foo(implicit x: Smi)() {}
+    @export
+    macro Test(implicit x: Smi)() { Foo(); }
+  )",
+      HasSubstr("cannot find suitable callable"));
+
+  ExpectFailingCompilation(
+      R"(
+    macro Foo(implicit x: Map)() {}
+    macro Foo(implicit x: Smi)() {}
+    @export
+    macro Test(implicit x: Map)() { Foo(); }
+  )",
+      HasSubstr("cannot find suitable callable"));
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
