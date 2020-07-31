@@ -583,6 +583,24 @@
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663ecd5a_fe93da30",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27845,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-31T15:00:37Z",
+      "side": 1,
+      "message": "Thanks for the information! Still, I\u0027ll refrain from using shifts unless we decide the opposite.",
+      "parentUuid": "ab6e629b_53da3748",
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
