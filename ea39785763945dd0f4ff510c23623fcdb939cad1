@@ -565,6 +565,24 @@
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab6e629b_53da3748",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27845,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T14:38:14Z",
+      "side": 1,
+      "message": "That text is saying you can\u0027t do +1 on the max value.\n\nBTW, regarding shifts it seems to depend on the language version:\n\nFor signed and non-negative a, the value of a \u003c\u003c b is a * 2b\n if it is representable in the return type, otherwise the behavior is undefined.\n(until C++14)\n\nFor signed and non-negative a, if a * 2b\n is representable in the unsigned version of the return type, then that value, converted to signed, is the value of a \u003c\u003c b (this makes it legal to create INT_MIN as 1\u003c\u003c31); otherwise the behavior is undefined.\n(since C++14)\n(until C++20)\n\nIn any case, we can easily avoid these situations.",
+      "parentUuid": "0e457019_4e54db8d",
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
