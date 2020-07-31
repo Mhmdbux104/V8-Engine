@@ -33,6 +33,80 @@
       "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d01f87_a8ecfc88",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T11:37:52Z",
+      "side": 1,
+      "message": "I hope that once we have switched exclusively to local and persistent handles, we can remove all these AllowHandleDereference scopes.",
+      "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc4b9f9_d500d24c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T11:37:52Z",
+      "side": 1,
+      "message": "Please add a comment here saying that we selectively unpark inside OptimizeGraph*.",
+      "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a963232f_ef3bb7f9",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T11:37:52Z",
+      "side": 1,
+      "message": "This makes me wonder if we shouldn\u0027t make the unparking even more fine-grained.\n\nIn general, it\u0027s not entirely clear to me when it\u0027s better to\n- be unparked by default but regularly reach safepoints, vs.\n- be parked by default but unpark (and re-park) on-demand.",
+      "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af2c0753_9eeb48f8",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T11:37:52Z",
+      "side": 1,
+      "message": "Nit: that\u0027s not needed here. We basically never use const directly on parameter variables.",
+      "range": {
+        "startLine": 133,
+        "startChar": 34,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
