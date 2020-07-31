@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "9bc21458_e2a3b95c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-31T16:27:03Z",
+      "side": 1,
+      "message": "current,",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "a87b324f7579cfddda4be78ac3ba7973859cca33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7894c5b6_86fb4a77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-31T16:27:03Z",
+      "side": 1,
+      "message": "until OSR can be run on background threads.",
+      "range": {
+        "startLine": 10,
+        "startChar": 61,
+        "endLine": 10,
+        "endChar": 62
+      },
+      "revId": "a87b324f7579cfddda4be78ac3ba7973859cca33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c432e054_6dedb5a2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -13,6 +59,23 @@
       "writtenOn": "2020-07-31T16:03:27Z",
       "side": 1,
       "message": "PTAL.\n\nThanks,\nMythri",
+      "revId": "a87b324f7579cfddda4be78ac3ba7973859cca33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2c1f3f0_5e08bc3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-07-31T16:27:03Z",
+      "side": 1,
+      "message": "LGTM, let\u0027s try this for now and re-evaluate (maybe with better TurboProp OSR heuristics so that we can help benchmarks but don\u0027t impact webpages) at a later point. ",
       "revId": "a87b324f7579cfddda4be78ac3ba7973859cca33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
