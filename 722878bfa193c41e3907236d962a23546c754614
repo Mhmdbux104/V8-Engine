@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4305ec64_6a521d11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2020-07-31T06:42:06Z",
+      "side": 1,
+      "message": "https://github.com/tc39/test262/pull/2712 is already merged into test262\nso next time we roll 262 we need this fix.",
+      "revId": "722878bfa193c41e3907236d962a23546c754614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
