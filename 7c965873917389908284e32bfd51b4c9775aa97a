@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5dc13e3_9cc25b75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-31T11:26:43Z",
+      "side": 1,
+      "message": "Some more minor fixes were necessary in https://chromium-review.googlesource.com/c/v8/v8/+/2320330/7..8\n\nV8 has a presubmit check that wants exactly one newline at the end of a file. So that\u0027s added now.\n\nPresubmit requires the copyright header everywhere also in test files. Now the test helpers are aware of the header and e.g. auto-generate it and ignore it when comparing expectations.\n\nThe `npm test` never worked on a fresh checkout. Now there\u0027s a fake_db for some tests that rely on db.\n\nThe exceptions skipped tests in v8/tools. But now the fuzzer lives in v8/tools and its own tests stopped working. This skip is removed as we also skip v8/test/mjsunit/tools. Any file referring to v8/tools is in there and is already skipped.",
+      "revId": "7c965873917389908284e32bfd51b4c9775aa97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
