@@ -1288,6 +1288,8 @@ DEFINE_BOOL(modify_field_representation_inplace, true,
             "enable in-place field representation updates")
 DEFINE_INT(max_polymorphic_map_count, 4,
            "maximum number of maps to track in POLYMORPHIC state")
+DEFINE_INT(max_minimorphic_map_count, 4,
+           "maximum number of maps to check in MINIMORPHIC state")
 
 DEFINE_BOOL(native_code_counters, DEBUG_BOOL,
             "generate extra code for manipulating stats counters")

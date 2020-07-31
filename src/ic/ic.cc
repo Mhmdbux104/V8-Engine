@@ -568,15 +568,14 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   std::vector<MapAndHandler> maps_and_handlers;
   nexus()->ExtractMapsAndHandlers(&maps_and_handlers);
   int number_of_maps = static_cast<int>(maps_and_handlers.size());
-  int deprecated_maps = 0;
   int handler_to_overwrite = -1;
 
+  std::vector<MapAndHandler> deprecated_maps_and_handlers;
   for (int i = 0; i < number_of_maps; i++) {
     Handle<Map> current_map = maps_and_handlers.at(i).first;
     MaybeObjectHandle current_handler = maps_and_handlers.at(i).second;
     if (current_map->is_deprecated()) {
-      // Filter out deprecated maps to ensure their instances get migrated.
-      ++deprecated_maps;
+      deprecated_maps_and_handlers.push_back(maps_and_handlers.at(i));
     } else if (map.is_identical_to(current_map)) {
       // If both map and handler stayed the same (and the name is also the
       // same as checked above, for keyed accesses), we're not progressing
@@ -598,7 +597,8 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   }
 
   int number_of_valid_maps =
-      number_of_maps - deprecated_maps - (handler_to_overwrite != -1);
+      number_of_maps - static_cast<int>(deprecated_maps_and_handlers.size()) -
+      (handler_to_overwrite != -1);
 
   if (number_of_valid_maps >= FLAG_max_polymorphic_map_count) return false;
   if (number_of_maps == 0 && state() != MONOMORPHIC && state() != POLYMORPHIC) {
@@ -618,6 +618,25 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
       }
     } else {
       maps_and_handlers.push_back(MapAndHandler(map, handler));
+    }
+
+    // We reorder the deprecated maps to be at the end so that we can
+    // only check against valid maps in minimorphic state.
+    if (number_of_maps > FLAG_max_minimorphic_map_count &&
+        deprecated_maps_and_handlers.size() > 0) {
+      std::vector<MapAndHandler> reordered_maps_and_handlers;
+      for (auto& map_and_handler : maps_and_handlers) {
+        Handle<Map> current_map = map_and_handler.first;
+        if (!current_map->is_deprecated()) {
+          reordered_maps_and_handlers.push_back(map_and_handler);
+        }
+      }
+
+      for (auto& map_and_handler : deprecated_maps_and_handlers) {
+        reordered_maps_and_handlers.push_back(map_and_handler);
+      }
+
+      maps_and_handlers = reordered_maps_and_handlers;
     }
 
     ConfigureVectorState(name, maps_and_handlers);

@@ -944,7 +944,20 @@ void FeedbackNexus::ConfigurePolymorphic(
     Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
   int receiver_count = static_cast<int>(maps_and_handlers.size());
   DCHECK_GT(receiver_count, 1);
-  Handle<WeakFixedArray> array = CreateArrayOfSize(receiver_count * 2);
+  Handle<WeakFixedArray> array;
+  int size = receiver_count * 2;
+
+  // Mark end of array with sentinel values if the array isn't filled
+  // up to FLAG_max_minimorphic_map_count. This will allow generated
+  // code to check for this sentinel and bail out without reading out
+  // of bounds.
+  if (receiver_count < FLAG_max_minimorphic_map_count) {
+    array = CreateArrayOfSize(size + 2);
+    CHECK(array->Get(size).GetHeapObjectAssumeStrong().IsUndefined());
+    CHECK(array->Get(size + 1).GetHeapObjectAssumeStrong().IsUndefined());
+  } else {
+    array = CreateArrayOfSize(size);
+  }
 
   for (int current = 0; current < receiver_count; ++current) {
     Handle<Map> map = maps_and_handlers[current].first;
@@ -986,10 +999,21 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
       array = WeakFixedArray::cast(heap_object);
     }
     const int increment = 2;
-    HeapObject heap_object;
     for (int i = 0; i < array.length(); i += increment) {
-      DCHECK(array.Get(i)->IsWeakOrCleared());
-      if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+      MaybeObject maybe_map = array.Get(i);
+      if (maybe_map.IsStrong()) {
+        // If we see a strong object, the current entry and next entry
+        // should be undefined. And we should've reached the end of
+        // the array.
+        DCHECK_EQ(i + 2, array.length());
+        DCHECK(array.Get(i).GetHeapObjectAssumeStrong().IsUndefined(isolate));
+        DCHECK(
+            array.Get(i + 1).GetHeapObjectAssumeStrong().IsUndefined(isolate));
+        break;
+      }
+      DCHECK(maybe_map->IsWeakOrCleared());
+      HeapObject heap_object;
+      if (maybe_map->GetHeapObjectIfWeak(&heap_object)) {
         Map map = Map::cast(heap_object);
         maps->push_back(handle(map, isolate));
         found++;
@@ -1031,11 +1055,22 @@ int FeedbackNexus::ExtractMapsAndHandlers(
       array = WeakFixedArray::cast(heap_object);
     }
     const int increment = 2;
-    HeapObject heap_object;
     maps_and_handlers->reserve(array.length() / increment);
     for (int i = 0; i < array.length(); i += increment) {
-      DCHECK(array.Get(i)->IsWeakOrCleared());
-      if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+      MaybeObject maybe_map = array.Get(i);
+      if (maybe_map.IsStrong()) {
+        // If we see a strong object, the current entry and next entry
+        // should be undefined. And we should've reached the end of
+        // the array.
+        DCHECK_EQ(i + 2, array.length());
+        DCHECK(array.Get(i).GetHeapObjectAssumeStrong().IsUndefined(isolate));
+        DCHECK(
+            array.Get(i + 1).GetHeapObjectAssumeStrong().IsUndefined(isolate));
+        break;
+      }
+      DCHECK(maybe_map->IsWeakOrCleared());
+      HeapObject heap_object;
+      if (maybe_map->GetHeapObjectIfWeak(&heap_object)) {
         MaybeObject handler = array.Get(i + 1);
         if (!handler->IsCleared()) {
           DCHECK(IC::IsHandler(handler));
@@ -1090,10 +1125,21 @@ MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
       array = WeakFixedArray::cast(heap_object);
     }
     const int increment = 2;
-    HeapObject heap_object;
     for (int i = 0; i < array.length(); i += increment) {
-      DCHECK(array.Get(i)->IsWeakOrCleared());
-      if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
+      MaybeObject maybe_map = array.Get(i);
+      if (maybe_map.IsStrong()) {
+        // If we see a strong object, the current entry and next entry
+        // should be undefined. And we should've reached the end of
+        // the array.
+        DCHECK_EQ(i + 2, array.length());
+        DCHECK(array.Get(i).GetHeapObjectAssumeStrong().IsUndefined(isolate));
+        DCHECK(
+            array.Get(i + 1).GetHeapObjectAssumeStrong().IsUndefined(isolate));
+        break;
+      }
+      DCHECK(maybe_map->IsWeakOrCleared());
+      HeapObject heap_object;
+      if (maybe_map->GetHeapObjectIfWeak(&heap_object)) {
         Map array_map = Map::cast(heap_object);
         if (array_map == *map && !array.Get(i + increment - 1)->IsCleared()) {
           MaybeObject handler = array.Get(i + increment - 1);
