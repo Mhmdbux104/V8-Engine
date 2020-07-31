@@ -16,6 +16,108 @@
       "revId": "935b6802988164730408a60ce3d731b4192a10ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00314a3b_3bdae589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-31T09:14:44Z",
+      "side": 1,
+      "message": "LGTM with a few nits",
+      "revId": "935b6802988164730408a60ce3d731b4192a10ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1345a5e7_629d1485",
+        "filename": "include/v8-metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-31T09:14:44Z",
+      "side": 1,
+      "message": "nit: there are several mentions of \"token\" in the description",
+      "revId": "935b6802988164730408a60ce3d731b4192a10ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebbc3bf7_619df70a",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-31T09:14:44Z",
+      "side": 1,
+      "message": "nit: parameter name",
+      "revId": "935b6802988164730408a60ce3d731b4192a10ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a28719f9_9a42132e",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-31T09:14:44Z",
+      "side": 1,
+      "message": "nit: parameter name",
+      "revId": "935b6802988164730408a60ce3d731b4192a10ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96da9a9_7a61ce36",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-31T09:14:44Z",
+      "side": 1,
+      "message": "nit: please change parameter name",
+      "revId": "935b6802988164730408a60ce3d731b4192a10ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38eecfb6_d8737f3c",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-07-31T09:14:44Z",
+      "side": 1,
+      "message": "nit: please also change the name of the variable",
+      "revId": "935b6802988164730408a60ce3d731b4192a10ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
