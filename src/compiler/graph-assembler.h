@@ -91,6 +91,7 @@ class BasicBlock;
   V(Word64Or)                             \
   V(WordAnd)                              \
   V(WordEqual)                            \
+  V(WordOr)                               \
   V(WordSar)                              \
   V(WordSarShiftOutZeros)                 \
   V(WordShl)                              \
@@ -291,6 +292,12 @@ class V8_EXPORT_PRIVATE GraphAssembler {
 
   Node* Word32PoisonOnSpeculation(Node* value);
 
+  Node* Deoptimize(DeoptimizeKind kind, DeoptimizeReason reason,
+                   FeedbackSource const& feedback, Node* frame_state);
+  Node* DeoptimizeIf(
+      DeoptimizeKind kind, DeoptimizeReason reason,
+      FeedbackSource const& feedback, Node* condition, Node* frame_state,
+      IsSafetyCheck is_safety_check = IsSafetyCheck::kSafetyCheck);
   Node* DeoptimizeIf(
       DeoptimizeReason reason, FeedbackSource const& feedback, Node* condition,
       Node* frame_state,

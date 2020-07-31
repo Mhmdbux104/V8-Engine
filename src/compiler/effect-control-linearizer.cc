@@ -265,8 +265,8 @@ class EffectControlLinearizer {
   Node* ObjectIsSmi(Node* value);
   Node* LoadFromSeqString(Node* receiver, Node* position, Node* is_one_byte);
   Node* TruncateWordToInt32(Node* value);
-  Node* BuildIsWeakReferenceTo(Node* maybe_object, Node* value);
   Node* BuildIsStrongReference(Node* value);
+  Node* MakeWeak(Node* value);
   Node* SmiMaxValueConstant();
   Node* SmiShiftBitsConstant();
   void TransitionElementsTo(Node* node, Node* array, ElementsKind from,
@@ -1869,7 +1869,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
   Node* vector = __ HeapConstant(feedback.vector);
   Node* feedback_slot = __ LoadField(
       AccessBuilder::ForFeedbackVectorSlot(feedback.index()), vector);
-  Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+  Node* value_map = MakeWeak(__ LoadField(AccessBuilder::ForMap(), value));
   Node* handler = p.handler()->IsSmi()
                       ? __ SmiConstant(Smi::ToInt(*p.handler()))
                       : __ HeapConstant(Handle<HeapObject>::cast(p.handler()));
@@ -1881,7 +1881,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
   // case the current state is polymorphic, and if we ever go back to
   // monomorphic start, we will deopt and reoptimize the code.
   if (p.state() == DynamicCheckMapsParameters::kMonomorphic) {
-    Node* mono_check = BuildIsWeakReferenceTo(feedback_slot, value_map);
+    Node* mono_check = __ TaggedEqual(feedback_slot, value_map);
     __ GotoIfNot(mono_check, &maybe_poly);
 
     Node* feedback_slot_handler = __ LoadField(
@@ -1919,39 +1919,50 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
                        FeedbackSource(), is_weak_fixed_array_check, frame_state,
                        IsSafetyCheck::kCriticalSafetyCheck);
 
-    Node* length = ChangeSmiToInt32(
-        __ LoadField(AccessBuilder::ForWeakFixedArrayLength(), feedback_slot));
-    auto loop = __ MakeLoopLabel(MachineRepresentation::kWord32);
-    __ Goto(&loop, __ Int32Constant(0));
-    __ Bind(&loop);
-    {
-      Node* index = loop.PhiAt(0);
-      Node* check = __ Int32LessThan(index, length);
-      __ DeoptimizeIfNot(DeoptimizeKind::kBailout,
-                         DeoptimizeReason::kMissingMap, FeedbackSource(), check,
-                         frame_state, IsSafetyCheck::kCriticalSafetyCheck);
+    CHECK_GT(FLAG_max_minimorphic_map_count, 0);
+    for (int i = 0; i < FLAG_max_minimorphic_map_count; i++) {
+      auto next_map = __ MakeLabel();
+      auto do_handler_check = __ MakeLabel();
+      constexpr int kEntrySize = 2;
+      Node* maybe_map = __ LoadField(
+          AccessBuilder::ForWeakFixedArraySlot(i * kEntrySize), feedback_slot);
+      Node* map_check = __ TaggedEqual(maybe_map, value_map);
+      __ GotoIf(map_check, &do_handler_check);
 
-      Node* maybe_map = __ LoadElement(
-          AccessBuilder::ForWeakFixedArrayElement(), feedback_slot, index);
-      auto continue_loop = __ MakeLabel();
+      bool is_last_iteration = i == FLAG_max_minimorphic_map_count - 1;
+      if (is_last_iteration) {
+        __ Deoptimize(DeoptimizeKind::kBailout,
+                      DeoptimizeReason::kAllMapChecksFailed, FeedbackSource(),
+                      frame_state);
+        __ Unreachable();
+        __ Goto(&done);
+      } else {
+        Node* search_done = __ TaggedEqual(maybe_map, __ UndefinedConstant());
+        __ DeoptimizeIf(DeoptimizeKind::kBailout, DeoptimizeReason::kMissingMap,
+                        FeedbackSource(), search_done, frame_state,
+                        IsSafetyCheck::kCriticalSafetyCheck);
 
-      __ GotoIfNot(BuildIsWeakReferenceTo(maybe_map, value_map),
-                   &continue_loop);
+        __ Goto(&next_map);
+      }
+
+      __ Bind(&do_handler_check);
       constexpr int kHandlerOffsetInEntry = 1;
-      Node* maybe_handler = __ LoadElement(
-          AccessBuilder::ForWeakFixedArrayElement(), feedback_slot,
-          __ Int32Add(index, __ Int32Constant(kHandlerOffsetInEntry)));
-
+      Node* maybe_handler =
+          __ LoadField(AccessBuilder::ForWeakFixedArraySlot(
+                           i * kEntrySize + kHandlerOffsetInEntry),
+                       feedback_slot);
+      // TODO(gsathya): Instead of emitting
+      // FLAG_max_minimorphic_map_count number of handler checks, try
+      // to emit only one handler check.
       Node* handler_check = __ TaggedEqual(maybe_handler, handler);
       __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
                          handler_check, frame_state,
                          IsSafetyCheck::kCriticalSafetyCheck);
-      __ Goto(&done);
 
-      __ Bind(&continue_loop);
-      constexpr int kEntrySize = 2;
-      index = __ Int32Add(index, __ Int32Constant(kEntrySize));
-      __ Goto(&loop, index);
+      __ Goto(&done);
+      if (!is_last_iteration) {
+        __ Bind(&next_map);
+      }
     }
   }
 
@@ -6344,19 +6355,9 @@ Node* EffectControlLinearizer::BuildIsStrongReference(Node* value) {
       __ Int32Constant(kHeapObjectTag));
 }
 
-Node* EffectControlLinearizer::BuildIsWeakReferenceTo(Node* maybe_object,
-                                                      Node* value) {
-  if (COMPRESS_POINTERS_BOOL) {
-    return __ Word32Equal(
-        __ Word32And(
-            TruncateWordToInt32(__ BitcastMaybeObjectToWord(maybe_object)),
-            __ Uint32Constant(~static_cast<uint32_t>(kWeakHeapObjectMask))),
-        TruncateWordToInt32(__ BitcastTaggedToWord(value)));
-  } else {
-    return __ WordEqual(__ WordAnd(__ BitcastMaybeObjectToWord(maybe_object),
-                                   __ IntPtrConstant(~kWeakHeapObjectMask)),
-                        __ BitcastTaggedToWord(value));
-  }
+Node* EffectControlLinearizer::MakeWeak(Node* value) {
+  return __ BitcastWordToTagged(__ WordOr(
+      __ BitcastTaggedToWord(value), __ IntPtrConstant(kWeakHeapObjectTag)));
 }
 
 #undef __
