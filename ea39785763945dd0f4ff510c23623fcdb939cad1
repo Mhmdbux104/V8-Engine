@@ -493,6 +493,24 @@
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf9131e_ecf8958f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27845,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-31T13:06:19Z",
+      "side": 1,
+      "message": "I did a quick search and found some answers that left shift is well-defined for non-negative integers, so the shift should be okay and the result will not be outside int64 range. It should be -2 if I\u0027m not wrong.",
+      "parentUuid": "fdd6a9e4_9c2efc49",
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
