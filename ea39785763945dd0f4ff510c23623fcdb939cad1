@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "a7373e40_07c90b31",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27827,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-31T12:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3162ff01_dcfa6d0f",
+      "range": {
+        "startLine": 27827,
+        "startChar": 61,
+        "endLine": 27827,
+        "endChar": 65
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "279e4db9_d379178f",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 2
@@ -129,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "412b96d1_ca3ba01d",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27832,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-31T12:02:31Z",
+      "side": 1,
+      "message": "If I get it correctly, the fast path depends on the following being true (where \"v\" is the original input value represented as double):\n\n    i: int64 \u003c- int64(v)\n    double(i) \u003d\u003d v\n\nSo in my case the int64 max is not representable as a precise value in the double range (since it\u0027s too large). OTOH the (int64 max + 1) is a power of 2, therefore it\u0027s represented nicely and the condition above holds true.",
+      "parentUuid": "3c499a23_678d8ca3",
+      "range": {
+        "startLine": 27832,
+        "startChar": 48,
+        "endLine": 27832,
+        "endChar": 77
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fde6560_78326599",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 2
@@ -149,6 +197,30 @@
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974ada61_203d4f49",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27834,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-31T12:02:31Z",
+      "side": 1,
+      "message": "I thought MSVC will complain, but since it doesn\u0027t, I\u0027ll remove this.",
+      "parentUuid": "3fde6560_78326599",
+      "range": {
+        "startLine": 27834,
+        "startChar": 0,
+        "endLine": 27834,
+        "endChar": 36
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +252,30 @@
       "writtenOn": "2020-07-31T11:34:07Z",
       "side": 1,
       "message": "This expression (signed integer overflow) has undefined behavior in C++.",
+      "range": {
+        "startLine": 27839,
+        "startChar": 24,
+        "endLine": 27839,
+        "endChar": 63
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6009d475_739d6e86",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27839,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-31T12:02:31Z",
+      "side": 1,
+      "message": "Then how can I \"safely\" pass values larger than max int64? (assuming I expect them to be \"wrapped\" in the end)",
+      "parentUuid": "2cf4ea62_16c21e3b",
       "range": {
         "startLine": 27839,
         "startChar": 24,
