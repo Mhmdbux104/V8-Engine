@@ -475,6 +475,24 @@
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdd6a9e4_9c2efc49",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27845,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T12:40:42Z",
+      "side": 1,
+      "message": "If the shift is well-defined, then its result has type int64_t, which you then cast to double. (But again, I\u0027m not even sure it\u0027s well-defined. Are you?)",
+      "parentUuid": "3f0127e6_8b6d8db1",
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
