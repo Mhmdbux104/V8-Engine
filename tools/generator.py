@@ -37,6 +37,12 @@ MIGRATED_BUILDERS = [
   "Auto-roll - wasm-spec",
   "Auto-roll - release process",
   "v8_verify_flakes",
+  "V8 Arm - builder - perf",
+  "V8 Arm64 - builder - perf",
+  "V8 Android Arm - builder - perf",
+  "V8 Android Arm64 - builder - perf",
+  "V8 Linux - builder - perf",
+  "V8 Linux64 - builder - perf",
 ]
 class StarlarkGenerator:
   def __init__(self):
