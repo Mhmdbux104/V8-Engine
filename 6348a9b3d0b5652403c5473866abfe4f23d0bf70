@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "fec28279_0115fdcb",
+        "filename": "src/zone/zone-type-traits.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-07-31T09:15:17Z",
+      "side": 1,
+      "message": "No strong opinion :)",
+      "parentUuid": "b262d1f4_495b793a",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "6348a9b3d0b5652403c5473866abfe4f23d0bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd24d26c_a10426d5",
         "filename": "src/zone/zone-type-traits.h",
         "patchSetId": 3
