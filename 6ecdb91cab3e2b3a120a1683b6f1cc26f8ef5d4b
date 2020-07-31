@@ -224,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "28db57d2_768e5131",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-07-31T09:21:18Z",
+      "side": 1,
+      "message": "what I initially meant was we could possibly do something like\nif (map_check1) {\n} else if (map_check2) {\n} else if (map_check3) {\n} else {\n  __DeoptimizeIfNot(map_check4);\n}\n\ninstead of \n__DeoptimizeIfNot(map_check1);\n__DeoptimizeIfNot(map_check2);\n__DeoptimizeIfNot(map_check3);\n__DeoptimizeIfNot(map_check4);\n\nIn the later case we generate 4 deoptimization infos where as in former we only generate 1. Maybe it\u0027s OK. I think CheckMaps generates similar (the later one) for polymorphic cases. In my later comment I said I think the later code is OK since CheckMaps does similar too. If we want we can optimize this in a followup cl.",
+      "parentUuid": "def406c0_f38b407a",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "336b2387_3fb3ea38",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 14
