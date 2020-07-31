@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "2a9a6d13_50dc6938",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27820,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T11:54:44Z",
+      "side": 1,
+      "message": "These static_cast\u0027s seem unnecessary.",
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3162ff01_dcfa6d0f",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 2
@@ -88,6 +105,30 @@
     },
     {
       "key": {
+        "uuid": "d3b0af31_fc5705a2",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27832,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T11:54:44Z",
+      "side": 1,
+      "message": "You told me about an issue with uint64, this is something else?",
+      "parentUuid": "279e4db9_d379178f",
+      "range": {
+        "startLine": 27832,
+        "startChar": 66,
+        "endLine": 27832,
+        "endChar": 77
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fde6560_78326599",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 2
@@ -105,6 +146,23 @@
         "endLine": 27834,
         "endChar": 36
       },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d557dda_97470b43",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27838,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T11:54:44Z",
+      "side": 1,
+      "message": "I\u0027d rather not do this kind of thing.",
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -151,6 +209,23 @@
         "endLine": 27841,
         "endChar": 70
       },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5663aae8_9d7f3ba2",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27845,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T11:54:44Z",
+      "side": 1,
+      "message": "If this is well-defined (not sure), then you\u0027re testing here with an input that is in the int64 range. Is that what you intended?",
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
