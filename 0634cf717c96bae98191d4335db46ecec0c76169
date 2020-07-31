@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9a2d35b_dba91956",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-07-31T11:00:22Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0634cf717c96bae98191d4335db46ecec0c76169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf6a7911_47606cb8",
+        "filename": "tools/generator.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2020-07-31T11:00:22Z",
+      "side": 1,
+      "message": "Are you committing this file? I thought it wasn\u0027t to be committed",
+      "revId": "0634cf717c96bae98191d4335db46ecec0c76169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
