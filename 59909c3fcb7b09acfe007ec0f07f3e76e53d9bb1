@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70f99ffa_b70c1e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T07:51:50Z",
+      "side": 1,
+      "message": "Neis PTAL at src/compiler\nDominik PTAL at src/heap",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66153ca9_62240545",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T07:51:50Z",
+      "side": 1,
+      "message": "Added a proper scope of the local heap. We don\u0027t need it after Optimizing.",
+      "range": {
+        "startLine": 1214,
+        "startChar": 0,
+        "endLine": 1214,
+        "endChar": 3
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14fb3bac_54fc8365",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3056,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T07:51:50Z",
+      "side": 1,
+      "message": "Added a proper scope of the local heap. We don\u0027t need it after Optimizing.",
+      "range": {
+        "startLine": 3056,
+        "startChar": 0,
+        "endLine": 3056,
+        "endChar": 3
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e96eed14_deea3e82",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T07:51:50Z",
+      "side": 1,
+      "message": "Dominik, was there a reason the mutex was not called here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 40
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7191e5_fcd69454",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T07:51:50Z",
+      "side": 1,
+      "message": "Drive-by DCHECK",
+      "range": {
+        "startLine": 81,
+        "startChar": 54,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
