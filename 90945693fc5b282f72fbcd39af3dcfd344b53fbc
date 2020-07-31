@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4bded98e_1b0c3706",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T12:48:51Z",
+      "side": 1,
+      "message": "Agreed, hopefully soon!",
+      "parentUuid": "79d01f87_a8ecfc88",
+      "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cc4b9f9_d500d24c",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 18
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "02c966a7_8c567b7b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T12:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc4b9f9_d500d24c",
+      "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a963232f_ef3bb7f9",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 18
@@ -84,6 +120,24 @@
       "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46e10720_59a4a96c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T12:48:51Z",
+      "side": 1,
+      "message": "I\u0027d argue that being parked by default (and unpark + use safepoints for specific areas) is the best choice. Let\u0027s assume that the thread was not going to access the heap but it is unparked. Then, that thread might enter a safepoint and wait until the GC is done. However, if that same thread would be parked then and there it wouldn\u0027t have been blocked.\n\nResolving this thread since I am submitting but we can continue the discussion.",
+      "parentUuid": "a963232f_ef3bb7f9",
+      "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -107,6 +161,30 @@
       "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eab7073e_81a6a505",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T12:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af2c0753_9eeb48f8",
+      "range": {
+        "startLine": 133,
+        "startChar": 34,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "90945693fc5b282f72fbcd39af3dcfd344b53fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
