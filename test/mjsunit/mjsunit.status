@@ -175,6 +175,10 @@
 
   # Needs to be adapted after changes to Function constructor. chromium:1065094
   'cross-realm-filtering': [SKIP],
+
+  # Tests testing that \8 and \9 do not parse in strict mode
+  'harmony/illegal-8-escape': [FAIL],
+  'harmony/illegal-9-escape': [FAIL]
 }],  # ALWAYS
 
 ##############################################################################
