@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c7c32bd_32771a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-31T09:11:59Z",
+      "side": 1,
+      "message": "ptal.\n\nThis CL creates thread-safe variants of V8::MoveTracedGlobalReference and V8::CopyTracedGlobalReference",
+      "revId": "cb5af6ae2b9b97bc5a97412a874a1bf203675e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
