@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2d6db4c_93e8d502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-31T12:33:04Z",
+      "side": 1,
+      "message": "Thanks for the comments, PTAL again! Got rid of the #pragma suppressions.",
+      "revId": "570446a77bc74721a56a6e0209cf6ea7b815a0c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
