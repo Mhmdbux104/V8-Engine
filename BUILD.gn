@@ -309,7 +309,8 @@ if (v8_enable_fast_torque == "") {
   v8_enable_fast_torque = v8_enable_fast_mksnapshot
 }
 if (v8_enable_zone_compression == "") {
-  v8_enable_zone_compression = false
+  v8_enable_zone_compression =
+      v8_current_cpu == "arm64" || v8_current_cpu == "x64"
 }
 if (v8_enable_heap_sandbox == "") {
   v8_enable_heap_sandbox = false
