@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0046845_480858be",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T07:19:13Z",
+      "side": 1,
+      "message": "This CL already contains quite a few TODOs. This looks like an easy one to address now.",
+      "revId": "a9395eb85fd9f84c5992e2572570c56be93fc28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04aac2d_37fbfc95",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T07:19:13Z",
+      "side": 1,
+      "message": "Please define a bool is_last_iteration at the top and use it here and in line 1931. That makes things easier to read since the loop body is not so small.",
+      "revId": "a9395eb85fd9f84c5992e2572570c56be93fc28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac8da85_4e5e2f36",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 6365,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T07:19:13Z",
+      "side": 1,
+      "message": "This is now doing the same in both cases.",
+      "revId": "a9395eb85fd9f84c5992e2572570c56be93fc28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
