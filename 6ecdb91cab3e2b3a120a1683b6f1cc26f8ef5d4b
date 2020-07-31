@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8decce3a_5847acc0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T07:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c34d4e_8e469a69",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b9dd703_7ad2fe5c",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 14
@@ -111,6 +129,30 @@
     },
     {
       "key": {
+        "uuid": "0721d172_5d33718e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T07:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d731a316_365d45b0",
+      "range": {
+        "startLine": 1921,
+        "startChar": 12,
+        "endLine": 1921,
+        "endChar": 21
+      },
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab11e23_df6e666a",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 14
@@ -146,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "def406c0_f38b407a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T07:04:37Z",
+      "side": 1,
+      "message": "Not sure which branches you mean here. Can you be more specific?",
+      "parentUuid": "4b830822_3569b109",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "336b2387_3fb3ea38",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 14
@@ -160,6 +220,24 @@
       "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e845664_642e595d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T07:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "336b2387_3fb3ea38",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +258,24 @@
     },
     {
       "key": {
+        "uuid": "4b30a020_9c510443",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T07:04:37Z",
+      "side": 1,
+      "message": "Added TODO for now.",
+      "parentUuid": "b79a5236_a3377c30",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a08fd4b_073671d8",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 14
@@ -194,6 +290,24 @@
       "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afc567fd_cea8f2ae",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T07:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a08fd4b_073671d8",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

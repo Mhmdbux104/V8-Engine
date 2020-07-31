@@ -36,6 +36,42 @@
     },
     {
       "key": {
+        "uuid": "6cb53048_20b88c67",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T07:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb588019_a9114340",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85804039_457f3f12",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T07:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb588019_a9114340",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34353c35_c6184aa7",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 8
@@ -86,6 +122,24 @@
       "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7325183_bce31f63",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T07:04:37Z",
+      "side": 1,
+      "message": "Ended up using a Strong pointer to undefined",
+      "parentUuid": "b3bb99f5_34e3d0d5",
+      "revId": "738ef6484f542296f0fc5a2b24181a64fab157ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
