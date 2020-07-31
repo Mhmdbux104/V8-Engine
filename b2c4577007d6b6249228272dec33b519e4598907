@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb9c475b_0ac6890a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-31T15:10:34Z",
+      "side": 1,
+      "message": "ptal.\nSorry, I forgot to check the last fix on the blink side before sending the CL and it turned out the previous fix was not enough.\nThis time I checked it and the blink CL successfully builds (locally) with this fix.\nI apologize for the spam.",
+      "revId": "b2c4577007d6b6249228272dec33b519e4598907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
