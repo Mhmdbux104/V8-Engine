@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bb4b7c7_8d610a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000023
+      },
+      "writtenOn": "2020-07-31T05:13:57Z",
+      "side": 1,
+      "message": "I’m migrating Chromium away from “OS_MACOSX” and saw that even though V8 has its own “V8_OS_MACOSX” it was not consistently used.\n\nTwo years ago, erikchen@ committed https://crrev.com/c/988193. That seems to have used the wrong macro. I’m fixing it here, and cleaning up two other instances that were comments.",
+      "revId": "53d7103e50732ea0f6adc1223e1d939c43918b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
