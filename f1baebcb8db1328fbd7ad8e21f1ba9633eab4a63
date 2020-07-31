@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45325754_5cd91543",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 15
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-31T08:03:28Z",
+      "side": 1,
+      "message": "This builder doesn\u0027t appear in a milo console. Given that pointer compression has landed a long time ago, could you remove this builder completely and its triggers?",
+      "revId": "f1baebcb8db1328fbd7ad8e21f1ba9633eab4a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a6fac3e_d3495700",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-07-31T08:03:28Z",
+      "side": 1,
+      "message": "Let\u0027s remove this.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 62
+      },
+      "revId": "f1baebcb8db1328fbd7ad8e21f1ba9633eab4a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
