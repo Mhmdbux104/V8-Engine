@@ -82,7 +82,12 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   //
 
   static void MoveTracedGlobal(Address** from, Address** to);
+  // MoveTracedGlobalThreadSafe maintains thread-safety for reading the handle.
+  static void MoveTracedGlobalThreadSafe(Address** from, Address** to);
   static void CopyTracedGlobal(const Address* const* from, Address** to);
+  // CopyTracedGlobalThreadSafe maintains thread-safety for reading the handle.
+  static void CopyTracedGlobalThreadSafe(const Address* const* from,
+                                         Address** to);
   static void DestroyTraced(Address* location);
   static void SetFinalizationCallbackForTraced(
       Address* location, void* parameter,
@@ -205,9 +210,10 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   class NodeIterator;
   template <class NodeType>
   class NodeSpace;
-  class PendingPhantomCallback;
-  class TracedNode;
   class OnStackTracedNodeSpace;
+  class PendingPhantomCallback;
+  class TracedGlobalHelper;
+  class TracedNode;
 
   static GlobalHandles* From(const TracedNode*);
 

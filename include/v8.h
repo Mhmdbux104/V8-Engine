@@ -9803,8 +9803,14 @@ class V8_EXPORT V8 {
                                   internal::Address** to);
   static void MoveTracedGlobalReference(internal::Address** from,
                                         internal::Address** to);
+  // Maintains thread-safety only for reading the TracedGlobal
+  static void MoveTracedGlobalReferenceThreadSafe(internal::Address** from,
+                                                  internal::Address** to);
   static void CopyTracedGlobalReference(const internal::Address* const* from,
                                         internal::Address** to);
+  // Maintains thread-safety only for reading the TracedGlobal
+  static void CopyTracedGlobalReferenceThreadSafe(
+      const internal::Address* const* from, internal::Address** to);
   static internal::Address* CopyGlobalReference(internal::Address* from);
   static void DisposeGlobal(internal::Address* global_handle);
   static void DisposeTracedGlobal(internal::Address* global_handle);
@@ -11065,7 +11071,7 @@ TracedReference<T>& TracedReference<T>::operator=(
 template <class T>
 TracedReference<T>& TracedReference<T>::operator=(TracedReference&& rhs) {
   if (this != &rhs) {
-    V8::MoveTracedGlobalReference(
+    V8::MoveTracedGlobalReferenceThreadSafe(
         reinterpret_cast<internal::Address**>(&rhs.val_),
         reinterpret_cast<internal::Address**>(&this->val_));
   }
@@ -11077,7 +11083,7 @@ TracedReference<T>& TracedReference<T>::operator=(const TracedReference& rhs) {
   if (this != &rhs) {
     this->Reset();
     if (rhs.val_ != nullptr) {
-      V8::CopyTracedGlobalReference(
+      V8::CopyTracedGlobalReferenceThreadSafe(
           reinterpret_cast<const internal::Address* const*>(&rhs.val_),
           reinterpret_cast<internal::Address**>(&this->val_));
     }

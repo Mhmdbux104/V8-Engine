@@ -966,8 +966,34 @@ Handle<Object> GlobalHandles::CopyGlobal(Address* location) {
   return global_handles->Create(*location);
 }
 
+class GlobalHandles::TracedGlobalHelper {
+ public:
+  enum class AccessMode { kNonAtomic, kAtomic };
+  template <AccessMode>
+  static void CopyTracedGlobalImpl(const Address* const* from, Address** to);
+  template <AccessMode>
+  static void MoveTracedGlobalImpl(Address** from, Address** to);
+
+ private:
+  template <AccessMode>
+  static void SetSlot(Address** slot, Address* val);
+};
+
 // static
-void GlobalHandles::CopyTracedGlobal(const Address* const* from, Address** to) {
+template <GlobalHandles::TracedGlobalHelper::AccessMode access_mode>
+void GlobalHandles::TracedGlobalHelper::SetSlot(Address** slot, Address* val) {
+  if (access_mode == AccessMode::kNonAtomic) {
+    *slot = val;
+    return;
+  }
+  reinterpret_cast<std::atomic<Address*>*>(slot)->store(
+      val, std::memory_order_relaxed);
+}
+
+// static
+template <GlobalHandles::TracedGlobalHelper::AccessMode access_mode>
+void GlobalHandles::TracedGlobalHelper::CopyTracedGlobalImpl(
+    const Address* const* from, Address** to) {
   DCHECK_NOT_NULL(*from);
   DCHECK_NULL(*to);
   const TracedNode* node = TracedNode::FromLocation(*from);
@@ -982,7 +1008,7 @@ void GlobalHandles::CopyTracedGlobal(const Address* const* from, Address** to) {
       GlobalHandles::From(const_cast<TracedNode*>(node));
   Handle<Object> o = global_handles->CreateTraced(
       node->object(), reinterpret_cast<Address*>(to), node->has_destructor());
-  *to = o.location();
+  SetSlot<access_mode>(to, o.location());
   TracedNode::Verify(global_handles, from);
   TracedNode::Verify(global_handles, to);
 #ifdef VERIFY_HEAP
@@ -992,25 +1018,14 @@ void GlobalHandles::CopyTracedGlobal(const Address* const* from, Address** to) {
 #endif  // VERIFY_HEAP
 }
 
-void GlobalHandles::MoveGlobal(Address** from, Address** to) {
-  DCHECK_NOT_NULL(*from);
-  DCHECK_NOT_NULL(*to);
-  DCHECK_EQ(*from, *to);
-  Node* node = Node::FromLocation(*from);
-  if (node->IsWeak() && node->IsPhantomResetHandle()) {
-    node->set_parameter(to);
-  }
-
-  // - Strong handles do not require fixups.
-  // - Weak handles with finalizers and callbacks are too general to fix up. For
-  //   those the callers need to ensure consistency.
-}
-
-void GlobalHandles::MoveTracedGlobal(Address** from, Address** to) {
+// static
+template <GlobalHandles::TracedGlobalHelper::AccessMode access_mode>
+void GlobalHandles::TracedGlobalHelper::MoveTracedGlobalImpl(Address** from,
+                                                             Address** to) {
   // Fast path for moving from an empty reference.
   if (!*from) {
     DestroyTraced(*to);
-    *to = nullptr;
+    SetSlot<access_mode>(to, nullptr);
     return;
   }
 
@@ -1052,7 +1067,7 @@ void GlobalHandles::MoveTracedGlobal(Address** from, Address** to) {
       Handle<Object> o = global_handles->CreateTraced(
           from_node->object(), reinterpret_cast<Address*>(to),
           from_node->has_destructor(), to_on_stack);
-      *to = o.location();
+      SetSlot<access_mode>(to, o.location());
       to_node = TracedNode::FromLocation(*to);
       DCHECK(to_node->markbit());
     } else {
@@ -1070,7 +1085,7 @@ void GlobalHandles::MoveTracedGlobal(Address** from, Address** to) {
   } else {
     // Pure heap move.
     DestroyTraced(*to);
-    *to = *from;
+    SetSlot<access_mode>(to, *from);
     to_node = from_node;
     DCHECK_NOT_NULL(*from);
     DCHECK_NOT_NULL(*to);
@@ -1082,6 +1097,46 @@ void GlobalHandles::MoveTracedGlobal(Address** from, Address** to) {
     *from = nullptr;
   }
   TracedNode::Verify(global_handles, to);
+}
+
+// static
+void GlobalHandles::CopyTracedGlobal(const Address* const* from, Address** to) {
+  TracedGlobalHelper::CopyTracedGlobalImpl<
+      TracedGlobalHelper::AccessMode::kNonAtomic>(from, to);
+}
+
+// static
+void GlobalHandles::CopyTracedGlobalThreadSafe(const Address* const* from,
+                                               Address** to) {
+  TracedGlobalHelper::CopyTracedGlobalImpl<
+      TracedGlobalHelper::AccessMode::kAtomic>(from, to);
+}
+
+// static
+void GlobalHandles::MoveTracedGlobal(Address** from, Address** to) {
+  TracedGlobalHelper::MoveTracedGlobalImpl<
+      TracedGlobalHelper::AccessMode::kNonAtomic>(from, to);
+}
+
+// static
+void GlobalHandles::MoveTracedGlobalThreadSafe(Address** from, Address** to) {
+  TracedGlobalHelper::MoveTracedGlobalImpl<
+      TracedGlobalHelper::AccessMode::kAtomic>(from, to);
+}
+
+// static
+void GlobalHandles::MoveGlobal(Address** from, Address** to) {
+  DCHECK_NOT_NULL(*from);
+  DCHECK_NOT_NULL(*to);
+  DCHECK_EQ(*from, *to);
+  Node* node = Node::FromLocation(*from);
+  if (node->IsWeak() && node->IsPhantomResetHandle()) {
+    node->set_parameter(to);
+  }
+
+  // - Strong handles do not require fixups.
+  // - Weak handles with finalizers and callbacks are too general to fix up. For
+  //   those the callers need to ensure consistency.
 }
 
 // static

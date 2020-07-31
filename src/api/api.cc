@@ -1041,9 +1041,19 @@ void V8::MoveTracedGlobalReference(internal::Address** from,
   i::GlobalHandles::MoveTracedGlobal(from, to);
 }
 
+void V8::MoveTracedGlobalReferenceThreadSafe(internal::Address** from,
+                                             internal::Address** to) {
+  i::GlobalHandles::MoveTracedGlobalThreadSafe(from, to);
+}
+
 void V8::CopyTracedGlobalReference(const internal::Address* const* from,
                                    internal::Address** to) {
   i::GlobalHandles::CopyTracedGlobal(from, to);
+}
+
+void V8::CopyTracedGlobalReferenceThreadSafe(
+    const internal::Address* const* from, internal::Address** to) {
+  i::GlobalHandles::CopyTracedGlobalThreadSafe(from, to);
 }
 
 void V8::MakeWeak(i::Address* location, void* parameter,
