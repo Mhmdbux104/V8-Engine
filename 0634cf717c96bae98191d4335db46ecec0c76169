@@ -33,6 +33,24 @@
       "revId": "0634cf717c96bae98191d4335db46ecec0c76169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af28c794_e2a9f1b9",
+        "filename": "tools/generator.py",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-07-31T11:04:12Z",
+      "side": 1,
+      "message": "Actually I will commit it, and have it there for the \u0027transitional\u0027 phase of this migration. I will remove it once we point project config to the newly generated folder",
+      "parentUuid": "cf6a7911_47606cb8",
+      "revId": "0634cf717c96bae98191d4335db46ecec0c76169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
