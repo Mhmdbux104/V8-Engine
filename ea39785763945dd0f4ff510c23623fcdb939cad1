@@ -177,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "9dc91d79_6eec7ddf",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27832,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T12:11:02Z",
+      "side": 1,
+      "message": "Yes this is expected. As I mentioned, ultimately we don\u0027t want to deopt in these cases but the UseInfo we currently use does result in a deopt.",
+      "parentUuid": "412b96d1_ca3ba01d",
+      "range": {
+        "startLine": 27832,
+        "startChar": 48,
+        "endLine": 27832,
+        "endChar": 77
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fde6560_78326599",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 2
@@ -276,6 +300,30 @@
       "side": 1,
       "message": "Then how can I \"safely\" pass values larger than max int64? (assuming I expect them to be \"wrapped\" in the end)",
       "parentUuid": "2cf4ea62_16c21e3b",
+      "range": {
+        "startLine": 27839,
+        "startChar": 24,
+        "endLine": 27839,
+        "endChar": 63
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f10afb_77240438",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27839,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T12:11:02Z",
+      "side": 1,
+      "message": "The first argument is the expected value. The expected value must be an int64 number. The actual argument for the callback is the last argument to CallAndCheck, it\u0027s a JS value and there are many ways to construct a big number there, e.g. by doing v8_num on double arithmetic or running a JS expression.",
+      "parentUuid": "6009d475_739d6e86",
       "range": {
         "startLine": 27839,
         "startChar": 24,
