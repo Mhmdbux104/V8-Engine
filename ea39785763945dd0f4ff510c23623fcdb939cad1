@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "3162ff01_dcfa6d0f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27827,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-31T11:34:07Z",
+      "side": 1,
+      "message": "nit: / 2\n\nI favour using arithmetic operators for numerical values and keep bitwise operators for bitfields/-masks.\n\nSame below.",
+      "range": {
+        "startLine": 27827,
+        "startChar": 61,
+        "endLine": 27827,
+        "endChar": 65
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "279e4db9_d379178f",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 2
@@ -35,6 +58,98 @@
         "startChar": 66,
         "endLine": 27832,
         "endChar": 77
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c499a23_678d8ca3",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27832,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-31T11:34:07Z",
+      "side": 1,
+      "message": "Why is this slow path?",
+      "range": {
+        "startLine": 27832,
+        "startChar": 48,
+        "endLine": 27832,
+        "endChar": 77
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fde6560_78326599",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27834,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-31T11:34:07Z",
+      "side": 1,
+      "message": "Is this required for msvc build? Then you need to un-comment (and wrap in another ifdef).",
+      "range": {
+        "startLine": 27834,
+        "startChar": 0,
+        "endLine": 27834,
+        "endChar": 36
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf4ea62_16c21e3b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27839,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-31T11:34:07Z",
+      "side": 1,
+      "message": "This expression (signed integer overflow) has undefined behavior in C++.",
+      "range": {
+        "startLine": 27839,
+        "startChar": 24,
+        "endLine": 27839,
+        "endChar": 63
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa1c7ba_d8fbdfb4",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27841,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-07-31T11:34:07Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 27841,
+        "startChar": 31,
+        "endLine": 27841,
+        "endChar": 70
       },
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
