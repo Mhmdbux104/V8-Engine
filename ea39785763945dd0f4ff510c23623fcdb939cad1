@@ -16,6 +16,29 @@
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "279e4db9_d379178f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27832,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-07-31T11:14:18Z",
+      "side": 1,
+      "message": "As we talked offline, this should go down the fast path. I\u0027ll check what\u0027s happening there.",
+      "range": {
+        "startLine": 27832,
+        "startChar": 66,
+        "endLine": 27832,
+        "endChar": 77
+      },
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
