@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23f4e45f_d234d229",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 6360,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-07-31T09:57:44Z",
+      "side": 1,
+      "message": "After offline discussion with Igor, leaving this as a TODO for now as we have to change the CSA version of this as well to be consistent (and add a test). Will do this in a follow up CL.",
+      "revId": "66020126de3e5aab88b08797aa009f1ac6c79aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
