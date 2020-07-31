@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d81821cb_4aa36eb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-07-31T22:04:02Z",
+      "side": 1,
+      "message": "binji@ for the actual review\n\nadamk@ for the bootstraper owner part\n\nA question about unused user counters. What\u0027s the proper procedure here to remove them? Do we leave them as is? Anything upstream?",
+      "revId": "75a9f0766ae1850de5d684140ce6f7de09fa6b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
