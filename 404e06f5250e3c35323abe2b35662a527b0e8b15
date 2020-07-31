@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c40f0ff5_eb08d802",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T06:51:43Z",
+      "side": 1,
+      "message": "Something is wrong with this sentence.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "404e06f5250e3c35323abe2b35662a527b0e8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f412e49_ecb29dea",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -16,6 +39,103 @@
       "revId": "404e06f5250e3c35323abe2b35662a527b0e8b15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f75711f4_0de185bf",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T06:51:43Z",
+      "side": 1,
+      "message": "Please add a comment here on why the migration is only attempted if we saw a monomorphic state at compile time.",
+      "revId": "404e06f5250e3c35323abe2b35662a527b0e8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba643e0_0b2a5c2f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T06:51:43Z",
+      "side": 1,
+      "message": "Nit:\n\nDeoptimizeReason reason \u003d\n    (p.state() \u003d\u003d DynamicCheckMapsParameters::kMonomorphic) ? \n    DeoptimizeKind::kBailout : \n    DeoptimizeReason::kTransitionedToMonomorphicIC;\n__ DeoptimizeIfNot(reason, FeedbackSource(), is_poly_or_megamorphic,\n                   frame_state, IsSafetyCheck::kCriticalSafetyCheck);",
+      "revId": "404e06f5250e3c35323abe2b35662a527b0e8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703e92b8_346035b6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4827,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T06:51:43Z",
+      "side": 1,
+      "message": "Oh sorry, I missed that you need to do this extraction anyways. Then I actually prefer the old version with HasMigrationTargets for MapHandles. But feel free to keep the new version.",
+      "revId": "404e06f5250e3c35323abe2b35662a527b0e8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c68c0350_79516431",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps-polymorphic.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T06:51:43Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "404e06f5250e3c35323abe2b35662a527b0e8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e624e78_689012d7",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T06:51:43Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "404e06f5250e3c35323abe2b35662a527b0e8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

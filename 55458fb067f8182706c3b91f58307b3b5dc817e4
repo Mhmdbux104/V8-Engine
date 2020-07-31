@@ -607,6 +607,24 @@
       "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3298d29_2c707b7d",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T06:51:43Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you move it up to line 19? Otherwise the bytecode (and feedback) could get flushed from that point on.",
+      "parentUuid": "0804ee59_ac35352e",
+      "revId": "55458fb067f8182706c3b91f58307b3b5dc817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
