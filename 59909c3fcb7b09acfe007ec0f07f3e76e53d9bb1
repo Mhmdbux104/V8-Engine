@@ -229,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "0b3e9509_6a783c9c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-31T10:28:44Z",
+      "side": 1,
+      "message": "I remember that we discussed this, we initially tried to avoid it though. I guess it makes sense to change Safepoint() to bail out if the thread is parked.",
+      "parentUuid": "6d085036_7ef855ba",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66153ca9_62240545",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 15
@@ -369,6 +387,30 @@
       "writtenOn": "2020-07-31T07:51:50Z",
       "side": 1,
       "message": "Dominik, was there a reason the mutex was not called here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 40
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f67227_07dda4ff",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-07-31T10:28:44Z",
+      "side": 1,
+      "message": "Yes, we don\u0027t need to lock the mutex here since state_ is only modified from one thread, the thread of the local heap. LocalHeap::IsHandleDereferenceAllowed is only invoked from that thread, verified by the DCHECK above.",
+      "parentUuid": "e96eed14_deea3e82",
       "range": {
         "startLine": 78,
         "startChar": 2,
