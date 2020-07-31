@@ -33,6 +33,24 @@
       "revId": "defd5b8d62f2f3e381be01a35a9ad90ec1e6f3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc50bf41_dc912c2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-07-31T13:00:03Z",
+      "side": 1,
+      "message": "The problem I had was that V8TestingScope, which blink uses to establish an isolate for testing, doesn\u0027t work out-of-the-box in blink_heap_unittests.\nIt requires setting up an environment that is different than the one set up by blink_heap_unittests.\nIt is currently used in blink_unittests, so I tried to adapt the environment based on the one blink_unittests uses but there were a lot of roadblocks and it seemed to be taking more time than it is worth.\nI still think that using V8TestingScope would probably be simpler than establishing an isolate manually.\nBottom line is that the actual test would probably work but blink_heap_unittests is not set up in a way that supports it right now.",
+      "parentUuid": "3ee10df4_f356e0fa",
+      "revId": "defd5b8d62f2f3e381be01a35a9ad90ec1e6f3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
