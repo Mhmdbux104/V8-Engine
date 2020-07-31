@@ -19,6 +19,109 @@
     },
     {
       "key": {
+        "uuid": "1a883f3d_878a425e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T08:40:42Z",
+      "side": 1,
+      "message": "Cool! Some comments and thoughts below.",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4c9c7b6_c26dfd52",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T08:40:42Z",
+      "side": 1,
+      "message": "Just take TickCounter* here directly, the scope doesn\u0027t need to know about compilation infos.",
+      "range": {
+        "startLine": 796,
+        "startChar": 49,
+        "endLine": 796,
+        "endChar": 79
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3a5949_8cc53dc0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T08:40:42Z",
+      "side": 1,
+      "message": "The If suffix suggests to me that a condition is given as argument. Since that\u0027s not the case, maybe call the class UnparkedIfNeededScope or similar.",
+      "range": {
+        "startLine": 796,
+        "startChar": 11,
+        "endLine": 796,
+        "endChar": 26
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e5453d_f34e65ee",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T08:40:42Z",
+      "side": 1,
+      "message": "That\u0027s redundant.",
+      "range": {
+        "startLine": 797,
+        "startChar": 8,
+        "endLine": 797,
+        "endChar": 39
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c54eaf_06c45825",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T08:40:42Z",
+      "side": 1,
+      "message": "I would find it cleaner if instead of detaching and re-attaching the local heap to the tick counter, the Safepoint operation would simply be a no-op if the heap is already parked.",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66153ca9_62240545",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 15
@@ -42,6 +145,23 @@
     },
     {
       "key": {
+        "uuid": "83d674b7_00ee3c94",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T08:40:42Z",
+      "side": 1,
+      "message": "Can we move this into TypedLoweringPhase? Ideally with a comment why it\u0027s needed.",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14fb3bac_54fc8365",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 15
@@ -53,6 +173,30 @@
       "writtenOn": "2020-07-31T07:51:50Z",
       "side": 1,
       "message": "Added a proper scope of the local heap. We don\u0027t need it after Optimizing.",
+      "range": {
+        "startLine": 3056,
+        "startChar": 0,
+        "endLine": 3056,
+        "endChar": 3
+      },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e168a15_0d849827",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3056,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T08:40:42Z",
+      "side": 1,
+      "message": "Just for my understanding: what failed without the scope?",
+      "parentUuid": "14fb3bac_54fc8365",
       "range": {
         "startLine": 3056,
         "startChar": 0,
@@ -82,6 +226,40 @@
         "endLine": 78,
         "endChar": 40
       },
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c3e490_bfeb45ab",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T08:40:42Z",
+      "side": 1,
+      "message": "Can we make Park and Unpark (or at least these scopes) either CHECK that the heap is not already parked/unparked, or be a noop in that case?",
+      "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd200274_bd9d11bc",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T08:40:42Z",
+      "side": 1,
+      "message": "BTW, this can be LocalHeap* const. Also in ParkedScope.",
       "revId": "59909c3fcb7b09acfe007ec0f07f3e76e53d9bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
