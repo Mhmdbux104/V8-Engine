@@ -529,6 +529,24 @@
       "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5e6051_667103aa",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27845,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-07-31T13:44:48Z",
+      "side": 1,
+      "message": "According to what I found, any overflowing arithmetic (including shifts) on signed integers is undefined.\n\n\"When signed integer arithmetic operation overflows (the result does not fit in the result type), the behavior is undefined: it may wrap around according to the rules of the representation (typically 2\u0027s complement), it may trap on some platforms or due to compiler options (e.g. -ftrapv in GCC and Clang), it can sometimes saturate to minimal or maximal value (on many DSPs), or may be completely optimized out by the compiler.\"\n\nhttps://en.cppreference.com/w/cpp/language/operator_arithmetic",
+      "parentUuid": "84669ed1_bdab2554",
+      "revId": "ea39785763945dd0f4ff510c23623fcdb939cad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
