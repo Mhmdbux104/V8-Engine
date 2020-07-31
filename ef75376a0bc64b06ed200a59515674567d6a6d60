@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba9497b_0c62002f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-07-31T13:56:49Z",
+      "side": 1,
+      "message": "PTAL\nThanks!",
+      "revId": "ef75376a0bc64b06ed200a59515674567d6a6d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d1f50aa_12a6b52c",
+        "filename": "perf.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-07-31T13:56:49Z",
+      "side": 1,
+      "message": "I wonder if it would not be possible to get all these target_* properties from the scr MB side? Superficially looking in the recipe, I would say it is quite possible.",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 40
+      },
+      "revId": "ef75376a0bc64b06ed200a59515674567d6a6d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
