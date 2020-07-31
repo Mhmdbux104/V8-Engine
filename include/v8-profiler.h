@@ -6,6 +6,8 @@
 #define V8_V8_PROFILER_H_
 
 #include <limits.h>
+#include <stdint.h>
+
 #include <memory>
 #include <unordered_set>
 #include <vector>
@@ -735,6 +737,11 @@ class V8_EXPORT EmbedderGraph {
      * |HeapSnapshot|.
      */
     virtual NativeObject GetNativeObject() { return nullptr; }
+
+    /**
+     * Custom data the embedder may attach to a node.
+     */
+    virtual uint8_t Data() { return 0; }
 
     Node(const Node&) = delete;
     Node& operator=(const Node&) = delete;
