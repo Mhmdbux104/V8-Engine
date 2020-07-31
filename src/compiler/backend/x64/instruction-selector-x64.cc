@@ -1435,6 +1435,7 @@ void VisitFloatUnop(InstructionSelector* selector, Node* node, Node* input,
   V(ChangeFloat64ToInt64, kSSEFloat64ToInt64)                            \
   V(ChangeFloat64ToUint32, kSSEFloat64ToUint32 | MiscField::encode(1))   \
   V(TruncateFloat64ToInt64, kSSEFloat64ToInt64)                          \
+  V(TruncateFloat64ToUint64, kSSEFloat64ToUint64)                        \
   V(TruncateFloat64ToUint32, kSSEFloat64ToUint32 | MiscField::encode(0)) \
   V(ChangeFloat64ToUint64, kSSEFloat64ToUint64)                          \
   V(TruncateFloat64ToFloat32, kSSEFloat64ToFloat32)                      \
@@ -1443,6 +1444,7 @@ void VisitFloatUnop(InstructionSelector* selector, Node* node, Node* input,
   V(TruncateFloat32ToUint32, kSSEFloat32ToUint32)                        \
   V(ChangeInt32ToFloat64, kSSEInt32ToFloat64)                            \
   V(ChangeInt64ToFloat64, kSSEInt64ToFloat64)                            \
+  V(ChangeUint64ToFloat64, kSSEUint64ToFloat64)                          \
   V(ChangeUint32ToFloat64, kSSEUint32ToFloat64)                          \
   V(RoundFloat64ToInt32, kSSEFloat64ToInt32)                             \
   V(RoundInt32ToFloat32, kSSEInt32ToFloat32)                             \
