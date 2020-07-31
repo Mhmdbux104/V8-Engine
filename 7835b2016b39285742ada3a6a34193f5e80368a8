@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b89309a6_ccaeac12",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-07-31T09:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd47ad85_adb8e994",
+      "range": {
+        "startLine": 83,
+        "startChar": 61,
+        "endLine": 83,
+        "endChar": 101
+      },
+      "revId": "7835b2016b39285742ada3a6a34193f5e80368a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9f4a123_1304a5f0",
         "filename": "DEPS",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "7835b2016b39285742ada3a6a34193f5e80368a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6114562b_c19ecb27",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-07-31T09:53:13Z",
+      "side": 1,
+      "message": "yes as seen here https://crrev.com/c/2310800/8/DEPS#771",
+      "parentUuid": "e9f4a123_1304a5f0",
+      "range": {
+        "startLine": 167,
+        "startChar": 82,
+        "endLine": 167,
+        "endChar": 84
+      },
+      "revId": "7835b2016b39285742ada3a6a34193f5e80368a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
