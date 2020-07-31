@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8366b964_9dc153dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-07-31T15:36:56Z",
+      "side": 1,
+      "message": "Georg PTAL\n\nI forgot to upload this change on the previous CL",
+      "revId": "2bf0f493f4dcaacbff3d2682c388e8b1115161d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
