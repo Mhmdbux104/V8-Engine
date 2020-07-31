@@ -16,6 +16,29 @@
       "revId": "cb5af6ae2b9b97bc5a97412a874a1bf203675e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08ddf425_213a8451",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9807,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-07-31T09:48:20Z",
+      "side": 1,
+      "message": "The name is misleading since the function is not thread-safe.\n\nMost of the references are TracedReference and they now have atomic setters. There is only one use case of V8::MoveTracedGlobalReference remaining in TracedGlobal.\n\nI don\u0027t think it is worthwhile introducing a new function to keep the TracedGlobal case non-atomic.\n\nLet\u0027s keep a single V8::MoveTracedGlobalReference and make the setter atomic there?",
+      "range": {
+        "startLine": 9807,
+        "startChar": 40,
+        "endLine": 9807,
+        "endChar": 49
+      },
+      "revId": "cb5af6ae2b9b97bc5a97412a874a1bf203675e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
