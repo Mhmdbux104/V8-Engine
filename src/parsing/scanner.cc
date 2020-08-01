@@ -413,6 +413,14 @@ bool Scanner::ScanEscape() {
     case '7':
       c = ScanOctalEscape<capture_raw>(c, 2);
       break;
+    case '8':  // Fall through.
+    case '9':
+      // '\8' and '\9' are disallowed in strict mode.
+      // Re-use the octal error state to propagate the error.
+      octal_pos_ = Location(source_pos() - 2, source_pos() - 1);
+      octal_message_ = capture_raw ? MessageTemplate::kTemplate8Or9Escape
+                                   : MessageTemplate::kStrict8Or9Escape;
+      break;
   }
 
   // Other escaped characters are interpreted as their non-escaped version.
