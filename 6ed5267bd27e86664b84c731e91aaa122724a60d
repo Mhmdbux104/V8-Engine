@@ -63,6 +63,30 @@
       "revId": "6ed5267bd27e86664b84c731e91aaa122724a60d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8742af10_8ea8a82d",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-03T14:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27779bb0_ceac2ce2",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 25
+      },
+      "revId": "6ed5267bd27e86664b84c731e91aaa122724a60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
