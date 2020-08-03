@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "913ff6d7_d46c62e4",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 25
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-03T12:46:17Z",
+      "side": 1,
+      "message": "Doesn\u0027t this create a diff? Will this work, i.e. don\u0027t pools need to be fully qualified?\n\nE.g. https://chromium-swarm.appspot.com/task?id\u003d4dcc9b67de153a10\u0026o\u003dtrue\u0026w\u003dtrue has pool luci.v8.ci\n\nAlso, why is this for ci only and not try?",
+      "range": {
+        "startLine": 32,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "589cd4566c518a5c46c750109033cc3cf8b0a042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
