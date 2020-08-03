@@ -27318,13 +27318,13 @@ static const int kV8WrapperTypeIndex = 0;
 static const int kV8WrapperObjectIndex = 1;
 
 template <typename T>
-struct GetDeoptValue {
+struct ConvertJSValue {
   static Maybe<T> Get(v8::Local<v8::Value> value,
                       v8::Local<v8::Context> context);
 };
 
 template <>
-struct GetDeoptValue<int32_t> {
+struct ConvertJSValue<int32_t> {
   static Maybe<int32_t> Get(v8::Local<v8::Value> value,
                             v8::Local<v8::Context> context) {
     return value->Int32Value(context);
@@ -27332,7 +27332,7 @@ struct GetDeoptValue<int32_t> {
 };
 
 template <>
-struct GetDeoptValue<uint32_t> {
+struct ConvertJSValue<uint32_t> {
   static Maybe<uint32_t> Get(v8::Local<v8::Value> value,
                              v8::Local<v8::Context> context) {
     return value->Uint32Value(context);
@@ -27340,15 +27340,25 @@ struct GetDeoptValue<uint32_t> {
 };
 
 template <>
-struct GetDeoptValue<int64_t> {
+struct ConvertJSValue<int64_t> {
   static Maybe<int64_t> Get(v8::Local<v8::Value> value,
                             v8::Local<v8::Context> context) {
-    return value->IntegerValue(context);
+    Maybe<int64_t> result = value->IntegerValue(context);
+    Maybe<double> double_result = value->NumberValue(context);
+    if (!double_result.IsJust()) {
+      return result;
+    }
+    if (std::isinf(double_result.ToChecked()) ||
+        std::isnan(double_result.ToChecked())) {
+      return v8::Just(int64_t(0));
+    }
+
+    return result;
   }
 };
 
 template <>
-struct GetDeoptValue<bool> {
+struct ConvertJSValue<bool> {
   static Maybe<bool> Get(v8::Local<v8::Value> value,
                          v8::Local<v8::Context> context) {
     return v8::Just<bool>(value->BooleanValue(CcTest::isolate()));
@@ -27433,7 +27443,7 @@ struct ApiNumberChecker : BasicApiChecker<T, ApiNumberChecker<T>> {
     checker->result_ |= ApiCheckerResult::kSlowCalled;
 
     LocalContext env;
-    checker->slow_value_ = GetDeoptValue<T>::Get(info[0], env.local());
+    checker->slow_value_ = ConvertJSValue<T>::Get(info[0], env.local());
 
     if (checker->raise_exception_) {
       info.GetIsolate()->ThrowException(v8_str("Callback error"));
@@ -27749,12 +27759,6 @@ TEST(FastApiCalls) {
   CallAndCheck<uint32_t>(i::Smi::kMaxValue, Behavior::kNoException,
                          ApiCheckerResult::kFastCalled,
                          v8_num(i::Smi::kMaxValue));
-#ifdef V8_TARGET_ARCH_X64
-  CallAndCheck<int64_t>(static_cast<int64_t>(i::Smi::kMaxValue) + 1,
-                        Behavior::kNoException, ApiCheckerResult::kFastCalled,
-                        v8_num(static_cast<int64_t>(i::Smi::kMaxValue) + 1));
-#endif  // V8_TARGET_ARCH_X64
-
   CallAndCheck<bool>(false, Behavior::kNoException,
                      ApiCheckerResult::kFastCalled,
                      v8::Boolean::New(isolate, false));
@@ -27818,6 +27822,72 @@ TEST(FastApiCalls) {
                          v8_num(std::numeric_limits<uint32_t>::max() + 1));
   CallAndCheck<uint32_t>(3, Behavior::kNoException,
                          ApiCheckerResult::kFastCalled, v8_num(3.14));
+
+  // Corner cases - int64
+#ifdef V8_TARGET_ARCH_X64
+  CallAndCheck<int64_t>(static_cast<int64_t>(i::Smi::kMaxValue) + 1,
+                        Behavior::kNoException, ApiCheckerResult::kFastCalled,
+                        v8_num(static_cast<int64_t>(i::Smi::kMaxValue) + 1));
+  CallAndCheck<int64_t>(std::numeric_limits<int64_t>::min(),
+                        Behavior::kNoException, ApiCheckerResult::kFastCalled,
+                        v8_num(std::numeric_limits<int64_t>::min()));
+  // The following test tests for (int64 max / 2 + 1), because that's a power
+  // of 2 and can be represented precisely with a double. Otherwise we get a
+  // difference between the two values.
+  CallAndCheck<int64_t>((std::numeric_limits<int64_t>::max() / 2) + 1,
+                        Behavior::kNoException, ApiCheckerResult::kFastCalled,
+                        v8_num(static_cast<double>(
+                            (std::numeric_limits<int64_t>::max() / 2) + 1)));
+  CallAndCheck<int64_t>(std::numeric_limits<int64_t>::max(),
+                        Behavior::kNoException, ApiCheckerResult::kSlowCalled,
+                        v8_num(std::numeric_limits<int64_t>::max()));
+  CallAndCheck<int64_t>(i::kMaxSafeInteger, Behavior::kNoException,
+                        ApiCheckerResult::kFastCalled,
+                        v8_num(i::kMaxSafeInteger));
+  CallAndCheck<int64_t>(-i::kMaxSafeInteger, Behavior::kNoException,
+                        ApiCheckerResult::kFastCalled,
+                        v8_num(-i::kMaxSafeInteger));
+  CallAndCheck<int64_t>(
+      std::numeric_limits<int64_t>::max(), Behavior::kNoException,
+      ApiCheckerResult::kSlowCalled,
+      v8_num(static_cast<double>(std::numeric_limits<int64_t>::max()) + 1));
+  CallAndCheck<int64_t>(
+      std::numeric_limits<int64_t>::max(), Behavior::kNoException,
+      ApiCheckerResult::kSlowCalled,
+      v8_num(static_cast<double>(std::numeric_limits<int64_t>::max()) * 2));
+  CallAndCheck<int64_t>(0, Behavior::kNoException,
+                        ApiCheckerResult::kFastCalled, v8_num(-0.0));
+  CallAndCheck<int64_t>(0, Behavior::kNoException,
+                        ApiCheckerResult::kSlowCalled,
+                        v8_num(std::numeric_limits<double>::quiet_NaN()));
+  CallAndCheck<int64_t>(0, Behavior::kNoException,
+                        ApiCheckerResult::kSlowCalled,
+                        v8_num(std::numeric_limits<double>::infinity()));
+  CallAndCheck<int64_t>(0, Behavior::kNoException,
+                        ApiCheckerResult::kSlowCalled, v8_str("some_string"));
+  CallAndCheck<int64_t>(0, Behavior::kNoException,
+                        ApiCheckerResult::kSlowCalled,
+                        CompileRun("new Proxy({}, {});"));
+  CallAndCheck<int64_t>(0, Behavior::kNoException,
+                        ApiCheckerResult::kSlowCalled,
+                        v8::Object::New(isolate));
+  CallAndCheck<int64_t>(0, Behavior::kNoException,
+                        ApiCheckerResult::kSlowCalled, v8::Array::New(isolate));
+  CallAndCheck<int64_t>(0, Behavior::kException, ApiCheckerResult::kSlowCalled,
+                        v8::BigInt::New(isolate, 42));
+  CallAndCheck<int64_t>(3, Behavior::kNoException,
+                        ApiCheckerResult::kSlowCalled, v8_num(3.14));
+  CallAndCheck<int64_t>(
+      std::numeric_limits<int64_t>::max(), Behavior::kNoException,
+      ApiCheckerResult::kSlowCalled,
+      v8_num(static_cast<double>(std::numeric_limits<int64_t>::max()) + 3.14));
+  CallAndCheck<int64_t>(
+      std::numeric_limits<int64_t>::max(), Behavior::kNoException,
+      ApiCheckerResult::kSlowCalled,
+      v8_num(static_cast<double>(std::numeric_limits<int64_t>::max()) * 2 +
+             3.14));
+
+#endif  // V8_TARGET_ARCH_X64
 
   // Corner cases - bool
   CallAndCheck<bool>(false, Behavior::kNoException,
