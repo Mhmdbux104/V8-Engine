@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98a436af_9c33628c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-03T06:51:58Z",
+      "side": 0,
+      "message": "Can\u0027t you recycle these tests for PersistentHandleScope?",
+      "revId": "09db7cf9a519a524693e4d55d123bca896b37ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
