@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c17a1357_0fad4803",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27352,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-03T14:37:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db1ff67b_1c1d9d46",
+      "range": {
+        "startLine": 27352,
+        "startChar": 8,
+        "endLine": 27352,
+        "endChar": 45
+      },
+      "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e7f6a6c_3d37b1a4",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2020-08-03T14:13:13Z",
       "side": 1,
       "message": "This is redundant.",
+      "range": {
+        "startLine": 27353,
+        "startChar": 22,
+        "endLine": 27353,
+        "endChar": 29
+      },
+      "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "833dd31f_67c2d804",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27353,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-03T14:37:04Z",
+      "side": 1,
+      "message": "It\u0027s not, because without it, a Maybe\u003cint\u003e is created and the attempt to convert that to a Maybe\u003cint64_t\u003e fails.",
+      "parentUuid": "0e7f6a6c_3d37b1a4",
       "range": {
         "startLine": 27353,
         "startChar": 22,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "7cd3a502_14967723",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27354,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-03T14:37:04Z",
+      "side": 1,
+      "message": "It\u0027s also needed in the case where `!double_result.IsJust())` holds true.",
+      "parentUuid": "f9100a06_0aaca284",
+      "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0291d2d0_39fc4d02",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 11
@@ -76,6 +142,24 @@
       "writtenOn": "2020-08-03T14:13:13Z",
       "side": 1,
       "message": "In general this is not a correct implementation because it\u0027s doing an observable ToNumber conversion twice. So please at least add a comment (better a check, but that may not be easily possible).\n\nI\u0027m still skeptical it\u0027s correct for numbers though. Please add a test for 2**63 - 512.",
+      "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae16e16d_6eb97ad7",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27356,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-03T14:37:04Z",
+      "side": 1,
+      "message": "Re: ToNumber - added a comment.\n\nRe: the new test - with 2**63-512 it doesn\u0027t work, because that\u0027s not representable as a double. One that works though is 2**63-1024.",
+      "parentUuid": "0291d2d0_39fc4d02",
       "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -96,6 +180,24 @@
       "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1b1fef_54d0c371",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27847,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-03T14:37:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6769abab_9c23305f",
+      "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
