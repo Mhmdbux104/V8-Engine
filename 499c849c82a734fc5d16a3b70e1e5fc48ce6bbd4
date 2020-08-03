@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "46c05c23_bf3f6a21",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-08-03T17:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9fb05fc_17d953f8",
+      "range": {
+        "startLine": 416,
+        "startChar": 13,
+        "endLine": 416,
+        "endChar": 31
+      },
+      "revId": "499c849c82a734fc5d16a3b70e1e5fc48ce6bbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "636a74ad_478066d9",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 3
@@ -79,6 +103,30 @@
       "revId": "499c849c82a734fc5d16a3b70e1e5fc48ce6bbd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a81e10_b0c8e8e5",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-08-03T17:21:02Z",
+      "side": 1,
+      "message": "I\u0027m happy to omit these altogether, then.",
+      "parentUuid": "636a74ad_478066d9",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 36
+      },
+      "revId": "499c849c82a734fc5d16a3b70e1e5fc48ce6bbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -126,6 +174,30 @@
       "revId": "499c849c82a734fc5d16a3b70e1e5fc48ce6bbd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0aa0f50_8b1341aa",
+        "filename": "test/webkit/fast/js/numeric-escapes-in-string-literals-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-08-03T17:21:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df9d7ed6_70a93ccb",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "499c849c82a734fc5d16a3b70e1e5fc48ce6bbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
