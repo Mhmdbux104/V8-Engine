@@ -16,6 +16,29 @@
       "revId": "6ed5267bd27e86664b84c731e91aaa122724a60d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce8276a6_caf0d7c8",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-03T14:00:28Z",
+      "side": 1,
+      "message": "This is deprecated and got also removed in devtools in the meantime.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 25
+      },
+      "revId": "6ed5267bd27e86664b84c731e91aaa122724a60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
