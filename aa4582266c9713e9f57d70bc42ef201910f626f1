@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd00ef39_f02f5db7",
+        "filename": "try.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-03T12:57:51Z",
+      "side": 1,
+      "message": "This should be the default for v8_try_builder - I assume the ng builders use a different abstraction?",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "revId": "aa4582266c9713e9f57d70bc42ef201910f626f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae395c39_3244298e",
+        "filename": "try.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-03T12:57:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we have this on all builders, e.g. add it to default? If it\u0027s not on all, maybe that\u0027s a bug and should be added?",
+      "range": {
+        "startLine": 6,
+        "startChar": 21,
+        "endLine": 6,
+        "endChar": 42
+      },
+      "revId": "aa4582266c9713e9f57d70bc42ef201910f626f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
