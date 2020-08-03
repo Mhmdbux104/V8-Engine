@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee05354b_be5757c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-03T07:13:11Z",
+      "side": 1,
+      "message": "Drive-by review \u0026 LGTM modulo comment",
+      "revId": "499c849c82a734fc5d16a3b70e1e5fc48ce6bbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "636a74ad_478066d9",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-03T07:13:11Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the correct way to test \"failing\" things. All (mjsunit) outside the \"fail\" directory should be written as \"passing\", and if they fail, it\u0027s because of e.g., they\u0027re not supported in some configuration / there\u0027s a bug / there\u0027s a feature we haven\u0027t implemented.\n\n(So, there\u0027s the \"fail\" directory, and tests in there are implicitly assumed to fail. However, I don\u0027t think that\u0027s a a high quality solution either, since we don\u0027t assert *why* a certain test fails. Maybe it fails because there\u0027s a typo or the test is wrong.)\n\n-\u003e Maybe you meant to add tests to test/message/ ? There you can test error messages.\n\n(Also I wouldn\u0027t complain omitting these altogether, since you already have a test that asserts we get a SyntaxError.)",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 36
+      },
+      "revId": "499c849c82a734fc5d16a3b70e1e5fc48ce6bbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc05fe2_80867edc",
+        "filename": "test/webkit/fast/js/numeric-escapes-in-string-literals-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-03T07:13:11Z",
+      "side": 1,
+      "message": "Do you also need to do the rebaseline dance for Blink tests?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "499c849c82a734fc5d16a3b70e1e5fc48ce6bbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
