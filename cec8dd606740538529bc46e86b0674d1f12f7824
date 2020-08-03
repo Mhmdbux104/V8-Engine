@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8856325e_59e7edef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-03T14:02:47Z",
+      "side": 1,
+      "message": "lgtm % minor comments",
+      "revId": "cec8dd606740538529bc46e86b0674d1f12f7824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68998435_0f6eb805",
+        "filename": "tools/cppgc/files/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-03T14:02:47Z",
+      "side": 1,
+      "message": "Blink/Chromium?",
+      "range": {
+        "startLine": 4,
+        "startChar": 76,
+        "endLine": 4,
+        "endChar": 78
+      },
+      "revId": "cec8dd606740538529bc46e86b0674d1f12f7824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a18049_e96ef005",
+        "filename": "tools/cppgc/files/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-03T14:02:47Z",
+      "side": 1,
+      "message": "I think we planned for Oilpan to remain the external project name. I would rewrite as \"Oilpan (a.k.a. CppGC)...\".\n(also in the title above)",
+      "range": {
+        "startLine": 4,
+        "startChar": 14,
+        "endLine": 4,
+        "endChar": 20
+      },
+      "revId": "cec8dd606740538529bc46e86b0674d1f12f7824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc033489_9ee6804c",
+        "filename": "tools/cppgc/files/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-03T14:02:47Z",
+      "side": 1,
+      "message": "and",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "cec8dd606740538529bc46e86b0674d1f12f7824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b54918_789dc685",
+        "filename": "tools/cppgc/files/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-03T14:02:47Z",
+      "side": 1,
+      "message": "It is (I\u0027d rather avoid the abbreviation)",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "cec8dd606740538529bc46e86b0674d1f12f7824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796c0e9b_e391a57d",
+        "filename": "tools/cppgc/files/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-03T14:02:47Z",
+      "side": 1,
+      "message": "Add link?",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "cec8dd606740538529bc46e86b0674d1f12f7824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1af7cb63_651a7d93",
+        "filename": "tools/cppgc/files/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-03T14:02:47Z",
+      "side": 1,
+      "message": "I would drop that. It\u0027s not a mandatory step and I believe it will be enabled by default when young generation is ready.",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 47
+      },
+      "revId": "cec8dd606740538529bc46e86b0674d1f12f7824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
