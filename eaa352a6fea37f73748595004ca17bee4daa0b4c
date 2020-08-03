@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "3b0716de_d26a6172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-03T06:53:01Z",
+      "side": 1,
+      "message": "Routing some offline discussion w/ Manos here:\n\nI don\u0027t think overlocking is a problem, since only the main thread sends messages to the workers.\n\nThis CL relaxes locking and is correct afaics, so it\u0027s not bad, I just don\u0027t think it solves the problem we\u0027re trying to solve.\n\nIn addition, the timeouts in gc stress are caused by more frequent GC, and there\u0027s nothing we can do about that on d8 side.",
+      "revId": "eaa352a6fea37f73748595004ca17bee4daa0b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60dda264_58c5f513",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
