@@ -1920,7 +1920,9 @@ void Deoptimizer::EnsureCodeForDeoptimizationEntries(Isolate* isolate) {
   EnsureCodeForDeoptimizationEntry(isolate, DeoptimizeKind::kEager);
   EnsureCodeForDeoptimizationEntry(isolate, DeoptimizeKind::kLazy);
   EnsureCodeForDeoptimizationEntry(isolate, DeoptimizeKind::kSoft);
-  EnsureCodeForDeoptimizationEntry(isolate, DeoptimizeKind::kBailout);
+  if (FLAG_turboprop) {
+    EnsureCodeForDeoptimizationEntry(isolate, DeoptimizeKind::kBailout);
+  }
 }
 
 FrameDescription::FrameDescription(uint32_t frame_size, int parameter_count)
