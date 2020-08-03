@@ -16,6 +16,24 @@
       "revId": "09db7cf9a519a524693e4d55d123bca896b37ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9e7bc3_993b40d2",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-03T08:53:14Z",
+      "side": 0,
+      "message": "Yes we can. Done.",
+      "parentUuid": "98a436af_9c33628c",
+      "revId": "09db7cf9a519a524693e4d55d123bca896b37ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
