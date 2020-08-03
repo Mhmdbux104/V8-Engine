@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7bea2d4_ee7c0fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-03T11:42:29Z",
+      "side": 1,
+      "message": "LGTM with request.",
+      "revId": "c33693c886195781aabc1d353e8cd72988594355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600527eb_2afb245a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-03T11:42:29Z",
+      "side": 1,
+      "message": "Nit: Can we document somewhere that a region with size() \u003d\u003d size_t::max() means that there is no specific region? Maybe as a predicate on the region?",
+      "revId": "c33693c886195781aabc1d353e8cd72988594355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
