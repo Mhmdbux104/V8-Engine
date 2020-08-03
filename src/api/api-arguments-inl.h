@@ -44,7 +44,7 @@ Handle<V> CustomArguments<T>::GetReturnValue(Isolate* isolate) {
   FullObjectSlot slot = slot_at(kReturnValueOffset);
   // Nothing was set, return empty handle as per previous behaviour.
   if ((*slot).IsTheHole(isolate)) return Handle<V>();
-  Handle<V> result = Handle<V>::cast(Handle<Object>(slot.location()));
+  Handle<V> result = Handle<V>::cast(Handle<Object>(slot.address()));
   result->VerifyApiCallResultType();
   return result;
 }

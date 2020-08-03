@@ -147,6 +147,8 @@ declare_args() {
   # Enables various testing features.
   v8_enable_test_features = ""
 
+  v8_enable_conservative_stack_scanning = false
+
   # With post mortem support enabled, metadata is embedded into libv8 that
   # describes various parameters of the VM for use by debuggers. See
   # tools/gen-postmortem-metadata.py for details.
@@ -593,6 +595,9 @@ config("features") {
   }
   if (v8_fuzzilli) {
     defines += [ "V8_FUZZILLI" ]
+  }
+  if (v8_enable_conservative_stack_scanning) {
+    defines += [ "V8_CONSERVATIVE_STACK_SCANNING" ]
   }
 }
 

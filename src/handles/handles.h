@@ -35,10 +35,12 @@ class SmallOrderedHashSet;
 class SmallOrderedNameDictionary;
 class WasmExportedFunctionData;
 
+constexpr Address kTaggedNullAddress = 0x1;
 // ----------------------------------------------------------------------------
 // Base class for Handle instantiations.  Don't use directly.
 class HandleBase {
  public:
+
   V8_INLINE explicit HandleBase(Address* location) : location_(location) {}
   V8_INLINE explicit HandleBase(Address object, Isolate* isolate);
   V8_INLINE explicit HandleBase(Address object, OffThreadIsolate* isolate);
@@ -46,14 +48,14 @@ class HandleBase {
 
   // Check if this handle refers to the exact same object as the other handle.
   V8_INLINE bool is_identical_to(const HandleBase that) const {
-    SLOW_DCHECK((this->location_ == nullptr || this->IsDereferenceAllowed()) &&
-                (that.location_ == nullptr || that.IsDereferenceAllowed()));
+    SLOW_DCHECK((this->address() == kTaggedNullAddress || this->IsDereferenceAllowed()) &&
+                (that.address() == kTaggedNullAddress || that.IsDereferenceAllowed()));
     if (this->location_ == that.location_) return true;
-    if (this->location_ == nullptr || that.location_ == nullptr) return false;
+    if (this->address() == kTaggedNullAddress || that.address() == kTaggedNullAddress) return false;
     return *this->location_ == *that.location_;
   }
 
-  V8_INLINE bool is_null() const { return location_ == nullptr; }
+  V8_INLINE bool is_null() const { return address() == kTaggedNullAddress; }
 
   // Returns the raw address where this handle is stored. This should only be
   // used for hashing handles; do not ever try to dereference it.
@@ -61,7 +63,7 @@ class HandleBase {
 
   // Returns the address to where the raw pointer is stored.
   V8_INLINE Address* location() const {
-    SLOW_DCHECK(location_ == nullptr || IsDereferenceAllowed());
+    SLOW_DCHECK(is_null() || IsDereferenceAllowed());
     return location_;
   }
 
@@ -109,13 +111,15 @@ class Handle final : public HandleBase {
     T object_;
   };
 
-  V8_INLINE explicit Handle() : HandleBase(nullptr) {
+  V8_INLINE explicit Handle() : HandleBase(bit_cast<Address*>(kTaggedNullAddress)) {
     // Skip static type check in order to allow Handle<XXX>::null() as default
     // parameter values in non-inl header files without requiring full
     // definition of type XXX.
   }
 
-  V8_INLINE explicit Handle(Address* location) : HandleBase(location) {
+  V8_INLINE explicit Handle(Address location) : HandleBase(bit_cast<Address*>(location)) { }
+
+  V8_INLINE explicit Handle(Address* location) : HandleBase(bit_cast<Address*>(*location)) {
     // This static type check also fails for forward class declarations.
     static_assert(std::is_convertible<T*, Object*>::value,
                   "static type violation");
@@ -142,7 +146,7 @@ class Handle final : public HandleBase {
     // unchecked_cast because we rather trust Handle<T> to contain a T than
     // include all the respective -inl.h headers for SLOW_DCHECKs.
     SLOW_DCHECK(IsDereferenceAllowed());
-    return T::unchecked_cast(Object(*location()));
+    return T::unchecked_cast(Object(bit_cast<Address>(location())));
   }
 
   template <typename S>

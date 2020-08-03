@@ -41,13 +41,25 @@ operator++(RootIndex& index) {  // NOLINT(runtime/references)
 
 bool RootsTable::IsRootHandleLocation(Address* handle_location,
                                       RootIndex* index) const {
-  FullObjectSlot location(handle_location);
+  // Cast it back because there is no intermediate pointer
+  Address handle_ptr = reinterpret_cast<Address>(handle_location);
+
   FullObjectSlot first_root(&roots_[0]);
   FullObjectSlot last_root(&roots_[kEntriesCount]);
-  if (location >= last_root) return false;
-  if (location < first_root) return false;
-  *index = static_cast<RootIndex>(location - first_root);
-  return true;
+  for (FullObjectSlot p = first_root; p < last_root; ++p) {
+      if (*reinterpret_cast<Address*>(p.address()) == handle_ptr) {
+          *index = static_cast<RootIndex>(p - first_root);
+          return true;
+      }
+  }
+  return false;
+  /* FullObjectSlot location(handle_location); */
+  /* FullObjectSlot first_root(&roots_[0]); */
+  /* FullObjectSlot last_root(&roots_[kEntriesCount]); */
+  /* if (location >= last_root) return false; */
+  /* if (location < first_root) return false; */
+  /* *index = static_cast<RootIndex>(location - first_root); */
+  /* return true; */
 }
 
 template <typename T>
