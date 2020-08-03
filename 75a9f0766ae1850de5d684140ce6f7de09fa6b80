@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "1168583a_e352842a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-08-03T18:01:58Z",
+      "side": 1,
+      "message": "Seems like there\u0027s a blink test that\u0027s using Atomics.wake to generate a deprecation message and testing that. Something something Hyrum\u0027s law...",
+      "revId": "75a9f0766ae1850de5d684140ce6f7de09fa6b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d8dc304_2d3cce02",
         "filename": "src/builtins/builtins-sharedarraybuffer.cc",
         "patchSetId": 1
@@ -64,6 +81,24 @@
       "writtenOn": "2020-08-03T16:42:53Z",
       "side": 1,
       "message": "Minor cleanup here it looks like? Change seems OK to me, but I was a little surprised to see the that code wasn\u0027t identical.",
+      "revId": "75a9f0766ae1850de5d684140ce6f7de09fa6b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d4bb84c_3f02136a",
+        "filename": "src/builtins/builtins-sharedarraybuffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-08-03T18:01:58Z",
+      "side": 1,
+      "message": "Yeah, minor cleanup while I was inlining the old AtomicsWake. I can revert if there\u0027s any concern.",
+      "parentUuid": "6d8dc304_2d3cce02",
       "revId": "75a9f0766ae1850de5d684140ce6f7de09fa6b80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
