@@ -16,6 +16,46 @@
       "revId": "81f3090d5d043aa269cfd75b7feae1dee827b62f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72aba3b7_f935e05f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-03T07:02:48Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "81f3090d5d043aa269cfd75b7feae1dee827b62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edfa5174_979a158d",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-03T07:02:48Z",
+      "side": 1,
+      "message": "I don\u0027t understand these comments.\nAre they trying to say that we replace a comparison of two constants with a constant? I\u0027d just remove them.",
+      "range": {
+        "startLine": 852,
+        "startChar": 27,
+        "endLine": 852,
+        "endChar": 42
+      },
+      "revId": "81f3090d5d043aa269cfd75b7feae1dee827b62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
