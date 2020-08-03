@@ -309,8 +309,8 @@ class NodeBase {
   }
 
   Object object() const { return Object(object_); }
-  FullObjectSlot location() { return FullObjectSlot(&object_); }
-  Handle<Object> handle() { return Handle<Object>(&object_); }
+  FullObjectSlot location() { return FullObjectSlot(object_); }
+  Handle<Object> handle() { return Handle<Object>(bit_cast<Address>(&object_)); }
 
   uint8_t index() const { return index_; }
   void set_index(uint8_t value) { index_ = value; }

@@ -245,13 +245,22 @@ bool Builtins::IsBuiltinHandle(Handle<HeapObject> maybe_code,
                                int* index) const {
   Heap* heap = isolate_->heap();
   Address handle_location = maybe_code.address();
+  /* Address* heap_addr = reinterpret_cast<Address*>(handle_location); */
   Address start = heap->builtin_address(0);
   Address end = heap->builtin_address(Builtins::builtin_count);
-  if (handle_location >= end) return false;
-  if (handle_location < start) return false;
-  *index = static_cast<int>(handle_location - start) >> kSystemPointerSizeLog2;
-  DCHECK(Builtins::IsBuiltinId(*index));
-  return true;
+  for (Address p = start; p <= end; ++p) {
+      if(*reinterpret_cast<Address*>(p) == handle_location) {
+          *index = static_cast<int>(p - start) >> kSystemPointerSizeLog2;
+          DCHECK(Builtins::IsBuiltinId(*index));
+          return true;
+      }
+  }
+  /* if (handle_location >= end) return false; */
+  /* if (handle_location < start) return false; */
+  /* *index = static_cast<int>(handle_location - start) >> kSystemPointerSizeLog2; */
+  /* DCHECK(Builtins::IsBuiltinId(*index)); */
+  /* return true; */
+  return false;
 }
 
 // static

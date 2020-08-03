@@ -175,7 +175,8 @@ class PersistentValueMapBase {
    * Get value stored in map.
    */
   Local<V> Get(const K& key) {
-    return Local<V>::New(isolate_, FromVal(Traits::Get(&impl_, key)));
+    V* val = reinterpret_cast<V*>(*reinterpret_cast<internal::Address*>(FromVal(Traits::Get(&impl_, key))));
+    return Local<V>::New(isolate_, val);
   }
 
   /**
@@ -230,7 +231,8 @@ class PersistentValueMapBase {
         : value_(other.value_) { }
 
     Local<V> NewLocal(Isolate* isolate) const {
-      return Local<V>::New(isolate, FromVal(value_));
+      V* val = reinterpret_cast<V*>(*reinterpret_cast<internal::Address*>(FromVal(value_)));
+      return Local<V>::New(isolate, val);
     }
     bool IsEmpty() const {
       return value_ == kPersistentContainerNotFound;
