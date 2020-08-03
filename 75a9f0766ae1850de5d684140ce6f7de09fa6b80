@@ -102,6 +102,24 @@
       "revId": "75a9f0766ae1850de5d684140ce6f7de09fa6b80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a243e309_2d6d58e5",
+        "filename": "src/builtins/builtins-sharedarraybuffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2020-08-03T18:08:41Z",
+      "side": 1,
+      "message": "Nah, it looks good to me. Just wanted to make sure it was deliberate.",
+      "parentUuid": "5d4bb84c_3f02136a",
+      "revId": "75a9f0766ae1850de5d684140ce6f7de09fa6b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
