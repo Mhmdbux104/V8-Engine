@@ -16,6 +16,29 @@
       "revId": "9b33ed60d9b63d74fbc8d5eb00d5479d56b18623",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df3e969b_0dbc2736",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 27846,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-03T12:13:54Z",
+      "side": 1,
+      "message": "You have to first cast kMaxSafeInteger to int64_t, otherwise you\u0027re ending up with kMaxSafeInteger again.",
+      "range": {
+        "startLine": 27846,
+        "startChar": 24,
+        "endLine": 27846,
+        "endChar": 46
+      },
+      "revId": "9b33ed60d9b63d74fbc8d5eb00d5479d56b18623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
