@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27f9ff64_05d4a079",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-03T12:52:38Z",
+      "side": 1,
+      "message": "This is fine to make things simpler.",
+      "range": {
+        "startLine": 14,
+        "startChar": 34,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "050cfc084599b5c68d83ec458c5e42ee5900cd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80f30827_28a235f6",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 12
+      },
+      "lineNbr": 3928,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-03T12:52:38Z",
+      "side": 1,
+      "message": "Guess I commented on Al\u0027s CL on something similar. Why do we need this? We didn\u0027t need it before. The *_triggered bots can\u0027t really be triggered well by anyone but the parent bot. It so far worked directly through buildbucket. Scheduler shouldn\u0027t be involved at all...",
+      "revId": "050cfc084599b5c68d83ec458c5e42ee5900cd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
