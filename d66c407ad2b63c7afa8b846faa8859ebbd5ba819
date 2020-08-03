@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "b83712f7_a7ec272c",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-03T07:26:27Z",
+      "side": 1,
+      "message": "I prefer removing it since it will not work for a while and having this half-dead half-alive code around might just confused other folks.",
+      "parentUuid": "c4dafbbf_e9707044",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 1
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6aefd05c_f11da38c",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 11
@@ -284,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "84a63da4_d293231d",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-03T07:26:27Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand your question, but I think there should be two separate properties on the timeline object:\n\n  state.icTimline \u003d icProcessor.timeline\n  state.mapTimeline \u003d mapProcessor.timeline",
+      "parentUuid": "9114570e_9e9366e1",
+      "range": {
+        "startLine": 159,
+        "startChar": 43,
+        "endLine": 159,
+        "endChar": 71
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "837f76f4_193481ab",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 11
@@ -319,6 +367,30 @@
       "side": 1,
       "message": "If we don\u0027t have any timeline tracks in timeline panel, we have same checks above for get timeline and get timelineCanvas. Still I think a better check for this method would be to check whether any data properly uploaded to the timeline-track. What do you think, should I modify it or get rid of the check since it seems trivial.",
       "parentUuid": "837f76f4_193481ab",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 5
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da2d4b8_82aaaf64",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-03T07:26:27Z",
+      "side": 1,
+      "message": "So you just delivered the fix for your problem 😊.\n\nJust don\u0027t emit the events at the source where you know that they are going to be invalid.\n\nThese checks seem harmless but you will end up not fixing the root cause of your problem, so yes, please remove them.",
+      "parentUuid": "64f4788c_ee20e468",
       "range": {
         "startLine": 43,
         "startChar": 0,
