@@ -56,6 +56,30 @@
       "revId": "81f3090d5d043aa269cfd75b7feae1dee827b62f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48a24ca_a0cf57a7",
+        "filename": "src/compiler/machine-operator-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-08-03T10:04:43Z",
+      "side": 1,
+      "message": "Yes. This style of comment is applied very consistently throughout this file, all the other constant folding places have it. So I think it would be better to keep it for consistency.",
+      "parentUuid": "edfa5174_979a158d",
+      "range": {
+        "startLine": 852,
+        "startChar": 27,
+        "endLine": 852,
+        "endChar": 42
+      },
+      "revId": "81f3090d5d043aa269cfd75b7feae1dee827b62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
