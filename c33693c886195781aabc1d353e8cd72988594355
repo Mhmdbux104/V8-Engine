@@ -33,6 +33,24 @@
       "revId": "c33693c886195781aabc1d353e8cd72988594355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6925e9_ad435f88",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-03T15:10:44Z",
+      "side": 1,
+      "message": "I think this is pretty wasm-specific, so I added a {kUnrestrictedRegion} constant to {WasmCodeAllocator}, and compare against that here.",
+      "parentUuid": "600527eb_2afb245a",
+      "revId": "c33693c886195781aabc1d353e8cd72988594355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
