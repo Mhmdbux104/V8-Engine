@@ -33,6 +33,24 @@
       "revId": "868f99ccdfd70c05ab3c5e71d16e4c6273975808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c38bea7c_ac775413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-04T13:46:14Z",
+      "side": 1,
+      "message": "There is still stuff left in Heap::CollectGarbage that might need a global safepoint, e.g. invoking InvokeNearHeapLimitCallback. I thought it\u0027s better for now to be conservative here and have the safepoint cover also Heap::CollectGarbage to be on the safe side. We can then later start moving stuff out again. What do you think?",
+      "parentUuid": "91b94b2b_6dc3304a",
+      "revId": "868f99ccdfd70c05ab3c5e71d16e4c6273975808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
