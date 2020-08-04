@@ -33,6 +33,24 @@
       "revId": "3fc24dd1305389af2c6255d84889e6386f657edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4385de20_0f2f16e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-04T16:34:55Z",
+      "side": 1,
+      "message": "We don\u0027t pass --testing-d8-test-runner to fuzzers so this wasn\u0027t a problem. I thought for the bug (https://bugs.chromium.org/p/v8/issues/detail?id\u003d10755) we want to pass this flag to fix the failure. If we want to pass --testing-d8-test-runner to fuzzers, then we should disable these checks because fuzzers may not add %PrepareFunctionForOptimize every time they use %OptimizeFunctionOnNextCall. \n\nI am not sure on NumFuzzer but for ClusterFuzz I am sure we don\u0027t matchup %PrepareFunction and %OptimizeFunction. Though for clusterfuzz I don\u0027t even think --testing-d8-test-runner should be passed.",
+      "parentUuid": "511b4913_e33d04b2",
+      "revId": "3fc24dd1305389af2c6255d84889e6386f657edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
