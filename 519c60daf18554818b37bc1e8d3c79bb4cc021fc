@@ -209,6 +209,24 @@
     },
     {
       "key": {
+        "uuid": "46f80eb6_45dc01a6",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27354,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-04T12:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4763d070_862ee0a8",
+      "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0291d2d0_39fc4d02",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 11
@@ -274,6 +292,24 @@
       "side": 1,
       "message": "The sentence \"Please add a test for e.g. 2^65 and 2^10\" should have been just \"Please add a test for: \"",
       "parentUuid": "8310e941_8825a9ad",
+      "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08cfe4b3_3af8b40b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27356,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-04T12:51:07Z",
+      "side": 1,
+      "message": "Added such tests. Please note that the conversion function now assumes [EnforceRange], so the new tests result in 0\u0027s.",
+      "parentUuid": "5c32844d_d54dddfc",
       "revId": "519c60daf18554818b37bc1e8d3c79bb4cc021fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
