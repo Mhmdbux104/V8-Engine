@@ -10,13 +10,29 @@ class State {
   #chunks;
   #icTimeline;
   #mapTimeline;
+  #minStartTime = Number.POSITIVE_INFINITY;
+  #maxEndTime = Number.NEGATIVE_INFINITY;
+  get minStartTime(){
+    return this.#minStartTime;
+  }
+  get maxEndTime(){
+    return this.#maxEndTime;
+  }
   get mapTimeline(){
     return this.#mapTimeline;
   }
   set mapTimeline(value){
+    this.#minStartTime = Math.min(this.#minStartTime, value.startTime);
+    value.startTime = this.minStartTime;
+    this.#maxEndTime = Math.max(this.#maxEndTime, value.endTime);
+    value.endTime = this.#maxEndTime;
     this.#mapTimeline = value;
   }
   set icTimeline(value){
+    this.#minStartTime = Math.min(this.#minStartTime, value.startTime);
+    value.startTime = this.minStartTime;
+    this.#maxEndTime = Math.max(this.#maxEndTime, value.endTime);
+    value.endTime = this.#maxEndTime;
     this.#icTimeline = value;
   }
   get icTimeline(){
