@@ -2837,6 +2837,15 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                             false);
       SimpleInstallGetter(isolate_, prototype, factory->format_string(),
                           Builtins::kNumberFormatPrototypeFormatNumber, false);
+
+      if (FLAG_harmony_intl_number_format_v3) {
+        SimpleInstallFunction(isolate_, prototype, "formatRange",
+                              Builtins::kNumberFormatPrototypeFormatRange, 2,
+                              false);
+        SimpleInstallFunction(
+            isolate_, prototype, "formatRangeToParts",
+            Builtins::kNumberFormatPrototypeFormatRangeToParts, 2, false);
+      }
     }
 
     {  // -- C o l l a t o r
@@ -4133,6 +4142,7 @@ EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(harmony_logical_assignment)
 #ifdef V8_INTL_SUPPORT
 EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(harmony_intl_displaynames_date_types)
 EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(harmony_intl_dateformat_day_period)
+EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(harmony_intl_number_format_v3)
 #endif  // V8_INTL_SUPPORT
 
 #undef EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE

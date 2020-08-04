@@ -98,6 +98,19 @@ enum class SignDisplay {
   EXCEPT_ZERO,
 };
 
+// [[RoundingMode]] is one of the String values "halfUp", "halfEven",
+// "halfDown", "ceiling", "floor", "up", or "down", specifying the rounding
+// strategy for the number.
+enum class RoundingMode {
+  HALF_UP,
+  HALF_EVEN,
+  HALF_DOWN,
+  CEILING,
+  FLOOR,
+  UP,
+  DOWN,
+};
+
 UNumberUnitWidth ToUNumberUnitWidth(CurrencyDisplay currency_display) {
   switch (currency_display) {
     case CurrencyDisplay::SYMBOL:
@@ -165,6 +178,26 @@ icu::number::Notation ToICUNotation(Notation notation,
       }
       DCHECK(compact_display == CompactDisplay::LONG);
       return icu::number::Notation::compactLong();
+  }
+}
+
+UNumberFormatRoundingMode ToUNumberFormatRoundingMode(
+    RoundingMode rounding_mode) {
+  switch (rounding_mode) {
+    case RoundingMode::CEILING:
+      return UNumberFormatRoundingMode::UNUM_ROUND_CEILING;
+    case RoundingMode::FLOOR:
+      return UNumberFormatRoundingMode::UNUM_ROUND_FLOOR;
+    case RoundingMode::DOWN:
+      return UNumberFormatRoundingMode::UNUM_ROUND_DOWN;
+    case RoundingMode::UP:
+      return UNumberFormatRoundingMode::UNUM_ROUND_UP;
+    case RoundingMode::HALF_EVEN:
+      return UNumberFormatRoundingMode::UNUM_ROUND_HALFEVEN;
+    case RoundingMode::HALF_DOWN:
+      return UNumberFormatRoundingMode::UNUM_ROUND_HALFDOWN;
+    case RoundingMode::HALF_UP:
+      return UNumberFormatRoundingMode::UNUM_ROUND_HALFUP;
   }
 }
 
@@ -477,6 +510,50 @@ Handle<String> SignDisplayString(Isolate* isolate,
     return ReadOnlyRoots(isolate).exceptZero_string_handle();
   }
   return ReadOnlyRoots(isolate).auto_string_handle();
+}
+
+// Return RoundingMode as string based on skeleton.
+Handle<String> RoundingModeString(Isolate* isolate,
+                                  const icu::UnicodeString& skeleton) {
+  static const char* rounding_mode = "rounding-mode-";
+  int32_t start = skeleton.indexOf(rounding_mode);
+  if (start >= 0) {
+    DCHECK_EQ(14, strlen(rouding_mode));
+    icu::UnicodeString check = skeleton.tempSubString(start + 14);
+    // Ex: skeleton as
+    // .### rounding-mode-half-up
+    if (check.startsWith("half-up")) {
+      return ReadOnlyRoots(isolate).halfUp_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-up
+    if (check.startsWith("up")) {
+      return ReadOnlyRoots(isolate).up_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-down
+    if (check.startsWith("down")) {
+      return ReadOnlyRoots(isolate).down_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-ceiling
+    if (check.startsWith("ceiling")) {
+      return ReadOnlyRoots(isolate).ceiling_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-floor
+    if (check.startsWith("floor")) {
+      return ReadOnlyRoots(isolate).floor_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-down
+    if (check.startsWith("half-down")) {
+      return ReadOnlyRoots(isolate).halfDown_string_handle();
+    }
+  }
+  // Ex: skeleton as
+  // .###
+  return ReadOnlyRoots(isolate).halfEven_string_handle();
 }
 
 }  // anonymous namespace
@@ -802,6 +879,12 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
             isolate, options, factory->signDisplay_string(),
             SignDisplayString(isolate, skeleton), Just(kDontThrow))
             .FromJust());
+  if (FLAG_harmony_intl_number_format_v3) {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->roundingMode_string(),
+              RoundingModeString(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+  }
   return options;
 }
 
@@ -1210,6 +1293,25 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
         ToUNumberSignDisplay(sign_display, currency_sign));
   }
 
+  if (FLAG_harmony_intl_number_format_v3) {
+    // X. Let roundingMode be ? GetOption(options, "roundingMode", "string", «
+    // "halfUp", "halfEven", "halfDown",  "ceiling", "floor", "up", "down" »,
+    // "halfUp").
+    Maybe<RoundingMode> maybe_rounding_mode =
+        Intl::GetStringOption<RoundingMode>(
+            isolate, options, "roundingMode", service,
+            {"halfUp", "halfEven", "halfDown", "ceiling", "floor", "up",
+             "down"},
+            {RoundingMode::HALF_UP, RoundingMode::HALF_EVEN,
+             RoundingMode::HALF_DOWN, RoundingMode::CEILING,
+             RoundingMode::FLOOR, RoundingMode::UP, RoundingMode::DOWN},
+            RoundingMode::HALF_UP);
+    MAYBE_RETURN(maybe_rounding_mode, MaybeHandle<JSNumberFormat>());
+    RoundingMode rounding_mode = maybe_rounding_mode.FromJust();
+    icu_number_formatter = icu_number_formatter.roundingMode(
+        ToUNumberFormatRoundingMode(rounding_mode));
+  }
+
   // 25. Let dataLocaleData be localeData.[[<dataLocale>]].
   //
   // 26. Let patterns be dataLocaleData.[[patterns]].
@@ -1487,6 +1589,37 @@ MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
       isolate, &formatted, result, 0, numeric_obj, style_is_unit);
   MAYBE_RETURN(maybe_format_to_parts, Handle<JSArray>());
 
+  return result;
+}
+
+MaybeHandle<String> JSNumberFormat::FormatNumericRange(
+    Isolate* isolate, Handle<JSNumberFormat> number_format, Handle<Object> x,
+    Handle<Object> y) {
+  CHECK(x->IsNumeric());
+  CHECK(y->IsNumeric());
+  icu::number::LocalizedNumberFormatter* fmt =
+      number_format->icu_number_formatter().raw();
+  CHECK_NOT_NULL(fmt);
+
+  icu::UnicodeString result;
+  // TODO(ftang)
+
+  return Intl::ToString(isolate, result);
+}
+
+MaybeHandle<JSArray> JSNumberFormat::FormatNumericRangeToParts(
+    Isolate* isolate, Handle<JSNumberFormat> number_format, Handle<Object> x,
+    Handle<Object> y) {
+  CHECK(x->IsNumeric());
+  CHECK(y->IsNumeric());
+  icu::number::LocalizedNumberFormatter* fmt =
+      number_format->icu_number_formatter().raw();
+  CHECK_NOT_NULL(fmt);
+  Factory* factory = isolate->factory();
+
+  // TODO(ftang)
+
+  Handle<JSArray> result = factory->NewJSArray(0);
   return result;
 }
 
