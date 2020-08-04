@@ -88,8 +88,12 @@ defineCustomElement('stats-panel', (templateText) =>
         if (node.maps == undefined) {
           node.maps = this.filterUniqueTransitions(filter);
         }
+        let selectedEvent = {
+          maps: node.maps
+        }
         this.dispatchEvent(new CustomEvent(
-          'change', {bubbles: true, composed: true, detail: node.maps}));
+          'selectionevent', {bubbles: true, composed: true,
+            detail: selectedEvent}));
       };
       row.appendChild(this.td(name));
       let count = this.timeline.count(filter);
@@ -114,8 +118,8 @@ defineCustomElement('stats-panel', (templateText) =>
      row.addEventListener(
       'click',
       e => this.dispatchEvent(new CustomEvent(
-        'change', {bubbles: true, composed: true,
-          detail: e.target.parentNode.maps.map(map => map.to)})));
+        'selectionevent', {bubbles: true, composed: true,
+          detail: { maps: e.target.parentNode.maps.map(map => map.to)}})));
       row.appendChild(this.td(name));
       row.appendChild(this.td(maps.length));
       tableNode.appendChild(row);

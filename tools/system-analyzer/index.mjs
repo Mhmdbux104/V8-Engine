@@ -25,32 +25,45 @@ class App {
       icTrack: $(icTrackId),
     }
     this.#state = new State();
+    this.toggleSwitch = $('.theme-switch input[type="checkbox"]');
+    this.toggleSwitch.addEventListener('change', e => this.switchTheme(e));
+    // log file reader
     this.#view.logFileReader.addEventListener('fileuploadstart',
       e => this.handleFileUpload(e));
     this.#view.logFileReader.addEventListener('fileuploadend',
       e => this.handleDataUpload(e));
-    this.toggleSwitch = $('.theme-switch input[type="checkbox"]');
-    this.toggleSwitch.addEventListener('change', e => this.switchTheme(e));
+    // timeline panel
     this.#view.timelinePanel.addEventListener(
       'mapchange', e => this.handleMapChange(e));
     this.#view.timelinePanel.addEventListener(
       'showmaps', e => this.handleShowMaps(e));
+    // map panel
     this.#view.mapPanel.addEventListener(
       'mapchange', e => this.handleMapChange(e));
     this.#view.mapPanel.addEventListener(
       'selectmapdblclick', e => this.handleDblClickSelectMap(e));
     this.#view.mapPanel.addEventListener(
       'sourcepositionsclick', e => this.handleClickSourcePositions(e));
+    this.#view.mapPanel.addEventListener(
+      'selectionevent', e => this.handleSelectionEvent(e));
+    // ic panel
     this.#view.icPanel.addEventListener(
       'ictimefilter', e => this.handleICTimeFilter(e));
     this.#view.icPanel.addEventListener(
       'mapclick', e => this.handleMapClick(e));
-    this.#view.mapPanel.addEventListener(
-        'click', e => this.handleMapAddressSearch(e));
-    this.#view.mapPanel.addEventListener(
-      'change', e => this.handleShowMapsChange(e));
     this.#view.icPanel.addEventListener(
       'filepositionclick', e => this.handleFilePositionClick(e));
+  }
+  handleSelectionEvent(e){
+    if(!e.detail.maps) return;
+    if(e.detail.maps.length === 1){
+      // single map entry selected
+      this.handleMapAddressSearch(e);
+    }
+    else {
+      // to handle Stats Panel update
+      this.handleShowMapsChange(e);
+    }
   }
   handleMapClick(e) {
     //TODO(zcankara) Direct the event based on the key and value
@@ -94,14 +107,14 @@ class App {
   handleMapAddressSearch(e) {
     //TODO(zcankara) Combine with handleMapChange into selectMap event
     //TODO(zcankara) Possibility of select no map
-    if(!e.detail.map) return;
-    this.#state.map = e.detail.map;
-    this.#view.mapTrack.selectedEntry = e.detail.map;
-    this.#view.mapPanel.map = e.detail.map;
+    if(!e.detail.maps) return;
+    this.#state.map = e.detail.maps[0];
+    this.#view.mapTrack.selectedEntry = e.detail.maps[0];
+    this.#view.mapPanel.map = e.detail.maps[0];
   }
   handleShowMapsChange(e) {
     //TODO(zcankara) Map entries repeats "map". Probabluy not needed
-    this.#view.mapPanel.mapEntries = e.detail;
+    this.#view.mapPanel.mapEntries = e.detail.maps;
   }
   handleFileUpload(e){
     //TODO(zcankara) Set a state on the document.body. Exe: .loading, .loaded
