@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b9994ce_9f2f580e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-04T13:28:30Z",
+      "side": 1,
+      "message": "lgtm with a comment.\n\nYou\u0027ll also need to sign the cla: https://cla.developers.google.com/about/google-individual",
+      "revId": "3a14da3f165f9ef64bccb3e89cc81cbbd2fee9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "311956d1_71c15705",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-04T13:28:30Z",
+      "side": 1,
+      "message": "This list should be alphasorted (please also fix the 3 wrong entries just before yours).",
+      "revId": "3a14da3f165f9ef64bccb3e89cc81cbbd2fee9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
