@@ -1423,6 +1423,10 @@ DEFINE_BOOL(trace_regexp_assembler, false,
             "trace regexp macro assembler calls.")
 DEFINE_BOOL(trace_regexp_parser, false, "trace regexp parsing")
 DEFINE_BOOL(trace_regexp_tier_up, false, "trace regexp tiering up execution")
+DEFINE_BOOL(automaton_regexp_matching, false,
+            "enable automaton regexp matching")
+DEFINE_BOOL(trace_automaton_regexp_matching, false,
+            "trace automaton regexp matching")
 
 // Testing flags test/cctest/test-{flags,api,serialization}.cc
 DEFINE_BOOL(testing_bool_flag, true, "testing_bool_flag")
