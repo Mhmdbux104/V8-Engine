@@ -207,8 +207,12 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
       let relativeIndex =
           Math.round(event.layerY / event.target.offsetHeight * chunk.size());
       let map = chunk.at(relativeIndex);
+      let selectedEvent = {
+        maps: [map]
+      }
       this.dispatchEvent(new CustomEvent(
-        'mapchange', {bubbles: true, composed: true, detail: map}));
+        'selectionevent', {bubbles: true, composed: true,
+           detail: selectedEvent}));
     }
 
     handleChunkClick(event) {
@@ -219,8 +223,12 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
       this.isLocked = true;
       let chunk = event.target.chunk;
       if (!chunk) return;
+      let maps = chunk.filter();
+      let selectedEvent = {
+        maps: maps
+      }
       this.dispatchEvent(new CustomEvent(
-        'showmaps', {bubbles: true, composed: true, detail: chunk}));
+        'selectionevent', {bubbles: true, composed: true, detail: selectedEvent}));
     }
 
     drawOverview() {

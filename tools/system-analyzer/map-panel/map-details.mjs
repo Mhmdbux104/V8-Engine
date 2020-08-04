@@ -30,8 +30,11 @@ defineCustomElement('./map-panel/map-details', (templateText) =>
   }
 
   handleClickSourcePositions(){
+    let selectedEvent = {
+      sourcePositions:[this.selectedMap.filePosition]
+    };
     this.dispatchEvent(new CustomEvent(
-      'sourcepositionsclick', {bubbles: true, composed: true, detail: this.selectedMap.filePosition}));
+      'selectionevent', {bubbles: true, composed: true, detail: selectedEvent}));
   }
 
 });

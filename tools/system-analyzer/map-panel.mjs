@@ -68,21 +68,21 @@ defineCustomElement('map-panel', (templateText) =>
   }
 
   handleSearchBar(e){
-    let dataModel = Object.create(null);
+    let selectedEvent = Object.create(null);
     let searchBar = this.$('#searchBarInput');
     let searchBarInput = searchBar.value;
     //access the map from model cache
     let selectedMap = V8Map.get(searchBarInput);
     if(selectedMap){
-      dataModel.isValidMap = true;
-      dataModel.map = selectedMap;
+      //selectedEvent.isValidMap = true;
+      selectedEvent.maps = [selectedMap];
       searchBar.className = "success";
     } else {
-      dataModel.isValidMap = false;
+      //selectedEvent.isValidMap = false;
       searchBar.className = "failure";
     }
     this.dispatchEvent(new CustomEvent(
-      'click', {bubbles: true, composed: true, detail: dataModel}));
+      'selectionevent', {bubbles: true, composed: true, detail: selectedEvent}));
   }
 
   set mapEntries(list){
