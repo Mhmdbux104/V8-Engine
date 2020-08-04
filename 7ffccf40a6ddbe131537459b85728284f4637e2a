@@ -16,6 +16,23 @@
       "revId": "7ffccf40a6ddbe131537459b85728284f4637e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a79b8c81_caacd444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-08-04T14:57:11Z",
+      "side": 1,
+      "message": "Great – just so you know, I don’t have CQ access, so somebody else would need to kick that off.",
+      "revId": "7ffccf40a6ddbe131537459b85728284f4637e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
