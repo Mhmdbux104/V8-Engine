@@ -51,6 +51,41 @@
       "revId": "868f99ccdfd70c05ab3c5e71d16e4c6273975808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85613b7c_a58ba0ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-04T14:19:45Z",
+      "side": 1,
+      "message": "Ack. Please add the motivation in the CL description.",
+      "parentUuid": "c38bea7c_ac775413",
+      "revId": "868f99ccdfd70c05ab3c5e71d16e4c6273975808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7d9a40d_bc45f705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-04T14:19:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "868f99ccdfd70c05ab3c5e71d16e4c6273975808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
