@@ -16,6 +16,126 @@
       "revId": "0e7a48833ab8ea8e158c2b7024c654bdcd754794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25bc1e57_3fc3be06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-04T14:45:08Z",
+      "side": 1,
+      "message": "Hi Maya, here a few ideas for making it more readable. Will have a last look tomorrow. Thanks!",
+      "revId": "0e7a48833ab8ea8e158c2b7024c654bdcd754794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a34610a7_f214ef4e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27862,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-04T14:45:08Z",
+      "side": 1,
+      "message": "This is a strange way of testing with JS value 2^62.\nCan you please do\nCallAndCheck\u003cint64_t\u003e(1ll \u003c\u003c 62, ..., v8_num(1ll \u003c\u003c 62))\nand also remove the confusing comment.\nNot sure if you need to cast the last one to double first.",
+      "revId": "0e7a48833ab8ea8e158c2b7024c654bdcd754794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a36ce15d_bd14d277",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27871,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-04T14:45:08Z",
+      "side": 1,
+      "message": "I find it hard to know what this is actually computing.\n\nIf you want to test 2^63 - 1024, please write it as (1ll \u003c\u003c 63) - 1024.",
+      "range": {
+        "startLine": 27871,
+        "startChar": 24,
+        "endLine": 27871,
+        "endChar": 74
+      },
+      "revId": "0e7a48833ab8ea8e158c2b7024c654bdcd754794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4bfceea_e4464ff5",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27874,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-04T14:45:08Z",
+      "side": 1,
+      "message": "Please add a comment/TODO here. If I remember correctly, we deopt for unsafe integers, something that we could change in the future.",
+      "revId": "0e7a48833ab8ea8e158c2b7024c654bdcd754794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb54243_766794b3",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27878,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-04T14:45:08Z",
+      "side": 1,
+      "message": "1ull \u003c\u003c 63",
+      "range": {
+        "startLine": 27878,
+        "startChar": 13,
+        "endLine": 27878,
+        "endChar": 74
+      },
+      "revId": "0e7a48833ab8ea8e158c2b7024c654bdcd754794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40150b20_54792cc7",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 27881,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-04T14:45:08Z",
+      "side": 1,
+      "message": "static_cast\u003cdouble\u003e(1ull \u003c\u003c 63) * 2",
+      "range": {
+        "startLine": 27881,
+        "startChar": 13,
+        "endLine": 27881,
+        "endChar": 74
+      },
+      "revId": "0e7a48833ab8ea8e158c2b7024c654bdcd754794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
