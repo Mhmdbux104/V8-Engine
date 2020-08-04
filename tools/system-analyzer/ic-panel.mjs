@@ -92,14 +92,21 @@ defineCustomElement('ic-panel', (templateText) =>
   }
 
   handleMapClick(e){
+    let selectedEvent = {
+      maps: [e.target.parentNode.entry]
+    };
     this.dispatchEvent(new CustomEvent(
-      'mapclick', {bubbles: true, composed: true,
-         detail: e.target.parentNode.entry}));
+      'selectionevent', {bubbles: true, composed: true,
+         detail: selectedEvent}));
   }
+
   handleFilePositionClick(e){
+    let selectedEvent = {
+      sourcePositions: [e.target.parentNode.entry]
+    };
     this.dispatchEvent(new CustomEvent(
-      'filepositionclick', {bubbles: true, composed: true,
-       detail: e.target.parentNode.entry}));
+      'selectionevent', {bubbles: true, composed: true,
+       detail: selectedEvent}));
   }
 
   render(entries, parent) {
