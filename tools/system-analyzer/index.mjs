@@ -25,32 +25,57 @@ class App {
       icTrack: $(icTrackId),
     }
     this.#state = new State();
+    this.toggleSwitch = $('.theme-switch input[type="checkbox"]');
+    this.toggleSwitch.addEventListener('change', e => this.switchTheme(e));
+    // log file reader
     this.#view.logFileReader.addEventListener('fileuploadstart',
       e => this.handleFileUpload(e));
     this.#view.logFileReader.addEventListener('fileuploadend',
       e => this.handleDataUpload(e));
-    this.toggleSwitch = $('.theme-switch input[type="checkbox"]');
-    this.toggleSwitch.addEventListener('change', e => this.switchTheme(e));
+    // timeline panel
     this.#view.timelinePanel.addEventListener(
-      'mapchange', e => this.handleMapChange(e));
+      'selectionevent', e => this.handleMapChange(e));
     this.#view.timelinePanel.addEventListener(
       'showmaps', e => this.handleShowMaps(e));
-    this.#view.mapPanel.addEventListener(
-      'mapchange', e => this.handleMapChange(e));
+    // map panel
     this.#view.mapPanel.addEventListener(
       'selectmapdblclick', e => this.handleDblClickSelectMap(e));
     this.#view.mapPanel.addEventListener(
       'sourcepositionsclick', e => this.handleClickSourcePositions(e));
+    this.#view.mapPanel.addEventListener(
+      'selectionevent', e => this.handleSelectionEvent(e));
+    // ic panel
     this.#view.icPanel.addEventListener(
       'ictimefilter', e => this.handleICTimeFilter(e));
     this.#view.icPanel.addEventListener(
       'mapclick', e => this.handleMapClick(e));
-    this.#view.mapPanel.addEventListener(
-        'click', e => this.handleMapAddressSearch(e));
-    this.#view.mapPanel.addEventListener(
-      'change', e => this.handleShowMapsChange(e));
     this.#view.icPanel.addEventListener(
       'filepositionclick', e => this.handleFilePositionClick(e));
+  }
+  handleSelectionEvent(e){
+    if(!e.detail.maps) return;
+    if(e.detail.maps.length === 1){
+      // selected map changed
+      this.handleMapChange(e);
+    }
+    else {
+      // to handle Stats Panel click event
+      this.handleStatsPanelMapsClick(e);
+    }
+  }
+  handleStatsPanelMapsClick(e) {
+    //TODO(zcankara) Map entries repeats "map". Probabluy not needed
+    this.#view.mapPanel.mapEntries = e.detail.maps;
+  }
+  handleMapChange(e){
+    if (!(Array.isArray(e.detail.maps)) && e.detail.maps.length > 0 &&
+     !(e.detail.maps[0] instanceof V8Map)){
+      console.error("selected entry not a V8Map instance");
+      return;
+    }
+    this.#state.map = e.detail.maps[0];
+    this.#view.mapTrack.selectedEntry = e.detail.maps[0];
+    this.#view.mapPanel.map = e.detail.maps[0];
   }
   handleMapClick(e) {
     //TODO(zcankara) Direct the event based on the key and value
@@ -68,15 +93,6 @@ class App {
     //TODO(zcankara) Handle double clicked map
     console.log("double clicked map: ", e.detail);
   }
-  handleMapChange(e){
-    if (!(e.detail instanceof V8Map)){
-      console.error("selected entry not a V8Map instance");
-      return;
-    }
-    this.#state.map = e.detail;
-    this.#view.mapTrack.selectedEntry = e.detail;
-    this.#view.mapPanel.map = e.detail;
-  }
   handleShowMaps(e){
     if (!(e.detail instanceof Chunk)){
       console.error("Chunk not selected");
@@ -91,29 +107,15 @@ class App {
       this.#state.timeSelection.end);
     this.#view.icPanel.filteredEntries = this.#view.icTrack.data.selection;
   }
-  handleMapAddressSearch(e) {
-    //TODO(zcankara) Combine with handleMapChange into selectMap event
-    //TODO(zcankara) Possibility of select no map
-    if(!e.detail.map) return;
-    this.#state.map = e.detail.map;
-    this.#view.mapTrack.selectedEntry = e.detail.map;
-    this.#view.mapPanel.map = e.detail.map;
-  }
-  handleShowMapsChange(e) {
-    //TODO(zcankara) Map entries repeats "map". Probabluy not needed
-    this.#view.mapPanel.mapEntries = e.detail;
-  }
   handleFileUpload(e){
     //TODO(zcankara) Set a state on the document.body. Exe: .loading, .loaded
     $('#container').style.display = 'none';
   }
-
   // Map event log processing
   handleLoadTextMapProcessor(text) {
     let mapProcessor = new MapProcessor();
     return mapProcessor.processString(text);
   }
-
   // IC event file reading and log processing
   loadICLogFile(fileData) {
     let reader = new FileReader();

@@ -43,10 +43,13 @@ defineCustomElement('./map-panel/map-transitions', (templateText) =>
 
   selectMap(map) {
     this.currentMap = map;
+    let selectedEvent = {
+      maps:[map]
+    };
     this.dispatchEvent(new CustomEvent(
       'mapdetailsupdate', {bubbles: true, composed: true, detail: map}));
     this.dispatchEvent(new CustomEvent(
-      'mapchange', {bubbles: true, composed: true, detail: map}));
+      'selectionevent', {bubbles: true, composed: true, detail: selectedEvent}));
   }
 
   dblClickSelectMap(map) {
