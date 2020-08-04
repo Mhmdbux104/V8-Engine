@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "352b3e7f_3be432ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-04T16:16:24Z",
+      "side": 1,
+      "message": "Ross, I had to disable a few tests that either fail / timeout which are related to OSR. please take another look.\n\nThanks,\nMythri.",
+      "revId": "ca76ba711a3696fe724540ce2e9229afb491fdee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
