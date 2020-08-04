@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cc3ffe92_59d459f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-04T08:23:19Z",
+      "side": 1,
+      "message": "This CL aims to add the functionality ... \u003d\u003e Add functionality ..",
+      "revId": "fc11f8462fa696fd860574669cfe8266b268f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06e4d62d_eca9622a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -16,6 +33,29 @@
       "revId": "fc11f8462fa696fd860574669cfe8266b268f63f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2492537_6979c30f",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-04T08:23:19Z",
+      "side": 1,
+      "message": "this should just be a selectEvent, see slides.\n\nThere should be one unified SelectEvent, since you end up doing the same work over and over again in the App class.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 37
+      },
+      "revId": "fc11f8462fa696fd860574669cfe8266b268f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
