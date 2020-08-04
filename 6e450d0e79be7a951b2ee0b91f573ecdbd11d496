@@ -16,6 +16,29 @@
       "revId": "6e450d0e79be7a951b2ee0b91f573ecdbd11d496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3fd0bbd_d46595c9",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-04T10:24:47Z",
+      "side": 1,
+      "message": "I think this is only relevant for the timeline tracks / timeline view, maybe we can do it there. To limit the impact of this.\n\nOr we update the start / end on each timeline object\n\nIn any case, use Math.min/max for these kind of operations.\n\nmin \u003d Math.min(min, newValue)",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "6e450d0e79be7a951b2ee0b91f573ecdbd11d496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
