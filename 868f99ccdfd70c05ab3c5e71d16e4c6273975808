@@ -16,6 +16,23 @@
       "revId": "868f99ccdfd70c05ab3c5e71d16e4c6273975808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91b94b2b_6dc3304a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-04T13:36:43Z",
+      "side": 1,
+      "message": "What is the motivation for this change?\n\nDo we want safepoints to also cover GC prologue and epilogue callback that can run arbitrary code?",
+      "revId": "868f99ccdfd70c05ab3c5e71d16e4c6273975808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
