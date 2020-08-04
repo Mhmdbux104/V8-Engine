@@ -16,6 +16,24 @@
       "revId": "80f1fd1266a47d00c0466214fe67cb1be6a3dd11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e9f6f36_5fae2c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-04T09:38:31Z",
+      "side": 1,
+      "message": "I am adding the diff report with a \"last run\" stamp on the last line.",
+      "parentUuid": "b8abfdd1_9f68631d",
+      "revId": "80f1fd1266a47d00c0466214fe67cb1be6a3dd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
