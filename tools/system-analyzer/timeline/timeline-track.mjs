@@ -207,8 +207,11 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
       let relativeIndex =
           Math.round(event.layerY / event.target.offsetHeight * chunk.size());
       let map = chunk.at(relativeIndex);
+      let selectedEvent = {
+        maps: [map]
+      }
       this.dispatchEvent(new CustomEvent(
-        'mapchange', {bubbles: true, composed: true, detail: map}));
+        'selectionevent', {bubbles: true, composed: true, detail: selectedEvent}));
     }
 
     handleChunkClick(event) {
