@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "aa057806_4dd7a088",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-04T05:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2b79d3_dc6edab6",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 2
+      },
+      "revId": "74724ffe73f59a410b8adf4cb0dd676295cef246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab6b37c1_d0b1c2bc",
         "filename": "src/objects/code.h",
         "patchSetId": 1
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "7f6b95e1_c3c1ceed",
+        "filename": "src/objects/code.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-04T05:47:11Z",
+      "side": 1,
+      "message": "The first documents the # of used bits, the second that we don\u0027t overflow. Rewriting the latter for a better connection as requested below.",
+      "parentUuid": "ab6b37c1_d0b1c2bc",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 64
+      },
+      "revId": "74724ffe73f59a410b8adf4cb0dd676295cef246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0192b40a_9544d700",
         "filename": "src/objects/code.h",
         "patchSetId": 1
@@ -102,6 +150,30 @@
       "revId": "74724ffe73f59a410b8adf4cb0dd676295cef246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647a8646_ddb4f57e",
+        "filename": "src/objects/code.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-04T05:47:11Z",
+      "side": 1,
+      "message": "Makes sense, I\u0027ll go for the FIELD_SIZE macro.",
+      "parentUuid": "0192b40a_9544d700",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 78
+      },
+      "revId": "74724ffe73f59a410b8adf4cb0dd676295cef246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
