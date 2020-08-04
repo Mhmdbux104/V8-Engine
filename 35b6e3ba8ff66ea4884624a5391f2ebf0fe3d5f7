@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb322f3_a7f21b75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-04T14:34:09Z",
+      "side": 1,
+      "message": "Leszek, PTAL.\nThough I found this with TurboProp, this isn\u0027t needed for TurboProp. Disabling OSR in turboprop is only temporary. We will re-enable OSR once we setup the pipeline to tier up to TurboFan. So this is a more general fix to reduce the runtime of this test.\n\nThanks,\nMythri",
+      "revId": "35b6e3ba8ff66ea4884624a5391f2ebf0fe3d5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
