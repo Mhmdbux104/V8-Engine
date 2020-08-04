@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8546a4e_49d21f98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-04T09:44:20Z",
+      "side": 1,
+      "message": "I see that this is WAI, just wanted to leave a comment about an issue I spotted.",
+      "revId": "4fcd466edead6744f31b1fa21f5b36ce1a07a3c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37f811aa_c8ddb851",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-04T09:44:20Z",
+      "side": 1,
+      "message": "Looks like this is missing a \"mov(esp, tmp.gp());\".",
+      "revId": "4fcd466edead6744f31b1fa21f5b36ce1a07a3c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
