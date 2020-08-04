@@ -33,6 +33,24 @@
       "revId": "4fcd466edead6744f31b1fa21f5b36ce1a07a3c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baec6fcd_02e469c0",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-04T18:11:44Z",
+      "side": 1,
+      "message": "Yes, thank you! This would have been a repeat of the x64 bug...",
+      "parentUuid": "37f811aa_c8ddb851",
+      "revId": "4fcd466edead6744f31b1fa21f5b36ce1a07a3c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
