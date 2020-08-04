@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc977b78_d62983eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-04T13:25:50Z",
+      "side": 1,
+      "message": "PTAL. This looks huge, but mostly it\u0027s auto-formatting of ancient files, s/Code::Kind/CodeKind/, s/Code::XXX/CodeKind::XXX/, s/AbstractCode::XXX/CodeKind::XXX/.\n\nThe main changes are:\n- Combine Code::Kind and AbstractCode::Kind into a new CodeKind enum class.\n- Remove the NUMBER_OF_KINDS value.\n- Use CodeKind instead of CompilationTarget and remove the latter.\n\n",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
