@@ -16,6 +16,115 @@
       "revId": "a0d79e5a9dad8382c8ff7f57741dc56444036677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f589119_8464f93e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-04T19:11:52Z",
+      "side": 1,
+      "message": "Nice work! LGTM with minor comments.",
+      "revId": "a0d79e5a9dad8382c8ff7f57741dc56444036677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74116a48_bc44bf56",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2649,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-04T19:11:52Z",
+      "side": 1,
+      "message": "nit: You can drop the highlighted characters and just leave:\n\n  HeapType heap_type(this-\u003eenabled... ? ... : ...);",
+      "range": {
+        "startLine": 2648,
+        "startChar": 22,
+        "endLine": 2649,
+        "endChar": 16
+      },
+      "revId": "a0d79e5a9dad8382c8ff7f57741dc56444036677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "231f1f2f_f1ce680d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-04T19:11:52Z",
+      "side": 1,
+      "message": "This looks like a forgotten leftover. You can replace it with:\n\n  DCHECK(module-\u003ehas_signature(type));\n\nfor documentation purposes (i.e. what situation the else-branch is about).",
+      "range": {
+        "startLine": 187,
+        "startChar": 10,
+        "endLine": 187,
+        "endChar": 47
+      },
+      "revId": "a0d79e5a9dad8382c8ff7f57741dc56444036677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "745e1b02_a035905d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-04T19:11:52Z",
+      "side": 1,
+      "message": "There can be duplicates among the signatures in the module; we use WasmModule::signature_map to find and deduplicate them. This code either needs to take that into account, or a TODO to fix it in the (near) future.",
+      "range": {
+        "startLine": 594,
+        "startChar": 16,
+        "endLine": 594,
+        "endChar": 25
+      },
+      "revId": "a0d79e5a9dad8382c8ff7f57741dc56444036677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a1b63f8_5e9ad245",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-04T19:11:52Z",
+      "side": 1,
+      "message": "If this line is needed, it deserves a comment explaining why :-)",
+      "range": {
+        "startLine": 798,
+        "startChar": 2,
+        "endLine": 798,
+        "endChar": 74
+      },
+      "revId": "a0d79e5a9dad8382c8ff7f57741dc56444036677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
