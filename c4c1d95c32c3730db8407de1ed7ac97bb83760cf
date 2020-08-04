@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05d5355a_2c7cbfb5",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-04T12:25:04Z",
+      "side": 1,
+      "message": "let\u0027s remove some more duplication:\n\nthis.updateTimeRange(timeline)\ntimeline.startTime \u003d this.#min...\ntimeline.endTime \u003d this.#maxEndTime...",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "c4c1d95c32c3730db8407de1ed7ac97bb83760cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
