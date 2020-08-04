@@ -27,6 +27,8 @@ namespace U_ICU_NAMESPACE {
 class BreakIterator;
 class Collator;
 class FormattedValue;
+class MeasureUnit;
+class TimeZone;
 class UnicodeString;
 }  // namespace U_ICU_NAMESPACE
 
@@ -255,6 +257,10 @@ class Intl {
 
   // Check the currency is well formed.
   static bool IsWellFormedCurrency(const std::string& value);
+
+  static icu::MeasureUnit IsSanctionedUnitIdentifier(const std::string& unit);
+
+  static std::unique_ptr<icu::TimeZone> CreateTimeZone(const char* timezone);
 
   struct ResolvedLocale {
     std::string locale;
