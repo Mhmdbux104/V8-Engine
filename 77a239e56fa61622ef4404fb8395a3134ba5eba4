@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9f5bd4e_7a7a61f0",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "Dereferecing here is incorrect: this should be\nreturn a \u003d\u003d b",
+      "range": {
+        "startLine": 235,
+        "startChar": 11,
+        "endLine": 235,
+        "endChar": 20
+      },
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2f624d3_6e04d8fd",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4596fc40_5c2e40bd",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10699,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "|that| can be nullptr (empty), we need to check against it.",
+      "range": {
+        "startLine": 10699,
+        "startChar": 43,
+        "endLine": 10699,
+        "endChar": 44
+      },
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "886ba4a6_1612eda8",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10704,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "We also need to address TracedReferences (V8-\u003eBlink references).",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc7c40fd_87181e49",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10708,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "This function is called from v8-utils.h, where it assumes that |that| is intermediate. We need to either preserve this (and dereference here) or change the call sites.",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4628b6f5_46e3b709",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10753,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "Since this function is called from the Persistent ctor that takes another Persistent, |that| can also be nullptr. We need to either also check for nullptr, or have another overload.",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999e3e9c_0b50c25b",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11858,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "Should also be as below",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57343660_c420742a",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11894,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "S slot \u003d *I::GetRoot(isolate, I::kUndefinedValueRootIndex);",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2e29dc_7564b5b7",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11903,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf61226_7a9f6a60",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11912,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a0c7c75_f0567d0e",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11921,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T15:38:19Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
