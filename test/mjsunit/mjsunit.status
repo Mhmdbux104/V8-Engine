@@ -1217,6 +1217,16 @@
   # TODO(mythria): Reenable this when the cl that migrates deprecated maps
   # lands
   'regress/regress-932953': [FAIL],
+
+  # OSR is disabled in TurboProp
+  'regress/regress-2618': [SKIP],
+  'compiler/osr-big': [SKIP],
+  'regress/regress-913844': [SKIP],
+  'regress/regress-4255-1': [SKIP],
+  'regress/regress-4255-2': [SKIP],
+  'regress/regress-4255-3': [SKIP],
+  'regress/regress-4255-4': [SKIP],
+  'regress/regress-862433': [SKIP],
 }],  # variant == turboprop
 
 ##############################################################################

@@ -623,6 +623,8 @@
   'test-cpu-profiler/DetailedSourcePositionAPI_Inlining': [SKIP],
   'serializer-tester/BoundFunctionArguments': [SKIP],
   'serializer-tester/BoundFunctionTarget': [SKIP],
+  # Slow without OSR.
+  'test-cpu-profiler/MultipleIsolates': [SLOW],
 }],  # variant == turboprop
 
 ##############################################################################
