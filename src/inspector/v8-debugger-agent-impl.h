@@ -99,8 +99,13 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
                            protocol::Binary* bytecode) override;
   Response pause() override;
   Response resume(Maybe<bool> terminateOnResume) override;
-  Response stepOver() override;
-  Response stepInto(Maybe<bool> inBreakOnAsyncCall) override;
+  Response stepOver(
+      std::unique_ptr<protocol::Array<protocol::Debugger::LocationRange>>
+          inSkipList) override;
+  Response stepInto(
+      Maybe<bool> inBreakOnAsyncCall,
+      std::unique_ptr<protocol::Array<protocol::Debugger::LocationRange>>
+          inSkipList) override;
   Response stepOut() override;
   Response pauseOnAsyncCall(std::unique_ptr<protocol::Runtime::StackTraceId>
                                 inParentStackTraceId) override;

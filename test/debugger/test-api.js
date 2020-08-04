@@ -75,8 +75,8 @@ class DebugWrapper {
 
   setListener(listener) { this.listener = listener; }
 
-  stepOver() { this.sendMessageForMethodChecked("Debugger.stepOver"); }
-  stepInto() { this.sendMessageForMethodChecked("Debugger.stepInto"); }
+  stepOver() { this.sendMessageForMethodChecked("Debugger.stepOver", { skipList : [] }); }
+  stepInto() { this.sendMessageForMethodChecked("Debugger.stepInto", { skipList : [] }); }
   stepOut() { this.sendMessageForMethodChecked("Debugger.stepOut"); }
 
   setBreakOnException()  {
