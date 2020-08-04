@@ -198,6 +198,46 @@
       "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6cde5c6_a284c701",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T18:07:54Z",
+      "side": 1,
+      "message": "return this-\u003elocation_ \u003d\u003d that.location_;",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 47
+      },
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5763cd97_8f744f02",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-04T18:07:54Z",
+      "side": 1,
+      "message": "Some incoming locations can be nullptr, we need to check against it.",
+      "revId": "77a239e56fa61622ef4404fb8395a3134ba5eba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
