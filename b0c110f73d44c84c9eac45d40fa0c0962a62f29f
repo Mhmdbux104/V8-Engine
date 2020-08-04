@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "3bd96918_660d8b0c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11993,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-08-04T14:42:18Z",
+      "side": 1,
+      "message": "Sure, done! The only reason for the original code was that it matched the one in the bug report we received more closely, but either way is fine for me.",
+      "parentUuid": "e6977fec_0b73ec51",
+      "range": {
+        "startLine": 11993,
+        "startChar": 71,
+        "endLine": 11993,
+        "endChar": 75
+      },
+      "revId": "b0c110f73d44c84c9eac45d40fa0c0962a62f29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31700f0c_b43036e0",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 1
@@ -79,6 +103,30 @@
       "revId": "b0c110f73d44c84c9eac45d40fa0c0962a62f29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ccc5ca4_83304bf7",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12011,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-08-04T14:42:18Z",
+      "side": 1,
+      "message": "Sure, done!",
+      "parentUuid": "31700f0c_b43036e0",
+      "range": {
+        "startLine": 12011,
+        "startChar": 10,
+        "endLine": 12011,
+        "endChar": 32
+      },
+      "revId": "b0c110f73d44c84c9eac45d40fa0c0962a62f29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
