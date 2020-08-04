@@ -98,6 +98,27 @@ enum class SignDisplay {
   EXCEPT_ZERO,
 };
 
+// [[RoundingMode]] is one of the String values "halfUp", "halfEven",
+// "halfDown", "ceiling", "floor", "up", or "down", specifying the rounding
+// strategy for the number.
+enum class RoundingMode {
+  HALF_UP,
+  HALF_EVEN,
+  HALF_DOWN,
+  CEILING,
+  FLOOR,
+  UP,
+  DOWN,
+};
+
+// [[UseGrouping]] is ....
+enum class UseGrouping {
+  OFF,
+  MIN2,
+  AUTO,
+  ALWAYS,
+};
+
 UNumberUnitWidth ToUNumberUnitWidth(CurrencyDisplay currency_display) {
   switch (currency_display) {
     case CurrencyDisplay::SYMBOL:
@@ -165,6 +186,39 @@ icu::number::Notation ToICUNotation(Notation notation,
       }
       DCHECK(compact_display == CompactDisplay::LONG);
       return icu::number::Notation::compactLong();
+  }
+}
+
+UNumberFormatRoundingMode ToUNumberFormatRoundingMode(
+    RoundingMode rounding_mode) {
+  switch (rounding_mode) {
+    case RoundingMode::CEILING:
+      return UNumberFormatRoundingMode::UNUM_ROUND_CEILING;
+    case RoundingMode::FLOOR:
+      return UNumberFormatRoundingMode::UNUM_ROUND_FLOOR;
+    case RoundingMode::DOWN:
+      return UNumberFormatRoundingMode::UNUM_ROUND_DOWN;
+    case RoundingMode::UP:
+      return UNumberFormatRoundingMode::UNUM_ROUND_UP;
+    case RoundingMode::HALF_EVEN:
+      return UNumberFormatRoundingMode::UNUM_ROUND_HALFEVEN;
+    case RoundingMode::HALF_DOWN:
+      return UNumberFormatRoundingMode::UNUM_ROUND_HALFDOWN;
+    case RoundingMode::HALF_UP:
+      return UNumberFormatRoundingMode::UNUM_ROUND_HALFUP;
+  }
+}
+
+UNumberGroupingStrategy ToUNumberGroupingStrategy(UseGrouping use_grouping) {
+  switch (use_grouping) {
+    case UseGrouping::OFF:
+      return UNumberGroupingStrategy::UNUM_GROUPING_OFF;
+    case UseGrouping::MIN2:
+      return UNumberGroupingStrategy::UNUM_GROUPING_MIN2;
+    case UseGrouping::AUTO:
+      return UNumberGroupingStrategy::UNUM_GROUPING_AUTO;
+    case UseGrouping::ALWAYS:
+      return UNumberGroupingStrategy::UNUM_GROUPING_ON_ALIGNED;
   }
 }
 
@@ -350,6 +404,35 @@ bool UseGroupingFromSkeleton(const icu::UnicodeString& skeleton) {
   return skeleton.indexOf("group-off") == -1;
 }
 
+Handle<Object> UseGroupingFromSkeleton(Isolate* isolate,
+                                       const icu::UnicodeString& skeleton) {
+  Factory* factory = isolate->factory();
+  static const char* group = "group-";
+  int32_t start = skeleton.indexOf(group);
+  if (start >= 0) {
+    DCHECK_EQ(6, strlen(group));
+    icu::UnicodeString check = skeleton.tempSubString(start + 6);
+    // Ex: skeleton as
+    // .### rounding-mode-half-up group-off
+    if (check.startsWith("off")) {
+      return factory->false_value();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-up group-min2
+    if (check.startsWith("min2")) {
+      return ReadOnlyRoots(isolate).min2_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-up group-on-aligned
+    if (check.startsWith("on-aligned")) {
+      return ReadOnlyRoots(isolate).always_string_handle();
+    }
+  }
+  // Ex: skeleton as
+  // .###
+  return ReadOnlyRoots(isolate).auto_string_handle();
+}
+
 // Parse currency code from skeleton. For example, skeleton as
 // "currency/TWD .00 rounding-mode-half-up unit-width-full-name;"
 const icu::UnicodeString CurrencyFromSkeleton(
@@ -477,6 +560,50 @@ Handle<String> SignDisplayString(Isolate* isolate,
     return ReadOnlyRoots(isolate).exceptZero_string_handle();
   }
   return ReadOnlyRoots(isolate).auto_string_handle();
+}
+
+// Return RoundingMode as string based on skeleton.
+Handle<String> RoundingModeString(Isolate* isolate,
+                                  const icu::UnicodeString& skeleton) {
+  static const char* rounding_mode = "rounding-mode-";
+  int32_t start = skeleton.indexOf(rounding_mode);
+  if (start >= 0) {
+    DCHECK_EQ(14, strlen(rouding_mode));
+    icu::UnicodeString check = skeleton.tempSubString(start + 14);
+    // Ex: skeleton as
+    // .### rounding-mode-half-up
+    if (check.startsWith("half-up")) {
+      return ReadOnlyRoots(isolate).halfUp_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-up
+    if (check.startsWith("up")) {
+      return ReadOnlyRoots(isolate).up_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-down
+    if (check.startsWith("down")) {
+      return ReadOnlyRoots(isolate).down_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-ceiling
+    if (check.startsWith("ceiling")) {
+      return ReadOnlyRoots(isolate).ceiling_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-floor
+    if (check.startsWith("floor")) {
+      return ReadOnlyRoots(isolate).floor_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-down
+    if (check.startsWith("half-down")) {
+      return ReadOnlyRoots(isolate).halfDown_string_handle();
+    }
+  }
+  // Ex: skeleton as
+  // .###
+  return ReadOnlyRoots(isolate).halfEven_string_handle();
 }
 
 }  // anonymous namespace
@@ -781,11 +908,18 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
               .FromJust());
   }
 
-  CHECK(JSReceiver::CreateDataProperty(
-            isolate, options, factory->useGrouping_string(),
-            factory->ToBoolean(UseGroupingFromSkeleton(skeleton)),
-            Just(kDontThrow))
-            .FromJust());
+  if (FLAG_harmony_intl_number_format_v3) {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->useGrouping_string(),
+              UseGroupingFromSkeleton(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+  } else {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->useGrouping_string(),
+              factory->ToBoolean(UseGroupingFromSkeleton(skeleton)),
+              Just(kDontThrow))
+              .FromJust());
+  }
   Notation notation = NotationFromSkeleton(skeleton);
   CHECK(JSReceiver::CreateDataProperty(
             isolate, options, factory->notation_string(),
@@ -802,6 +936,12 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
             isolate, options, factory->signDisplay_string(),
             SignDisplayString(isolate, skeleton), Just(kDontThrow))
             .FromJust());
+  if (FLAG_harmony_intl_number_format_v3) {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->roundingMode_string(),
+              RoundingModeString(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+  }
   return options;
 }
 
@@ -1177,16 +1317,37 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
     icu_number_formatter =
         icu_number_formatter.notation(ToICUNotation(notation, compact_display));
   }
-  // 30. Let useGrouping be ? GetOption(options, "useGrouping", "boolean",
-  // undefined, true).
-  bool use_grouping = true;
-  Maybe<bool> found_use_grouping = Intl::GetBoolOption(
-      isolate, options, "useGrouping", service, &use_grouping);
-  MAYBE_RETURN(found_use_grouping, MaybeHandle<JSNumberFormat>());
-  // 31. Set numberFormat.[[UseGrouping]] to useGrouping.
-  if (!use_grouping) {
-    icu_number_formatter = icu_number_formatter.grouping(
-        UNumberGroupingStrategy::UNUM_GROUPING_OFF);
+
+  if (!FLAG_harmony_intl_number_format_v3) {
+    // 30. Let useGrouping be ? GetOption(options, "useGrouping", "boolean",
+    // undefined, true).
+    bool use_grouping = true;
+    Maybe<bool> found_use_grouping = Intl::GetBoolOption(
+        isolate, options, "useGrouping", service, &use_grouping);
+    MAYBE_RETURN(found_use_grouping, MaybeHandle<JSNumberFormat>());
+    // 31. Set numberFormat.[[UseGrouping]] to useGrouping.
+    if (!use_grouping) {
+      icu_number_formatter = icu_number_formatter.grouping(
+          UNumberGroupingStrategy::UNUM_GROUPING_OFF);
+    }
+  } else {
+    // X. Let useGrouping be ? GetOptionOrBooleanOption(options, "useGrouping",
+    // "boolean", undefined, true « "min2", "auto", "always" », "always",
+    // "auto").
+    Maybe<UseGrouping> maybe_use_grouping =
+        Intl::GetStringOrBooleanOption<UseGrouping>(
+            isolate, options, "useGrouping", service,
+            {"min2", "auto", "always"},
+            {UseGrouping::MIN2, UseGrouping::AUTO, UseGrouping::ALWAYS},
+            UseGrouping::ALWAYS,  // trueValue
+            UseGrouping::OFF,     // falseValue
+            UseGrouping::AUTO);   // fallbackValue
+    MAYBE_RETURN(maybe_use_grouping, MaybeHandle<JSNumberFormat>());
+    UseGrouping use_grouping = maybe_use_grouping.FromJust();
+    if (use_grouping != UseGrouping::AUTO) {
+      icu_number_formatter = icu_number_formatter.grouping(
+          ToUNumberGroupingStrategy(use_grouping));
+    }
   }
 
   // 32. Let signDisplay be ? GetOption(options, "signDisplay", "string", «
@@ -1208,6 +1369,25 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
       currency_sign != CurrencySign::STANDARD) {
     icu_number_formatter = icu_number_formatter.sign(
         ToUNumberSignDisplay(sign_display, currency_sign));
+  }
+
+  if (FLAG_harmony_intl_number_format_v3) {
+    // X. Let roundingMode be ? GetOption(options, "roundingMode", "string", «
+    // "halfUp", "halfEven", "halfDown",  "ceiling", "floor", "up", "down" »,
+    // "halfUp").
+    Maybe<RoundingMode> maybe_rounding_mode =
+        Intl::GetStringOption<RoundingMode>(
+            isolate, options, "roundingMode", service,
+            {"halfUp", "halfEven", "halfDown", "ceiling", "floor", "up",
+             "down"},
+            {RoundingMode::HALF_UP, RoundingMode::HALF_EVEN,
+             RoundingMode::HALF_DOWN, RoundingMode::CEILING,
+             RoundingMode::FLOOR, RoundingMode::UP, RoundingMode::DOWN},
+            RoundingMode::HALF_UP);
+    MAYBE_RETURN(maybe_rounding_mode, MaybeHandle<JSNumberFormat>());
+    RoundingMode rounding_mode = maybe_rounding_mode.FromJust();
+    icu_number_formatter = icu_number_formatter.roundingMode(
+        ToUNumberFormatRoundingMode(rounding_mode));
   }
 
   // 25. Let dataLocaleData be localeData.[[<dataLocale>]].
@@ -1487,6 +1667,37 @@ MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
       isolate, &formatted, result, 0, numeric_obj, style_is_unit);
   MAYBE_RETURN(maybe_format_to_parts, Handle<JSArray>());
 
+  return result;
+}
+
+MaybeHandle<String> JSNumberFormat::FormatNumericRange(
+    Isolate* isolate, Handle<JSNumberFormat> number_format, Handle<Object> x,
+    Handle<Object> y) {
+  CHECK(x->IsNumeric());
+  CHECK(y->IsNumeric());
+  icu::number::LocalizedNumberFormatter* fmt =
+      number_format->icu_number_formatter().raw();
+  CHECK_NOT_NULL(fmt);
+
+  icu::UnicodeString result;
+  // TODO(ftang)
+
+  return Intl::ToString(isolate, result);
+}
+
+MaybeHandle<JSArray> JSNumberFormat::FormatNumericRangeToParts(
+    Isolate* isolate, Handle<JSNumberFormat> number_format, Handle<Object> x,
+    Handle<Object> y) {
+  CHECK(x->IsNumeric());
+  CHECK(y->IsNumeric());
+  icu::number::LocalizedNumberFormatter* fmt =
+      number_format->icu_number_formatter().raw();
+  CHECK_NOT_NULL(fmt);
+  Factory* factory = isolate->factory();
+
+  // TODO(ftang)
+
+  Handle<JSArray> result = factory->NewJSArray(0);
   return result;
 }
 
