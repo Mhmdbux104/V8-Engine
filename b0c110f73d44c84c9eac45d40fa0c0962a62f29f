@@ -16,6 +16,69 @@
       "revId": "b0c110f73d44c84c9eac45d40fa0c0962a62f29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6ce7fad_918e5dbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-04T08:09:07Z",
+      "side": 1,
+      "message": "The fix looks good, a few comments on the test.",
+      "revId": "b0c110f73d44c84c9eac45d40fa0c0962a62f29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6977fec_0b73ec51",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11993,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-04T08:09:07Z",
+      "side": 1,
+      "message": "Is there a reason for relying on the configurability mismatch exception? Would this test be simpler as \n\n    new Proxy({ p: 1 }, { getOwnPropertyDescriptor: _ \u003d\u003e { throw new Error(); } })\n\nThen you could even check that the exception matches the one you threw.",
+      "range": {
+        "startLine": 11993,
+        "startChar": 71,
+        "endLine": 11993,
+        "endChar": 75
+      },
+      "revId": "b0c110f73d44c84c9eac45d40fa0c0962a62f29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31700f0c_b43036e0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12011,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-04T08:09:07Z",
+      "side": 1,
+      "message": "I think it would be good to have a failure case here too, I guess something like\n\n    { __proto__: new Proxy({ p: 1 }, { getOwnPropertyDescriptor: _ \u003d\u003e { throw new Error(); } }) }",
+      "range": {
+        "startLine": 12011,
+        "startChar": 10,
+        "endLine": 12011,
+        "endChar": 32
+      },
+      "revId": "b0c110f73d44c84c9eac45d40fa0c0962a62f29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
