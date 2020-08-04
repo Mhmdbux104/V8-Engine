@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "649b2c24_da43b858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-04T08:53:01Z",
+      "side": 1,
+      "message": "Thanks! 😄 Added TODOs for future CL comments. ",
+      "revId": "5c5ca28ea97190b800ec4583e0cdf86fb8f2ca11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
