@@ -50,6 +50,24 @@
       "revId": "7ffccf40a6ddbe131537459b85728284f4637e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf3e8be_89e3c72a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-04T15:38:27Z",
+      "side": 1,
+      "message": "Hm, good question, I\u0027m not sure -- might be more Proxy related bugs? Can you reproduce locally?",
+      "parentUuid": "19e819c1_d1c418ee",
+      "revId": "7ffccf40a6ddbe131537459b85728284f4637e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
