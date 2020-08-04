@@ -793,6 +793,24 @@ TEST(ArrayNewMap) {
   CHECK_EQ(Handle<WasmArray>::cast(result)->map(), *map);
 }
 
+TEST(FunctionMap) {
+  WasmGCTester tester;
+  tester.DefineFunction(tester.sigs.i_v(), {}, {WASM_I32V(42), kExprEnd});
+  const byte sig_index = 0;
+  ValueType function_type = ValueType::Rtt(sig_index, 1);
+  FunctionSig sig(1, 0, &function_type);
+  const byte caller_index =
+      tester.DefineFunction(&sig, {}, {WASM_RTT_CANON(sig_index), kExprEnd});
+
+  tester.CompileModule();
+
+  Handle<Object> result =
+      tester.GetResultObject(caller_index).ToHandleChecked();
+  CHECK(result->IsMap());
+  Handle<Map> map = Handle<Map>::cast(result);
+  CHECK(map->IsJSFunctionMap());
+}
+
 TEST(RefTestCastNull) {
   WasmGCTester tester;
   byte type_index = tester.DefineStruct({F(wasm::kWasmI32, true)});
