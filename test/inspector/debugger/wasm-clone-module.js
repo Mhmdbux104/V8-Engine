@@ -13,15 +13,17 @@ let builder = new WasmModuleBuilder();
 builder.addFunction('f', kSig_v_v).addBody([]).exportAs('f');
 let moduleBytes = JSON.stringify(builder.toArray());
 
-contextGroup.addScript(`
-  function test(moduleBytes) {
-    let wireBytes = new Uint8Array(moduleBytes);
-    let module = new WebAssembly.Module(wireBytes.buffer);
-    let serialized = %SerializeWasmModule(module);
-    let module2 = %DeserializeWasmModule(serialized, wireBytes);
-    let module3 = %CloneWasmModule(module);
-  }
-`);
+function serialize(moduleBytes) {
+  globalThis.wireBytes = new Uint8Array(moduleBytes);
+  let module = new WebAssembly.Module(wireBytes.buffer);
+  globalThis.serialized = %SerializeWasmModule(module);
+}
+
+function deserializeAndClone() {
+  let module =
+      %DeserializeWasmModule(globalThis.serialized, globalThis.wireBytes);
+  %CloneWasmModule(module);
+}
 
 let scriptsSeen = 0;
 
@@ -36,5 +38,9 @@ Protocol.Debugger.onScriptParsed(msg => {
   }
 });
 
-Protocol.Debugger.enable();
-Protocol.Runtime.evaluate({expression: `test(${moduleBytes});`});
+(async function test() {
+  let evaluate = str => Protocol.Runtime.evaluate({expression: str});
+  await evaluate(`(${serialize})(${moduleBytes});`);
+  await Protocol.Debugger.enable();
+  await evaluate(`(${deserializeAndClone})();`);
+})();

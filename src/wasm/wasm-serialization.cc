@@ -329,6 +329,7 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
   }
   writer->Write(true);
   DCHECK_EQ(WasmCode::kFunction, code->kind());
+  CHECK_EQ(ExecutionTier::kTurbofan, code->tier());
   // Write the size of the entire code section, followed by the code header.
   writer->Write(code->constant_pool_offset());
   writer->Write(code->safepoint_table_offset());
