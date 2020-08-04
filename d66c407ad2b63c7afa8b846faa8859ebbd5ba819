@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "56256d1b_e0b855dd",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-04T05:11:20Z",
+      "side": 1,
+      "message": "Done! Removed Navigation Class until figuring out how we will modify the class for Navigation support.",
+      "parentUuid": "b83712f7_a7ec272c",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 1
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6aefd05c_f11da38c",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 11
@@ -332,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "269cd5e4_94fc2d66",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-04T05:11:20Z",
+      "side": 1,
+      "message": "Done. Yes, I was asking for whether we will have seperate Map/IC timeline properties on State object. Added properties to the State Object.",
+      "parentUuid": "84a63da4_d293231d",
+      "range": {
+        "startLine": 159,
+        "startChar": 43,
+        "endLine": 159,
+        "endChar": 71
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "837f76f4_193481ab",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 11
@@ -400,6 +448,30 @@
       "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e219e8bb_2469c946",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-04T05:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0da2d4b8_82aaaf64",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 5
+      },
+      "revId": "d66c407ad2b63c7afa8b846faa8859ebbd5ba819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
