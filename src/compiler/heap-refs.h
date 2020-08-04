@@ -69,6 +69,7 @@ enum class OddballType : uint8_t {
   V(BytecodeArray)                 \
   V(FixedArray)                    \
   V(FixedDoubleArray)              \
+  V(ObjectBoilerplateDescription)  \
   /* Subtypes of Name */           \
   V(InternalizedString)            \
   V(String)                        \
@@ -92,7 +93,6 @@ enum class OddballType : uint8_t {
   V(JSReceiver)                    \
   V(Map)                           \
   V(Name)                          \
-  V(ObjectBoilerplateDescription)  \
   V(PropertyCell)                  \
   V(SharedFunctionInfo)            \
   V(SourceTextModule)              \
