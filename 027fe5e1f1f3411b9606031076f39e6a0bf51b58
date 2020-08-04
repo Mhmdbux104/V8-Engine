@@ -34,6 +34,24 @@
       "revId": "027fe5e1f1f3411b9606031076f39e6a0bf51b58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbeb041a_1ed3a13e",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-04T08:03:20Z",
+      "side": 0,
+      "message": "The main thread starts tear down, but background threads are still running at that point and might be allocating. This condition only holds in main thread allocation.",
+      "parentUuid": "539d475e_e844e9e3",
+      "revId": "027fe5e1f1f3411b9606031076f39e6a0bf51b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
