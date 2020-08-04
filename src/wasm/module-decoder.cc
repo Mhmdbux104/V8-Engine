@@ -571,8 +571,7 @@ class ModuleDecoderImpl : public Decoder {
       uint8_t kind = consume_u8("type kind");
       switch (kind) {
         case kWasmFunctionTypeCode: {
-          const FunctionSig* s = consume_sig(module_->signature_zone.get(),
-                                             DeferIndexCheckMode::kDeferCheck);
+          const FunctionSig* s = consume_sig(module_->signature_zone.get());
           module_->add_signature(s);
           break;
         }
@@ -602,27 +601,6 @@ class ModuleDecoderImpl : public Decoder {
       }
     }
     module_->signature_map.Freeze();
-    VerifyDeferredTypeOffsets();
-  }
-
-  // TODO(7748): When typed function references are allowed, this should be
-  // deleted altogether and replaced by an inline in-bounds check.
-  void VerifyDeferredTypeOffsets() {
-    for (auto& type_offset : deferred_check_type_index_) {
-      uint32_t type_index = type_offset.first;
-      uint32_t code_offset = type_offset.second;
-      if (type_index >= module_->type_kinds.size()) {
-        errorf(code_offset, "reference to undeclared struct/array #%u",
-               type_index);
-        break;
-      }
-      uint8_t type = module_->type_kinds[type_index];
-      if (type == kWasmFunctionTypeCode) {
-        errorf(code_offset, "cannot build reference to function type index #%u",
-               type_index);
-        break;
-      }
-    }
   }
 
   void DecodeImportSection() {
@@ -1305,7 +1283,7 @@ class ModuleDecoderImpl : public Decoder {
     pc_ = start_;
     expect_u8("type form", kWasmFunctionTypeCode);
     if (!ok()) return FunctionResult{std::move(intermediate_error_)};
-    function->sig = consume_sig(zone, DeferIndexCheckMode::kNoCheck);
+    function->sig = consume_sig(zone);
     function->code = {off(pc_), static_cast<uint32_t>(end_ - pc_)};
 
     if (ok())
@@ -1323,8 +1301,7 @@ class ModuleDecoderImpl : public Decoder {
   const FunctionSig* DecodeFunctionSignature(Zone* zone, const byte* start) {
     pc_ = start;
     if (!expect_u8("type form", kWasmFunctionTypeCode)) return nullptr;
-    const FunctionSig* result =
-        consume_sig(zone, DeferIndexCheckMode::kNoCheck);
+    const FunctionSig* result = consume_sig(zone);
     return ok() ? result : nullptr;
   }
 
@@ -1628,12 +1605,8 @@ class ModuleDecoderImpl : public Decoder {
       return false;
     }
     if (V8_UNLIKELY(!(imm.type.is_generic() ||
-                      module_->has_array(imm.type.ref_index()) ||
-                      module_->has_struct(imm.type.ref_index())))) {
-      errorf(
-          pc,
-          "Type index %u does not refer to a struct or array type definition",
-          imm.type.ref_index());
+                      module_->has_type(imm.type.ref_index())))) {
+      errorf(pc, "Type index %u is out of bounds", imm.type.ref_index());
       return false;
     }
     return true;
@@ -1832,6 +1805,11 @@ class ModuleDecoderImpl : public Decoder {
         this, this->pc(), &type_length,
         origin_ == kWasmOrigin ? enabled_features_ : WasmFeatures::None());
     if (result == kWasmBottom) error(pc_, "invalid value type");
+    // We use capacity() over size() so this function works
+    // mid-DecodeTypeSection.
+    if (result.has_index() && result.ref_index() >= module_->types.capacity()) {
+      errorf(pc(), "Type index %u is out of bounds", result.ref_index());
+    }
     consume_bytes(type_length, "value type");
     return result;
   }
@@ -1872,28 +1850,17 @@ class ModuleDecoderImpl : public Decoder {
     }
   }
 
-  enum DeferIndexCheckMode { kNoCheck, kDeferCheck };
-
-  void defer_index_check(ValueType type) {
-    if (type.has_index()) {
-      deferred_check_type_index_.emplace(type.ref_index(), pc_offset());
-    }
-  }
-
-  const FunctionSig* consume_sig(Zone* zone, DeferIndexCheckMode defer_check) {
+  const FunctionSig* consume_sig(Zone* zone) {
     // Parse parameter types.
     uint32_t param_count =
         consume_count("param count", kV8MaxWasmFunctionParams);
     if (failed()) return nullptr;
     std::vector<ValueType> params;
     for (uint32_t i = 0; ok() && i < param_count; ++i) {
-      ValueType param = consume_value_type();
-      if (defer_check == DeferIndexCheckMode::kDeferCheck) {
-        defer_index_check(param);
-      }
-      params.push_back(param);
+      params.push_back(consume_value_type());
     }
     std::vector<ValueType> returns;
+
     // Parse return types.
     const size_t max_return_count = enabled_features_.has_mv()
                                         ? kV8MaxWasmFunctionMultiReturns
@@ -1901,13 +1868,8 @@ class ModuleDecoderImpl : public Decoder {
     uint32_t return_count = consume_count("return count", max_return_count);
     if (failed()) return nullptr;
     for (uint32_t i = 0; ok() && i < return_count; ++i) {
-      ValueType ret = consume_value_type();
-      if (defer_check == DeferIndexCheckMode::kDeferCheck) {
-        defer_index_check(ret);
-      }
-      returns.push_back(ret);
+      returns.push_back(consume_value_type());
     }
-
     if (failed()) return nullptr;
 
     // FunctionSig stores the return types first.
@@ -1927,7 +1889,6 @@ class ModuleDecoderImpl : public Decoder {
     bool* mutabilities = zone->NewArray<bool>(field_count);
     for (uint32_t i = 0; ok() && i < field_count; ++i) {
       ValueType field = consume_storage_type();
-      defer_index_check(field);
       fields[i] = field;
       bool mutability = consume_mutability();
       mutabilities[i] = mutability;
@@ -1940,7 +1901,6 @@ class ModuleDecoderImpl : public Decoder {
   const ArrayType* consume_array(Zone* zone) {
     ValueType field = consume_storage_type();
     if (failed()) return nullptr;
-    defer_index_check(field);
     bool mutability = consume_mutability();
     if (!mutability) {
       error(this->pc() - 1, "immutable arrays are not supported yet");
