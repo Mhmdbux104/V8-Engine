@@ -1324,14 +1324,24 @@ RUNTIME_FUNCTION(Runtime_SerializeDeserializeNow) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-// Take a compiled wasm module and serialize it into an array buffer, which is
-// then returned.
+// Wait until the given module is fully tiered up, then serialize it into an
+// array buffer.
 RUNTIME_FUNCTION(Runtime_SerializeWasmModule) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmModuleObject, module_obj, 0);
 
   wasm::NativeModule* native_module = module_obj->native_module();
+  auto top_tier_finished_semaphore = std::make_shared<base::Semaphore>(0);
+  native_module->compilation_state()->AddCallback(
+      [top_tier_finished_semaphore](wasm::CompilationEvent event) {
+        DCHECK_NE(wasm::CompilationEvent::kFailedCompilation, event);
+        if (event == wasm::CompilationEvent::kFinishedTopTierCompilation) {
+          top_tier_finished_semaphore->Signal();
+        }
+      });
+  top_tier_finished_semaphore->Wait();
+
   wasm::WasmSerializer wasm_serializer(native_module);
   size_t byte_length = wasm_serializer.GetSerializedNativeModuleSize();
 
