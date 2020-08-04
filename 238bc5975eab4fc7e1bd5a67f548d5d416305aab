@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "7df0d0cb_e59a3170",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-04T05:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4b8dae_6795c87b",
+      "range": {
+        "startLine": 76,
+        "startChar": 56,
+        "endLine": 76,
+        "endChar": 62
+      },
+      "revId": "238bc5975eab4fc7e1bd5a67f548d5d416305aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bdff743_fdc7ba76",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 2
@@ -62,6 +86,30 @@
       "revId": "238bc5975eab4fc7e1bd5a67f548d5d416305aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d2c69a_87647219",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-04T05:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bdff743_fdc7ba76",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "238bc5975eab4fc7e1bd5a67f548d5d416305aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +148,30 @@
       "side": 1,
       "message": "This should turn into a select event in the end I think.",
       "parentUuid": "da0f3fe6_7ed9cd91",
+      "range": {
+        "startLine": 107,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "238bc5975eab4fc7e1bd5a67f548d5d416305aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5ea0b0_4ad4d656",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-04T05:16:26Z",
+      "side": 1,
+      "message": "Yes in the slide deck we have this select event. We can expand the slide to show how this event will processed by other panels.",
+      "parentUuid": "17ff6cf4_4ab9a50c",
       "range": {
         "startLine": 107,
         "startChar": 26,
