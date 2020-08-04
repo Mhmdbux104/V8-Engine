@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "139824b1_ee769390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-04T09:17:46Z",
+      "side": 1,
+      "message": "Thanks 😊 Will have clean up for custom event after this one lands. 😄",
+      "revId": "85bab31310504f8c30022ae3565f8f7bac895730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
