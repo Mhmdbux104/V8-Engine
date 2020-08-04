@@ -79,6 +79,7 @@ void PendingOptimizationTable::MarkedForOptimization(
                        handle(function->shared(), isolate)),
                    isolate);
   if (entry->IsTheHole()) {
+    if (FLAG_fuzzing) return;
     PrintF("Error: Function ");
     function->ShortPrint();
     PrintF(
