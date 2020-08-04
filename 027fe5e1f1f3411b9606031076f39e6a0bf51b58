@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4431503e_123e259d",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-04T07:23:41Z",
+      "side": 0,
+      "message": "This condition doesn\u0027t hold anymore after tear down is initiated.",
+      "revId": "027fe5e1f1f3411b9606031076f39e6a0bf51b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
