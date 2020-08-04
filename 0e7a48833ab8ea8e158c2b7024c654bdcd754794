@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "974358f3_fe679073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-04T13:54:22Z",
+      "side": 1,
+      "message": "Fixed some things after offline discussion, PTAL again, thanks!",
+      "revId": "0e7a48833ab8ea8e158c2b7024c654bdcd754794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
