@@ -16,6 +16,23 @@
       "revId": "dbd1f0a42a8ce962618bdb2a74063456c63e9490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "026a67ab_740fffd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-04T11:08:58Z",
+      "side": 1,
+      "message": "Hold on to this... did some more digging. I think I\u0027ve not thought this to the end. This is exactly undoing an earlier CL I landed. Sorry about the confusion. Need to think more on the bug.",
+      "revId": "dbd1f0a42a8ce962618bdb2a74063456c63e9490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
