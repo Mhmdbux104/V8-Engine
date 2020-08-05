@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02ea5f1e_c249c085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-05T09:54:25Z",
+      "side": 1,
+      "message": "Apologies for the extensive patchset, but I think now the tests give better coverage and a bug in TypeOf in module-decoder is fixed.",
+      "revId": "05f45a2c3936173f192d3940d6cabd39d4a28964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
