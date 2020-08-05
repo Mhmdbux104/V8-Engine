@@ -2254,10 +2254,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                                 Label* bailout);
 
   // Grows elements capacity of given object. Returns new elements.
+  template <typename TIndex>
   TNode<FixedArrayBase> GrowElementsCapacity(
       TNode<HeapObject> object, TNode<FixedArrayBase> elements,
-      ElementsKind from_kind, ElementsKind to_kind, Node* capacity,
-      Node* new_capacity, ParameterMode mode, Label* bailout);
+      ElementsKind from_kind, ElementsKind to_kind, TNode<TIndex> capacity,
+      TNode<TIndex> new_capacity, Label* bailout);
 
   // Given a need to grow by |growth|, allocate an appropriate new capacity
   // if necessary, and return a new elements FixedArray object. Label |bailout|
@@ -3264,8 +3265,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<FixedArrayBase> CopyElementsOnWrite(TNode<HeapObject> object,
                                             TNode<FixedArrayBase> elements,
-                                            ElementsKind kind, Node* length,
-                                            ParameterMode mode, Label* bailout);
+                                            ElementsKind kind,
+                                            TNode<IntPtrT> length,
+                                            Label* bailout);
 
   void TransitionElementsKind(TNode<JSObject> object, TNode<Map> map,
                               ElementsKind from_kind, ElementsKind to_kind,
