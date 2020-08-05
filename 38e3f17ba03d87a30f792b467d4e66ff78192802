@@ -33,6 +33,188 @@
       "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c158632d_fa5e257d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5af40260_4cd028dc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "You can use your IsNativeContextIndependent here.",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7cc68af_45c24c03",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "BTW, can we DCHECK in SetCode that the code object\u0027s kind is exactly code_kind_?",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09f2ce13_9a5b9c33",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "I wouldn\u0027t mind getting rid of this function.",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ea8cbeb_7a146fdb",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "info-\u003eIsNativeContextIndependent()",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b17de2e_3e15071c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "info-\u003eIsOptimizing(), to be consistent with line 885.",
+      "range": {
+        "startLine": 893,
+        "startChar": 30,
+        "endLine": 893,
+        "endChar": 73
+      },
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e74c1be8_9c58abbe",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "I\u0027m wondering if the second candition can be true when the first isn\u0027t.",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dec4cd6_73635eda",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "I think we should introduce a different marker for nci code (also for TurboProp once it has its own code kind).",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f5ba1b_228ef6eb",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "Why does that matter?",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56480546_d3ffb69d",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-05T07:09:34Z",
+      "side": 1,
+      "message": "s/Default/TopTier/ ?",
+      "range": {
+        "startLine": 63,
+        "startChar": 24,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
