@@ -703,6 +703,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* ChangeInt64ToFloat64(Node* a) {
     return AddNode(machine()->ChangeInt64ToFloat64(), a);
   }
+  Node* ChangeUint64ToFloat64(Node* a) {
+    return AddNode(machine()->ChangeUint64ToFloat64(), a);
+  }
   Node* ChangeUint32ToFloat64(Node* a) {
     return AddNode(machine()->ChangeUint32ToFloat64(), a);
   }
