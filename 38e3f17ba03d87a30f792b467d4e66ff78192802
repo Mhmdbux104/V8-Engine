@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "43bfb9b4_24ef8038",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T07:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af40260_4cd028dc",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7cc68af_45c24c03",
         "filename": "src/codegen/optimized-compilation-info.h",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029385b6_95a59882",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T07:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7cc68af_45c24c03",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "31b6673b_ea73b4c6",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T07:58:46Z",
+      "side": 1,
+      "message": "Done. Note the one spot (machine graph verifier) where we were using this function when we really wanted to ask \u0027IsStub()\u0027. I added that function and used it instead.",
+      "parentUuid": "09f2ce13_9a5b9c33",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ea8cbeb_7a146fdb",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 1
@@ -118,6 +172,24 @@
       "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b00afcff_e455e39a",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T07:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ea8cbeb_7a146fdb",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +216,30 @@
     },
     {
       "key": {
+        "uuid": "6446a8df_4aa46db0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T07:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b17de2e_3e15071c",
+      "range": {
+        "startLine": 893,
+        "startChar": 30,
+        "endLine": 893,
+        "endChar": 73
+      },
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e74c1be8_9c58abbe",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 1
@@ -155,6 +251,24 @@
       "writtenOn": "2020-08-05T07:09:34Z",
       "side": 1,
       "message": "I\u0027m wondering if the second candition can be true when the first isn\u0027t.",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a988507a_a26ea693",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T07:58:46Z",
+      "side": 1,
+      "message": "The second is a kind-specific flag that can only be queried if the first condition holds. We could/should add an accessor that wraps that pattern (but imo not as part of this cl).",
+      "parentUuid": "e74c1be8_9c58abbe",
       "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -178,6 +292,24 @@
     },
     {
       "key": {
+        "uuid": "aa8c5d5a_f4e718f9",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T07:58:46Z",
+      "side": 1,
+      "message": "Yep possibly, I don\u0027t know this area of the code well. Let\u0027s do that in a separate CL though, here I just want to preserve current behavior.",
+      "parentUuid": "1dec4cd6_73635eda",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23f5ba1b_228ef6eb",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 1
@@ -189,6 +321,24 @@
       "writtenOn": "2020-08-05T07:09:34Z",
       "side": 1,
       "message": "Why does that matter?",
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f792ec8c_db68c4bb",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T07:58:46Z",
+      "side": 1,
+      "message": "Like above, it\u0027s a kind-specific flag.",
+      "parentUuid": "23f5ba1b_228ef6eb",
       "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -215,6 +365,30 @@
       "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c909ef4_f93733b4",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T07:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56480546_d3ffb69d",
+      "range": {
+        "startLine": 63,
+        "startChar": 24,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "38e3f17ba03d87a30f792b467d4e66ff78192802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
