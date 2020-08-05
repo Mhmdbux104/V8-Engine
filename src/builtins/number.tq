@@ -68,6 +68,67 @@ macro ToCharCode(input: int32): char8 {
   return %RawDownCast<char8>(result);
 }
 
+macro MakeArrayIndexHash(input: uint32, length: uint32): NameHash {
+  assert(length <= kMaxCachedArrayIndexLength);
+  return NameHash{
+    hash_not_commputed: false,
+    is_not_integer_index_mask: false,
+    array_index_value: input,
+    array_index_length: length
+  };
+}
+
+@export
+macro NumberToStringSmi(x: Number, radixNumber: Number): String labels Slow {
+  assert(TaggedIsSmi(x));
+  const isNegative: bool = x < 0;
+  let n: int32 = Convert<int32>(UnsafeCast<Smi>(x));
+  if (!isNegative) {
+    // Fast case where the result is a one character string.
+    if (x < radixNumber) {
+      return StringFromSingleCharCode(ToCharCode(n));
+    }
+  } else {
+    assert(isNegative);
+    if (n == kMinInt32) {
+      goto Slow;
+    }
+    n = 0 - n;
+  }
+
+  const radix: int32 = Convert<int32>(radixNumber);
+  // Calculate length and pre-allocate the result string.
+  let temp: int32 = n;
+  let length: int32 = isNegative ? 1 : 0;
+  while (temp > 0) {
+    temp = temp / radix;
+    length = length + 1;
+  }
+  assert(length > 0);
+  const strSeq =
+      UnsafeCast<SeqOneByteString>(AllocateSeqOneByteString(Unsigned(length)));
+  let cursor: intptr = Convert<intptr>(length) - 1;
+  while (n > 0) {
+    const digit: int32 = n % radix;
+    n = n / radix;
+    strSeq.chars[cursor] = ToCharCode(digit);
+    cursor = cursor - 1;
+  }
+  if (isNegative) {
+    assert(cursor == 0);
+    // Insert '-' to result.
+    strSeq.chars[0] = 45;
+  } else {
+    assert(cursor == -1);
+    // If radix = 10, update hash for string.
+    if (radixNumber == 10 && strSeq.hash_field == kNameEmptyHashField) {
+      strSeq.hash_field = MakeArrayIndexHash(
+          Unsigned(Convert<int32>(UnsafeCast<Smi>(x))), Unsigned(length));
+    }
+  }
+  return strSeq;
+}
+
 // https://tc39.github.io/ecma262/#sec-number.prototype.tostring
 transitioning javascript builtin NumberPrototypeToString(
     js-implicit context: NativeContext, receiver: JSAny)(...arguments): String {
@@ -94,47 +155,8 @@ transitioning javascript builtin NumberPrototypeToString(
   //    value using the radix specified by radixNumber.
 
   if (TaggedIsSmi(x)) {
-    const isNegative: bool = x < 0;
-    let n: int32 = Convert<int32>(UnsafeCast<Smi>(x));
-    if (!isNegative) {
-      // Fast case where the result is a one character string.
-      if (x < radixNumber) {
-        return StringFromSingleCharCode(ToCharCode(n));
-      }
-    } else {
-      assert(isNegative);
-      if (n == kMinInt32) {
-        return runtime::DoubleToStringWithRadix(x, radixNumber);
-      }
-      n = 0 - n;
-    }
-
-    const radix: int32 = Convert<int32>(radixNumber);
-    // Calculate length and pre-allocate the result string.
-    let temp: int32 = n;
-    let length: int32 = isNegative ? 1 : 0;
-    while (temp > 0) {
-      temp = temp / radix;
-      length = length + 1;
-    }
-    assert(length > 0);
-    const strSeq = UnsafeCast<SeqOneByteString>(
-        AllocateSeqOneByteString(Unsigned(length)));
-    let cursor: intptr = Convert<intptr>(length) - 1;
-    while (n > 0) {
-      const digit: int32 = n % radix;
-      n = n / radix;
-      strSeq.chars[cursor] = ToCharCode(digit);
-      cursor = cursor - 1;
-    }
-    if (isNegative) {
-      assert(cursor == 0);
-      // Insert '-' to result.
-      strSeq.chars[0] = 45;
-    } else {
-      assert(cursor == -1);
-    }
-    return strSeq;
+    return NumberToStringSmi(x, radixNumber)
+        otherwise return runtime::DoubleToStringWithRadix(x, radixNumber);
   }
 
   if (x == -0) {
