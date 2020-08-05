@@ -780,6 +780,12 @@ Reduction MachineOperatorReducer::Reduce(Node* node) {
       if (m.IsChangeFloat64ToInt64()) return Replace(m.node()->InputAt(0));
       break;
     }
+    case IrOpcode::kChangeUint64ToFloat64: {
+      Uint64Matcher m(node->InputAt(0));
+      if (m.HasValue()) return ReplaceFloat64(static_cast<double>(m.Value()));
+      if (m.IsChangeFloat64ToUint64()) return Replace(m.node()->InputAt(0));
+      break;
+    }
     case IrOpcode::kChangeUint32ToFloat64: {
       Uint32Matcher m(node->InputAt(0));
       if (m.HasValue()) return ReplaceFloat64(FastUI2D(m.Value()));
