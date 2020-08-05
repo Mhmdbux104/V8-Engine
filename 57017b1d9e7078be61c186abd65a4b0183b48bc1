@@ -16,6 +16,23 @@
       "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "929b86c1_c32aba99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-05T10:42:12Z",
+      "side": 1,
+      "message": "factory lgtm\n\nRuntime folks: fyi. I am not sure whether the assertion was guarding some important invariant that might be relied on by some other code. It seems unlikely. The assertion was introduced in https://codereview.chromium.org/270573003/diff/60001/src/factory.cc\n",
+      "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
