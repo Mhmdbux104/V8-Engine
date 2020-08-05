@@ -42,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "3ae59ee5_10cf9aad",
+        "filename": "tools/system-analyzer/events.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-05T21:35:18Z",
+      "side": 1,
+      "message": "Throw exceptions, not strings",
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb56763c_67b52919",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 10
