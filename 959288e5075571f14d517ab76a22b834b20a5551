@@ -34,6 +34,24 @@
       "revId": "959288e5075571f14d517ab76a22b834b20a5551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20aca4cd_b5e27446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2020-08-05T18:20:08Z",
+      "side": 1,
+      "message": "I double checked the bisect and still landed on this CL. V8\u0027s waterfall doesn\u0027t have a 32-bit MSVC builder. Only a 64-bit one: https://ci.chromium.org/p/v8/builders/ci/V8%20Win64%20-%20msvc",
+      "parentUuid": "c4790ee7_bd76465e",
+      "revId": "959288e5075571f14d517ab76a22b834b20a5551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
