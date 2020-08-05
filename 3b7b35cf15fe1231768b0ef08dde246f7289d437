@@ -16,6 +16,63 @@
       "revId": "3b7b35cf15fe1231768b0ef08dde246f7289d437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5afa74fe_0bca4aac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-05T11:38:36Z",
+      "side": 1,
+      "message": "Great stuff, LGTM with a couple of minor comments.",
+      "revId": "3b7b35cf15fe1231768b0ef08dde246f7289d437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bee80c2_2a0c8870",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-05T11:38:36Z",
+      "side": 1,
+      "message": "How about adding a CodeKindIsNativeContextIndependentJSFunction to code-kind.h and using that instead?",
+      "revId": "3b7b35cf15fe1231768b0ef08dde246f7289d437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e827ab2_52533a77",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2900,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-05T11:38:36Z",
+      "side": 1,
+      "message": "This should really be CodeKindForTopTier() (since we want it to be TP when TP is the top tier) but I realize there is an issue with NCI code and OSR. Will NCI code never support OSR? If so could we add a different function to get the OSR tier, otherwise add a TODO to make this CodeKindForTopTier() when NCI gets OSR support.",
+      "range": {
+        "startLine": 2900,
+        "startChar": 26,
+        "endLine": 2900,
+        "endChar": 54
+      },
+      "revId": "3b7b35cf15fe1231768b0ef08dde246f7289d437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
