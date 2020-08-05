@@ -1834,6 +1834,9 @@ std::ostream& operator<<(std::ostream& os, const Brief& v) {
     os << "[weak] ";
     heap_object.HeapObjectShortPrint(os);
   } else if (maybe_object->GetHeapObjectIfStrong(&heap_object)) {
+    if (heap_object.IsWeakFixedArray()) {
+      heap_object.Print();
+    }
     heap_object.HeapObjectShortPrint(os);
   } else {
     UNREACHABLE();
