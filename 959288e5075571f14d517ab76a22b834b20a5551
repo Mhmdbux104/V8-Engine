@@ -16,6 +16,24 @@
       "revId": "959288e5075571f14d517ab76a22b834b20a5551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4790ee7_bd76465e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-05T12:58:14Z",
+      "side": 1,
+      "message": "We\u0027ve not seen that issue. Am I right in seeing that the 32-bit MSVC build is failing during the run_mksnapshot_default step? If so this seems strange since this CL shouldn\u0027t really impact mksnapshot.",
+      "parentUuid": "f2ba64e1_922b28a9",
+      "revId": "959288e5075571f14d517ab76a22b834b20a5551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
