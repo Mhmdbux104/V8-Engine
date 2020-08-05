@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2ba64e1_922b28a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2020-08-05T00:23:33Z",
+      "side": 1,
+      "message": "I\u0027m seeing a 32-bit MSVC build failure [1] and bisect to this CL. Is this a known issue? No need to revert, but it would be nice to resolve it in the near future.\n\n[1] https://pdfium-review.googlesource.com/c/pdfium/+/72391",
+      "revId": "959288e5075571f14d517ab76a22b834b20a5551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
