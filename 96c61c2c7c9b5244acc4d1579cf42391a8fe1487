@@ -16,6 +16,143 @@
       "revId": "96c61c2c7c9b5244acc4d1579cf42391a8fe1487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f2c527b_56d9fe57",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-05T08:09:37Z",
+      "side": 1,
+      "message": "if (e.details.maps?.length \u003d\u003d 1)",
+      "revId": "96c61c2c7c9b5244acc4d1579cf42391a8fe1487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4dff99_bfecbc71",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-05T08:09:37Z",
+      "side": 1,
+      "message": "if (e.details.maps?.length \u003e 1)",
+      "revId": "96c61c2c7c9b5244acc4d1579cf42391a8fe1487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddeafc08_5b01058d",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-05T08:09:37Z",
+      "side": 1,
+      "message": "Instead of passing the event object, just pass the maps here.",
+      "range": {
+        "startLine": 65,
+        "startChar": 28,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "96c61c2c7c9b5244acc4d1579cf42391a8fe1487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588d0a8f_69037094",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-05T08:09:37Z",
+      "side": 1,
+      "message": "nit: probably",
+      "range": {
+        "startLine": 66,
+        "startChar": 48,
+        "endLine": 66,
+        "endChar": 57
+      },
+      "revId": "96c61c2c7c9b5244acc4d1579cf42391a8fe1487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcbdf8d3_5b440511",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-05T08:09:37Z",
+      "side": 1,
+      "message": "This can just be a map, instead of passing in the entire event object.",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "96c61c2c7c9b5244acc4d1579cf42391a8fe1487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f2943e_bc3c8434",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-05T08:09:37Z",
+      "side": 1,
+      "message": "Why did these change?",
+      "revId": "96c61c2c7c9b5244acc4d1579cf42391a8fe1487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f09f95_078f6e21",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-05T08:09:37Z",
+      "side": 1,
+      "message": "Why did these change?",
+      "revId": "96c61c2c7c9b5244acc4d1579cf42391a8fe1487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
