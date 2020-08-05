@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c7398a04_aa89383a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T11:28:06Z",
+      "side": 1,
+      "message": "please just a few explanatory words here.",
+      "revId": "4519f57f017c511e3ef4b56cab63f6a02bafe353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76476701_82ffd8d8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -16,6 +33,57 @@
       "revId": "4519f57f017c511e3ef4b56cab63f6a02bafe353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e7030c6_c813344d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T11:28:06Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "4519f57f017c511e3ef4b56cab63f6a02bafe353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc03d083_cf439a4a",
+        "filename": "src/builtins/convert.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T11:28:06Z",
+      "side": 1,
+      "message": "I guess we can\u0027t mask here because tf doesn\u0027t have full int8 support and still threats int8 like int32 in some spots?",
+      "revId": "4519f57f017c511e3ef4b56cab63f6a02bafe353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c051c7e1_cd4a15f4",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T11:28:06Z",
+      "side": 1,
+      "message": "Word32Sar?",
+      "revId": "4519f57f017c511e3ef4b56cab63f6a02bafe353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
