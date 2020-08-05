@@ -115,6 +115,30 @@
       "revId": "3b7b35cf15fe1231768b0ef08dde246f7289d437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d462095_5b0022fa",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2900,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-05T12:52:13Z",
+      "side": 1,
+      "message": "This OSR code wouldn\u0027t be cached though - we would only get NativeContext back from CodeKindForTopTier() if FLAG_turbo_nci_as_highest_tier is true, which would mean we aren\u0027t going to cache the code, it is only a stress test of NCI code. As such I think it would be good to enable NCI here for OSR for testing purposes as long as nothing breaks in OSR for NCI ?",
+      "parentUuid": "c5767ecd_aa3a89e3",
+      "range": {
+        "startLine": 2900,
+        "startChar": 26,
+        "endLine": 2900,
+        "endChar": 54
+      },
+      "revId": "3b7b35cf15fe1231768b0ef08dde246f7289d437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
