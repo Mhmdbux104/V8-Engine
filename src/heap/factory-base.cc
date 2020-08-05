@@ -6,10 +6,12 @@
 
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
+#include "src/execution/local-isolate.h"
 #include "src/execution/off-thread-isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/local-factory-inl.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/off-thread-factory-inl.h"
 #include "src/heap/read-only-heap.h"
@@ -44,6 +46,9 @@ FactoryBase<Factory>::NewHeapNumber<AllocationType::kReadOnly>();
 
 template V8_EXPORT_PRIVATE Handle<HeapNumber>
 FactoryBase<OffThreadFactory>::NewHeapNumber<AllocationType::kOld>();
+
+template V8_EXPORT_PRIVATE Handle<HeapNumber>
+FactoryBase<LocalFactory>::NewHeapNumber<AllocationType::kOld>();
 
 template <typename Impl>
 Handle<Struct> FactoryBase<Impl>::NewStruct(InstanceType type,
@@ -775,6 +780,8 @@ HeapObject FactoryBase<Impl>::AllocateRaw(int size, AllocationType allocation,
 template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) FactoryBase<Factory>;
 template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     FactoryBase<OffThreadFactory>;
+template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    FactoryBase<LocalFactory>;
 
 }  // namespace internal
 }  // namespace v8

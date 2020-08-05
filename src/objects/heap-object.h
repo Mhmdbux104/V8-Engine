@@ -87,6 +87,7 @@ class HeapObject : public Object {
 #define IS_TYPE_FUNCTION_DECL(Type, Value)                  \
   V8_INLINE bool Is##Type(Isolate* isolate) const;          \
   V8_INLINE bool Is##Type(OffThreadIsolate* isolate) const; \
+  V8_INLINE bool Is##Type(LocalIsolate* isolate) const;     \
   V8_INLINE bool Is##Type(ReadOnlyRoots roots) const;       \
   V8_INLINE bool Is##Type() const;
   ODDBALL_LIST(IS_TYPE_FUNCTION_DECL)

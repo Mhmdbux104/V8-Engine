@@ -1098,6 +1098,15 @@ struct NullContextScopeHelper<OffThreadIsolate> {
   using Type = DummyNullContextScope;
 };
 
+template <>
+struct NullContextScopeHelper<LocalIsolate> {
+  class DummyNullContextScope {
+   public:
+    explicit DummyNullContextScope(LocalIsolate*) {}
+  };
+  using Type = DummyNullContextScope;
+};
+
 template <typename Isolate>
 using NullContextScopeFor = typename NullContextScopeHelper<Isolate>::Type;
 
@@ -1140,6 +1149,8 @@ template Handle<BytecodeArray> BytecodeGenerator::FinalizeBytecode(
     Isolate* isolate, Handle<Script> script);
 template Handle<BytecodeArray> BytecodeGenerator::FinalizeBytecode(
     OffThreadIsolate* isolate, Handle<Script> script);
+template Handle<BytecodeArray> BytecodeGenerator::FinalizeBytecode(
+    LocalIsolate* isolate, Handle<Script> script);
 
 template <typename LocalIsolate>
 Handle<ByteArray> BytecodeGenerator::FinalizeSourcePositionTable(
@@ -1166,6 +1177,8 @@ template Handle<ByteArray> BytecodeGenerator::FinalizeSourcePositionTable(
     Isolate* isolate);
 template Handle<ByteArray> BytecodeGenerator::FinalizeSourcePositionTable(
     OffThreadIsolate* isolate);
+template Handle<ByteArray> BytecodeGenerator::FinalizeSourcePositionTable(
+    LocalIsolate* isolate);
 
 #ifdef DEBUG
 int BytecodeGenerator::CheckBytecodeMatches(BytecodeArray bytecode) {
@@ -1259,6 +1272,8 @@ template void BytecodeGenerator::AllocateDeferredConstants(
     Isolate* isolate, Handle<Script> script);
 template void BytecodeGenerator::AllocateDeferredConstants(
     OffThreadIsolate* isolate, Handle<Script> script);
+template void BytecodeGenerator::AllocateDeferredConstants(
+    LocalIsolate* isolate, Handle<Script> script);
 
 namespace {
 bool NeedsContextInitialization(DeclarationScope* scope) {

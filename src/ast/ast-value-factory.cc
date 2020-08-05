@@ -31,6 +31,7 @@
 #include "src/common/globals.h"
 #include "src/execution/off-thread-isolate.h"
 #include "src/heap/factory-inl.h"
+#include "src/heap/local-factory-inl.h"
 #include "src/heap/off-thread-factory-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
@@ -93,6 +94,20 @@ void AstRawString::Internalize(OffThreadIsolate* isolate) {
         Vector<const uc16>::cast(literal_bytes_), hash_field());
   }
   set_string(string);
+}
+
+void AstRawString::Internalize(LocalIsolate* isolate) {
+  DCHECK(!has_string_);
+  if (literal_bytes_.length() == 0) {
+    set_string(isolate->factory()->empty_string());
+  } else if (is_one_byte()) {
+    OneByteStringKey key(hash_field_, literal_bytes_);
+    set_string(isolate->factory()->InternalizeStringWithKey(&key));
+  } else {
+    TwoByteStringKey key(hash_field_,
+                         Vector<const uint16_t>::cast(literal_bytes_));
+    set_string(isolate->factory()->InternalizeStringWithKey(&key));
+  }
 }
 
 bool AstRawString::AsArrayIndex(uint32_t* index) const {
@@ -187,6 +202,9 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     Handle<String> AstConsString::Allocate<OffThreadIsolate>(
         OffThreadIsolate* isolate) const;
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    Handle<String> AstConsString::Allocate<LocalIsolate>(
+        LocalIsolate* isolate) const;
 
 template <typename LocalIsolate>
 Handle<String> AstConsString::AllocateFlat(LocalIsolate* isolate) const {
@@ -248,6 +266,9 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     Handle<String> AstConsString::AllocateFlat<OffThreadIsolate>(
         OffThreadIsolate* isolate) const;
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    Handle<String> AstConsString::AllocateFlat<LocalIsolate>(
+        LocalIsolate* isolate) const;
 
 std::forward_list<const AstRawString*> AstConsString::ToRawStrings() const {
   std::forward_list<const AstRawString*> result;
@@ -365,6 +386,8 @@ template EXPORT_TEMPLATE_DEFINE(
                                                                       isolate);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void AstValueFactory::
     Internalize<OffThreadIsolate>(OffThreadIsolate* isolate);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void AstValueFactory::
+    Internalize<LocalIsolate>(LocalIsolate* isolate);
 
 AstRawString* AstValueFactory::GetString(uint32_t hash_field, bool is_one_byte,
                                          Vector<const byte> literal_bytes) {

@@ -79,15 +79,11 @@ MaybeHandle<HeapObject> ObjectDeserializer::Deserialize(
 
 void ObjectDeserializer::CommitPostProcessedObjects() {
   if (is_main_thread()) {
-    // TODO(crbug.com/v8/10729): Add concurrent string table support.
+    // TODO(leszeks): Do this more efficiently than adding one-by-one.
     CHECK_LE(new_internalized_strings().size(), kMaxInt);
-    StringTable::EnsureCapacityForDeserialization(
-        isolate(), static_cast<int>(new_internalized_strings().size()));
     for (Handle<String> string : new_internalized_strings()) {
-      DisallowHeapAllocation no_gc;
       StringTableInsertionKey key(*string);
-      StringTable::AddKeyNoResize(isolate(),
-                                  isolate()->factory()->string_table(), &key);
+      StringTable::LookupKey(isolate(), &key);
     }
 
     for (Handle<JSArrayBuffer> buffer : new_off_heap_array_buffers()) {
