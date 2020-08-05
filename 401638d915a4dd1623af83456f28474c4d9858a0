@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff07cf16_39f05e2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-05T11:13:59Z",
+      "side": 1,
+      "message": "Thanks for the reviews. Unless there are further thoughts about the assertion in factory.cc, I will soon submit to CQ.",
+      "revId": "401638d915a4dd1623af83456f28474c4d9858a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

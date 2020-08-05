@@ -91,6 +91,30 @@
       "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84295282_77fe5d80",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-05T11:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7501e1_2ff5fe64",
+      "range": {
+        "startLine": 854,
+        "startChar": 2,
+        "endLine": 854,
+        "endChar": 56
+      },
+      "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
