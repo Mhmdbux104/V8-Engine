@@ -51,6 +51,46 @@
       "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d49661_4971be0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-05T11:08:07Z",
+      "side": 1,
+      "message": "One comment, otherwise good to go!",
+      "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e7501e1_2ff5fe64",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-05T11:08:07Z",
+      "side": 1,
+      "message": "As discussed offline, this doesn\u0027t do what you want it to do. Suggestion:\n\n  CHECK_EQ(0, std::memcmp(reinterpret_cast\u003cvoid*\u003e(map_canon-\u003eptr()),\n                          reinterpret_cast\u003cvoid*\u003e(map_sub-\u003eptr()),\n                          Map::kSize));\n\nOr you could just drop the check, as the bitwise equivalence of the two maps is an inconsequential happenstance of the current implementation.",
+      "range": {
+        "startLine": 854,
+        "startChar": 2,
+        "endLine": 854,
+        "endChar": 56
+      },
+      "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
