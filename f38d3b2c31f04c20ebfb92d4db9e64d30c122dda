@@ -16,6 +16,46 @@
       "revId": "f38d3b2c31f04c20ebfb92d4db9e64d30c122dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26b150b5_16366ae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-05T11:51:43Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f38d3b2c31f04c20ebfb92d4db9e64d30c122dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "badb35f1_2efe20b7",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-05T11:51:43Z",
+      "side": 1,
+      "message": "Please add a comment explaining why this is needed here and below.",
+      "range": {
+        "startLine": 1644,
+        "startChar": 2,
+        "endLine": 1644,
+        "endChar": 34
+      },
+      "revId": "f38d3b2c31f04c20ebfb92d4db9e64d30c122dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
