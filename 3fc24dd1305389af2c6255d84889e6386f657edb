@@ -51,6 +51,24 @@
       "revId": "3fc24dd1305389af2c6255d84889e6386f657edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0721931d_dccccc87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-05T10:15:53Z",
+      "side": 1,
+      "message": "So now that we pass --fuzzing also on NumFuzz this is still required?\n\nIn https://crbug.com/v8/10755 is this the error we\u0027re seeing? It looks different somehow...",
+      "parentUuid": "4385de20_0f2f16e6",
+      "revId": "3fc24dd1305389af2c6255d84889e6386f657edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
