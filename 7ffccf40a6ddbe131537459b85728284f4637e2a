@@ -68,6 +68,24 @@
       "revId": "7ffccf40a6ddbe131537459b85728284f4637e2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f95e5f5a_7527b077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228975
+      },
+      "writtenOn": "2020-08-05T18:01:00Z",
+      "side": 1,
+      "message": "Yeah, with DCHECKS enabled I could reproduce.\n\nSeems like the current code was not just not expecting exceptions, but no JS execution in general, which was inaccurate. I’ve updated the code to reflect that as well.",
+      "parentUuid": "abf3e8be_89e3c72a",
+      "revId": "7ffccf40a6ddbe131537459b85728284f4637e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
