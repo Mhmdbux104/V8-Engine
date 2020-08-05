@@ -262,4 +262,4 @@ class Entry extends Event {
   }
 }
 
-export { CustomIcProcessor as default };
+export { CustomIcProcessor as default, Entry};
