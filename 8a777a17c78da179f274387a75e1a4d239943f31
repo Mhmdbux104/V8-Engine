@@ -16,6 +16,29 @@
       "revId": "8a777a17c78da179f274387a75e1a4d239943f31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfe0ef0a_083ef0eb",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-05T09:06:24Z",
+      "side": 1,
+      "message": "the flag is --fuzzing\n\nPlease also update the CL description.",
+      "range": {
+        "startLine": 122,
+        "startChar": 15,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "8a777a17c78da179f274387a75e1a4d239943f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
