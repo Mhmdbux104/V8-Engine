@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4693b212_64cc4f77",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T11:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bee80c2_2a0c8870",
+      "revId": "3b7b35cf15fe1231768b0ef08dde246f7289d437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e827ab2_52533a77",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
@@ -73,6 +91,30 @@
       "revId": "3b7b35cf15fe1231768b0ef08dde246f7289d437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5767ecd_aa3a89e3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2900,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T11:51:35Z",
+      "side": 1,
+      "message": "Added CodeKindForOSR. I don\u0027t have specific plans for caching OSR\u0027d code yet, but it\u0027s possible it may happen in the future.",
+      "parentUuid": "7e827ab2_52533a77",
+      "range": {
+        "startLine": 2900,
+        "startChar": 26,
+        "endLine": 2900,
+        "endChar": 54
+      },
+      "revId": "3b7b35cf15fe1231768b0ef08dde246f7289d437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
