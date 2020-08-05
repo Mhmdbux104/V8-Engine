@@ -217,6 +217,10 @@ MaybeHandle<Object> RegExp::Exec(Isolate* isolate, Handle<JSRegExp> regexp,
     case JSRegExp::IRREGEXP: {
       return RegExpImpl::IrregexpExec(isolate, regexp, subject, index,
                                       last_match_info);
+      case JSRegExp::EXPERIMENTAL:
+        // TODO(mbid): use the actual AutomatonExec algorithm here
+        return RegExpImpl::AtomExec(isolate, regexp, subject, index,
+                                    last_match_info);
     }
     default:
       UNREACHABLE();
@@ -228,8 +232,19 @@ MaybeHandle<Object> RegExp::Exec(Isolate* isolate, Handle<JSRegExp> regexp,
 void RegExpImpl::AtomCompile(Isolate* isolate, Handle<JSRegExp> re,
                              Handle<String> pattern, JSRegExp::Flags flags,
                              Handle<String> match_pattern) {
-  isolate->factory()->SetRegExpAtomData(re, JSRegExp::ATOM, pattern, flags,
-                                        match_pattern);
+  if (FLAG_enable_experimental_regexp_engine) {
+    // TODO(mbid): For now we enable the new engine for atoms, ultimately we
+    // likely want to keep using string search
+    if (FLAG_trace_experimental_regexp_engine) {
+      PrintF("\n\nUsing experimental regexp engine for:   /%s/\n\n",
+             re->Pattern().ToCString().get());
+    }
+    isolate->factory()->SetRegExpAtomData(re, JSRegExp::EXPERIMENTAL, pattern,
+                                          flags, match_pattern);
+  } else {
+    isolate->factory()->SetRegExpAtomData(re, JSRegExp::ATOM, pattern, flags,
+                                          match_pattern);
+  }
 }
 
 static void SetAtomLastCapture(Isolate* isolate,
