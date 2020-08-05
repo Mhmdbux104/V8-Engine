@@ -79,8 +79,7 @@ bool KeyIsMatch(StringTableKey* key, String string) {
 class StringTable::Data {
  public:
   static std::unique_ptr<Data> New(int capacity);
-  static void Resize(const Isolate* isolate, std::unique_ptr<Data>& data,
-                     int capacity);
+  static void Resize(std::unique_ptr<Data>& data, int capacity);
 
   Object Get(InternalIndex index) const { return elements_[index.as_uint32()]; }
 
@@ -118,14 +117,12 @@ class StringTable::Data {
   int number_of_deleted_elements() const { return number_of_deleted_elements_; }
 
   template <typename StringTableKey>
-  InternalIndex FindEntry(const Isolate* isolate, StringTableKey* key,
-                          uint32_t hash) const;
+  InternalIndex FindEntry(StringTableKey* key, uint32_t hash) const;
 
   InternalIndex FindInsertionEntry(uint32_t hash) const;
 
   template <typename StringTableKey>
-  InternalIndex FindEntryOrInsertionEntry(const Isolate* isolate,
-                                          StringTableKey* key,
+  InternalIndex FindEntryOrInsertionEntry(StringTableKey* key,
                                           uint32_t hash) const;
 
   // Helper method for StringTable::TryStringToIndexOrLookupExisting.
@@ -191,8 +188,7 @@ std::unique_ptr<StringTable::Data> StringTable::Data::New(int capacity) {
   return std::unique_ptr<Data>(new (capacity) Data(capacity));
 }
 
-void StringTable::Data::Resize(const Isolate* isolate,
-                               std::unique_ptr<Data>& data, int capacity) {
+void StringTable::Data::Resize(std::unique_ptr<Data>& data, int capacity) {
   std::unique_ptr<Data> new_data(new (capacity) Data(capacity));
 
   DCHECK_LT(data->number_of_elements(), new_data->capacity());
@@ -217,8 +213,7 @@ void StringTable::Data::Resize(const Isolate* isolate,
 }
 
 template <typename StringTableKey>
-InternalIndex StringTable::Data::FindEntry(const Isolate* isolate,
-                                           StringTableKey* key,
+InternalIndex StringTable::Data::FindEntry(StringTableKey* key,
                                            uint32_t hash) const {
   uint32_t count = 1;
   // EnsureCapacity will guarantee the hash table is never full.
@@ -245,7 +240,7 @@ InternalIndex StringTable::Data::FindInsertionEntry(uint32_t hash) const {
 
 template <typename StringTableKey>
 InternalIndex StringTable::Data::FindEntryOrInsertionEntry(
-    const Isolate* isolate, StringTableKey* key, uint32_t hash) const {
+    StringTableKey* key, uint32_t hash) const {
   InternalIndex insertion_entry = InternalIndex::NotFound();
   uint32_t count = 1;
   // EnsureCapacity will guarantee the hash table is never full.
@@ -307,7 +302,7 @@ class InternalizedStringKey final : public StringTableKey {
 
   bool IsMatch(String string) override { return string_->SlowEquals(string); }
 
-  Handle<String> AsHandle(Isolate* isolate) override {
+  Handle<String> AsHandle(Isolate* isolate) {
     // Internalize the string if possible.
     MaybeHandle<Map> maybe_map =
         isolate->factory()->InternalizedStringMapForString(string_);
@@ -371,8 +366,9 @@ Handle<String> StringTable::LookupString(Isolate* isolate,
   return result;
 }
 
-template <typename StringTableKey>
-Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
+template <typename StringTableKey, typename LocalIsolate>
+Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                      StringTableKey* key) {
   // String table lookups are allowed to be concurrent, assuming that:
   //
   //   - The Heap access is allowed to be concurrent (using LocalHeap or
@@ -418,7 +414,7 @@ Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
     // because the new table won't delete it's corresponding entry until the
     // string is dead, in which case it will die in this table too and worst
     // case we'll have a false miss.
-    InternalIndex entry = data->FindEntry(isolate, key, key->hash());
+    InternalIndex entry = data->FindEntry(key, key->hash());
     if (entry.is_found()) {
       return handle(String::cast(data->Get(entry)), isolate);
     }
@@ -456,14 +452,13 @@ Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
       }
 
       if (new_capacity != -1) {
-        Data::Resize(isolate, data_, new_capacity);
+        Data::Resize(data_, new_capacity);
         data = data_.get();
       }
 
       // Check one last time if the key is present in the table, in case it was
       // added after the check.
-      InternalIndex entry =
-          data->FindEntryOrInsertionEntry(isolate, key, key->hash());
+      InternalIndex entry = data->FindEntryOrInsertionEntry(key, key->hash());
 
       Object element = data->Get(entry);
       if (element == empty_element()) {
@@ -493,6 +488,15 @@ template Handle<String> StringTable::LookupKey(Isolate* isolate,
 template Handle<String> StringTable::LookupKey(Isolate* isolate,
                                                SeqOneByteSubStringKey* key);
 template Handle<String> StringTable::LookupKey(Isolate* isolate,
+                                               SeqTwoByteSubStringKey* key);
+
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               OneByteStringKey* key);
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               TwoByteStringKey* key);
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               SeqOneByteSubStringKey* key);
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
                                                SeqTwoByteSubStringKey* key);
 
 template Handle<String> StringTable::LookupKey(Isolate* isolate,
@@ -541,7 +545,7 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(Isolate* isolate,
 
   StringTable::Data* string_table_data = isolate->string_table()->data_.get();
 
-  InternalIndex entry = string_table_data->FindEntry(isolate, &key, key.hash());
+  InternalIndex entry = string_table_data->FindEntry(&key, key.hash());
   if (entry.is_not_found()) {
     // A string that's not an array index, and not in the string table,
     // cannot have been used as a property name before.

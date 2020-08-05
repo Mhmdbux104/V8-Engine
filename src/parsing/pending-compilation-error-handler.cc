@@ -12,6 +12,7 @@
 #include "src/execution/messages.h"
 #include "src/execution/off-thread-isolate.h"
 #include "src/handles/handles.h"
+#include "src/heap/local-heap-inl.h"
 #include "src/heap/off-thread-factory-inl.h"
 #include "src/objects/objects-inl.h"
 
@@ -32,6 +33,14 @@ void PendingCompilationErrorHandler::MessageDetails::SetString(
   DCHECK_NE(type_, kOffThreadTransferHandle);
   type_ = kOffThreadTransferHandle;
   arg_transfer_handle_ = isolate->TransferHandle(string);
+}
+
+void PendingCompilationErrorHandler::MessageDetails::SetString(
+    Handle<String> string, LocalIsolate* isolate) {
+  DCHECK_NE(type_, kMainThreadHandle);
+  DCHECK_NE(type_, kOffThreadTransferHandle);
+  type_ = kMainThreadHandle;
+  arg_handle_ = isolate->heap()->NewPersistentHandle(string);
 }
 
 template <typename LocalIsolate>
@@ -118,6 +127,8 @@ void PendingCompilationErrorHandler::PrepareWarnings(LocalIsolate* isolate) {
 template void PendingCompilationErrorHandler::PrepareWarnings(Isolate* isolate);
 template void PendingCompilationErrorHandler::PrepareWarnings(
     OffThreadIsolate* isolate);
+template void PendingCompilationErrorHandler::PrepareWarnings(
+    LocalIsolate* isolate);
 
 void PendingCompilationErrorHandler::ReportWarnings(
     Isolate* isolate, Handle<Script> script) const {
@@ -151,6 +162,9 @@ template EXPORT_TEMPLATE_DEFINE(
     V8_EXPORT_PRIVATE) void PendingCompilationErrorHandler::
     PrepareErrors(OffThreadIsolate* isolate,
                   AstValueFactory* ast_value_factory);
+template EXPORT_TEMPLATE_DEFINE(
+    V8_EXPORT_PRIVATE) void PendingCompilationErrorHandler::
+    PrepareErrors(LocalIsolate* isolate, AstValueFactory* ast_value_factory);
 
 void PendingCompilationErrorHandler::ReportErrors(Isolate* isolate,
                                                   Handle<Script> script) const {

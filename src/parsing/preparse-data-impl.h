@@ -201,6 +201,7 @@ class ZonePreparseData : public ZoneObject {
 
   Handle<PreparseData> Serialize(Isolate* isolate);
   Handle<PreparseData> Serialize(OffThreadIsolate* isolate);
+  Handle<PreparseData> Serialize(LocalIsolate* isolate);
 
   int children_length() const { return static_cast<int>(children_.size()); }
 

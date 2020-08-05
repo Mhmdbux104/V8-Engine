@@ -6,6 +6,7 @@
 
 #include <limits.h>
 #include <stdarg.h>
+
 #include <cmath>
 
 #include "src/common/assert-scope.h"
@@ -933,6 +934,9 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     MaybeHandle<BigInt> BigIntLiteral(Isolate* isolate, const char* string);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     MaybeHandle<BigInt> BigIntLiteral(OffThreadIsolate* isolate,
+                                      const char* string);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    MaybeHandle<BigInt> BigIntLiteral(LocalIsolate* isolate,
                                       const char* string);
 
 const char* DoubleToCString(double v, Vector<char> buffer) {
