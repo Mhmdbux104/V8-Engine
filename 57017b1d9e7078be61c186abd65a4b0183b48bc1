@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a72c355e_b3b55713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-05T10:08:46Z",
+      "side": 1,
+      "message": "@Ulan: Please do an OWNERS review for factory.cc.",
+      "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
