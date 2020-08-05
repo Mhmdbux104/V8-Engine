@@ -32,6 +32,14 @@ void Builtins::Generate_RegExpInterpreterTrampoline(MacroAssembler* masm) {
   masm->Jump(interpreter_code_entry);
 }
 
+// Tail calls the experimental regular expression engine.
+// static
+void Builtins::Generate_RegExpExperimentalTrampoline(MacroAssembler* masm) {
+  ExternalReference interpreter_code_entry =
+      ExternalReference::re_exp_match_for_call_from_js(masm->isolate());
+  masm->Jump(interpreter_code_entry);
+}
+
 TNode<Smi> RegExpBuiltinsAssembler::SmiZero() { return SmiConstant(0); }
 
 TNode<IntPtrT> RegExpBuiltinsAssembler::IntPtrZero() {
@@ -399,9 +407,12 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal(
       int32_t values[] = {
           JSRegExp::IRREGEXP,
           JSRegExp::ATOM,
+          JSRegExp::EXPERIMENTAL,
           JSRegExp::NOT_COMPILED,
       };
-      Label* labels[] = {&next, &atom, &runtime};
+      // TODO(mbid): EXPERIMENTAL should at some point not just be an alias for
+      // ATOM
+      Label* labels[] = {&next, &atom, &atom, &runtime};
 
       STATIC_ASSERT(arraysize(values) == arraysize(labels));
       Switch(tag, &unreachable, values, labels, arraysize(values));
@@ -812,10 +823,12 @@ TF_BUILTIN(RegExpExecAtom, RegExpBuiltinsAssembler) {
   CSA_ASSERT(this, TaggedIsPositiveSmi(last_index));
 
   TNode<FixedArray> data = CAST(LoadObjectField(regexp, JSRegExp::kDataOffset));
-  CSA_ASSERT(
-      this,
-      SmiEqual(CAST(UnsafeLoadFixedArrayElement(data, JSRegExp::kTagIndex)),
-               SmiConstant(JSRegExp::ATOM)));
+  // TODO(mbid): This should be uncommented again once EXPERIMENTAL regexps are
+  // not treated as ATOMs
+  // CSA_ASSERT(
+  //     this,
+  //     SmiEqual(CAST(UnsafeLoadFixedArrayElement(data, JSRegExp::kTagIndex)),
+  //              SmiConstant(JSRegExp::ATOM)));
 
   // Callers ensure that last_index is in-bounds.
   CSA_ASSERT(this,
