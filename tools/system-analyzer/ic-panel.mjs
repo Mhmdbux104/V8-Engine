@@ -4,6 +4,7 @@
 
 import {Group} from './ic-model.mjs';
 import CustomIcProcessor from "./ic-processor.mjs";
+import {SelectionEvent} from './selectionEvent.mjs';
 import {defineCustomElement, V8CustomElement} from './helper.mjs';
 
 defineCustomElement('ic-panel', (templateText) =>
@@ -92,14 +93,15 @@ defineCustomElement('ic-panel', (templateText) =>
   }
 
   handleMapClick(e){
-    this.dispatchEvent(new CustomEvent(
-      'mapclick', {bubbles: true, composed: true,
-         detail: e.target.parentNode.entry}));
+    this.dispatchEvent(new SelectionEvent(
+      'singlemapselection', {bubbles: true, composed: true,
+        entries: [e.target.parentNode.entry]}));
   }
+
   handleFilePositionClick(e){
-    this.dispatchEvent(new CustomEvent(
-      'filepositionclick', {bubbles: true, composed: true,
-       detail: e.target.parentNode.entry}));
+    this.dispatchEvent(new SelectionEvent(
+      'sourcepositionselection', {bubbles: true, composed: true,
+        entries: [e.target.parentNode.entry]}));
   }
 
   render(entries, parent) {

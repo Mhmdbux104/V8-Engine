@@ -5,6 +5,7 @@
 import {defineCustomElement, V8CustomElement,
   transitionTypeToColor, CSSColor} from '../helper.mjs';
 import {kChunkWidth, kChunkHeight} from '../map-processor.mjs';
+import {SelectionEvent} from '../selectionEvent.mjs';
 
 defineCustomElement('./timeline/timeline-track', (templateText) =>
   class TimelineTrack extends V8CustomElement {
@@ -207,8 +208,9 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
       let relativeIndex =
           Math.round(event.layerY / event.target.offsetHeight * chunk.size());
       let map = chunk.at(relativeIndex);
-      this.dispatchEvent(new CustomEvent(
-        'mapchange', {bubbles: true, composed: true, detail: map}));
+      this.dispatchEvent(new SelectionEvent(
+        'singlemapselection', {bubbles: true, composed: true,
+          entries: [map]}));
     }
 
     handleChunkClick(event) {
@@ -219,8 +221,10 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
       this.isLocked = true;
       let chunk = event.target.chunk;
       if (!chunk) return;
-      this.dispatchEvent(new CustomEvent(
-        'showmaps', {bubbles: true, composed: true, detail: chunk}));
+      let maps = chunk.filter();
+      this.dispatchEvent(new SelectionEvent(
+        'multimapselection', {bubbles: true, composed: true,
+          entries: maps}));
     }
 
     drawOverview() {
