@@ -16,6 +16,213 @@
       "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49f19c12_2a7c33b9",
+        "filename": "tools/system-analyzer/events.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T21:29:40Z",
+      "side": 1,
+      "message": "this is always going to be the same.\nI\u0027d remove this here and pass it on directly to super(...)",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 54
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb56763c_67b52919",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T21:29:40Z",
+      "side": 1,
+      "message": "future-cl: please rename this to something more sensible, Entry is a bit confusing",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 13
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32523bed_e6338b01",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T21:29:40Z",
+      "side": 1,
+      "message": "multientryselection and singleentryselection are not good names, they both suggest that they do the same, even though they both contain array elements.\n\nHow about:\n- showentries\n- showentrydetail (as we discussed before, this is a totally different event subclass that takes only 1 entry, not an array)",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb1177d_e7f8f025",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T21:29:40Z",
+      "side": 1,
+      "message": "event handlers take events",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd0f06ca_3a001c25",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T21:29:40Z",
+      "side": 1,
+      "message": "just make this all the same event",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1058fb9a_08bfd8a4",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T21:29:40Z",
+      "side": 1,
+      "message": "create separate helper methods on the App:\n  selectMapLogEvents(entries)\n  selectICLogEvents(entries)\n\nalso formatting",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 5
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94837a54_ea3048ca",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T21:29:40Z",
+      "side": 1,
+      "message": "why is this separate?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 38
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54209b67_b2c9ef92",
+        "filename": "tools/system-analyzer/map-panel.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T21:29:40Z",
+      "side": 1,
+      "message": "let\u0027s drop the name argument everywhere, this simplifies quite a bit.",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9bb0e5f_a19d106d",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T21:29:40Z",
+      "side": 1,
+      "message": "please don\u0027t add code that doesn\u0027t work, you\u0027ll easily forget about it and it will stay broken",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 54
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
