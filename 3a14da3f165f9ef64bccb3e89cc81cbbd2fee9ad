@@ -51,6 +51,24 @@
       "revId": "3a14da3f165f9ef64bccb3e89cc81cbbd2fee9ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7017cc6d_702f6f3c",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T06:24:08Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "af4fe0fb_c85d23c3",
+      "revId": "3a14da3f165f9ef64bccb3e89cc81cbbd2fee9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
