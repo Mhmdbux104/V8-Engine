@@ -33,6 +33,24 @@
       "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40525d4a_a5412d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-05T10:48:22Z",
+      "side": 1,
+      "message": "TLDR: This assertion was removed because we need distinct maps for each function signature for the typed function references wasm proposal. Therefore, the invariant that there exists a pre-specified set of function maps does not hold anymore.",
+      "parentUuid": "929b86c1_c32aba99",
+      "revId": "57017b1d9e7078be61c186abd65a4b0183b48bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
