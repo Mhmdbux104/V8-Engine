@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9921a3ca_99c32956",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "this should be simplified, remember, avoid duplication of code:\n\n  this.dispatchEvent(new SelectionEvent([e.target.parentNode.entry]))",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 46
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b71ad97_d2ddab75",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "you don\u0027t know about maps or events here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "572e1c0f_9ba6b86c",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "you will always have entries now.",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69271c3_58d5c091",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "wrong class.",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 41
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1058e820_45d3c8eb",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "the event handler name does not match the actions you do in here.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7726697_600bedc2",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "check that the entries is an array inside the SelectionEvent constructor. This way you move the error detection closer to the source of the error.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 52
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8b7bef_0d96ea3f",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 82,
+        "startChar": 23,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90176a38_eb10520d",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "this is probably incorrect",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 71
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfdd1bea_4f237d97",
+        "filename": "tools/system-analyzer/selectionEvent.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "you only need entries, the rest is always the same",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b600ef_3b63e620",
+        "filename": "tools/system-analyzer/selectionEvent.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "rename the file to events.mjs since there will most likely be others added in the future",
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e44fed3_23b49dd2",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "you don\u0027t know that you have maps here.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 34
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd33377a_37fe97f8",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "you don\u0027t know that you have maps here.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 67
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c200743a_87fe656f",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-05T13:19:21Z",
+      "side": 1,
+      "message": "this line doesn\u0027t make sense I think.",
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
