@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3686d2bb_24a8436b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-05T11:18:32Z",
+      "side": 1,
+      "message": "Hi Mythri, ptal, this should fix the failing test variants. (The caching change is unrelated, just something I noticed while investigating the rest.)",
+      "revId": "995d2cce90ed8a40cbc70ccf5348f831a8e44bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
