@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa26f3ad_c55a827d",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9921a3ca_99c32956",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 46
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b71ad97_d2ddab75",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2020-08-05T13:19:21Z",
       "side": 1,
       "message": "you don\u0027t know about maps or events here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f4a186_1051137e",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "I renamed the type field. if we don\u0027t differentiate by type field and differentiate by Class type of the SelectionEvent. The Special Event Class extending the SelectionEvent won\u0027t have any different property right? :D",
+      "parentUuid": "3b71ad97_d2ddab75",
       "range": {
         "startLine": 36,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "241c06db_f53c4856",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572e1c0f_9ba6b86c",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e69271c3_58d5c091",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 8
@@ -82,6 +154,30 @@
       "writtenOn": "2020-08-05T13:19:21Z",
       "side": 1,
       "message": "wrong class.",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 41
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be9cb6c_603f4497",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "It seems like IC data contained within a class named as Entry.",
+      "parentUuid": "e69271c3_58d5c091",
       "range": {
         "startLine": 63,
         "startChar": 36,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b840be99_dddd27ac",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "Does it looks better now changed as handleMultiEntrySelection. The function also takes care of the hover over timeline-tracks.",
+      "parentUuid": "1058e820_45d3c8eb",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7726697_600bedc2",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b268ce4_f18b02d6",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7726697_600bedc2",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 52
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a92f06be_0016eb22",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "oops, thanks 😊",
+      "parentUuid": "4b8b7bef_0d96ea3f",
+      "range": {
+        "startLine": 82,
+        "startChar": 23,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90176a38_eb10520d",
         "filename": "tools/system-analyzer/map-panel/map-details.mjs",
         "patchSetId": 8
@@ -174,6 +342,30 @@
       "writtenOn": "2020-08-05T13:19:21Z",
       "side": 1,
       "message": "this is probably incorrect",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 71
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7443067a_72769306",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "Do we have any interest in the Entry containing the source position or do we just want the source position.",
+      "parentUuid": "90176a38_eb10520d",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "536d9656_3dd026c2",
+        "filename": "tools/system-analyzer/selectionEvent.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfdd1bea_4f237d97",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09b600ef_3b63e620",
         "filename": "tools/system-analyzer/selectionEvent.mjs",
         "patchSetId": 8
@@ -223,6 +439,24 @@
       "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78dbff5_5db2f646",
+        "filename": "tools/system-analyzer/selectionEvent.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b600ef_3b63e620",
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "a8b76fc4_83c4dfa0",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "does giving it a type and renaming multientryselection sounds ok?",
+      "parentUuid": "0e44fed3_23b49dd2",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 34
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd33377a_37fe97f8",
         "filename": "tools/system-analyzer/stats-panel.mjs",
         "patchSetId": 8
@@ -260,6 +518,30 @@
       "writtenOn": "2020-08-05T13:19:21Z",
       "side": 1,
       "message": "you don\u0027t know that you have maps here.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 67
+      },
+      "revId": "358f736fb5b3f6d4e8ea9d2681c7c32c08489683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb238c1c_53599b35",
+        "filename": "tools/system-analyzer/stats-panel.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "does giving it a type and renaming multientryselection sounds ok?",
+      "parentUuid": "cd33377a_37fe97f8",
       "range": {
         "startLine": 118,
         "startChar": 0,

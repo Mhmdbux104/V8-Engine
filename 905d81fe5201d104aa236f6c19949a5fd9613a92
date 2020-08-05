@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb5409a4_83ab3e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-05T17:09:26Z",
+      "side": 1,
+      "message": "Removed the duplicated code but still differentiating between multiple entries selected or single entry selected. ",
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
