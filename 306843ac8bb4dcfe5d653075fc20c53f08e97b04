@@ -224,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "f93ab835_3a8241b4",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-08-06T21:45:51Z",
+      "side": 1,
+      "message": "I put this logic inside MakeArrayIndexHash but it is not a dcheck. Length can be update 10 (kMaxArrayIndexSize) for Smi but the array index value in hash is only meaningful with length \u003c\u003d 7 (kMaxCachedArrayIndexLength).\n\nQ: When length \u003e kMaxCachedArrayIndexLength, do we still want to compute hash? If not, I think we should avoid compute Hash in the first place.",
+      "parentUuid": "c17233c2_81d786d3",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 74
+      },
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cc8bc52_deceec61",
         "filename": "src/builtins/number.tq",
         "patchSetId": 8
