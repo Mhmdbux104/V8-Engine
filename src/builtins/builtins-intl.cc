@@ -511,6 +511,97 @@ BUILTIN(NumberFormatInternalFormatNumber) {
                    isolate, *icu_localized_number_formatter, numeric_obj));
 }
 
+// Common code for NumberFormatPrototypeFormtRange(|ToParts)
+template <class T>
+V8_WARN_UNUSED_RESULT Object NumberFormatRange(
+    BuiltinArguments args, Isolate* isolate, const char* const method,
+    MaybeHandle<T> (*format)(Isolate*, Handle<JSNumberFormat>, Handle<Object>,
+                             Handle<Object>)) {
+  Factory* factory = isolate->factory();
+  // 1. Let nf be this value.
+  // 2. Perform ? RequireInternalSlot(nf, [[InitializedNumberFormat]]).
+  CHECK_RECEIVER(JSNumberFormat, nf, method);
+
+  // 3. If start is undefined or end is undefined, throw a TypeError exception.
+  Handle<Object> start = args.atOrUndefined(isolate, 1);
+  Handle<Object> end = args.atOrUndefined(isolate, 2);
+  if (start->IsUndefined(isolate)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewTypeError(MessageTemplate::kInvalid,
+                     factory->NewStringFromStaticChars("start"), start));
+  }
+  if (end->IsUndefined(isolate)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalid,
+                              factory->NewStringFromStaticChars("end"), end));
+  }
+
+  // 4. Let x be ? ToNumeric(start).
+  Handle<Object> x;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, x,
+                                     Object::ToNumeric(isolate, start));
+
+  // 5. Let y be ? ToNumeric(end).
+  Handle<Object> y;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, y,
+                                     Object::ToNumeric(isolate, end));
+
+  // 6. If x is NaN or y is NaN, throw a RangeError exception.
+  if (x->IsNaN()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      factory->NewStringFromStaticChars("start"), start));
+  }
+  if (y->IsNaN()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalid,
+                               factory->NewStringFromStaticChars("end"), end));
+  }
+  // 7. If x is a non-finite Number or y is is a non-finite Number, throw a
+  // RangeError exception.
+  if (x->IsNumber() && !std::isfinite(x->Number())) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      factory->NewStringFromStaticChars("start"), start));
+  }
+  if (y->IsNumber() && !std::isfinite(y->Number())) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalid,
+                               factory->NewStringFromStaticChars("end"), end));
+  }
+
+  // 8. If x is greater than y, throw a RangeError exception.
+  Maybe<ComparisonResult> comparison = Object::Compare(isolate, x, y);
+  if (comparison.IsNothing() ||
+      comparison.FromJust() == ComparisonResult::kGreaterThan) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      factory->NewStringFromStaticChars("start and end"),
+                      factory->NewStringFromStaticChars("start > end")));
+  }
+
+  // 9. Return ? FormatNumericRange(|ToParts)(nf, x, y).
+  RETURN_RESULT_OR_FAILURE(isolate, format(isolate, nf, x, y));
+}
+
+BUILTIN(NumberFormatPrototypeFormatRange) {
+  const char* const method = "Intl.NumberFormat.prototype.formatRange";
+  HandleScope handle_scope(isolate);
+  return NumberFormatRange<String>(args, isolate, method,
+                                   JSNumberFormat::FormatNumericRange);
+}
+
+BUILTIN(NumberFormatPrototypeFormatRangeToParts) {
+  const char* const method = "Intl.NumberFormat.prototype.formatRangeToParts";
+  HandleScope handle_scope(isolate);
+  return NumberFormatRange<JSArray>(args, isolate, method,
+                                    JSNumberFormat::FormatNumericRangeToParts);
+}
+
 BUILTIN(DateTimeFormatConstructor) {
   HandleScope scope(isolate);
 
