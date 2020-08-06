@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "670a2d31_77dd1cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-06T08:17:37Z",
+      "side": 1,
+      "message": "Awesome, two fixes for the price of one. Thanks!",
+      "revId": "229d49def6e3bdbe43b70ae1ead639d0e91dc37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
