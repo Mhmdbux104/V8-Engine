@@ -290,6 +290,7 @@
   V(CheckedTruncateTaggedToWord32)    \
   V(CheckedTaggedToFloat64)           \
   V(CheckedTaggedToInt64)             \
+  V(CheckedTaggedToUint64)            \
   V(CheckedTaggedToTaggedSigned)      \
   V(CheckedTaggedToTaggedPointer)
 
@@ -701,6 +702,7 @@
   V(Float64SilenceNaN)                   \
   V(TruncateFloat64ToInt64)              \
   V(TruncateFloat64ToUint32)             \
+  V(TruncateFloat64ToUint64)             \
   V(TruncateFloat32ToInt32)              \
   V(TruncateFloat32ToUint32)             \
   V(TryTruncateFloat32ToInt64)           \
@@ -711,6 +713,7 @@
   V(BitcastWord32ToWord64)               \
   V(ChangeInt32ToInt64)                  \
   V(ChangeInt64ToFloat64)                \
+  V(ChangeUint64ToFloat64)               \
   V(ChangeUint32ToFloat64)               \
   V(ChangeUint32ToUint64)                \
   V(TruncateFloat64ToFloat32)            \

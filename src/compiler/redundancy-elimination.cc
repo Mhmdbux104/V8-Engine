@@ -174,7 +174,8 @@ bool CheckSubsumes(Node const* a, Node const* b) {
         case IrOpcode::kCheckedFloat64ToInt32:
         case IrOpcode::kCheckedFloat64ToInt64:
         case IrOpcode::kCheckedTaggedToInt32:
-        case IrOpcode::kCheckedTaggedToInt64: {
+        case IrOpcode::kCheckedTaggedToInt64:
+        case IrOpcode::kCheckedTaggedToUint64: {
           const CheckMinusZeroParameters& ap =
               CheckMinusZeroParametersOf(a->op());
           const CheckMinusZeroParameters& bp =
