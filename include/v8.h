@@ -58,6 +58,7 @@ class Integer;
 class Isolate;
 template <class T>
 class Maybe;
+class Message;
 class MicrotaskQueue;
 class Name;
 class Number;
@@ -1629,6 +1630,9 @@ class V8_EXPORT Module : public Data {
       "the latter will crash with a failed CHECK().")
   void SetSyntheticModuleExport(Local<String> export_name,
                                 Local<Value> export_value);
+
+  static Local<Message> GetStalledTLAMessage(Isolate* isolate,
+                                             Local<Module> module);
 };
 
 /**

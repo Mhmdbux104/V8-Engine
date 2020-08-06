@@ -24370,6 +24370,61 @@ TEST(ImportFromSyntheticModuleThrow) {
   CHECK(try_catch.HasCaught());
 }
 
+namespace {
+
+v8::MaybeLocal<Module> StalledTLADetectionResolve(Local<Context>, Local<String>,
+                                                  Local<Module>) {
+  v8::Isolate* isolate = v8::Isolate::GetCurrent();
+  v8::ScriptOrigin origin(
+      v8_str("dep.mjs"), Local<v8::Integer>(), Local<v8::Integer>(),
+      Local<v8::Boolean>(), Local<v8::Integer>(), Local<v8::Value>(),
+      Local<v8::Boolean>(), Local<v8::Boolean>(), True(isolate));
+  v8::ScriptCompiler::Source source(v8_str(R"javascript(
+    const a = true;
+    if (a) {
+      await new Promise(() => {});
+    }
+  )javascript"),
+                                    origin);
+  return v8::ScriptCompiler::CompileModule(isolate, &source);
+}
+
+}  // namespace
+
+TEST(StalledTLADetection) {
+  i::FLAG_harmony_top_level_await = true;
+
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::Isolate::Scope iscope(isolate);
+  v8::HandleScope scope(isolate);
+  v8::Local<v8::Context> context = v8::Context::New(isolate);
+  v8::Context::Scope cscope(context);
+
+  v8::ScriptOrigin origin(
+      v8_str("root.mjs"), Local<v8::Integer>(), Local<v8::Integer>(),
+      Local<v8::Boolean>(), Local<v8::Integer>(), Local<v8::Value>(),
+      Local<v8::Boolean>(), Local<v8::Boolean>(), True(isolate));
+  v8::ScriptCompiler::Source source(v8_str("import 'dep';"), origin);
+  Local<Module> root =
+      v8::ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+
+  CHECK(root->InstantiateModule(context, StalledTLADetectionResolve)
+            .FromMaybe(false));
+
+  CHECK_EQ(root->Evaluate(context).ToLocalChecked().As<v8::Promise>()->State(),
+           v8::Promise::PromiseState::kPending);
+
+  Local<Message> message = Module::GetStalledTLAMessage(isolate, root);
+
+  CHECK(message->Get()->StrictEquals(
+      v8_str("Top-level await promise never resolved")));
+  CHECK(message->GetScriptResourceName()->StrictEquals(v8_str("dep.mjs")));
+  CHECK_EQ(message->GetLineNumber(context).ToChecked(), 4);
+  CHECK_EQ(message->GetStartColumn(context).ToChecked(), 6);
+  CHECK_EQ(message->GetEndColumn(context).ToChecked(), 7);
+}
+
 // Tests that the code cache does not confuse the same source code compiled as a
 // script and as a module.
 TEST(CodeCacheModuleScriptMismatch) {
