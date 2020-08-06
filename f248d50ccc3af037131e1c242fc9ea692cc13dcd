@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bfa1c73_ed305b61",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-08-06T21:28:44Z",
+      "side": 1,
+      "message": "In the existing CanBeImmediate above, the code just returns false for int32::min. Perhaps it\u0027s good enough to do the same there for Int32Constant. Or is it important to allow int32.min (and higher as unsigned) as a positive displacement?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "f248d50ccc3af037131e1c242fc9ea692cc13dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
