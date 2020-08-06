@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7f0b633_cae20f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T10:19:13Z",
+      "side": 1,
+      "message": "Thanks Sathya!  lgtm. We would have liked Toon/Igor to take a look as well. Since Toon and Igor are away for another two weeks and this just uses unused bits in handler and doesn\u0027t impact the rest of the IC system I think we can land this for now.\n\nToon,Igor, Please let us know any comments on this cl when you are back. We will be happy to address your comments. \n\n ",
+      "revId": "28285d9cdff5d0d114d14df228362492db5ae055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9c9256b_5ea5e357",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T10:19:13Z",
+      "side": 1,
+      "message": "minor nit: We want to use CompactElementsKindBits instead of ElementsKind to reduce the number of bits we used to encode here is it? I think it also makes it clear that we are only interested in a subset of elements kind. I was just thinking of a different name that better reflect what we are interested in but can\u0027t think of any better name. FastElementsKind?",
+      "revId": "28285d9cdff5d0d114d14df228362492db5ae055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e33d9b7e_d7552f23",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T10:19:13Z",
+      "side": 1,
+      "message": "minor nit: NON_FAST_ELEMENTS_KIND or NO_ELEMENTS_KIND?",
+      "revId": "28285d9cdff5d0d114d14df228362492db5ae055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
