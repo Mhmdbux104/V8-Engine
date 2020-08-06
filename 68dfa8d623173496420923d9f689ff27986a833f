@@ -53,6 +53,142 @@
     },
     {
       "key": {
+        "uuid": "1c131176_6b6c8268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T11:27:57Z",
+      "side": 1,
+      "message": "Thanks Sathya! It\u0027s fine from my side apart from few minor suggestions. Though this has some changes I am not familiar with. So I defer the actual review to compiler team.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01ed14cb_3eb880fc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T11:27:57Z",
+      "side": 1,
+      "message": "minor nit: why not BuildIsWeakReferenceTo? I am fine with either but thought BuidIsWeakReferenceTo is more consistent with BuildIsStrongReference.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95519b1a_d6db5938",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T11:27:57Z",
+      "side": 1,
+      "message": "can\u0027t we simply use the max_valid_polymorphic_map_count here?",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e615d62_40b64d5d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T11:27:57Z",
+      "side": 1,
+      "message": "So, this loop generates checks for \nif (length \u003d\u003d 4) {\n  goto label1;\n} else if (length \u003d\u003d 3) {\n  goto label2;\n} ....\n\nMay be we could add a comment for this?",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8889890f_a9320f55",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T11:27:57Z",
+      "side": 1,
+      "message": "I am not 100% sure, but I think Branches by design take the same number of variables. I think that is used to merge the variables. So not sure this is going to change. Maybe we can drop At present and in fact the two lines after At present.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7bda03_eef67dae",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T11:27:57Z",
+      "side": 1,
+      "message": "Also a comment here. I think this loop does\nlabel1: if (map4 \u003d\u003d receiver_map) {\n  goto handler_check;\nlabel2: } else if (map3 \u003d\u003d receiver_map) {\n  goto_handler_checl;\n}",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad44a4f_10ddc854",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T11:27:57Z",
+      "side": 1,
+      "message": "I am not really sure again, but I vaguely remember that all DeoptimizeIfs have IsSafetyCheck::kCriticalSafetyCheck and that gets passed to the actual branch. So maybe here __GotoIf should be __BranchWithCriticalSafteyCheck. I am not sure if it is required or how that impacts the code.\n\nGeorg/Tobias do you think __ GotoIf should be changed to __ BranchWithCriticalSafteyCheck.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edd19dac_58198f83",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6439,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-06T11:27:57Z",
+      "side": 1,
+      "message": "Wasn\u0027t the earlier code specialized for pointer compression?",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c560252_a3d147d6",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 3
