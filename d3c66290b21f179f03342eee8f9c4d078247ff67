@@ -33,6 +33,23 @@
       "revId": "d3c66290b21f179f03342eee8f9c4d078247ff67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98159c0f_4d3783f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-06T11:27:18Z",
+      "side": 1,
+      "message": "Hannes, can you LGTM this while Michael is on vacation? He is the only owner of libplatform.\n\nThis fixes a major regression in wasm compilation from switching to the jobs API, so I\u0027d like to get it landed ASAP.",
+      "revId": "d3c66290b21f179f03342eee8f9c4d078247ff67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
