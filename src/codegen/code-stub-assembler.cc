@@ -6714,12 +6714,33 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
         Signed(ChangeUint32ToWord(Int32Add(hash, hash)));
     TNode<Object> smi_key =
         UnsafeLoadFixedArrayElement(number_string_cache, entry_index);
-    GotoIf(TaggedNotEqual(smi_key, smi_input.value()), bailout);
+    Label if_smi_cache_missed(this);
+    GotoIf(TaggedNotEqual(smi_key, smi_input.value()), &if_smi_cache_missed);
 
     // Smi match, return value from cache entry.
     result = CAST(UnsafeLoadFixedArrayElement(number_string_cache, entry_index,
                                               kTaggedSize));
     Goto(&done);
+
+    BIND(&if_smi_cache_missed);
+    {
+      // Bail out when the cache is not full-size.
+      const int kFullCacheSize =
+          isolate()->heap()->MaxNumberToStringCacheSize();
+      GotoIf(IntPtrLessThan(number_string_cache_length,
+                            IntPtrConstant(kFullCacheSize)),
+             bailout);
+      // Generate string and update string hash field.
+      result = NumberToStringSmi(SmiToInt32(smi_input.value()),
+                                 Int32Constant(10), bailout);
+      // Store string into cache.
+      UnsafeStoreFixedArrayElement(number_string_cache, entry_index,
+                                   smi_input.value());
+      UnsafeStoreFixedArrayElement(number_string_cache,
+                                   IntPtrAdd(entry_index, IntPtrConstant(1)),
+                                   result.value());
+      Goto(&done);
+    }
   }
   BIND(&done);
   return result.value();
