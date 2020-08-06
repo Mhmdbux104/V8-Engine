@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f9b29d_a3f0f9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-06T09:53:45Z",
+      "side": 1,
+      "message": "Thanks, PTAL again. I\u0027ll upload the old uint64 implementation with the same set of tests as a separate CL soon.",
+      "revId": "4067e6a21686987c076d1993d4b64e1a25164eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
