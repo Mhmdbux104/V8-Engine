@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4b937ba7_a07d6aec",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-06T08:14:32Z",
+      "side": 1,
+      "message": "+1, or at the very least require Smi",
+      "parentUuid": "0da08667_998fa879",
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f16c859_68f46f54",
         "filename": "src/builtins/number.tq",
         "patchSetId": 8
