@@ -278,6 +278,24 @@
     },
     {
       "key": {
+        "uuid": "a369b5da_61afa38e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-08-06T10:12:19Z",
+      "side": 1,
+      "message": "We might also consider merging all the checks into one branch, since this will make life easier for the branch predictor. Then it only needs to predict that the check was successful and not which map exactly it was.",
+      "parentUuid": "28db57d2_768e5131",
+      "revId": "6ecdb91cab3e2b3a120a1683b6f1cc26f8ef5d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "336b2387_3fb3ea38",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 14
