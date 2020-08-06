@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d76edc4a_676a4344",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "Please explain the approach here (the idea behind the code changes).",
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b0784e7_08def69c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -16,6 +33,200 @@
       "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4196a002_89cdd49b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27383,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "I assume this is copied as well?\n\nHere and above, please add a comment that this is copied from blink and add a pointer to the source file (e.g. code search link).",
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29dc9ef_4c8fbb3e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27901,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "v8_num(static_cast\u003cdouble\u003e(1ull \u003c\u003c 63))",
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2d5497_9bd473df",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27945,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "Sorry, I missed these last ones here. The addition of 3.14 is not useful, it only makes the test harder to understand. What you are testing here is 2^63 and 2^64. Please make that explicit by writing\nstatic_cast\u003cdouble\u003e(1ull \u003c\u003c 63) and static_cast\u003cdouble\u003e(1ull \u003c\u003c 63) * 2.",
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2019b9_06d25c24",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27960,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "\u003c\u003c",
+      "range": {
+        "startLine": 27960,
+        "startChar": 30,
+        "endLine": 27960,
+        "endChar": 32
+      },
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2413b2a_d466c939",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27962,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "\u003c\u003c",
+      "range": {
+        "startLine": 27962,
+        "startChar": 57,
+        "endLine": 27962,
+        "endChar": 59
+      },
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a27f477_d03db7fe",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27963,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "I don\u0027t understand this choice. If you want the largest representable integer less than 2^64, that is static_cast\u003cdouble\u003e(1ull \u003c\u003c 63) * 2 - 2048 (\u003d 18446744073709549568.0).",
+      "range": {
+        "startLine": 27963,
+        "startChar": 25,
+        "endLine": 27963,
+        "endChar": 69
+      },
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8bbef4a_5b97774b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27970,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "That\u0027s 0.",
+      "range": {
+        "startLine": 27970,
+        "startChar": 6,
+        "endLine": 27970,
+        "endChar": 42
+      },
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6bc5297_7d6df38c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27972,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "What you\u0027re actually testing is 2^64. Please write static_cast\u003cdouble\u003e(1ull \u003c\u003c 63) * 2.",
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7417cd7c_554610ae",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 28003,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a37814_0eaf0d90",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 28004,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-06T07:21:24Z",
+      "side": 1,
+      "message": "You don\u0027t have any tests with negative inputs. Please add some (also add them to the int64 tests).\n\nPlease also add a test with a positive input \u003e 2^64 that results in a negative number for int64 (and a positive number for uint64).",
+      "revId": "e7531615bc93fdce5cb56e04d4948a0b2f3123a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
