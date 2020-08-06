@@ -1,0 +1,9 @@
+Tests pausing a running script and stepping
+
+Running test: pauseAndStep
+Instantiate
+Wait for script
+Got wasm script: wasm://wasm/c84b7cde
+Run
+Paused at offset 61; local: [12]; wasm-expression-stack: []
+Finished!
