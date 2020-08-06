@@ -474,6 +474,30 @@
       "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "959b01dd_5036585b",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-06T14:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a2257e6_1ed2cb64",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 54
+      },
+      "revId": "905d81fe5201d104aa236f6c19949a5fd9613a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

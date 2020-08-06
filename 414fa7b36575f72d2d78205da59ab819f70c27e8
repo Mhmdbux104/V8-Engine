@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "26e491ad_68e4b082",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-06T14:42:44Z",
+      "side": 1,
+      "message": "Iterated through object to add event handlers",
+      "parentUuid": "df0c143d_85551315",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "414fa7b36575f72d2d78205da59ab819f70c27e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e6a6f3d_a4a05925",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 7
@@ -260,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "df0499e4_a1602f9e",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-06T14:42:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41595d99_b773b2fd",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 43
+      },
+      "revId": "414fa7b36575f72d2d78205da59ab819f70c27e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c7f9818_59d0868a",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 7
@@ -295,6 +343,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "3c7f9818_59d0868a",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "414fa7b36575f72d2d78205da59ab819f70c27e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13ef445b_5ac517eb",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-06T14:42:44Z",
+      "side": 1,
+      "message": "Modified to a general event handler",
+      "parentUuid": "95fce8c1_f80ca286",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -398,6 +470,30 @@
       "revId": "414fa7b36575f72d2d78205da59ab819f70c27e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5ee5bfd_373ca2eb",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-06T14:42:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f1edf27_21c64bf2",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 32
+      },
+      "revId": "414fa7b36575f72d2d78205da59ab819f70c27e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
