@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "481eba15_184e7995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-06T22:33:09Z",
+      "side": 1,
+      "message": "Also, the clusterfuzz test case is a JS file with raw Wasm bytes (https://clusterfuzz.com/viewer?testcase_id\u003d6028789978562560\u0026key\u003db921d3c9-f3d5-4a94-b85d-51d22d2e20a2), I decoded it, and it\u0027s a 2k line wat file. Not sure what we think about checking that in as a regression test?",
+      "revId": "f248d50ccc3af037131e1c242fc9ea692cc13dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bfa1c73_ed305b61",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 2
@@ -22,6 +39,30 @@
       "revId": "f248d50ccc3af037131e1c242fc9ea692cc13dcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690fe109_10b26435",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-06T22:33:09Z",
+      "side": 1,
+      "message": "Yea, I think your solution is much better. I\u0027ll change that. The singular case of kPositiveDisplacemnet with int32.min shouldn\u0027t happen that much. Thanks!",
+      "parentUuid": "6bfa1c73_ed305b61",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "f248d50ccc3af037131e1c242fc9ea692cc13dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
