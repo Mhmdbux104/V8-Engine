@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fecbeb7c_43857109",
+        "filename": "src/api/api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-06T13:49:58Z",
+      "side": 0,
+      "message": "Did you remove this line by mistake?",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 67
+      },
+      "revId": "09db7cf9a519a524693e4d55d123bca896b37ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98a436af_9c33628c",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 2
