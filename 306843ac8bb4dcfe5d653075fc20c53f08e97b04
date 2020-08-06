@@ -16,6 +16,143 @@
       "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec69b1ba_f1c03d8c",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T05:41:27Z",
+      "side": 1,
+      "message": "please fix this typo in the original definition.",
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da08667_998fa879",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T05:41:27Z",
+      "side": 1,
+      "message": "Why not require x: int32, radix: int32 in the signature instead of converting inside the macro?",
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f16c859_68f46f54",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T05:41:27Z",
+      "side": 1,
+      "message": "Again please update the macro to return this type if possible. It should be a simple UnsafeCast inside it.",
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb7e88b_e2d28e8b",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T05:41:27Z",
+      "side": 1,
+      "message": "I think it requires a short explanation why we care about the radix and the number sign. It\u0027s essentially to stay in sync with Factory::SmiToString, right?",
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa23052_143ad05e",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T05:41:27Z",
+      "side": 1,
+      "message": "Looks like this could also be a dcheck.",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 74
+      },
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cc8bc52_deceec61",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T05:41:27Z",
+      "side": 1,
+      "message": "When would this not be the case? We just allocated the string above. I\u0027d turn this into a dcheck.",
+      "range": {
+        "startLine": 123,
+        "startChar": 9,
+        "endLine": 123,
+        "endChar": 48
+      },
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dfcce41_e4ff25fb",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T05:41:27Z",
+      "side": 1,
+      "message": "This conversion already happened above.",
+      "range": {
+        "startLine": 125,
+        "startChar": 19,
+        "endLine": 125,
+        "endChar": 53
+      },
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
