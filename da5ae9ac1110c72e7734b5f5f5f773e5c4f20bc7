@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "882779c2_83401009",
+        "filename": "test/inspector/debugger/wasm-stack-check.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-06T14:53:26Z",
+      "side": 1,
+      "message": "Done. Note that this is currently off by 1 because we use position \"0\" for function entry stack checks instead of 1, but I will change this to fix OSR issues in follow up CLs. I could not find any place where we rely on stack checks being at position 0.",
+      "parentUuid": "67adaea6_e81c8945",
+      "revId": "da5ae9ac1110c72e7734b5f5f5f773e5c4f20bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e5de222_3d5624fb",
         "filename": "test/inspector/debugger/wasm-stack-check.js",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "revId": "da5ae9ac1110c72e7734b5f5f5f773e5c4f20bc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62dc2f8b_949317af",
+        "filename": "test/inspector/debugger/wasm-stack-check.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-06T14:53:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5de222_3d5624fb",
+      "revId": "da5ae9ac1110c72e7734b5f5f5f773e5c4f20bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
