@@ -41,6 +41,24 @@ class X64OperandGenerator final : public OperandGenerator {
     }
   }
 
+  // Used by Int32Add to check for negative displacement overflow.
+  bool CanBeImmediate(Node* node, DisplacementMode displacement_mode) {
+    if (node->opcode() != IrOpcode::kInt32Constant) {
+      return CanBeImmediate(node);
+    }
+
+    switch (displacement_mode) {
+      case kPositiveDisplacement: {
+        return true;
+      }
+      case kNegativeDisplacement: {
+        const int32_t value = OpParameter<int32_t>(node->op());
+        // The negation of minimum int32_t will not fit in int32.
+        return std::numeric_limits<int32_t>::min() < value;
+      }
+    }
+  }
+
   int32_t GetImmediateIntegerValue(Node* node) {
     DCHECK(CanBeImmediate(node));
     if (node->opcode() == IrOpcode::kInt32Constant) {
@@ -975,7 +993,8 @@ void InstructionSelector::VisitInt32Add(Node* node) {
   // Try to match the Add to a leal pattern
   BaseWithIndexAndDisplacement32Matcher m(node);
   if (m.matches() &&
-      (m.displacement() == nullptr || g.CanBeImmediate(m.displacement()))) {
+      (m.displacement() == nullptr ||
+       g.CanBeImmediate(m.displacement(), m.displacement_mode()))) {
     EmitLea(this, kX64Lea32, node, m.index(), m.scale(), m.base(),
             m.displacement(), m.displacement_mode());
     return;
