@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "316d90e5_96f92a3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Especially with e-c-l code not being particularly readable, please add a thorough description here. Perhaps pseudo-code of what\u0027s going on in e-c-l, also an example generated instruction sequence.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c15dd4b7_073db21a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -70,6 +87,29 @@
     },
     {
       "key": {
+        "uuid": "0b9e5267_476a688b",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Please make this an int as well if it\u0027s just going to be static-casted below.",
+      "range": {
+        "startLine": 874,
+        "startChar": 49,
+        "endLine": 874,
+        "endChar": 61
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01ed14cb_3eb880fc",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -81,6 +121,58 @@
       "writtenOn": "2020-08-06T11:27:57Z",
       "side": 1,
       "message": "minor nit: why not BuildIsWeakReferenceTo? I am fine with either but thought BuidIsWeakReferenceTo is more consistent with BuildIsStrongReference.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b97c98_00ef56e2",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "+1. And if you stick with MakeWeak.. I\u0027d consider removing the trailing \u0027ForComparison\u0027, since this is not specific to comparisons afaict.",
+      "parentUuid": "01ed14cb_3eb880fc",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb12961_2f9818d7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "q: Do these fixed arrays grow or are they constant size? If the latter, could we avoid all this length-based complexity and just repeat FLAG_max_minimorphic_map_checks checks? At least for low counts that seems simpler and not more expensive than checking the length and dispatching etc.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae7fb24_092444cc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Aren\u0027t there global constants for this somewhere? Also these could be static constexpr.",
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "1ccb7a22_a4e86ff5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "+1 for documentation although I\u0027d call label1 label4 to reduce confusion :p",
+      "parentUuid": "6e615d62_40b64d5d",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8889890f_a9320f55",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -132,6 +242,80 @@
       "writtenOn": "2020-08-06T11:27:57Z",
       "side": 1,
       "message": "I am not 100% sure, but I think Branches by design take the same number of variables. I think that is used to merge the variables. So not sure this is going to change. Maybe we can drop At present and in fact the two lines after At present.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014676cd_85dc95ae",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Instead of this new Label* infrastructure, why not have e.g. a ZoneVector\u003cGraphAssemblerLabel\u003c1\u003e\u003e?",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8a1602_2c065b68",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Feels like there should be a helper method for this wherever the format is defined.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66ee5e2_6524bc54",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Please pass something that is obviously a dummy value here, like\n\n static constexpr int kDummy \u003d 0;\n .. __ Int32Constant(kDummy)\n\nEdit: See below for how to avoid the value.",
+      "range": {
+        "startLine": 1914,
+        "startChar": 14,
+        "endLine": 1914,
+        "endChar": 46
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ceceda1_661fc2d0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Is the Goto after Unreachable needed?",
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +339,63 @@
     },
     {
       "key": {
+        "uuid": "5764bb6c_6c17a98b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Please use the same iteration style here as above, so either {FLAG_max_minimorphic_map_checks..1} or {FLAG_max_minimorphic_map_checks-1..0} in both spots.",
+      "range": {
+        "startLine": 1922,
+        "startChar": 15,
+        "endLine": 1922,
+        "endChar": 50
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8674b77e_7434c233",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "This section is duplicate from above.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbdca8ed_3905f710",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "To avoid the label param count mismatch, you could Refactor this as \n\n GotoIf(map_check, \u0026do_handler_check, __ Int32Constant(...\n if (i \u003e 0) {\n  Goto(labels[i-1]);\n } else {\n  Deoptimize\n }\n\nOr similar.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ad44a4f_10ddc854",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -166,6 +407,23 @@
       "writtenOn": "2020-08-06T11:27:57Z",
       "side": 1,
       "message": "I am not really sure again, but I vaguely remember that all DeoptimizeIfs have IsSafetyCheck::kCriticalSafetyCheck and that gets passed to the actual branch. So maybe here __GotoIf should be __BranchWithCriticalSafteyCheck. I am not sure if it is required or how that impacts the code.\n\nGeorg/Tobias do you think __ GotoIf should be changed to __ BranchWithCriticalSafteyCheck.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116b8779_5ad5162a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +447,46 @@
     },
     {
       "key": {
+        "uuid": "cbbf39eb_e0e7c9ec",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "s/Node*/FrameState/, also below. (I know surrounding code hasn\u0027t been updated yet but we started moving to typed Effect/Control/FrameState recently.)",
+      "range": {
+        "startLine": 724,
+        "startChar": 33,
+        "endLine": 724,
+        "endChar": 38
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3849a16_fb242425",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "Could you just use the Deoptimize operator?",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c560252_a3d147d6",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 3
@@ -206,6 +504,70 @@
         "endLine": 732,
         "endChar": 33
       },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fccf8c23_c99a8e13",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "The `AddNode(NewNode` pattern? AFAIK that\u0027s the intended usage.",
+      "parentUuid": "9c560252_a3d147d6",
+      "range": {
+        "startLine": 732,
+        "startChar": 9,
+        "endLine": 732,
+        "endChar": 33
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3134bae_f7c853e6",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "IMO this should be merged with the other function that passes DeoptimizeKind above. Not necessary for this CL though.",
+      "range": {
+        "startLine": 737,
+        "startChar": 35,
+        "endLine": 737,
+        "endChar": 36
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5f9b2be_5bd230b4",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-06T13:02:33Z",
+      "side": 1,
+      "message": "We could DCHECK_LT(index, kMaxLength) and DCHECK_GE(index, 0)",
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
