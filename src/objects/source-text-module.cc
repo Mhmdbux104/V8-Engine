@@ -1165,5 +1165,46 @@ void SourceTextModule::Reset(Isolate* isolate,
   module->set_dfs_ancestor_index(-1);
 }
 
+// static
+Handle<SourceTextModule> SourceTextModule::FindStalledTLA(
+    Isolate* isolate, Handle<SourceTextModule> module) {
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  ZoneForwardList<Handle<SourceTextModule>> stack(&zone);
+  return InnerFindStalledTLA(isolate, module, &stack);
+}
+
+// static
+Handle<SourceTextModule> SourceTextModule::InnerFindStalledTLA(
+    Isolate* isolate, Handle<SourceTextModule> module,
+    ZoneForwardList<Handle<SourceTextModule>>* stack) {
+  if (std::count_if(stack->begin(), stack->end(),
+                    [&](Handle<Module> m) { return *m == *module; }) == 1) {
+    return Handle<SourceTextModule>();
+  }
+
+  if (!module->HasPendingAsyncDependencies() && module->async_evaluating()) {
+    return module;
+  }
+
+  stack->push_front(module);
+
+  Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
+  for (int i = 0, length = requested_modules->length(); i < length; ++i) {
+    Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
+                                    isolate);
+    if (requested_module->IsSourceTextModule()) {
+      Handle<SourceTextModule> required_module(
+          SourceTextModule::cast(*requested_module), isolate);
+      Handle<SourceTextModule> found =
+          InnerFindStalledTLA(isolate, required_module, stack);
+      if (!found.is_null()) {
+        return found;
+      }
+    }
+  }
+
+  return Handle<SourceTextModule>();
+}
+
 }  // namespace internal
 }  // namespace v8

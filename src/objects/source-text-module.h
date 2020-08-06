@@ -65,6 +65,9 @@ class SourceTextModule
   V8_EXPORT_PRIVATE static MaybeHandle<JSObject> GetImportMeta(
       Isolate* isolate, Handle<SourceTextModule> module);
 
+  V8_EXPORT_PRIVATE static Handle<SourceTextModule> FindStalledTLA(
+      Isolate* isolate, Handle<SourceTextModule> m);
+
   using BodyDescriptor =
       SubclassBodyDescriptor<Module::BodyDescriptor,
                              FixedBodyDescriptor<kCodeOffset, kSize, kSize>>;
@@ -182,6 +185,10 @@ class SourceTextModule
                                  Handle<SourceTextModule> module);
 
   static void Reset(Isolate* isolate, Handle<SourceTextModule> module);
+
+  static Handle<SourceTextModule> InnerFindStalledTLA(
+      Isolate* isolate, Handle<SourceTextModule> module,
+      ZoneForwardList<Handle<SourceTextModule>>* stack);
 
   TQ_OBJECT_CONSTRUCTORS(SourceTextModule)
 };

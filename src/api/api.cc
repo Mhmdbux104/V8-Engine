@@ -2395,6 +2395,33 @@ void Module::SetSyntheticModuleExport(Local<String> export_name,
                                       i_export_name, i_export_value);
 }
 
+// static
+Local<Message> Module::GetStalledTLAMessage(Isolate* isolate,
+                                            Local<Module> module) {
+  auto i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::Handle<i::Module> self = Utils::OpenHandle(*module);
+  if (!self->IsSourceTextModule()) {
+    return Local<Message>();
+  }
+  i::Handle<i::SourceTextModule> found = i::SourceTextModule::FindStalledTLA(
+      i_isolate, i::Handle<i::SourceTextModule>::cast(self));
+  if (found.is_null()) {
+    return Local<Message>();
+  }
+  i::Handle<i::JSGeneratorObject> code(
+      i::JSGeneratorObject::cast(found->code()), i_isolate);
+  int pos = i::Smi::ToInt(code->input_or_debug_pos());
+  i::Handle<i::SharedFunctionInfo> shared(found->GetSharedFunctionInfo(),
+                                          i_isolate);
+  i::Handle<i::Object> script(shared->script(), i_isolate);
+  i::MessageLocation location =
+      i::MessageLocation(i::Handle<i::Script>::cast(script), shared, pos);
+  i::Handle<i::JSMessageObject> message = i::MessageHandler::MakeMessageObject(
+      i_isolate, i::MessageTemplate::kTLAStalled, &location,
+      i_isolate->factory()->null_value(), i::Handle<i::FixedArray>());
+  return ToApiHandle<Message>(message);
+}
+
 namespace {
 
 i::Compiler::ScriptDetails GetScriptDetails(
