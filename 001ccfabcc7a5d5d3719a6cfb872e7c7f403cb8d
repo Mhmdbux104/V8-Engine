@@ -80,6 +80,30 @@
       "revId": "001ccfabcc7a5d5d3719a6cfb872e7c7f403cb8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e43efc3_a235141d",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-07T18:04:06Z",
+      "side": 1,
+      "message": "Good suggestion, fixed it.\n\nAlso added a unittest for this, with a link to the bug. I realized that with the change to CanBeImmediate, we will use an extra register for sub(x, int32_min), which before int32_min could fit in an immediate. Not sure how this would affect performance, we can wait for perf alerts to come in (if any).",
+      "parentUuid": "869fbaf1_c2d67374",
+      "range": {
+        "startLine": 32,
+        "startChar": 51,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "001ccfabcc7a5d5d3719a6cfb872e7c7f403cb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
