@@ -369,11 +369,11 @@ class ConcurrentMarking::Task : public CancelableTask {
   DISALLOW_COPY_AND_ASSIGN(Task);
 };
 
-ConcurrentMarking::ConcurrentMarking(
-    Heap* heap, MarkingWorklistsHolder* marking_worklists_holder,
-    WeakObjects* weak_objects)
+ConcurrentMarking::ConcurrentMarking(Heap* heap,
+                                     MarkingWorklists* marking_worklists,
+                                     WeakObjects* weak_objects)
     : heap_(heap),
-      marking_worklists_holder_(marking_worklists_holder),
+      marking_worklists_(marking_worklists),
       weak_objects_(weak_objects) {
 // The runtime flag should be set only if the compile time flag was set.
 #ifndef V8_CONCURRENT_MARKING
@@ -386,7 +386,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
                       GCTracer::BackgroundScope::MC_BACKGROUND_MARKING);
   size_t kBytesUntilInterruptCheck = 64 * KB;
   int kObjectsUntilInterrupCheck = 1000;
-  MarkingWorklists marking_worklists(task_id, marking_worklists_holder_);
+  MarkingWorklists::Local marking_worklists(marking_worklists_);
   ConcurrentMarkingVisitor visitor(
       task_id, &marking_worklists, weak_objects_, heap_,
       task_state->mark_compact_epoch, Heap::GetBytecodeFlushMode(),
