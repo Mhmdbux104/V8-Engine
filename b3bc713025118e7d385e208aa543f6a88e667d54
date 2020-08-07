@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "3515ab77_e7a8638b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-07T10:32:31Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "b3bc713025118e7d385e208aa543f6a88e667d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5393dcc1_0aa2b7d9",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 4
@@ -39,6 +56,30 @@
       "revId": "b3bc713025118e7d385e208aa543f6a88e667d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882a7aee_ae363711",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-07T10:32:31Z",
+      "side": 1,
+      "message": "Moved the ones I could move without tests failing. Kinda worried though that not all \"seen\" ones are exercised with the tests, is that a relevant worry?",
+      "parentUuid": "5393dcc1_0aa2b7d9",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "b3bc713025118e7d385e208aa543f6a88e667d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
