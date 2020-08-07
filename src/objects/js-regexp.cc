@@ -252,10 +252,11 @@ bool JSRegExp::ShouldProduceBytecode() {
 // tier-up ticks value is not set.
 bool JSRegExp::MarkedForTierUp() {
   DCHECK(data().IsFixedArray());
-  if (TypeTag() == JSRegExp::ATOM || !FLAG_regexp_tier_up) {
-    return false;
+
+  if (FLAG_regexp_tier_up && TypeTag() == JSRegExp::IRREGEXP) {
+    return Smi::ToInt(DataAt(kIrregexpTicksUntilTierUpIndex)) == 0;
   }
-  return Smi::ToInt(DataAt(kIrregexpTicksUntilTierUpIndex)) == 0;
+  return false;
 }
 
 void JSRegExp::ResetLastTierUpTick() {

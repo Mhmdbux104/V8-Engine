@@ -1215,6 +1215,7 @@ void SmallOrderedNameDictionary::SmallOrderedNameDictionaryVerify(
 void JSRegExp::JSRegExpVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::JSRegExpVerify(*this, isolate);
   switch (TypeTag()) {
+    case JSRegExp::EXPERIMENTAL:
     case JSRegExp::ATOM: {
       FixedArray arr = FixedArray::cast(data());
       CHECK(arr.get(JSRegExp::kAtomPatternIndex).IsString());

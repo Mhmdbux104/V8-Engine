@@ -36,6 +36,7 @@ JSRegExp::Type JSRegExp::TypeTag() const {
 
 int JSRegExp::CaptureCount() const {
   switch (TypeTag()) {
+    case EXPERIMENTAL:
     case ATOM:
       return 0;
     case IRREGEXP:
