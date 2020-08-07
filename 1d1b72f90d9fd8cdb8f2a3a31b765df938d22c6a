@@ -52,6 +52,24 @@
       "revId": "1d1b72f90d9fd8cdb8f2a3a31b765df938d22c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2178522_619f28b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-07T15:44:07Z",
+      "side": 1,
+      "message": "Georg has now LGTM\u0027d the design doc.",
+      "parentUuid": "5f737639_6ea2e613",
+      "revId": "1d1b72f90d9fd8cdb8f2a3a31b765df938d22c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
