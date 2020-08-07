@@ -104,6 +104,30 @@
       "revId": "b3bc713025118e7d385e208aa543f6a88e667d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b750df5_9bcf99fb",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-07T11:21:39Z",
+      "side": 1,
+      "message": "Okay, that makes sense. Thanks for checking!",
+      "parentUuid": "43b6c4c1_a4423f69",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "b3bc713025118e7d385e208aa543f6a88e667d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
