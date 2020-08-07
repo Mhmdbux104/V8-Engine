@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6188e903_48fa0d1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-07T16:27:29Z",
+      "side": 1,
+      "message": "What about keeping this CL like this, with maybe a rename of is_concurrent_inlining to e.g is_concurrent_inlining_and_compiling. I don\u0027t think we care about is_concurrent_inlining when ConcurrencyMode is kNotConcurrent since this would mean that we have the ability of concurrently compiling but not doing so. In this case, we wouldn\u0027t want to disallow heap access since we are doing everything on the main thread.\n\nIn the future, once is_concurrent_inlining is the norm this can be just is_concurrent_compiling (i.e a switch on ConcurrencyMode)",
+      "revId": "0858bf957e5754c39bf300dcc150659ff4bab2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
