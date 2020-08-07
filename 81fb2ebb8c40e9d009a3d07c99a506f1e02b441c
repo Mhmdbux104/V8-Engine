@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e6cab2e_f8c5f224",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-07T13:19:18Z",
+      "side": 0,
+      "message": "The new test flushed out an old bug here. `wasm_struct.RawField` below already does this addition; we shouldn\u0027t do it twice.",
+      "range": {
+        "startLine": 858,
+        "startChar": 10,
+        "endLine": 858,
+        "endChar": 35
+      },
+      "revId": "81fb2ebb8c40e9d009a3d07c99a506f1e02b441c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
