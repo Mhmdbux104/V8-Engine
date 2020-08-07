@@ -24,6 +24,8 @@ class App {
       mapTrack: $(mapTrackId),
       icTrack: $(icTrackId),
     }
+    document.addEventListener('fileversioncheck',
+     e => this.handleFileVersionCheck(e));
     this.#state = new State();
     this.toggleSwitch = $('.theme-switch input[type="checkbox"]');
     this.toggleSwitch.addEventListener('change', e => this.switchTheme(e));
@@ -58,10 +60,6 @@ class App {
     else {
       console.log("undefined");
     }
-  }
-  handleClickSourcePositions(e){
-    //TODO(zcankara) Handle source position
-    console.log("Entry containing source position: ", e.entries);
   }
   selectMapLogEvent(entry){
     this.#state.map = entry;
@@ -99,6 +97,7 @@ class App {
       //TODO(zcankara) Exe: this.#icPanel.timeline = document.state.icTimeline
       //TODO(zcankara) Set the data of the State object first
       this.#state.icTimeline = icProcessor.processString(fileData.chunk);
+      this.checkFileVersion(this.#state.icTimeline, fileData.file);
       this.#view.icTrack.data = this.#state.icTimeline;
       this.#view.icPanel.filteredEntries = this.#view.icTrack.data.all;
       this.#view.icPanel.count.innerHTML = this.#view.icTrack.data.all.length;
@@ -106,11 +105,31 @@ class App {
     reader.readAsText(fileData.file);
     this.#view.icPanel.initGroupKeySelect();
   }
+  checkFileVersion(icTimeline, file){
+    let flag = true;
+    if(icTimeline.values[0].map === "NaN"){
+      this.#view.logFileReader.updateLabel(
+        'Unsupported version:  \'' + file.name + '\'.');
+      // emit event
+      flag = false;
+    }
+    document.dispatchEvent(new CustomEvent(
+      'fileversioncheck', {bubbles: true, composed: true, detail: flag}));
+  }
+
+  handleFileVersionCheck(e){
+    if(e.detail){
+      $('#container').style.display = 'block';
+      this.fileLoaded = true;
+    } else {
+      $('#container').style.display = 'none';
+      this.fileLoaded = false;
+    }
+  }
 
   // call when a new file uploaded
   handleDataUpload(e) {
     if(!e.detail) return;
-    $('#container').style.display = 'block';
     // instantiate the app logic
     let fileData = e.detail;
     try {
@@ -125,7 +144,6 @@ class App {
       console.log(error);
     }
     this.loadICLogFile(fileData);
-    this.fileLoaded = true;
   }
 
   refreshTimelineTrackView(){
