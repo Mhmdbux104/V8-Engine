@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "6a6fd680_9c221db9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-08-07T13:26:15Z",
+      "side": 1,
+      "message": "lgtm thanks!",
+      "revId": "001ccfabcc7a5d5d3719a6cfb872e7c7f403cb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c838458_858fd61e",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 3
@@ -30,6 +47,30 @@
       "writtenOn": "2020-08-07T07:23:33Z",
       "side": 1,
       "message": "Nit: I find this easier to read:\nreturn value !\u003d std::numeric_limits\u003cint32_t\u003e::min();",
+      "range": {
+        "startLine": 32,
+        "startChar": 51,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "001ccfabcc7a5d5d3719a6cfb872e7c7f403cb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869fbaf1_c2d67374",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-08-07T13:26:15Z",
+      "side": 1,
+      "message": "Me too!",
+      "parentUuid": "2c838458_858fd61e",
       "range": {
         "startLine": 32,
         "startChar": 51,
