@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a1a97e6_85b989f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-07T12:38:11Z",
+      "side": 1,
+      "message": "It is needed for the unifying the PersistentHandles containers CL since we want to follow a consistent path between compiler.cc (which uses mode for the if/else) and pipeline.cc (which uses is_concurrent_inlining).\n\nUpdated commit message with this.",
+      "parentUuid": "03f14d29_a58e2df4",
+      "revId": "9b900a346c9dbfa5aa2b185555e5c80090aff20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89f9ff8b_9eb82df4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -80,6 +98,30 @@
       "revId": "9b900a346c9dbfa5aa2b185555e5c80090aff20b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8503e4f6_ef34d9a8",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-07T12:38:11Z",
+      "side": 1,
+      "message": "Ack. Done.",
+      "parentUuid": "5942ee58_08e574f3",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 60
+      },
+      "revId": "9b900a346c9dbfa5aa2b185555e5c80090aff20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
