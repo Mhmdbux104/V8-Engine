@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48de693d_9a702d09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-07T14:20:12Z",
+      "side": 1,
+      "message": "Panels layout change by using Grid layout. Thanks 😊",
+      "revId": "dc0aee538bc603fe40fcf2107e734f43425366ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
