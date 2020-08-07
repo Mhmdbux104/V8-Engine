@@ -89,6 +89,31 @@ found in the LICENSE file. -->
   .slider.round:before {
     border-radius: 50%;
   }
+  #grid {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-template-areas:
+      "timeline-panel timeline-panel"
+      "map-panel ic-panel"
+      "map-panel ic-panel";
+    grid-template-rows: auto auto auto;
+    grid-template-columns: auto auto;
+  }
+  #grid > #map-panel {
+    grid-area: map-panel;
+    width: 1000px;
+  }
+
+  #grid > #ic-panel {
+    grid-area: ic-panel;
+    width: 800px;
+  }
+
+  #grid > #timeline-panel {
+    grid-area: timeline-panel;
+    width: 1800px;
+  }
 </style>
 <script type="module" >
 import {App} from  './index.mjs';
@@ -105,12 +130,14 @@ globalThis.app = new App("#log-file-reader", "#map-panel", "#timeline-panel",
       <br></br>
     </section>
     <div id="container" style="display: none;">
+      <div id="grid">
       <timeline-panel id="timeline-panel">
         <timeline-track id="map-track"></timeline-track>
         <timeline-track id="ic-track"></timeline-track>
       </timeline-panel>
       <map-panel id="map-panel"></map-panel>
       <ic-panel id="ic-panel" onchange="app.handleSelectIc(event)"></ic-panel>
+      </div>
     </div>
   </div>
   <div class="theme-switch-wrapper">
