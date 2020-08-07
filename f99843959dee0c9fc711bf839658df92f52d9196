@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "c7b66520_aaf14957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-07T08:28:06Z",
+      "side": 1,
+      "message": "Adding Camillo who\u0027s more familiar with microtask queues and top-level await.",
+      "revId": "f99843959dee0c9fc711bf839658df92f52d9196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1bc38a3_e1af012f",
         "filename": "include/v8.h",
         "patchSetId": 3
@@ -53,6 +70,98 @@
         "endLine": 1634,
         "endChar": 37
       },
+      "revId": "f99843959dee0c9fc711bf839658df92f52d9196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a596d43_060cc434",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-07T08:28:06Z",
+      "side": 1,
+      "message": "I think this should return MaybeLocal\u003cMessage\u003e since it doesn\u0027t always find a message. Also add a comment that it does not throw (since usually an empty MaybeLocal indicates an exception).",
+      "parentUuid": "d1bc38a3_e1af012f",
+      "range": {
+        "startLine": 1634,
+        "startChar": 34,
+        "endLine": 1634,
+        "endChar": 37
+      },
+      "revId": "f99843959dee0c9fc711bf839658df92f52d9196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a40be3_846306f0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-07T08:28:06Z",
+      "side": 1,
+      "message": "Is it guaranteed that the module is in one of the three states in which code is a generator object?\nIn any case, please add a CHECK(found-\u003ecode()-\u003eIsJSGeneratorObject());",
+      "revId": "f99843959dee0c9fc711bf839658df92f52d9196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a437c1f_f4ec8386",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2413,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-07T08:28:06Z",
+      "side": 1,
+      "message": "Is it guaranteed that the generator objcet is suspended? In any case, please add CHECK(code-\u003einput_or_debug_pos()-\u003eIsSmi());",
+      "revId": "f99843959dee0c9fc711bf839658df92f52d9196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590603aa_14fdb1c4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2423,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-07T08:28:06Z",
+      "side": 1,
+      "message": "That\u0027s a lot of module-internal logic. Please move that to i::Module or i::SourceTextModule. You might want to limit the function to source text modules and make it an API failure to call it on synthetic modules (analogous to line 2389 above).",
+      "revId": "f99843959dee0c9fc711bf839658df92f52d9196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ff5a4d1_59898a10",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-07T08:28:06Z",
+      "side": 1,
+      "message": "Please add description.",
       "revId": "f99843959dee0c9fc711bf839658df92f52d9196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
