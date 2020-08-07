@@ -444,33 +444,33 @@ KNOWN_OBJECTS = {
   ("old_space", 0x02a69): "StringSplitCache",
   ("old_space", 0x02e71): "RegExpMultipleCache",
   ("old_space", 0x03279): "BuiltinsConstantsTable",
-  ("old_space", 0x03625): "AsyncFunctionAwaitRejectSharedFun",
-  ("old_space", 0x0364d): "AsyncFunctionAwaitResolveSharedFun",
-  ("old_space", 0x03675): "AsyncGeneratorAwaitRejectSharedFun",
-  ("old_space", 0x0369d): "AsyncGeneratorAwaitResolveSharedFun",
-  ("old_space", 0x036c5): "AsyncGeneratorYieldResolveSharedFun",
-  ("old_space", 0x036ed): "AsyncGeneratorReturnResolveSharedFun",
-  ("old_space", 0x03715): "AsyncGeneratorReturnClosedRejectSharedFun",
-  ("old_space", 0x0373d): "AsyncGeneratorReturnClosedResolveSharedFun",
-  ("old_space", 0x03765): "AsyncIteratorValueUnwrapSharedFun",
-  ("old_space", 0x0378d): "PromiseAllResolveElementSharedFun",
-  ("old_space", 0x037b5): "PromiseAllSettledResolveElementSharedFun",
-  ("old_space", 0x037dd): "PromiseAllSettledRejectElementSharedFun",
-  ("old_space", 0x03805): "PromiseAnyRejectElementSharedFun",
-  ("old_space", 0x0382d): "PromiseCapabilityDefaultRejectSharedFun",
-  ("old_space", 0x03855): "PromiseCapabilityDefaultResolveSharedFun",
-  ("old_space", 0x0387d): "PromiseCatchFinallySharedFun",
-  ("old_space", 0x038a5): "PromiseGetCapabilitiesExecutorSharedFun",
-  ("old_space", 0x038cd): "PromiseThenFinallySharedFun",
-  ("old_space", 0x038f5): "PromiseThrowerFinallySharedFun",
-  ("old_space", 0x0391d): "PromiseValueThunkFinallySharedFun",
-  ("old_space", 0x03945): "ProxyRevokeSharedFun",
+  ("old_space", 0x07819): "AsyncFunctionAwaitRejectSharedFun",
+  ("old_space", 0x07841): "AsyncFunctionAwaitResolveSharedFun",
+  ("old_space", 0x07869): "AsyncGeneratorAwaitRejectSharedFun",
+  ("old_space", 0x07891): "AsyncGeneratorAwaitResolveSharedFun",
+  ("old_space", 0x078b9): "AsyncGeneratorYieldResolveSharedFun",
+  ("old_space", 0x078e1): "AsyncGeneratorReturnResolveSharedFun",
+  ("old_space", 0x07909): "AsyncGeneratorReturnClosedRejectSharedFun",
+  ("old_space", 0x07931): "AsyncGeneratorReturnClosedResolveSharedFun",
+  ("old_space", 0x07959): "AsyncIteratorValueUnwrapSharedFun",
+  ("old_space", 0x07981): "PromiseAllResolveElementSharedFun",
+  ("old_space", 0x079a9): "PromiseAllSettledResolveElementSharedFun",
+  ("old_space", 0x079d1): "PromiseAllSettledRejectElementSharedFun",
+  ("old_space", 0x079f9): "PromiseAnyRejectElementSharedFun",
+  ("old_space", 0x07a21): "PromiseCapabilityDefaultRejectSharedFun",
+  ("old_space", 0x07a49): "PromiseCapabilityDefaultResolveSharedFun",
+  ("old_space", 0x07a71): "PromiseCatchFinallySharedFun",
+  ("old_space", 0x07a99): "PromiseGetCapabilitiesExecutorSharedFun",
+  ("old_space", 0x07ac1): "PromiseThenFinallySharedFun",
+  ("old_space", 0x07ae9): "PromiseThrowerFinallySharedFun",
+  ("old_space", 0x07b11): "PromiseValueThunkFinallySharedFun",
+  ("old_space", 0x07b39): "ProxyRevokeSharedFun",
 }
 
 # Lower 32 bits of first page addresses for various heap spaces.
 HEAP_FIRST_PAGES = {
-  0x08100000: "old_space",
-  0x08140000: "map_space",
+  0x081c0000: "old_space",
+  0x08200000: "map_space",
   0x08040000: "read_only_space",
 }
 
@@ -500,4 +500,4 @@ FRAME_MARKERS = (
   "NATIVE",
 )
 
-# This set of constants is generated from a shipping build.
+# This set of constants is generated from a non-shipping build.
