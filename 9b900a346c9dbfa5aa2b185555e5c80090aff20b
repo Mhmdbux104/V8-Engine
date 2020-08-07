@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89f9ff8b_9eb82df4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-07T12:18:22Z",
+      "side": 1,
+      "message": "Georg PTAL\n\nis_concurrent_inlining used to mean \"Am I allowed to concurrently inline?\", and after this CL it will mean \"Am I going to concurrently inline?\". It is a small but important distinction since it used to not be aligned with ConcurrencyMode.",
+      "revId": "9b900a346c9dbfa5aa2b185555e5c80090aff20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c8cad6_b52524d7",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-07T12:18:22Z",
+      "side": 1,
+      "message": "Georg how do you feel about removing the implicit assignments. Pipeline::NewCompilationJob has only one use that provides explicitly all arguments.",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 60
+      },
+      "revId": "9b900a346c9dbfa5aa2b185555e5c80090aff20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
