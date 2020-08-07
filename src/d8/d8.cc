@@ -37,6 +37,7 @@
 #include "src/debug/debug-interface.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/diagnostics/basic-block-profiler.h"
+#include "src/execution/microtask-queue.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/flags/flags.h"
 #include "src/handles/maybe-handles.h"
@@ -1110,8 +1111,10 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
     // Loop until module execution finishes
     // TODO(cbruni): This is a bit wonky. "Real" engines would not be
     // able to just busy loop waiting for execution to finish.
+    auto i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     Local<Promise> result_promise(Local<Promise>::Cast(result));
-    while (result_promise->State() == Promise::kPending) {
+    while (result_promise->State() == Promise::kPending &&
+           i_isolate->default_microtask_queue()->size()) {
       isolate->PerformMicrotaskCheckpoint();
     }
 
@@ -1128,6 +1131,13 @@ bool Shell::ExecuteModule(Isolate* isolate, const char* file_name) {
       ReportException(isolate, &try_catch);
       return false;
     }
+  }
+
+  Local<Message> stalled =
+      Module::GetStalledTopLevelAwaitMessage(isolate, root_module);
+  if (!stalled.IsEmpty()) {
+    ReportException(isolate, stalled, Local<Object>());
+    return false;
   }
 
   DCHECK(!try_catch.HasCaught());
@@ -1916,7 +1926,9 @@ void Shell::ReportException(Isolate* isolate, Local<v8::Message> message,
     return *value ? *value : "<string conversion failed>";
   };
 
-  v8::String::Utf8Value exception(isolate, exception_obj);
+  v8::String::Utf8Value exception(isolate, exception_obj.IsEmpty()
+                                               ? message->Get().As<Value>()
+                                               : exception_obj);
   const char* exception_string = ToCString(exception);
   if (message.IsEmpty()) {
     // V8 didn't provide any extra information about this error; just
@@ -1954,7 +1966,8 @@ void Shell::ReportException(Isolate* isolate, Local<v8::Message> message,
     }
   }
   Local<Value> stack_trace_string;
-  if (v8::TryCatch::StackTrace(context, exception_obj)
+  if (!exception_obj.IsEmpty() &&
+      v8::TryCatch::StackTrace(context, exception_obj)
           .ToLocal(&stack_trace_string) &&
       stack_trace_string->IsString()) {
     v8::String::Utf8Value stack_trace(isolate,
