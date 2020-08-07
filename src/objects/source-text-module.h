@@ -65,6 +65,12 @@ class SourceTextModule
   V8_EXPORT_PRIVATE static MaybeHandle<JSObject> GetImportMeta(
       Isolate* isolate, Handle<SourceTextModule> module);
 
+  // Find a module within [m]'s graph which has async_evaluating=true and 0
+  // pending async dependencies, and create a Message pointing to the current
+  // `await` suspend point.
+  V8_EXPORT_PRIVATE static Handle<JSMessageObject>
+  GetStalledTopLevelAwaitMessage(Isolate* isolate, Handle<SourceTextModule> m);
+
   using BodyDescriptor =
       SubclassBodyDescriptor<Module::BodyDescriptor,
                              FixedBodyDescriptor<kCodeOffset, kSize, kSize>>;
@@ -182,6 +188,10 @@ class SourceTextModule
                                  Handle<SourceTextModule> module);
 
   static void Reset(Isolate* isolate, Handle<SourceTextModule> module);
+
+  static Handle<SourceTextModule> InnerFindStalledTopLevelAwaitModule(
+      Isolate* isolate, Handle<SourceTextModule> module,
+      ZoneForwardList<Handle<SourceTextModule>>* stack);
 
   TQ_OBJECT_CONSTRUCTORS(SourceTextModule)
 };
