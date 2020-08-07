@@ -16,10 +16,9 @@
 #include "src/objects/js-number-format-inl.h"
 #include "src/objects/objects-inl.h"
 #include "unicode/currunit.h"
-#include "unicode/decimfmt.h"
 #include "unicode/locid.h"
 #include "unicode/numberformatter.h"
-#include "unicode/numfmt.h"
+#include "unicode/numberrangeformatter.h"
 #include "unicode/numsys.h"
 #include "unicode/ucurr.h"
 #include "unicode/uloc.h"
@@ -98,6 +97,27 @@ enum class SignDisplay {
   EXCEPT_ZERO,
 };
 
+// [[RoundingMode]] is one of the String values "halfUp", "halfEven",
+// "halfDown", "ceiling", "floor", "up", or "down", specifying the rounding
+// strategy for the number.
+enum class RoundingMode {
+  HALF_UP,
+  HALF_EVEN,
+  HALF_DOWN,
+  CEILING,
+  FLOOR,
+  UP,
+  DOWN,
+};
+
+// [[UseGrouping]] is ....
+enum class UseGrouping {
+  OFF,
+  MIN2,
+  AUTO,
+  ALWAYS,
+};
+
 UNumberUnitWidth ToUNumberUnitWidth(CurrencyDisplay currency_display) {
   switch (currency_display) {
     case CurrencyDisplay::SYMBOL:
@@ -165,6 +185,39 @@ icu::number::Notation ToICUNotation(Notation notation,
       }
       DCHECK(compact_display == CompactDisplay::LONG);
       return icu::number::Notation::compactLong();
+  }
+}
+
+UNumberFormatRoundingMode ToUNumberFormatRoundingMode(
+    RoundingMode rounding_mode) {
+  switch (rounding_mode) {
+    case RoundingMode::CEILING:
+      return UNumberFormatRoundingMode::UNUM_ROUND_CEILING;
+    case RoundingMode::FLOOR:
+      return UNumberFormatRoundingMode::UNUM_ROUND_FLOOR;
+    case RoundingMode::DOWN:
+      return UNumberFormatRoundingMode::UNUM_ROUND_DOWN;
+    case RoundingMode::UP:
+      return UNumberFormatRoundingMode::UNUM_ROUND_UP;
+    case RoundingMode::HALF_EVEN:
+      return UNumberFormatRoundingMode::UNUM_ROUND_HALFEVEN;
+    case RoundingMode::HALF_DOWN:
+      return UNumberFormatRoundingMode::UNUM_ROUND_HALFDOWN;
+    case RoundingMode::HALF_UP:
+      return UNumberFormatRoundingMode::UNUM_ROUND_HALFUP;
+  }
+}
+
+UNumberGroupingStrategy ToUNumberGroupingStrategy(UseGrouping use_grouping) {
+  switch (use_grouping) {
+    case UseGrouping::OFF:
+      return UNumberGroupingStrategy::UNUM_GROUPING_OFF;
+    case UseGrouping::MIN2:
+      return UNumberGroupingStrategy::UNUM_GROUPING_MIN2;
+    case UseGrouping::AUTO:
+      return UNumberGroupingStrategy::UNUM_GROUPING_AUTO;
+    case UseGrouping::ALWAYS:
+      return UNumberGroupingStrategy::UNUM_GROUPING_ON_ALIGNED;
   }
 }
 
@@ -350,6 +403,35 @@ bool UseGroupingFromSkeleton(const icu::UnicodeString& skeleton) {
   return skeleton.indexOf("group-off") == -1;
 }
 
+Handle<Object> UseGroupingFromSkeleton(Isolate* isolate,
+                                       const icu::UnicodeString& skeleton) {
+  Factory* factory = isolate->factory();
+  static const char* group = "group-";
+  int32_t start = skeleton.indexOf(group);
+  if (start >= 0) {
+    DCHECK_EQ(6, strlen(group));
+    icu::UnicodeString check = skeleton.tempSubString(start + 6);
+    // Ex: skeleton as
+    // .### rounding-mode-half-up group-off
+    if (check.startsWith("off")) {
+      return factory->false_value();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-up group-min2
+    if (check.startsWith("min2")) {
+      return ReadOnlyRoots(isolate).min2_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-up group-on-aligned
+    if (check.startsWith("on-aligned")) {
+      return ReadOnlyRoots(isolate).always_string_handle();
+    }
+  }
+  // Ex: skeleton as
+  // .###
+  return ReadOnlyRoots(isolate).auto_string_handle();
+}
+
 // Parse currency code from skeleton. For example, skeleton as
 // "currency/TWD .00 rounding-mode-half-up unit-width-full-name;"
 const icu::UnicodeString CurrencyFromSkeleton(
@@ -477,6 +559,50 @@ Handle<String> SignDisplayString(Isolate* isolate,
     return ReadOnlyRoots(isolate).exceptZero_string_handle();
   }
   return ReadOnlyRoots(isolate).auto_string_handle();
+}
+
+// Return RoundingMode as string based on skeleton.
+Handle<String> RoundingModeString(Isolate* isolate,
+                                  const icu::UnicodeString& skeleton) {
+  static const char* rounding_mode = "rounding-mode-";
+  int32_t start = skeleton.indexOf(rounding_mode);
+  if (start >= 0) {
+    DCHECK_EQ(14, strlen(rounding_mode));
+    icu::UnicodeString check = skeleton.tempSubString(start + 14);
+    // Ex: skeleton as
+    // .### rounding-mode-half-up
+    if (check.startsWith("half-up")) {
+      return ReadOnlyRoots(isolate).halfUp_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-up
+    if (check.startsWith("up")) {
+      return ReadOnlyRoots(isolate).up_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-down
+    if (check.startsWith("down")) {
+      return ReadOnlyRoots(isolate).down_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-ceiling
+    if (check.startsWith("ceiling")) {
+      return ReadOnlyRoots(isolate).ceiling_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-floor
+    if (check.startsWith("floor")) {
+      return ReadOnlyRoots(isolate).floor_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-down
+    if (check.startsWith("half-down")) {
+      return ReadOnlyRoots(isolate).halfDown_string_handle();
+    }
+  }
+  // Ex: skeleton as
+  // .###
+  return ReadOnlyRoots(isolate).halfEven_string_handle();
 }
 
 }  // anonymous namespace
@@ -643,11 +769,11 @@ Style StyleFromSkeleton(const icu::UnicodeString& skeleton) {
 
 }  // anonymous namespace
 
-icu::number::LocalizedNumberFormatter
+icu::number::UnlocalizedNumberFormatter
 JSNumberFormat::SetDigitOptionsToFormatter(
-    const icu::number::LocalizedNumberFormatter& icu_number_formatter,
+    const icu::number::UnlocalizedNumberFormatter& settings,
     const Intl::NumberFormatDigitOptions& digit_options) {
-  icu::number::LocalizedNumberFormatter result = icu_number_formatter;
+  icu::number::UnlocalizedNumberFormatter result = settings;
   if (digit_options.minimum_integer_digits > 1) {
     result = result.integerWidth(icu::number::IntegerWidth::zeroFillTo(
         digit_options.minimum_integer_digits));
@@ -781,11 +907,18 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
               .FromJust());
   }
 
-  CHECK(JSReceiver::CreateDataProperty(
-            isolate, options, factory->useGrouping_string(),
-            factory->ToBoolean(UseGroupingFromSkeleton(skeleton)),
-            Just(kDontThrow))
-            .FromJust());
+  if (FLAG_harmony_intl_number_format_v3) {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->useGrouping_string(),
+              UseGroupingFromSkeleton(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+  } else {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->useGrouping_string(),
+              factory->ToBoolean(UseGroupingFromSkeleton(skeleton)),
+              Just(kDontThrow))
+              .FromJust());
+  }
   Notation notation = NotationFromSkeleton(skeleton);
   CHECK(JSReceiver::CreateDataProperty(
             isolate, options, factory->notation_string(),
@@ -802,6 +935,12 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
             isolate, options, factory->signDisplay_string(),
             SignDisplayString(isolate, skeleton), Just(kDontThrow))
             .FromJust());
+  if (FLAG_harmony_intl_number_format_v3) {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->roundingMode_string(),
+              RoundingModeString(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+  }
   return options;
 }
 
@@ -925,18 +1064,16 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
 
   // 11. Let dataLocale be r.[[dataLocale]].
 
-  icu::number::LocalizedNumberFormatter icu_number_formatter =
-      icu::number::NumberFormatter::withLocale(icu_locale)
-          .roundingMode(UNUM_ROUND_HALFUP);
+  icu::number::UnlocalizedNumberFormatter settings =
+      icu::number::UnlocalizedNumberFormatter().roundingMode(UNUM_ROUND_HALFUP);
 
   // For 'latn' numbering system, skip the adoptSymbols which would cause
   // 10.1%-13.7% of regression of JSTests/Intl-NewIntlNumberFormat
   // See crbug/1052751 so we skip calling adoptSymbols and depending on the
   // default instead.
   if (!numbering_system.empty() && numbering_system != "latn") {
-    icu_number_formatter = icu_number_formatter.adoptSymbols(
-        icu::NumberingSystem::createInstanceByName(numbering_system.c_str(),
-                                                   status));
+    settings = settings.adoptSymbols(icu::NumberingSystem::createInstanceByName(
+        numbering_system.c_str(), status));
     CHECK(U_SUCCESS(status));
   }
 
@@ -1072,15 +1209,14 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
                                  Intl::ToString(isolate, currency_ustr),
                                  JSNumberFormat);
 
-      icu_number_formatter = icu_number_formatter.unit(
-          icu::CurrencyUnit(currency_ustr.getBuffer(), status));
+      settings =
+          settings.unit(icu::CurrencyUnit(currency_ustr.getBuffer(), status));
       CHECK(U_SUCCESS(status));
       // 14.c Set intlObj.[[CurrencyDisplay]] to currencyDisplay.
       // The default unitWidth is SHORT in ICU and that mapped from
       // Symbol so we can skip the setting for optimization.
       if (currency_display != CurrencyDisplay::SYMBOL) {
-        icu_number_formatter = icu_number_formatter.unitWidth(
-            ToUNumberUnitWidth(currency_display));
+        settings = settings.unitWidth(ToUNumberUnitWidth(currency_display));
       }
       CHECK(U_SUCCESS(status));
     }
@@ -1094,24 +1230,22 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
     icu::MeasureUnit none = icu::MeasureUnit();
     // 13.b Set intlObj.[[Unit]] to unit.
     if (unit_pair.first != none) {
-      icu_number_formatter = icu_number_formatter.unit(unit_pair.first);
+      settings = settings.unit(unit_pair.first);
     }
     if (unit_pair.second != none) {
-      icu_number_formatter = icu_number_formatter.perUnit(unit_pair.second);
+      settings = settings.perUnit(unit_pair.second);
     }
 
     // The default unitWidth is SHORT in ICU and that mapped from
     // Symbol so we can skip the setting for optimization.
     if (unit_display != UnitDisplay::SHORT) {
-      icu_number_formatter =
-          icu_number_formatter.unitWidth(ToUNumberUnitWidth(unit_display));
+      settings = settings.unitWidth(ToUNumberUnitWidth(unit_display));
     }
   }
 
   if (style == Style::PERCENT) {
-    icu_number_formatter =
-        icu_number_formatter.unit(icu::MeasureUnit::getPercent())
-            .scale(icu::number::Scale::powerOfTen(2));
+    settings = settings.unit(icu::MeasureUnit::getPercent())
+                   .scale(icu::number::Scale::powerOfTen(2));
   }
 
   // 23. If style is "currency", then
@@ -1158,8 +1292,9 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
                                         notation == Notation::COMPACT);
   MAYBE_RETURN(maybe_digit_options, Handle<JSNumberFormat>());
   Intl::NumberFormatDigitOptions digit_options = maybe_digit_options.FromJust();
-  icu_number_formatter = JSNumberFormat::SetDigitOptionsToFormatter(
-      icu_number_formatter, digit_options);
+
+  settings =
+      JSNumberFormat::SetDigitOptionsToFormatter(settings, digit_options);
 
   // 28. Let compactDisplay be ? GetOption(options, "compactDisplay",
   // "string", « "short", "long" »,  "short").
@@ -1174,19 +1309,37 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   // The default notation in ICU is Simple, which mapped from STANDARD
   // so we can skip setting it.
   if (notation != Notation::STANDARD) {
-    icu_number_formatter =
-        icu_number_formatter.notation(ToICUNotation(notation, compact_display));
+    settings = settings.notation(ToICUNotation(notation, compact_display));
   }
-  // 30. Let useGrouping be ? GetOption(options, "useGrouping", "boolean",
-  // undefined, true).
-  bool use_grouping = true;
-  Maybe<bool> found_use_grouping = Intl::GetBoolOption(
-      isolate, options, "useGrouping", service, &use_grouping);
-  MAYBE_RETURN(found_use_grouping, MaybeHandle<JSNumberFormat>());
-  // 31. Set numberFormat.[[UseGrouping]] to useGrouping.
-  if (!use_grouping) {
-    icu_number_formatter = icu_number_formatter.grouping(
-        UNumberGroupingStrategy::UNUM_GROUPING_OFF);
+
+  if (!FLAG_harmony_intl_number_format_v3) {
+    // 30. Let useGrouping be ? GetOption(options, "useGrouping", "boolean",
+    // undefined, true).
+    bool use_grouping = true;
+    Maybe<bool> found_use_grouping = Intl::GetBoolOption(
+        isolate, options, "useGrouping", service, &use_grouping);
+    MAYBE_RETURN(found_use_grouping, MaybeHandle<JSNumberFormat>());
+    // 31. Set numberFormat.[[UseGrouping]] to useGrouping.
+    if (!use_grouping) {
+      settings = settings.grouping(UNumberGroupingStrategy::UNUM_GROUPING_OFF);
+    }
+  } else {
+    // X. Let useGrouping be ? GetOptionOrBooleanOption(options, "useGrouping",
+    // "boolean", undefined, true « "min2", "auto", "always" », "always",
+    // "auto").
+    Maybe<UseGrouping> maybe_use_grouping =
+        Intl::GetStringOrBooleanOption<UseGrouping>(
+            isolate, options, "useGrouping", service,
+            {"min2", "auto", "always"},
+            {UseGrouping::MIN2, UseGrouping::AUTO, UseGrouping::ALWAYS},
+            UseGrouping::ALWAYS,  // trueValue
+            UseGrouping::OFF,     // falseValue
+            UseGrouping::AUTO);   // fallbackValue
+    MAYBE_RETURN(maybe_use_grouping, MaybeHandle<JSNumberFormat>());
+    UseGrouping use_grouping = maybe_use_grouping.FromJust();
+    if (use_grouping != UseGrouping::AUTO) {
+      settings = settings.grouping(ToUNumberGroupingStrategy(use_grouping));
+    }
   }
 
   // 32. Let signDisplay be ? GetOption(options, "signDisplay", "string", «
@@ -1206,8 +1359,26 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   // under that values for optimization.
   if (sign_display != SignDisplay::AUTO ||
       currency_sign != CurrencySign::STANDARD) {
-    icu_number_formatter = icu_number_formatter.sign(
-        ToUNumberSignDisplay(sign_display, currency_sign));
+    settings = settings.sign(ToUNumberSignDisplay(sign_display, currency_sign));
+  }
+
+  if (FLAG_harmony_intl_number_format_v3) {
+    // X. Let roundingMode be ? GetOption(options, "roundingMode", "string", «
+    // "halfUp", "halfEven", "halfDown",  "ceiling", "floor", "up", "down" »,
+    // "halfUp").
+    Maybe<RoundingMode> maybe_rounding_mode =
+        Intl::GetStringOption<RoundingMode>(
+            isolate, options, "roundingMode", service,
+            {"halfUp", "halfEven", "halfDown", "ceiling", "floor", "up",
+             "down"},
+            {RoundingMode::HALF_UP, RoundingMode::HALF_EVEN,
+             RoundingMode::HALF_DOWN, RoundingMode::CEILING,
+             RoundingMode::FLOOR, RoundingMode::UP, RoundingMode::DOWN},
+            RoundingMode::HALF_UP);
+    MAYBE_RETURN(maybe_rounding_mode, MaybeHandle<JSNumberFormat>());
+    RoundingMode rounding_mode = maybe_rounding_mode.FromJust();
+    settings =
+        settings.roundingMode(ToUNumberFormatRoundingMode(rounding_mode));
   }
 
   // 25. Let dataLocaleData be localeData.[[<dataLocale>]].
@@ -1224,11 +1395,26 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   // 30. Set numberFormat.[[NegativePattern]] to
   // stylePatterns.[[negativePattern]].
   //
+  icu::number::LocalizedNumberFormatter icu_number_formatter =
+      settings.locale(icu_locale);
+
+  icu::number::LocalizedNumberRangeFormatter icu_number_range_formatter =
+      icu::number::UnlocalizedNumberRangeFormatter()
+          .numberFormatterBoth(settings)
+          .locale(icu_locale);
+
   Handle<Managed<icu::number::LocalizedNumberFormatter>>
       managed_number_formatter =
           Managed<icu::number::LocalizedNumberFormatter>::FromRawPtr(
               isolate, 0,
               new icu::number::LocalizedNumberFormatter(icu_number_formatter));
+
+  Handle<Managed<icu::number::LocalizedNumberRangeFormatter>>
+      managed_number_range_formatter =
+          Managed<icu::number::LocalizedNumberRangeFormatter>::FromRawPtr(
+              isolate, 0,
+              new icu::number::LocalizedNumberRangeFormatter(
+                  icu_number_range_formatter));
 
   // Now all properties are ready, so we can allocate the result object.
   Handle<JSNumberFormat> number_format = Handle<JSNumberFormat>::cast(
@@ -1237,6 +1423,8 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   number_format->set_locale(*locale_str);
 
   number_format->set_icu_number_formatter(*managed_number_formatter);
+  number_format->set_icu_number_range_formatter(
+      *managed_number_range_formatter);
   number_format->set_bound_format(*factory->undefined_value());
 
   // 31. Return numberFormat.
@@ -1244,6 +1432,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
 }
 
 namespace {
+
 Maybe<bool> IcuFormatNumber(
     Isolate* isolate,
     const icu::number::LocalizedNumberFormatter& number_format,
@@ -1271,6 +1460,28 @@ Maybe<bool> IcuFormatNumber(
         isolate, NewTypeError(MessageTemplate::kIcuError), Nothing<bool>());
   }
   return Just(true);
+}
+
+Maybe<icu::Formattable> ToFormattable(Isolate* isolate, Handle<Object> obj) {
+  if (obj->IsBigInt()) {
+    Handle<BigInt> big_int = Handle<BigInt>::cast(obj);
+    Handle<String> big_int_string;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, big_int_string,
+                                     BigInt::ToString(isolate, big_int),
+                                     Nothing<icu::Formattable>());
+    UErrorCode status = U_ZERO_ERROR;
+    icu::Formattable result(
+        {big_int_string->ToCString().get(), big_int_string->length()}, status);
+    if (U_FAILURE(status)) {
+      THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                   NewTypeError(MessageTemplate::kIcuError),
+                                   Nothing<icu::Formattable>());
+    }
+    return Just(result);
+  }
+  // FormatRange(|ToParts) does not allow NaN
+  DCHECK(!obj->IsNaN());
+  return Just(icu::Formattable(obj->Number()));
 }
 
 }  // namespace
@@ -1403,17 +1614,15 @@ std::vector<NumberFormatSpan> FlattenRegionsToParts(
 }
 
 namespace {
-Maybe<int> ConstructParts(Isolate* isolate,
-                          icu::number::FormattedNumber* formatted,
+Maybe<int> ConstructParts(Isolate* isolate, icu::FormattedValue* formatted,
                           Handle<JSArray> result, int start_index,
-                          Handle<Object> numeric_obj, bool style_is_unit) {
+                          bool style_is_unit, bool is_nan) {
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString formatted_text = formatted->toString(status);
   if (U_FAILURE(status)) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate, NewTypeError(MessageTemplate::kIcuError), Nothing<int>());
   }
-  DCHECK(numeric_obj->IsNumeric());
   int32_t length = formatted_text.length();
   int index = start_index;
   if (length == 0) return Just(index);
@@ -1446,7 +1655,7 @@ Maybe<int> ConstructParts(Isolate* isolate,
         field_type_string = isolate->factory()->unit_string();
       } else {
         field_type_string =
-            Intl::NumberFieldToType(isolate, numeric_obj, part.field_id);
+            Intl::NumberFieldToType(isolate, part, formatted_text, is_nan);
       }
     }
     Handle<String> substring;
@@ -1476,15 +1685,87 @@ MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
   Maybe<bool> maybe_format =
       IcuFormatNumber(isolate, *fmt, numeric_obj, &formatted);
   MAYBE_RETURN(maybe_format, Handle<JSArray>());
-  UErrorCode status = U_ZERO_ERROR;
 
+  UErrorCode status = U_ZERO_ERROR;
   bool style_is_unit =
       Style::UNIT == StyleFromSkeleton(fmt->toSkeleton(status));
   CHECK(U_SUCCESS(status));
 
   Handle<JSArray> result = factory->NewJSArray(0);
   Maybe<int> maybe_format_to_parts = ConstructParts(
-      isolate, &formatted, result, 0, numeric_obj, style_is_unit);
+      isolate, &formatted, result, 0, style_is_unit, numeric_obj->IsNaN());
+  MAYBE_RETURN(maybe_format_to_parts, Handle<JSArray>());
+
+  return result;
+}
+
+MaybeHandle<String> JSNumberFormat::FormatNumericRange(
+    Isolate* isolate, Handle<JSNumberFormat> number_format,
+    Handle<Object> x_obj, Handle<Object> y_obj) {
+  CHECK(x_obj->IsNumeric());
+  CHECK(y_obj->IsNumeric());
+  icu::number::LocalizedNumberRangeFormatter* nrfmt =
+      number_format->icu_number_range_formatter().raw();
+  CHECK_NOT_NULL(nrfmt);
+
+  Maybe<icu::Formattable> maybe_x = ToFormattable(isolate, x_obj);
+  MAYBE_RETURN(maybe_x, MaybeHandle<String>());
+  icu::Formattable x = maybe_x.FromJust();
+
+  Maybe<icu::Formattable> maybe_y = ToFormattable(isolate, y_obj);
+  MAYBE_RETURN(maybe_y, MaybeHandle<String>());
+  icu::Formattable y = maybe_y.FromJust();
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::number::FormattedNumberRange formatted =
+      nrfmt->formatFormattableRange(x, y, status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                 NewTypeError(MessageTemplate::kIcuError),
+                                 MaybeHandle<String>());
+  }
+  icu::UnicodeString result = formatted.toString(status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), String);
+  }
+  return Intl::ToString(isolate, result);
+}
+
+MaybeHandle<JSArray> JSNumberFormat::FormatNumericRangeToParts(
+    Isolate* isolate, Handle<JSNumberFormat> number_format,
+    Handle<Object> x_obj, Handle<Object> y_obj) {
+  CHECK(x_obj->IsNumeric());
+  CHECK(y_obj->IsNumeric());
+  icu::number::LocalizedNumberRangeFormatter* nrfmt =
+      number_format->icu_number_range_formatter().raw();
+  CHECK_NOT_NULL(nrfmt);
+
+  Maybe<icu::Formattable> maybe_x = ToFormattable(isolate, x_obj);
+  MAYBE_RETURN(maybe_x, MaybeHandle<JSArray>());
+  icu::Formattable x = maybe_x.FromJust();
+
+  Maybe<icu::Formattable> maybe_y = ToFormattable(isolate, y_obj);
+  MAYBE_RETURN(maybe_y, MaybeHandle<JSArray>());
+  icu::Formattable y = maybe_y.FromJust();
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::number::FormattedNumberRange formatted =
+      nrfmt->formatFormattableRange(x, y, status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                 NewTypeError(MessageTemplate::kIcuError),
+                                 MaybeHandle<JSArray>());
+  }
+
+  icu::number::LocalizedNumberFormatter* nfmt =
+      number_format->icu_number_formatter().raw();
+  bool is_unit = Style::UNIT == StyleFromSkeleton(nfmt->toSkeleton(status));
+  CHECK(U_SUCCESS(status));
+
+  Factory* factory = isolate->factory();
+  Handle<JSArray> result = factory->NewJSArray(0);
+  Maybe<int> maybe_format_to_parts =
+      ConstructParts(isolate, &formatted, result, 0, is_unit, false);
   MAYBE_RETURN(maybe_format_to_parts, Handle<JSArray>());
 
   return result;
