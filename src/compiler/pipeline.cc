@@ -1046,7 +1046,8 @@ class PipelineCompilationJob final : public OptimizedCompilationJob {
   PipelineCompilationJob(Isolate* isolate,
                          Handle<SharedFunctionInfo> shared_info,
                          Handle<JSFunction> function, BailoutId osr_offset,
-                         JavaScriptFrame* osr_frame, CodeKind code_kind);
+                         JavaScriptFrame* osr_frame, CodeKind code_kind,
+                         ConcurrencyMode mode);
   ~PipelineCompilationJob() final;
 
  protected:
@@ -1074,7 +1075,7 @@ class PipelineCompilationJob final : public OptimizedCompilationJob {
 PipelineCompilationJob::PipelineCompilationJob(
     Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
     Handle<JSFunction> function, BailoutId osr_offset,
-    JavaScriptFrame* osr_frame, CodeKind code_kind)
+    JavaScriptFrame* osr_frame, CodeKind code_kind, ConcurrencyMode mode)
     // Note that the OptimizedCompilationInfo is not initialized at the time
     // we pass it to the CompilationJob constructor, but it is not
     // dereferenced there.
@@ -1089,7 +1090,8 @@ PipelineCompilationJob::PipelineCompilationJob(
           compilation_info(), function->GetIsolate(), &zone_stats_)),
       data_(&zone_stats_, function->GetIsolate(), compilation_info(),
             pipeline_statistics_.get(),
-            FLAG_concurrent_inlining && osr_offset.IsNone()),
+            FLAG_concurrent_inlining && osr_offset.IsNone() &&
+                mode == ConcurrencyMode::kConcurrent),
       pipeline_(&data_),
       linkage_(nullptr) {
   compilation_info_.SetOptimizingForOsr(osr_offset, osr_frame);
@@ -3103,11 +3105,12 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
 // static
 std::unique_ptr<OptimizedCompilationJob> Pipeline::NewCompilationJob(
     Isolate* isolate, Handle<JSFunction> function, CodeKind code_kind,
-    bool has_script, BailoutId osr_offset, JavaScriptFrame* osr_frame) {
+    bool has_script, BailoutId osr_offset, JavaScriptFrame* osr_frame,
+    ConcurrencyMode mode) {
   Handle<SharedFunctionInfo> shared =
       handle(function->shared(), function->GetIsolate());
   return std::make_unique<PipelineCompilationJob>(
-      isolate, shared, function, osr_offset, osr_frame, code_kind);
+      isolate, shared, function, osr_offset, osr_frame, code_kind, mode);
 }
 
 // static

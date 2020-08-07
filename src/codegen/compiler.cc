@@ -1086,7 +1086,8 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   DCHECK_IMPLIES(!has_script, shared->HasBytecodeArray());
   std::unique_ptr<OptimizedCompilationJob> job(
       compiler::Pipeline::NewCompilationJob(isolate, function, code_kind,
-                                            has_script, osr_offset, osr_frame));
+                                            has_script, osr_offset, osr_frame,
+                                            mode));
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
 
   // Prepare the job and launch cocncurrent compilation, or compile now.
