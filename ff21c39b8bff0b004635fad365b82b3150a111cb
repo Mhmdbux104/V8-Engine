@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96ee2150_86defb6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-07T12:07:42Z",
+      "side": 1,
+      "message": "PTAL. I will land this a bit later today. I will revert this on Monday and we can start landing improvements to dynamic map checks from Tuesday. We only have loop unrolling in review for now, so hopefully should be OK.",
+      "revId": "ff21c39b8bff0b004635fad365b82b3150a111cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
