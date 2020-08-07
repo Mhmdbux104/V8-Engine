@@ -32,6 +32,8 @@ namespace internal {
 // properly associated with their descriptor.
 
 #define BUILTIN_LIST_BASE(CPP, TFJ, TFC, TFS, TFH, ASM)                        \
+  TFS(DynamicMapChecks, kFeedback, kMap, kHandler)                             \
+                                                                               \
   /* GC write barrirer */                                                      \
   TFC(RecordWrite, RecordWrite)                                                \
   TFC(EphemeronKeyBarrier, EphemeronKeyBarrier)                                \
