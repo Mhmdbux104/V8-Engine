@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18efa5f2_5c4b7272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-08-08T10:30:35Z",
+      "side": 1,
+      "message": "Hi Tobias, it looks like we should probably convert the makefile to a BUILD.gn file, then see about landing - WDYT?",
+      "revId": "e8a44b1af7ccf759439d476d50c411448414d7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
