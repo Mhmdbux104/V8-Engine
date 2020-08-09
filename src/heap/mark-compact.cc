@@ -455,7 +455,7 @@ void MarkCompactCollector::TearDown() {
   AbortCompaction();
   AbortWeakObjects();
   if (heap()->incremental_marking()->IsMarking()) {
-    marking_worklists_holder()->Clear();
+    global_marking_worklists()->Clear();
   }
 }
 
@@ -520,9 +520,9 @@ void MarkCompactCollector::StartMarking() {
       contexts.push_back(context->ptr());
     }
   }
-  marking_worklists_holder()->CreateContextWorklists(contexts);
-  marking_worklists_ = std::make_unique<MarkingWorklists>(
-      kMainThreadTask, marking_worklists_holder());
+  global_marking_worklists()->CreateContextWorklists(contexts);
+  marking_worklists_ =
+      std::make_unique<MarkingWorklists::Local>(global_marking_worklists());
   marking_visitor_ = std::make_unique<MarkingVisitor>(
       marking_state(), marking_worklists(), weak_objects(), heap_, epoch(),
       Heap::GetBytecodeFlushMode(),
@@ -940,7 +940,7 @@ void MarkCompactCollector::Finish() {
 
   marking_visitor_.reset();
   marking_worklists_.reset();
-  marking_worklists_holder_.ReleaseContextWorklists();
+  global_marking_worklists_.ReleaseContextWorklists();
   native_context_stats_.Clear();
 
   CHECK(weak_objects_.current_ephemerons.IsEmpty());
