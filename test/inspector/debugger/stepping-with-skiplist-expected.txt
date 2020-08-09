@@ -1,0 +1,49 @@
+Tests that stepOver and stepInto correctly handle skipLists.
+Test: No skip list
+Testing step over with skipList: []
+test: 2:4
+test: 3:12
+test: 4:14
+test: 5:4
+test: 6:8
+test: 8:12
+test: 9:4
+test: 10:15
+Test: Skip lines
+Testing step over with skipList: [{"scriptId":"3","start":{"lineNumber":5,"columnNumber":0},"end":{"lineNumber":7,"columnNumber":5}},{"scriptId":"3","start":{"lineNumber":9,"columnNumber":0},"end":{"lineNumber":9,"columnNumber":19}}]
+test: 2:4
+test: 3:12
+test: 4:14
+test: 8:12
+test: 10:15
+Test: Start location is inclusive
+Testing step over with skipList: [{"scriptId":"3","start":{"lineNumber":3,"columnNumber":12},"end":{"lineNumber":3,"columnNumber":13}}]
+test: 2:4
+test: 4:14
+test: 5:4
+test: 6:8
+test: 8:12
+test: 9:4
+test: 10:15
+Test: End location is exclusive
+Testing step over with skipList: [{"scriptId":"3","start":{"lineNumber":3,"columnNumber":13},"end":{"lineNumber":4,"columnNumber":14}}]
+test: 2:4
+test: 3:12
+test: 4:14
+test: 5:4
+test: 6:8
+test: 8:12
+test: 9:4
+test: 10:15
+Test: start position has invalid line number
+Testing step over with skipList: [{"scriptId":"3","start":{"lineNumber":-1,"columnNumber":0},"end":{"lineNumber":10,"columnNumber":0}}]
+test: 2:4
+Position missing 'line' or 'line' < 0.
+Test: end position smaller than start position
+Testing step over with skipList: [{"scriptId":"3","start":{"lineNumber":3,"columnNumber":0},"end":{"lineNumber":2,"columnNumber":0}}]
+test: 2:4
+Input positions array is not sorted or contains duplicate values.
+Test: skip list is not sorted
+Testing step over with skipList: [{"scriptId":"3","start":{"lineNumber":3,"columnNumber":0},"end":{"lineNumber":5,"columnNumber":0}},{"scriptId":"3","start":{"lineNumber":0,"columnNumber":0},"end":{"lineNumber":1,"columnNumber":0}}]
+test: 2:4
+Input positions array is not sorted or contains duplicate values.
