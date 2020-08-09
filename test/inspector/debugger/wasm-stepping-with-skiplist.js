@@ -63,67 +63,88 @@ async function runTest() {
 
 async function checkValidSkipLists(scriptId) {
   InspectorTest.log('Test with valid skip lists');
-  Protocol.Runtime.evaluate({expression: 'instance.exports.main(5)'});
+  Protocol.Runtime.evaluate({expression: 'instance.exports.main(8)'});
   const {params: {callFrames}} = await Protocol.Debugger.oncePaused();
   await session.logSourceLocation(callFrames[0].location);
 
-  InspectorTest.log('Test: No skip list');
+  InspectorTest.log('Test: Stepping over without skip list');
   let skipList = [];
-  await stepThroughOneLoopIteration(skipList);
+  await stepThroughOneLoopIteration(skipList, 'stepOver');
 
-  InspectorTest.log('Test: Skip lines');
+  InspectorTest.log('Test: Stepping over with skip list');
   skipList = [
     createLocationRange(scriptId, 0, 49, 0, 53),
     createLocationRange(scriptId, 0, 56, 0, 61)
   ];
-  await stepThroughOneLoopIteration(skipList);
+  await stepThroughOneLoopIteration(skipList, 'stepOver');
 
-  InspectorTest.log('Test: Start location is inclusive');
+  InspectorTest.log('Test: Stepping over start location is inclusive');
   skipList = [
     createLocationRange(scriptId, 0, 48, 0, 51),
   ];
-  await stepThroughOneLoopIteration(skipList);
+  await stepThroughOneLoopIteration(skipList, 'stepOver');
 
-  InspectorTest.log('Test: End location is exclusive');
+  InspectorTest.log('Test: Stepping over end location is exclusive');
   skipList = [
     createLocationRange(scriptId, 0, 51, 0, 54),
   ];
-  await stepThroughOneLoopIteration(skipList);
+  await stepThroughOneLoopIteration(skipList, 'stepOver');
+
+  InspectorTest.log('Test: Stepping into without skip list');
+  skipList = [];
+  await stepThroughOneLoopIteration(skipList, 'stepInto');
+
+  InspectorTest.log('Test: Stepping into start location is inclusive');
+  skipList = [
+    createLocationRange(scriptId, 0, 39, 0, 40),
+  ];
+  await stepThroughOneLoopIteration(skipList, 'stepInto');
+
+  InspectorTest.log('Test: Stepping into end location is inclusive');
+  skipList = [
+    createLocationRange(scriptId, 0, 38, 0, 41),
+  ];
+  await stepThroughOneLoopIteration(skipList, 'stepInto');
+
   await Protocol.Debugger.resume();
 }
 
 async function checkInvalidSkipLists(scriptId) {
   InspectorTest.log('Test with invalid skip lists');
-  Protocol.Runtime.evaluate({expression: 'instance.exports.main(5)'});
+  Protocol.Runtime.evaluate({expression: 'instance.exports.main(8)'});
   const {params: {callFrames}} = await Protocol.Debugger.oncePaused();
   await session.logSourceLocation(callFrames[0].location);
 
-  InspectorTest.log('Test: start position has invalid column number');
-  let skipList = [
-    createLocationRange(scriptId, 0, -1, 0, 61),
-  ];
-  await stepThroughOneLoopIteration(skipList);
+  const actions = ['stepOver', 'stepInto'];
+  for (var i in actions) {
+    const action = actions[i];
+    InspectorTest.log('Test: start position has invalid column number');
+    let skipList = [
+      createLocationRange(scriptId, 0, -1, 0, 61),
+    ];
+    await stepThroughOneLoopIteration(skipList, action);
 
-  InspectorTest.log('Test: start position has invalid line number');
-  skipList = [
-    createLocationRange(scriptId, 0, 70, 0, 61),
-  ];
-  await stepThroughOneLoopIteration(skipList);
+    InspectorTest.log('Test: start position has invalid line number');
+    skipList = [
+      createLocationRange(scriptId, 0, 70, 0, 61),
+    ];
+    await stepThroughOneLoopIteration(skipList, action);
 
-  InspectorTest.log('Test: end position smaller than start position');
-  skipList = [
-    createLocationRange(scriptId, 0, 50, 0, 61),
-    createLocationRange(scriptId, 0, 10, 0, 20)
-  ];
-  await stepThroughOneLoopIteration(skipList);
+    InspectorTest.log('Test: end position smaller than start position');
+    skipList = [
+      createLocationRange(scriptId, 0, 50, 0, 61),
+      createLocationRange(scriptId, 0, 10, 0, 20)
+    ];
+    await stepThroughOneLoopIteration(skipList, action);
+  }
 }
 
-async function stepThroughOneLoopIteration(skipList) {
+async function stepThroughOneLoopIteration(skipList, stepAction) {
   InspectorTest.log(
-      `Testing step over with skipList: ${JSON.stringify(skipList)}`);
+      `Testing ${stepAction} with skipList: ${JSON.stringify(skipList)}`);
   let topFrameLocation = -1;
   while (topFrameLocation.columnNumber != loop_start_offset) {
-    const stepOverMsg = await Protocol.Debugger.stepOver({skipList});
+    const stepOverMsg = await Protocol.Debugger[stepAction]({skipList});
     if (stepOverMsg.error) {
       InspectorTest.log(stepOverMsg.error.message);
       return;
