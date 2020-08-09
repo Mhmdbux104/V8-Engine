@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51a55de1_238cf7ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-08-09T21:21:01Z",
+      "side": 1,
+      "message": "Not near ready to land yet but I have some questions:\n\n- Why is linking split into \"prepare\" and \"finish\" stages? What should I be looking out for while refactoring linking?\n\n- What\u0027s up with the error about \"FIRST_MODULE_TYPE\" when switching on `instance_type()`? I assume this has something to do with the new Module -\u003e CyclicModule -\u003e SourceTextModule hierarchy?",
+      "revId": "ff7ae93c95bf304e038b3448dc60c948bf2abdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
