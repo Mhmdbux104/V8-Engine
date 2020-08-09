@@ -110,6 +110,30 @@
     },
     {
       "key": {
+        "uuid": "f19582e4_6cca1a3f",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Wanted to keep this consistent with ForFixedArraySlot(). Changed.",
+      "parentUuid": "0b9e5267_476a688b",
+      "range": {
+        "startLine": 874,
+        "startChar": 49,
+        "endLine": 874,
+        "endChar": 61
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01ed14cb_3eb880fc",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -145,6 +169,24 @@
     },
     {
       "key": {
+        "uuid": "de386979_cf8bf967",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "MakeWeakForComparison is making the incoming map weak, stores it and then each time compares this weak incoming map against the weak maps in the feedback.\n\nBuildIsWeakReferenceTo was making each (weak) map in the feedback strong and comparing it to the incoming (strong) map.\n\nMakeWeakForComparison is doing less work than BuildIsWeakReferenceTo.\n\nMakeWeakForComparison has the \"ForComparison\" suffix because for pointer compression version I plan on masking and returning only the last 32 bits. I don\u0027t want this to be used for anything other than comparisons or storing into field, otherwise we could leak this value all over and run into problems.",
+      "parentUuid": "54b97c98_00ef56e2",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cb12961_2f9818d7",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -159,6 +201,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb09ef6_42802b44",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "They grow so I have to check the length.",
+      "parentUuid": "0cb12961_2f9818d7",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -179,6 +239,24 @@
     },
     {
       "key": {
+        "uuid": "e5e864e1_9fcacd68",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae7fb24_092444cc",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95519b1a_d6db5938",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -193,6 +271,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52ced698_0340429b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "I don\u0027t see why they have to be in sync; having separate flags would allow us to try different values and see what works.",
+      "parentUuid": "95519b1a_d6db5938",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +327,24 @@
     },
     {
       "key": {
+        "uuid": "50154496_5fc59a20",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ccb7a22_a4e86ff5",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8889890f_a9320f55",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -245,6 +359,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32328c3f_8ab3a6eb",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8889890f_a9320f55",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -265,6 +397,24 @@
     },
     {
       "key": {
+        "uuid": "e8b93430_3fd26ac1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "That calls the destructor of GraphAssemblerLabel\u003c\u003e causing DCHECKs failures in the destructor. Is there a better way to do this?",
+      "parentUuid": "014676cd_85dc95ae",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e8a1602_2c065b68",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -276,6 +426,24 @@
       "writtenOn": "2020-08-06T13:02:33Z",
       "side": 1,
       "message": "Feels like there should be a helper method for this wherever the format is defined.",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d4c505c_10af1c05",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "I kinda agree but the format isn\u0027t defined anywhere. It\u0027s all ad-hoc:\n- https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/feedback-vector.cc;l\u003d1039;drc\u003db0973bfe0a561f5d40790c35131e287b4b7143ec\n- https://source.chromium.org/chromium/chromium/src/+/master:v8/src/ic/accessor-assembler.cc;l\u003d125;drc\u003db0973bfe0a561f5d40790c35131e287b4b7143ec\n\nNot entirely sure where to add this helper, happy to hear suggestions.",
+      "parentUuid": "8e8a1602_2c065b68",
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -305,6 +473,30 @@
     },
     {
       "key": {
+        "uuid": "8b3a648b_0e4afea9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b66ee5e2_6524bc54",
+      "range": {
+        "startLine": 1914,
+        "startChar": 14,
+        "endLine": 1914,
+        "endChar": 46
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ceceda1_661fc2d0",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -319,6 +511,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce609eb_8cc15a9e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "7ceceda1_661fc2d0",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -362,6 +572,48 @@
     },
     {
       "key": {
+        "uuid": "d7432740_00c07f9d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7bda03_eef67dae",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fd3c9b6_2a6b5fed",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5764bb6c_6c17a98b",
+      "range": {
+        "startLine": 1922,
+        "startChar": 15,
+        "endLine": 1922,
+        "endChar": 50
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8674b77e_7434c233",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -379,6 +631,24 @@
     },
     {
       "key": {
+        "uuid": "17fa9135_3d361ee4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8674b77e_7434c233",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbdca8ed_3905f710",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -393,6 +663,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c75be000_35abc6df",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbdca8ed_3905f710",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -430,6 +718,24 @@
     },
     {
       "key": {
+        "uuid": "7244a774_3b654603",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116b8779_5ad5162a",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edd19dac_58198f83",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -444,6 +750,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c3a125_869a3afc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6439,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Yes, but this is doing something totally different. It\u0027s not straightforward to add pointer compression version, I need to change the CSA version of this and add a test as well.",
+      "parentUuid": "edd19dac_58198f83",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -470,6 +794,30 @@
     },
     {
       "key": {
+        "uuid": "c220cae4_34a781cd",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbbf39eb_e0e7c9ec",
+      "range": {
+        "startLine": 724,
+        "startChar": 33,
+        "endLine": 724,
+        "endChar": 38
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3849a16_fb242425",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 3
@@ -484,6 +832,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f850e6cd_e15aa736",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Nope, it\u0027s not possible to do so here. I ran into issues with merging control nodes here.",
+      "parentUuid": "d3849a16_fb242425",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -534,6 +900,30 @@
     },
     {
       "key": {
+        "uuid": "bd3df604_84a43f55",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "I commented at the wrong place -- I was wondering if it would be possible to create a Label and store in a vector without having to heap allocate it.",
+      "parentUuid": "fccf8c23_c99a8e13",
+      "range": {
+        "startLine": 732,
+        "startChar": 9,
+        "endLine": 732,
+        "endChar": 33
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3134bae_f7c853e6",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 3
@@ -554,6 +944,30 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28125721_ca14d88b",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T22:08:01Z",
+      "side": 1,
+      "message": "Merged how? This calls the other one.",
+      "parentUuid": "e3134bae_f7c853e6",
+      "range": {
+        "startLine": 737,
+        "startChar": 35,
+        "endLine": 737,
+        "endChar": 36
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
