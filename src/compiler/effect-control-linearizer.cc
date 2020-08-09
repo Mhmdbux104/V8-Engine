@@ -265,7 +265,7 @@ class EffectControlLinearizer {
   Node* ObjectIsSmi(Node* value);
   Node* LoadFromSeqString(Node* receiver, Node* position, Node* is_one_byte);
   Node* TruncateWordToInt32(Node* value);
-  Node* BuildIsWeakReferenceTo(Node* maybe_object, Node* value);
+  Node* MakeWeakForComparison(Node* heap_object);
   Node* BuildIsStrongReference(Node* value);
   Node* SmiMaxValueConstant();
   Node* SmiShiftBitsConstant();
@@ -281,7 +281,6 @@ class EffectControlLinearizer {
 
   // Helper functions used in LowerDynamicCheckMaps
   void CheckPolymorphic(Node* feedback, Node* value_map, Node* handler,
-                        GraphAssemblerLabel<0>* migrate,
                         GraphAssemblerLabel<0>* done, Node* frame_state);
   void CheckMonomorphic(Node* feedback, Node* value_map, Node* handler,
                         GraphAssemblerLabel<0>* done,
@@ -1878,8 +1877,8 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
 }
 
 void EffectControlLinearizer::CheckPolymorphic(Node* feedback_slot,
-                                               Node* value_map, Node* handler,
-                                               GraphAssemblerLabel<0>* migrate,
+                                               Node* weak_value_map,
+                                               Node* handler,
                                                GraphAssemblerLabel<0>* done,
                                                Node* frame_state) {
   Node* feedback_slot_map =
@@ -1892,48 +1891,95 @@ void EffectControlLinearizer::CheckPolymorphic(Node* feedback_slot,
 
   Node* length = ChangeSmiToInt32(
       __ LoadField(AccessBuilder::ForWeakFixedArrayLength(), feedback_slot));
-  auto loop = __ MakeLoopLabel(MachineRepresentation::kWord32);
-  __ Goto(&loop, __ Int32Constant(0));
-  __ Bind(&loop);
-  {
-    Node* index = loop.PhiAt(0);
-    Node* check = __ Int32LessThan(index, length);
-    if (migrate != nullptr) {
-      __ GotoIfNot(check, migrate);
-    } else {
-      __ DeoptimizeIfNot(DeoptimizeKind::kBailout,
-                         DeoptimizeReason::kMissingMap, FeedbackSource(), check,
-                         frame_state, IsSafetyCheck::kCriticalSafetyCheck);
-    }
 
-    Node* maybe_map = __ LoadElement(AccessBuilder::ForWeakFixedArrayElement(),
-                                     feedback_slot, index);
-    auto continue_loop = __ MakeLabel();
+  auto do_handler_check = __ MakeLabel(MachineRepresentation::kWord32);
 
-    __ GotoIfNot(BuildIsWeakReferenceTo(maybe_map, value_map), &continue_loop);
-    constexpr int kHandlerOffsetInEntry = 1;
-    Node* maybe_handler = __ LoadElement(
-        AccessBuilder::ForWeakFixedArrayElement(), feedback_slot,
-        __ Int32Add(index, __ Int32Constant(kHandlerOffsetInEntry)));
-    Node* handler_check = __ TaggedEqual(maybe_handler, handler);
-    __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
-                       handler_check, frame_state,
-                       IsSafetyCheck::kCriticalSafetyCheck);
+  // TODO(gsathya): What's the best way to assert that we don't use
+  // this operator for any other feedback slot kind?
+  int kEntrySize =
+      FeedbackMetadata::GetSlotSize(FeedbackSlotKind::kLoadProperty);
 
-    __ Goto(done);
+  ZoneVector<GraphAssemblerLabel<0>*> labels(FLAG_max_minimorphic_map_checks,
+                                             temp_zone());
+  DCHECK_GT(FLAG_max_minimorphic_map_checks, 0);
 
-    __ Bind(&continue_loop);
-    constexpr int kEntrySize = 2;
-    index = __ Int32Add(index, __ Int32Constant(kEntrySize));
-    __ Goto(&loop, index);
+  // This loop generates a switch based on the length of the array:
+  //
+  // if length == 4: goto labels[3]
+  // if length == 3: goto labels[2]
+  // if length == 2: goto labels[1]
+  // if length == 1: goto labels[0]
+  for (int i = FLAG_max_minimorphic_map_checks - 1; i >= 0; i--) {
+    // Technically, this Label doesn't require a variable, but later
+    // we have a branch to either this Label or the Label that does
+    // the handler check. And the handler check Label requires a
+    // variable to be passed to it.
+    //
+    // At present, a Branch can accept Labels of the same type only,
+    // meaning, we must create a Label with an unused variable here.
+    GraphAssemblerLabel<0>* label = __ MakeLabel(temp_zone());
+    __ GotoIf(__ Word32Equal(length, __ Int32Constant((i + 1) * kEntrySize)),
+              label);
+    labels[i] = label;
   }
+
+  // We should never have an polymorphic feedback array of size 0.
+  __ Unreachable();
+  __ Goto(done);
+
+  // This loop generates code like this to do the dynamic map check:
+  //
+  // labels[3]:
+  //   maybe_map = load(feedback_slot, i)
+  //   if weak_value_map == maybe_map goto handler_check
+  //   goto labels[2]
+  // labels[2]:
+  //   maybe_map = load(feedback_slot, i - 1)
+  //   if weak_value_map == maybe_map goto handler_check
+  //   goto labels[1]
+  // labels[1]:
+  //   maybe_map = load(feedback_slot, i - 2)
+  //   if weak_value_map == maybe_map goto handler_check
+  //   goto labels[0]
+  // labels[0]:
+  //   maybe_map = load(feedback_slot, i - 3)
+  //   if weak_value_map == maybe_map goto handler_check
+  //   deoptimize
+  for (int i = FLAG_max_minimorphic_map_checks - 1; i >= 0; i--) {
+    __ Bind(labels[i]);
+    Node* maybe_map = __ LoadField(
+        AccessBuilder::ForWeakFixedArraySlot(i * kEntrySize), feedback_slot);
+    Node* map_check = __ TaggedEqual(maybe_map, weak_value_map);
+
+    static constexpr int kHandlerOffsetInEntry = 1;
+    int handler_index = (i * kEntrySize) + kHandlerOffsetInEntry;
+
+    __ GotoIf(map_check, &do_handler_check, __ Int32Constant(handler_index));
+    if (i > 0) {
+      __ Goto(labels[i - 1]);
+    } else {
+      __ Deoptimize(DeoptimizeKind::kBailout, DeoptimizeReason::kMissingMap,
+                    FeedbackSource(), FrameState(frame_state));
+      __ Unreachable();
+      __ Goto(done);
+    }
+  }
+
+  __ Bind(&do_handler_check);
+  Node* handler_index = do_handler_check.PhiAt(0);
+  Node* maybe_handler = __ LoadElement(
+      AccessBuilder::ForWeakFixedArrayElement(), feedback_slot, handler_index);
+  __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
+                     __ TaggedEqual(maybe_handler, handler), frame_state,
+                     IsSafetyCheck::kCriticalSafetyCheck);
+  __ Goto(done);
 }
 
 void EffectControlLinearizer::CheckMonomorphic(
-    Node* feedback, Node* value_map, Node* handler,
+    Node* feedback, Node* weak_value_map, Node* handler,
     GraphAssemblerLabel<0>* done, GraphAssemblerLabel<0>* map_check_failed,
     Node* frame_state, int slot, Node* vector) {
-  Node* mono_check = BuildIsWeakReferenceTo(feedback, value_map);
+  Node* mono_check = __ TaggedEqual(feedback, weak_value_map);
   if (map_check_failed != nullptr) {
     __ GotoIfNot(mono_check, map_check_failed);
   } else {
@@ -1962,6 +2008,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
   Node* feedback_slot = __ LoadField(
       AccessBuilder::ForFeedbackVectorSlot(feedback.index()), vector);
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+  Node* weak_value_map = MakeWeakForComparison(value_map);
   Node* handler = p.handler()->IsSmi()
                       ? __ SmiConstant(Smi::ToInt(*p.handler()))
                       : __ HeapConstant(Handle<HeapObject>::cast(p.handler()));
@@ -1973,7 +2020,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
   // case the current state is polymorphic, and if we ever go back to
   // monomorphic start, we will deopt and reoptimize the code.
   if (p.state() == DynamicCheckMapsParameters::kMonomorphic) {
-    CheckMonomorphic(feedback_slot, value_map, handler, &done, &maybe_poly,
+    CheckMonomorphic(feedback_slot, weak_value_map, handler, &done, &maybe_poly,
                      frame_state, feedback.index(), vector);
   } else {
     DCHECK(p.state() == DynamicCheckMapsParameters::kPolymorphic);
@@ -1997,18 +2044,19 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
       // So it is not equired to migrate the instance for polymorphic case.
       // When we change dynamic map checks to check only four maps re-evaluate
       // if this is required.
-      CheckPolymorphic(feedback_slot, value_map, handler, nullptr, &done,
+      CheckPolymorphic(feedback_slot, weak_value_map, handler, &done,
                        frame_state);
 
       __ Bind(&migrate);
       {
         MigrateInstanceOrDeopt(value, value_map, frame_state, FeedbackSource(),
                                DeoptimizeReason::kMissingMap);
-        Node* new_value_map = __ LoadField(AccessBuilder::ForMap(), value);
+        Node* new_weak_value_map =
+            MakeWeakForComparison(__ LoadField(AccessBuilder::ForMap(), value));
 
         // Check if new map matches.
-        CheckMonomorphic(feedback_slot, new_value_map, handler, &done, nullptr,
-                         frame_state, feedback.index(), vector);
+        CheckMonomorphic(feedback_slot, new_weak_value_map, handler, &done,
+                         nullptr, frame_state, feedback.index(), vector);
       }
     } else {
       DeoptimizeReason reason = DeoptimizeReason::kMissingMap;
@@ -2019,7 +2067,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
       }
       __ DeoptimizeIfNot(kind, reason, FeedbackSource(), is_poly_or_megamorphic,
                          frame_state, IsSafetyCheck::kCriticalSafetyCheck);
-      CheckPolymorphic(feedback_slot, value_map, handler, nullptr, &done,
+      CheckPolymorphic(feedback_slot, weak_value_map, handler, &done,
                        frame_state);
     }
   }
@@ -6412,21 +6460,12 @@ Node* EffectControlLinearizer::BuildIsStrongReference(Node* value) {
       __ Int32Constant(kHeapObjectTag));
 }
 
-Node* EffectControlLinearizer::BuildIsWeakReferenceTo(Node* maybe_object,
-                                                      Node* value) {
-  if (COMPRESS_POINTERS_BOOL) {
-    return __ Word32Equal(
-        __ Word32And(
-            TruncateWordToInt32(__ BitcastMaybeObjectToWord(maybe_object)),
-            __ Uint32Constant(~static_cast<uint32_t>(kWeakHeapObjectMask))),
-        TruncateWordToInt32(__ BitcastTaggedToWord(value)));
-  } else {
-    return __ WordEqual(__ WordAnd(__ BitcastMaybeObjectToWord(maybe_object),
-                                   __ IntPtrConstant(~kWeakHeapObjectMask)),
-                        __ BitcastTaggedToWord(value));
-  }
+Node* EffectControlLinearizer::MakeWeakForComparison(Node* heap_object) {
+  // TODO(gsathya): Specialize this for pointer compression.
+  return __ BitcastWordToTagged(
+      __ WordOr(__ BitcastTaggedToWord(heap_object),
+                __ IntPtrConstant(kWeakHeapObjectTag)));
 }
-
 #undef __
 
 void LinearizeEffectControl(JSGraph* graph, Schedule* schedule, Zone* temp_zone,
