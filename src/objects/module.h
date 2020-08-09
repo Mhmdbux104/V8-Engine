@@ -47,10 +47,10 @@ class Module : public HeapObject {
   DECL_INT_ACCESSORS(status)
   enum Status {
     // Order matters!
-    kUninstantiated,
-    kPreInstantiating,
-    kInstantiating,
-    kInstantiated,
+    kUnlinked,
+    kPreLinking,
+    kLinking,
+    kLinked,
     kEvaluating,
     kEvaluated,
     kErrored
@@ -63,13 +63,13 @@ class Module : public HeapObject {
   Object GetException();
   DECL_ACCESSORS(exception, Object)
 
-  // Implementation of spec operation ModuleDeclarationInstantiation.
   // Returns false if an exception occurred during instantiation, true
   // otherwise. (In the case where the callback throws an exception, that
   // exception is propagated.)
-  static V8_WARN_UNUSED_RESULT bool Instantiate(
-      Isolate* isolate, Handle<Module> module, v8::Local<v8::Context> context,
-      v8::Module::ResolveCallback callback);
+  static V8_WARN_UNUSED_RESULT bool Link(Isolate* isolate,
+                                         Handle<Module> module,
+                                         v8::Local<v8::Context> context,
+                                         v8::Module::ResolveCallback callback);
 
   // Implementation of spec operation ModuleEvaluation.
   static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
@@ -104,16 +104,13 @@ class Module : public HeapObject {
       Handle<String> export_name, MessageLocation loc, bool must_resolve,
       ResolveSet* resolve_set);
 
-  static V8_WARN_UNUSED_RESULT bool PrepareInstantiate(
+  static V8_WARN_UNUSED_RESULT bool PrepareLink(
       Isolate* isolate, Handle<Module> module, v8::Local<v8::Context> context,
       v8::Module::ResolveCallback callback);
-  static V8_WARN_UNUSED_RESULT bool FinishInstantiate(
+  static V8_WARN_UNUSED_RESULT bool FinishLink(
       Isolate* isolate, Handle<Module> module,
       ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index,
       Zone* zone);
-
-  static V8_WARN_UNUSED_RESULT MaybeHandle<Object> InnerEvaluate(
-      Isolate* isolate, Handle<Module> module);
 
   // Set module's status back to kUninstantiated and reset other internal state.
   // This is used when instantiation fails.

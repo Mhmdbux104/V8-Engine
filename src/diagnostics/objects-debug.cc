@@ -1333,12 +1333,22 @@ void Module::ModuleVerify(Isolate* isolate) {
 
   CHECK(module_namespace().IsUndefined(isolate) ||
         module_namespace().IsJSModuleNamespace());
+
   if (module_namespace().IsJSModuleNamespace()) {
-    CHECK_LE(Module::kInstantiating, status());
+    CHECK_LE(Module::kLinking, status());
     CHECK_EQ(JSModuleNamespace::cast(module_namespace()).module(), *this);
   }
 
   CHECK_NE(hash(), 0);
+}
+
+void CyclicModule::CyclicModuleVerify(Isolate* isolate) {
+  TorqueGeneratedClassVerifiers::CyclicModuleVerify(*this, isolate);
+
+  if (status() >= kUnlinked && status() <= kLinked) {
+    CHECK(top_level_capability().IsUndefined() && !AsyncParentModuleCount() &&
+          !pending_async_dependencies() && !async_evaluating());
+  }
 }
 
 void SourceTextModule::SourceTextModuleVerify(Isolate* isolate) {
@@ -1349,12 +1359,10 @@ void SourceTextModule::SourceTextModuleVerify(Isolate* isolate) {
   } else if (status() == kEvaluating || status() == kEvaluated) {
     CHECK(code().IsJSGeneratorObject());
   } else {
-    CHECK((status() == kInstantiated && code().IsJSGeneratorObject()) ||
-          (status() == kInstantiating && code().IsJSFunction()) ||
-          (status() == kPreInstantiating && code().IsSharedFunctionInfo()) ||
-          (status() == kUninstantiated && code().IsSharedFunctionInfo()));
-    CHECK(top_level_capability().IsUndefined() && !AsyncParentModuleCount() &&
-          !pending_async_dependencies() && !async_evaluating());
+    CHECK((status() == kLinked && code().IsJSGeneratorObject()) ||
+          (status() == kLinking && code().IsJSFunction()) ||
+          (status() == kPreLinking && code().IsSharedFunctionInfo()) ||
+          (status() == kUnlinked && code().IsSharedFunctionInfo()));
   }
 
   CHECK_EQ(requested_modules().length(), info().module_requests().length());

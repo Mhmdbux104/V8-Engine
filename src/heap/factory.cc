@@ -2528,7 +2528,7 @@ Handle<SourceTextModule> Factory::NewSourceTextModule(
   module->set_module_namespace(roots.undefined_value());
   module->set_requested_modules(*requested_modules);
   module->set_script(Script::cast(code->script()));
-  module->set_status(Module::kUninstantiated);
+  module->set_status(Module::kUnlinked);
   module->set_exception(roots.the_hole_value());
   module->set_import_meta(roots.the_hole_value());
   module->set_dfs_index(-1);
@@ -2557,7 +2557,7 @@ Handle<SyntheticModule> Factory::NewSyntheticModule(
       isolate());
   module->set_hash(isolate()->GenerateIdentityHash(Smi::kMaxValue));
   module->set_module_namespace(roots.undefined_value());
-  module->set_status(Module::kUninstantiated);
+  module->set_status(Module::kUnlinked);
   module->set_exception(roots.the_hole_value());
   module->set_name(*module_name);
   module->set_export_names(*export_names);

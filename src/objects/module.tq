@@ -6,8 +6,11 @@
 extern class Module extends HeapObject {
   exports: ObjectHashTable;
   hash: Smi;
-  status: Smi;
   module_namespace: JSModuleNamespace|Undefined;
+  // |status| and |exception| are supposed to be fields of
+  // CyclicModule, but we hoist them here to reuse them with
+  // SyntheticModule.
+  status: Smi;
   exception: Object;
 }
 

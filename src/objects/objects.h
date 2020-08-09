@@ -179,7 +179,8 @@
 //           - PromiseRejectReactionJobTask
 //         - PromiseResolveThenableJobTask
 //       - Module
-//         - SourceTextModule
+//         - CyclicModule
+//           - SourceTextModule
 //         - SyntheticModule
 //       - SourceTextModuleInfoEntry
 //       - WasmValue

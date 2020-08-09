@@ -52,11 +52,11 @@ class SyntheticModule
       Handle<String> module_specifier, Handle<String> export_name,
       MessageLocation loc, bool must_resolve);
 
-  static V8_WARN_UNUSED_RESULT bool PrepareInstantiate(
+  static V8_WARN_UNUSED_RESULT bool PrepareLink(
       Isolate* isolate, Handle<SyntheticModule> module,
       v8::Local<v8::Context> context, v8::Module::ResolveCallback callback);
-  static V8_WARN_UNUSED_RESULT bool FinishInstantiate(
-      Isolate* isolate, Handle<SyntheticModule> module);
+  static V8_WARN_UNUSED_RESULT bool FinishLink(Isolate* isolate,
+                                               Handle<SyntheticModule> module);
 
   static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
       Isolate* isolate, Handle<SyntheticModule> module);

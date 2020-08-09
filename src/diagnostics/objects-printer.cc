@@ -1588,11 +1588,23 @@ static void PrintModuleFields(Module module, std::ostream& os) {
   os << "\n - exception: " << Brief(module.exception());
 }
 
+static void PrintCyclicModuleFields(CyclicModule module, std::ostream& os) {
+  os << "\n - requested_modules: " << Brief(module.requested_modules());
+}
+
 void Module::ModulePrint(std::ostream& os) {  // NOLINT
-  if (this->IsSourceTextModule()) {
-    SourceTextModule::cast(*this).SourceTextModulePrint(os);
+  if (this->IsCyclicModule()) {
+    CyclicModule::cast(*this).CyclicModulePrint(os);
   } else if (this->IsSyntheticModule()) {
     SyntheticModule::cast(*this).SyntheticModulePrint(os);
+  } else {
+    UNREACHABLE();
+  }
+}
+
+void CyclicModule::CyclicModulePrint(std::ostream& os) {
+  if (this->IsSourceTextModule()) {
+    SourceTextModule::cast(*this).SourceTextModulePrint(os);
   } else {
     UNREACHABLE();
   }
@@ -1601,9 +1613,9 @@ void Module::ModulePrint(std::ostream& os) {  // NOLINT
 void SourceTextModule::SourceTextModulePrint(std::ostream& os) {  // NOLINT
   PrintHeader(os, "SourceTextModule");
   PrintModuleFields(*this, os);
+  PrintCyclicModuleFields(*this, os);
   os << "\n - origin: " << Brief(script().GetNameOrSourceURL());
   os << "\n - code: " << Brief(code());
-  os << "\n - requested_modules: " << Brief(requested_modules());
   os << "\n - script: " << Brief(script());
   os << "\n - import_meta: " << Brief(import_meta());
   os << "\n";

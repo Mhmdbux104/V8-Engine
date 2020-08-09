@@ -11,21 +11,21 @@ namespace internal {
 
 BUILTIN(CallAsyncModuleFulfilled) {
   HandleScope handle_scope(isolate);
-  Handle<SourceTextModule> module(
-      isolate->global_handles()->Create(*args.at<SourceTextModule>(0)));
-  SourceTextModule::AsyncModuleExecutionFulfilled(isolate, module);
+  Handle<CyclicModule> module(
+      isolate->global_handles()->Create(*args.at<CyclicModule>(0)));
+  CyclicModule::AsyncModuleExecutionFulfilled(isolate, module);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
 BUILTIN(CallAsyncModuleRejected) {
   HandleScope handle_scope(isolate);
 
-  // Arguments should be a SourceTextModule and an exception object.
+  // Arguments should be a CyclicModule and an exception object.
   DCHECK_EQ(args.length(), 2);
-  Handle<SourceTextModule> module(
-      isolate->global_handles()->Create(*args.at<SourceTextModule>(0)));
+  Handle<CyclicModule> module(
+      isolate->global_handles()->Create(*args.at<CyclicModule>(0)));
   Handle<Object> exception(args.at(1));
-  SourceTextModule::AsyncModuleExecutionRejected(isolate, module, exception);
+  CyclicModule::AsyncModuleExecutionRejected(isolate, module, exception);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 

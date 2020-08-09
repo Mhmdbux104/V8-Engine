@@ -19,6 +19,7 @@ class CachedTemplateObject;
 class Cell;
 class ClosureFeedbackCellArray;
 class ConsString;
+class CyclicModule;
 class DependentCode;
 class ElementsAccessor;
 class EnumCache;
@@ -101,6 +102,7 @@ class ZoneForwardList;
   V(Context)                                   \
   V(CoverageInfo)                              \
   V(ClosureFeedbackCellArray)                  \
+  V(CyclicModule)                              \
   V(DataHandler)                               \
   V(DeoptimizationData)                        \
   V(DependentCode)                             \

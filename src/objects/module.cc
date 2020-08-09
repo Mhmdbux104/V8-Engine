@@ -77,19 +77,18 @@ void Module::RecordError(Isolate* isolate, Handle<Object> error) {
 
 void Module::ResetGraph(Isolate* isolate, Handle<Module> module) {
   DCHECK_NE(module->status(), kEvaluating);
-  if (module->status() != kPreInstantiating &&
-      module->status() != kInstantiating) {
+  if (module->status() != kPreLinking && module->status() != kLinking) {
     return;
   }
 
   Handle<FixedArray> requested_modules =
-      module->IsSourceTextModule()
+      module->IsCyclicModule()
           ? Handle<FixedArray>(
-                Handle<SourceTextModule>::cast(module)->requested_modules(),
+                Handle<CyclicModule>::cast(module)->requested_modules(),
                 isolate)
           : Handle<FixedArray>();
   Reset(isolate, module);
-  if (module->IsSourceTextModule()) {
+  if (module->IsCyclicModule()) {
     for (int i = 0; i < requested_modules->length(); ++i) {
       Handle<Object> descendant(requested_modules->get(i), isolate);
       if (descendant->IsModule()) {
@@ -105,16 +104,15 @@ void Module::ResetGraph(Isolate* isolate, Handle<Module> module) {
 }
 
 void Module::Reset(Isolate* isolate, Handle<Module> module) {
-  DCHECK(module->status() == kPreInstantiating ||
-         module->status() == kInstantiating);
+  DCHECK(module->status() == kPreLinking || module->status() == kLinking);
   DCHECK(module->exception().IsTheHole(isolate));
   // The namespace object cannot exist, because it would have been created
   // by RunInitializationCode, which is called only after this module's SCC
-  // succeeds instantiation.
+  // succeeds linking.
   DCHECK(!module->module_namespace().IsJSModuleNamespace());
 
 #ifdef DEBUG
-  module->PrintStatusTransition(kUninstantiated);
+  module->PrintStatusTransition(kUnlinked);
 #endif  // DEBUG
 
   const int export_count =
@@ -123,14 +121,14 @@ void Module::Reset(Isolate* isolate, Handle<Module> module) {
           : Handle<SyntheticModule>::cast(module)->export_names().length();
   Handle<ObjectHashTable> exports = ObjectHashTable::New(isolate, export_count);
 
-  if (module->IsSourceTextModule()) {
-    SourceTextModule::Reset(isolate, Handle<SourceTextModule>::cast(module));
+  if (module->IsCyclicModule()) {
+    CyclicModule::Reset(isolate, Handle<CyclicModule>::cast(module));
   } else {
     // Nothing to do here.
   }
 
   module->set_exports(*exports);
-  module->set_status(kUninstantiated);
+  module->set_status(kUnlinked);
 }
 
 Object Module::GetException() {
@@ -145,7 +143,7 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
                                         Handle<String> export_name,
                                         MessageLocation loc, bool must_resolve,
                                         Module::ResolveSet* resolve_set) {
-  DCHECK_GE(module->status(), kPreInstantiating);
+  DCHECK_GE(module->status(), kPreLinking);
   DCHECK_NE(module->status(), kEvaluating);
 
   if (module->IsSourceTextModule()) {
@@ -159,13 +157,13 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
   }
 }
 
-bool Module::Instantiate(Isolate* isolate, Handle<Module> module,
-                         v8::Local<v8::Context> context,
-                         v8::Module::ResolveCallback callback) {
+bool Module::Link(Isolate* isolate, Handle<Module> module,
+                  v8::Local<v8::Context> context,
+                  v8::Module::ResolveCallback callback) {
 #ifdef DEBUG
   if (FLAG_trace_module_status) {
     StdoutStream os;
-    os << "Instantiating module ";
+    os << "Linking module ";
     if (module->IsSourceTextModule()) {
       Handle<SourceTextModule>::cast(module)
           ->script()
@@ -180,58 +178,58 @@ bool Module::Instantiate(Isolate* isolate, Handle<Module> module,
   }
 #endif  // DEBUG
 
-  if (!PrepareInstantiate(isolate, module, context, callback)) {
+  if (!PrepareLink(isolate, module, context, callback)) {
     ResetGraph(isolate, module);
-    DCHECK_EQ(module->status(), kUninstantiated);
+    DCHECK_EQ(module->status(), kUnlinked);
     return false;
   }
   Zone zone(isolate->allocator(), ZONE_NAME);
   ZoneForwardList<Handle<SourceTextModule>> stack(&zone);
   unsigned dfs_index = 0;
-  if (!FinishInstantiate(isolate, module, &stack, &dfs_index, &zone)) {
+  if (!FinishLink(isolate, module, &stack, &dfs_index, &zone)) {
     ResetGraph(isolate, module);
-    DCHECK_EQ(module->status(), kUninstantiated);
+    DCHECK_EQ(module->status(), kUnlinked);
     return false;
   }
-  DCHECK(module->status() == kInstantiated || module->status() == kEvaluated ||
+  DCHECK(module->status() == kLinked || module->status() == kEvaluated ||
          module->status() == kErrored);
   DCHECK(stack.empty());
   return true;
 }
 
-bool Module::PrepareInstantiate(Isolate* isolate, Handle<Module> module,
-                                v8::Local<v8::Context> context,
-                                v8::Module::ResolveCallback callback) {
+bool Module::PrepareLink(Isolate* isolate, Handle<Module> module,
+                         v8::Local<v8::Context> context,
+                         v8::Module::ResolveCallback callback) {
   DCHECK_NE(module->status(), kEvaluating);
-  DCHECK_NE(module->status(), kInstantiating);
-  if (module->status() >= kPreInstantiating) return true;
-  module->SetStatus(kPreInstantiating);
+  DCHECK_NE(module->status(), kLinking);
+  if (module->status() >= kPreLinking) return true;
+  module->SetStatus(kPreLinking);
   STACK_CHECK(isolate, false);
 
   if (module->IsSourceTextModule()) {
-    return SourceTextModule::PrepareInstantiate(
+    return SourceTextModule::PrepareLink(
         isolate, Handle<SourceTextModule>::cast(module), context, callback);
   } else {
-    return SyntheticModule::PrepareInstantiate(
+    return SyntheticModule::PrepareLink(
         isolate, Handle<SyntheticModule>::cast(module), context, callback);
   }
 }
 
-bool Module::FinishInstantiate(Isolate* isolate, Handle<Module> module,
-                               ZoneForwardList<Handle<SourceTextModule>>* stack,
-                               unsigned* dfs_index, Zone* zone) {
+bool Module::FinishLink(Isolate* isolate, Handle<Module> module,
+                        ZoneForwardList<Handle<SourceTextModule>>* stack,
+                        unsigned* dfs_index, Zone* zone) {
   DCHECK_NE(module->status(), kEvaluating);
-  if (module->status() >= kInstantiating) return true;
-  DCHECK_EQ(module->status(), kPreInstantiating);
+  if (module->status() >= kLinking) return true;
+  DCHECK_EQ(module->status(), kPreLinking);
   STACK_CHECK(isolate, false);
 
   if (module->IsSourceTextModule()) {
-    return SourceTextModule::FinishInstantiate(
-        isolate, Handle<SourceTextModule>::cast(module), stack, dfs_index,
-        zone);
+    return SourceTextModule::FinishLink(isolate,
+                                        Handle<SourceTextModule>::cast(module),
+                                        stack, dfs_index, zone);
   } else {
-    return SyntheticModule::FinishInstantiate(
-        isolate, Handle<SyntheticModule>::cast(module));
+    return SyntheticModule::FinishLink(isolate,
+                                       Handle<SyntheticModule>::cast(module));
   }
 }
 
@@ -254,16 +252,11 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
   }
 #endif  // DEBUG
   STACK_CHECK(isolate, MaybeHandle<Object>());
-  if (FLAG_harmony_top_level_await && module->IsSourceTextModule()) {
-    return SourceTextModule::EvaluateMaybeAsync(
-        isolate, Handle<SourceTextModule>::cast(module));
-  } else {
-    return Module::InnerEvaluate(isolate, module);
+  if (FLAG_harmony_top_level_await && module->IsCyclicModule()) {
+    return CyclicModule::Evaluate(isolate,
+                                  Handle<SourceTextModule>::cast(module));
   }
-}
 
-MaybeHandle<Object> Module::InnerEvaluate(Isolate* isolate,
-                                          Handle<Module> module) {
   if (module->status() == kErrored) {
     isolate->Throw(module->GetException());
     return MaybeHandle<Object>();
@@ -271,17 +264,16 @@ MaybeHandle<Object> Module::InnerEvaluate(Isolate* isolate,
     return isolate->factory()->undefined_value();
   }
 
-  // InnerEvaluate can be called both to evaluate top level modules without
+  // Evaluate can be called both to evaluate top level modules without
   // the harmony_top_level_await flag and recursively to evaluate
   // SyntheticModules in the dependency graphs of SourceTextModules.
   //
   // However, SyntheticModules transition directly to 'Evaluated,' so we should
   // never see an 'Evaluating' module at this point.
-  CHECK_EQ(module->status(), kInstantiated);
+  CHECK_EQ(module->status(), kLinked);
 
-  if (module->IsSourceTextModule()) {
-    return SourceTextModule::Evaluate(isolate,
-                                      Handle<SourceTextModule>::cast(module));
+  if (module->IsCyclicModule()) {
+    return CyclicModule::Evaluate(isolate, Handle<CyclicModule>::cast(module));
   } else {
     return SyntheticModule::Evaluate(isolate,
                                      Handle<SyntheticModule>::cast(module));

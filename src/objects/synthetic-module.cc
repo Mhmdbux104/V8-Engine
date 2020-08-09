@@ -70,12 +70,12 @@ MaybeHandle<Cell> SyntheticModule::ResolveExport(
   return MaybeHandle<Cell>();
 }
 
-// Implements Synthetic Module Record's Instantiate concrete method :
-// https://heycam.github.io/webidl/#smr-instantiate
-bool SyntheticModule::PrepareInstantiate(Isolate* isolate,
-                                         Handle<SyntheticModule> module,
-                                         v8::Local<v8::Context> context,
-                                         v8::Module::ResolveCallback callback) {
+// Implements Synthetic Module Record's Link concrete method :
+// https://heycam.github.io/webidl/#smr-Link
+bool SyntheticModule::PrepareLink(Isolate* isolate,
+                                  Handle<SyntheticModule> module,
+                                  v8::Local<v8::Context> context,
+                                  v8::Module::ResolveCallback callback) {
   Handle<ObjectHashTable> exports(module->exports(), isolate);
   Handle<FixedArray> export_names(module->export_names(), isolate);
   // Spec step 7: For each export_name in module->export_names...
@@ -92,12 +92,12 @@ bool SyntheticModule::PrepareInstantiate(Isolate* isolate,
   return true;
 }
 
-// Second step of module instantiation.  No real work to do for SyntheticModule
+// Second step of module linking.  No real work to do for SyntheticModule
 // as there are no imports or indirect exports to resolve;
 // just update status.
-bool SyntheticModule::FinishInstantiate(Isolate* isolate,
-                                        Handle<SyntheticModule> module) {
-  module->SetStatus(kInstantiated);
+bool SyntheticModule::FinishLink(Isolate* isolate,
+                                 Handle<SyntheticModule> module) {
+  module->SetStatus(kLinked);
   return true;
 }
 

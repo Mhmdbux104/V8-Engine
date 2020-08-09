@@ -4,13 +4,8 @@
 
 type SourceTextModuleInfo extends FixedArray;
 
-bitfield struct SourceTextModuleFlags extends uint31 {
-  async: bool: 1 bit;
-  async_evaluating: bool: 1 bit;
-}
-
 @generateCppClass
-extern class SourceTextModule extends Module {
+extern class SourceTextModule extends CyclicModule {
   // The code representing this module, or an abstraction thereof.
   code: SharedFunctionInfo|JSFunction|JSGeneratorObject|SourceTextModuleInfo;
 
@@ -21,11 +16,6 @@ extern class SourceTextModule extends Module {
   regular_exports: FixedArray;
   regular_imports: FixedArray;
 
-  // Modules imported or re-exported by this module.
-  // Corresponds 1-to-1 to the module specifier strings in
-  // SourceTextModuleInfo::module_requests.
-  requested_modules: FixedArray;
-
   // Script from which the module originates.
   script: Script;
 
@@ -33,18 +23,6 @@ extern class SourceTextModule extends Module {
   // Lazily initialized on first access. It's the hole before first access and
   // a JSObject afterwards.
   import_meta: TheHole|JSObject;
-
-  async_parent_modules: ArrayList;
-  top_level_capability: JSPromise|Undefined;
-
-  // TODO(neis): Don't store those in the module object?
-  dfs_index: Smi;
-  dfs_ancestor_index: Smi;
-
-  // The number of currently evaluating async dependencies of this module.
-  pending_async_dependencies: Smi;
-
-  flags: SmiTagged<SourceTextModuleFlags>;
 }
 
 @generateCppClass
