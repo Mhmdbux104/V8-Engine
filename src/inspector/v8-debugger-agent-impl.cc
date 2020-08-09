@@ -27,7 +27,6 @@
 #include "src/inspector/v8-value-utils.h"
 
 namespace v8_inspector {
-
 using protocol::Array;
 using protocol::Maybe;
 using protocol::Debugger::BreakpointId;
@@ -1145,6 +1144,14 @@ Response V8DebuggerAgentImpl::stepInto(
     Maybe<bool> inBreakOnAsyncCall,
     Maybe<protocol::Array<protocol::Debugger::LocationRange>> inSkipList) {
   if (!isPaused()) return Response::ServerError(kDebuggerNotPaused);
+
+  if (inSkipList.isJust()) {
+    const Response res = processSkipList(inSkipList.fromJust());
+    if (res.IsError()) return res;
+  } else {
+    m_skipList.clear();
+  }
+
   m_session->releaseObjectGroup(kBacktraceObjectGroup);
   m_debugger->stepIntoStatement(m_session->contextGroupId(),
                                 inBreakOnAsyncCall.fromMaybe(false));
@@ -1968,4 +1975,5 @@ Response V8DebuggerAgentImpl::processSkipList(
   m_skipList = std::move(skipListInit);
   return Response::Success();
 }
+
 }  // namespace v8_inspector

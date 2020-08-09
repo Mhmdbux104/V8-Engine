@@ -21,6 +21,7 @@ contextGroup.addScript(`function test(input)
 
 contextGroup.addScript(`function add(a, b)
   {
+    console.log('In function add');
     return a + b;
   }`);
 
@@ -30,57 +31,83 @@ runTest()
     .then(InspectorTest.completeTest);
 
 async function runTest() {
-  const response = await Protocol.Debugger.onceScriptParsed();
-  const scriptId = response.params.scriptId;
+  const response = await Protocol.Debugger.onceScriptParsed(2);
+  const scriptIds = response.map(msg => msg.params.scriptId);
 
-  await checkValidSkipLists(scriptId);
-  await checkInvalidSkipLists(scriptId);
+  await checkValidSkipLists(scriptIds[0], scriptIds[1]);
+  await checkInvalidSkipLists(scriptIds[0]);
 }
 
 async function checkInvalidSkipLists(scriptId) {
-  InspectorTest.log('Test: start position has invalid line number');
-  let skipList = [createLocationRange(scriptId, -1, 0, 10, 0)];
-  await testStepOver(skipList);
+  const actions = ['stepOver', 'stepInto'];
+  for (var i in actions) {
+    const action = actions[i];
+    InspectorTest.log('Test: start position has invalid line number');
+    let skipList = [createLocationRange(scriptId, -1, 0, 10, 0)];
+    await testStep(skipList, action);
 
-  InspectorTest.log('Test: end position smaller than start position');
-  skipList = [createLocationRange(scriptId, 3, 0, 2, 0)];
-  await testStepOver(skipList);
+    InspectorTest.log('Test: end position smaller than start position');
+    skipList = [createLocationRange(scriptId, 3, 0, 2, 0)];
+    await testStep(skipList, action);
 
-  InspectorTest.log('Test: skip list is not sorted');
-  skipList = [
-    createLocationRange(scriptId, 3, 0, 5, 0),
-    createLocationRange(scriptId, 0, 0, 1, 0)
-  ];
-  await testStepOver(skipList);
+    InspectorTest.log('Test: skip list is not sorted');
+    skipList = [
+      createLocationRange(scriptId, 3, 0, 5, 0),
+      createLocationRange(scriptId, 0, 0, 1, 0)
+    ];
+    await testStep(skipList, action);
+  }
 }
 
-async function checkValidSkipLists(scriptId) {
-  InspectorTest.log('Test: No skip list');
-  await testStepOver([]);
+async function checkValidSkipLists(testScriptId, addScriptId) {
+  InspectorTest.log('Test: Stepping over without skip list');
+  await testStep([], 'stepOver');
 
-  InspectorTest.log('Test: Skip lines');
+  InspectorTest.log('Test: Stepping over with skip list');
   let skipList = [
-    createLocationRange(scriptId, 5, 0, 7, 5),
-    createLocationRange(scriptId, 9, 0, 9, 19)
+    createLocationRange(testScriptId, 5, 0, 7, 5),
+    createLocationRange(testScriptId, 9, 0, 9, 19)
   ];
-  await testStepOver(skipList);
+  await testStep(skipList, 'stepOver');
 
-  InspectorTest.log('Test: Start location is inclusive');
+  InspectorTest.log('Test: Stepping over start location is inclusive');
   skipList = [
-    createLocationRange(scriptId, 3, 12, 3, 13),
+    createLocationRange(testScriptId, 3, 12, 3, 13),
   ];
-  await testStepOver(skipList);
+  await testStep(skipList, 'stepOver');
 
-  InspectorTest.log('Test: End location is exclusive');
+  InspectorTest.log('Test: Stepping over end location is exclusive');
   skipList = [
-    createLocationRange(scriptId, 3, 13, 4, 14),
+    createLocationRange(testScriptId, 3, 13, 4, 14),
   ];
-  await testStepOver(skipList);
+  await testStep(skipList, 'stepOver');
+
+  InspectorTest.log('Test: Stepping into without skip list');
+  skipList = [];
+  await testStep(skipList, 'stepInto');
+
+  InspectorTest.log('Test: Stepping into with skip list');
+  skipList = [
+    createLocationRange(addScriptId, 0, 0, 3, 16),
+  ];
+  await testStep(skipList, 'stepInto');
+
+  InspectorTest.log('Test: Stepping into start location is inclusive');
+  skipList = [
+    createLocationRange(addScriptId, 2, 4, 3, 16),
+  ];
+  await testStep(skipList, 'stepInto');
+
+  InspectorTest.log('Test: Stepping into end location is exclusive');
+  skipList = [
+    createLocationRange(addScriptId, 2, 4, 3, 17),
+  ];
+  await testStep(skipList, 'stepInto');
 }
 
-async function testStepOver(skipList) {
+async function testStep(skipList, stepAction) {
   InspectorTest.log(
-      `Testing step over with skipList: ${JSON.stringify(skipList)}`);
+      `Testing ${stepAction} with skipList: ${JSON.stringify(skipList)}`);
   Protocol.Runtime.evaluate({expression: 'test(5);'});
   while (true) {
     const pausedMsg = await Protocol.Debugger.oncePaused();
@@ -88,7 +115,7 @@ async function testStepOver(skipList) {
     printCallFrame(topCallFrame);
     if (topCallFrame.location.lineNumber === 10) break;
 
-    const stepOverMsg = await Protocol.Debugger.stepOver({skipList});
+    const stepOverMsg = await Protocol.Debugger[stepAction]({skipList});
     if (stepOverMsg.error) {
       InspectorTest.log(stepOverMsg.error.message);
       Protocol.Debugger.resume();
