@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd76e9d7_bb9aa710",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T17:38:57Z",
+      "side": 1,
+      "message": "Is this required? Why doesn\u0027t something simpler like this work?\n\n   #grid {\n        display: grid;\n    }\n\n    #timeline-panel {\n        grid-column: span 2;\n        grid-row: 1 / 2;\n    }\n\n    #map-panel {\n        grid-column: 1 / 2;\n        grid-row: 2 / 2; \n    }\n\n    #ic-panel {\n        grid-column: 2 / 2;\n        grid-row: 2 / 2;\n    }",
+      "revId": "15fe29da065391afd381304f84b8d8997d395b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5062abd5_2250a694",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-09T17:38:57Z",
+      "side": 1,
+      "message": "Can you use the above container div and toggle between none and grid?",
+      "revId": "15fe29da065391afd381304f84b8d8997d395b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
