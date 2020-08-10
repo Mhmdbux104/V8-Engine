@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "162c0435_19bbb62f",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T11:11:49Z",
+      "side": 1,
+      "message": "No major reason except that I thought the compiler is not guaranteed to assign values 0..n-1 to enums. According to https://en.cppreference.com/w/cpp/language/enum that may not be the case though.. Can change it if you like.",
+      "parentUuid": "06f11834_22d75824",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b95668d_52c9fc31",
         "filename": "src/objects/code-kind.h",
         "patchSetId": 1
@@ -62,6 +86,30 @@
       "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc71792_d20df067",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T11:11:49Z",
+      "side": 1,
+      "message": "Done. Had to add constexpr to DEFINE_OP definitions.",
+      "parentUuid": "1b95668d_52c9fc31",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 14
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "834492ad_9eba6a1a",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T11:11:49Z",
+      "side": 1,
+      "message": "Offline discussion:\n\n... so IsOptimized may return false even though optimized code is attached, if bytecode has been aged away. Happens both in the old version and I preserved that behavior in this PS.\n\nI removed the is_compiled check in the latest PS.",
+      "parentUuid": "50cd44bf_f035f190",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b1c719d_f7f3eb54",
         "filename": "src/objects/js-function.h",
         "patchSetId": 1
@@ -99,6 +171,30 @@
       "writtenOn": "2020-08-10T10:36:55Z",
       "side": 1,
       "message": "Can there be more than one?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f2162c6_31d0675b",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T11:11:49Z",
+      "side": 1,
+      "message": "Not at the moment, the returned set will currently be of size 0 or 1.",
+      "parentUuid": "4b1c719d_f7f3eb54",
       "range": {
         "startLine": 96,
         "startChar": 0,
