@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "a2936bb8_216629f6",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4825,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-10T22:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7905e67b_4a8e2855",
+      "range": {
+        "startLine": 4825,
+        "startChar": 0,
+        "endLine": 4825,
+        "endChar": 26
+      },
+      "revId": "78cd3437528a0931fa29a9ac23bfd9733e6b7c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10a33337_81c16aed",
         "filename": "src/compiler/backend/spill-placer.cc",
         "patchSetId": 13
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "a3634805_dba4ab6f",
+        "filename": "src/compiler/backend/spill-placer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-10T22:07:25Z",
+      "side": 1,
+      "message": "I\u0027ve removed these functions. After re-reading patchset 13, I thought that this logic was a lot of extra complexity to save 8 bytes of zone memory per block, so in patchset 14 I simplified it.",
+      "parentUuid": "10a33337_81c16aed",
+      "revId": "78cd3437528a0931fa29a9ac23bfd9733e6b7c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd8d2337_7d5fd94e",
         "filename": "src/compiler/backend/spill-placer.cc",
         "patchSetId": 13
@@ -70,6 +112,24 @@
       "writtenOn": "2020-08-10T09:57:14Z",
       "side": 1,
       "message": "nit: Rename to \"spill_required_in_any_predecessor\", for consistency with \"spill_required_in_any_successor\". Similarly, I would suggest \"spill_required_in_all_predecessors\" below.",
+      "revId": "78cd3437528a0931fa29a9ac23bfd9733e6b7c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52d0a0a2_2538493b",
+        "filename": "src/compiler/backend/spill-placer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-10T22:07:25Z",
+      "side": 1,
+      "message": "Good point, thanks. Updated.",
+      "parentUuid": "cd8d2337_7d5fd94e",
       "revId": "78cd3437528a0931fa29a9ac23bfd9733e6b7c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
