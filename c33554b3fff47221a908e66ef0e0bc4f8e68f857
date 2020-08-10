@@ -16,6 +16,46 @@
       "revId": "c33554b3fff47221a908e66ef0e0bc4f8e68f857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9266ae1_aeb35df0",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-10T08:58:13Z",
+      "side": 1,
+      "message": "Here I\u0027m sure that we want to use MaybeHandle.",
+      "revId": "c33554b3fff47221a908e66ef0e0bc4f8e68f857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca4bdf0_1ffe9c75",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-10T08:58:13Z",
+      "side": 1,
+      "message": "\"module\", as in all the other functions.",
+      "range": {
+        "startLine": 72,
+        "startChar": 76,
+        "endLine": 72,
+        "endChar": 77
+      },
+      "revId": "c33554b3fff47221a908e66ef0e0bc4f8e68f857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

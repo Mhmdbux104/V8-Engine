@@ -148,6 +148,30 @@
     },
     {
       "key": {
+        "uuid": "9fa4e7c0_9897cbe9",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-10T08:58:13Z",
+      "side": 1,
+      "message": "\u003e For things that don\u0027t throw isn\u0027t the pattern already to use Local instead of MaybeLocal?\n\nNot sure, I\u0027m not aware of that. I let Ulan decide this. In any case, please mention that it may not find a message (maybe even call it TryGet... if the return type stays Local).",
+      "parentUuid": "8fdb5e85_8d63f452",
+      "range": {
+        "startLine": 1634,
+        "startChar": 34,
+        "endLine": 1634,
+        "endChar": 37
+      },
+      "revId": "f99843959dee0c9fc711bf839658df92f52d9196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80a40be3_846306f0",
         "filename": "src/api/api.cc",
         "patchSetId": 3
