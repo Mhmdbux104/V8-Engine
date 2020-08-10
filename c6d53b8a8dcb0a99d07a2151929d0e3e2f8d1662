@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47297376_a1d8e265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-10T16:45:16Z",
+      "side": 1,
+      "message": "Hello,\n\nPTAL, thanks. I think that my testing setup is more reliable now than it was when I reported a speedup from https://crrev.com/c/2213081 (which turned out to be harmless but not beneficial).",
+      "revId": "c6d53b8a8dcb0a99d07a2151929d0e3e2f8d1662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
