@@ -46,6 +46,12 @@ class MapProcessor extends LogReader {
         ],
         processor: this.processCodeCreation
       },
+      'v8-version': {
+        parsers: [
+          parseInt, parseInt,
+        ],
+        processor: this.processV8Version
+      },
       'code-move': {
         parsers: [parseInt, parseInt],
         'sfi-move':
@@ -161,6 +167,12 @@ class MapProcessor extends LogReader {
     } else {
       this.#profile.addCode(type, name, timestamp, start, size);
     }
+  }
+
+  processV8Version(majorVersion, minorVersion){
+      if(majorVersion < 8 || minorVersion <= 5){
+        window.alert("Unsupported version!");
+      }
   }
 
   processCodeMove(from, to) {
