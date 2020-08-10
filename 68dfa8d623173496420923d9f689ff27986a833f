@@ -468,6 +468,24 @@
     },
     {
       "key": {
+        "uuid": "4b60870c_0cf58b44",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1912,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T12:05:42Z",
+      "side": 1,
+      "message": "What about the spot were FeedbackMetadata::GetSlotSize (used above) is defined? TBH I don\u0027t care much where the helpers are, as long as they exist and we reduce the level of ad-hocness :)",
+      "parentUuid": "1d4c505c_10af1c05",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b66ee5e2_6524bc54",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -789,6 +807,24 @@
     },
     {
       "key": {
+        "uuid": "038dc283_d564a670",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6439,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T12:05:42Z",
+      "side": 1,
+      "message": "The part I\u0027m not clear about yet is why we cannot use the old BuildIsWeakReferenceTo implementation instead of MakeWeakForComparison/TaggedEqual.",
+      "parentUuid": "61c3a125_869a3afc",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbbf39eb_e0e7c9ec",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 3
@@ -868,6 +904,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c4f53c7_8f966da4",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T12:05:42Z",
+      "side": 1,
+      "message": "What kind of issues? We should solve this, it\u0027s not expected that a gasm method Deoptimize uses the DeoptimizeIf operator underneath.",
+      "parentUuid": "f850e6cd_e15aa736",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -977,6 +1031,30 @@
       "side": 1,
       "message": "Merged how? This calls the other one.",
       "parentUuid": "e3134bae_f7c853e6",
+      "range": {
+        "startLine": 737,
+        "startChar": 35,
+        "endLine": 737,
+        "endChar": 36
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50833092_4f8964d4",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T12:05:42Z",
+      "side": 1,
+      "message": "Merged as in removing this implementation and updating all use sites to pass the DeoptimizeKind explicitly.",
+      "parentUuid": "28125721_ca14d88b",
       "range": {
         "startLine": 737,
         "startChar": 35,
