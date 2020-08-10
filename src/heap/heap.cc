@@ -4861,7 +4861,7 @@ size_t Heap::GlobalSizeOfObjects() {
   return on_heap_size + embedder_size;
 }
 
-uint64_t Heap::PromotedExternalMemorySize() {
+uint64_t Heap::ExternalMemorySize() {
   IsolateData* isolate_data = isolate()->isolate_data();
   if (isolate_data->external_memory_ <=
       isolate_data->external_memory_low_since_mark_compact_) {
@@ -4879,8 +4879,8 @@ bool Heap::AllocationLimitOvershotByLargeMargin() {
 
   const size_t v8_overshoot =
       old_generation_allocation_limit_ <
-              OldGenerationObjectsAndPromotedExternalMemorySize()
-          ? OldGenerationObjectsAndPromotedExternalMemorySize() -
+              OldGenerationObjectsAndExternalMemorySize()
+          ? OldGenerationObjectsAndExternalMemorySize() -
                 old_generation_allocation_limit_
           : 0;
   const size_t global_overshoot =
@@ -4980,7 +4980,7 @@ base::Optional<size_t> Heap::GlobalMemoryAvailable() {
 
 double Heap::PercentToOldGenerationLimit() {
   double size_at_gc = old_generation_size_at_last_gc_;
-  double size_now = OldGenerationObjectsAndPromotedExternalMemorySize();
+  double size_now = OldGenerationObjectsAndExternalMemorySize();
   double current_bytes = size_now - size_at_gc;
   double total_bytes = old_generation_allocation_limit_ - size_at_gc;
   return total_bytes > 0 ? (current_bytes / total_bytes) * 100.0 : 0;
@@ -4988,7 +4988,7 @@ double Heap::PercentToOldGenerationLimit() {
 
 double Heap::PercentToGlobalMemoryLimit() {
   double size_at_gc = old_generation_size_at_last_gc_;
-  double size_now = OldGenerationObjectsAndPromotedExternalMemorySize();
+  double size_now = OldGenerationObjectsAndExternalMemorySize();
   double current_bytes = size_now - size_at_gc;
   double total_bytes = old_generation_allocation_limit_ - size_at_gc;
   return total_bytes > 0 ? (current_bytes / total_bytes) * 100.0 : 0;

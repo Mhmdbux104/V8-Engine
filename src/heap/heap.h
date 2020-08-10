@@ -1245,8 +1245,8 @@ class Heap {
     survived_since_last_expansion_ += survived;
   }
 
-  inline uint64_t OldGenerationObjectsAndPromotedExternalMemorySize() {
-    return OldGenerationSizeOfObjects() + PromotedExternalMemorySize();
+  inline uint64_t OldGenerationObjectsAndExternalMemorySize() {
+    return OldGenerationSizeOfObjects() + ExternalMemorySize();
   }
 
   inline void UpdateNewSpaceAllocationCounter();
@@ -1793,11 +1793,10 @@ class Heap {
 
   inline size_t OldGenerationSpaceAvailable() {
     if (old_generation_allocation_limit_ <=
-        OldGenerationObjectsAndPromotedExternalMemorySize())
+        OldGenerationObjectsAndExternalMemorySize())
       return 0;
     return old_generation_allocation_limit_ -
-           static_cast<size_t>(
-               OldGenerationObjectsAndPromotedExternalMemorySize());
+           static_cast<size_t>(OldGenerationObjectsAndExternalMemorySize());
   }
 
   void UpdateTotalGCTime(double duration);
@@ -2040,7 +2039,7 @@ class Heap {
   int gc_post_processing_depth_ = 0;
 
   // Returns the amount of external memory registered since last global gc.
-  V8_EXPORT_PRIVATE uint64_t PromotedExternalMemorySize();
+  V8_EXPORT_PRIVATE uint64_t ExternalMemorySize();
 
   // How many "runtime allocations" happened.
   uint32_t allocations_count_ = 0;
