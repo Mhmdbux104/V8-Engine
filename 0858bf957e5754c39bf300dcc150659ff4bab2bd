@@ -52,6 +52,24 @@
       "revId": "0858bf957e5754c39bf300dcc150659ff4bab2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d21da60b_f9bb75ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-10T12:26:47Z",
+      "side": 1,
+      "message": "\u003e The solution that we talked about was to create persistent handles on the main thread too (i.e with kNotConcurrent). I did that but more issues popped up since then the canonical scope is different and so the handle\u0027s locations are different (which brings problems in e.g GetOrCreateData).\n\nThis is something we need to solve in any case, so let\u0027s do that first. After creating the canonical persistent handle scope and running Prepare, we want to transfer the persistent handles container and the IdentityMap to the Execute phase, so that we can create canonical persistent handles there as well. Does that sound right?",
+      "parentUuid": "534b0805_f2772acd",
+      "revId": "0858bf957e5754c39bf300dcc150659ff4bab2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
