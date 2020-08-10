@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "5e46e6de_dbf949a9",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T11:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eefa912c_671384c7",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b95668d_52c9fc31",
         "filename": "src/objects/code-kind.h",
         "patchSetId": 1
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "I wonder if there ever can be more than one -- that is, should this maybe be `CodeKind GetAttachedCodeKind()`.",
       "parentUuid": "4f2162c6_31d0675b",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8809a76_97a37682",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T11:19:19Z",
+      "side": 1,
+      "message": "The point is, it can be zero. Personally I\u0027m not certain a `HasAttachedCodeKind() \u0026\u0026 GetAttachedCodeKind()` pattern is nicer than this bitset-based function. One alternative would be to add an explicit NOT_COMPILED code kind, I don\u0027t like this one much either though.",
+      "parentUuid": "23f4e9ae_0b3f7466",
       "range": {
         "startLine": 96,
         "startChar": 0,
