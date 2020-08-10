@@ -521,7 +521,7 @@ void Heap::PrintShortHeapStatistics() {
                memory_allocator()->unmapper()->NumberOfCommittedChunks(),
                CommittedMemoryOfUnmapper() / KB);
   PrintIsolate(isolate_, "External memory reported: %6" PRId64 " KB\n",
-               isolate()->isolate_data()->external_memory_ / KB);
+               external_memory_.total() / KB);
   PrintIsolate(isolate_, "Backing store memory: %6zu KB\n",
                backing_store_bytes_ / KB);
   PrintIsolate(isolate_, "External memory global %zu KB\n",
@@ -1414,10 +1414,9 @@ void Heap::ReportExternalMemoryPressure() {
       static_cast<GCCallbackFlags>(
           kGCCallbackFlagSynchronousPhantomCallbackProcessing |
           kGCCallbackFlagCollectAllExternalMemory);
-  int64_t current = isolate()->isolate_data()->external_memory_;
-  int64_t baseline =
-      isolate()->isolate_data()->external_memory_low_since_mark_compact_;
-  int64_t limit = isolate()->isolate_data()->external_memory_limit_;
+  int64_t current = external_memory_.total();
+  int64_t baseline = external_memory_.low_since_mark_compact();
+  int64_t limit = external_memory_.limit();
   TRACE_EVENT2(
       "devtools.timeline,v8", "V8.ExternalMemoryPressure", "external_memory_mb",
       static_cast<int>((current - baseline) / MB), "external_memory_limit_mb",
@@ -1455,6 +1454,8 @@ void Heap::ReportExternalMemoryPressure() {
         deadline, IncrementalMarking::GC_VIA_STACK_GUARD, StepOrigin::kV8);
   }
 }
+
+int64_t Heap::external_memory_limit() { return external_memory_.limit(); }
 
 void Heap::EnsureFillerObjectAtTop() {
   // There may be an allocation memento behind objects in new space. Upon
@@ -2157,12 +2158,7 @@ void Heap::RecomputeLimits(GarbageCollector collector) {
   HeapGrowingMode mode = CurrentHeapGrowingMode();
 
   if (collector == MARK_COMPACTOR) {
-    // Register the amount of external allocated memory.
-    isolate()->isolate_data()->external_memory_low_since_mark_compact_ =
-        isolate()->isolate_data()->external_memory_;
-    isolate()->isolate_data()->external_memory_limit_ =
-        isolate()->isolate_data()->external_memory_ +
-        kExternalAllocationSoftLimit;
+    external_memory_.reset_after_gc();
 
     old_generation_allocation_limit_ =
         MemoryController<V8HeapTrait>::CalculateAllocationLimit(
@@ -3841,8 +3837,8 @@ void Heap::CollectGarbageOnMemoryPressure() {
   double end = MonotonicallyIncreasingTimeInMs();
 
   // Estimate how much memory we can free.
-  int64_t potential_garbage = (CommittedMemory() - SizeOfObjects()) +
-                              isolate()->isolate_data()->external_memory_;
+  int64_t potential_garbage =
+      (CommittedMemory() - SizeOfObjects()) + external_memory_.total();
   // If we can potentially free large amount of memory, then start GC right
   // away instead of waiting for memory reducer.
   if (potential_garbage >= kGarbageThresholdInBytes &&
@@ -4862,14 +4858,7 @@ size_t Heap::GlobalSizeOfObjects() {
 }
 
 uint64_t Heap::PromotedExternalMemorySize() {
-  IsolateData* isolate_data = isolate()->isolate_data();
-  if (isolate_data->external_memory_ <=
-      isolate_data->external_memory_low_since_mark_compact_) {
-    return 0;
-  }
-  return static_cast<uint64_t>(
-      isolate_data->external_memory_ -
-      isolate_data->external_memory_low_since_mark_compact_);
+  return external_memory_.promoted();
 }
 
 bool Heap::AllocationLimitOvershotByLargeMargin() {
