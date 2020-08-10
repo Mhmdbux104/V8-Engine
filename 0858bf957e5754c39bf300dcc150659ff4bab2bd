@@ -16,6 +16,24 @@
       "revId": "0858bf957e5754c39bf300dcc150659ff4bab2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a9b685f_a1ebe1a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-10T09:17:03Z",
+      "side": 1,
+      "message": "We discussed that already last meeting, right? --concurrent-inlining basically means \"enable the broker (and then serialize or do direct reads as implemented). That meaning is independent of whether the execute phase actually runs on the main thread and I think it should stay that way.\n\nIs there a technical problem that you\u0027re trying to solve this way?",
+      "parentUuid": "6188e903_48fa0d1d",
+      "revId": "0858bf957e5754c39bf300dcc150659ff4bab2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
