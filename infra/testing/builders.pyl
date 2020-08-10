@@ -974,6 +974,8 @@
       {'name': 'webkit', 'variant': 'stress_sampling'},
       # Stress snapshot.
       {'name': 'mjsunit', 'variant': 'stress_snapshot'},
+      # Experimental regexp engine.
+      {'name': 'mjsunit', 'variant': 'experimental_regexp'},
     ],
   },
   'V8 Linux64 - debug - perfetto': {
