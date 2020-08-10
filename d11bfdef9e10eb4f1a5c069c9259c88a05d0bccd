@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "eefa912c_671384c7",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-10T11:15:45Z",
+      "side": 1,
+      "message": "Yeah, seems to be guaranteed. I think I would prefer this, yes.",
+      "parentUuid": "162c0435_19bbb62f",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b95668d_52c9fc31",
         "filename": "src/objects/code-kind.h",
         "patchSetId": 1
@@ -195,6 +219,30 @@
       "side": 1,
       "message": "Not at the moment, the returned set will currently be of size 0 or 1.",
       "parentUuid": "4b1c719d_f7f3eb54",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f4e9ae_0b3f7466",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-10T11:15:45Z",
+      "side": 1,
+      "message": "I wonder if there ever can be more than one -- that is, should this maybe be `CodeKind GetAttachedCodeKind()`.",
+      "parentUuid": "4f2162c6_31d0675b",
       "range": {
         "startLine": 96,
         "startChar": 0,
