@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "3f825986_ddf6b557",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-10T06:58:01Z",
+      "side": 1,
+      "message": "thanks for review!",
+      "revId": "64b96a81a3b45b78bbb39563ee014d6592c56cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d894401_0f6ff19f",
         "filename": "src/builtins/promise-all.tq",
         "patchSetId": 2
@@ -33,6 +50,24 @@
       "revId": "64b96a81a3b45b78bbb39563ee014d6592c56cb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9ac71b_441ece43",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-10T06:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d894401_0f6ff19f",
+      "revId": "64b96a81a3b45b78bbb39563ee014d6592c56cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
