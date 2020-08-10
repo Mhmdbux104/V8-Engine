@@ -209,7 +209,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
     }
   }
 
-  MarkingWorklists* marking_worklists() const {
+  MarkingWorklists::Local* marking_worklists() const {
     return collector_->marking_worklists();
   }
 

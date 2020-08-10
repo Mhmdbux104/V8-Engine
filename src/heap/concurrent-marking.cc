@@ -79,7 +79,8 @@ class ConcurrentMarkingVisitor final
     : public MarkingVisitorBase<ConcurrentMarkingVisitor,
                                 ConcurrentMarkingState> {
  public:
-  ConcurrentMarkingVisitor(int task_id, MarkingWorklists* marking_worklists,
+  ConcurrentMarkingVisitor(int task_id,
+                           MarkingWorklists::Local* marking_worklists,
                            WeakObjects* weak_objects, Heap* heap,
                            unsigned mark_compact_epoch,
                            BytecodeFlushMode bytecode_flush_mode,
@@ -369,11 +370,11 @@ class ConcurrentMarking::Task : public CancelableTask {
   DISALLOW_COPY_AND_ASSIGN(Task);
 };
 
-ConcurrentMarking::ConcurrentMarking(
-    Heap* heap, MarkingWorklistsHolder* marking_worklists_holder,
-    WeakObjects* weak_objects)
+ConcurrentMarking::ConcurrentMarking(Heap* heap,
+                                     MarkingWorklists* marking_worklists,
+                                     WeakObjects* weak_objects)
     : heap_(heap),
-      marking_worklists_holder_(marking_worklists_holder),
+      marking_worklists_(marking_worklists),
       weak_objects_(weak_objects) {
 // The runtime flag should be set only if the compile time flag was set.
 #ifndef V8_CONCURRENT_MARKING
@@ -386,7 +387,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
                       GCTracer::BackgroundScope::MC_BACKGROUND_MARKING);
   size_t kBytesUntilInterruptCheck = 64 * KB;
   int kObjectsUntilInterrupCheck = 1000;
-  MarkingWorklists marking_worklists(task_id, marking_worklists_holder_);
+  MarkingWorklists::Local marking_worklists(marking_worklists_);
   ConcurrentMarkingVisitor visitor(
       task_id, &marking_worklists, weak_objects_, heap_,
       task_state->mark_compact_epoch, Heap::GetBytecodeFlushMode(),
@@ -473,7 +474,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
       }
     }
 
-    marking_worklists.FlushToGlobal();
+    marking_worklists.Publish();
     weak_objects_->transition_arrays.FlushToGlobal(task_id);
     weak_objects_->ephemeron_hash_tables.FlushToGlobal(task_id);
     weak_objects_->current_ephemerons.FlushToGlobal(task_id);
@@ -529,8 +530,6 @@ void ConcurrentMarking::ScheduleTasks() {
       total_task_count_ = Max(1, Min(kMaxTasks, (num_cores / 2) - 1));
     }
     DCHECK_LE(total_task_count_, kMaxTasks);
-    // One task is for the main thread.
-    STATIC_ASSERT(kMaxTasks + 1 <= MarkingWorklist::kMaxNumTasks);
   }
   // Task id 0 is for the main thread.
   for (int i = 1; i <= total_task_count_; i++) {
@@ -565,7 +564,7 @@ void ConcurrentMarking::RescheduleTasksIfNeeded() {
       return;
     }
   }
-  if (!marking_worklists_holder_->shared()->IsGlobalPoolEmpty() ||
+  if (!marking_worklists_->shared()->IsEmpty() ||
       !weak_objects_->current_ephemerons.IsGlobalPoolEmpty() ||
       !weak_objects_->discovered_ephemerons.IsGlobalPoolEmpty()) {
     ScheduleTasks();
