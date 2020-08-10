@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "690f505d_e551b9bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-10T11:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316d90e5_96f92a3a",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c15dd4b7_073db21a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
