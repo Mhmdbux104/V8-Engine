@@ -34,6 +34,24 @@
       "revId": "0858bf957e5754c39bf300dcc150659ff4bab2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "534b0805_f2772acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-10T11:40:39Z",
+      "side": 1,
+      "message": "There\u0027s the issue in the configuration of is_concurrent_inlining \u003d true and ConcurrencyMode::kNotConcurrent. Since we have concurrent inlining, we disallow heap access but since we are not concurrent we haven\u0027t serialized (in particular we haven\u0027t created the source position persistent handle) and are expecting to have heap access.\n\nThe solution that we talked about was to create persistent handles on the main thread too (i.e with kNotConcurrent). I did that but more issues popped up since then the canonical scope is different and so the handle\u0027s locations are different (which brings problems in e.g GetOrCreateData).\n\nJust to be clear, what I am proposing does not change the --concurrent-inlining flag. I am proposing changing JSHeapBroker\u0027s member is_concurrent_inlining from \"enable the broker\" to \"enable the broker and use it\".",
+      "parentUuid": "5a9b685f_a1ebe1a4",
+      "revId": "0858bf957e5754c39bf300dcc150659ff4bab2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
