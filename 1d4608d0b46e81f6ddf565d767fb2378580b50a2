@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "661be613_2ba7dd31",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-10T13:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eb9768b_8acb6382",
+      "revId": "1d4608d0b46e81f6ddf565d767fb2378580b50a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b54ab724_850b93b3",
         "filename": "tools/testrunner/local/variants.py",
         "patchSetId": 2
@@ -50,6 +68,24 @@
       "revId": "1d4608d0b46e81f6ddf565d767fb2378580b50a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "606fb01e_f2dff2dd",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-10T13:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54ab724_850b93b3",
+      "revId": "1d4608d0b46e81f6ddf565d767fb2378580b50a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
