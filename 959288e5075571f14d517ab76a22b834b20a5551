@@ -70,6 +70,24 @@
       "revId": "959288e5075571f14d517ab76a22b834b20a5551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb4590ad_d0d08a7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2020-08-10T22:04:29Z",
+      "side": 1,
+      "message": "WinDbg says it\u0027s crashing in VisitCompareWithMemoryOperand(), BTW.",
+      "parentUuid": "6824fa98_498fd0a5",
+      "revId": "959288e5075571f14d517ab76a22b834b20a5551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
