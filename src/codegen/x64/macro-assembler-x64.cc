@@ -159,8 +159,31 @@ void MacroAssembler::PushAddress(ExternalReference source) {
   Push(kScratchRegister);
 }
 
+namespace {
+
+// If a compressed root pointer can safely be replaced by a constant, returns
+// that constant.
+base::Optional<int32_t> GetSafeCompressedRoot(RootIndex root_index,
+                                              Isolate* isolate) {
+  // After serialization and reloading a snapshot, the roots end up at different
+  // addresses than where they are during mksnapshot, so we must check
+  // IsGeneratingEmbeddedBuiltins here.
+  if (COMPRESS_POINTERS_BOOL && RootsTable::IsImmortalImmovable(root_index) &&
+      !isolate->IsGeneratingEmbeddedBuiltins()) {
+    auto compressed = CompressTagged(isolate->root(root_index).ptr());
+    return static_cast<int32_t>(compressed);
+  }
+  return {};
+}
+
+}  // namespace
+
 void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
   DCHECK(root_array_available_);
+  if (auto safe_root = GetSafeCompressedRoot(index, isolate())) {
+    leaq(destination, Operand(kRootRegister, *safe_root));
+    return;
+  }
   movq(destination,
        Operand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
 }
