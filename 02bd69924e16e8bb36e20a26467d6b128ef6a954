@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "8d11e7a8_30d2bb64",
+        "filename": "src/deoptimizer/arm64/deoptimizer-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-08-10T08:33:15Z",
+      "side": 1,
+      "message": "Should I use that all the time instead of #ifdef?",
+      "parentUuid": "89637c42_a49e72c9",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98f37701_f3e7c573",
         "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
         "patchSetId": 5
@@ -64,6 +82,24 @@
       "writtenOn": "2020-07-29T13:00:32Z",
       "side": 1,
       "message": "Can we just move this logic into pointer-authentication-arm64.h rather than adding a new header for the single function.",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6733ac3_154f8101",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-08-10T08:33:15Z",
+      "side": 1,
+      "message": "The idea here was that since SignAndCheckPC was only used in the deoptimizer it would make more sense to have it inside a deoptimizer-specific file.",
+      "parentUuid": "98f37701_f3e7c573",
       "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "0c85ee9e_cccdf682",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-08-10T08:33:15Z",
+      "side": 1,
+      "message": "SignPCWithSP no longer exists, we wanted to get rid of this generic signing function, so it\u0027s been replaced with this version that does the check against the allow list, before returning the signed pc.",
+      "parentUuid": "5e41aef3_c6e0f3b0",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cecbbd6e_2e8470ee",
         "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
         "patchSetId": 5
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "769992d0_633880dc",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-08-10T08:33:15Z",
+      "side": 1,
+      "message": "No, because then we would have a generic signing gadget in the code base that could be used by an attacker to sign and return a random address. Performing the check between the signing and the returning of the pc prevents that.",
+      "parentUuid": "cecbbd6e_2e8470ee",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfc8729b_3cd3afe6",
         "filename": "src/deoptimizer/deoptimizer-cfi-empty.cc",
         "patchSetId": 5
@@ -115,6 +187,24 @@
       "writtenOn": "2020-07-29T13:00:32Z",
       "side": 1,
       "message": "I don\u0027t think we need to special case this for CFI - we could just always check that the deoptimizer is using a valid return address irrespective of whether CFI is enabled but only do the signing if CFI is enabled. If so, no need for these extra files, just have IsValidReturnAddress in deoptimizer.cc instead",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dae574c_14a92110",
+        "filename": "src/deoptimizer/deoptimizer-cfi-empty.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-08-10T08:33:15Z",
+      "side": 1,
+      "message": "Currently the pc is checked in FrameDescription::SetPc only when cfi is enabled, we could indeed change that, but this file is used when building mksnapshot so it does not have anything to do with whether cfi is enabled or not. Since IsValidReturnAddress uses builtin addresses it can only be built after mksnapshot so we need this dummy version.",
+      "parentUuid": "dfc8729b_3cd3afe6",
       "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
