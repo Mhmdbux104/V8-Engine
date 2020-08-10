@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "650b02bc_2c3fb64f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-10T12:44:43Z",
+      "side": 1,
+      "message": "Hi Simon,\n\nI\u0027m changing v8-debugger-agent-impl.cc to support sending skip lists on a step over, and I need owner approval. \nThe skip list contains locations where we do not want to stop. The design doc is here:\n\nhttps://docs.google.com/document/d/1GLzRZu-JPrNejZM-Pha6_82V8AO9MHhzsPCBYxtfvMs/edit?usp\u003dsharing\n\nPTAL! ",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35576c7e_8c0a1791",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
