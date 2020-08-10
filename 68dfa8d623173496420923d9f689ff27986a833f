@@ -807,6 +807,24 @@
     },
     {
       "key": {
+        "uuid": "8bc9b2eb_4b9e1ecb",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T13:35:47Z",
+      "side": 1,
+      "message": "For reference here\u0027s the main part of the unrolled sequence\n\n0x2f5000084fa8    e8  83fa08         cmpl rdx,0x8\n0x2f5000084fab    eb  0f8421000000   jz 0x2f5000084fd2  \u003c+0x112\u003e\n0x2f5000084fb1    f1  83fa06         cmpl rdx,0x6\n0x2f5000084fb4    f4  0f8422000000   jz 0x2f5000084fdc  \u003c+0x11c\u003e\n0x2f5000084fba    fa  83fa04         cmpl rdx,0x4\n0x2f5000084fbd    fd  0f8423000000   jz 0x2f5000084fe6  \u003c+0x126\u003e\n0x2f5000084fc3   103  83fa02         cmpl rdx,0x2\n0x2f5000084fc6   106  0f8424000000   jz 0x2f5000084ff0  \u003c+0x130\u003e\n0x2f5000084fcc   10c  cc             int3l\n0x2f5000084fcd   10d  e987000000     jmp 0x2f5000085059  \u003c+0x199\u003e\n0x2f5000084fd2   112  4439411f       cmpl [rcx+0x1f],r8\n0x2f5000084fd6   116  0f844e000000   jz 0x2f500008502a  \u003c+0x16a\u003e\n0x2f5000084fdc   11c  44394117       cmpl [rcx+0x17],r8\n0x2f5000084fe0   120  0f843a000000   jz 0x2f5000085020  \u003c+0x160\u003e\n0x2f5000084fe6   126  4439410f       cmpl [rcx+0xf],r8\n0x2f5000084fea   12a  0f8426000000   jz 0x2f5000085016  \u003c+0x156\u003e\n0x2f5000084ff0   130  44394107       cmpl [rcx+0x7],r8\n0x2f5000084ff4   134  0f8412000000   jz 0x2f500008500c  \u003c+0x14c\u003e\n0x2f5000084ffa   13a  49c7c502000000 REX.W movq r13,0x2\n0x2f5000085001   141  e83af00f00     call 0x2f5000184040     ;; bailout deoptimization bailout\n0x2f5000085006   146  cc             int3l\n0x2f5000085007   147  e94d000000     jmp 0x2f5000085059  \u003c+0x199\u003e\n0x2f500008500c   14c  ba01000000     movl rdx,0x1\n0x2f5000085011   151  e919000000     jmp 0x2f500008502f  \u003c+0x16f\u003e\n0x2f5000085016   156  ba03000000     movl rdx,0x3\n0x2f500008501b   15b  e90f000000     jmp 0x2f500008502f  \u003c+0x16f\u003e\n0x2f5000085020   160  ba05000000     movl rdx,0x5\n0x2f5000085025   165  e905000000     jmp 0x2f500008502f  \u003c+0x16f\u003e\n0x2f500008502a   16a  ba07000000     movl rdx,0x7\n0x2f500008502f   16f  49b88806000000000000 REX.W movq r8,0x688\n0x2f5000085039   179  4439449107     cmpl [rcx+rdx*4+0x7],r8\n0x2f500008503e   17e  0f85b1010000   jnz 0x2f50000851f5  \u003c+0x335\u003e\n0x2f5000085044   184  e910000000     jmp 0x2f5000085059  \u003c+0x199\u003e",
+      "parentUuid": "0e2df50e_f51b6dc1",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edd19dac_58198f83",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
