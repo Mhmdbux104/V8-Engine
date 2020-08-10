@@ -248,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "e70be006_84dc1b5b",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T05:42:57Z",
+      "side": 1,
+      "message": "Hm I think you\u0027re right.. I was looking at SmiToString [0], and AFAICT it unconditionally creates and sets the hash without looking at kMaxCachedArrayIndexLength. Maybe jkummerow can shed some light here, Jakob could you verify whether the kMaxCachedArrayIndexLength should be checked or not (both here and in factory)?\n\n[0] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/factory.cc;l\u003d3041;drc\u003d933c7a41b9de3dcadab9eb3b5aee1a2e13d68f6a",
+      "parentUuid": "f93ab835_3a8241b4",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 74
+      },
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cc8bc52_deceec61",
         "filename": "src/builtins/number.tq",
         "patchSetId": 8
