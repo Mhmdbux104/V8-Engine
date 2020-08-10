@@ -16,6 +16,98 @@
       "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06f11834_22d75824",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-10T10:36:55Z",
+      "side": 1,
+      "message": "why add a \"value\" to the macro, rather than shifting by `1 \u003c\u003c CodeKind::k#name` ?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 8
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b95668d_52c9fc31",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-10T10:36:55Z",
+      "side": 1,
+      "message": "This is simplified with DEFINE_OPERATORS_FOR_FLAGS",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 14
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50cd44bf_f035f190",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-10T10:36:55Z",
+      "side": 1,
+      "message": "It just occurred to me that this might return false for functions with bytecode that has been aged away...",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1c719d_f7f3eb54",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-10T10:36:55Z",
+      "side": 1,
+      "message": "Can there be more than one?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
