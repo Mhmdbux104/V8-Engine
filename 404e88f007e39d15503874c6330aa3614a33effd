@@ -16,6 +16,91 @@
       "revId": "404e88f007e39d15503874c6330aa3614a33effd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "491206c4_ae0c5e6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-10T12:02:54Z",
+      "side": 1,
+      "message": "LGTM from my side (with some nits), but I don\u0027t have much ownership here.\nBenedikt covers src/debug, but you will still need src/inspector owner LGTM (e.g. Yang).",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35576c7e_8c0a1791",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-10T12:02:54Z",
+      "side": 1,
+      "message": "Are skipLists required to be \"maximally merged\"? Otherwise I think the logic is incorrect for lists such as [0, 4, 4, 7], i.e. skipping ranges [0,4) and [4,7). For position 4, we would return false.",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f089cd_cd731fe9",
+        "filename": "test/inspector/debugger/stepping-with-skiplist.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-10T12:02:54Z",
+      "side": 1,
+      "message": "nit: syntax highlighting and other IDE support works better if you first define the function, and then add the string representation of it, i.e.:\n\nfunction test(input) { ... }\ncontextGroup.addScript(`${test} //# sourceURL\u003dtest.js`);",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "344f5e0b_44a3383c",
+        "filename": "test/inspector/debugger/wasm-stepping-with-skiplist.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-10T12:02:54Z",
+      "side": 1,
+      "message": "Can we define all these offsets as constants, similar to {loop_start_offset}?",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8bd1612_2fd13586",
+        "filename": "test/inspector/debugger/wasm-stepping-with-skiplist.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-10T12:02:54Z",
+      "side": 1,
+      "message": "Since {startLine} and {endLine} are always 0, you could skip those arguments and hard-code them to 0 below.",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
