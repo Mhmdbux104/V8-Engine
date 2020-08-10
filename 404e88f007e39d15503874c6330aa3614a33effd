@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3349ad92_32de03a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-10T04:26:45Z",
+      "side": 1,
+      "message": "Hi Benedikt, hi Clemens,\n\nhere\u0027s the implementation for the step over in the inspector. PTAL!",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
