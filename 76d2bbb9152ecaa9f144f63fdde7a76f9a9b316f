@@ -16,6 +16,23 @@
       "revId": "76d2bbb9152ecaa9f144f63fdde7a76f9a9b316f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c1ba2aa_c97212cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-10T10:27:31Z",
+      "side": 1,
+      "message": "Thanks Santiago! lgtm.",
+      "revId": "76d2bbb9152ecaa9f144f63fdde7a76f9a9b316f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
