@@ -265,6 +265,46 @@ class Heap {
     const char* event_name_;
   };
 
+  class ExternalMemoryAccounting {
+   public:
+    int64_t total() { return total_; }
+    int64_t limit() { return limit_; }
+    int64_t low_since_mark_compact() { return low_since_mark_compact_; }
+
+    void reset_after_gc() {
+      // Register the amount of external allocated memory.
+      low_since_mark_compact_ = total_;
+      limit_ = total_ + kExternalAllocationSoftLimit;
+    }
+
+    int64_t update(int64_t delta) {
+      const int64_t amount = total_ + delta;
+      total_ = amount;
+      if (amount < low_since_mark_compact_) {
+        low_since_mark_compact_ = amount;
+        limit_ = amount + kExternalAllocationSoftLimit;
+      }
+      return amount;
+    }
+
+    int64_t promoted() {
+      if (total_ <= low_since_mark_compact_) {
+        return 0;
+      }
+      return static_cast<uint64_t>(total_ - low_since_mark_compact_);
+    }
+
+   private:
+    // The amount of external memory registered through the API.
+    int64_t total_ = 0;
+
+    // The limit when to trigger memory pressure from the API.
+    int64_t limit_ = kExternalAllocationSoftLimit;
+
+    // Caches the amount of external memory registered at the last MC.
+    int64_t low_since_mark_compact_ = 0;
+  };
+
   using PretenuringFeedbackMap =
       std::unordered_map<AllocationSite, size_t, Object::Hasher>;
 
@@ -667,7 +707,8 @@ class Heap {
   int64_t external_memory_hard_limit() { return max_old_generation_size_ / 2; }
 
   V8_INLINE int64_t external_memory();
-  V8_INLINE void update_external_memory(int64_t delta);
+  int64_t external_memory_limit();
+  V8_INLINE int64_t update_external_memory(int64_t delta);
 
   V8_EXPORT_PRIVATE size_t YoungArrayBufferBytes();
   V8_EXPORT_PRIVATE size_t OldArrayBufferBytes();
@@ -1961,6 +2002,7 @@ class Heap {
 
   // The amount of memory that has been freed concurrently.
   std::atomic<uintptr_t> external_memory_concurrently_freed_{0};
+  ExternalMemoryAccounting external_memory_;
 
   // This can be calculated directly from a pointer to the heap; however, it is
   // more expedient to get at the isolate directly from within Heap methods.
