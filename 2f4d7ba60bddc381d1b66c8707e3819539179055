@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "165756dc_50342091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-10T08:09:24Z",
+      "side": 1,
+      "message": "I think this makes sense -- I believe this was initially avoided because of AST size issues, but I think it\u0027s a reasonable tradeoff for the better error message.",
+      "revId": "2f4d7ba60bddc381d1b66c8707e3819539179055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
