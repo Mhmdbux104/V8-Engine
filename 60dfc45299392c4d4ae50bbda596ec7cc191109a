@@ -16,6 +16,23 @@
       "revId": "60dfc45299392c4d4ae50bbda596ec7cc191109a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b21a2e_522b768a",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-10T14:05:33Z",
+      "side": 1,
+      "message": "Can you add a comment here that we return \"Failed()\" here because the interpreter did not finish, and so we don\u0027t know if there is an infinite loop or not?",
+      "revId": "60dfc45299392c4d4ae50bbda596ec7cc191109a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
