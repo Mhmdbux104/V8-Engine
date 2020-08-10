@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f630857_abb4819a",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-10T11:18:12Z",
+      "side": 1,
+      "message": "Does this need the \u0027kind \u003d\u003d CodeKind::BUILTIN\u0027?\n\nThis check has the interesting property that code().is_interpreter_trampoline_builtin() will (probably?) still be true when bytecode is aged away.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 77
+      },
+      "revId": "8f5c8cdbcda92991f6e4ae87edd8b1fc90bc343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
