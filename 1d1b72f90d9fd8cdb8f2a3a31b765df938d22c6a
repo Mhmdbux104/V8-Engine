@@ -87,6 +87,63 @@
       "revId": "1d1b72f90d9fd8cdb8f2a3a31b765df938d22c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6020fdf3_83dfcb9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-10T09:57:14Z",
+      "side": 1,
+      "message": "Thanks Seth, and sorry for the delay. LGTM with some minor suggestions.\nI already reviewed it now, but in general I do suggest submitting refactorings separately to keep the main CL size down for such large changes.\nThanks for the thorough comments, they help a lot.",
+      "revId": "1d1b72f90d9fd8cdb8f2a3a31b765df938d22c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a74b84b_c1b29367",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-10T09:57:14Z",
+      "side": 1,
+      "message": "There are two unused bits in \"bits_\", can we use them instead of adding a new field?",
+      "revId": "1d1b72f90d9fd8cdb8f2a3a31b765df938d22c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7821d6d3_0c399457",
+        "filename": "src/compiler/backend/spill-placer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-10T09:57:14Z",
+      "side": 1,
+      "message": "src/base/bits-iterator.h provides the same functionality, let\u0027s try to reuse that.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "1d1b72f90d9fd8cdb8f2a3a31b765df938d22c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
