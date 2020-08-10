@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_CODE_KIND_H_
 #define V8_OBJECTS_CODE_KIND_H_
 
+#include "src/base/flags.h"
 #include "src/flags/flags.h"
 
 namespace v8 {
@@ -14,28 +15,29 @@ namespace internal {
 // disambiguated Turboprop, Turbofan, and NCI code kinds.
 // TODO(jgruber): Rename STUB to DEOPT_ENTRIES_OR_FOR_TESTING, or split it into
 // DEOPT_ENTRIES and FOR_TESTING, or convert DEOPT_ENTRIES into a builtin.
-#define CODE_KIND_LIST(V)  \
-  V(OPTIMIZED_FUNCTION)    \
-  V(BYTECODE_HANDLER)      \
-  V(STUB)                  \
-  V(BUILTIN)               \
-  V(REGEXP)                \
-  V(WASM_FUNCTION)         \
-  V(WASM_TO_CAPI_FUNCTION) \
-  V(WASM_TO_JS_FUNCTION)   \
-  V(JS_TO_WASM_FUNCTION)   \
-  V(JS_TO_JS_FUNCTION)     \
-  V(C_WASM_ENTRY)          \
-  V(INTERPRETED_FUNCTION)  \
-  V(NATIVE_CONTEXT_INDEPENDENT)
+// The entries below specify (name, value).
+#define CODE_KIND_LIST(V)     \
+  V(OPTIMIZED_FUNCTION, 0)    \
+  V(BYTECODE_HANDLER, 1)      \
+  V(STUB, 2)                  \
+  V(BUILTIN, 3)               \
+  V(REGEXP, 4)                \
+  V(WASM_FUNCTION, 5)         \
+  V(WASM_TO_CAPI_FUNCTION, 6) \
+  V(WASM_TO_JS_FUNCTION, 7)   \
+  V(JS_TO_WASM_FUNCTION, 8)   \
+  V(JS_TO_JS_FUNCTION, 9)     \
+  V(C_WASM_ENTRY, 10)         \
+  V(INTERPRETED_FUNCTION, 11) \
+  V(NATIVE_CONTEXT_INDEPENDENT, 12)
 
 enum class CodeKind {
-#define DEFINE_CODE_KIND_ENUM(name) name,
+#define DEFINE_CODE_KIND_ENUM(name, value) name = value,
   CODE_KIND_LIST(DEFINE_CODE_KIND_ENUM)
 #undef DEFINE_CODE_KIND_ENUM
 };
 
-#define V(name) +1
+#define V(...) +1
 static constexpr int kCodeKindCount = CODE_KIND_LIST(V);
 #undef V
 
@@ -49,15 +51,18 @@ inline bool CodeKindIsNativeContextIndependentJSFunction(CodeKind kind) {
   return kind == CodeKind::NATIVE_CONTEXT_INDEPENDENT;
 }
 
-inline bool CodeKindIsBuiltinOrJSFunction(CodeKind kind) {
-  return kind == CodeKind::BUILTIN || kind == CodeKind::INTERPRETED_FUNCTION ||
-         kind == CodeKind::OPTIMIZED_FUNCTION ||
-         kind == CodeKind::NATIVE_CONTEXT_INDEPENDENT;
-}
-
 inline bool CodeKindIsOptimizedJSFunction(CodeKind kind) {
   return kind == CodeKind::OPTIMIZED_FUNCTION ||
          kind == CodeKind::NATIVE_CONTEXT_INDEPENDENT;
+}
+
+inline bool CodeKindIsJSFunction(CodeKind kind) {
+  return kind == CodeKind::INTERPRETED_FUNCTION ||
+         CodeKindIsOptimizedJSFunction(kind);
+}
+
+inline bool CodeKindIsBuiltinOrJSFunction(CodeKind kind) {
+  return kind == CodeKind::BUILTIN || CodeKindIsJSFunction(kind);
 }
 
 inline bool CodeKindCanDeoptimize(CodeKind kind) {
@@ -71,6 +76,31 @@ inline CodeKind CodeKindForTopTier() {
   return FLAG_turbo_nci_as_highest_tier ? CodeKind::NATIVE_CONTEXT_INDEPENDENT
                                         : CodeKind::OPTIMIZED_FUNCTION;
 }
+
+// The dedicated CodeKindFlag enum represents all code kinds in a format
+// suitable for bit sets.
+enum class CodeKindFlag {
+#define V(name, value) name = 1 << value,
+  CODE_KIND_LIST(V)
+#undef V
+};
+STATIC_ASSERT(kCodeKindCount <= kInt32Size * kBitsPerByte);
+
+// CodeKinds represents a set of CodeKind.
+using CodeKinds = base::Flags<CodeKindFlag>;
+
+static constexpr CodeKinds kJSFunctionCodeKindsMask{
+    // NOLINTNEXTLINE(whitespace/braces)
+    CodeKinds{CodeKindFlag::INTERPRETED_FUNCTION} |
+    // NOLINTNEXTLINE(whitespace/braces)
+    CodeKinds{CodeKindFlag::OPTIMIZED_FUNCTION} |
+    // NOLINTNEXTLINE(whitespace/braces)
+    CodeKinds{CodeKindFlag::NATIVE_CONTEXT_INDEPENDENT}};
+static constexpr CodeKinds kOptimizedJSFunctionCodeKindsMask{
+    // NOLINTNEXTLINE(whitespace/braces)
+    CodeKinds{CodeKindFlag::OPTIMIZED_FUNCTION} |
+    // NOLINTNEXTLINE(whitespace/braces)
+    CodeKinds{CodeKindFlag::NATIVE_CONTEXT_INDEPENDENT}};
 
 }  // namespace internal
 }  // namespace v8

@@ -1376,7 +1376,7 @@ class Counters : public std::enable_shared_from_this<Counters> {
 #define COUNTER_ID(name) kCountOf##name, kSizeOf##name,
     INSTANCE_TYPE_LIST(COUNTER_ID)
 #undef COUNTER_ID
-#define COUNTER_ID(name) kCountOfCODE_TYPE_##name, \
+#define COUNTER_ID(name, ...) kCountOfCODE_TYPE_##name, \
     kSizeOfCODE_TYPE_##name,
     CODE_KIND_LIST(COUNTER_ID)
 #undef COUNTER_ID
@@ -1457,7 +1457,7 @@ class Counters : public std::enable_shared_from_this<Counters> {
   INSTANCE_TYPE_LIST(SC)
 #undef SC
 
-#define SC(name)                            \
+#define SC(name, ...)                       \
   StatsCounter size_of_CODE_TYPE_##name##_; \
   StatsCounter count_of_CODE_TYPE_##name##_;
   CODE_KIND_LIST(SC)

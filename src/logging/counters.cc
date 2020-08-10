@@ -233,7 +233,7 @@ Counters::Counters(Isolate* isolate)
   {&Counters::size_of_##name##_, "c:" "V8.SizeOf_" #name},
       INSTANCE_TYPE_LIST(SC)
 #undef SC
-#define SC(name)                            \
+#define SC(name, ...)                            \
   {&Counters::count_of_CODE_TYPE_##name##_, \
     "c:" "V8.CountOf_CODE_TYPE-" #name},     \
   {&Counters::size_of_CODE_TYPE_##name##_,  \
@@ -270,7 +270,7 @@ void Counters::ResetCounterFunction(CounterLookupCallback f) {
   INSTANCE_TYPE_LIST(SC)
 #undef SC
 
-#define SC(name)                        \
+#define SC(name, ...)                   \
   count_of_CODE_TYPE_##name##_.Reset(); \
   size_of_CODE_TYPE_##name##_.Reset();
   CODE_KIND_LIST(SC)
