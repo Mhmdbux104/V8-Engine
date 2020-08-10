@@ -925,6 +925,24 @@
     },
     {
       "key": {
+        "uuid": "c2bed8c1_c0b0f405",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-10T12:21:16Z",
+      "side": 1,
+      "message": "Unconditional deopts are handled differently from conditional ones, e.g. they are not in the effect chain. (I don\u0027t know why.) I suggested the workaround to Sathya so that he doesn\u0027t need to spend more time on this aspect.",
+      "parentUuid": "6c4f53c7_8f966da4",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c560252_a3d147d6",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 3
