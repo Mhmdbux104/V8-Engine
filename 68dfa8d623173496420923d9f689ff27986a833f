@@ -433,6 +433,24 @@
     },
     {
       "key": {
+        "uuid": "73ff7300_821087c5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T13:29:25Z",
+      "side": 1,
+      "message": "I think the pragmatic approach is to have compile-time max label count, allocated in a C array. Like this https://paste.googleplex.com/6429810319425536. Simple and clean, the only drawback is you\u0027ll have to update the compile-time constant to experiment with larger runtime flag values.\n\nA recursive approach that stores labels on the stack would also be possible.",
+      "parentUuid": "e8b93430_3fd26ac1",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e8a1602_2c065b68",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -772,6 +790,23 @@
     },
     {
       "key": {
+        "uuid": "0e2df50e_f51b6dc1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T13:29:25Z",
+      "side": 1,
+      "message": "A general comment after building this CL locally:\n\nThe lowered dynamic map check produces a ~160 byte instruction sequence at each map check. That seems a bit big.. Did you consider moving the actual map check (maybe just for the polymorphic case) to a builtin, and just calling DynamicCheckMaps(handler, value_map) from the optimized code? The builtin could return passed/not-passed. If we take the builtin approach, IMO we should move straight there and not do these ECL modifications first.\n\nBesides that, I also noticed that the deoptimize for kMissingMap generates unreachable code even in release builds\n\n0x2f5000084fee   12e  e84df00f00     call 0x2f5000184040     ;; bailout deoptimization bailout\n0x2f5000084ff3   133  cc             int3l\n0x2f5000084ff4   134  e943000000     jmp 0x2f500008503c  \u003c+0x17c\u003e // unreachable",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edd19dac_58198f83",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -937,6 +972,24 @@
       "side": 1,
       "message": "Unconditional deopts are handled differently from conditional ones, e.g. they are not in the effect chain. (I don\u0027t know why.) I suggested the workaround to Sathya so that he doesn\u0027t need to spend more time on this aspect.",
       "parentUuid": "6c4f53c7_8f966da4",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf4aa7cf_b4930fb9",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-10T13:29:25Z",
+      "side": 1,
+      "message": "I see.. I had a quick go at this locally and I suspect Deoptimize operator support is just incomplete. With this diff https://paste.googleplex.com/6252348173189120 it seems to work.\n\nIf you want to stick with the workaround for this CL that\u0027s fine by me, but in that case please remove the gasm::Deoptimize method, pass IntPtrConstant(0) at use-sites, and add a TODO to use Deoptimize instead.",
+      "parentUuid": "c2bed8c1_c0b0f405",
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
