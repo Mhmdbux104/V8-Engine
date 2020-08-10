@@ -267,7 +267,7 @@ void ObjectStats::PrintJSON(const char* key) {
 #define INSTANCE_TYPE_WRAPPER(name) \
   PrintInstanceTypeJSON(key, gc_count, #name, name);
 
-#define VIRTUAL_INSTANCE_TYPE_WRAPPER(name) \
+#define VIRTUAL_INSTANCE_TYPE_WRAPPER(name, ...) \
   PrintInstanceTypeJSON(key, gc_count, #name, FIRST_VIRTUAL_TYPE + name);
 
   INSTANCE_TYPE_LIST(INSTANCE_TYPE_WRAPPER)
@@ -326,7 +326,7 @@ void ObjectStats::Dump(std::stringstream& stream) {
 
 #define INSTANCE_TYPE_WRAPPER(name) DumpInstanceTypeData(stream, #name, name);
 
-#define VIRTUAL_INSTANCE_TYPE_WRAPPER(name) \
+#define VIRTUAL_INSTANCE_TYPE_WRAPPER(name, ...) \
   DumpInstanceTypeData(stream, #name, FIRST_VIRTUAL_TYPE + name);
 
   INSTANCE_TYPE_LIST(INSTANCE_TYPE_WRAPPER);
@@ -1022,8 +1022,8 @@ namespace {
 
 ObjectStats::VirtualInstanceType CodeKindToVirtualInstanceType(CodeKind kind) {
   switch (kind) {
-#define CODE_KIND_CASE(type) \
-  case CodeKind::type:       \
+#define CODE_KIND_CASE(type, ...) \
+  case CodeKind::type:            \
     return ObjectStats::type;
     CODE_KIND_LIST(CODE_KIND_CASE)
 #undef CODE_KIND_CASE

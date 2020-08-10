@@ -9,8 +9,8 @@ namespace internal {
 
 const char* CodeKindToString(CodeKind kind) {
   switch (kind) {
-#define CASE(name)     \
-  case CodeKind::name: \
+#define CASE(name, ...) \
+  case CodeKind::name:  \
     return #name;
     CODE_KIND_LIST(CASE)
 #undef CASE

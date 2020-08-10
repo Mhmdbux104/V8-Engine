@@ -24,7 +24,7 @@ bool Contains(const std::unordered_set<T>& set, T needle) {
 
 TEST(ObjectStats, NoClashWithInstanceTypes) {
   std::unordered_set<const char*> virtual_types;
-#define ADD_VIRTUAL_INSTANCE_TYPE(type) virtual_types.insert(#type);
+#define ADD_VIRTUAL_INSTANCE_TYPE(type, ...) virtual_types.insert(#type);
   VIRTUAL_INSTANCE_TYPE_LIST(ADD_VIRTUAL_INSTANCE_TYPE)
 #undef ADD_VIRTUAL_INSTANCE_TYPE
 #define CHECK_REGULARINSTANCE_TYPE(type) \
