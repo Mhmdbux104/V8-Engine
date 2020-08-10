@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "f2dffddd_826aaf20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-10T10:10:58Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.",
+      "revId": "abdc0cb2c1cc65387cebd977217160c531f7ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0530efb6_ff095569",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -50,6 +67,24 @@
       "revId": "abdc0cb2c1cc65387cebd977217160c531f7ed46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cb7f065_a4b8214e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3518,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-10T10:10:58Z",
+      "side": 1,
+      "message": "See my overall CL comment:\n\nI used \"NewDefault\" instead of \"NewDefaultWithRtt\" as the internal name for things for two reasons: (1) it\u0027s shorter, and (2) now that there are no \"new\" instructions without RTT any more, my understanding is that the plan is to drop the \"_with_rtt\" part from the official names, so \"new_default\" will likely end up being the final name for these instructions anyway.",
+      "parentUuid": "0530efb6_ff095569",
+      "revId": "abdc0cb2c1cc65387cebd977217160c531f7ed46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
