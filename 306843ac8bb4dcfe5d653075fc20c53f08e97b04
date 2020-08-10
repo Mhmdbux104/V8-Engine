@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "181b685d_a76c9fcb",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-10T11:44:10Z",
+      "side": 1,
+      "message": "I don\u0027t remember with certainty, but there was probably a reason to do it this way: computing the hash of a string can be useful (i.e. avoid a slow path down the line) even when it\u0027s not a cacheable array index, and MakeArrayIndexHash is extremely cheap (~3 machine instructions). If you want to experiment with changing this, I would strongly recommend to do so in a separate CL, so that any performance impact is clearly isolated, and you\u0027ll know what to revert if there are any regressions.",
+      "parentUuid": "e70be006_84dc1b5b",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 74
+      },
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cc8bc52_deceec61",
         "filename": "src/builtins/number.tq",
         "patchSetId": 8
