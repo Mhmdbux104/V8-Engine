@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f61f99cd_fd548ebb",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-11T05:24:57Z",
+      "side": 1,
+      "message": "comment: This veers a bit into personal opinion; I slightly prefer\n\n bool GetSafeCompressedRoot(RootIndex,Isolate*,int32_t* offset_out)\n\nto optional types. The optional variant feels like using fancy features where it\u0027s not really needed or beneficial. Marking this as resolved, your call whether to update or not.",
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13e5c86a_b4099318",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-11T05:24:57Z",
+      "side": 1,
+      "message": "I think it\u0027s better here to get the offset explicitly\n\n obj.ptr() - isolate_data-\u003eisolate_root()\n\nThat way we don\u0027t rely on the used compression scheme. Perhaps add it to TurboAssembler, like https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/turbo-assembler.cc;l\u003d93;drc\u003d23f61cb65a94208dc2c4728e895e87d47f64a8b6.\n\nIn fact perhaps this optimization could be entirely implemented there in a platform-independent way, using LoadRootRegisterOffset.\n\nAlso, this optimization is not really restricted to roots, is it? We could additionally apply it to everything in (compressed ptr) RO space.\n\nA final thought, please check if/how this affects disassembly. We try to detect and print root-relative accesses here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/diagnostics/x64/disasm-x64.cc;l\u003d437;drc\u003d93b78a6c7c5fe4db1c03871aebe053e85273f82d.",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 36
+      },
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01803a51_30c8c419",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-11T05:24:57Z",
+      "side": 1,
+      "message": "nit: please spell out the type here.",
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
