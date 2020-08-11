@@ -51,6 +51,23 @@
       "revId": "ff7ae93c95bf304e038b3448dc60c948bf2abdcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5d683e0_406640aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2020-08-11T17:36:27Z",
+      "side": 1,
+      "message": "Given that ES Module/Wasm integration is still at Phase 2 in the Wasm CG, this seems premature to me. Is there something you\u0027re aiming to solve in the short term through this refactor?",
+      "revId": "ff7ae93c95bf304e038b3448dc60c948bf2abdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
