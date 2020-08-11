@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "719fd249_8d20b49d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T13:12:30Z",
+      "side": 1,
+      "message": "Landing this CL and moving the remaining conversation to the stepping in CL (http://crrev.com/c/2345224)! Thanks for the reviews!",
+      "revId": "fa00e1e174e68fd44c7b54f356da4cfcb25ad644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42c0b72f_ac6abe53",
         "filename": "test/inspector/debugger/stepping-with-skiplist.js",
         "patchSetId": 14
@@ -97,6 +114,30 @@
       "revId": "fa00e1e174e68fd44c7b54f356da4cfcb25ad644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "905e9338_f760bd61",
+        "filename": "test/inspector/debugger/stepping-with-skiplist.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T13:12:30Z",
+      "side": 1,
+      "message": "I\u0027m closing this one here, and I\u0027m moving this discussion to the other CL. Will ping you as soon as I have added the mentioned test case so that you can check whether that\u0027s what you meant!",
+      "parentUuid": "64459cef_290b0027",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "fa00e1e174e68fd44c7b54f356da4cfcb25ad644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
