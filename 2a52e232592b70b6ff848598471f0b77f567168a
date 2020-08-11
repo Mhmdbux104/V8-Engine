@@ -39,6 +39,30 @@
       "revId": "2a52e232592b70b6ff848598471f0b77f567168a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1be6ebd_edbf8ee8",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-11T12:27:09Z",
+      "side": 1,
+      "message": "Yes. Do you think it\u0027s substantially better?\nThe CHECK expresses a bit more that we want to check that instantiation succeeded, whereas the \"ToHandleChecked\" expresses that we assume that this will always work. Since we are in fuzzer code here, I slightly prefer the explicit CHECK.",
+      "parentUuid": "85265cdf_627b7475",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 23
+      },
+      "revId": "2a52e232592b70b6ff848598471f0b77f567168a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
