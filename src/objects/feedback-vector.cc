@@ -588,9 +588,13 @@ bool FeedbackNexus::ConfigureMegamorphic(IcCheckType property_type) {
 }
 
 Map FeedbackNexus::GetFirstMap() const {
-  MapHandles maps;
-  ExtractMaps(&maps);
-  if (!maps.empty()) return *maps.at(0);
+  DisallowHeapAllocation no_gc;
+
+  FeedbackIterator it(this);
+  if (!it.done()) {
+    return it.map();
+  }
+
   return Map();
 }
 
@@ -964,107 +968,37 @@ void FeedbackNexus::ConfigurePolymorphic(
 }
 
 int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
-  DCHECK(IsLoadICKind(kind()) || IsStoreICKind(kind()) ||
-         IsKeyedLoadICKind(kind()) || IsKeyedStoreICKind(kind()) ||
-         IsStoreOwnICKind(kind()) || IsStoreDataPropertyInLiteralKind(kind()) ||
-         IsStoreInArrayLiteralICKind(kind()) || IsKeyedHasICKind(kind()));
-
   DisallowHeapAllocation no_gc;
   Isolate* isolate = GetIsolate();
-  MaybeObject feedback = GetFeedback();
-  bool is_named_feedback = IsPropertyNameFeedback(feedback);
-  HeapObject heap_object;
-  if ((feedback->GetHeapObjectIfStrong(&heap_object) &&
-       heap_object.IsWeakFixedArray()) ||
-      is_named_feedback) {
-    int found = 0;
-    WeakFixedArray array;
-    if (is_named_feedback) {
-      array =
-          WeakFixedArray::cast(GetFeedbackExtra()->GetHeapObjectAssumeStrong());
-    } else {
-      array = WeakFixedArray::cast(heap_object);
-    }
-    const int increment = 2;
-    HeapObject heap_object;
-    for (int i = 0; i < array.length(); i += increment) {
-      DCHECK(array.Get(i)->IsWeakOrCleared());
-      if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
-        Map map = Map::cast(heap_object);
-        maps->push_back(handle(map, isolate));
-        found++;
-      }
-    }
-    return found;
-  } else if (feedback->GetHeapObjectIfWeak(&heap_object)) {
-    Map map = Map::cast(heap_object);
-    maps->push_back(handle(map, isolate));
-    return 1;
+  int found = 0;
+  for (FeedbackIterator it(this); !it.done(); it.Advance()) {
+    Handle<Map> map = handle(it.map(), isolate);
+    maps->push_back(map);
+    found++;
   }
 
-  return 0;
+  return found;
 }
 
 int FeedbackNexus::ExtractMapsAndFeedbackImpl(
     std::vector<MapAndFeedback>* maps_and_feedback,
     bool try_update_deprecated) const {
-  DCHECK(IsLoadICKind(kind()) ||
-         IsStoreICKind(kind()) | IsKeyedLoadICKind(kind()) ||
-         IsKeyedStoreICKind(kind()) || IsStoreOwnICKind(kind()) ||
-         IsStoreDataPropertyInLiteralKind(kind()) ||
-         IsStoreInArrayLiteralICKind(kind()) || IsKeyedHasICKind(kind()));
 
   DisallowHeapAllocation no_gc;
   Isolate* isolate = GetIsolate();
-  MaybeObject feedback = GetFeedback();
-  bool is_named_feedback = IsPropertyNameFeedback(feedback);
-  HeapObject heap_object;
-  if ((feedback->GetHeapObjectIfStrong(&heap_object) &&
-       heap_object.IsWeakFixedArray()) ||
-      is_named_feedback) {
-    int found = 0;
-    WeakFixedArray array;
-    if (is_named_feedback) {
-      array =
-          WeakFixedArray::cast(GetFeedbackExtra()->GetHeapObjectAssumeStrong());
-    } else {
-      array = WeakFixedArray::cast(heap_object);
+  int found = 0;
+
+  for (FeedbackIterator it(this); !it.done(); it.Advance()) {
+    Handle<Map> map = handle(it.map(), isolate);
+    MaybeObjectHandle handler = handle(it.handler(), isolate);
+    if (try_update_deprecated && !Map::TryUpdate(isolate, map).ToHandle(&map)) {
+      continue;
     }
-    const int increment = 2;
-    HeapObject heap_object;
-    maps_and_feedback->reserve(array.length() / increment);
-    for (int i = 0; i < array.length(); i += increment) {
-      DCHECK(array.Get(i)->IsWeakOrCleared());
-      if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
-        MaybeObject handler = array.Get(i + 1);
-        if (!handler->IsCleared()) {
-          Handle<Map> map(Map::cast(heap_object), isolate);
-          if (try_update_deprecated &&
-              !Map::TryUpdate(isolate, map).ToHandle(&map)) {
-            continue;
-          }
-          maps_and_feedback->push_back(
-              MapAndHandler(map, handle(handler, isolate)));
-          found++;
-        }
-      }
-    }
-    return found;
-  } else if (feedback->GetHeapObjectIfWeak(&heap_object)) {
-    MaybeObject handler = GetFeedbackExtra();
-    if (!handler->IsCleared()) {
-      Handle<Map> map = handle(Map::cast(heap_object), isolate);
-      if (try_update_deprecated &&
-          !Map::TryUpdate(isolate, map).ToHandle(&map)) {
-        return 0;
-      }
-      maps_and_feedback->push_back(
-          MapAndHandler(map, handle(handler, isolate)));
-      return 1;
-    }
+    maps_and_feedback->push_back(MapAndHandler(map, handler));
+    found++;
   }
 
-  return 0;
+  return found;
 }
 
 int FeedbackNexus::ExtractMapsAndFeedback(
@@ -1109,42 +1043,11 @@ MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
          IsStoreOwnICKind(kind()) || IsStoreDataPropertyInLiteralKind(kind()) ||
          IsKeyedHasICKind(kind()));
 
-  MaybeObject feedback = GetFeedback();
-  Isolate* isolate = GetIsolate();
-  bool is_named_feedback = IsPropertyNameFeedback(feedback);
-  HeapObject heap_object;
-  if ((feedback->GetHeapObjectIfStrong(&heap_object) &&
-       heap_object.IsWeakFixedArray()) ||
-      is_named_feedback) {
-    WeakFixedArray array;
-    if (is_named_feedback) {
-      array =
-          WeakFixedArray::cast(GetFeedbackExtra()->GetHeapObjectAssumeStrong());
-    } else {
-      array = WeakFixedArray::cast(heap_object);
-    }
-    const int increment = 2;
-    HeapObject heap_object;
-    for (int i = 0; i < array.length(); i += increment) {
-      DCHECK(array.Get(i)->IsWeakOrCleared());
-      if (array.Get(i)->GetHeapObjectIfWeak(&heap_object)) {
-        Map array_map = Map::cast(heap_object);
-        if (array_map == *map && !array.Get(i + increment - 1)->IsCleared()) {
-          MaybeObject handler = array.Get(i + increment - 1);
-          DCHECK(IC::IsHandler(handler));
-          return handle(handler, isolate);
-        }
-      }
-    }
-  } else if (feedback->GetHeapObjectIfWeak(&heap_object)) {
-    Map cell_map = Map::cast(heap_object);
-    if (cell_map == *map && !GetFeedbackExtra()->IsCleared()) {
-      MaybeObject handler = GetFeedbackExtra();
-      DCHECK(IC::IsHandler(handler));
-      return handle(handler, isolate);
+  for (FeedbackIterator it(this); !it.done(); it.Advance()) {
+    if (it.map() == *map) {
+      return handle(it.handler(), GetIsolate());
     }
   }
-
   return MaybeObjectHandle();
 }
 
@@ -1492,5 +1395,82 @@ void FeedbackNexus::ResetTypeProfile() {
   SetFeedback(*FeedbackVector::UninitializedSentinel(GetIsolate()));
 }
 
+FeedbackIterator::FeedbackIterator(const FeedbackNexus* nexus)
+    : isolate_(nexus->GetIsolate()), done_(false), index_(-1), kind_(kUnknown) {
+  DCHECK(IsLoadICKind(nexus->kind()) ||
+         IsStoreICKind(nexus->kind()) | IsKeyedLoadICKind(nexus->kind()) ||
+         IsKeyedStoreICKind(nexus->kind()) || IsStoreOwnICKind(nexus->kind()) ||
+         IsStoreDataPropertyInLiteralKind(nexus->kind()) ||
+         IsStoreInArrayLiteralICKind(nexus->kind()) ||
+         IsKeyedHasICKind(nexus->kind()));
+
+  DisallowHeapAllocation no_gc;
+  MaybeObject feedback = nexus->GetFeedback();
+  bool is_named_feedback = IsPropertyNameFeedback(feedback);
+  HeapObject heap_object;
+
+  if ((feedback->GetHeapObjectIfStrong(&heap_object) &&
+       heap_object.IsWeakFixedArray()) ||
+      is_named_feedback) {
+    index_ = 0;
+    kind_ = kPolymorphic;
+    heap_object = feedback->GetHeapObjectAssumeStrong();
+    if (is_named_feedback) {
+      feedback_ =
+          handle(WeakFixedArray::cast(
+                     nexus->GetFeedbackExtra()->GetHeapObjectAssumeStrong()),
+                 isolate_);
+    } else {
+      feedback_ = handle(WeakFixedArray::cast(heap_object), isolate_);
+    }
+    AdvancePolymorphic();
+  } else if (feedback->GetHeapObjectIfWeak(&heap_object)) {
+    kind_ = kMonomorphic;
+    MaybeObject handler = nexus->GetFeedbackExtra();
+    if (!handler->IsCleared()) {
+      map_ = Map::cast(heap_object);
+      handler_ = handler;
+    } else {
+      done_ = true;
+    }
+  } else {
+    done_ = true;
+  }
+}
+
+void FeedbackIterator::Advance() {
+  CHECK(!done_);
+
+  if (kind_ == kMonomorphic) {
+    done_ = true;
+    return;
+  }
+
+  CHECK_EQ(kind_, kPolymorphic);
+  AdvancePolymorphic();
+}
+
+void FeedbackIterator::AdvancePolymorphic() {
+  CHECK(!done_);
+  CHECK_EQ(kind_, kPolymorphic);
+  int length = feedback_->length();
+  HeapObject heap_object;
+
+  while (index_ < length) {
+    if (feedback_->Get(index_)->GetHeapObjectIfWeak(&heap_object)) {
+      MaybeObject handler = feedback_->Get(index_ + kHandlerOffset);
+      if (!handler->IsCleared()) {
+        map_ = Map::cast(heap_object);
+        handler_ = handler;
+        index_ += kEntrySize;
+        return;
+      }
+    }
+    index_ += kEntrySize;
+  }
+
+  CHECK_EQ(index_, length);
+  done_ = true;
+}
 }  // namespace internal
 }  // namespace v8
