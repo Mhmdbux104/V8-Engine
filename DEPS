@@ -82,9 +82,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '7dff8d48fb647492bed34cfd788d3ccaf8e8da4d',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '113076662015f18c72ca5cb5b03517fdf2e7d2a6',
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '0fa91d0f3563276834b632b21d03fc327eff6c9c',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '531d992f00bbd6861b45ebff44c73f66fa172d5f',
   'third_party/icu':
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + '79326efe26e5440f530963704c3c0ff965b3a4ac',
   'third_party/instrumented_libraries':
@@ -233,7 +233,7 @@ deps = {
       'packages': [
           {
               'package': 'fuchsia/third_party/aemu/linux-amd64',
-              'version': 'NHKI_hy9EiYHTk25-SwU9lqq_Nmk1LQ748n-ZAtBu9YC'
+              'version': '7mfFEwCMeoNJuQNVzQmlqKp0tF2tojBPp8x4witZUIMC'
           },
       ],
       'condition': 'host_os == "linux" and checkout_fuchsia',
@@ -250,7 +250,7 @@ deps = {
       'dep_type': 'cipd',
   },
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '6b794b908e719f989cfaff8d5ebaf9b1dc749e7c',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'faabb9a8ea407bb38928800b04a529971d228473',
   'tools/luci-go': {
       'packages': [
         {
