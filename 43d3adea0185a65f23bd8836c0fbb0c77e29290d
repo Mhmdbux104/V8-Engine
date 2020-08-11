@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7ebd284_88fe1453",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-11T17:36:57Z",
+      "side": 1,
+      "message": "Thanks Sathya! I just have some minor comments apart from just one question regarding change in behaviour for ExtractMaps. I will take a detailed look tomorrow. Thanks! ",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6324b024_0f0cd858",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-11T17:36:57Z",
+      "side": 1,
+      "message": "I kind of like if there was a DCHECK on the expected kinds here to quickly see what are the expected uses of this function but it also makes it quite verbose. I don\u0027t have good suggestions here,",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d203950_0b35c069",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-11T17:36:57Z",
+      "side": 1,
+      "message": "Currently there are no calls with try_update_deprecated. Maybe we can drop this.",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef17f0d1_06ab1685",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-11T17:36:57Z",
+      "side": 1,
+      "message": "I know why you added this here, but it is a bit confusing when someone sees this and assumes it is OK to use this for LoadGlobal for example. Maybe we can extend this and add LoadGlobal and StoreGlobal and other kinds where it won\u0027t work too?",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d7f766_7d5a4a3a",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-11T17:36:57Z",
+      "side": 1,
+      "message": "Please rename kind_ to state_. I initially assumed it is the kind of IC.",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d86683ff_a6d92dfb",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-11T17:36:57Z",
+      "side": 1,
+      "message": "In ExtractMaps, we didn\u0027t check if handler was cleared. It returns maps even when the handler was cleared. So I think this changes the behaviour. Are we sure it is OK?",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7c0839_7a520cb8",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-11T17:36:57Z",
+      "side": 1,
+      "message": "similar to my earlier comment about ExtractMaps.",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
