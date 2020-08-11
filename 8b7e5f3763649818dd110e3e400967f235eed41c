@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b8a6381_32467d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-11T18:46:29Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b51265d9_01abdfc2",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-11T18:46:29Z",
+      "side": 1,
+      "message": "This was correct already, just included here for completeness.",
+      "range": {
+        "startLine": 501,
+        "startChar": 2,
+        "endLine": 501,
+        "endChar": 33
+      },
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55c51363_8db1317a",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-11T18:46:29Z",
+      "side": 1,
+      "message": "This failed the DCHECK.",
+      "range": {
+        "startLine": 511,
+        "startChar": 2,
+        "endLine": 511,
+        "endChar": 40
+      },
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45982c20_cec4122f",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-11T18:46:29Z",
+      "side": 1,
+      "message": "This erroneously passed validation.",
+      "range": {
+        "startLine": 520,
+        "startChar": 2,
+        "endLine": 520,
+        "endChar": 37
+      },
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
