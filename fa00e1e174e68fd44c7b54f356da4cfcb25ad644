@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "1d96cdd4_080ef4c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T12:40:19Z",
+      "side": 1,
+      "message": "Thanks for the review Eric!",
+      "revId": "fa00e1e174e68fd44c7b54f356da4cfcb25ad644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42c0b72f_ac6abe53",
         "filename": "test/inspector/debugger/stepping-with-skiplist.js",
         "patchSetId": 14
@@ -47,6 +64,30 @@
       "writtenOn": "2020-08-11T12:17:12Z",
       "side": 1,
       "message": "Can you also test stepping into with skip lists, or is that not implemented? I\u0027d want to see that it behaves the same as step over when there is no call, and that it steps into the call when there is one within the skipped range.",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "fa00e1e174e68fd44c7b54f356da4cfcb25ad644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64459cef_290b0027",
+        "filename": "test/inspector/debugger/stepping-with-skiplist.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T12:40:19Z",
+      "side": 1,
+      "message": "I haven\u0027t implemented stepping in in this CL. I have a follow up CL for stepping in, which is here: crrev.com/c/2345224, but I need to update it (mostly tests) after the reviews from this CL. I\u0027m definitely covering the first case. For the second scenario: do you mean if I would have a skip list range that covers the function call, but not the code of the function itself, stepping in should nevertheless step into the function? I can add a scenario for this (in the other CL).",
+      "parentUuid": "42c0b72f_ac6abe53",
       "range": {
         "startLine": 107,
         "startChar": 15,
