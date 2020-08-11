@@ -324,6 +324,30 @@
       "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe6bcb8_fb716968",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-11T08:55:43Z",
+      "side": 1,
+      "message": "As discussed offline: let\u0027s keep the set-style notation as-is, but make the function private, and if we find ourselves checking GetAttachedCodeKinds() \u003d\u003d 0 then we add a LAZY/UNCOMPILED code kind.",
+      "parentUuid": "fd8ba21c_bee5415e",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
