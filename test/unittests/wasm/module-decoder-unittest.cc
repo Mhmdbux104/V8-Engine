@@ -491,6 +491,35 @@ TEST_F(WasmModuleVerifyTest, Global_invalid_type2) {
   EXPECT_FAILURE(data);
 }
 
+TEST_F(WasmModuleVerifyTest, Global_invalid_init) {
+  static const byte no_initializer[] = {
+      SECTION(Global,          //--
+              ENTRY_COUNT(1),  //--
+              kLocalI32,       // type
+              1)               // mutable
+  };
+  EXPECT_FAILURE(no_initializer);
+
+  static const byte too_many_initializers[] = {
+      SECTION(Global,           // --
+              ENTRY_COUNT(1),   // --
+              kLocalI32,        // type
+              1,                // mutable
+              WASM_I32V_1(42),  // one value is good
+              WASM_I32V_1(43))  // another value is too much
+  };
+  EXPECT_FAILURE(too_many_initializers);
+
+  static const byte missing_end_opcode[] = {
+      SECTION(Global,           // --
+              ENTRY_COUNT(1),   // --
+              kLocalI32,        // type
+              1,                // mutable
+              WASM_I32V_1(42))  // init value
+  };
+  EXPECT_FAILURE(missing_end_opcode);
+}
+
 TEST_F(WasmModuleVerifyTest, ZeroGlobals) {
   static const byte data[] = {SECTION(Global, ENTRY_COUNT(0))};
   ModuleResult result = DecodeModule(data, data + sizeof(data));
