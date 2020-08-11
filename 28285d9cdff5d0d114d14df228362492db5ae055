@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "bff97d69_1f94c278",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-11T19:44:30Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of FastElementsKind because, in my mind, that would only have non holey ones (ie, ones that are \"fast\").\n\nI kinda like CompactElements as it\u0027s clear we only care about a subset of element kinds.",
+      "parentUuid": "b9c9256b_5ea5e357",
+      "revId": "28285d9cdff5d0d114d14df228362492db5ae055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e33d9b7e_d7552f23",
         "filename": "src/objects/elements-kind.h",
         "patchSetId": 2
@@ -50,6 +68,24 @@
       "revId": "28285d9cdff5d0d114d14df228362492db5ae055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fafc3e3f_c3b4ba00",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-11T19:44:30Z",
+      "side": 1,
+      "message": "Went with NON_COMPACT_ELEMENTS_KIND",
+      "parentUuid": "e33d9b7e_d7552f23",
+      "revId": "28285d9cdff5d0d114d14df228362492db5ae055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
