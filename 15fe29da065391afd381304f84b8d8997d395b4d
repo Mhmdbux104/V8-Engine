@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "01d95ca1_badc1c3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-11T07:46:33Z",
+      "side": 1,
+      "message": "I have read some recommendations about flex containers for components but both seems to work",
+      "parentUuid": "a344192b_4a3af4a7",
+      "revId": "15fe29da065391afd381304f84b8d8997d395b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd76e9d7_bb9aa710",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 3
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "cfe0b15e_8adbe8c7",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-11T07:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd76e9d7_bb9aa710",
+      "revId": "15fe29da065391afd381304f84b8d8997d395b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5062abd5_2250a694",
         "filename": "tools/system-analyzer/index.html",
         "patchSetId": 3
@@ -68,6 +104,24 @@
       "revId": "15fe29da065391afd381304f84b8d8997d395b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c859b252_b613c56d",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-11T07:46:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5062abd5_2250a694",
+      "revId": "15fe29da065391afd381304f84b8d8997d395b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
