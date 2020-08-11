@@ -86,6 +86,24 @@
       "revId": "ff7ae93c95bf304e038b3448dc60c948bf2abdcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3144963b_23c55d93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2020-08-11T19:30:23Z",
+      "side": 1,
+      "message": "My thoughts are that\n\n(1) given that the proposal is only at Phase 2, it could change significantly before it gets to Phase 3 and V8 starts implementing it, and\n\n(2) even if the proposal doesn\u0027t change, how it gets implemented in V8 may or may not closely match the \"spec\" implementation, so there\u0027s no guarantee that the particularly factoring you\u0027ve chosen in this patch matches whatever the eventual V8 implementation will need\n\nI guess both (1) and (2) boil down to \"this could be unnecessary churn/wasted work\".\n\nNow I haven\u0027t looked into the assorted cleanups, so it\u0027s possible we\u0027d want this patch (or parts of it) anyway for other reasons. My reasons above are WRT Wasm modules in particular.",
+      "parentUuid": "4c52e142_1982d173",
+      "revId": "ff7ae93c95bf304e038b3448dc60c948bf2abdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
