@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "214d6e99_3e607431",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-11T13:55:09Z",
+      "side": 1,
+      "message": "Currently EXPERIMENTAL is treated the same as IRREGEXP here. This has the awkward consequence that the data array of an EXPERIMENTAL regexp needs to conform with the data array of IRREGEXP regexps (see also the code Factory code for EXPERIMENTAL regexps), because further down from here we retrieve some values from the array which are passed as argument to the function at the code index. Wouldn\u0027t it be better to just deal with EXPERIMENTAL regexps explicitly here, so that we can rid of all the unused IRREGEXP fields in the data array of EXPERIMENTAL regexps?",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dffaddff_376b24eb",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-11T13:55:09Z",
+      "side": 1,
+      "message": "Am I missing something or are NOT_COMPILED regexps not created anywhere? For example, JSRegExp::Initialize (called from JSRegExp::New) immediately compiles. It also looks like the case of a NOT_COMPILED regexp is not dealt with everywhere, e.g. in RegExp::Exec. Is this dead code?",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
