@@ -110,7 +110,7 @@ class App {
   // call when a new file uploaded
   handleDataUpload(e) {
     if(!e.detail) return;
-    $('#container').style.display = 'block';
+    $('#container').style.display = 'grid';
     // instantiate the app logic
     let fileData = e.detail;
     try {
