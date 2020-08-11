@@ -296,6 +296,30 @@
     },
     {
       "key": {
+        "uuid": "4efbb560_8fb96713",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-08-11T23:42:25Z",
+      "side": 1,
+      "message": "I think we can experiment in a separate CL then 😊",
+      "parentUuid": "181b685d_a76c9fcb",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 74
+      },
+      "revId": "306843ac8bb4dcfe5d653075fc20c53f08e97b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cc8bc52_deceec61",
         "filename": "src/builtins/number.tq",
         "patchSetId": 8
