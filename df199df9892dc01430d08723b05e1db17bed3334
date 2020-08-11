@@ -34,6 +34,40 @@
       "revId": "df199df9892dc01430d08723b05e1db17bed3334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "671621c5_7c4d945b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-11T14:18:47Z",
+      "side": 1,
+      "message": "Changes LGTM, with one nit.",
+      "revId": "df199df9892dc01430d08723b05e1db17bed3334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3468f334_08219465",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-11T14:18:47Z",
+      "side": 1,
+      "message": "nit: Should we name this like a constant, i.e. kAllowIdenticalReassignment?",
+      "revId": "df199df9892dc01430d08723b05e1db17bed3334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
