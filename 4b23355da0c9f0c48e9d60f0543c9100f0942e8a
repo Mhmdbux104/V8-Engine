@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8f1794d_df331ca6",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-11T08:46:34Z",
+      "side": 1,
+      "message": "Just us a CSS selector on document.body.className \u003d \u0027...\u0027 and then add a CSS rule for #container\n\n  .loaded #container { ... }\n  .initial #container { ... }",
+      "revId": "4b23355da0c9f0c48e9d60f0543c9100f0942e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
