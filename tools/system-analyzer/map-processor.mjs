@@ -35,6 +35,8 @@ class MapProcessor extends LogReader {
   #profile = new Profile();
   #timeline = new Timeline();
   #formatPCRegexp = /(.*):[0-9]+:[0-9]+$/;
+  MAJOR_VERSION = 8;
+  MINOR_VERSION = 5;
   constructor() {
     super();
     this.dispatchTable_ = {
@@ -45,6 +47,12 @@ class MapProcessor extends LogReader {
           parseVarArgs
         ],
         processor: this.processCodeCreation
+      },
+      'v8-version': {
+        parsers: [
+          parseInt, parseInt,
+        ],
+        processor: this.processV8Version
       },
       'code-move': {
         parsers: [parseInt, parseInt],
@@ -161,6 +169,14 @@ class MapProcessor extends LogReader {
     } else {
       this.#profile.addCode(type, name, timestamp, start, size);
     }
+  }
+
+  processV8Version(majorVersion, minorVersion){
+      if(majorVersion < this.MAJOR_VERSION || minorVersion <= this.MINOR_VERSION){
+        window.alert(
+          `Unsupported version ${majorVersion}.${minorVersion}. \n` +
+            `Please use the matching tool for given the V8 version.`);
+      }
   }
 
   processCodeMove(from, to) {
