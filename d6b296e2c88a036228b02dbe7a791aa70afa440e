@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aabb15c_7e8195fb",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-11T08:44:51Z",
+      "side": 1,
+      "message": "let\u0027s use constants from the class here.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 48
+      },
+      "revId": "d6b296e2c88a036228b02dbe7a791aa70afa440e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

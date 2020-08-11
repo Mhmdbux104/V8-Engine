@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "d57c91d0_6ff3e9e8",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-11T08:44:51Z",
+      "side": 1,
+      "message": "To be consistent, let\u0027s duplicate the checks in the ic-processor where we last changed something.\n\nAnd maybe only after succesfully finding IC entries, this should still work for maps only.\n\nThe map-processor technically should support an older version (let\u0027s use 7.7 or so).",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "d160574a06937ded3b7deeb850e12407a816e0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ae1f9e0_03413db8",
         "filename": "tools/system-analyzer/map-processor.mjs",
         "patchSetId": 6
