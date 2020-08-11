@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68223c3a_8cf2074d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-11T10:33:45Z",
+      "side": 1,
+      "message": "Oh, sorry, you hit CQ+1 instead of CR+1. Can you try again? ;)",
+      "revId": "fe182d7e97be2da23072ef3a976f7229911d28d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
