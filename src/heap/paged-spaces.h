@@ -379,6 +379,8 @@ class V8_EXPORT_PRIVATE PagedSpace
                                       AllocationAlignment alignment,
                                       AllocationOrigin origin);
 
+  void FreeLinearAllocationAreaAlreadyLocked();
+
   Executability executable_;
 
   LocalSpaceKind local_space_kind_;
