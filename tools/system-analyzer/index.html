@@ -89,6 +89,44 @@ found in the LICENSE file. -->
   .slider.round:before {
     border-radius: 50%;
   }
+  #container{
+    display: flex;
+    flex-flow: row wrap;
+    align-items: flex-start;
+    justify-content: space-around;
+  }
+
+  /* Medium screens */
+  @media all and (min-width: 600px) {
+    #container > #timeline-panel {
+      flex: 1 100%;
+      overflow-x: scroll;
+    }
+    #container >  #map-panel {
+      flex: 2 100%;
+      overflow-x: scroll;
+    }
+    #container > #ic-panel {
+      flex: 3 100%;
+      overflow-x: scroll;
+    }
+  }
+
+  /* Large screens */
+  @media all and (min-width: 800px) {
+    #container > #timeline-panel {
+      flex: 1 100%;
+      overflow-x: scroll;
+    }
+    #container >  #map-panel {
+      flex: 2 50%;
+      overflow-x: scroll;
+    }
+    #container > #ic-panel {
+      flex: 2 50%;
+      overflow-x: scroll;
+    }
+  }
 </style>
 <script type="module" >
 import {App} from  './index.mjs';
@@ -121,7 +159,9 @@ globalThis.app = new App("#log-file-reader", "#map-panel", "#timeline-panel",
   </div>
   <div id="instructions">
     <h2>Instructions</h2>
-    <p>Unified web interface for analyzing the trace information of the Maps/ICs</p>
+    <p>
+      Unified web interface for analyzing the trace information of the Maps/ICs
+    </p>
     <ul>
       <li> Visualize Map trees that have gathered</li>
       <li><code> /path/to/d8 --trace-maps $FILE</code></li>
