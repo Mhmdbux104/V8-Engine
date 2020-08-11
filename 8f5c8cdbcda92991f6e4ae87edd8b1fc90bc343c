@@ -22,6 +22,30 @@
       "revId": "8f5c8cdbcda92991f6e4ae87edd8b1fc90bc343c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54536f1_c24039a4",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-11T10:50:04Z",
+      "side": 1,
+      "message": "Missed this comment. The BUILTIN kind check is not necessary for correctness, but is an early bailout for the common optimized function case. Moved the early bailout into is_interpreter_trampoline_builtin().\n\nFor the second part of the comment, looking at [0] I think you\u0027re right.. Checking for is_interpreter_trampoline_builtin preserves the old behavior of IsInterpreted though. Added a comment.\n\n[0] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/mark-compact.cc;l\u003d2201;drc\u003d23f61cb65a94208dc2c4728e895e87d47f64a8b6",
+      "parentUuid": "3f630857_abb4819a",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 77
+      },
+      "revId": "8f5c8cdbcda92991f6e4ae87edd8b1fc90bc343c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
