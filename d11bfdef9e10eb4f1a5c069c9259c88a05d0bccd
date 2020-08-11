@@ -300,6 +300,30 @@
       "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8ba21c_bee5415e",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-11T08:38:04Z",
+      "side": 1,
+      "message": "Could it ever be zero? Could you not return `code().kind()` (and let it be non-user-code code kinds)?",
+      "parentUuid": "c8809a76_97a37682",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "d11bfdef9e10eb4f1a5c069c9259c88a05d0bccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
