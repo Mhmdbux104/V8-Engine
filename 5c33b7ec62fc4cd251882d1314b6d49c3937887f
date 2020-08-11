@@ -16,6 +16,98 @@
       "revId": "5c33b7ec62fc4cd251882d1314b6d49c3937887f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25e426a3_7ed36e8f",
+        "filename": "tools/system-analyzer/events.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-11T10:01:01Z",
+      "side": 1,
+      "message": "Please come up with better names, Select and Selection are almost the same thing.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "5c33b7ec62fc4cd251882d1314b6d49c3937887f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c14920_d20073d6",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-11T10:01:01Z",
+      "side": 1,
+      "message": "How about making these names a static variable on Selection- and SelectEvent?\nThis way it\u0027s very clear where it comes from.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "5c33b7ec62fc4cd251882d1314b6d49c3937887f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea00d4c_2362f856",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-11T10:01:01Z",
+      "side": 1,
+      "message": "please make a helper for this action as well",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 49
+      },
+      "revId": "5c33b7ec62fc4cd251882d1314b6d49c3937887f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "146f08b4_a48947ee",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-11T10:01:01Z",
+      "side": 1,
+      "message": "This is probably the wrong method, and Chunk.filter is also not doing what\u0027s it supposed to do. \nIt should work the same way as Array.prototype.filter (please fix in a separate CL).\nJust do chunk.items for now.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "5c33b7ec62fc4cd251882d1314b6d49c3937887f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
