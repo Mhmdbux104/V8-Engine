@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2480b932_341b8289",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-11T12:33:20Z",
+      "side": 1,
+      "message": "please just implement https://css-tricks.com/look-ma-no-media-queries-responsive-layouts-using-css-grid/ which dynamically wraps elements if the screen is too narrow.\n\nThis just scales components, not exactly useful if the screen gets narrow.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 3
+      },
+      "revId": "434d9ca8b6d4cc23096877139ff389ad91f92581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
