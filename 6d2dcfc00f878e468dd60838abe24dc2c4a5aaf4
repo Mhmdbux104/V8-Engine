@@ -22,6 +22,30 @@
       "revId": "6d2dcfc00f878e468dd60838abe24dc2c4a5aaf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "309f4544_ff935fae",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-11T12:24:01Z",
+      "side": 1,
+      "message": "No, I changed it because a static cast is sufficient for casting a void* into a uint8_t*.\n(see e.g. here: https://stackoverflow.com/questions/5013596/when-convert-a-void-pointer-to-a-specific-type-pointer-which-casting-symbol-is)",
+      "parentUuid": "d7658e3a_20cd606b",
+      "range": {
+        "startLine": 1348,
+        "startChar": 7,
+        "endLine": 1348,
+        "endChar": 18
+      },
+      "revId": "6d2dcfc00f878e468dd60838abe24dc2c4a5aaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
