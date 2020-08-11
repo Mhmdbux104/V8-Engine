@@ -70,6 +70,46 @@
     },
     {
       "key": {
+        "uuid": "f0a117b9_11933305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-08-11T05:57:19Z",
+      "side": 1,
+      "message": "src/inspector (and src/debug) LGTM % nits\n\nOnly glanced over the layout tests as Clemens already took a look.",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2b5ad65_31d97039",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-08-11T05:57:19Z",
+      "side": 1,
+      "message": "why int?",
+      "range": {
+        "startLine": 881,
+        "startChar": 2,
+        "endLine": 881,
+        "endChar": 5
+      },
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35576c7e_8c0a1791",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
@@ -81,6 +121,47 @@
       "writtenOn": "2020-08-10T12:02:54Z",
       "side": 1,
       "message": "Are skipLists required to be \"maximally merged\"? Otherwise I think the logic is incorrect for lists such as [0, 4, 4, 7], i.e. skipping ranges [0,4) and [4,7). For position 4, we would return false.",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f190a197_aa08bf0c",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-08-11T05:57:19Z",
+      "side": 1,
+      "message": "Good catch! Could we add this to the test cases? If we have further assumptions about the input (i.e. \u0027maximally merged\u0027, not only sorted), we could think about adding additional input verification.",
+      "parentUuid": "35576c7e_8c0a1791",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc02f535_b660491e",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-08-11T05:57:19Z",
+      "side": 1,
+      "message": "nit:\n skipListInit[scriptId].emplace_back(start-\u003egetLineNumber(), start-\u003egetColumnNumber());",
+      "range": {
+        "startLine": 1955,
+        "startChar": 0,
+        "endLine": 1958,
+        "endChar": 70
+      },
       "revId": "404e88f007e39d15503874c6330aa3614a33effd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
