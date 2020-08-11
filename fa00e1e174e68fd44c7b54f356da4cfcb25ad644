@@ -33,6 +33,29 @@
       "revId": "fa00e1e174e68fd44c7b54f356da4cfcb25ad644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42c0b72f_ac6abe53",
+        "filename": "test/inspector/debugger/stepping-with-skiplist.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2020-08-11T12:17:12Z",
+      "side": 1,
+      "message": "Can you also test stepping into with skip lists, or is that not implemented? I\u0027d want to see that it behaves the same as step over when there is no call, and that it steps into the call when there is one within the skipped range.",
+      "range": {
+        "startLine": 107,
+        "startChar": 15,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "fa00e1e174e68fd44c7b54f356da4cfcb25ad644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
