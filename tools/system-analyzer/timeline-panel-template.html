@@ -36,17 +36,53 @@ found in the LICENSE file. -->
 #timelineOverviewIndicator .rightMask {
   left: 100%;
 }
+
+
+
+.resizable {
+  position: relative;
+  overflow: scroll;
+  cursor: ew-resize;
+}
+
+.resizable .rightResizer .rightCorner,
+.resizable .rightResizer .leftCorner {
+  width: 500px;
+  background-color: var(--primary-color);
+  height: 100%;
+  position: absolute;
+}
+
+.resizable .rightResizer .leftCorner {
+  right: 100%;
+  width: 10px;
+}
+
+.resizable .rightResizer .rightCorner {
+  background-color: var(--primary-color);
+  left: 100%;
+  width: 10px;
+}
+
+
 </style>
 <div class="panel">
   <h2>Timeline Panel</h2>
   <h3>Timeline</h3>
-  <div>
-    <slot></slot>
-  </div>
-  <div id="timelineOverview">
-    <div id="timelineOverviewIndicator">
-      <div class="leftMask"></div>
-      <div class="rightMask"></div>
+  <div class="resizable">
+    <div class="leftResizer"></div>
+    <div class="rightResizer">
+      <div class="leftCorner"></div>
+      <div class="rightCorner"></div>
+    </div>
+    <div>
+      <slot></slot>
+    </div>
+    <div id="timelineOverview">
+      <div id="timelineOverviewIndicator">
+        <div class="leftMask"></div>
+        <div class="rightMask"></div>
+      </div>
     </div>
   </div>
 </div>
