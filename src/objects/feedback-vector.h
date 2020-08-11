@@ -13,6 +13,7 @@
 #include "src/common/globals.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/map.h"
+#include "src/objects/maybe-object.h"
 #include "src/objects/name.h"
 #include "src/objects/type-hints.h"
 #include "src/zone/zone-containers.h"
@@ -778,9 +779,29 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   FeedbackVector vector_;
   FeedbackSlot slot_;
   FeedbackSlotKind kind_;
+};
 
-  int ExtractMapsAndFeedbackImpl(std::vector<MapAndFeedback>* maps_and_feedback,
-                                 bool try_update_deprecated = false) const;
+class V8_EXPORT_PRIVATE FeedbackIterator final {
+ public:
+  explicit FeedbackIterator(const FeedbackNexus* nexus);
+  void Advance();
+  bool done() { return done_; }
+  Map map() { return map_; }
+  MaybeObject handler() { return handler_; }
+
+ private:
+  inline void AdvancePolymorphic();
+  enum Kind { kMonomorphic, kPolymorphic, kUnknown };
+  static constexpr int kEntrySize = 2;
+  static constexpr int kHandlerOffset = 1;
+
+  Isolate* isolate_;
+  Handle<WeakFixedArray> feedback_;
+  Map map_;
+  MaybeObject handler_;
+  bool done_;
+  int index_;
+  Kind kind_;
 };
 
 inline BinaryOperationHint BinaryOperationHintFromFeedback(int type_feedback);
