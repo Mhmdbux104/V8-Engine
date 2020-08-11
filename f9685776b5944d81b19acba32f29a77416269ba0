@@ -16,6 +16,23 @@
       "revId": "f9685776b5944d81b19acba32f29a77416269ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198dfe96_3431e61e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-11T11:09:53Z",
+      "side": 1,
+      "message": "LGTM, nice cleanup! Reloading the thread_in_wasm_flag address from the root register is fine IMO, probably even slightly faster than spilling it to the stack.",
+      "revId": "f9685776b5944d81b19acba32f29a77416269ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
