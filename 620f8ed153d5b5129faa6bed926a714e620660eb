@@ -50,6 +50,75 @@
       "revId": "620f8ed153d5b5129faa6bed926a714e620660eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba15144_6766a6ec",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6732,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-11T11:53:14Z",
+      "side": 1,
+      "message": "this is not far off the full logic for the cache (resizing on conflict), you could implement the whole thing here (you\u0027d have to expose StoreRoot as a macro).",
+      "range": {
+        "startLine": 6728,
+        "startChar": 0,
+        "endLine": 6732,
+        "endChar": 22
+      },
+      "revId": "620f8ed153d5b5129faa6bed926a714e620660eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098f4ab6_b96f83ae",
+        "filename": "src/objects/name.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-11T11:53:14Z",
+      "side": 1,
+      "message": "I guess you could get rid of this assert by starting `answer` at 1.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "620f8ed153d5b5129faa6bed926a714e620660eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6d92d5_b51e85eb",
+        "filename": "src/objects/name.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-11T11:53:14Z",
+      "side": 1,
+      "message": "no strong opinion here, but you could avoid \"TenToThe\" by converting to Float64 and using Float64Pow. Up to you.",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 77
+      },
+      "revId": "620f8ed153d5b5129faa6bed926a714e620660eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
