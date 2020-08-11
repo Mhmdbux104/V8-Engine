@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "8f7ad9eb_2425b4bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-11T14:41:11Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "8bc49c2f99f75a5474b635a42960c961b289eddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ac45bc3_d81584ea",
         "filename": "src/heap/paged-spaces.cc",
         "patchSetId": 2
@@ -56,6 +73,30 @@
       "revId": "8bc49c2f99f75a5474b635a42960c961b289eddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76587a1b_bdfeb72f",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-11T14:41:11Z",
+      "side": 1,
+      "message": "Agreed, I was thinking about moving that condition into a method, e.g. SupportsConcurrentAllocation(). Or even adding a class \"AllocationMutexGuard guard(PagedSpace*)\" that uses the optional and the condition inside. I didn\u0027t do it in this CL since I had another change in flight with the same condition and I didn\u0027t want this CL to depend on that other one. I will prepare a CL.",
+      "parentUuid": "5ac45bc3_d81584ea",
+      "range": {
+        "startLine": 442,
+        "startChar": 36,
+        "endLine": 442,
+        "endChar": 59
+      },
+      "revId": "8bc49c2f99f75a5474b635a42960c961b289eddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
