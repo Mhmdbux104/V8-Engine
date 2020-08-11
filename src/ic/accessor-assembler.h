@@ -32,6 +32,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadGlobalIC_NoFeedback();
   void GenerateLoadICTrampoline();
   void GenerateLoadICTrampoline_Megamorphic();
+  void GenerateLoadSuperIC();
   void GenerateKeyedLoadIC();
   void GenerateKeyedLoadIC_Megamorphic();
   void GenerateKeyedLoadIC_PolymorphicName();
@@ -105,6 +106,20 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     base::Optional<TNode<Object>> holder_;
   };
 
+  struct LoadSuperICParameters : public LoadICParameters {
+    LoadSuperICParameters(TNode<Context> context,
+                     base::Optional<TNode<Object>> receiver, TNode<Object> home_object, TNode<Object> name,
+                     TNode<TaggedIndex> slot, TNode<HeapObject> vector,
+                     base::Optional<TNode<Object>> holder = base::nullopt)
+                     : LoadICParameters(context, receiver, name, slot, vector, holder),
+                     home_object_(home_object) {}
+
+    TNode<Object> home_object() const { return home_object_; }
+
+private:
+    TNode<Object> home_object_;
+  };
+
   struct LazyLoadICParameters {
     LazyLoadICParameters(LazyNode<Context> context, TNode<Object> receiver,
                          LazyNode<Object> name, LazyNode<TaggedIndex> slot,
@@ -142,6 +157,20 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<Object> holder_;
   };
 
+  /*struct LazyLoadSuperICParameters : public LazyLoadICParameters {
+    LazyLoadSuperICParameters(LazyNode<Context> context, TNode<Object> receiver,
+    TNode<Object> home_object,
+                         LazyNode<Object> name, LazyNode<TaggedIndex> slot,
+                         TNode<HeapObject> vector,
+                         base::Optional<TNode<Object>> holder = base::nullopt)
+        : LazyLoadICParameters(context, receiver, name, slot, vector, holder),
+        home_object_(home_object) {}
+
+    TNode<Object> home_object() const { return home_object_; }
+        private:
+        TNode<Object> home_object_;
+  };*/
+
   void LoadGlobalIC(TNode<HeapObject> maybe_feedback_vector,
                     const LazyNode<TaggedIndex>& lazy_slot,
                     const LazyNode<Context>& lazy_context,
@@ -153,6 +182,9 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void LoadIC_BytecodeHandler(const LazyLoadICParameters* p,
                               ExitPoint* exit_point);
 
+/*   void LoadSuperIC_BytecodeHandler(const LazyLoadSuperICParameters* p,
+                                  ExitPoint* exit_point);
+ */
   // Loads dataX field from the DataHandler object.
   TNode<MaybeObject> LoadHandlerDataField(TNode<DataHandler> handler,
                                           int data_index);
@@ -217,6 +249,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                          TNode<HeapObject> feedback,
                          TVariable<MaybeObject>* var_handler, Label* if_handler,
                          Label* miss, ExitPoint* exit_point);
+
+  void LoadSuperIC(const LoadSuperICParameters* p);
 
   TNode<Object> LoadDescriptorValue(TNode<Map> map,
                                     TNode<IntPtrT> descriptor_entry);

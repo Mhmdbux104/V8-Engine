@@ -1401,7 +1401,8 @@ class JSLoadNamedFromSuperNode final : public JSNodeWrapperBase {
 
 #define INPUTS(V)                  \
   V(Receiver, receiver, 0, Object) \
-  V(Object, home_object, 1, Object)
+  V(Object, home_object, 1, Object) \
+  V(FeedbackVector, feedback_vector, 2, HeapObject)
   INPUTS(DEFINE_INPUT_ACCESSORS)
 #undef INPUTS
 };

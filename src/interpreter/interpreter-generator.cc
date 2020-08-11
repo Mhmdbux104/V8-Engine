@@ -558,14 +558,20 @@ IGNITION_HANDLER(LdaNamedPropertyNoFeedback, InterpreterAssembler) {
 // Calls the LoadFromSuper runtime function for <receiver>, home object (in the
 // accumulator) and the name at constant pool entry <name_index>.
 IGNITION_HANDLER(LdaNamedPropertyFromSuper, InterpreterAssembler) {
+  Print("LdaNamedPropertyFromSuper");
   TNode<Object> receiver = LoadRegisterAtOperandIndex(0);
   TNode<Object> home_object = GetAccumulator();
   TNode<Object> name = LoadConstantPoolEntryAtOperandIndex(1);
+  TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(2);
+  TNode<HeapObject> feedback_vector = LoadFeedbackVector();
+  Print(feedback_vector);
   TNode<Context> context = GetContext();
 
-  TNode<Object> result = CallRuntime(Runtime::kLoadFromSuper, context, receiver,
-                                     home_object, name);
-  SetAccumulator(result);
+  TVARIABLE(Object, var_result);
+  USE(home_object);
+  var_result = CallBuiltin(Builtins::kLoadSuperIC, context, receiver, home_object, name, slot,
+                           feedback_vector);
+  SetAccumulator(var_result.value());
   Dispatch();
 }
 
