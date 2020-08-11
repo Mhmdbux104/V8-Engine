@@ -16,6 +16,24 @@
       "revId": "863f912309c4f58c3a6efb180838591c844f870d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "096a4e0b_4cc481ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-11T15:00:40Z",
+      "side": 1,
+      "message": "I think it just easier to not change the actual style in JavaScript but just add a className (remember the comment I gave during our 1-on-1).\n\nThis way you only do styling in CSS",
+      "parentUuid": "3cb3bb95_e4ca2ff2",
+      "revId": "863f912309c4f58c3a6efb180838591c844f870d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
