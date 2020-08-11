@@ -33,6 +33,24 @@
       "revId": "ff7ae93c95bf304e038b3448dc60c948bf2abdcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06421ad0_4c3ef7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-08-11T12:34:47Z",
+      "side": 1,
+      "message": "This is not coordinated. I was trying to experiment on something unrelated and hit the issue of cyclic modules and source text modules being combined. I figured since wasm modules will eventually need this too I might as well just do it.",
+      "parentUuid": "08be46c1_03bc5041",
+      "revId": "ff7ae93c95bf304e038b3448dc60c948bf2abdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
