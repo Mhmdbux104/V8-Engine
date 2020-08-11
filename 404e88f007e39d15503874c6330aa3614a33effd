@@ -110,6 +110,30 @@
     },
     {
       "key": {
+        "uuid": "8dcca9e1_80b99337",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T08:50:30Z",
+      "side": 1,
+      "message": "Oh, good catch, changed to bool!",
+      "parentUuid": "f2b5ad65_31d97039",
+      "range": {
+        "startLine": 881,
+        "startChar": 2,
+        "endLine": 881,
+        "endChar": 5
+      },
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35576c7e_8c0a1791",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
@@ -145,6 +169,24 @@
     },
     {
       "key": {
+        "uuid": "ac920581_193accef",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T08:50:30Z",
+      "side": 1,
+      "message": "I assume that you are talking about the line number/column number only in your example? I.e. this would mean a skip list that contains the following positions ([0, 0], [0, 4], [0, 4], [0. 7]) if we just focus on the column number as an example (ranges[0] and ranges[1] are pairs, I have added more info to that comment to make it clear).\n\nYes, they are assumed to be maximally merged. Thanks for pointing this out Clemens and Simon; I have added a test case for that now.\n\nMy motivation to assume this property is that it\u0027s in line with the CDP method for blackboxing ranges that require the same properties.",
+      "parentUuid": "f190a197_aa08bf0c",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc02f535_b660491e",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
@@ -168,6 +210,30 @@
     },
     {
       "key": {
+        "uuid": "7ed51370_6e43d31c",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T08:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc02f535_b660491e",
+      "range": {
+        "startLine": 1955,
+        "startChar": 0,
+        "endLine": 1958,
+        "endChar": 70
+      },
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5f089cd_cd731fe9",
         "filename": "test/inspector/debugger/stepping-with-skiplist.js",
         "patchSetId": 13
@@ -182,6 +248,24 @@
       "revId": "404e88f007e39d15503874c6330aa3614a33effd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "468f1502_41ece35a",
+        "filename": "test/inspector/debugger/stepping-with-skiplist.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T08:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5f089cd_cd731fe9",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -202,6 +286,24 @@
     },
     {
       "key": {
+        "uuid": "e1d1d807_04cd413b",
+        "filename": "test/inspector/debugger/wasm-stepping-with-skiplist.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T08:50:30Z",
+      "side": 1,
+      "message": "Done. I have changed the offsets a bit to use fewer constants so the output changes accordingly. This change is also done for the other test case now (stepping-with-skiplist.js).",
+      "parentUuid": "344f5e0b_44a3383c",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8bd1612_2fd13586",
         "filename": "test/inspector/debugger/wasm-stepping-with-skiplist.js",
         "patchSetId": 13
@@ -216,6 +318,24 @@
       "revId": "404e88f007e39d15503874c6330aa3614a33effd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f65b720_d511a6be",
+        "filename": "test/inspector/debugger/wasm-stepping-with-skiplist.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-11T08:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8bd1612_2fd13586",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
