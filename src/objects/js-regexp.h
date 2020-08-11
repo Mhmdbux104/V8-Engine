@@ -36,7 +36,8 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // NOT_COMPILED: Initial value. No data has been stored in the JSRegExp yet.
   // ATOM: A simple string to match against using an indexOf operation.
   // IRREGEXP: Compiled with Irregexp.
-  enum Type { NOT_COMPILED, ATOM, IRREGEXP };
+  // EXPERIMENTAL: Compiled to use the new linear time engine
+  enum Type { NOT_COMPILED, ATOM, IRREGEXP, EXPERIMENTAL };
   DEFINE_TORQUE_GENERATED_JS_REG_EXP_FLAGS()
 
   static constexpr base::Optional<Flag> FlagFromChar(char c) {
@@ -162,6 +163,7 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // if we haven't compiled the regexp yet, regexp are always compiled or if
   // tier-up has happened (i.e. when kIrregexpLatin1CodeIndex contains native
   // irregexp code).
+
   static const int kIrregexpLatin1BytecodeIndex = kDataIndex + 2;
   // Bytecode to interpret the regexp for UC16. Contains kUninitializedValue if
   // we haven't compiled the regxp yet, regexp are always compiled or if tier-up
@@ -186,6 +188,18 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // above to save space.
   static const int kIrregexpBacktrackLimit = kDataIndex + 8;
   static const int kIrregexpDataSize = kDataIndex + 9;
+
+  // TODO(mbid): At the moment the EXPERIMENTAL data array is an extension of
+  // IRREGEXP data, with most fields set to some default/uninitialized value.
+  // This is because EXPERIMENTAL and IRREGEXP regexps take the same code path
+  // in `RegExpBuiltinsAssembler::RegExpExecInternal`, which reads off various
+  // fields from the `store` array. `RegExpExecInternal` should probably
+  // distinguish between EXPERIMENTAL and IRREGEXP, and then we can get rid of
+  // all the IRREGEXP only fields.
+
+  // The same as kAtomPatternIndex for atom regexps.
+  static const int kExperimentalPatternIndex = kDataIndex + 9;
+  static const int kExperimentalDataSize = kDataIndex + 10;
 
   // In-object fields.
   static const int kLastIndexFieldIndex = 0;

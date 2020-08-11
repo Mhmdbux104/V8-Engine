@@ -3360,6 +3360,31 @@ void Factory::SetRegExpIrregexpData(Handle<JSRegExp> regexp,
   regexp->set_data(*store);
 }
 
+void Factory::SetRegExpExperimentalData(
+    Handle<JSRegExp> regexp, JSRegExp::Type type, Handle<String> source,
+    JSRegExp::Flags flags, Handle<Code> trampoline, Handle<String> pattern) {
+  Handle<FixedArray> store = NewFixedArray(JSRegExp::kExperimentalDataSize);
+  Smi uninitialized = Smi::FromInt(JSRegExp::kUninitializedValue);
+  Smi ticks_until_tier_up = FLAG_regexp_tier_up
+                                ? Smi::FromInt(FLAG_regexp_tier_up_ticks)
+                                : uninitialized;
+  // TODO(mbid): Shouldn't the tag always be EXPERIMENTAL?
+  store->set(JSRegExp::kTagIndex, Smi::FromInt(type));
+  store->set(JSRegExp::kSourceIndex, *source);
+  store->set(JSRegExp::kFlagsIndex, Smi::FromInt(flags));
+  store->set(JSRegExp::kIrregexpLatin1CodeIndex, uninitialized);
+  store->set(JSRegExp::kIrregexpUC16CodeIndex, uninitialized);
+  store->set(JSRegExp::kIrregexpLatin1BytecodeIndex, uninitialized);
+  store->set(JSRegExp::kIrregexpUC16BytecodeIndex, uninitialized);
+  store->set(JSRegExp::kIrregexpMaxRegisterCountIndex, Smi::zero());
+  store->set(JSRegExp::kIrregexpCaptureCountIndex, Smi::zero());
+  store->set(JSRegExp::kIrregexpCaptureNameMapIndex, uninitialized);
+  store->set(JSRegExp::kIrregexpTicksUntilTierUpIndex, ticks_until_tier_up);
+  store->set(JSRegExp::kIrregexpBacktrackLimit, Smi::zero());
+  store->set(JSRegExp::kExperimentalPatternIndex, *pattern);
+  regexp->set_data(*store);
+}
+
 Handle<RegExpMatchInfo> Factory::NewRegExpMatchInfo() {
   // Initially, the last match info consists of all fixed fields plus space for
   // the match itself (i.e., 2 capture indices).
