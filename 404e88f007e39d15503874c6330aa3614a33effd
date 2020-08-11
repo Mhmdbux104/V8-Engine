@@ -187,6 +187,24 @@
     },
     {
       "key": {
+        "uuid": "bba15c9c_51a9ca65",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-11T10:56:57Z",
+      "side": 1,
+      "message": "Ack, that\u0027s what I meant. Thanks!",
+      "parentUuid": "ac920581_193accef",
+      "revId": "404e88f007e39d15503874c6330aa3614a33effd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc02f535_b660491e",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 13
