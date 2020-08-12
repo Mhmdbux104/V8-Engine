@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a4a217a_27dbfc86",
+        "filename": "test/inspector/debugger/stepping-with-skiplist-expected.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-12T09:23:56Z",
+      "side": 1,
+      "message": "Eric, does this test cover your scenario that you mentioned here: https://chromium-review.googlesource.com/c/v8/v8/+/2339458/14/test/inspector/debugger/stepping-with-skiplist.js#107 ?\n\n\"Stepping into with skip list, while call itself is skipped\":\ncall is entirely skipped in the outer script, but step into still steps into the call as there is a part that is not skipped.",
+      "revId": "39ad0481583e0d18b9abf9f3f6a03bb742449ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

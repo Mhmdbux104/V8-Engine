@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06048284_3f8482f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-12T09:23:56Z",
+      "side": 1,
+      "message": "Hello Eric, Simon and Clemens!\n\nThis is the follow up CL for wasm stepping, which adds the same functionality as step over with skip lists, but for stepping in this time.\n\nEric: regarding the discussion on the stepping in test, please see the comment below!\n\nPTAL!",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
