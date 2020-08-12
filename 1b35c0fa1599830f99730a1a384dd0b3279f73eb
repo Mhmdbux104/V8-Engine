@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff67169_1869aafd",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 6753,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T17:01:23Z",
+      "side": 1,
+      "message": "drive-by-comment: This should happen only once per isolate, I would default this to the runtime.",
+      "range": {
+        "startLine": 6744,
+        "startChar": 0,
+        "endLine": 6753,
+        "endChar": 20
+      },
+      "revId": "1b35c0fa1599830f99730a1a384dd0b3279f73eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
