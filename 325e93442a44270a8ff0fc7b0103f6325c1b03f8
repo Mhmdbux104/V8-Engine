@@ -16,6 +16,92 @@
       "revId": "325e93442a44270a8ff0fc7b0103f6325c1b03f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa7e844_f6150556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-12T15:57:12Z",
+      "side": 1,
+      "message": "GC logic looks good. I have questions regarding the frame types.",
+      "revId": "325e93442a44270a8ff0fc7b0103f6325c1b03f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02bc59b_a9ad5441",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-12T15:57:12Z",
+      "side": 1,
+      "message": "Please comment why the order is important here. Otherwise it may be changed back.",
+      "range": {
+        "startLine": 3283,
+        "startChar": 2,
+        "endLine": 3284,
+        "endChar": 26
+      },
+      "revId": "325e93442a44270a8ff0fc7b0103f6325c1b03f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da183b58_2d01f4f6",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-12T15:57:12Z",
+      "side": 1,
+      "message": "I am not familiar with NativeFrame, but looking at git log, it seems to be added for C++ frames [1]. Is JSToWasmWrapper invoked from C++?\n\nCould you please add a comment explaining why NativeFrame needs to handle JSToWasmWrapper (and not  JsToWasmFrame).\n\n[1]: https://chromium-review.googlesource.com/c/v8/v8/+/794991/",
+      "range": {
+        "startLine": 654,
+        "startChar": 5,
+        "endLine": 654,
+        "endChar": 16
+      },
+      "revId": "325e93442a44270a8ff0fc7b0103f6325c1b03f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f74dcdf_e406b946",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-12T15:57:12Z",
+      "side": 1,
+      "message": "Are all pointers in [start, end) parameters? If so maybe we could name them parameter_base, parameter_limit?",
+      "range": {
+        "startLine": 670,
+        "startChar": 17,
+        "endLine": 670,
+        "endChar": 22
+      },
+      "revId": "325e93442a44270a8ff0fc7b0103f6325c1b03f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
