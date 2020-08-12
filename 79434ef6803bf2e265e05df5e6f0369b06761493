@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "bd5f1b3e_31372472",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T10:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab4b7294_76f5b46c",
+      "revId": "79434ef6803bf2e265e05df5e6f0369b06761493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df029e7b_56364fca",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 8
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "6d7d981c_3b86bd07",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T10:35:12Z",
+      "side": 1,
+      "message": "I kinda prefer map_ and handler_, I\u0027m not sure if there\u0027s enough ambiguity here that \"current\" provides more value. Happy to switch if you feel strongly though.",
+      "parentUuid": "df029e7b_56364fca",
+      "revId": "79434ef6803bf2e265e05df5e6f0369b06761493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be9b931d_65ee445b",
         "filename": "src/objects/feedback-vector.h",
         "patchSetId": 8
@@ -67,6 +103,24 @@
       "revId": "79434ef6803bf2e265e05df5e6f0369b06761493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75018b5e_79be1fef",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T10:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be9b931d_65ee445b",
+      "revId": "79434ef6803bf2e265e05df5e6f0369b06761493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "8390cad6_b16e747a",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T10:35:12Z",
+      "side": 1,
+      "message": "I\u0027d have to add denylist of DCHECKS for all functions that use this iterator, not just this function right? \n\nI\u0027m not convinced this adds a lot of value.. Happy to add it if you feel strongly, please let me know.",
+      "parentUuid": "8de18867_e0db4a7c",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1d7f766_7d5a4a3a",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 7
