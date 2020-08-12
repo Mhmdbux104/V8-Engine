@@ -58,6 +58,11 @@ void DefaultJobState::CancelAndWait() {
   }
 }
 
+bool DefaultJobState::IsCompleted() {
+  base::MutexGuard guard(&mutex_);
+  return job_task_->GetMaxConcurrency() == 0 && active_workers_ == 0;
+}
+
 bool DefaultJobState::CanRunFirstTask() {
   base::MutexGuard guard(&mutex_);
   --pending_tasks_;
@@ -141,6 +146,9 @@ void DefaultJobHandle::Join() {
   state_->Join();
   state_ = nullptr;
 }
+
+bool DefaultJobHandle::IsCompleted() { return state_->IsCompleted(); }
+
 void DefaultJobHandle::Cancel() {
   state_->CancelAndWait();
   state_ = nullptr;
