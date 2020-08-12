@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "a4b910aa_fe322ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Thanks, looking good!",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "806a5b7a_afb30a42",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Please spell out \u0027experimental\u0027, \u0027re_exp\u0027 is pretty confusing due to similarity with regexp.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42358b86_55b76774",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "I think you\u0027re right in that this case is not reachable and should be removed.",
+      "range": {
+        "startLine": 411,
+        "startChar": 10,
+        "endLine": 411,
+        "endChar": 32
+      },
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "214d6e99_3e607431",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 6
@@ -13,6 +70,143 @@
       "writtenOn": "2020-08-11T13:55:09Z",
       "side": 1,
       "message": "Currently EXPERIMENTAL is treated the same as IRREGEXP here. This has the awkward consequence that the data array of an EXPERIMENTAL regexp needs to conform with the data array of IRREGEXP regexps (see also the code Factory code for EXPERIMENTAL regexps), because further down from here we retrieve some values from the array which are passed as argument to the function at the code index. Wouldn\u0027t it be better to just deal with EXPERIMENTAL regexps explicitly here, so that we can rid of all the unused IRREGEXP fields in the data array of EXPERIMENTAL regexps?",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a42eccb0_bcfb667c",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Certainly something to consider. Do you know which fields would not be needed? For now I think it\u0027s best to leave a TODO to consider this, but keep the common path for simplicity.",
+      "parentUuid": "214d6e99_3e607431",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a59652_38889801",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "That is the case now, right?",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d370cbf1_3dab5c1d",
+        "filename": "src/codegen/DEPS",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Please update this comment.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eea73fb_a6827995",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Please use just FUNCTION_REFERENCE, and update the other related regexp refs here.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efddb1bc_aaafedeb",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "For all TODOs, please also include the tracking bug: TODO(mbid,v8:10765).\n\nAren\u0027t there some things we can already check? Even if we just assert our dummy values exist so that we are reminded later to update this spot.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c6e3a9_55cad614",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "For sure, nice find.. Please remove the type parameter, also in the other SetRegExp functions.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc88086_e4a66f50",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Seems like this should be the same as IRREGEXP. In the future there will can be captures.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f14853a_116a7eeb",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Please define and use a helper TypeCanTierUp, also update the comment above.",
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -51,6 +245,268 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6b89ec7_55cb8400",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Looking at the code NOT_COMPILED is an artificial type returned by TypeTag() whenever data() is uninitialized.",
+      "parentUuid": "5400c7b7_76486a15",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a036969_35fbbe2a",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "nit: spurious change",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a693fa4_de48bedd",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Since we\u0027re staying consistent to irregexp here, please do\n\n static const int kExperimentalPatternIndex \u003d kIrregexpDataSize; \n static const int kExperimentalDataSize \u003d kIrregexpDataSize + 1;\n\nAlso feel free to use constexpr.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5749349e_1981887f",
+        "filename": "src/regexp/regexp-experimental.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Yes.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72975524_47501ff8",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "I\u0027d like to separate code related to the new engine into separate files (perhaps even a new subdirectory) as much as possible. So when it makes sense and the impl doesn\u0027t rely much on other contents in this file, please do that. The initial API could just be ExperimentalCompile/Exec.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b8464b_a9e17e6e",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Let\u0027s add a separate branch here; we care about simple/IgnoreCase/Sticky, but not HasFewDifferentCharacters or other performance-related heuristics.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5667bc91_92d06d75",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "IMO it\u0027s okay to not change this branch at all for now. We\u0027ll be moving away from looking at \u0027simple\u0027 very soon anyways.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1389ee2_6d6d4c44",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "This is inside the other case {}",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f289ed_527c949b",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "nit: Just single-line logs (no leading newlines, one trailing newline).",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8c0dc5_7564f036",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "\u0027TODO(...): Implement compilation.\u0027 for clarity.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6381852e_e70a3979",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Since the 2 is temporary and used in a few spots (like the {begin,end} struct}), it\u0027s probably convenient to define a constant accessible from all the spots and use that / write assertions based on it..",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59d857f_cb3cd5fa",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 939,
+        "startChar": 27,
+        "endLine": 939,
+        "endChar": 33
+      },
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe57409_8401dd0f",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "nit: please make an explicit case NOT_COMPILED (and remove default) here so the compiler will warn about missing values if we ever add a new one.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd483df8_ce328efd",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Here and the line below could reference the constant",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42bb8885_cc546a5f",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:50:50Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
