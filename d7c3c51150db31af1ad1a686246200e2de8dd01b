@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a433296_a125c7cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-12T14:18:19Z",
+      "side": 1,
+      "message": "Ulan, PTAL overall\nJakob, PTAL execution \u0026 snapshot",
+      "revId": "d7c3c51150db31af1ad1a686246200e2de8dd01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
