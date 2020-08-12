@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "287cc825_ac9fbb24",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T14:00:54Z",
+      "side": 1,
+      "message": "you\u0027re calling methods on components again, we agreed not to do this if possible.\n\nAlso I would prefer a separate CL with just this functionality consistentyl implemented.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "2a1125cdb76c41527268ad27ff9e7307beb50a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551166c4_8d870fba",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T14:00:54Z",
+      "side": 1,
+      "message": "don\u0027t forget to update state",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 45
+      },
+      "revId": "2a1125cdb76c41527268ad27ff9e7307beb50a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3def258_b035578e",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T14:00:54Z",
+      "side": 1,
+      "message": "not needed of you have two separate event handlers for mouseup and mousedown",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "2a1125cdb76c41527268ad27ff9e7307beb50a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

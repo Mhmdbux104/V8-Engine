@@ -16,6 +16,138 @@
       "revId": "2c989dbdddd5cd28a3d38763f366ca2e2bf2207d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd27eda3_e84979bd",
+        "filename": "tools/system-analyzer/events.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T14:00:54Z",
+      "side": 1,
+      "message": "I prefer start and end here",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "2c989dbdddd5cd28a3d38763f366ca2e2bf2207d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f8b8956_a8c7f44a",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T14:00:54Z",
+      "side": 1,
+      "message": "I prefer start and end here, no need for a composed object.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "2c989dbdddd5cd28a3d38763f366ca2e2bf2207d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc3a25a_360f492d",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T14:00:54Z",
+      "side": 1,
+      "message": "having two different event handles will simplify your code.\n- mousedown can only ever start a selection\n- mousup can only ever end a selection",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "2c989dbdddd5cd28a3d38763f366ca2e2bf2207d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ebf5e55_844e9840",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T14:00:54Z",
+      "side": 1,
+      "message": "you don\u0027t need this with two event different event handlers",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "2c989dbdddd5cd28a3d38763f366ca2e2bf2207d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f40ad5d1_b62ce25d",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T14:00:54Z",
+      "side": 1,
+      "message": "Why do you create a helper object here?\nPlease don\u0027t just copy-paste code without refactoring it.",
+      "revId": "2c989dbdddd5cd28a3d38763f366ca2e2bf2207d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be32428e_4d573f9f",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T14:00:54Z",
+      "side": 1,
+      "message": "duplication.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 65
+      },
+      "revId": "2c989dbdddd5cd28a3d38763f366ca2e2bf2207d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
