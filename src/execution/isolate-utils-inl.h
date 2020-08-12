@@ -14,6 +14,14 @@
 namespace v8 {
 namespace internal {
 
+inline const Isolate* GetIsolateForPtrCompr(Address address) {
+#ifdef V8_COMPRESS_POINTERS
+  return Isolate::FromRoot(GetIsolateRoot(address));
+#else
+  return nullptr;
+#endif  // V8_COMPRESS_POINTERS
+}
+
 inline const Isolate* GetIsolateForPtrCompr(HeapObject object) {
 #ifdef V8_COMPRESS_POINTERS
   return Isolate::FromRoot(GetIsolateRoot(object.ptr()));
