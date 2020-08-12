@@ -259,8 +259,8 @@ MaybeHandle<Cell> SourceTextModule::ResolveExportUsingStarExports(
     Handle<FixedArray> special_exports(module->info().special_exports(),
                                        isolate);
     for (int i = 0, n = special_exports->length(); i < n; ++i) {
-      i::Handle<i::SourceTextModuleInfoEntry> entry(
-          i::SourceTextModuleInfoEntry::cast(special_exports->get(i)), isolate);
+      Handle<SourceTextModuleInfoEntry> entry(
+          SourceTextModuleInfoEntry::cast(special_exports->get(i)), isolate);
       if (!entry->export_name().IsUndefined(isolate)) {
         continue;  // Indirect export.
       }
@@ -1163,6 +1163,64 @@ void SourceTextModule::Reset(Isolate* isolate,
   module->set_requested_modules(*requested_modules);
   module->set_dfs_index(-1);
   module->set_dfs_ancestor_index(-1);
+}
+
+// static
+MaybeHandle<JSMessageObject> SourceTextModule::GetStalledTopLevelAwaitMessage(
+    Isolate* isolate, Handle<SourceTextModule> module) {
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  ZoneForwardList<Handle<SourceTextModule>> stack(&zone);
+  Handle<SourceTextModule> found;
+  if (!InnerFindStalledTopLevelAwaitModule(isolate, module, &stack)
+           .ToHandle(&found)) {
+    return {};
+  }
+  CHECK(found->code().IsJSGeneratorObject());
+  Handle<JSGeneratorObject> code(JSGeneratorObject::cast(found->code()),
+                                 isolate);
+  CHECK(code->input_or_debug_pos().IsSmi());
+  int pos = Smi::ToInt(code->input_or_debug_pos());
+  Handle<SharedFunctionInfo> shared(found->GetSharedFunctionInfo(), isolate);
+  Handle<Object> script(shared->script(), isolate);
+  MessageLocation location =
+      MessageLocation(Handle<Script>::cast(script), shared, pos);
+  return MessageHandler::MakeMessageObject(
+      isolate, MessageTemplate::kTopLevelAwaitStalled, &location,
+      isolate->factory()->null_value(), Handle<FixedArray>());
+}
+
+// static
+MaybeHandle<SourceTextModule>
+SourceTextModule::InnerFindStalledTopLevelAwaitModule(
+    Isolate* isolate, Handle<SourceTextModule> module,
+    ZoneForwardList<Handle<SourceTextModule>>* stack) {
+  if (std::count_if(stack->begin(), stack->end(),
+                    [&](Handle<Module> m) { return *m == *module; }) == 1) {
+    return {};
+  }
+
+  if (!module->HasPendingAsyncDependencies() && module->async_evaluating()) {
+    return module;
+  }
+
+  stack->push_front(module);
+
+  Handle<FixedArray> requested_modules(module->requested_modules(), isolate);
+  for (int i = 0, length = requested_modules->length(); i < length; ++i) {
+    Handle<Module> requested_module(Module::cast(requested_modules->get(i)),
+                                    isolate);
+    if (requested_module->IsSourceTextModule()) {
+      Handle<SourceTextModule> required_module(
+          SourceTextModule::cast(*requested_module), isolate);
+      Handle<SourceTextModule> found;
+      if (InnerFindStalledTopLevelAwaitModule(isolate, required_module, stack)
+              .ToHandle(&found)) {
+        return found;
+      }
+    }
+  }
+
+  return {};
 }
 
 }  // namespace internal
