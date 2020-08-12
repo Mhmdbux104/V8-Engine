@@ -16,6 +16,69 @@
       "revId": "4b85f1bc8acfc91c4cb73c692fd544770d7aacc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb1876a6_ed734792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-12T14:11:43Z",
+      "side": 1,
+      "message": "LGTM with nits\n\n+ulan, can you take a look at the GC changes?",
+      "revId": "4b85f1bc8acfc91c4cb73c692fd544770d7aacc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5195ad4_0f29c559",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-12T14:11:43Z",
+      "side": 1,
+      "message": "I think \"frame marker\" is the official name here, instead of \"special push(14)\"",
+      "range": {
+        "startLine": 662,
+        "startChar": 13,
+        "endLine": 662,
+        "endChar": 29
+      },
+      "revId": "4b85f1bc8acfc91c4cb73c692fd544770d7aacc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e943476_99c70a6f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-12T14:11:43Z",
+      "side": 1,
+      "message": "Can you add an early return here, e.g. if (! code.is_builtin() || ...) { return; }\n\nEarly returns reduce the indentation level and make the code easier to read.",
+      "range": {
+        "startLine": 666,
+        "startChar": 2,
+        "endLine": 667,
+        "endChar": 64
+      },
+      "revId": "4b85f1bc8acfc91c4cb73c692fd544770d7aacc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
