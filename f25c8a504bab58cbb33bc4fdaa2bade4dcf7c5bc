@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8a1f028e_5c14c394",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T18:28:44Z",
+      "side": 1,
+      "message": "Yes, I agree, this is a valid solution.\n\nBut we could just provide a single api to return a FixedArray of Messages, no?\n(I don\u0027t want to block this, but we\u0027re adding a new API, so I\u0027m just wondering whether we can provide some more value)\n\nI feel this would be slightly more ergonomic (and solve the issue of returning empty handles).",
+      "parentUuid": "b20adde0_3da61f8e",
+      "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "634dc1d0_264cb2c9",
         "filename": "src/objects/source-text-module.cc",
         "patchSetId": 6
