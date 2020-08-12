@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2e0d5f0_76872b1c",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-12T18:10:17Z",
+      "side": 1,
+      "message": "Timeline is not a component, it just carries the LogEvent data? I thought that\u0027s why we implemented the selectTimeRange to call from outside to filter events. Don\u0027t we want to do the the filtering using Timeline object of the state? \n\nI would prefer consistently implementing it in the current CL but up to you. 😊",
+      "parentUuid": "287cc825_ac9fbb24",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "2a1125cdb76c41527268ad27ff9e7307beb50a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "551166c4_8d870fba",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7ac3c086_4d1c2d1c",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-12T18:10:17Z",
+      "side": 1,
+      "message": "Done. Implemented a property for the mapEntries, IcEntries to the state.",
+      "parentUuid": "551166c4_8d870fba",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 45
+      },
+      "revId": "2a1125cdb76c41527268ad27ff9e7307beb50a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3def258_b035578e",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "2a1125cdb76c41527268ad27ff9e7307beb50a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5345f398_16c9da30",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-12T18:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3def258_b035578e",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "2a1125cdb76c41527268ad27ff9e7307beb50a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
