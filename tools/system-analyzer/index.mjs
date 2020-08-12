@@ -14,14 +14,8 @@ import "./log-file-reader.mjs";
 class App {
   #state;
   #view;
-  constructor(
-    fileReaderId,
-    mapPanelId,
-    timelinePanelId,
-    icPanelId,
-    mapTrackId,
-    icTrackId
-  ) {
+  constructor(fileReaderId, mapPanelId, timelinePanelId,
+    icPanelId, mapTrackId, icTrackId) {
     this.#view = {
       logFileReader: $(fileReaderId),
       icPanel: $(icPanelId),
@@ -40,26 +34,30 @@ class App {
       this.handleDataUpload(e)
     );
     Object.entries(this.#view).forEach(([_, value]) => {
-      value.addEventListener("showentries", (e) => this.handleShowEntries(e));
-      value.addEventListener("showentrydetail", (e) =>
-        this.handleShowEntryDetail(e)
-      );
+      value.addEventListener('showentries',
+        e => this.handleShowEntries(e));
+      value.addEventListener('showentrydetail',
+        e => this.handleShowEntryDetail(e));
+      value.addEventListener('timerangeselect',
+        e => this.handleTimeRangeSelect(e));
     });
-    this.#view.icPanel.addEventListener("ictimefilter", (e) =>
-      this.handleICTimeFilter(e)
-    );
   }
   handleShowEntries(e) {
     if (e.entries[0] instanceof V8Map) {
-      this.#view.mapPanel.mapEntries = e.entries;
+      this.showMapEntries(e.entries);
     }
+  }
+  handleTimeRangeSelect(e) {
+    this.selectTimeRange(e.start, e.end);
   }
   handleShowEntryDetail(e) {
     if (e.entry instanceof V8Map) {
       this.selectMapLogEvent(e.entry);
-    } else if (e.entry instanceof Entry) {
+    }
+    else if (e.entry instanceof Entry) {
       this.selectICLogEvent(e.entry);
-    } else if (typeof e.entry === "string") {
+    }
+    else if (typeof e.entry === 'string') {
       this.selectSourcePositionEvent(e.entry);
     } else {
       console.log("undefined");
@@ -68,6 +66,22 @@ class App {
   handleClickSourcePositions(e) {
     //TODO(zcankara) Handle source position
     console.log("Entry containing source position: ", e.entries);
+  }
+  selectTimeRange(start, end) {
+    this.#state.timeSelection.start = start;
+    this.#state.timeSelection.end = end;
+    this.#state.icTimeline.selectTimeRange(this.#state.timeSelection.start,
+      this.#state.timeSelection.end);
+    this.#state.mapTimeline.selectTimeRange(this.#state.timeSelection.start,
+      this.#state.timeSelection.end);
+    this.#state.selectedMapLogEvents = this.#state.mapTimeline.selection;
+    this.#state.selectedIcLogEvents = this.#state.icTimeline.selection;
+    this.#view.mapPanel.mapEntries = this.#state.selectedMapLogEvents;
+    this.#view.icPanel.filteredEntries = this.#state.selectedIcLogEvents;
+  }
+  showMapEntries(entries) {
+    this.#state.selectedMapLogEvents = entries;
+    this.#view.mapPanel.mapEntries = this.#state.selectedMapLogEvents;
   }
   selectMapLogEvent(entry) {
     this.#state.map = entry;
