@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "045fc243_a827fb96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:03:13Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "94d35327cd3b6d45f56a9e3f22c31f60fac98cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe5c511b_4c5c9082",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:03:13Z",
+      "side": 1,
+      "message": "I had to double-check this since growing the cache but not inserting the new value is unexpected to me; but the the C++ impl behaves the same. I wonder why..",
+      "revId": "94d35327cd3b6d45f56a9e3f22c31f60fac98cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "365948ee_e3337eaa",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6761,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-12T05:03:13Z",
+      "side": 1,
+      "message": "Unless this is very perf-sensitive let\u0027s use the safe store variant.",
+      "revId": "94d35327cd3b6d45f56a9e3f22c31f60fac98cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
