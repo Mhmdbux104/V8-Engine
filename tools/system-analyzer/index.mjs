@@ -3,10 +3,10 @@
 // found in the LICENSE file.
 
 import CustomIcProcessor from "./ic-processor.mjs";
-import {Entry} from "./ic-processor.mjs";
-import {State} from './app-model.mjs';
-import {MapProcessor, V8Map} from './map-processor.mjs';
-import {$} from './helper.mjs';
+import { Entry } from "./ic-processor.mjs";
+import { State } from './app-model.mjs';
+import { MapProcessor, V8Map } from './map-processor.mjs';
+import { $ } from './helper.mjs';
 import './ic-panel.mjs';
 import './timeline-panel.mjs';
 import './map-panel.mjs';
@@ -15,7 +15,7 @@ class App {
   #state
   #view;
   constructor(fileReaderId, mapPanelId, timelinePanelId,
-      icPanelId, mapTrackId, icTrackId) {
+    icPanelId, mapTrackId, icTrackId) {
     this.#view = {
       logFileReader: $(fileReaderId),
       icPanel: $(icPanelId),
@@ -36,42 +36,61 @@ class App {
         e => this.handleShowEntries(e));
       value.addEventListener('showentrydetail',
         e => this.handleShowEntryDetail(e));
+      value.addEventListener('timerangeselect',
+        e => this.handleTimeRangeSelect(e));
     });
     this.#view.icPanel.addEventListener(
       'ictimefilter', e => this.handleICTimeFilter(e));
   }
-  handleShowEntries(e){
-    if(e.entries[0] instanceof V8Map){
-      this.#view.mapPanel.mapEntries = e.entries;
+  handleShowEntries(e) {
+    if (e.entries[0] instanceof V8Map) {
+      this.showMapEntries(e.entries);
     }
   }
-  handleShowEntryDetail(e){
-    if(e.entry instanceof V8Map){
+  handleTimeRangeSelect(e) {
+    this.selectTimeRange(e.timeRange);
+  }
+  handleShowEntryDetail(e) {
+    if (e.entry instanceof V8Map) {
       this.selectMapLogEvent(e.entry);
     }
-    else if(e.entry instanceof Entry){
+    else if (e.entry instanceof Entry) {
       this.selectICLogEvent(e.entry);
     }
-    else if(typeof e.entry === 'string'){
+    else if (typeof e.entry === 'string') {
       this.selectSourcePositionEvent(e.entry);
     }
     else {
       console.log("undefined");
     }
   }
-  handleClickSourcePositions(e){
+  handleClickSourcePositions(e) {
     //TODO(zcankara) Handle source position
     console.log("Entry containing source position: ", e.entries);
   }
-  selectMapLogEvent(entry){
+  selectTimeRange(timeRange) {
+    console.log("time range: ", timeRange);
+    this.#state.timeSelection.start = timeRange.start;
+    this.#state.timeSelection.end = timeRange.end;
+    this.#state.icTimeline.selectTimeRange(this.#state.timeSelection.start,
+      this.#state.timeSelection.end);
+    this.#state.mapTimeline.selectTimeRange(this.#state.timeSelection.start,
+      this.#state.timeSelection.end);
+    this.#view.mapPanel.mapEntries = this.#state.mapTimeline.selection;
+    this.#view.icPanel.filteredEntries = this.#state.icTimeline.selection;
+  }
+  showMapEntries(entries) {
+    this.#view.mapPanel.mapEntries = entries;
+  }
+  selectMapLogEvent(entry) {
     this.#state.map = entry;
     this.#view.mapTrack.selectedEntry = entry;
     this.#view.mapPanel.map = entry;
   }
-  selectICLogEvent(entry){
+  selectICLogEvent(entry) {
     console.log("IC Entry selection");
   }
-  selectSourcePositionEvent(sourcePositions){
+  selectSourcePositionEvent(sourcePositions) {
     console.log("source positions: ", sourcePositions);
   }
   handleICTimeFilter(event) {
@@ -81,7 +100,7 @@ class App {
       this.#state.timeSelection.end);
     this.#view.icPanel.filteredEntries = this.#view.icTrack.data.selection;
   }
-  handleFileUpload(e){
+  handleFileUpload(e) {
     //TODO(zcankara) Set a state on the document.body. Exe: .loading, .loaded
     $('#container').style.display = 'none';
   }
@@ -109,7 +128,7 @@ class App {
 
   // call when a new file uploaded
   handleDataUpload(e) {
-    if(!e.detail) return;
+    if (!e.detail) return;
     $('#container').style.display = 'block';
     // instantiate the app logic
     let fileData = e.detail;
@@ -128,7 +147,7 @@ class App {
     this.fileLoaded = true;
   }
 
-  refreshTimelineTrackView(){
+  refreshTimelineTrackView() {
     this.#view.mapTrack.data = this.#state.mapTimeline;
     this.#view.icTrack.data = this.#state.icTimeline;
   }
@@ -136,11 +155,11 @@ class App {
   switchTheme(event) {
     document.documentElement.dataset.theme =
       event.target.checked ? 'light' : 'dark';
-    if(this.fileLoaded) {
+    if (this.fileLoaded) {
       this.refreshTimelineTrackView();
     }
   }
 }
 
 
-export {App};
+export { App };
