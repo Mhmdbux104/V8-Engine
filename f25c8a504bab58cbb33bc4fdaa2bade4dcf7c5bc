@@ -34,6 +34,52 @@
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "634dc1d0_264cb2c9",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T18:15:37Z",
+      "side": 1,
+      "message": "This should be a Set, currently we have an N**2 algorithm for avoiding loops.\n\nGiven that this happens when exiting, there is no need for using zones here.",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1172,
+        "endChar": 57
+      },
+      "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d23b6e1_490581ea",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T18:15:37Z",
+      "side": 1,
+      "message": "nit: I prefer this being initialised outside the loop, a bit more V8 style.",
+      "range": {
+        "startLine": 1209,
+        "startChar": 18,
+        "endLine": 1209,
+        "endChar": 54
+      },
+      "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
