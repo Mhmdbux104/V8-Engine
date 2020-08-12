@@ -257,6 +257,9 @@ void WasmCompilationUnit::CompileWasmFunction(Isolate* isolate,
       native_module->compilation_state()->GetWireBytesStorage(),
       isolate->counters(), detected);
   if (result.succeeded()) {
+    if (result.requested_tier == ExecutionTier::kLiftoff &&
+        result.result_tier == ExecutionTier::kTurbofan)
+      native_module->AddLiftoffBailout();
     WasmCodeRefScope code_ref_scope;
     native_module->PublishCode(
         native_module->AddCompiledCode(std::move(result)));
