@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95c7b1eb_a9693335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-12T11:27:32Z",
+      "side": 1,
+      "message": "Thanks for the comments Clemens! I\u0027ve addressed them all.\n\nI also made one minor change to the test, as I updated the column offset for one test, jfyi (which doesn\u0027t affect the output though; line 133 in stepping-with-skiplist.js).",
+      "revId": "d49a26cd8c775e7d25cbe7e2dc9ddedab173b13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

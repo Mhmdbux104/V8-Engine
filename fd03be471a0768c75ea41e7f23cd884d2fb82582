@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "b9b3d3c3_4693c5b3",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-12T11:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cca83830_a9aef919",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0f584f7_e5ada537",
         "filename": "test/inspector/debugger/stepping-with-skiplist.js",
         "patchSetId": 9
@@ -67,6 +85,24 @@
       "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac95ce7_58f7cd8c",
+        "filename": "test/inspector/debugger/stepping-with-skiplist.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-12T11:27:32Z",
+      "side": 1,
+      "message": "It\u0027s not debug output; I wanted to make the function a bit bigger (2 lines), but I see that it may be confusing to have the console output there. I modified it to the following to remove future confusions about that line:\n`\nvar res \u003d a + b;\nreturn res;\n`\n(and updated the offsets accordingly)",
+      "parentUuid": "e0f584f7_e5ada537",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "0fa7f5d3_d3b81e7f",
+        "filename": "test/inspector/debugger/stepping-with-skiplist.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-12T11:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c970848_6aef371a",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fd0e79b_833756cf",
         "filename": "test/inspector/debugger/wasm-stepping-with-skiplist.js",
         "patchSetId": 9
@@ -101,6 +155,24 @@
       "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d88dca7_9f4fcfb6",
+        "filename": "test/inspector/debugger/wasm-stepping-with-skiplist.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-12T11:27:32Z",
+      "side": 1,
+      "message": "I reintroduced the $func_a_idx variable and use it here, as the line 27 would otherwise be longer than 80 characters after re-indenting.",
+      "parentUuid": "4fd0e79b_833756cf",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
