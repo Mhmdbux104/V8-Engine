@@ -651,6 +651,27 @@ Address StackFrame::UnpaddedFP() const { return fp(); }
 
 Code NativeFrame::unchecked_code() const { return Code(); }
 
+void NativeFrame::Iterate(RootVisitor* v) const {
+  Code code = LookupCode();
+  //  GenericJSToWasmWrapper stack layout
+  //  ------+-----------------+----------------------
+  //        |  return addr    |
+  //    rbp |- - - - - - - - -| <-fp() -------|
+  //        |      rbp        |               |
+  //  rbp-p |- - - - - - - - -|               |
+  //        |  frame marker   |               | no GC scan
+  // rbp-2p | - - - - - - - - | <- end        |
+  //        |  signature_type |               |
+  // rbp-3p |- - - - - - - - -|  -------------|
+  if (!code.is_builtin() ||
+      code.builtin_index() != Builtins::kGenericJSToWasmWrapper) {
+    return;
+  }
+  FullObjectSlot start(&Memory<Address>(sp()));
+  FullObjectSlot end(&Memory<Address>(fp() - 2 * kSystemPointerSize));
+  v->VisitRootPointers(Root::kTop, nullptr, start, end);
+}
+
 void NativeFrame::ComputeCallerState(State* state) const {
   state->sp = caller_sp();
   state->fp = Memory<Address>(fp() + CommonFrameConstants::kCallerFPOffset);
