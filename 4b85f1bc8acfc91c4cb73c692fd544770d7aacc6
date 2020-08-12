@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04dcd9b1_0b5376b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-12T13:40:49Z",
+      "side": 1,
+      "message": "Hi!\nHere is a new CL for GC support. I assumed that the caller scans the params (at least for now), so I just have to iterate through the heapobjects on the top of the stack.\nI added a comment into frames.cc to make it easier to imagine, also here you can see the whole stack layout (when a wasm function/builtin is called):\nhttps://docs.google.com/document/d/1C4iTB2ZyTSO9T8SgZHvlSuna3Qt-jpTfOK8HDmkpkRw/edit#heading\u003dh.bta0rn13ird8",
+      "revId": "4b85f1bc8acfc91c4cb73c692fd544770d7aacc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
