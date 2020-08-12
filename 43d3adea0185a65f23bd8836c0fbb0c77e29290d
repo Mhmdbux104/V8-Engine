@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "eedfd9db_8d3855a1",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T09:49:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6324b024_0f0cd858",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d203950_0b35c069",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 7
@@ -50,6 +68,24 @@
       "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd478b1_36ad3346",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T09:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d203950_0b35c069",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "09cd8f9f_76e15f8e",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T09:49:11Z",
+      "side": 1,
+      "message": "But that will fail when we create the iterator as we have a allowlist of DCHECKs in the constructor?\n\nThis DCHECK exists only because it\u0027s more restrictive that what the iterator can handle.",
+      "parentUuid": "ef17f0d1_06ab1685",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1d7f766_7d5a4a3a",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 7
@@ -84,6 +138,24 @@
       "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2487cb73_e5c462f9",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T09:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d7f766_7d5a4a3a",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "fd3dd328_e0c5388a",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T09:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86683ff_a6d92dfb",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c7c0839_7a520cb8",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 7
@@ -118,6 +208,24 @@
       "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e55fe9_dd0b5574",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-12T09:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c7c0839_7a520cb8",
+      "revId": "43d3adea0185a65f23bd8836c0fbb0c77e29290d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
