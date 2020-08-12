@@ -16,6 +16,91 @@
       "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecd46634_2dfe5677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T10:34:32Z",
+      "side": 1,
+      "message": "LGTM from my side, just a few nits.",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cca83830_a9aef919",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T10:34:32Z",
+      "side": 1,
+      "message": "This comment is outdated. Since it only describes what can be seen in the condition anyway, I think we could just remove it.",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f584f7_e5ada537",
+        "filename": "test/inspector/debugger/stepping-with-skiplist.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T10:34:32Z",
+      "side": 1,
+      "message": "Is this a debugging left-over?\nIf not, should it use InspectorTest.log instead?",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c970848_6aef371a",
+        "filename": "test/inspector/debugger/stepping-with-skiplist.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T10:34:32Z",
+      "side": 1,
+      "message": "could this be \"for (let action of actions)\" instead?",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd0e79b_833756cf",
+        "filename": "test/inspector/debugger/wasm-stepping-with-skiplist.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T10:34:32Z",
+      "side": 1,
+      "message": "nit: indentation of the comments is out of sync now.",
+      "revId": "fd03be471a0768c75ea41e7f23cd884d2fb82582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
