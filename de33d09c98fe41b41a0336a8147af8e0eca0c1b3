@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c25426f7_512ae3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-12T15:57:33Z",
+      "side": 1,
+      "message": "This is now ready for review.\n\nDominik: PTAL overall\nJakob: PTAL snapshot\n\nUlan, Santiago: FYI",
+      "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
