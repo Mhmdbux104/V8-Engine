@@ -35,7 +35,7 @@ Handle<ByteArray> HandlerTableBuilder::ToHandlerTable(LocalIsolate* isolate) {
 template Handle<ByteArray> HandlerTableBuilder::ToHandlerTable(
     Isolate* isolate);
 template Handle<ByteArray> HandlerTableBuilder::ToHandlerTable(
-    OffThreadIsolate* isolate);
+    LocalIsolate* isolate);
 
 int HandlerTableBuilder::NewHandlerEntry() {
   int handler_id = static_cast<int>(entries_.size());
@@ -44,18 +44,15 @@ int HandlerTableBuilder::NewHandlerEntry() {
   return handler_id;
 }
 
-
 void HandlerTableBuilder::SetTryRegionStart(int handler_id, size_t offset) {
   DCHECK(Smi::IsValid(offset));  // Encoding of handler table requires this.
   entries_[handler_id].offset_start = offset;
 }
 
-
 void HandlerTableBuilder::SetTryRegionEnd(int handler_id, size_t offset) {
   DCHECK(Smi::IsValid(offset));  // Encoding of handler table requires this.
   entries_[handler_id].offset_end = offset;
 }
-
 
 void HandlerTableBuilder::SetHandlerTarget(int handler_id, size_t offset) {
   DCHECK(Smi::IsValid(offset));  // Encoding of handler table requires this.
@@ -66,7 +63,6 @@ void HandlerTableBuilder::SetPrediction(
     int handler_id, HandlerTable::CatchPrediction prediction) {
   entries_[handler_id].catch_prediction_ = prediction;
 }
-
 
 void HandlerTableBuilder::SetContextRegister(int handler_id, Register reg) {
   entries_[handler_id].context = reg;

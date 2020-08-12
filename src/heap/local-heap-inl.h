@@ -25,6 +25,16 @@ Handle<T> LocalHeap::NewPersistentHandle(Handle<T> object) {
   return NewPersistentHandle(*object);
 }
 
+template <typename T>
+MaybeHandle<T> LocalHeap::NewPersistentMaybeHandle(
+    MaybeHandle<T> maybe_handle) {
+  Handle<T> handle;
+  if (maybe_handle.ToHandle(&handle)) {
+    return NewPersistentHandle(handle);
+  }
+  return kNullMaybeHandle;
+}
+
 AllocationResult LocalHeap::AllocateRaw(int size_in_bytes, AllocationType type,
                                         AllocationOrigin origin,
                                         AllocationAlignment alignment) {
