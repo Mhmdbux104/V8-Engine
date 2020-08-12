@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "ace96df5_5c5406f4",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-12T12:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a802dbc_43542cae",
+      "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "682eef68_5ea2f79d",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 4
@@ -76,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "ad798812_542104c3",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-12T12:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "682eef68_5ea2f79d",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 29
+      },
+      "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59f18a92_9189321e",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 4
@@ -87,6 +129,24 @@
       "writtenOn": "2020-08-12T11:50:09Z",
       "side": 1,
       "message": "I think we should still remove the breakpoint and potentially recompile the function, just maybe not OSR this frame.\nWhat would go wrong in that case?",
+      "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ae0d1f_c4a11f18",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-12T12:47:00Z",
+      "side": 1,
+      "message": "I think it is not that simple. If the sequence of action is:\n- pause at breakpoint 1\n- remove breakpoint 1\n- set breakpoint 2\nand we skip OSR at step 2, then the last step will still trigger an OSR with a missing source position. But we cannot skip it, or we might miss the new breakpoint when we resume execution.\n\nI think it would be better to find a way to OSR the frame. Removing a single breakpoint should have a predictable enough impact on instruction offsets, maybe we can find the new return address without relying on source positions. WDYT about leaving a TODO, and I will address it in a follow-up CL?",
+      "parentUuid": "59f18a92_9189321e",
       "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
