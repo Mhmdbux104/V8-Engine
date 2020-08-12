@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9e7e086_c6770ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T18:01:03Z",
+      "side": 1,
+      "message": "Could you also add some message tests?\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/test/message/mjsunit/fail/assert-in-promise-fail.js\n\nDo we want to handle blocked dynamic imports as well?\nFrom a dev point of view that is interesting to know as well:\n\n  let promises \u003d [\n    import(\"blocked1.mjs\"),\n    import(\"blocked2.mjs\"),\n    ...\n  ]\n\nCurrently those would be silently ignored since they don\u0027t block the main execution.\n\n",
+      "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
