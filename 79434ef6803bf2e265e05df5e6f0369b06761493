@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7651d0fc_1377ea77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-12T10:22:08Z",
+      "side": 1,
+      "message": "Thanks Sathya! lgtm with a few nits. ",
+      "revId": "79434ef6803bf2e265e05df5e6f0369b06761493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab4b7294_76f5b46c",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-12T10:22:08Z",
+      "side": 1,
+      "message": "nit: It might be bit confusing to have both feedback and feedback_. Maybe we can rename feedback_ to something like polymorphic_feedback_ / map_handle_array_ or something similar.",
+      "revId": "79434ef6803bf2e265e05df5e6f0369b06761493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df029e7b_56364fca",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-12T10:22:08Z",
+      "side": 1,
+      "message": "nit: current_map_ and current_handler_",
+      "revId": "79434ef6803bf2e265e05df5e6f0369b06761493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9b931d_65ee445b",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-12T10:22:08Z",
+      "side": 1,
+      "message": "minor nit: I prefer kOther.",
+      "revId": "79434ef6803bf2e265e05df5e6f0369b06761493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
