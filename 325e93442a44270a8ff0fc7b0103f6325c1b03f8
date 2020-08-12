@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61bd6bc2_3edd9ddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-12T15:07:54Z",
+      "side": 1,
+      "message": "src/builtins/ and test/ LGTM.",
+      "revId": "325e93442a44270a8ff0fc7b0103f6325c1b03f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
