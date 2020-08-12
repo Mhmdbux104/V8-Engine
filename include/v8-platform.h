@@ -224,16 +224,7 @@ class JobTask {
    * than the value returned. Since GetMaxConcurrency() is a leaf function, it
    * must not call back any JobHandle methods.
    */
-  virtual size_t GetMaxConcurrency() const = 0;
-
-  /*
-   * Meant to replace the version above.
-   * TODO(etiennep): Replace the version above by this once custom embedders are
-   * migrated.
-   */
-  size_t GetMaxConcurrency(size_t worker_count) const {
-    return GetMaxConcurrency();
-  }
+  virtual size_t GetMaxConcurrency(size_t worker_count) const = 0;
 };
 
 /**
