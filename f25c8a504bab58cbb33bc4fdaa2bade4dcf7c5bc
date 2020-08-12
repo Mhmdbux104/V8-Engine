@@ -78,6 +78,29 @@
     },
     {
       "key": {
+        "uuid": "88e35585_16567ac7",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T18:29:31Z",
+      "side": 1,
+      "message": "this should probably happen before recursing into the inner module.",
+      "range": {
+        "startLine": 1197,
+        "startChar": 0,
+        "endLine": 1200,
+        "endChar": 3
+      },
+      "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d23b6e1_490581ea",
         "filename": "src/objects/source-text-module.cc",
         "patchSetId": 6
