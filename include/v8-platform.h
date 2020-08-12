@@ -202,6 +202,9 @@ class JobHandle {
    */
   virtual void Cancel() = 0;
 
+  // Returns true if there's no work pending and no worker running.
+  virtual bool IsCompleted() { return true; }
+
   /**
    * Returns true if associated with a Job and other methods may be called.
    * Returns false after Join() or Cancel() was called.
