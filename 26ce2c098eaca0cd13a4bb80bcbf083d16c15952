@@ -16,6 +16,75 @@
       "revId": "26ce2c098eaca0cd13a4bb80bcbf083d16c15952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16207d9e_b309a8dd",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T13:55:21Z",
+      "side": 1,
+      "message": "} else if (...) { \n...\n} else {\n...\n}",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "26ce2c098eaca0cd13a4bb80bcbf083d16c15952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6b550d_2ad00a14",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T13:55:21Z",
+      "side": 1,
+      "message": "let\u0027s move this to Navigation as well.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "26ce2c098eaca0cd13a4bb80bcbf083d16c15952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8eb30f4_d5b8d87a",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-12T13:55:21Z",
+      "side": 1,
+      "message": "you\u0027ve just added a bunch of code that will not work, please only kepe the parts that actually work.\n\nThat was my motivation to originally rip it out.",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 3
+      },
+      "revId": "26ce2c098eaca0cd13a4bb80bcbf083d16c15952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
