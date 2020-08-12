@@ -16,6 +16,80 @@
       "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "113c1e5d_bf798df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T11:50:09Z",
+      "side": 1,
+      "message": "Very elegant solution! Two nits, and one comment/question.",
+      "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a802dbc_43542cae",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T11:50:09Z",
+      "side": 1,
+      "message": "maybe extend this comment by: \" by computing the distance from the source position entry to the return address.\"",
+      "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "682eef68_5ea2f79d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T11:50:09Z",
+      "side": 1,
+      "message": "This condition is always true now.",
+      "range": {
+        "startLine": 481,
+        "startChar": 6,
+        "endLine": 481,
+        "endChar": 29
+      },
+      "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f18a92_9189321e",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T11:50:09Z",
+      "side": 1,
+      "message": "I think we should still remove the breakpoint and potentially recompile the function, just maybe not OSR this frame.\nWhat would go wrong in that case?",
+      "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
