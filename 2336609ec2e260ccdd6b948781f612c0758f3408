@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f1e768ea_9017f3f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-12T21:05:30Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61f99cd_fd548ebb",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 3
@@ -13,6 +30,24 @@
       "writtenOn": "2020-08-11T05:24:57Z",
       "side": 1,
       "message": "comment: This veers a bit into personal opinion; I slightly prefer\n\n bool GetSafeCompressedRoot(RootIndex,Isolate*,int32_t* offset_out)\n\nto optional types. The optional variant feels like using fancy features where it\u0027s not really needed or beneficial. Marking this as resolved, your call whether to update or not.",
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1cf8ed_8aa85e25",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-12T21:05:30Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly one way or another, but luckily we have a detailed style guide, which says \"prefer using return values over output parameters\". https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs",
+      "parentUuid": "f61f99cd_fd548ebb",
       "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +88,48 @@
       "writtenOn": "2020-08-11T05:24:57Z",
       "side": 1,
       "message": "nit: please spell out the type here.",
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef21cde7_d87a9f1d",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-12T21:05:30Z",
+      "side": 1,
+      "message": "That\u0027s a lot of great points, thanks!\n\n\u003e That way we don\u0027t rely on the used compression scheme.\n\nMakes sense, thanks.\n\n\u003e this optimization could be entirely implemented there in a platform-independent way\n\nI can try that. I think it would increase code size on arm64, but I\u0027ll test it and see whether it affects speed.\n\n\u003e We could additionally apply it to everything in (compressed ptr) RO space.\n\nGood point, thanks. I assume this means V8 doesn\u0027t ever use RO space to store the initial state of a modifiable object which must be moved to RW space upon first modification.\n\n\u003e check if/how this affects disassembly\n\nYep, it\u0027s broken. Good catch!",
+      "parentUuid": "13e5c86a_b4099318",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 36
+      },
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec4bc0b_66e29d65",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-12T21:05:30Z",
+      "side": 1,
+      "message": "Will do, thanks.",
+      "parentUuid": "01803a51_30c8c419",
       "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
