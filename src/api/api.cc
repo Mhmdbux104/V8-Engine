@@ -2720,6 +2720,7 @@ v8::TryCatch::TryCatch(v8::Isolate* isolate)
       capture_message_(true),
       rethrow_(false),
       has_terminated_(false) {
+  Utils::ApiCheck(!isolate_->has_scheduled_exception(), "v8::TryCatch", "bla");
   ResetInternal();
   // Special handling for simulators which have a separate JS stack.
   js_stack_comparable_address_ = reinterpret_cast<void*>(
