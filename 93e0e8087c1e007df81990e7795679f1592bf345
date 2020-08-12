@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c0769c5_48ec9e6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-12T21:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0f9e6c_8eb5093e",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "93e0e8087c1e007df81990e7795679f1592bf345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "547530ec_b5f2a1f0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -105,6 +129,30 @@
     },
     {
       "key": {
+        "uuid": "996ffb5c_6568773a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-12T21:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e078e50b_5a06ac08",
+      "range": {
+        "startLine": 1881,
+        "startChar": 12,
+        "endLine": 1881,
+        "endChar": 16
+      },
+      "revId": "93e0e8087c1e007df81990e7795679f1592bf345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46bfb4c_52bad88b",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 2
@@ -116,6 +164,30 @@
       "writtenOn": "2020-08-10T11:54:20Z",
       "side": 1,
       "message": "Alternative name idea: is_object_reference_type. I\u0027ll leave the choice to you :-)",
+      "range": {
+        "startLine": 166,
+        "startChar": 17,
+        "endLine": 166,
+        "endChar": 41
+      },
+      "revId": "93e0e8087c1e007df81990e7795679f1592bf345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23f01a8c_d03c09c3",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-12T21:16:30Z",
+      "side": 1,
+      "message": "Sounds better, thanks.",
+      "parentUuid": "e46bfb4c_52bad88b",
       "range": {
         "startLine": 166,
         "startChar": 17,
