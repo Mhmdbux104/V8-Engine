@@ -150,6 +150,24 @@
       "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60751d03_10d3310b",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-12T14:12:36Z",
+      "side": 1,
+      "message": "Ack, sounds good.",
+      "parentUuid": "00ae0d1f_c4a11f18",
+      "revId": "5ef11f996400853bc44b59fae53a14c58b5149dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
