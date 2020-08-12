@@ -328,7 +328,7 @@ class InternalizedStringKey final : public StringTableKey {
 
   bool IsMatch(String string) override { return string_->SlowEquals(string); }
 
-  Handle<String> AsHandle(Isolate* isolate) override {
+  Handle<String> AsHandle(Isolate* isolate) {
     // Internalize the string if possible.
     MaybeHandle<Map> maybe_map =
         isolate->factory()->InternalizedStringMapForString(string_);
@@ -392,8 +392,9 @@ Handle<String> StringTable::LookupString(Isolate* isolate,
   return result;
 }
 
-template <typename StringTableKey>
-Handle<String> StringTable::LookupKey(Isolate* isolate, StringTableKey* key) {
+template <typename StringTableKey, typename LocalIsolate>
+Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                      StringTableKey* key) {
   // String table lookups are allowed to be concurrent, assuming that:
   //
   //   - The Heap access is allowed to be concurrent (using LocalHeap or
@@ -491,6 +492,15 @@ template Handle<String> StringTable::LookupKey(Isolate* isolate,
 template Handle<String> StringTable::LookupKey(Isolate* isolate,
                                                SeqOneByteSubStringKey* key);
 template Handle<String> StringTable::LookupKey(Isolate* isolate,
+                                               SeqTwoByteSubStringKey* key);
+
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               OneByteStringKey* key);
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               TwoByteStringKey* key);
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
+                                               SeqOneByteSubStringKey* key);
+template Handle<String> StringTable::LookupKey(LocalIsolate* isolate,
                                                SeqTwoByteSubStringKey* key);
 
 template Handle<String> StringTable::LookupKey(Isolate* isolate,
