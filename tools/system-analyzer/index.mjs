@@ -3,10 +3,10 @@
 // found in the LICENSE file.
 
 import CustomIcProcessor from "./ic-processor.mjs";
-import {Entry} from "./ic-processor.mjs";
-import {State} from './app-model.mjs';
-import {MapProcessor, V8Map} from './map-processor.mjs';
-import {$} from './helper.mjs';
+import { Entry } from "./ic-processor.mjs";
+import { State } from './app-model.mjs';
+import { MapProcessor, V8Map } from './map-processor.mjs';
+import { $ } from './helper.mjs';
 import './ic-panel.mjs';
 import './timeline-panel.mjs';
 import './map-panel.mjs';
@@ -14,8 +14,9 @@ import './log-file-reader.mjs';
 class App {
   #state
   #view;
+  #navigation;
   constructor(fileReaderId, mapPanelId, timelinePanelId,
-      icPanelId, mapTrackId, icTrackId) {
+    icPanelId, mapTrackId, icTrackId) {
     this.#view = {
       logFileReader: $(fileReaderId),
       icPanel: $(icPanelId),
@@ -25,6 +26,8 @@ class App {
       icTrack: $(icTrackId),
     }
     this.#state = new State();
+    this.#navigation = new Navigation(this.#state, this.#view);
+    document.addEventListener('keydown', e => this.handleKeyDown(e));
     this.toggleSwitch = $('.theme-switch input[type="checkbox"]');
     this.toggleSwitch.addEventListener('change', e => this.switchTheme(e));
     this.#view.logFileReader.addEventListener('fileuploadstart',
@@ -40,38 +43,38 @@ class App {
     this.#view.icPanel.addEventListener(
       'ictimefilter', e => this.handleICTimeFilter(e));
   }
-  handleShowEntries(e){
-    if(e.entries[0] instanceof V8Map){
+  handleShowEntries(e) {
+    if (e.entries[0] instanceof V8Map) {
       this.#view.mapPanel.mapEntries = e.entries;
     }
   }
-  handleShowEntryDetail(e){
-    if(e.entry instanceof V8Map){
+  handleShowEntryDetail(e) {
+    if (e.entry instanceof V8Map) {
       this.selectMapLogEvent(e.entry);
     }
-    else if(e.entry instanceof Entry){
+    else if (e.entry instanceof Entry) {
       this.selectICLogEvent(e.entry);
     }
-    else if(typeof e.entry === 'string'){
+    else if (typeof e.entry === 'string') {
       this.selectSourcePositionEvent(e.entry);
     }
     else {
       console.log("undefined");
     }
   }
-  handleClickSourcePositions(e){
+  handleClickSourcePositions(e) {
     //TODO(zcankara) Handle source position
     console.log("Entry containing source position: ", e.entries);
   }
-  selectMapLogEvent(entry){
+  selectMapLogEvent(entry) {
     this.#state.map = entry;
     this.#view.mapTrack.selectedEntry = entry;
     this.#view.mapPanel.map = entry;
   }
-  selectICLogEvent(entry){
+  selectICLogEvent(entry) {
     console.log("IC Entry selection");
   }
-  selectSourcePositionEvent(sourcePositions){
+  selectSourcePositionEvent(sourcePositions) {
     console.log("source positions: ", sourcePositions);
   }
   handleICTimeFilter(event) {
@@ -81,7 +84,40 @@ class App {
       this.#state.timeSelection.end);
     this.#view.icPanel.filteredEntries = this.#view.icTrack.data.selection;
   }
-  handleFileUpload(e){
+  handleKeyDown(event) {
+    let nav = this.#navigation;
+    switch (event.key) {
+      case "ArrowUp":
+        event.preventDefault();
+        if (event.shiftKey) {
+          nav.selectPrevEdge();
+        } else {
+          nav.moveInChunk(-1);
+        }
+        return false;
+      case "ArrowDown":
+        event.preventDefault();
+        if (event.shiftKey) {
+          nav.selectNextEdge();
+        } else {
+          nav.moveInChunk(1);
+        }
+        return false;
+      case "ArrowLeft":
+        nav.moveInChunks(false);
+        break;
+      case "ArrowRight":
+        nav.moveInChunks(true);
+        break;
+      case "+":
+        nav.increaseTimelineResolution();
+        break;
+      case "-":
+        nav.decreaseTimelineResolution();
+        break;
+    }
+  }
+  handleFileUpload(e) {
     //TODO(zcankara) Set a state on the document.body. Exe: .loading, .loaded
     $('#container').style.display = 'none';
   }
@@ -109,7 +145,7 @@ class App {
 
   // call when a new file uploaded
   handleDataUpload(e) {
-    if(!e.detail) return;
+    if (!e.detail) return;
     $('#container').style.display = 'block';
     // instantiate the app logic
     let fileData = e.detail;
@@ -128,7 +164,7 @@ class App {
     this.fileLoaded = true;
   }
 
-  refreshTimelineTrackView(){
+  refreshTimelineTrackView() {
     this.#view.mapTrack.data = this.#state.mapTimeline;
     this.#view.icTrack.data = this.#state.icTimeline;
   }
@@ -136,11 +172,97 @@ class App {
   switchTheme(event) {
     document.documentElement.dataset.theme =
       event.target.checked ? 'light' : 'dark';
-    if(this.fileLoaded) {
+    if (this.fileLoaded) {
       this.refreshTimelineTrackView();
     }
   }
 }
 
+class Navigation {
+  #view;
+  constructor(state, view) {
+    this.state = state;
+    this.#view = view;
+  }
+  get map() {
+    return this.state.map
+  }
+  set map(value) {
+    this.state.map = value
+  }
+  get chunks() {
+    return this.state.chunks
+  }
+  increaseTimelineResolution() {
+    this.#view.timelinePanel.nofChunks *= 1.5;
+    this.state.nofChunks *= 1.5;
+  }
+  decreaseTimelineResolution() {
+    this.#view.timelinePanel.nofChunks /= 1.5;
+    this.state.nofChunks /= 1.5;
+  }
+  selectNextEdge() {
+    if (!this.map) return;
+    if (this.map.children.length != 1) return;
+    this.map = this.map.children[0].to;
+    this.#view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.#view.mapPanel.map = this.map;
+  }
+  selectPrevEdge() {
+    if (!this.map) return;
+    if (!this.map.parent()) return;
+    this.map = this.map.parent();
+    this.#view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.#view.mapPanel.map = this.map;
+  }
+  selectDefaultMap() {
+    this.map = this.chunks[0].at(0);
+    this.#view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.#view.mapPanel.map = this.map;
+  }
+  moveInChunks(next) {
+    if (!this.map) return this.selectDefaultMap();
+    let chunkIndex = this.map.chunkIndex(this.chunks);
+    let chunk = this.chunks[chunkIndex];
+    let index = chunk.indexOf(this.map);
+    if (next) {
+      chunk = chunk.next(this.chunks);
+    } else {
+      chunk = chunk.prev(this.chunks);
+    }
+    if (!chunk) return;
+    index = Math.min(index, chunk.size() - 1);
+    this.map = chunk.at(index);
+    this.#view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.#view.mapPanel.map = this.map;
+  }
+  moveInChunk(delta) {
+    if (!this.map) return this.selectDefaultMap();
+    let chunkIndex = this.map.chunkIndex(this.chunks)
+    let chunk = this.chunks[chunkIndex];
+    let index = chunk.indexOf(this.map) + delta;
+    let map;
+    if (index < 0) {
+      map = chunk.prev(this.chunks).last();
+    } else if (index >= chunk.size()) {
+      map = chunk.next(this.chunks).first()
+    } else {
+      map = chunk.at(index);
+    }
+    this.map = map;
+    this.#view.mapTrack.selectedEntry = this.map;
+    this.updateUrl();
+    this.#view.mapPanel.map = this.map;
+  }
+  updateUrl() {
+    let entries = this.state.entries;
+    let params = new URLSearchParams(entries);
+    window.history.pushState(entries, '', '?' + params.toString());
+  }
+}
 
-export {App};
+export { App };
