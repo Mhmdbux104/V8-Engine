@@ -58,8 +58,11 @@ class X64OperandGenerator final : public OperandGenerator {
     if (effect_level != selector()->GetEffectLevel(input)) {
       return false;
     }
-    MachineRepresentation rep =
-        LoadRepresentationOf(input->op()).representation();
+    auto load_rep = LoadRepresentationOf(input->op());
+#ifdef V8_MAP_PACKING
+    if (load_rep.in_header()) return false;
+#endif
+    MachineRepresentation rep = load_rep.representation();
     switch (opcode) {
       case kX64And:
       case kX64Or:
@@ -249,6 +252,7 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
 #else
       UNREACHABLE();
 #endif
+
 #ifdef V8_COMPRESS_POINTERS
     case MachineRepresentation::kTaggedSigned:
       opcode = kX64MovqDecompressTaggedSigned;
@@ -265,7 +269,8 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
     case MachineRepresentation::kTagged:         // Fall through.
 #endif
     case MachineRepresentation::kWord64:
-      opcode = kX64Movq;
+      opcode = load_rep.in_header() ? kX64MapFromHeader : kX64Movq;
+      // opcode = kX64Movq;
       break;
     case MachineRepresentation::kSimd128:  // Fall through.
       opcode = kX64Movdqu;
@@ -292,14 +297,16 @@ ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
     case MachineRepresentation::kCompressedPointer:  // Fall through.
     case MachineRepresentation::kCompressed:
 #ifdef V8_COMPRESS_POINTERS
-      return kX64MovqCompressTagged;
+      return store_rep.store_to_header() ? kX64MapToHeader
+                                         : kX64MovqCompressTagged;
 #else
       UNREACHABLE();
 #endif
     case MachineRepresentation::kTaggedSigned:   // Fall through.
     case MachineRepresentation::kTaggedPointer:  // Fall through.
     case MachineRepresentation::kTagged:
-      return kX64MovqCompressTagged;
+      return store_rep.store_to_header() ? kX64MapToHeader
+                                         : kX64MovqCompressTagged;
     case MachineRepresentation::kWord64:
       return kX64Movq;
     case MachineRepresentation::kSimd128:  // Fall through.
@@ -393,7 +400,13 @@ void InstructionSelector::VisitLoad(Node* node, Node* value,
     CHECK_NE(poisoning_level_, PoisoningMitigationLevel::kDontPoison);
     code |= MiscField::encode(kMemoryAccessPoisoned);
   }
-  Emit(code, 1, outputs, input_count, inputs);
+  InstructionOperand temps[TurboAssembler::kMapLoadTempRegisters];
+  if (opcode == kX64MapFromHeader) {
+    for (size_t i = 0; i < TurboAssembler::kMapLoadTempRegisters; i++) {
+      temps[i] = g.TempRegister();
+    }
+  }
+  Emit(code, 1, outputs, input_count, inputs, opcode == kX64MapFromHeader ? arraysize(temps) : 0, temps);
 }
 
 void InstructionSelector::VisitLoad(Node* node) {
@@ -429,11 +442,20 @@ void InstructionSelector::VisitStore(Node* node) {
         g.UseUniqueRegister(value)};
     RecordWriteMode record_write_mode =
         WriteBarrierKindToRecordWriteMode(write_barrier_kind);
-    InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
-    InstructionCode code = kArchStoreWithWriteBarrier;
+    constexpr size_t kMinTempRegisters = 2;
+    constexpr size_t kTempRegisters = TurboAssembler::kMapStoreTempRegisters > kMinTempRegisters ? TurboAssembler::kMapStoreTempRegisters : kMinTempRegisters;
+    InstructionOperand temps[kTempRegisters] = { g.TempRegister(), g.TempRegister() };
+    if (store_rep.store_to_header()) {
+      for (size_t i = 2; i < kTempRegisters; i++) {
+        temps[i] = g.TempRegister();
+      }
+    }
+    InstructionCode code = store_rep.store_to_header()
+                               ? kArchStoreMapToHeaderWithWriteBarrier
+                               : kArchStoreWithWriteBarrier;
     code |= AddressingModeField::encode(addressing_mode);
     code |= MiscField::encode(static_cast<int>(record_write_mode));
-    Emit(code, 0, nullptr, arraysize(inputs), inputs, arraysize(temps), temps);
+    Emit(code, 0, nullptr, arraysize(inputs), inputs, store_rep.store_to_header() ? kTempRegisters : kMinTempRegisters, temps);;
   } else {
     ArchOpcode opcode = GetStoreOpcode(store_rep);
     InstructionOperand inputs[4];
@@ -448,10 +470,16 @@ void InstructionSelector::VisitStore(Node* node) {
       value = value->InputAt(0);
     }
     InstructionOperand value_operand =
-        g.CanBeImmediate(value) ? g.UseImmediate(value) : g.UseRegister(value);
+        g.CanBeImmediate(value) ? g.UseImmediate(value) : g.UseUniqueRegister(value);
     inputs[input_count++] = value_operand;
+    InstructionOperand temps[TurboAssembler::kMapStoreTempRegisters];
+    if (opcode == kX64MapToHeader) {
+      for (size_t i = 0; i < TurboAssembler::kMapStoreTempRegisters; i++) {
+        temps[i] = g.TempRegister();
+      }
+    }
     Emit(code, 0, static_cast<InstructionOperand*>(nullptr), input_count,
-         inputs);
+         inputs, opcode == kX64MapToHeader ? arraysize(temps) : 0, temps);
   }
 }
 
