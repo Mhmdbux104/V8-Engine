@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8f4f825_564e5334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-08-13T12:16:16Z",
+      "side": 1,
+      "message": "PTAL, please note that the name of patchset 2 is \u0027Add \u0027debug_arm64\u0027 configuration\u0027.",
+      "revId": "587847390398afc89e3eb03c280b21947f775d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
