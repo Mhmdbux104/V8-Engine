@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "7168d4e2_4ac8ad62",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-13T19:55:00Z",
+      "side": 1,
+      "message": "Come to think of it, I don\u0027t see a way to trigger this condition... but I\u0027ll leave it in, shouldn\u0027t hurt.",
+      "range": {
+        "startLine": 1780,
+        "startChar": 4,
+        "endLine": 1780,
+        "endChar": 36
+      },
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b51265d9_01abdfc2",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -127,6 +150,30 @@
       "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "937928de_88b13f12",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-13T19:55:00Z",
+      "side": 1,
+      "message": "I mildly disagree: what matters is that all these cases fail; when more than one thing is wrong, then the precise error we report does not matter. The current implementation checks three things in a row; any order of these checks would be equally valid.\n\nThat said, you can have your wish; I\u0027ve added expected messages.",
+      "parentUuid": "485bb986_ac0d2428",
+      "range": {
+        "startLine": 511,
+        "startChar": 2,
+        "endLine": 511,
+        "endChar": 40
+      },
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
