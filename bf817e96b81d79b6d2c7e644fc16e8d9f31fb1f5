@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b93da57b_4995a3e0",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "806a5b7a_afb30a42",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42358b86_55b76774",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 6
@@ -56,6 +74,30 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd60c7b8_017cb75b",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42358b86_55b76774",
+      "range": {
+        "startLine": 411,
+        "startChar": 10,
+        "endLine": 411,
+        "endChar": 32
+      },
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "0a92792d_7da029fd",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Maybe TicksUntilTierUp and definitely BacktrackLimit will not be needed for the experimental engine. More generally it could also make sense to distinguish between Irregexp native and Irregexp bytecode because they also don\u0027t use all fields of the other I think (e.g. the byte code indices, tier up if it\u0027s already native).",
+      "parentUuid": "a42eccb0_bcfb667c",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93a59652_38889801",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 6
@@ -108,6 +168,24 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "104cf18a_d19b1d73",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "93a59652_38889801",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "2b9d6344_72bc0ac7",
+        "filename": "src/codegen/DEPS",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d370cbf1_3dab5c1d",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6eea73fb_a6827995",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 6
@@ -139,6 +235,24 @@
       "writtenOn": "2020-08-12T05:50:50Z",
       "side": 1,
       "message": "Please use just FUNCTION_REFERENCE, and update the other related regexp refs here.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3aa24f_9e5c125d",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Which ones exactly? Just this and the other trampoline or all `re_xyz` function references?",
+      "parentUuid": "6eea73fb_a6827995",
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -179,6 +293,24 @@
     },
     {
       "key": {
+        "uuid": "6d0f094a_801403d1",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4c6e3a9_55cad614",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abc88086_e4a66f50",
         "filename": "src/objects/js-regexp-inl.h",
         "patchSetId": 6
@@ -196,6 +328,24 @@
     },
     {
       "key": {
+        "uuid": "27f4f51e_e16b9d15",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abc88086_e4a66f50",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f14853a_116a7eeb",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 6
@@ -210,6 +360,24 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00091352_f294cf79",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f14853a_116a7eeb",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -283,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "af9f5cf9_5f6eb8e5",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a036969_35fbbe2a",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a693fa4_de48bedd",
         "filename": "src/objects/js-regexp.h",
         "patchSetId": 6
@@ -300,6 +486,24 @@
     },
     {
       "key": {
+        "uuid": "3bf285d5_90186ddc",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a693fa4_de48bedd",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5749349e_1981887f",
         "filename": "src/regexp/regexp-experimental.cc",
         "patchSetId": 6
@@ -314,6 +518,24 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd1460a_774b64cb",
+        "filename": "src/regexp/regexp-experimental.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5749349e_1981887f",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -351,6 +573,24 @@
     },
     {
       "key": {
+        "uuid": "49587ee5_729411cc",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b8464b_a9e17e6e",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5667bc91_92d06d75",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 6
@@ -365,6 +605,24 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019551a1_0044cb58",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5667bc91_92d06d75",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -385,6 +643,24 @@
     },
     {
       "key": {
+        "uuid": "632a9dbf_52d0a755",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1389ee2_6d6d4c44",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3f289ed_527c949b",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 6
@@ -402,6 +678,24 @@
     },
     {
       "key": {
+        "uuid": "5417b151_db94f118",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3f289ed_527c949b",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa8c0dc5_7564f036",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 6
@@ -416,6 +710,24 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dc8c314_f978fd0a",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8c0dc5_7564f036",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -459,6 +771,30 @@
     },
     {
       "key": {
+        "uuid": "7845eeaa_08776924",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f59d857f_cb3cd5fa",
+      "range": {
+        "startLine": 939,
+        "startChar": 27,
+        "endLine": 939,
+        "endChar": 33
+      },
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abe57409_8401dd0f",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 6
@@ -473,6 +809,24 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a92cf61_415311ae",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-13T12:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abe57409_8401dd0f",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
