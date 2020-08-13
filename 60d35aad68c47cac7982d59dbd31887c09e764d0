@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f810568_c9cbeac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T14:49:13Z",
+      "side": 1,
+      "message": "Thanks, left some final remarks, LGTM once they are addressed.",
+      "revId": "60d35aad68c47cac7982d59dbd31887c09e764d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe7a4892_a5ccd18f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T14:49:13Z",
+      "side": 1,
+      "message": "This code is being executed in a background thread, so it\u0027s generally unsafe to access the Isolate here. That\u0027s why we used the {counters_} field before. I see that we were already inconsistent with the allocator, but I think it would be good to avoid any access to the isolate here again.",
+      "revId": "60d35aad68c47cac7982d59dbd31887c09e764d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

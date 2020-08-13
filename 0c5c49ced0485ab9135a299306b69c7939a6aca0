@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "5f00ce17_32211bb7",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T14:49:13Z",
+      "side": 1,
+      "message": "Oh, I see.",
+      "parentUuid": "1a3c4cdb_b867aa93",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d701dc1e_782490b8",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 4
@@ -100,6 +118,24 @@
       "side": 1,
       "message": "Used \u0026\u0026 reference instead as we are only passing the value through and we can avoid an additional temporary copy + ref count increase.\nI\u0027m not really sure what taking ownership for a shared_ptr means though.",
       "parentUuid": "d701dc1e_782490b8",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6624c530_c3f8a599",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T14:49:13Z",
+      "side": 1,
+      "message": "Taking r-value reference arguments is very unusual, and discouraged by the style guide:\nhttps://google.github.io/styleguide/cppguide.html#Rvalue_references\n\"if you want to \"consume\" an ordinary function parameter, prefer to pass it by value.\".\n\nTechnically, an r-value reference is still a reference, so it translates to a pointer (to the shared_ptr) in machine code. Passing by value avoid this indirection, and machine code just passes the contained pointer.\n\nIn this concrete case, this would mean removing the \"\u0026\u0026\" from the parameter, and using std::move when you move it to the \"recorder_\" field. There is no ref-count increase or decrease when you pass on the shared_ptr via std::move.\n\nOh, \"taking (shared) ownership\" in this case means that this class will hold the shared_ptr. You are not just using it in the constructor, but you are *storing* it. Hence ownership is being transferred to this object. That generally means passing my value, such that you increase the ref-count once in the caller, but then never again. The compiler is clever enough to completely remove any overhead caused by the shared_ptr destructor after it has been moved.",
+      "parentUuid": "42b20913_dc17b784",
       "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -243,6 +279,24 @@
       "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8e8191e_52430ec6",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T14:49:13Z",
+      "side": 1,
+      "message": "Same as above: Just drop the \"\u0026\u0026\" in the parameter. The std::move is already there.",
+      "parentUuid": "9d7d479c_cae53952",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
