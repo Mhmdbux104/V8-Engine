@@ -42,7 +42,7 @@ void DefaultJobState::NotifyConcurrencyIncrease() {
   size_t num_tasks_to_post = 0;
   {
     base::MutexGuard guard(&mutex_);
-    const size_t max_concurrency = CappedMaxConcurrency();
+    const size_t max_concurrency = CappedMaxConcurrency(active_workers_);
     // Consider |pending_tasks_| to avoid posting too many tasks.
     if (max_concurrency > (active_workers_ + pending_tasks_)) {
       num_tasks_to_post = max_concurrency - active_workers_ - pending_tasks_;
@@ -133,11 +133,11 @@ bool DefaultJobState::DidRunTask() {
   size_t num_tasks_to_post = 0;
   {
     base::MutexGuard guard(&mutex_);
-    const size_t max_concurrency = CappedMaxConcurrency();
+    const size_t max_concurrency = CappedMaxConcurrency(active_workers_ - 1);
     if (is_canceled_.load(std::memory_order_relaxed) ||
-        active_workers_ > max_concurrency) {
-      // Release current worker and notify.
+        active_workers_ >= max_concurrency) {
       --active_workers_;
+      // Release current worker and notify.
       worker_released_condition_.NotifyOne();
       return false;
     }
@@ -160,10 +160,10 @@ bool DefaultJobState::DidRunTask() {
 }
 
 bool DefaultJobState::WaitForParticipationOpportunityLockRequired() {
-  size_t max_concurrency = CappedMaxConcurrency();
+  size_t max_concurrency = CappedMaxConcurrency(active_workers_ - 1);
   while (active_workers_ > max_concurrency && active_workers_ > 1) {
     worker_released_condition_.Wait(&mutex_);
-    max_concurrency = CappedMaxConcurrency();
+    max_concurrency = CappedMaxConcurrency(active_workers_ - 1);
   }
   if (active_workers_ <= max_concurrency) return true;
   DCHECK_EQ(1U, active_workers_);
@@ -173,8 +173,8 @@ bool DefaultJobState::WaitForParticipationOpportunityLockRequired() {
   return false;
 }
 
-size_t DefaultJobState::CappedMaxConcurrency() const {
-  return std::min(job_task_->GetMaxConcurrency(active_workers_),
+size_t DefaultJobState::CappedMaxConcurrency(size_t active_workers) const {
+  return std::min(job_task_->GetMaxConcurrency(active_workers),
                   num_worker_threads_);
 }
 

@@ -71,7 +71,7 @@ class V8_PLATFORM_EXPORT DefaultJobState
 
   // Returns GetMaxConcurrency() capped by the number of threads used by this
   // job.
-  size_t CappedMaxConcurrency() const;
+  size_t CappedMaxConcurrency(size_t active_workers) const;
 
   void CallOnWorkerThread(std::unique_ptr<Task> task);
 
