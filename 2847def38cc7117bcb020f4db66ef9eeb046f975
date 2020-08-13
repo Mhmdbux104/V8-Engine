@@ -16,6 +16,92 @@
       "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e82aef7_d96b9bc5",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T12:56:08Z",
+      "side": 1,
+      "message": "Yup that looks good.",
+      "parentUuid": "4e40f575_b476adf7",
+      "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f820727b_7fee8391",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T12:56:08Z",
+      "side": 1,
+      "message": "V8_FALLTHROUGH;",
+      "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce5bd2c_917d1752",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T12:56:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these be uninitialized at first, like irregexp? Then the first exec call will go through the runtime and trigger compilation. Or will the compilation process be different here?",
+      "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fc747b8_8dd8c8b0",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T12:56:08Z",
+      "side": 1,
+      "message": "fyi one-liners are okay without {}",
+      "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a736dc_0020e2fd",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T12:56:08Z",
+      "side": 1,
+      "message": "You could also use pattern-\u003eShortPrint",
+      "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

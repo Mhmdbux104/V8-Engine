@@ -259,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "59e7e1fa_4919e86e",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T12:56:08Z",
+      "side": 1,
+      "message": "Whatever works without too much churn. Perhaps just the trampolines for now.",
+      "parentUuid": "0b3aa24f_9e5c125d",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efddb1bc_aaafedeb",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 6
@@ -270,6 +288,24 @@
       "writtenOn": "2020-08-12T05:50:50Z",
       "side": 1,
       "message": "For all TODOs, please also include the tracking bug: TODO(mbid,v8:10765).\n\nAren\u0027t there some things we can already check? Even if we just assert our dummy values exist so that we are reminded later to update this spot.",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b060b12_64da10c1",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T12:56:08Z",
+      "side": 1,
+      "message": "Please also check the fields filled with dummy values.",
+      "parentUuid": "efddb1bc_aaafedeb",
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
