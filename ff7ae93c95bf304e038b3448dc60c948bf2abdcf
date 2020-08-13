@@ -104,6 +104,23 @@
       "revId": "ff7ae93c95bf304e038b3448dc60c948bf2abdcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e59f0a98_43d12362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T09:44:25Z",
+      "side": 1,
+      "message": "How about factoring out the renaming of existing code (which should be rather uncontroversial) in a separate CL?\nI think we all benefit if the code matches more closely what the spec says.",
+      "revId": "ff7ae93c95bf304e038b3448dc60c948bf2abdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
