@@ -33,6 +33,24 @@
       "revId": "5da86a2b4c0239f33b703788d5b78e1ca71aaedb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87aaae8c_2cbc52ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T10:07:32Z",
+      "side": 1,
+      "message": "As discussed offline, I now reduced the test file from 266 bytes to 35 bytes. I think having some regression tests for the fuzzer itself is a win, even if it means checking in (small) binary files. In this case it\u0027s even a standard wasm binary, so it can be investigated using standard tools.",
+      "parentUuid": "7ee54b16_1271b373",
+      "revId": "5da86a2b4c0239f33b703788d5b78e1ca71aaedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
