@@ -25,8 +25,47 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
         e => this.handleTimeRangeSelectionEnd(e));
       this.timeline.addEventListener("scroll",
         e => this.handleTimelineScroll(e));
+
+      this.leftHandler.addEventListener("mousedown",
+        e => this.handleDragHandlerMouseDown(e));
+      this.timeline.addEventListener("mouseup",
+        e => this.handleDragHandlerMouseUp(e));
+      this.rightHandler.addEventListener("mousedown",
+        e => this.handleDragHandlerMouseDown(e));
+      this.rightHandler.addEventListener("mouseup",
+        e => this.handleDragHandlerMouseUp(e));
+      this.timeline.addEventListener("mousemove",
+        e => this.handleDragHandlerMouseMove(e));
+
       this.backgroundCanvas = document.createElement('canvas');
       this.isLocked = false;
+      this.selectedHandler = undefined;
+    }
+    handleDragHandlerMouseDown(e) {
+      this.selectedHandler = e.target.className;
+    }
+    handleDragHandlerMouseUp(e) {
+      // get the position to move the element
+      // you will need to make the selection here
+      this.selectedHandler = undefined;
+    }
+    handleDragHandlerMouseMove(e) {
+      let rect = this.timeline.getBoundingClientRect();
+      let posClickedX = e.clientX - rect.left + this.timeline.scrollLeft;
+      this.dispatchEvent(new CustomEvent(
+        'mousemovehandler', {
+        bubbles: true, composed: true,
+        detail: {
+          selectedHandler: this.selectedHandler,
+          posClickedX: posClickedX
+        }
+      }));
+    }
+    get leftHandler() {
+      return this.$('.leftHandler');
+    }
+    get rightHandler() {
+      return this.$('.rightHandler');
     }
 
     get timelineCanvas() {
