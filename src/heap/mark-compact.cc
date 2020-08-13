@@ -16,6 +16,7 @@
 #include "src/heap/array-buffer-collector.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/array-buffer-tracker-inl.h"
+#include "src/heap/base/stack.h"
 #include "src/heap/code-object-registry.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/incremental-marking-inl.h"
@@ -978,6 +979,56 @@ void MarkCompactCollector::SweepArrayBufferExtensions() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_FINISH_SWEEP_ARRAY_BUFFERS);
   heap_->array_buffer_sweeper()->RequestSweepFull();
 }
+
+class MarkCompactCollector::ConservativeRootMarkingVisitor
+    : public RootVisitor,
+      public ::heap::base::StackVisitor {
+ public:
+  explicit ConservativeRootMarkingVisitor(MarkCompactCollector* collector)
+      : collector_(collector) {}
+
+  void VisitRootPointer(Root root, const char* description,
+                        FullObjectSlot p) final {}
+
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) final {
+    collector_->isolate()->isolate_data()->stack()->IteratePointers(this);
+  }
+
+  void VisitPointer(const void* address) {
+    MarkConservativelyIfPointer(address);
+  }
+
+ private:
+  V8_INLINE void MarkConservativelyIfPointer(const void* address) {
+    if (!(address >= collector_->heap()->OldSpaceAllocationLimitAddress() &&
+          address <= collector_->heap()->OldSpaceAllocationTopAddress())) {
+      return;
+    }
+
+    // XXX: This is currently only setup to work with old_space. Need to find
+    // out if map space or large object space are different and thus will
+    // require separate logic.
+
+    for (Page* p : *collector_->heap()->old_space()) {
+      if ((Address)address >= p->area_start() &&
+          (Address)address <= p->area_end()) {
+        Address maybe_object_ptr = reinterpret_cast<Address>(address);
+        auto page =
+            Page::FromAddress(reinterpret_cast<Address>(maybe_object_ptr));
+        auto base_ptr =
+            page->object_start_bitmap()->FindBasePtr(maybe_object_ptr);
+
+        page->SetFlag(BasicMemoryChunk::Flag::PINNED);
+        collector_->MarkRootObject(Root::kHandleScope,
+                                   HeapObject::FromAddress(base_ptr));
+        return;
+      }
+    }
+  }
+
+  MarkCompactCollector* const collector_;
+};
 
 class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
  public:
@@ -1991,7 +2042,7 @@ void MarkCompactCollector::MarkLiveObjects() {
 
   heap_->local_embedder_heap_tracer()->EnterFinalPause();
 
-  RootMarkingVisitor root_visitor(this);
+  ConservativeRootMarkingVisitor root_visitor(this);
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_ROOTS);

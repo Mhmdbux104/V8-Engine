@@ -23,6 +23,8 @@ class V8_EXPORT_PRIVATE Stack final {
  public:
   explicit Stack(const void* stack_start);
 
+  static constexpr size_t kStackSize = sizeof(void*);
+
   // Returns true if |slot| is part of the stack and false otherwise.
   bool IsOnStack(void* slot) const;
 

@@ -269,6 +269,13 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
             ->RegisterNewlyAllocatedCodeObject(object.address());
       }
     }
+
+    // ReadonlySpace is remapped a bunch of times so area_start() won't work.
+    /* if (AllocationType::kReadOnly != type) { */
+    MemoryChunk::FromHeapObject(object)->object_start_bitmap()->SetBit(
+        object.address());
+    /* } */
+
     OnAllocationEvent(object, size_in_bytes);
   }
 

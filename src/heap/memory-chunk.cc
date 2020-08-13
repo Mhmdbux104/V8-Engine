@@ -157,6 +157,8 @@ MemoryChunk* MemoryChunk::Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
 
   chunk->possibly_empty_buckets_.Initialize();
 
+  chunk->object_start_bitmap_ = ObjectStartBitmap();
+
 #ifdef DEBUG
   ValidateOffsets(chunk);
 #endif
