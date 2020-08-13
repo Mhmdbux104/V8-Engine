@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27ab8d4b_4b09a0ab",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-08-13T11:04:15Z",
+      "side": 1,
+      "message": "should we use this or \u0027default_optdebug_arm64\u0027?",
+      "range": {
+        "startLine": 254,
+        "startChar": 30,
+        "endLine": 254,
+        "endChar": 49
+      },
+      "revId": "da604527f3dad8a24d6259a7ae1f96b9df7abea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
