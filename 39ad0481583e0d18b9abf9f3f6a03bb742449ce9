@@ -16,6 +16,24 @@
       "revId": "39ad0481583e0d18b9abf9f3f6a03bb742449ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4288df7c_28d3d2b2",
+        "filename": "test/inspector/debugger/stepping-with-skiplist-expected.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-08-13T06:21:55Z",
+      "side": 1,
+      "message": "Sorry, forgot about this. Eric, let me know if your use case is not covered, and if so, I\u0027ll follow up with a new test!",
+      "parentUuid": "6a4a217a_27dbfc86",
+      "revId": "39ad0481583e0d18b9abf9f3f6a03bb742449ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
