@@ -2764,6 +2764,75 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
                                 p->vector());
 }
 
+void AccessorAssembler::LoadSuperIC(const LoadWithReceiverICParameters* p) {
+  ExitPoint direct_exit(this);
+
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this, &var_handler), no_feedback(this), non_inlined(this, Label::kDeferred),
+    try_polymorphic(this), miss(this, Label::kDeferred);
+
+  // The home object is always a HeapObject; the user can't mess that up.
+  auto home_object = UncheckedCast<HeapObject>(p->object());
+
+  // The home object prototype is not necessarily a HeapObject.
+  TNode<Object> home_object_prototype = LoadMapPrototype(LoadMap(home_object));
+  TNode<Map> home_object_prototype_map = LoadReceiverMap(home_object_prototype);
+
+  Print(home_object_prototype_map);
+
+  GotoIf(IsUndefined(p->vector()), &no_feedback);
+  GotoIf(IsDeprecatedMap(home_object_prototype_map), &miss);
+
+  // Check monomorphic case.
+  TNode<MaybeObject> feedback = TryMonomorphicCase(
+      p->slot(), CAST(p->vector()), home_object_prototype_map, &if_handler,
+      &var_handler, &try_polymorphic);
+
+  BIND(&if_handler);
+  {
+    Print("Monomorphic");
+    // At this point, we don't use p->receiver() for looking for the property. So we can forget the home_object_prototype and only pass p->receiver(), which is the value that should be used as the receiver when calling accessors.
+    LoadICParameters load_ic_p(p->context(), p->receiver(), p->name(),
+                               p->slot(), p->vector(), p->holder());
+    LazyLoadICParameters lazy_p(&load_ic_p);
+    HandleLoadICHandlerCase(&lazy_p, CAST(var_handler.value()), &miss,
+                            &direct_exit);
+  }
+
+  BIND(&no_feedback);
+  {
+    Print("no_feedback");
+    TailCallRuntime(Runtime::kLoadFromSuper, p->context(), p->receiver(),
+                    p->object(), p->name());
+  }
+
+  BIND(&try_polymorphic);
+  TNode<HeapObject> strong_feedback = GetHeapObjectIfStrong(feedback, &miss);
+  {
+    // Check polymorphic case.
+    Comment("LoadSuperIC_try_polymorphic");
+    Print("try_polymorphic");
+    // FIXME: is this correct?
+    GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &non_inlined);
+    HandlePolymorphicCase(home_object_prototype_map, CAST(strong_feedback), &if_handler, &var_handler, &miss);
+  }
+
+  BIND(&non_inlined);
+  {
+    // FIXME: is this correct? What does this non_inlined stuff do anyway?
+    Print("non_inlined");
+    LoadICParameters load_ic_p(p->context(), p->receiver(), p->name(), p->slot(), p->vector(), p->holder());
+    //LoadWithReceiverIC_Noninlined(&load_ic_p, home_object_prototype_map, strong_feedback, &var_handler, &if_handler, &miss, &direct_exit);
+    LoadIC_Noninlined(&load_ic_p, home_object_prototype_map, strong_feedback, &var_handler, &if_handler, &miss, &direct_exit);
+  }
+
+  BIND(&miss);
+  Print("Miss");
+  direct_exit.ReturnCallRuntime(Runtime::kLoadWithReceiverIC_Miss, p->context(),
+                                p->receiver(), home_object_prototype, p->name(),
+                                p->slot(), p->vector());
+}
+
 void AccessorAssembler::LoadIC_Noninlined(const LoadICParameters* p,
                                           TNode<Map> receiver_map,
                                           TNode<HeapObject> feedback,
@@ -2785,6 +2854,29 @@ void AccessorAssembler::LoadIC_Noninlined(const LoadICParameters* p,
                       CAST(p->name()), if_handler, var_handler, miss);
   }
 }
+
+/*
+void AccessorAssembler::LoadWithReceiverIC_Noninlined(const LoadWithReceiverICParameters* p,
+                                          TNode<Map> receiver_map,
+                                          TNode<HeapObject> feedback,
+                                          TVariable<MaybeObject>* var_handler,
+                                          Label* if_handler, Label* miss,
+                                          ExitPoint* exit_point) {
+  // Neither deprecated map nor monomorphic. These cases are handled in the
+  // bytecode handler.
+  CSA_ASSERT(this, Word32BinaryNot(IsDeprecatedMap(receiver_map)));
+  CSA_ASSERT(this, TaggedNotEqual(receiver_map, feedback));
+  CSA_ASSERT(this, Word32BinaryNot(IsWeakFixedArrayMap(LoadMap(feedback))));
+  DCHECK_EQ(MachineRepresentation::kTagged, var_handler->rep());
+
+  {
+    // Check megamorphic case.
+    GotoIfNot(TaggedEqual(feedback, MegamorphicSymbolConstant()), miss);
+
+    TryProbeStubCache(isolate()->load_stub_cache(), p->receiver(),
+                      CAST(p->name()), if_handler, var_handler, miss);
+  }
+}*/
 
 void AccessorAssembler::LoadIC_NoFeedback(const LoadICParameters* p,
                                           TNode<Smi> ic_kind) {
@@ -3737,6 +3829,20 @@ void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
 
   TailCallBuiltin(Builtins::kLoadIC_Megamorphic, context, receiver, name, slot,
                   vector);
+}
+
+void AccessorAssembler::GenerateLoadSuperIC() {
+  using Descriptor = LoadWithReceiverAndVectorDescriptor;
+
+  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  TNode<Object> object = CAST(Parameter(Descriptor::kObject));
+  TNode<Object> name = CAST(Parameter(Descriptor::kName));
+  TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
+  TNode<HeapObject> vector = CAST(Parameter(Descriptor::kVector));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+
+  LoadWithReceiverICParameters p(context, receiver, object, name, slot, vector);
+  LoadSuperIC(&p);
 }
 
 void AccessorAssembler::GenerateLoadGlobalIC_NoFeedback() {
