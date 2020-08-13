@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed2f590c_571d6077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-13T09:45:53Z",
+      "side": 1,
+      "message": "All blockers have been lifted: we are now using the correct iterator for the source positions iterator, as well as creating canonical persistent handles",
+      "revId": "30daccd088b8ae5d9bacf651fdf95f0daa8f0ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
