@@ -4,8 +4,35 @@
 
 #include "src/libplatform/default-job.h"
 
+#include "src/base/bits.h"
+#include "src/base/macros.h"
+
 namespace v8 {
 namespace platform {
+namespace {
+
+// Capped to allow assigning task_ids from a bitfield.
+constexpr size_t kMaxWorkersPerJob = 32;
+
+}  // namespace
+
+DefaultJobState::JobDelegate::~JobDelegate() {
+  if (task_id_ != kInvalidTaskId) outer_->ReleaseTaskId(task_id_);
+}
+
+uint8_t DefaultJobState::JobDelegate::GetTaskId() {
+  if (task_id_ == kInvalidTaskId) task_id_ = outer_->AcquireTaskId();
+  return task_id_;
+}
+
+DefaultJobState::DefaultJobState(Platform* platform,
+                                 std::unique_ptr<JobTask> job_task,
+                                 TaskPriority priority,
+                                 size_t num_worker_threads)
+    : platform_(platform),
+      job_task_(std::move(job_task)),
+      priority_(priority),
+      num_worker_threads_(std::min(num_worker_threads, kMaxWorkersPerJob)) {}
 
 DefaultJobState::~DefaultJobState() { DCHECK_EQ(0U, active_workers_); }
 
@@ -29,6 +56,30 @@ void DefaultJobState::NotifyConcurrencyIncrease() {
   }
 }
 
+uint8_t DefaultJobState::AcquireTaskId() {
+  static_assert(kMaxWorkersPerJob <= sizeof(assigned_task_ids_) * 8,
+                "TaskId bitfield isn't big enough to fit kMaxWorkersPerJob.");
+  uint32_t assigned_task_ids =
+      assigned_task_ids_.load(std::memory_order_relaxed);
+  uint32_t new_assigned_task_ids = 0;
+  uint8_t task_id = 0;
+  do {
+    // Count trailing one bits. This is the id of the right-most 0-bit in
+    // |assigned_task_ids|.
+    task_id = v8::base::bits::CountTrailingZeros32(~assigned_task_ids);
+    new_assigned_task_ids = assigned_task_ids | (uint32_t(1) << task_id);
+  } while (!assigned_task_ids_.compare_exchange_weak(
+      assigned_task_ids, new_assigned_task_ids, std::memory_order_relaxed));
+  return task_id;
+}
+
+void DefaultJobState::ReleaseTaskId(uint8_t task_id) {
+  uint32_t previous_task_ids =
+      assigned_task_ids_.fetch_and(~(uint32_t(1) << task_id));
+  DCHECK(previous_task_ids & (uint32_t(1) << task_id));
+  USE(previous_task_ids);
+}
+
 void DefaultJobState::Join() {
   bool can_run = false;
   {
@@ -42,7 +93,8 @@ void DefaultJobState::Join() {
     can_run = WaitForParticipationOpportunityLockRequired();
   }
   while (can_run) {
-    job_task_->Run(this);
+    DefaultJobState::JobDelegate delegate(this);
+    job_task_->Run(&delegate);
     base::MutexGuard guard(&mutex_);
     can_run = WaitForParticipationOpportunityLockRequired();
   }
@@ -58,12 +110,18 @@ void DefaultJobState::CancelAndWait() {
   }
 }
 
+bool DefaultJobState::IsCompleted() {
+  base::MutexGuard guard(&mutex_);
+  return job_task_->GetMaxConcurrency(active_workers_) == 0 &&
+         active_workers_ == 0;
+}
+
 bool DefaultJobState::CanRunFirstTask() {
   base::MutexGuard guard(&mutex_);
   --pending_tasks_;
   if (is_canceled_.load(std::memory_order_relaxed)) return false;
-  if (active_workers_ >=
-      std::min(job_task_->GetMaxConcurrency(), num_worker_threads_)) {
+  if (active_workers_ >= std::min(job_task_->GetMaxConcurrency(active_workers_),
+                                  num_worker_threads_)) {
     return false;
   }
   // Acquire current worker.
@@ -116,7 +174,8 @@ bool DefaultJobState::WaitForParticipationOpportunityLockRequired() {
 }
 
 size_t DefaultJobState::CappedMaxConcurrency() const {
-  return std::min(job_task_->GetMaxConcurrency(), num_worker_threads_);
+  return std::min(job_task_->GetMaxConcurrency(active_workers_),
+                  num_worker_threads_);
 }
 
 void DefaultJobState::CallOnWorkerThread(std::unique_ptr<Task> task) {
@@ -145,6 +204,8 @@ void DefaultJobHandle::Cancel() {
   state_->CancelAndWait();
   state_ = nullptr;
 }
+
+bool DefaultJobHandle::IsCompleted() { return state_->IsCompleted(); }
 
 }  // namespace platform
 }  // namespace v8

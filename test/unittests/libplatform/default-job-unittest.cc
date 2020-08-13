@@ -228,6 +228,33 @@ TEST(DefaultJobTest, LeakHandle) {
   handle->Join();
 }
 
+TEST(DefaultJobTest, AcquireTaskId) {
+  class JobTest : public JobTask {
+   public:
+    ~JobTest() override = default;
+
+    void Run(JobDelegate* delegate) override {}
+
+    size_t GetMaxConcurrency() const override { return 0; }
+  };
+
+  DefaultPlatform platform(0);
+  auto job = std::make_unique<JobTest>();
+  auto state = std::make_shared<DefaultJobState>(&platform, std::move(job),
+                                                 TaskPriority::kUserVisible, 1);
+
+  EXPECT_EQ(0U, state->AcquireTaskId());
+  EXPECT_EQ(1U, state->AcquireTaskId());
+  EXPECT_EQ(2U, state->AcquireTaskId());
+  EXPECT_EQ(3U, state->AcquireTaskId());
+  EXPECT_EQ(4U, state->AcquireTaskId());
+  state->ReleaseTaskId(1);
+  state->ReleaseTaskId(3);
+  EXPECT_EQ(1U, state->AcquireTaskId());
+  EXPECT_EQ(3U, state->AcquireTaskId());
+  EXPECT_EQ(5U, state->AcquireTaskId());
+}
+
 }  // namespace default_job_unittest
 }  // namespace platform
 }  // namespace v8
