@@ -162,6 +162,7 @@ class ObjectData : public ZoneObject {
   Name##Data* As##Name();
   HEAP_BROKER_OBJECT_LIST(DECLARE_IS_AND_AS)
 #undef DECLARE_IS_AND_AS
+  bool IsScriptContextTable() const;
 
   Handle<Object> object() const { return object_; }
   ObjectDataKind kind() const { return kind_; }
@@ -1014,14 +1015,6 @@ class BigIntData : public HeapObjectData {
 
  private:
   const uint64_t as_uint64_;
-};
-
-// Only used in JSNativeContextSpecialization.
-class ScriptContextTableData : public HeapObjectData {
- public:
-  ScriptContextTableData(JSHeapBroker* broker, ObjectData** storage,
-                         Handle<ScriptContextTable> object)
-      : HeapObjectData(broker, storage, object) {}
 };
 
 struct PropertyDescriptor {
@@ -2066,6 +2059,10 @@ class CodeData : public HeapObjectData {
   }
 HEAP_BROKER_OBJECT_LIST(DEFINE_IS_AND_AS)
 #undef DEFINE_IS_AND_AS
+bool ObjectData::IsScriptContextTable() const {
+  AllowHandleDereferenceIf allow_handle_dereference(kind());
+  return object()->IsScriptContextTable();
+}
 
 const JSObjectField& JSObjectData::GetInobjectField(int property_index) const {
   CHECK_LT(static_cast<size_t>(property_index), inobject_fields_.size());
@@ -2772,6 +2769,7 @@ ObjectData* JSHeapBroker::GetOrCreateData(Object object) {
     return Name##Ref(broker(), data());                           \
   }
 HEAP_BROKER_OBJECT_LIST(DEFINE_IS_AND_AS)
+DEFINE_IS_AND_AS(ScriptContextTable)
 #undef DEFINE_IS_AND_AS
 
 bool ObjectRef::IsSmi() const { return data()->is_smi(); }
@@ -3477,6 +3475,13 @@ BIMODAL_ACCESSOR_C(Code, unsigned, inlined_bytecode_size)
   BIMODAL_ACCESSOR(NativeContext, type, name)
 BROKER_NATIVE_CONTEXT_FIELDS(DEF_NATIVE_CONTEXT_ACCESSOR)
 #undef DEF_NATIVE_CONTEXT_ACCESSOR
+
+ScriptContextTableRef NativeContextRef::script_context_table() const {
+  IF_ACCESS_FROM_HEAP(NativeContext, ScriptContextTable, script_context_table);
+  return ScriptContextTableRef(
+      broker(), broker()->CanonicalPersistentHandle(
+                    object()->synchronized_script_context_table()));
+}
 
 BIMODAL_ACCESSOR(PropertyCell, Object, value)
 BIMODAL_ACCESSOR_C(PropertyCell, PropertyDetails, property_details)
@@ -4213,6 +4218,7 @@ Handle<Object> ObjectRef::object() const {
 #endif  // DEBUG
 
 HEAP_BROKER_OBJECT_LIST(DEF_OBJECT_GETTER)
+DEF_OBJECT_GETTER(ScriptContextTable)
 #undef DEF_OBJECT_GETTER
 
 JSHeapBroker* ObjectRef::broker() const { return broker_; }

@@ -65,7 +65,6 @@ enum class OddballType : uint8_t {
   V(Context)                       \
   V(ObjectBoilerplateDescription)  \
   V(ScopeInfo)                     \
-  V(ScriptContextTable)            \
   /* Subtypes of FixedArrayBase */ \
   V(BytecodeArray)                 \
   V(FixedArray)                    \
@@ -108,6 +107,7 @@ class PerIsolateCompilerCache;
 class PropertyAccessInfo;
 #define FORWARD_DECL(Name) class Name##Ref;
 HEAP_BROKER_OBJECT_LIST(FORWARD_DECL)
+FORWARD_DECL(ScriptContextTable)
 #undef FORWARD_DECL
 
 class V8_EXPORT_PRIVATE ObjectRef {
@@ -128,10 +128,12 @@ class V8_EXPORT_PRIVATE ObjectRef {
 
 #define HEAP_IS_METHOD_DECL(Name) bool Is##Name() const;
   HEAP_BROKER_OBJECT_LIST(HEAP_IS_METHOD_DECL)
+  HEAP_IS_METHOD_DECL(ScriptContextTable)
 #undef HEAP_IS_METHOD_DECL
 
 #define HEAP_AS_METHOD_DECL(Name) Name##Ref As##Name() const;
   HEAP_BROKER_OBJECT_LIST(HEAP_AS_METHOD_DECL)
+  HEAP_AS_METHOD_DECL(ScriptContextTable)
 #undef HEAP_AS_METHOD_DECL
 
   bool IsNullOrUndefined() const;
@@ -421,8 +423,7 @@ class ContextRef : public HeapObjectRef {
   V(Map, sloppy_arguments_map)                     \
   V(Map, slow_object_with_null_prototype_map)      \
   V(Map, strict_arguments_map)                     \
-  V(Map, with_context_map)                         \
-  V(ScriptContextTable, script_context_table)
+  V(Map, with_context_map)
 
 // Those are set by Bootstrapper::ExportFromRuntime, which may not yet have
 // happened when Turbofan is invoked via --always-opt.
@@ -449,6 +450,7 @@ class NativeContextRef : public ContextRef {
 
 #define DECL_ACCESSOR(type, name) type##Ref name() const;
   BROKER_NATIVE_CONTEXT_FIELDS(DECL_ACCESSOR)
+  DECL_ACCESSOR(ScriptContextTable, script_context_table)
 #undef DECL_ACCESSOR
 
   ScopeInfoRef scope_info() const;
