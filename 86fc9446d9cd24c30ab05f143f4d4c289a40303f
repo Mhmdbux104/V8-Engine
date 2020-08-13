@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d0e72d0_79e7ec19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-13T21:34:17Z",
+      "side": 1,
+      "message": "Thanks again for the detailed feedback! I always learn a lot during the code review process.",
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1227e9c8_f5f9e755",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-13T21:34:17Z",
+      "side": 1,
+      "message": "I wrote this, but I\u0027m not actually sure it\u0027s true. Is reading the read-only bit from the top of the enclosing memory chunk a safe operation here?",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 55
+      },
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "59c62fff_5d95eb01",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-13T21:34:17Z",
+      "side": 1,
+      "message": "And it ended up being much more convenient to use an output parameter anyway 😊.",
+      "parentUuid": "ed1cf8ed_8aa85e25",
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13e5c86a_b4099318",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 3
@@ -157,6 +175,48 @@
       "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0826279d_9ef9c2d7",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-13T21:34:17Z",
+      "side": 1,
+      "message": "\u003e this optimization could be entirely implemented there in a platform-independent way\n\nI tested the implementation at https://crrev.com/c/2354368 which includes RO space and arm64. That change increases the total size of arm64 generated code for Octane by 7%, and decreases overall Octane score by 3%. In patchset 4, I\u0027ve attempted to move more of the logic to a platform-agnostic place, while still allowing only x64 to opt in to this behavior. What do you think of that?\n\nMarking this thread as resolved because I believe patchset 4 addresses all of it, but please reopen if I\u0027m still missing something.",
+      "parentUuid": "19f238a6_2c57c721",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 36
+      },
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8de8bb7c_641cec9b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-13T21:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec4bc0b_66e29d65",
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
