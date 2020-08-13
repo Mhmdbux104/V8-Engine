@@ -60,15 +60,16 @@ void DefaultJobState::CancelAndWait() {
 
 bool DefaultJobState::IsCompleted() {
   base::MutexGuard guard(&mutex_);
-  return job_task_->GetMaxConcurrency() == 0 && active_workers_ == 0;
+  return job_task_->GetMaxConcurrency(active_workers_) == 0 &&
+         active_workers_ == 0;
 }
 
 bool DefaultJobState::CanRunFirstTask() {
   base::MutexGuard guard(&mutex_);
   --pending_tasks_;
   if (is_canceled_.load(std::memory_order_relaxed)) return false;
-  if (active_workers_ >=
-      std::min(job_task_->GetMaxConcurrency(), num_worker_threads_)) {
+  if (active_workers_ >= std::min(job_task_->GetMaxConcurrency(active_workers_),
+                                  num_worker_threads_)) {
     return false;
   }
   // Acquire current worker.
@@ -121,7 +122,8 @@ bool DefaultJobState::WaitForParticipationOpportunityLockRequired() {
 }
 
 size_t DefaultJobState::CappedMaxConcurrency() const {
-  return std::min(job_task_->GetMaxConcurrency(), num_worker_threads_);
+  return std::min(job_task_->GetMaxConcurrency(active_workers_),
+                  num_worker_threads_);
 }
 
 void DefaultJobState::CallOnWorkerThread(std::unique_ptr<Task> task) {
