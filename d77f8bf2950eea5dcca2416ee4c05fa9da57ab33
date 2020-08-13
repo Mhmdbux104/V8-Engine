@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b193bd1b_a403e889",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-13T15:46:11Z",
+      "side": 1,
+      "message": "There is still small change that some other embedder needs fixing.\n\nIn any case, it just occurred to me that V8 will branch on Monday. So if we land this CL today/tomorrow and it makes into the branch, then we will satisfy the requirement about one major release.",
+      "parentUuid": "61d0356b_dae47a6c",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "d77f8bf2950eea5dcca2416ee4c05fa9da57ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf778501_d6b67fce",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5

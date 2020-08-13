@@ -16,6 +16,24 @@
       "revId": "9d009b14427c6ce7520b2308cbd82c9d2bbd6b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "131b18bd_2d34bffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-13T15:46:11Z",
+      "side": 1,
+      "message": "Ack, we can also get the top-level owners to review the change while Michael is OOO.",
+      "parentUuid": "73d3ad14_7231c32f",
+      "revId": "9d009b14427c6ce7520b2308cbd82c9d2bbd6b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
