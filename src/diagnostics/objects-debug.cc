@@ -1219,6 +1219,13 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
       CHECK(arr.get(JSRegExp::kAtomPatternIndex).IsString());
       break;
     }
+    case JSRegExp::EXPERIMENTAL: {
+      FixedArray arr = FixedArray::cast(data());
+      CHECK(arr.get(JSRegExp::kIrregexpLatin1CodeIndex).IsCode());
+      CHECK(arr.get(JSRegExp::kIrregexpUC16CodeIndex).IsCode());
+      CHECK(arr.get(JSRegExp::kExperimentalPatternIndex).IsString());
+      [[fallthrough]];
+    }
     case JSRegExp::IRREGEXP: {
       bool can_be_interpreted = RegExp::CanGenerateBytecode();
 

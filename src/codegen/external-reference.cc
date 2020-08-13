@@ -25,6 +25,7 @@
 #include "src/objects/elements.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/ordered-hash-table.h"
+#include "src/regexp/regexp-experimental.h"
 #include "src/regexp/regexp-interpreter.h"
 #include "src/regexp/regexp-macro-assembler-arch.h"
 #include "src/regexp/regexp-stack.h"
@@ -513,6 +514,9 @@ FUNCTION_REFERENCE_WITH_ISOLATE(re_grow_stack,
 
 FUNCTION_REFERENCE_WITH_ISOLATE(re_match_for_call_from_js,
                                 IrregexpInterpreter::MatchForCallFromJs)
+
+FUNCTION_REFERENCE_WITH_ISOLATE(re_experimental_match_for_call_from_js,
+                                RegexpExperimental::MatchForCallFromJs)
 
 FUNCTION_REFERENCE_WITH_ISOLATE(
     re_case_insensitive_compare_unicode,

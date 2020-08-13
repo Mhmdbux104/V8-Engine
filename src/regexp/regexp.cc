@@ -12,6 +12,7 @@
 #include "src/regexp/regexp-bytecodes.h"
 #include "src/regexp/regexp-compiler.h"
 #include "src/regexp/regexp-dotprinter.h"
+#include "src/regexp/regexp-experimental.h"
 #include "src/regexp/regexp-interpreter.h"
 #include "src/regexp/regexp-macro-assembler-arch.h"
 #include "src/regexp/regexp-macro-assembler-tracer.h"
@@ -47,6 +48,13 @@ class RegExpImpl final : public AllStatic {
   static Handle<Object> AtomExec(Isolate* isolate, Handle<JSRegExp> regexp,
                                  Handle<String> subject, int index,
                                  Handle<RegExpMatchInfo> last_match_info);
+
+  static void ExperimentalCompile(Isolate* isolate, Handle<JSRegExp> re,
+                                  Handle<String> pattern, JSRegExp::Flags flags,
+                                  Handle<String> match_pattern);
+  static Handle<Object> ExperimentalExec(
+      Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject,
+      int index, Handle<RegExpMatchInfo> last_match_info);
 
   // Execute a regular expression on the subject, starting from index.
   // If matching succeeds, return the number of matches.  This can be larger
@@ -173,14 +181,23 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
 
   bool has_been_compiled = false;
 
-  if (parse_result.simple && !IgnoreCase(flags) && !IsSticky(flags) &&
-      !HasFewDifferentCharacters(pattern)) {
+  if (FLAG_enable_experimental_regexp_engine && parse_result.simple &&
+      !IgnoreCase(flags) && !IsSticky(flags)) {
+    // Parse-tree is a single atom that is equal to the pattern. For now we let
+    // the experimental regexp engine deal with this case instead of string
+    // search via ATOM (modulo some performance-related heuristic).
+    RegExpImpl::ExperimentalCompile(isolate, re, pattern, flags, pattern);
+    has_been_compiled = true;
+  } else if (parse_result.simple && !IgnoreCase(flags) && !IsSticky(flags) &&
+             !HasFewDifferentCharacters(pattern)) {
     // Parse-tree is a single atom that is equal to the pattern.
     RegExpImpl::AtomCompile(isolate, re, pattern, flags, pattern);
     has_been_compiled = true;
   } else if (parse_result.tree->IsAtom() && !IsSticky(flags) &&
              parse_result.capture_count == 0) {
     RegExpAtom* atom = parse_result.tree->AsAtom();
+    // The pattern source might (?) contain escape sequences, but they're
+    // resolved in atom_string.
     Vector<const uc16> atom_pattern = atom->data();
     Handle<String> atom_string;
     ASSIGN_RETURN_ON_EXCEPTION(
@@ -211,15 +228,17 @@ MaybeHandle<Object> RegExp::Exec(Isolate* isolate, Handle<JSRegExp> regexp,
                                  Handle<String> subject, int index,
                                  Handle<RegExpMatchInfo> last_match_info) {
   switch (regexp->TypeTag()) {
+    case NOT_COMIPLED:
+      UNREACHABLE();
     case JSRegExp::ATOM:
       return RegExpImpl::AtomExec(isolate, regexp, subject, index,
                                   last_match_info);
-    case JSRegExp::IRREGEXP: {
+    case JSRegExp::IRREGEXP:
       return RegExpImpl::IrregexpExec(isolate, regexp, subject, index,
                                       last_match_info);
-    }
-    default:
-      UNREACHABLE();
+    case JSRegExp::EXPERIMENTAL:
+      return RegExpImpl::ExperimentalExec(isolate, regexp, subject, index,
+                                          last_match_info);
   }
 }
 
@@ -228,8 +247,7 @@ MaybeHandle<Object> RegExp::Exec(Isolate* isolate, Handle<JSRegExp> regexp,
 void RegExpImpl::AtomCompile(Isolate* isolate, Handle<JSRegExp> re,
                              Handle<String> pattern, JSRegExp::Flags flags,
                              Handle<String> match_pattern) {
-  isolate->factory()->SetRegExpAtomData(re, JSRegExp::ATOM, pattern, flags,
-                                        match_pattern);
+  isolate->factory()->SetRegExpAtomData(re, pattern, flags, match_pattern);
 }
 
 static void SetAtomLastCapture(Isolate* isolate,
@@ -307,6 +325,44 @@ Handle<Object> RegExpImpl::AtomExec(Isolate* isolate, Handle<JSRegExp> re,
   SetAtomLastCapture(isolate, last_match_info, *subject, output_registers[0],
                      output_registers[1]);
   return last_match_info;
+}
+
+void RegExpImpl::ExperimentalCompile(Isolate* isolate, Handle<JSRegExp> re,
+                                     Handle<String> source,
+                                     JSRegExp::Flags flags,
+                                     Handle<String> pattern) {
+  // TODO(mbid): Actually compile here (we're currently only dealing with
+  // string searches here, no operators)
+  if (FLAG_trace_experimental_regexp_engine) {
+    PrintF("Using experimental regexp engine for:   /%s/\n",
+           pattern->ToCString().get());
+  }
+
+  isolate->factory()->SetRegExpExperimentalData(re, source, flags, pattern);
+}
+
+Handle<Object> RegExpImpl::ExperimentalExec(
+    Isolate* isolate, Handle<JSRegExp> re, Handle<String> subject,
+    int subject_index, Handle<RegExpMatchInfo> last_match_info) {
+  subject = String::Flatten(isolate, subject);
+
+  struct {
+    int32_t begin;
+    int32_t end;
+  } match;
+
+  RegexpExperimental::Result result =
+      RegexpExperimental::Match(*re, *subject, &match.begin, 2, subject_index);
+
+  if (result == IrregexpInterpreter::SUCCESS) {
+    int capture_count = re->CaptureCount();
+    return RegExp::SetLastMatchInfo(isolate, last_match_info, subject,
+                                    capture_count, &match.begin);
+    return last_match_info;
+  } else {
+    DCHECK_EQ(result, IrregexpInterpreter::FAILURE);
+    return isolate->factory()->null_value();
+  }
 }
 
 // Irregexp implementation.
@@ -487,8 +543,8 @@ void RegExpImpl::IrregexpInitialize(Isolate* isolate, Handle<JSRegExp> re,
                                     JSRegExp::Flags flags, int capture_count,
                                     uint32_t backtrack_limit) {
   // Initialize compiled code entries to null.
-  isolate->factory()->SetRegExpIrregexpData(
-      re, JSRegExp::IRREGEXP, pattern, flags, capture_count, backtrack_limit);
+  isolate->factory()->SetRegExpIrregexpData(re, pattern, flags, capture_count,
+                                            backtrack_limit);
 }
 
 // static
@@ -871,17 +927,33 @@ RegExpGlobalCache::RegExpGlobalCache(Handle<JSRegExp> regexp,
       isolate_(isolate) {
   bool interpreted = regexp->ShouldProduceBytecode();
 
-  if (regexp_->TypeTag() == JSRegExp::ATOM) {
-    static const int kAtomRegistersPerMatch = 2;
-    registers_per_match_ = kAtomRegistersPerMatch;
-    // There is no distinction between interpreted and native for atom regexps.
-    interpreted = false;
-  } else {
-    registers_per_match_ = RegExp::IrregexpPrepare(isolate_, regexp_, subject_);
-    if (registers_per_match_ < 0) {
-      num_matches_ = -1;  // Signal exception.
-      return;
+  switch (regexp_->TypeTag()) {
+    case JSRegExp::NOT_COMPILED:
+      UNREACHABLE();
+    case JSRegExp::EXPERIMENTAL: {
+      registers_per_match_ = 2;
+      // TODO(mbid): This is a dirty hack so that register_array_size_ is set
+      // to just one match because the experimental engine doesn't have a top
+      // level loop at the moment.
+      interpreted = true;
+      break;
     }
+    case JSRegExp::ATOM: {
+      static const int kAtomRegistersPerMatch = 2;
+      registers_per_match_ = kAtomRegistersPerMatch;
+      // There is no distinction between interpreted and native for atom
+      // regexps.
+      interpreted = false;
+      break;
+    }
+    case JSRegExp::IRREGEXP:
+      registers_per_match_ =
+          RegExp::IrregexpPrepare(isolate_, regexp_, subject_);
+      if (registers_per_match_ < 0) {
+        num_matches_ = -1;  // Signal exception.
+        return;
+      }
+      break;
   }
 
   DCHECK(IsGlobal(regexp->GetFlags()));
@@ -947,23 +1019,36 @@ int32_t* RegExpGlobalCache::FetchNext() {
         &register_array_[(current_match_index_ - 1) * registers_per_match_];
     int last_end_index = last_match[1];
 
-    if (regexp_->TypeTag() == JSRegExp::ATOM) {
-      num_matches_ =
-          RegExpImpl::AtomExecRaw(isolate_, regexp_, subject_, last_end_index,
-                                  register_array_, register_array_size_);
-    } else {
-      int last_start_index = last_match[0];
-      if (last_start_index == last_end_index) {
-        // Zero-length match. Advance by one code point.
-        last_end_index = AdvanceZeroLength(last_end_index);
+    switch (regexp_->TypeTag()) {
+      case JSRegExp::ATOM:
+        num_matches_ =
+            RegExpImpl::AtomExecRaw(isolate_, regexp_, subject_, last_end_index,
+                                    register_array_, register_array_size_);
+        break;
+      case JSRegExp::EXPERIMENTAL: {
+        DisallowHeapAllocation no_gc;
+        DCHECK_EQ(2, register_array_size_);
+        num_matches_ = RegexpExperimental::Match(
+            *regexp_, *subject_, register_array_, 2, last_end_index);
+        break;
       }
-      if (last_end_index > subject_->length()) {
-        num_matches_ = 0;  // Signal failed match.
-        return nullptr;
+      case JSRegExp::IRREGEXP: {
+        int last_start_index = last_match[0];
+        if (last_start_index == last_end_index) {
+          // Zero-length match. Advance by one code point.
+          last_end_index = AdvanceZeroLength(last_end_index);
+        }
+        if (last_end_index > subject_->length()) {
+          num_matches_ = 0;  // Signal failed match.
+          return nullptr;
+        }
+        num_matches_ = RegExpImpl::IrregexpExecRaw(
+            isolate_, regexp_, subject_, last_end_index, register_array_,
+            register_array_size_);
+        break;
       }
-      num_matches_ = RegExpImpl::IrregexpExecRaw(
-          isolate_, regexp_, subject_, last_end_index, register_array_,
-          register_array_size_);
+      default:
+        UNREACHABLE();
     }
 
     if (num_matches_ <= 0) return nullptr;
