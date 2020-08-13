@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "6dd26285_35147e4c",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T11:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ff1d3d8_8f1542f4",
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f71a94b_74c20eb1",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
@@ -194,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "fdec65b1_9d4a635e",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T11:18:32Z",
+      "side": 1,
+      "message": "I tried this, and it simplifies in some cases but complicates the slot-templated Impl functions, since they need an Isolate from everyone or no-one.",
+      "parentUuid": "28cc9fa7_9c90c8d0",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bbb2f70_21951560",
         "filename": "src/objects/visitors.h",
         "patchSetId": 5
@@ -217,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "85e9a9de_6127445c",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T11:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbb2f70_21951560",
+      "range": {
+        "startLine": 80,
+        "startChar": 54,
+        "endLine": 80,
+        "endChar": 79
+      },
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51bdcd91_8f74d9f3",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 5
@@ -237,6 +303,30 @@
       "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee073b11_cf3f574c",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T11:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51bdcd91_8f74d9f3",
+      "range": {
+        "startLine": 1796,
+        "startChar": 4,
+        "endLine": 1796,
+        "endChar": 40
+      },
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
