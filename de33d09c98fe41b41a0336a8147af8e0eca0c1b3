@@ -16,6 +16,57 @@
       "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6602517_53ef017d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T05:44:00Z",
+      "side": 1,
+      "message": "snapshot/ lgtm since changes are pretty trivial there, I feel like I don\u0027t yet see the big picture of what\u0027s going on though. Is there an overview description somewhere of project plans?",
+      "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49f78488_758b90eb",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T05:44:00Z",
+      "side": 1,
+      "message": "nit: DCHECK_NULL/DCHECK_NOT_NULL",
+      "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac976715_64111c23",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T05:44:00Z",
+      "side": 1,
+      "message": "nit: formatting here and other spots",
+      "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
