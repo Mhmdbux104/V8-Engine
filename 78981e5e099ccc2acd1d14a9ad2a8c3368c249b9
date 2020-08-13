@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bbb9a13_052f3fc9",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-13T15:18:42Z",
+      "side": 1,
+      "message": "I\u0027m surprised that this works without crashing when it encounters a real NativeFrame. Per StackFrame::ComputeType, we determine that a frame is NATIVE when we were unable to find a code object for it. Am I missing something?\n\nI think it would be safer to use the same logic here, i.e.:\n\n  Code code \u003d GetContainingCode(isolate(), pc());\n\nand extend the condition below to read:\n\n  if (code.is_null() || !code.is_builtin() || ...\n\nDo we have test coverage for line 668? (E.g. if you put a `CHECK(false);` there, is it hit?)",
+      "range": {
+        "startLine": 655,
+        "startChar": 2,
+        "endLine": 655,
+        "endChar": 27
+      },
+      "revId": "78981e5e099ccc2acd1d14a9ad2a8c3368c249b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

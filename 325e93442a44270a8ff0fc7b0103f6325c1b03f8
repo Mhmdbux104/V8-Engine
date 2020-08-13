@@ -147,6 +147,30 @@
     },
     {
       "key": {
+        "uuid": "468b0972_44b1dafc",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-13T15:18:42Z",
+      "side": 1,
+      "message": "The builtin uses `__ EnterFrame(StackFrame::JS_TO_WASM);`, so the frame should have a JS_TO_WASM marker. The frame type detection logic is in StackFrame::ComputeType; if you look at the last switch in that function, you\u0027ll see that it maps JS_TO_WASM markers onto NATIVE frame types -- not sure why.\nI\u0027m also surprised that we don\u0027t appear to have test coverage for the `iterator-\u003ecan_access_heap_objects_ \u003d\u003d true` case, and that its behavior is different from the `!iterator-\u003ecan_access_heap_objects_` case.",
+      "parentUuid": "017d28e1_b647f60b",
+      "range": {
+        "startLine": 654,
+        "startChar": 5,
+        "endLine": 654,
+        "endChar": 16
+      },
+      "revId": "325e93442a44270a8ff0fc7b0103f6325c1b03f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f74dcdf_e406b946",
         "filename": "src/execution/frames.cc",
         "patchSetId": 2
