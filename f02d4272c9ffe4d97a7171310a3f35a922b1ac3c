@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a45f24f_c14a251c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-13T16:33:41Z",
+      "side": 1,
+      "message": "Maya, please try to include the arm simulator changes that we discussed today.",
+      "revId": "f02d4272c9ffe4d97a7171310a3f35a922b1ac3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
