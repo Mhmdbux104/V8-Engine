@@ -444,6 +444,17 @@ size_t PagedSpace::Available() {
 }
 
 void PagedSpace::FreeLinearAllocationArea() {
+  base::Optional<base::MutexGuard> optional_mutex;
+
+  if (FLAG_concurrent_allocation && identity() == OLD_SPACE &&
+      !is_local_space()) {
+    optional_mutex.emplace(&allocation_mutex_);
+  }
+
+  FreeLinearAllocationAreaAlreadyLocked();
+}
+
+void PagedSpace::FreeLinearAllocationAreaAlreadyLocked() {
   // Mark the old linear allocation area with a free space map so it can be
   // skipped when scanning the heap.
   Address current_top = top();
@@ -542,7 +553,7 @@ bool PagedSpace::TryAllocationFromFreeListMain(size_t size_in_bytes,
   // Mark the old linear allocation area with a free space map so it can be
   // skipped when scanning the heap.  This also puts it back in the free list
   // if it is big enough.
-  FreeLinearAllocationArea();
+  FreeLinearAllocationAreaAlreadyLocked();
 
   size_t new_node_size = 0;
   FreeSpace new_node =
