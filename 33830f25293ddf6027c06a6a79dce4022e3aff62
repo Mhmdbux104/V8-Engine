@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ba7b7f8_895f5e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T05:35:02Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ff1d3d8_8f1542f4",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T05:35:02Z",
+      "side": 1,
+      "message": "With this overload it\u0027s not clear what kind of values can legally be passed in. (Without having seen the rest of this CL I assume it\u0027s addresses that live within the Isolate.) Please clarify at least with a comment, or better by extending the function name.",
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
