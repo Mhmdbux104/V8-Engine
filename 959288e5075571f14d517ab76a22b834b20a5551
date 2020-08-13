@@ -88,6 +88,24 @@
       "revId": "959288e5075571f14d517ab76a22b834b20a5551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b12f12a_732a05f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2020-08-13T07:27:40Z",
+      "side": 1,
+      "message": "Bug filed: https://bugs.chromium.org/p/v8/issues/detail?id\u003d10796",
+      "parentUuid": "bb4590ad_d0d08a7f",
+      "revId": "959288e5075571f14d517ab76a22b834b20a5551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
