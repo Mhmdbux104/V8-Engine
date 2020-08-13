@@ -29,6 +29,8 @@ void DefaultJobState::NotifyConcurrencyIncrease() {
   }
 }
 
+uint8_t DefaultJobState::GetTaskId() { return 0; }
+
 void DefaultJobState::Join() {
   bool can_run = false;
   {

@@ -2411,7 +2411,8 @@ void Heap::Scavenge() {
   // Implements Cheney's copying algorithm
   LOG(isolate_, ResourceEvent("scavenge", "begin"));
 
-  scavenger_collector_->CollectGarbage();
+  ScavengerCollector scavenger_collector(this);
+  scavenger_collector.CollectGarbage();
 
   LOG(isolate_, ResourceEvent("scavenge", "end"));
 
@@ -5233,8 +5234,6 @@ void Heap::SetUp() {
 
   mark_compact_collector_.reset(new MarkCompactCollector(this));
 
-  scavenger_collector_.reset(new ScavengerCollector(this));
-
   incremental_marking_.reset(
       new IncrementalMarking(this, mark_compact_collector_->weak_objects()));
 
@@ -5539,7 +5538,6 @@ void Heap::TearDown() {
   }
 #endif  // ENABLE_MINOR_MC
 
-  scavenger_collector_.reset();
   array_buffer_sweeper_.reset();
   incremental_marking_.reset();
   concurrent_marking_.reset();

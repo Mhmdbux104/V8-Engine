@@ -170,6 +170,8 @@ class JobDelegate {
    * details.
    */
   virtual void NotifyConcurrencyIncrease() = 0;
+
+  virtual uint8_t GetTaskId() = 0;
 };
 
 /**

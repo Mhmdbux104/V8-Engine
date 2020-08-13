@@ -34,6 +34,8 @@ class V8_PLATFORM_EXPORT DefaultJobState
     return is_canceled_.load(std::memory_order_relaxed);
   }
 
+  uint8_t GetTaskId() override;
+
   void Join();
   void CancelAndWait();
   bool IsCompleted();

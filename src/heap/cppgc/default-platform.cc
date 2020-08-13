@@ -111,6 +111,7 @@ std::unique_ptr<cppgc::JobHandle> DefaultPlatform::PostJob(
      public:
       bool ShouldYield() override { return false; }
       void NotifyConcurrencyIncrease() override {}
+      uint8_t GetTaskId() override { return 0; }
     } delegate;
 
     if (task) task->Run(&delegate);
