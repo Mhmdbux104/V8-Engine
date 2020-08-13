@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "0acb64d3_e81955c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-13T09:40:07Z",
+      "side": 1,
+      "message": "LGTM with one minor issue.",
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b51265d9_01abdfc2",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -30,6 +47,30 @@
       "writtenOn": "2020-08-11T18:46:29Z",
       "side": 1,
       "message": "This was correct already, just included here for completeness.",
+      "range": {
+        "startLine": 501,
+        "startChar": 2,
+        "endLine": 501,
+        "endChar": 33
+      },
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99b89492_7406b2fb",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-13T09:40:07Z",
+      "side": 1,
+      "message": "I would prefer if you used EXPECT_FAILURE_WITH_MSG (see below).",
+      "parentUuid": "b51265d9_01abdfc2",
       "range": {
         "startLine": 501,
         "startChar": 2,
@@ -65,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "485bb986_ac0d2428",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-13T09:40:07Z",
+      "side": 1,
+      "message": "It is not clear if this fails because of too many initializers or missing \u0027end\u0027 opcode. We could solve this by using EXPECT_FAILURE_WITH_MSG.",
+      "parentUuid": "55c51363_8db1317a",
+      "range": {
+        "startLine": 511,
+        "startChar": 2,
+        "endLine": 511,
+        "endChar": 40
+      },
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45982c20_cec4122f",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -76,6 +141,30 @@
       "writtenOn": "2020-08-11T18:46:29Z",
       "side": 1,
       "message": "This erroneously passed validation.",
+      "range": {
+        "startLine": 520,
+        "startChar": 2,
+        "endLine": 520,
+        "endChar": 37
+      },
+      "revId": "8b7e5f3763649818dd110e3e400967f235eed41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da3c202d_71b18063",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-08-13T09:40:07Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "45982c20_cec4122f",
       "range": {
         "startLine": 520,
         "startChar": 2,
