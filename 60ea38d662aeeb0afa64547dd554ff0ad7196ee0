@@ -22,6 +22,47 @@
       "revId": "60ea38d662aeeb0afa64547dd554ff0ad7196ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22268b45_92b34d17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-13T09:36:18Z",
+      "side": 1,
+      "message": "Agreed, it seems I have only seen this in PagedSpace::MergeLocalSpace (which should go away). I will abandon this CL for now.",
+      "parentUuid": "ea407e1e_e6aadeed",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 7,
+        "endChar": 62
+      },
+      "revId": "60ea38d662aeeb0afa64547dd554ff0ad7196ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42ee72ac_f3991568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-13T09:36:18Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "60ea38d662aeeb0afa64547dd554ff0ad7196ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
