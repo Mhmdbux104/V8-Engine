@@ -51,8 +51,20 @@ class App {
   }
   handleShowEntries(e) {
     if (e.entries[0] instanceof V8Map) {
-      this.#view.mapPanel.mapEntries = e.entries;
+      this.showMapEntries(e.entries);
+    } else if (e.entries[0] instanceof Entry) {
+      this.showIcEntries(e.entries);
+    } else {
+      console.error("Undefined selection!");
     }
+  }
+  showMapEntries(entries) {
+    this.#state.selectedMapLogEvents = entries;
+    this.#view.mapPanel.mapEntries = this.#state.selectedMapLogEvents;
+  }
+  showIcEntries(entries) {
+    this.#state.selectedIcLogEvents = entries;
+    this.#view.icPanel.filteredEntries = this.#state.selectedIcLogEvents;
   }
   handleShowEntryDetail(e) {
     if (e.entry instanceof V8Map) {
