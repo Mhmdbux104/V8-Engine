@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "99520495_dbbbf5ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b978e1c7_040f2e45",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c444e3e_68cde950",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50fc2e1a_68aaa2b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c444e3e_68cde950",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "b06e668e_2f96b317",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "I prefer to leave the arm(64) support here, as I can test it in the simulator. For the rest of the architectures, I agree, removed.",
+      "parentUuid": "ebf44552_fee0a252",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d083990_68d7d58f",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 8
@@ -93,6 +147,30 @@
     },
     {
       "key": {
+        "uuid": "4ecb8e0f_629c5153",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d083990_68d7d58f",
+      "range": {
+        "startLine": 160,
+        "startChar": 55,
+        "endLine": 160,
+        "endChar": 66
+      },
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8b4a61d_4bbc8483",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 8
@@ -104,6 +182,24 @@
       "writtenOn": "2020-08-13T06:28:33Z",
       "side": 1,
       "message": "At some point (perhaps not this cl) we should fix all the duplication here in this file.\n\nOut of curiosity, why the small differences (like prefix-vs-suffix ++ operator, or using regloc()) to GetStubCallDescriptor? If we are duplicating, I\u0027d prefer to copy 1:1.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ce8cd6_87515595",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "I didn\u0027t realize this is copied from GetStubCallDescriptor, I copied it from Gus\u0027es CL. Will  remove some of those differences, e.g. ++. Regarding `regloc` it\u0027s defined in linkage.cc. Do you propose that I move it to the common header file and this whole code there as function too?",
+      "parentUuid": "a8b4a61d_4bbc8483",
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -127,6 +223,24 @@
     },
     {
       "key": {
+        "uuid": "31476bc0_f66bab83",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "We could, but I find the file is structured better with the macro, because one has an overview of all registers used for all platforms. Why do you suggest inlining all the ifdef\u0027s here?",
+      "parentUuid": "ce033e3f_85cbfd0d",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8e65062_b02bc0dd",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 8
@@ -144,6 +258,24 @@
     },
     {
       "key": {
+        "uuid": "5bb1f07e_70bfd5e0",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e65062_b02bc0dd",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11772a16_fa130dc1",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 8
@@ -155,6 +287,24 @@
       "writtenOn": "2020-08-13T06:28:33Z",
       "side": 1,
       "message": "I still wonder if we accurately represent C calling convention on all affected platforms here.. There\u0027s really no way to be sure without very thorough tests, and I think those are necessary if we\u0027re adding support.\n\nFor example, the x64/windows calling convention is described as\n\n\"By default, the x64 calling convention passes the first four arguments to a function in registers. The registers used for these arguments depend on the position and type of the argument. Remaining arguments get pushed on the stack in right-to-left order.\"\n\nhttps://docs.microsoft.com/en-us/cpp/build/x64-calling-convention?view\u003dvs-2019#parameter-passing\n\nThat differs from what is implemented here.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7f068b_95c96813",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "You mean that we implement left-to-right order? Isn\u0027t the calculation in `ForCallerFrameSlot(-1 - stack_offset, type))` taking care of that?",
+      "parentUuid": "11772a16_fa130dc1",
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -178,6 +328,24 @@
     },
     {
       "key": {
+        "uuid": "4184c4c1_a25c19c3",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "If you propose that the dont_spill calculation goes into `ParameterIsInRegister`, it would also need to take num_fp_params and num_gp_params. I\u0027m not particularly happy with functions with 4 arguments (large part of which - output params), but if you find the code much more readable this way, I could implement it.",
+      "parentUuid": "fea167b8_23ba77cf",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3d8e07f_063f7f5b",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 8
@@ -195,6 +363,24 @@
     },
     {
       "key": {
+        "uuid": "053cc01f_9bc181fe",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6459,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d8e07f_063f7f5b",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "455f4fdb_b0cc9eb6",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 8
@@ -206,6 +392,24 @@
       "writtenOn": "2020-08-13T06:28:33Z",
       "side": 1,
       "message": "Please check the precise incoming values here. Addition won\u0027t expose parameter position swaps for example.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64556bff_08823899",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6466,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "Changed the addition to polynomial that would make a difference if x and y are swapped.",
+      "parentUuid": "455f4fdb_b0cc9eb6",
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -229,6 +433,24 @@
     },
     {
       "key": {
+        "uuid": "76f988c9_f8e72c7f",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6468,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59debfa8_a809f978",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da01a4a5_203f1c9b",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 8
@@ -246,6 +468,24 @@
     },
     {
       "key": {
+        "uuid": "f7f538af_9bd12b2c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27891,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "This will be fixed in the follow-up CL (I moved all changes to test-api out of this one).",
+      "parentUuid": "da01a4a5_203f1c9b",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18d07eef_81b5d372",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 8
@@ -260,6 +500,24 @@
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "923d6af3_6151a048",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28117,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-13T15:18:30Z",
+      "side": 1,
+      "message": "WebGL actually only uses \"unrestricted float\" (see https://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.idl;l\u003d40). I\u0027ll document this in the header.",
+      "parentUuid": "18d07eef_81b5d372",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
