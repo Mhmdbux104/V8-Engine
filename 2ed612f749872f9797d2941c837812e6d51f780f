@@ -16,6 +16,29 @@
       "revId": "2ed612f749872f9797d2941c837812e6d51f780f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d540d312_e692c3f5",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T09:32:59Z",
+      "side": 1,
+      "message": "separate cleanup-cl: this should be probably the same name:\nfilteredEntries \u003d\u003e selectedLogEvents",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "2ed612f749872f9797d2941c837812e6d51f780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
