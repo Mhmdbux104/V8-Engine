@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "f1a178d1_ccada7a1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T09:32:53Z",
+      "side": 1,
+      "message": "Hm, I was avoiding getting it from the chunk because then it becomes a field lookup rather than an address mask. WDYT?",
+      "parentUuid": "8f71a94b_74c20eb1",
+      "range": {
+        "startLine": 3523,
+        "startChar": 36,
+        "endLine": 3523,
+        "endChar": 65
+      },
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3da223fb_ab4728b3",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
@@ -99,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "633b3a50_c25f6307",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3727,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T09:32:53Z",
+      "side": 1,
+      "message": "I was avoiding adding closing over the isolate, and turning this free-function (that currently doesn\u0027t close over anything) into a full-blown closure. I guess that won\u0027t matter with sufficient inlining?",
+      "parentUuid": "3da223fb_ab4728b3",
+      "range": {
+        "startLine": 3726,
+        "startChar": 17,
+        "endLine": 3727,
+        "endChar": 30
+      },
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f801244a_ddbd4e8a",
         "filename": "src/objects/visitors.h",
         "patchSetId": 5
@@ -110,6 +158,30 @@
       "writtenOn": "2020-08-13T08:36:35Z",
       "side": 1,
       "message": "I wonder if adding an isolate parameter here would simplify the implementations of this function as they wouldn\u0027t have to find the isolate. It would be inconsistent with the existing function, but \"OffHeap\" kind of justifies it.",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28cc9fa7_9c90c8d0",
+        "filename": "src/objects/visitors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T09:32:53Z",
+      "side": 1,
+      "message": "Interesting idea! I\u0027ll try it out.",
+      "parentUuid": "f801244a_ddbd4e8a",
       "range": {
         "startLine": 77,
         "startChar": 15,
