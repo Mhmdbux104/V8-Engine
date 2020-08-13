@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "1a3c4cdb_b867aa93",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T14:35:51Z",
+      "side": 1,
+      "message": "It is required here because there are both v8::metrics and v8::internal::metrics namespaces and it would be resolved to the latter otherwise.",
+      "parentUuid": "96f6ceaa_3a08c492",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d701dc1e_782490b8",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 4
@@ -64,6 +82,24 @@
       "writtenOn": "2020-08-13T12:58:19Z",
       "side": 1,
       "message": "Since this method takes ownership of the shared_ptr, we should pass it by value, and move it into the field.",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b20913_dc17b784",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T14:35:51Z",
+      "side": 1,
+      "message": "Used \u0026\u0026 reference instead as we are only passing the value through and we can avoid an additional temporary copy + ref count increase.\nI\u0027m not really sure what taking ownership for a shared_ptr means though.",
+      "parentUuid": "d701dc1e_782490b8",
       "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "c747475e_3a2577de",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf782338_2a0eb701",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3089329_1ce2951f",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 4
@@ -101,6 +155,24 @@
       "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ebaf42_3a061d28",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3089329_1ce2951f",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "8dfd5fe1_cb9186fb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T14:35:51Z",
+      "side": 1,
+      "message": "Yes, that might be less confusing if we are looking for a module of said size.",
+      "parentUuid": "18a5157e_f3fb5898",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48828a6d_02822163",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 4
@@ -135,6 +225,24 @@
       "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7d479c_cae53952",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T14:35:51Z",
+      "side": 1,
+      "message": "Again \u0026\u0026 instead",
+      "parentUuid": "48828a6d_02822163",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "d0f2b536_69a2a9dc",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0508f105_a6036b7f",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2805402_9dce7272",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 4
@@ -169,6 +295,24 @@
       "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7e0b09_420b42f8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2805402_9dce7272",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
