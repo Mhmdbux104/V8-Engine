@@ -33,7 +33,10 @@ void TurboAssemblerBase::IndirectLoadConstant(Register destination,
 
   int builtin_index;
   RootIndex root_index;
-  if (isolate()->roots_table().IsRootHandle(object, &root_index)) {
+  intptr_t root_offset;
+  if (GetSafeRootOffset(object, &root_offset)) {
+    LoadRootRegisterOffset(destination, root_offset);
+  } else if (isolate()->roots_table().IsRootHandle(object, &root_index)) {
     // Roots are loaded relative to the root register.
     LoadRoot(destination, root_index);
   } else if (isolate()->builtins()->IsBuiltinHandle(object, &builtin_index)) {
@@ -93,6 +96,12 @@ int32_t TurboAssemblerBase::RootRegisterOffsetForBuiltinIndex(
 intptr_t TurboAssemblerBase::RootRegisterOffsetForExternalReference(
     Isolate* isolate, const ExternalReference& reference) {
   return static_cast<intptr_t>(reference.address() - isolate->isolate_root());
+}
+
+// static
+intptr_t TurboAssemblerBase::RootRegisterOffsetForObject(
+    Isolate* isolate, Handle<Object> object) {
+  return static_cast<intptr_t>(object->ptr() - isolate->isolate_root());
 }
 
 // static

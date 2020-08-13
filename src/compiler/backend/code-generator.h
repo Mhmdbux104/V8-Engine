@@ -210,6 +210,8 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   bool IsMaterializableFromRoot(Handle<HeapObject> object,
                                 RootIndex* index_return);
 
+  bool CanUseRoots() const;
+
   enum CodeGenResult { kSuccess, kTooManyDeoptimizationBailouts };
 
   // Assemble instructions for the specified block.

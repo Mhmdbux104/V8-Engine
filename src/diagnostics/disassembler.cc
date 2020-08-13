@@ -43,6 +43,7 @@ class V8NameConverter : public disasm::NameConverter {
 
  private:
   void InitExternalRefsCache() const;
+  void EnsureInitImmovableRootsCache() const;
 
   Isolate* isolate_;
   CodeReference code_;
@@ -54,6 +55,11 @@ class V8NameConverter : public disasm::NameConverter {
   // This cache is used to recognize [root_reg + offs] patterns as direct
   // access to certain external reference's value.
   mutable std::unordered_map<int, const char*> directly_accessed_external_refs_;
+
+  // Map from root-register relative offset to root index, for immovable roots
+  // which may have been encoded as just root register plus offset (not
+  // dereferenced from the roots table).
+  mutable std::unordered_map<intptr_t, RootIndex> immovable_roots_;
 };
 
 void V8NameConverter::InitExternalRefsCache() const {
@@ -72,6 +78,16 @@ void V8NameConverter::InitExternalRefsCache() const {
       const char* name = external_reference_table->name(i);
       directly_accessed_external_refs_.insert({offset, name});
     }
+  }
+}
+
+void V8NameConverter::EnsureInitImmovableRootsCache() const {
+  if (!immovable_roots_.empty()) return;
+  for (RootIndex i = RootIndex::kFirstImmortalImmovableRoot;
+       i <= RootIndex::kLastImmortalImmovableRoot; ++i) {
+    intptr_t offset = static_cast<intptr_t>(isolate_->root(i).ptr() -
+                                            isolate_->isolate_root());
+    immovable_roots_[offset] = i;
   }
 }
 
@@ -169,7 +185,7 @@ const char* V8NameConverter::RootRelativeName(int offset) const {
     return v8_buffer_.begin();
 
   } else {
-    // It must be a direct access to one of the external values.
+    // It may be a direct access to one of the external values.
     if (directly_accessed_external_refs_.empty()) {
       InitExternalRefsCache();
     }
@@ -179,6 +195,16 @@ const char* V8NameConverter::RootRelativeName(int offset) const {
       SNPrintF(v8_buffer_, "external value (%s)", iter->second);
       return v8_buffer_.begin();
     }
+
+    // It may also be direct access to an immovable object.
+    EnsureInitImmovableRootsCache();
+    auto immovable_roots_iter = immovable_roots_.find(offset);
+    if (immovable_roots_iter != immovable_roots_.end()) {
+      SNPrintF(v8_buffer_, "root (%s)",
+               RootsTable::name(immovable_roots_iter->second));
+      return v8_buffer_.begin();
+    }
+
     return nullptr;
   }
 }

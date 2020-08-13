@@ -303,6 +303,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Set(Register dst, int64_t x);
   void Set(Operand dst, intptr_t x);
 
+  bool GetSafeRootOffset(Handle<HeapObject> object,
+                         intptr_t* result) const override;
+
   // Operations on roots in the root-array.
   void LoadRoot(Register destination, RootIndex index) override;
   void LoadRoot(Operand destination, RootIndex index) {

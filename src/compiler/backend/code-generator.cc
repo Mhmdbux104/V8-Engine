@@ -557,13 +557,16 @@ void CodeGenerator::RecordSafepoint(ReferenceMap* references,
 
 bool CodeGenerator::IsMaterializableFromRoot(Handle<HeapObject> object,
                                              RootIndex* index_return) {
+  return CanUseRoots() &&
+         isolate()->roots_table().IsRootHandle(object, index_return) &&
+         RootsTable::IsImmortalImmovable(*index_return);
+}
+
+bool CodeGenerator::CanUseRoots() const {
   const CallDescriptor* incoming_descriptor =
       linkage()->GetIncomingDescriptor();
-  if (incoming_descriptor->flags() & CallDescriptor::kCanUseRoots) {
-    return isolate()->roots_table().IsRootHandle(object, index_return) &&
-           RootsTable::IsImmortalImmovable(*index_return);
-  }
-  return false;
+  return (incoming_descriptor->flags() & CallDescriptor::kCanUseRoots) ==
+         CallDescriptor::kCanUseRoots;
 }
 
 CodeGenerator::CodeGenResult CodeGenerator::AssembleBlock(

@@ -159,6 +159,47 @@ void MacroAssembler::PushAddress(ExternalReference source) {
   Push(kScratchRegister);
 }
 
+bool TurboAssembler::GetSafeRootOffset(Handle<HeapObject> object,
+                                       intptr_t* result) const {
+  DCHECK(root_array_available_);
+
+  // After serialization and reloading a snapshot, the roots end up at different
+  // addresses than where they are during mksnapshot, so we must check
+  // IsGeneratingEmbeddedBuiltins here.
+  //
+  // Loading values as kRootRegister + offset would technically be valid without
+  // pointer compression too, but the offsets are unlikely to fit in a 32-bit
+  // immediate.
+  if (!COMPRESS_POINTERS_BOOL || isolate()->IsGeneratingEmbeddedBuiltins()) {
+    return false;
+  }
+
+  bool is_read_only;
+  {
+    // Dereferencing this handle is okay because we're just going to check
+    // whether the object is stored in read-only space.
+    AllowHandleDereference allow_deref;
+    is_read_only = ReadOnlyHeap::Contains(object->ptr());
+  }
+
+  // Immovable objects (anything in RO space, or immovable roots) can be safely
+  // loaded as the root pointer plus an offset.
+  RootIndex root_index;
+  if (is_read_only ||
+      (isolate()->roots_table().IsRootHandle(object, &root_index) &&
+       RootsTable::IsImmortalImmovable(root_index))) {
+    intptr_t offset = RootRegisterOffsetForObject(isolate(), object);
+    if (offset != static_cast<int32_t>(offset)) {
+      // Offset would require a 64-bit constant.
+      return false;
+    }
+    *result = offset;
+    return true;
+  }
+
+  return false;
+}
+
 void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
   DCHECK(root_array_available_);
   movq(destination,
