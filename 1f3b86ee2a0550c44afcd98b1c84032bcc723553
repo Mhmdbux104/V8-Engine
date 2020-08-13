@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "30c0bc12_c29a9eda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-08-13T19:05:19Z",
+      "side": 1,
+      "message": "Turned out even we bailout to runtime for allocation, it also didn\u0027t allocate full-size cache in this case (--optimize-for-size). The cache then would be a waste since it would try to resize everytime without store anything inside. We should fix it 😊\n\nWhy runtime isn\u0027t slow down in this case is still mystery to me.",
+      "parentUuid": "f840a1fd_40723782",
+      "revId": "1f3b86ee2a0550c44afcd98b1c84032bcc723553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeeab946_bbbdca10",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 3
