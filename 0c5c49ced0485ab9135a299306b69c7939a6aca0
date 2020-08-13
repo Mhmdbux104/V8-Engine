@@ -16,6 +16,159 @@
       "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38496470_46efa8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T12:58:19Z",
+      "side": 1,
+      "message": "Nice! Some comments, but generally looking good!",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96f6ceaa_3a08c492",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T12:58:19Z",
+      "side": 1,
+      "message": "nit: The \"v8::\" prefix should not be needed generally.",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d701dc1e_782490b8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T12:58:19Z",
+      "side": 1,
+      "message": "Since this method takes ownership of the shared_ptr, we should pass it by value, and move it into the field.",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf782338_2a0eb701",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T12:58:19Z",
+      "side": 1,
+      "message": "nit: please add a newline before this method.",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3089329_1ce2951f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T12:58:19Z",
+      "side": 1,
+      "message": "Can we write this as follows, to avoid the static cast:\nrecorder_-\u003eDelayMainThreadEvent\u003cv8::metrics::WasmModuleDecoded\u003e(this, context_id_);",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a5157e_f3fb5898",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T12:58:19Z",
+      "side": 1,
+      "message": "This will only be the length till the end of the code section. What about \"end() - start()\" instead?\nMaybe the size of the code section would also be an interesting metric, but we should add it separately IMO.",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48828a6d_02822163",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T12:58:19Z",
+      "side": 1,
+      "message": "This method is also taking ownership, so again pass by value and the pass on via std::move.",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0508f105_a6036b7f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T12:58:19Z",
+      "side": 1,
+      "message": "Should we add a TODO to mark this separately?",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2805402_9dce7272",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-13T12:58:19Z",
+      "side": 1,
+      "message": "Ben\u0027s advice was always to pass the things you need, and not pass a \"grab bag\" like Isolate. In this case, this would mean passing the {Counters*} and {std::shared_ptr\u003cmetrics::Recorder\u003e}, right?\nWDYT about passing those two instead?",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
