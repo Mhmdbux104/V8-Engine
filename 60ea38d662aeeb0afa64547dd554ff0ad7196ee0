@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea407e1e_e6aadeed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-13T08:47:36Z",
+      "side": 1,
+      "message": "Could you please add more details here:\n1) Why does it need a lock?\n2) Could the caller take the lock instead (like the slow allocation does)?\n3) Could the caller request a safepoint?",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 7,
+        "endChar": 62
+      },
+      "revId": "60ea38d662aeeb0afa64547dd554ff0ad7196ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
