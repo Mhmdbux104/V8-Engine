@@ -33,6 +33,24 @@
       "revId": "60d35aad68c47cac7982d59dbd31887c09e764d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f868cb69_88554c68",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T15:06:15Z",
+      "side": 1,
+      "message": "Using a plain pointer to counters() seems unsafe too if the isolate goes out of scope. But for the metrics recorder I played it safe using a shared_ptr like in the other places.",
+      "parentUuid": "fe7a4892_a5ccd18f",
+      "revId": "60d35aad68c47cac7982d59dbd31887c09e764d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
