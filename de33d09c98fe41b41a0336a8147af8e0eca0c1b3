@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "91721893_d46ee5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T09:28:38Z",
+      "side": 1,
+      "message": "The big picture in general for off-thread finalization / off-thread factories is https://docs.google.com/document/d/1-_96kok0AcavkbcdqqZvpqt_2q-_XWAsAJwbRXlfwCo/edit#heading\u003dh.f55czbo30lw0 and https://docs.google.com/document/d/1iYmZ-hneV_vu3WFMLb8BtPt-scZguz5o40tI8uGmnbQ/edit#heading\u003dh.vnb8yyrpbxv0 . The original off-thread space was described in https://docs.google.com/document/d/11B7cyeM9s-4RYIebUKS1t_87FHnIDOJpVcm2e0k46YI/edit but it had issues that the string internalization was costing too much, so now I\u0027m moving to using LocalHeap and a concurrent string table (https://docs.google.com/document/d/1-I7yMxFY0gBzMTTZruzWT0MwXQqhwDyG6DObCCD6mqU/edit#heading\u003dh.djws22xta9wz).\n\nRegarding plans for the deserializer specifically, they\u0027re rough at the moment so still undocumented. The very general plan is, as described in the commit message, to move the deserializer over to LocalFoo entirely, both for main-thread and off-thread deserialization.",
+      "parentUuid": "e6602517_53ef017d",
+      "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4c492d2_b31e1f1c",
         "filename": "src/handles/local-handles.h",
         "patchSetId": 14
@@ -98,6 +116,24 @@
       "writtenOn": "2020-08-13T05:44:00Z",
       "side": 1,
       "message": "nit: formatting here and other spots",
+      "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde06a78_b4a7511f",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T09:28:38Z",
+      "side": 1,
+      "message": "Weird that git cl format didn\u0027t catch this.",
+      "parentUuid": "ac976715_64111c23",
       "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
