@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "f6b81147_27204f06",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T12:04:26Z",
+      "side": 1,
+      "message": "Leaving as is, we can rethink in the future but I think the new function makes sense anyway.",
+      "parentUuid": "f1a178d1_ccada7a1",
+      "range": {
+        "startLine": 3523,
+        "startChar": 36,
+        "endLine": 3523,
+        "endChar": 65
+      },
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3da223fb_ab4728b3",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
@@ -162,6 +186,30 @@
       "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f8e146_9313c125",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3727,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-13T12:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633b3a50_c25f6307",
+      "range": {
+        "startLine": 3726,
+        "startChar": 17,
+        "endLine": 3727,
+        "endChar": 30
+      },
+      "revId": "33830f25293ddf6027c06a6a79dce4022e3aff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
