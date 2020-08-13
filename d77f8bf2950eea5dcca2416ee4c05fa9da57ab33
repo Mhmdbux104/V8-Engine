@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "61d0356b_dae47a6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-08-13T15:40:01Z",
+      "side": 1,
+      "message": "We can assume that if Node doesn\u0027t have a custom job impl, then gin is the only one that needs fixing?",
+      "parentUuid": "db947afb_88f6947f",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "d77f8bf2950eea5dcca2416ee4c05fa9da57ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf778501_d6b67fce",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -79,6 +103,30 @@
       "revId": "d77f8bf2950eea5dcca2416ee4c05fa9da57ab33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fb0b565_0fd8288a",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-08-13T15:40:01Z",
+      "side": 1,
+      "message": "Done. Added description here which I\u0027ll merge with the above in the follow up.",
+      "parentUuid": "b6191cd1_3bbf8eeb",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 40
+      },
+      "revId": "d77f8bf2950eea5dcca2416ee4c05fa9da57ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
