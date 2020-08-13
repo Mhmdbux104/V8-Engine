@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f437be7_a03f6452",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-13T12:37:00Z",
+      "side": 1,
+      "message": "PTAL! Please note that this CL is currently blocked by its dependency. The test case is part of the last CL. Thanks!",
+      "revId": "0c5c49ced0485ab9135a299306b69c7939a6aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
