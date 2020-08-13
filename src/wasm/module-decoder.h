@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "include/v8-metrics.h"
 #include "src/common/globals.h"
 #include "src/wasm/function-body-decoder.h"
 #include "src/wasm/wasm-constants.h"
@@ -125,11 +126,20 @@ class LocalNames {
   std::vector<LocalNamesPerFunction> functions_;
 };
 
+enum class DecodingMethod {
+  kSync,
+  kAsync,
+  kSyncStream,
+  kAsyncStream,
+  kDeserialize
+};
+
 // Decodes the bytes of a wasm module between {module_start} and {module_end}.
 V8_EXPORT_PRIVATE ModuleResult DecodeWasmModule(
     const WasmFeatures& enabled, const byte* module_start,
     const byte* module_end, bool verify_functions, ModuleOrigin origin,
-    Counters* counters, AccountingAllocator* allocator);
+    Isolate* isolate, v8::metrics::Recorder::ContextId context_id,
+    DecodingMethod decoding_method, AccountingAllocator* allocator);
 
 // Exposed for testing. Decodes a single function signature, allocating it
 // in the given zone. Returns {nullptr} upon failure.
@@ -188,7 +198,9 @@ class ModuleDecoder {
   explicit ModuleDecoder(const WasmFeatures& enabled);
   ~ModuleDecoder();
 
-  void StartDecoding(Counters* counters, AccountingAllocator* allocator,
+  void StartDecoding(Isolate* isolate,
+                     v8::metrics::Recorder::ContextId context_id,
+                     AccountingAllocator* allocator,
                      ModuleOrigin origin = ModuleOrigin::kWasmOrigin);
 
   void DecodeModuleHeader(Vector<const uint8_t> bytes, uint32_t offset);

@@ -205,16 +205,18 @@ class WasmModuleVerifyTest : public TestWithIsolateAndZone {
       memcpy(temp + sizeof(header), module_start, size);
     }
     ModuleResult result = DecodeWasmModule(
-        enabled_features_, temp, temp + total, false, kWasmOrigin,
-        isolate()->counters(), isolate()->wasm_engine()->allocator());
+        enabled_features_, temp, temp + total, false, kWasmOrigin, isolate(),
+        v8::metrics::Recorder::ContextId::Empty(), DecodingMethod::kSync,
+        isolate()->wasm_engine()->allocator());
     delete[] temp;
     return result;
   }
   ModuleResult DecodeModuleNoHeader(const byte* module_start,
                                     const byte* module_end) {
-    return DecodeWasmModule(enabled_features_, module_start, module_end, false,
-                            kWasmOrigin, isolate()->counters(),
-                            isolate()->wasm_engine()->allocator());
+    return DecodeWasmModule(
+        enabled_features_, module_start, module_end, false, kWasmOrigin,
+        isolate(), v8::metrics::Recorder::ContextId::Empty(),
+        DecodingMethod::kSync, isolate()->wasm_engine()->allocator());
   }
 };
 
