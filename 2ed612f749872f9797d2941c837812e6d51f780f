@@ -39,6 +39,30 @@
       "revId": "2ed612f749872f9797d2941c837812e6d51f780f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd309df_7ed6360a",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-13T11:20:26Z",
+      "side": 1,
+      "message": "Do you recommend using name selectedLogEvents throughout the Map panel and Ic panel or should I use selectedMapLogEvents, selectedIcLogEvents to make it match with the name in the state.",
+      "parentUuid": "d540d312_e692c3f5",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "2ed612f749872f9797d2941c837812e6d51f780f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
