@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "b978e1c7_040f2e45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-13T07:29:03Z",
+      "side": 1,
+      "message": "Here you mention float but below you only mention double.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c444e3e_68cde950",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-13T07:29:03Z",
+      "side": 1,
+      "message": "If this CL is based on top of Gus\u0027s, please credit him here.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08429390_9d97025f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -206,6 +240,23 @@
       "writtenOn": "2020-08-13T06:28:33Z",
       "side": 1,
       "message": "Same here (use a custom define), and put this comment just above it. IMO our goal should be to support this case in the simulator as well, so let\u0027s at least file a bug and link a TODO to it here.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d07eef_81b5d372",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28117,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-13T07:29:03Z",
+      "side": 1,
+      "message": "Is this supposed to match IDL \"double\"? Then it\u0027s wrong, as NaN and infinities must throw a TypeError.\n\nOr is it supposed to match IDL \"unrestricted double\"?\n\nPlease also put that information into your fast-api-calls header, where the types are defined.",
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
