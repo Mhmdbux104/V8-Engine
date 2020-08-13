@@ -203,6 +203,12 @@ class JobHandle {
   virtual void Cancel() = 0;
 
   /**
+   * Returns true if there's no work pending and no worker running.
+   * TODO(etiennep): Make pure virtual once custom embedders implement it.
+   */
+  virtual bool IsCompleted() { return true; }
+
+  /**
    * Returns true if associated with a Job and other methods may be called.
    * Returns false after Join() or Cancel() was called.
    */
@@ -225,6 +231,15 @@ class JobTask {
    * must not call back any JobHandle methods.
    */
   virtual size_t GetMaxConcurrency() const = 0;
+
+  /*
+   * Meant to replace the version above.
+   * TODO(etiennep): Replace the version above by this once custom embedders are
+   * migrated.
+   */
+  size_t GetMaxConcurrency(size_t worker_count) const {
+    return GetMaxConcurrency();
+  }
 };
 
 /**
