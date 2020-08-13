@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f840a1fd_40723782",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-08-13T18:30:34Z",
+      "side": 1,
+      "message": "Below is what I found:\n\nTNode\u003cFixedArrayBase\u003e new_cache \u003d\n            AllocateFixedArray(HOLEY_ELEMENTS, IntPtrConstant(kFullCacheSize),\n                               CodeStubAssembler::kAllowLargeObjectAllocation);\n\nI used kAllowLargeObjectAllocation when allocating new cache which caused GC to work a lot more. The fact is that with --optimize-for-size, it is doing allocation again and again. This is unexpected since it should just be one time allocation. My speculative guess is there is not enough space for this allocation. \n\nCompared to runtime, it only specified AllocationType::kOld which equivalent to kPretenured (I think) but I can\u0027t use kPretenured since it would fail this check:\n\n# Fatal error in ../../src/codegen/code-stub-assembler.cc, line 1271\n# Check failed: size_constant \u003c\u003d kMaxRegularHeapObjectSize (131080 vs. 131072).\n\nIn runtime, there is no check for this. Please let me know if we need to do anything to fix this.",
+      "parentUuid": "3d6a6c2c_aec340e2",
+      "revId": "1f3b86ee2a0550c44afcd98b1c84032bcc723553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeeab946_bbbdca10",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 3
