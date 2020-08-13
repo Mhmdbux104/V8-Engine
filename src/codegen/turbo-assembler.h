@@ -73,6 +73,10 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
   void IndirectLoadExternalReference(Register destination,
                                      ExternalReference reference);
 
+  // If an object pointer can safely be replaced by a constant offset from the
+  // root register, returns that constant.
+  bool GetSafeRootOffset(Handle<HeapObject> object, intptr_t* result) const;
+
   virtual void LoadFromConstantsTable(Register destination,
                                       int constant_index) = 0;
 

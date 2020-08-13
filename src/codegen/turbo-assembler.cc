@@ -24,6 +24,31 @@ TurboAssemblerBase::TurboAssemblerBase(Isolate* isolate,
   }
 }
 
+bool TurboAssemblerBase::GetSafeRootOffset(Handle<HeapObject> object,
+                                           intptr_t* result) const {
+  DCHECK(root_array_available_);
+
+  // After serialization and reloading a snapshot, the roots end up at different
+  // addresses than where they are during mksnapshot, so we must check
+  // IsGeneratingEmbeddedBuiltins here. This would technically be valid without
+  // pointer compression too, but the offsets would often require larger
+  // immediate values and harm code size.
+  if (!COMPRESS_POINTERS_BOOL || isolate()->IsGeneratingEmbeddedBuiltins()) {
+    return false;
+  }
+
+  // Immovable objects can be safely loaded as the root pointer plus an offset.
+  RootIndex root_index;
+  if (ReadOnlyHeap::Contains(object->ptr()) ||
+      (isolate()->roots_table().IsRootHandle(object, &root_index) &&
+       RootsTable::IsImmortalImmovable(root_index))) {
+    *result = static_cast<intptr_t>(object->ptr() - isolate()->isolate_root());
+    return true;
+  }
+
+  return false;
+}
+
 void TurboAssemblerBase::IndirectLoadConstant(Register destination,
                                               Handle<HeapObject> object) {
   CHECK(root_array_available_);
@@ -33,7 +58,10 @@ void TurboAssemblerBase::IndirectLoadConstant(Register destination,
 
   int builtin_index;
   RootIndex root_index;
-  if (isolate()->roots_table().IsRootHandle(object, &root_index)) {
+  intptr_t root_offset;
+  if (GetSafeRootOffset(object, &root_offset)) {
+    LoadRootRegisterOffset(destination, root_offset);
+  } else if (isolate()->roots_table().IsRootHandle(object, &root_index)) {
     // Roots are loaded relative to the root register.
     LoadRoot(destination, root_index);
   } else if (isolate()->builtins()->IsBuiltinHandle(object, &builtin_index)) {

@@ -3128,7 +3128,11 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     if (src.type() == Constant::kHeapObject) {
       Handle<HeapObject> src_object = src.ToHeapObject();
       RootIndex index;
-      if (IsMaterializableFromRoot(src_object, &index)) {
+      intptr_t root_offset;
+      if (CanUseRoots() &&
+          tasm()->GetSafeRootOffset(src_object, &root_offset)) {
+        __ LoadRootRegisterOffset(dst, root_offset);
+      } else if (IsMaterializableFromRoot(src_object, &index)) {
         __ LoadRoot(dst, index);
       } else {
         __ Mov(dst, src_object);
@@ -3136,7 +3140,11 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     } else if (src.type() == Constant::kCompressedHeapObject) {
       Handle<HeapObject> src_object = src.ToHeapObject();
       RootIndex index;
-      if (IsMaterializableFromRoot(src_object, &index)) {
+      intptr_t root_offset;
+      if (CanUseRoots() &&
+          tasm()->GetSafeRootOffset(src_object, &root_offset)) {
+        __ LoadRootRegisterOffset(dst, root_offset);
+      } else if (IsMaterializableFromRoot(src_object, &index)) {
         __ LoadRoot(dst, index);
       } else {
         // TODO(v8:8977): Even though this mov happens on 32 bits (Note the
