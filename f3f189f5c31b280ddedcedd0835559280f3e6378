@@ -16,6 +16,199 @@
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf44552_fee0a252",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "We should test these architectures, or explicitly not support them (like ia32). Especially for mips/mips64/ppc/s390 I\u0027d leave these details to platform experts.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d083990_68d7d58f",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "are allowed on ia32",
+      "range": {
+        "startLine": 160,
+        "startChar": 55,
+        "endLine": 160,
+        "endChar": 66
+      },
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b4a61d_4bbc8483",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "At some point (perhaps not this cl) we should fix all the duplication here in this file.\n\nOut of curiosity, why the small differences (like prefix-vs-suffix ++ operator, or using regloc()) to GetStubCallDescriptor? If we are duplicating, I\u0027d prefer to copy 1:1.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce033e3f_85cbfd0d",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "Instead of this pattern we could define a\n\n static constexpr DoubleRegister kFPParamRegisters[] \u003d {...}\n\nat the spots where you currently define the FP_PARAM_REGISTERS macro, right?",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8e65062_b02bc0dd",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "I think num_gp_params makes more sense as a name now that we distinguish between fp/gp.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11772a16_fa130dc1",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "I still wonder if we accurately represent C calling convention on all affected platforms here.. There\u0027s really no way to be sure without very thorough tests, and I think those are necessary if we\u0027re adding support.\n\nFor example, the x64/windows calling convention is described as\n\n\"By default, the x64 calling convention passes the first four arguments to a function in registers. The registers used for these arguments depend on the position and type of the argument. Remaining arguments get pushed on the stack in right-to-left order.\"\n\nhttps://docs.microsoft.com/en-us/cpp/build/x64-calling-convention?view\u003dvs-2019#parameter-passing\n\nThat differs from what is implemented here.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea167b8_23ba77cf",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "Just a suggestion, these kinds of things would be much simpler to write if the param register arrays had their own helper functions. Then you could write e.g.\n\n if (ParameterIsInRegister(i, type)) {\n   AddRegisterParameter(type, \u0026locations, \u0026num_fp_params, \u0026num_gp_params);\n } else {\n   ...\n }",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d8e07f_063f7f5b",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6459,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "Please consider tying these related ifdefs together with your own custom define, something like:\n\n #ifndef V8_TARGET_ARCH_IA32\n  #define V8_ENABLE_FP_PARAMS_IN_C_LINKAGE\n #endif\n\nThat makes it easier to find related spots in the future.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "455f4fdb_b0cc9eb6",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6466,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "Please check the precise incoming values here. Addition won\u0027t expose parameter position swaps for example.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59debfa8_a809f978",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6468,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "Please add a few more cases:\n\n- interleaved double/int args.\n- running out of gp regs (and allocating stack slots) before fp regs.\n- the same but running out of fp regs first.\n- maybe more?",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da01a4a5_203f1c9b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27891,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T06:28:33Z",
+      "side": 1,
+      "message": "Same here (use a custom define), and put this comment just above it. IMO our goal should be to support this case in the simulator as well, so let\u0027s at least file a bug and link a TODO to it here.",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
