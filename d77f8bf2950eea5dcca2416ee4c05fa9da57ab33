@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "db947afb_88f6947f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-13T15:08:23Z",
+      "side": 1,
+      "message": "Formally we have to wait for one major release until we can remove the default impl and start using it. This is because other embedders may already have their own JobHandle implementation.\n\nI checked Node and it is not implementing JobHandle: https://github.com/nodejs/node/search?q\u003dJobHandle\u0026unscoped_q\u003dJobHandle\n\nI guess it is safe to remove the default impl after fixing gin.",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "d77f8bf2950eea5dcca2416ee4c05fa9da57ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf778501_d6b67fce",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -16,6 +39,46 @@
       "revId": "d77f8bf2950eea5dcca2416ee4c05fa9da57ab33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e4551d3_a0b6d6e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-13T15:08:23Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "d77f8bf2950eea5dcca2416ee4c05fa9da57ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6191cd1_3bbf8eeb",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-13T15:08:23Z",
+      "side": 1,
+      "message": "Could you please add explanation about how |worker_count| could be used in the function and whether it accounts the main thread or excludes it?",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 40
+      },
+      "revId": "d77f8bf2950eea5dcca2416ee4c05fa9da57ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
