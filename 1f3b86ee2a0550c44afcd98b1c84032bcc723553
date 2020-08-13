@@ -16,6 +16,23 @@
       "revId": "1f3b86ee2a0550c44afcd98b1c84032bcc723553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d6a6c2c_aec340e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T05:24:38Z",
+      "side": 1,
+      "message": "\u003e It was really slow and timeout with debug build run this test\nmjsunit/math-exp-precision with --optimize-for-size because we resize\ncache in CSA. Default this to runtime would avoid the timeout.\n\nDo we understand why? CSA and runtime should behave exactly the same. It sounds like there was a bug somewhere.. \n\nIn any case the new version is fine for me as well. Deferring to people with an opinion on the number string cache.",
+      "revId": "1f3b86ee2a0550c44afcd98b1c84032bcc723553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
