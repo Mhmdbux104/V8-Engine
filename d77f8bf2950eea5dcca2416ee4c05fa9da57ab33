@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf778501_d6b67fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-08-13T14:45:04Z",
+      "side": 1,
+      "message": "whoops since Michael is OOO -\u003e ulan@ PTAL?",
+      "revId": "d77f8bf2950eea5dcca2416ee4c05fa9da57ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
