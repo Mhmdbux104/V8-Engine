@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f217cb61_2c01303c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-13T09:44:53Z",
+      "side": 1,
+      "message": "Renamed the method and changed the condition. PTALA.",
+      "revId": "3bae643080fba0d62f2bd8df7db7057d6a34701c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
