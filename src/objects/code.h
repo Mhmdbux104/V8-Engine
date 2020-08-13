@@ -26,7 +26,7 @@ class CodeDesc;
 
 namespace interpreter {
 class Register;
-}
+}  // namespace interpreter
 
 // Code describes objects with on-the-fly generated machine code.
 class Code : public HeapObject {
