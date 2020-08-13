@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4de08379_c86e11ff",
+        "filename": "tools/system-analyzer/events.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T07:05:45Z",
+      "side": 1,
+      "message": "use SelectTimeEvent.name",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "2d94799391734720c59a161ee0dedf738eaed015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8344f1e7_3c2f1d43",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T07:05:45Z",
+      "side": 1,
+      "message": "SelectTimeEvent.name",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "2d94799391734720c59a161ee0dedf738eaed015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2934ade7_3a21a4c7",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T07:05:45Z",
+      "side": 1,
+      "message": "no lines breaks here please",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "2d94799391734720c59a161ee0dedf738eaed015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc832e9_4e7b9017",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T07:05:45Z",
+      "side": 1,
+      "message": "make your code more readable here: use start, end instead of the very long chained selectors.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 37
+      },
+      "revId": "2d94799391734720c59a161ee0dedf738eaed015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e469fc66_a10de5d1",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T07:05:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, since you have the selection set in the timeline object.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 71
+      },
+      "revId": "2d94799391734720c59a161ee0dedf738eaed015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "925b1079_489e81c2",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T07:05:45Z",
+      "side": 1,
+      "message": "inconsistent name",
+      "range": {
+        "startLine": 79,
+        "startChar": 24,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "2d94799391734720c59a161ee0dedf738eaed015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8fd1ee1_0ca3791b",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T07:05:45Z",
+      "side": 1,
+      "message": "confusing name \u003d\u003e rect",
+      "range": {
+        "startLine": 127,
+        "startChar": 10,
+        "endLine": 127,
+        "endChar": 18
+      },
+      "revId": "2d94799391734720c59a161ee0dedf738eaed015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7c5341_587e9936",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-13T07:05:45Z",
+      "side": 1,
+      "message": "duplication!\n- you have twice the exact same lines, make a helper.\n- code becomes easier to reason about",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 57
+      },
+      "revId": "2d94799391734720c59a161ee0dedf738eaed015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
