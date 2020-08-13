@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "08a2e1b1_6405b756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-13T08:54:50Z",
+      "side": 1,
+      "message": "Nice! Removing merging code should also fix one or two races with concurrent allocation for me.",
+      "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4c492d2_b31e1f1c",
+        "filename": "src/handles/local-handles.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-13T08:54:50Z",
+      "side": 1,
+      "message": "In subsequent CLs we can try to remove all those overloads for LocalHeap and switch to LocalIsolate instead. Users should use LocalIsolate, LocalHeap would be used internally.",
+      "revId": "de33d09c98fe41b41a0336a8147af8e0eca0c1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49f78488_758b90eb",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 14
