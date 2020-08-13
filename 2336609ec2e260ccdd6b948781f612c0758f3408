@@ -133,6 +133,30 @@
       "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f238a6_2c57c721",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-13T05:30:08Z",
+      "side": 1,
+      "message": "\u003e \u003e We could additionally apply it to everything in (compressed ptr) RO space.\n\u003e \n\u003e Good point, thanks. I assume this means V8 doesn\u0027t ever use RO space to store the initial state of a modifiable object which must be moved to RW space upon first modification.\n\nRight, objects in ro space are immortal/immovable/immutable. BTW it\u0027s fine to do this only for LoadRoot here, just mentioning RO space as a potential future addition.",
+      "parentUuid": "ef21cde7_d87a9f1d",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 36
+      },
+      "revId": "2336609ec2e260ccdd6b948781f612c0758f3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
