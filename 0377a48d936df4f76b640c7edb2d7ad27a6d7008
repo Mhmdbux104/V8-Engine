@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c90237e5_0c713279",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-14T15:35:16Z",
+      "side": 1,
+      "message": "Could you please add more detail about when the deadlock happens and what is the fix?",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "0377a48d936df4f76b640c7edb2d7ad27a6d7008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78e8840d_c39a6a80",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -16,6 +39,92 @@
       "revId": "0377a48d936df4f76b640c7edb2d7ad27a6d7008",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecf61cbd_c32ad748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-14T15:35:16Z",
+      "side": 1,
+      "message": "Good catch! Quick questions since I forgot most of the details by now :) ",
+      "revId": "0377a48d936df4f76b640c7edb2d7ad27a6d7008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30137ba3_5543bea4",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-14T15:35:16Z",
+      "side": 1,
+      "message": "Wdyt about introducing a variant of MutexGuard that disallows heap allocation and provides wrappers for Lock, Unlock?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 31
+      },
+      "revId": "0377a48d936df4f76b640c7edb2d7ad27a6d7008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a654c0fc_c6108b07",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-14T15:35:16Z",
+      "side": 1,
+      "message": "Do we need to reset here as well?",
+      "range": {
+        "startLine": 485,
+        "startChar": 24,
+        "endLine": 485,
+        "endChar": 31
+      },
+      "revId": "0377a48d936df4f76b640c7edb2d7ad27a6d7008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf6d34c_cdaeaf53",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-14T15:35:16Z",
+      "side": 1,
+      "message": "Why do we need to reset no_gc here? Can another thread allocate on the isolate while we are waiting here?",
+      "range": {
+        "startLine": 488,
+        "startChar": 7,
+        "endLine": 488,
+        "endChar": 22
+      },
+      "revId": "0377a48d936df4f76b640c7edb2d7ad27a6d7008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
