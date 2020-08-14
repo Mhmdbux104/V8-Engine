@@ -39,6 +39,30 @@
       "revId": "cf342eb16d16c95cca65515b523930552a7e47e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b17523_17e1eed0",
+        "filename": "src/libplatform/default-job.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-08-14T14:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf66931_6d2f6b49",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "cf342eb16d16c95cca65515b523930552a7e47e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
