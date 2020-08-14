@@ -446,6 +446,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   using MarkingVisitor = MainMarkingVisitor<MarkingState>;
 
   class RootMarkingVisitor;
+  class ConservativeRootMarkingVisitor;
   class CustomRootBodyMarkingVisitor;
 
   enum IterationMode {

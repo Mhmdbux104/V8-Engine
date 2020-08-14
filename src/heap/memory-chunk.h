@@ -223,6 +223,8 @@ class MemoryChunk : public BasicMemoryChunk {
     return &possibly_empty_buckets_;
   }
 
+  ObjectStartBitmap* object_start_bitmap() { return &object_start_bitmap_; }
+
   // Release memory allocated by the chunk, except that which is needed by
   // read-only space chunks.
   void ReleaseAllocatedMemoryNeededForWritableChunk();
@@ -300,6 +302,8 @@ class MemoryChunk : public BasicMemoryChunk {
   CodeObjectRegistry* code_object_registry_;
 
   PossiblyEmptyBuckets possibly_empty_buckets_;
+
+  ObjectStartBitmap object_start_bitmap_;
 
  private:
   friend class ConcurrentMarkingState;

@@ -1073,7 +1073,10 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
                                             has_script, osr_offset, osr_frame));
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
 
-  // Prepare the job and launch cocncurrent compilation, or compile now.
+  // To fix issue with SealHandleScope.
+  HandleScope handle_scope(isolate);
+  handle(Smi(0), isolate);
+
   if (mode == ConcurrencyMode::kConcurrent) {
     if (GetOptimizedCodeLater(std::move(job), isolate, compilation_info,
                               code_kind, function)) {

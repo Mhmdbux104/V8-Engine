@@ -10,6 +10,7 @@
 #include "src/heap/cppgc/garbage-collector.h"
 
 namespace cppgc {
+namespace some_unneccessary_changes {}
 
 class Platform;
 

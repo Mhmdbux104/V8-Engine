@@ -10,6 +10,7 @@
 #include "src/codegen/external-reference-table.h"
 #include "src/execution/stack-guard.h"
 #include "src/execution/thread-local-top.h"
+#include "src/heap/base/stack.h"
 #include "src/roots/roots.h"
 #include "src/utils/utils.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"
@@ -28,7 +29,8 @@ class Isolate;
 // register.
 class IsolateData final {
  public:
-  explicit IsolateData(Isolate* isolate) : stack_guard_(isolate) {}
+  IsolateData(Isolate* isolate, ::heap::base::Stack stack)
+      : stack_guard_(isolate), stack_(stack) {}
 
   static constexpr intptr_t kIsolateRootBias = kRootRegisterBias;
 
@@ -113,6 +115,8 @@ class IsolateData final {
   Address* builtin_entry_table() { return builtin_entry_table_; }
   Address* builtins() { return builtins_; }
 
+  ::heap::base::Stack* stack() { return &stack_; }
+
  private:
   // Static layout definition.
   //
@@ -132,6 +136,7 @@ class IsolateData final {
   V(kBuiltinEntryTableOffset, Builtins::builtin_count* kSystemPointerSize)    \
   V(kBuiltinsTableOffset, Builtins::builtin_count* kSystemPointerSize)        \
   V(kStackIsIterableOffset, kUInt8Size)                                       \
+  V(kStackOffset, ::heap::base::Stack::kStackSize * 2)                        \
   /* This padding aligns IsolateData size by 8 bytes. */                      \
   V(kPaddingOffset,                                                           \
     8 + RoundUp<8>(static_cast<int>(kPaddingOffset)) - kPaddingOffset)        \
@@ -175,6 +180,8 @@ class IsolateData final {
   // Whether the SafeStackFrameIterator can successfully iterate the current
   // stack. Only valid values are 0 or 1.
   uint8_t stack_is_iterable_ = 1;
+
+  ::heap::base::Stack stack_;
 
   // Ensure the size is 8-byte aligned in order to make alignment of the field
   // following the IsolateData field predictable. This solves the issue with

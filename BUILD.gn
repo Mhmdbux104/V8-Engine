@@ -3682,6 +3682,7 @@ v8_source_set("v8_base_without_compiler") {
   public_deps = [
     ":generate_bytecode_builtins_list",
     ":run_torque",
+    ":v8_cppgc_shared",
     ":v8_maybe_icu",
   ]
 
@@ -4267,6 +4268,7 @@ v8_source_set("cppgc_base") {
     "src/heap/cppgc/allocation.cc",
     "src/heap/cppgc/default-platform.cc",
     "src/heap/cppgc/free-list.cc",
+    "src/heap/cppgc/suka.cc",
     "src/heap/cppgc/free-list.h",
     "src/heap/cppgc/garbage-collector.h",
     "src/heap/cppgc/gc-info-table.cc",

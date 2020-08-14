@@ -249,6 +249,36 @@ HEAP_TEST(DoNotEvacuatePinnedPages) {
   }
 }
 
+HEAP_TEST(ConservativeStackScanning) {
+  if (!FLAG_single_generation) return;
+
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope sc(CcTest::isolate());
+
+  Heap* heap = isolate->heap();
+  heap::SealCurrentObjects(heap);
+
+  auto* factory = isolate->factory();
+
+  Handle<Object> s = factory->NewStringFromStaticChars("fisk");
+  Handle<Object> n = factory->NewNumber(1.12344);
+
+  std::cerr << "s: " << s.location() << std::endl;
+  std::cerr << "n: " << n.location() << std::endl;
+
+  CHECK(!Heap::InYoungGeneration(*s) && !Heap::InYoungGeneration(*n));
+
+  // Check that handles are direct.
+  CHECK(s.address() & 0x1);
+  CHECK(n.address() & 0x1);
+
+  CcTest::CollectAllGarbage();
+
+  CHECK((*s).IsString());
+  CHECK((*n).IsHeapNumber());
+}
+
 // TODO(1600): compaction of map space is temporary removed from GC.
 #if 0
 static Handle<Map> CreateMap(Isolate* isolate) {

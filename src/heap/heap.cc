@@ -7,6 +7,7 @@
 #include <atomic>
 #include <cinttypes>
 #include <iomanip>
+#include <iostream>
 #include <memory>
 #include <unordered_map>
 #include <unordered_set>
@@ -31,6 +32,7 @@
 #include "src/handles/global-handles.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/barrier.h"
+#include "src/heap/base/stack.h"
 #include "src/heap/code-object-registry.h"
 #include "src/heap/code-stats.h"
 #include "src/heap/combined-heap.h"
@@ -1488,6 +1490,10 @@ Heap::DevToolsTraceEventScope::~DevToolsTraceEventScope() {
 bool Heap::CollectGarbage(AllocationSpace space,
                           GarbageCollectionReason gc_reason,
                           const v8::GCCallbackFlags gc_callback_flags) {
+  //if (FLAG_single_generation) {
+    //return false;
+  //}
+  SafepointScope scope(this);
   const char* collector_reason = nullptr;
   GarbageCollector collector = SelectGarbageCollector(space, &collector_reason);
   is_current_gc_forced_ = gc_callback_flags & v8::kGCCallbackFlagForced ||
@@ -4490,6 +4496,48 @@ class FixStaleLeftTrimmedHandlesVisitor : public RootVisitor {
   Heap* heap_;
 };
 
+class ConservativeStackVisitor: public ::heap::base::StackVisitor {
+  public:
+   ConservativeStackVisitor(Isolate* isolate, RootVisitor* delegate)
+       : isolate_(isolate), delegate_(delegate) {
+   }
+
+   void VisitPointer(const void* pointer) final {
+     MarkConservativelyIfPointer(pointer);
+    }
+
+  private:
+   void MarkConservativelyIfPointer(const void* pointer) {
+     //std::cerr << "pointer: " << pointer << std::endl;
+     //if (pointer >= isolate_->heap()->OldSpaceAllocationLimitAddress() ||
+         //pointer < isolate_->heap()->OldSpaceAllocationTopAddress()) {
+       //return;
+     //}
+
+     for (Page* page : *isolate_->heap()->old_space()) {
+       auto address = reinterpret_cast<Address>(pointer);
+       if (address < page->area_start() || address >= page->area_end())
+         continue;
+
+       std::cerr <<"FOUND POINTER" << std::endl;
+       auto base_ptr = page->object_start_bitmap()->FindBasePtr(address);
+
+       // TODO: Check object size.
+       // At this point, base_ptr *must* refer to the valid object. We need to
+       // access the map to check the object size.
+
+       page->SetFlag(BasicMemoryChunk::Flag::PINNED);
+       delegate_->VisitRootPointer(
+           Root::kHandleScope, nullptr,
+           FullObjectSlot(reinterpret_cast<Address>(&base_ptr)));
+       return;
+     }
+   }
+
+   Isolate* isolate_ = nullptr;
+   RootVisitor* delegate_ = nullptr;
+};
+
 void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
   v->VisitRootPointers(Root::kStrongRootList, nullptr,
                        roots_table().strong_roots_begin(),
@@ -4560,8 +4608,13 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
 
     // Iterate over local handles in handle scopes.
     FixStaleLeftTrimmedHandlesVisitor left_trim_visitor(this);
+#if 0
     isolate_->handle_scope_implementer()->Iterate(&left_trim_visitor);
     isolate_->handle_scope_implementer()->Iterate(v);
+#endif
+    // Iterate the native stack.
+    ConservativeStackVisitor stack_visitor(isolate_, v);
+    isolate_->isolate_data()->stack()->IteratePointers(&stack_visitor);
 
     if (FLAG_local_heaps) {
       safepoint_->Iterate(&left_trim_visitor);
