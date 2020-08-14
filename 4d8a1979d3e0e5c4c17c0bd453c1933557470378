@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe71e1ec_654d5e93",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-14T16:52:40Z",
+      "side": 1,
+      "message": "Yea we should, it seems to be set to Simd128 somewhere else, otherwise we will get the wrong codegen.",
+      "parentUuid": "fb9070e9_1562d5fa",
+      "range": {
+        "startLine": 1921,
+        "startChar": 59,
+        "endLine": 1921,
+        "endChar": 66
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07230cbf_712e9584",
         "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d79374a_0812bc9d",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-14T16:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07230cbf_712e9584",
+      "range": {
+        "startLine": 1282,
+        "startChar": 59,
+        "endLine": 1282,
+        "endChar": 66
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4baaf125_a8711b13",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-14T16:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20dd39b8_ac642676",
+      "range": {
+        "startLine": 1698,
+        "startChar": 59,
+        "endLine": 1698,
+        "endChar": 66
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "708cbc0b_530a841f",
         "filename": "test/mjsunit/wasm/multi-value.js",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9782b46_20f69c84",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-14T16:52:40Z",
+      "side": 1,
+      "message": "Yea good point, will do that, thanks!",
+      "parentUuid": "708cbc0b_530a841f",
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "36abf9cf_e32af1a8",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-14T16:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8618a816_566a05a7",
+      "range": {
+        "startLine": 566,
+        "startChar": 2,
+        "endLine": 567,
+        "endChar": 39
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4818964b_b43fd7b0",
         "filename": "test/mjsunit/wasm/multi-value.js",
         "patchSetId": 2
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "c7390258_de03e29e",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-14T16:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4818964b_b43fd7b0",
+      "range": {
+        "startLine": 573,
+        "startChar": 10,
+        "endLine": 573,
+        "endChar": 21
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f175b0e_ce8b837b",
         "filename": "test/mjsunit/wasm/multi-value.js",
         "patchSetId": 2
@@ -154,6 +292,30 @@
       "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e91157db_68866746",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-14T16:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f175b0e_ce8b837b",
+      "range": {
+        "startLine": 587,
+        "startChar": 25,
+        "endLine": 587,
+        "endChar": 26
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
