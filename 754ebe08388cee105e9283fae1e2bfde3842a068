@@ -16,6 +16,24 @@
       "revId": "754ebe08388cee105e9283fae1e2bfde3842a068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb875785_5edb0720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-08-14T17:31:09Z",
+      "side": 1,
+      "message": "This is the command line from the bot:\n\nout/Debug/d8 --test test/mjsunit/mjsunit.js test/mjsunit/math-exp-precision.js --random-seed\u003d-687538143 --optimize-for-size --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner",
+      "parentUuid": "a0dff809_a0ef5b6d",
+      "revId": "754ebe08388cee105e9283fae1e2bfde3842a068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
