@@ -16,6 +16,161 @@
       "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e5dc75a_4c1f741c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-14T11:26:12Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da510cde_3064fc0a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-14T11:26:12Z",
+      "side": 1,
+      "message": "This load should be moved after the branch in 3014, e.g. to the comment in 3018 that describes it :-)\n\nIn 3085 you can use some dummy value in the meantime, e.g. `RefNull()`.",
+      "range": {
+        "startLine": 3003,
+        "startChar": 2,
+        "endLine": 3004,
+        "endChar": 46
+      },
+      "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f313d831_f59f118e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3018,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-14T11:26:12Z",
+      "side": 1,
+      "message": "nit: instance",
+      "range": {
+        "startLine": 3018,
+        "startChar": 12,
+        "endLine": 3018,
+        "endChar": 19
+      },
+      "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e58b5b5_bb299317",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-14T11:26:12Z",
+      "side": 1,
+      "message": "This is missing a BuildSmiToInt32. (Tests won\u0027t show the difference when the value is 0, because for 0 the Smi encoding is the same as the int32 encoding.)",
+      "range": {
+        "startLine": 3034,
+        "startChar": 38,
+        "endLine": 3034,
+        "endChar": 52
+      },
+      "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebaf8ccd_7552aec9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-14T11:26:12Z",
+      "side": 1,
+      "message": "These strings are internal debugging data (they show up in profiling tools), so they should be descriptive to V8 developers. How about \"Wasm exported function\", and \"JS function imported to Wasm\" below (line 1930)?",
+      "range": {
+        "startLine": 1861,
+        "startChar": 34,
+        "endLine": 1861,
+        "endChar": 52
+      },
+      "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50ac0b80_f275d120",
+        "filename": "test/mjsunit/wasm/call-ref.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-14T11:26:12Z",
+      "side": 1,
+      "message": "nit: 80col (You can have more than one line starting with `// Flags:`. Or you can drop `--expose-wasm`; putting that into tests dates back to when Wasm support wasn\u0027t enabled by default yet.)",
+      "range": {
+        "startLine": 5,
+        "startChar": 80,
+        "endLine": 5,
+        "endChar": 82
+      },
+      "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97779460_1b1068a4",
+        "filename": "test/mjsunit/wasm/call-ref.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-14T11:26:12Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this is useful.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
