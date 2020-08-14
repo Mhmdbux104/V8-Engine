@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8da4f55_a0393dea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-08-14T18:14:15Z",
+      "side": 1,
+      "message": "Thanks Zhi.",
+      "revId": "9844c9c520aa1641322af1e13a247f0fd27ad2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05b0cfbd_e1d4a4a6",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-08-14T18:14:15Z",
+      "side": 1,
+      "message": "nit: ++i to match the convention in this file (well, most for-loops anyways).",
+      "range": {
+        "startLine": 411,
+        "startChar": 33,
+        "endLine": 411,
+        "endChar": 36
+      },
+      "revId": "9844c9c520aa1641322af1e13a247f0fd27ad2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
