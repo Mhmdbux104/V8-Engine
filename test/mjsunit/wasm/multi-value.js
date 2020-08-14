@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --experimental-wasm-mv
+// Flags: --experimental-wasm-mv --experimental-wasm-simd
 
 load("test/mjsunit/wasm/wasm-module-builder.js");
 
@@ -559,4 +559,67 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   assertThrows(() => instance.exports.main(1, 2), TypeError, /not iterable/);
   instance = new WebAssembly.Instance(module, { 'imports' : { 'f' : generator_throw } });
   assertThrows(() => instance.exports.main(1, 2), Error, "def");
+})();
+
+(function MultiReturnS128Test() {
+  print("MultiReturnS128Test");
+  // Most backends only support 2 fp return registers, so the third v128 here
+  // will written to caller stack slot.
+  let builder = new WasmModuleBuilder();
+  let sig_v_sss = builder.addType(makeSig([], [kWasmS128, kWasmS128, kWasmS128]));
+  let sig_iiiiii_v = builder.addType(
+    makeSig([], [kWasmI32, kWasmI32, kWasmI32, kWasmI32, kWasmI32, kWasmI32] ));
+
+  builder.addFunction("callee", sig_v_sss)
+    .addBody([
+      kExprI32Const, 0,
+      kSimdPrefix, kExprI32x4Splat,
+      kExprI32Const, 1,
+      kSimdPrefix, kExprI32x4Splat,
+      kExprI32Const, 2,
+      kSimdPrefix, kExprI32x4Splat,
+      kExprReturn]);
+  // For each v128 on the stack, we return the first and last lane. This help
+  // catch bugs with reading/writing the wrong stack slots.
+  builder.addFunction("main", sig_iiiiii_v)
+    .addLocals({"i32_count": 6, "s128_count": 1})
+    .addBody([
+      kExprCallFunction, 0,
+      // For each v128 on the stack, extract first and last 32-bit lane, store
+      // them into locals. This helps to catch bugs with reading/writing the
+      // wrong stack slots.
+      kExprLocalTee, 6,
+      kSimdPrefix, kExprI32x4ExtractLane, 0,
+      kExprLocalSet, 0,
+      kExprLocalGet, 6,
+      kSimdPrefix, kExprI32x4ExtractLane, 3,
+      kExprLocalSet, 1,
+
+      kExprLocalTee, 6,
+      kSimdPrefix, kExprI32x4ExtractLane, 0,
+      kExprLocalSet, 2,
+      kExprLocalGet, 6,
+      kSimdPrefix, kExprI32x4ExtractLane, 3,
+      kExprLocalSet, 3,
+
+      kExprLocalTee, 6,
+      kSimdPrefix, kExprI32x4ExtractLane, 0,
+      kExprLocalSet, 4,
+      kExprLocalGet, 6,
+      kSimdPrefix, kExprI32x4ExtractLane, 3,
+      kExprLocalSet, 5,
+
+      // Return all the stored locals.
+      kExprLocalGet, 0,
+      kExprLocalGet, 1,
+      kExprLocalGet, 2,
+      kExprLocalGet, 3,
+      kExprLocalGet, 4,
+      kExprLocalGet, 5,
+    ])
+    .exportAs("main");
+
+  let module = new WebAssembly.Module(builder.toBuffer());
+  let instance = new WebAssembly.Instance(module);
+  assertEquals(instance.exports.main(), [2, 2, 1, 1, 0, 0]);
 })();
