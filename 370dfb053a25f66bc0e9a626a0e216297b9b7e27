@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cf9248e_84b7e1f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-14T11:22:17Z",
+      "side": 1,
+      "message": "Applied the patch and ported changes manually that couldn\u0027t be applied automatically.",
+      "revId": "370dfb053a25f66bc0e9a626a0e216297b9b7e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0803abb5_abca81cb",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-14T11:22:17Z",
+      "side": 1,
+      "message": "This line is the only one that wasn\u0027t obvious from the patch, because the code has changed enormously since the patch was written.",
+      "revId": "370dfb053a25f66bc0e9a626a0e216297b9b7e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
