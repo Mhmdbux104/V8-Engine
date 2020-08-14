@@ -45,6 +45,10 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
       return this.$('#timelineLegendContent');
     }
 
+    get timelineLegend() {
+      return this.$('#timelineLegend');
+    }
+
     set data(value) {
       this.#timeline = value;
       this.updateChunks();
@@ -95,24 +99,44 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
     }
 
     renderStatsWindow(unique) {
-      let timelineLegendContent = this.timelineLegendContent;
-      this.removeAllChildren(timelineLegendContent);
-      let fragment = document.createDocumentFragment();
+      let timelineLegend = this.timelineLegend;
+      this.removeAllChildren(timelineLegend);
+      let tableNode = this.table("timelineLegend");
+      tableNode.innerHTML =
+        "<thead><tr><td>Color</td><td>Type</td><td>Count</td>" +
+        "<td>Percent</td></tr></thead>";
+      let row = this.tr();
+      row.appendChild(this.td(""));
+      let td = this.td("All");
+      td.entries = this.data.all;
+      td.addEventListener('dblclick', e => this.handleEntryTypeDblClick(e));
+      row.appendChild(td);
+      row.appendChild(this.td(this.data.all.length));
+      row.appendChild(this.td("100%"));
+      tableNode.appendChild(row);
       let colorIterator = 0;
       unique.forEach((entries, type) => {
-        let dt = document.createElement("dt");
-        dt.innerHTML = entries.length;
-        dt.style.backgroundColor = transitionTypeToColor(type);
-        dt.style.color = CSSColor.surfaceColor;
-        fragment.appendChild(dt);
-        let dd = document.createElement("dd");
-        dd.innerHTML = type;
-        dd.entries = entries;
-        dd.addEventListener('dblclick', e => this.handleEntryTypeDblClick(e));
-        fragment.appendChild(dd);
+        let row = this.tr();
+        let color = transitionTypeToColor(type);
+        if (color !== null) {
+          let div = this.div(["colorbox"]);
+          div.style.backgroundColor = transitionTypeToColor(type);
+          row.appendChild(this.td(div));
+        } else {
+          row.appendChild(this.td(""));
+        }
+        let td = this.td(type);
+        td.entries = entries;
+        td.addEventListener('dblclick', e => this.handleEntryTypeDblClick(e));
+        row.appendChild(td);
+        row.appendChild(this.td(entries.length));
+        let percent = Math.round(
+          (entries.length / this.data.all.length) * 1000) / 10;
+        row.appendChild(this.td(percent.toFixed(1) + "%"));
+        tableNode.appendChild(row);
         colorIterator += 1;
       });
-      timelineLegendContent.appendChild(fragment);
+      timelineLegend.appendChild(tableNode);
     }
 
     handleEntryTypeDblClick(e) {
