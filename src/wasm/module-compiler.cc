@@ -2301,6 +2301,7 @@ bool AsyncStreamingProcessor::ProcessModuleHeader(Vector<const uint8_t> bytes,
       job_->context_id(), job_->isolate()->wasm_engine()->allocator());
   decoder_.DecodeModuleHeader(bytes, offset);
   if (!decoder_.ok()) {
+    decoder_.SetModuleWireBytes(bytes.begin(), bytes.end());
     FinishAsyncCompileJobWithError(decoder_.FinishDecoding(false).error());
     return false;
   }
@@ -2328,6 +2329,7 @@ bool AsyncStreamingProcessor::ProcessSection(SectionCode section_code,
     size_t bytes_consumed = ModuleDecoder::IdentifyUnknownSection(
         &decoder_, bytes, offset, &section_code);
     if (!decoder_.ok()) {
+      decoder_.SetModuleWireBytes(bytes.begin(), bytes.end());
       FinishAsyncCompileJobWithError(decoder_.FinishDecoding(false).error());
       return false;
     }
@@ -2342,6 +2344,7 @@ bool AsyncStreamingProcessor::ProcessSection(SectionCode section_code,
   constexpr bool verify_functions = false;
   decoder_.DecodeSection(section_code, bytes, offset, verify_functions);
   if (!decoder_.ok()) {
+    decoder_.SetModuleWireBytes(bytes.begin(), bytes.end());
     FinishAsyncCompileJobWithError(decoder_.FinishDecoding(false).error());
     return false;
   }
@@ -2475,8 +2478,10 @@ void AsyncStreamingProcessor::OnFinishedChunk() {
 
 // Finish the processing of the stream.
 void AsyncStreamingProcessor::OnFinishedStream(OwnedVector<uint8_t> bytes) {
+  fprintf(stderr, "%zu\n", bytes.size());
   TRACE_STREAMING("Finish stream...\n");
   DCHECK_EQ(NativeModuleCache::PrefixHash(bytes.as_vector()), prefix_hash_);
+  decoder_.SetModuleWireBytes(bytes.begin(), bytes.end());
   ModuleResult result = decoder_.FinishDecoding(false);
   if (result.failed()) {
     FinishAsyncCompileJobWithError(result.error());
