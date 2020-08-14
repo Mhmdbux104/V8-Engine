@@ -33,6 +33,24 @@
       "revId": "8dfca6d000ec8eda6919fc1cbcae8af9d366b9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a64e7be_394f750a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-08-14T16:40:42Z",
+      "side": 1,
+      "message": "Yes, it seems to be the case 😊",
+      "parentUuid": "a562fd4b_dab479ea",
+      "revId": "8dfca6d000ec8eda6919fc1cbcae8af9d366b9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
