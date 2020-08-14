@@ -131,6 +131,10 @@ void FutexWaitListNode::NotifyWake() {
   // locked it yet. In that case, we set the interrupted_
   // flag to true, which will be tested after the mutex locked by a future wait.
   base::MutexGuard lock_guard(g_mutex.Pointer());
+  // Make sure we don't allocate memory while holding the mutex, since it can
+  // lead to deadlocks.
+  DisallowHeapAllocation no_gc;
+
   // if not waiting, this will not have any effect.
   cond_.NotifyOne();
   interrupted_ = true;
@@ -380,6 +384,11 @@ Object FutexEmulation::WaitSync(Isolate* isolate,
 
   do {  // Not really a loop, just makes it easier to break out early.
     base::MutexGuard lock_guard(g_mutex.Pointer());
+
+    // Make sure we don't allocate memory while holding the mutex, since it can
+    // lead to deadlocks.
+    std::unique_ptr<DisallowHeapAllocation> no_gc(new DisallowHeapAllocation());
+
     std::shared_ptr<BackingStore> backing_store =
         array_buffer->GetBackingStore();
     DCHECK(backing_store);
@@ -419,6 +428,7 @@ Object FutexEmulation::WaitSync(Isolate* isolate,
       // Unlock the mutex here to prevent deadlock from lock ordering between
       // mutex and mutexes locked by HandleInterrupts.
       g_mutex.Pointer()->Unlock();
+      no_gc.reset();
 
       // Because the mutex is unlocked, we have to be careful about not dropping
       // an interrupt. The notification can happen in three different places:
@@ -443,6 +453,7 @@ Object FutexEmulation::WaitSync(Isolate* isolate,
       }
 
       g_mutex.Pointer()->Lock();
+      no_gc.reset(new DisallowHeapAllocation());
 
       if (node->interrupted_) {
         // An interrupt occurred while the mutex was unlocked. Don't wait yet.
@@ -474,7 +485,9 @@ Object FutexEmulation::WaitSync(Isolate* isolate,
             node->cond_.WaitFor(g_mutex.Pointer(), time_until_timeout);
         USE(wait_for_result);
       } else {
+        no_gc.reset();
         node->cond_.Wait(g_mutex.Pointer());
+        no_gc.reset(new DisallowHeapAllocation());
       }
 
       // Spurious wakeup, interrupt or timeout.
@@ -585,6 +598,11 @@ Object FutexEmulation::WaitAsync(Isolate* isolate,
 
   {
     base::MutexGuard lock_guard(g_mutex.Pointer());
+
+    // Make sure we don't allocate memory while holding the mutex, since it can
+    // lead to deadlocks.
+    DisallowHeapAllocation no_gc;
+
     g_wait_list.Pointer()->AddNode(node);
   }
   if (use_timeout) {
@@ -618,6 +636,10 @@ Object FutexEmulation::Wake(Handle<JSArrayBuffer> array_buffer, size_t addr,
   auto wait_location = FutexWaitList::ToWaitLocation(backing_store.get(), addr);
 
   base::MutexGuard lock_guard(g_mutex.Pointer());
+  // Make sure we don't allocate memory while holding the mutex, since it can
+  // lead to deadlocks.
+  DisallowHeapAllocation no_gc;
+
   auto& location_lists = g_wait_list.Pointer()->location_lists_;
   auto it = location_lists.find(wait_location);
   if (it == location_lists.end()) {
@@ -776,9 +798,14 @@ void FutexEmulation::ResolveAsyncWaiterPromises(Isolate* isolate) {
   // This function must run in the main thread of isolate.
   DCHECK(FLAG_harmony_atomics_waitasync);
 
-  base::MutexGuard lock_guard(g_mutex.Pointer());
   FutexWaitListNode* node;
   {
+    base::MutexGuard lock_guard(g_mutex.Pointer());
+
+    // Make sure we don't allocate memory while holding the mutex, since it can
+    // lead to deadlocks.
+    DisallowHeapAllocation no_gc;
+
     auto& isolate_map = g_wait_list.Pointer()->isolate_promises_to_resolve_;
     auto it = isolate_map.find(isolate);
     DCHECK_NE(isolate_map.end(), it);
@@ -787,6 +814,8 @@ void FutexEmulation::ResolveAsyncWaiterPromises(Isolate* isolate) {
     isolate_map.erase(it);
   }
 
+  // The list of nodes starting from "node" are no longer on any list, so it's
+  // ok to iterate them without holding the mutex.
   HandleScope handle_scope(isolate);
   while (node) {
     DCHECK_EQ(isolate, node->isolate_for_async_waiters_);
@@ -806,15 +835,24 @@ void FutexEmulation::HandleAsyncWaiterTimeout(FutexWaitListNode* node) {
   DCHECK(FLAG_harmony_atomics_waitasync);
   DCHECK(node->IsAsync());
 
-  base::MutexGuard lock_guard(g_mutex.Pointer());
+  {
+    base::MutexGuard lock_guard(g_mutex.Pointer());
+    // Make sure we don't allocate memory while holding the mutex, since it can
+    // lead to dead locks.
+    DisallowHeapAllocation no_gc;
 
-  node->timeout_task_id_ = CancelableTaskManager::kInvalidTaskId;
-  if (!node->waiting_) {
-    // If the Node is not waiting, it's already scheduled to have its Promise
-    // resolved. Ignore the timeout.
-    return;
+    node->timeout_task_id_ = CancelableTaskManager::kInvalidTaskId;
+    if (!node->waiting_) {
+      // If the Node is not waiting, it's already scheduled to have its Promise
+      // resolved. Ignore the timeout.
+      return;
+    }
+    g_wait_list.Pointer()->RemoveNode(node);
   }
-  g_wait_list.Pointer()->RemoveNode(node);
+
+  // "node" has been taken out of the lists, so it's ok to access it without
+  // holding the mutex.
+
   HandleScope handle_scope(node->isolate_for_async_waiters_);
   ResolveAsyncWaiterPromise(node);
   CleanupAsyncWaiterPromise(node);
@@ -868,6 +906,11 @@ Object FutexEmulation::NumWaitersForTesting(Handle<JSArrayBuffer> array_buffer,
   std::shared_ptr<BackingStore> backing_store = array_buffer->GetBackingStore();
 
   base::MutexGuard lock_guard(g_mutex.Pointer());
+
+  // Make sure we don't allocate memory while holding the mutex, since it can
+  // lead to dead locks.
+  DisallowHeapAllocation no_gc;
+
   auto wait_location = FutexWaitList::ToWaitLocation(backing_store.get(), addr);
   auto& location_lists = g_wait_list.Pointer()->location_lists_;
   auto it = location_lists.find(wait_location);
@@ -892,6 +935,10 @@ Object FutexEmulation::NumWaitersForTesting(Handle<JSArrayBuffer> array_buffer,
 Object FutexEmulation::NumAsyncWaitersForTesting(Isolate* isolate) {
   base::MutexGuard lock_guard(g_mutex.Pointer());
 
+  // Make sure we don't allocate memory while holding the mutex, since it can
+  // lead to dead locks.
+  DisallowHeapAllocation no_gc;
+
   int waiters = 0;
   for (const auto& it : g_wait_list.Pointer()->location_lists_) {
     FutexWaitListNode* node = it.second.head;
@@ -912,6 +959,10 @@ Object FutexEmulation::NumUnresolvedAsyncPromisesForTesting(
   std::shared_ptr<BackingStore> backing_store = array_buffer->GetBackingStore();
 
   base::MutexGuard lock_guard(g_mutex.Pointer());
+
+  // Make sure we don't allocate memory while holding the mutex, since it can
+  // lead to deadlocks.
+  DisallowHeapAllocation no_gc;
 
   int waiters = 0;
 
