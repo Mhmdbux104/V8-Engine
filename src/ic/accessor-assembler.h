@@ -32,6 +32,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadGlobalIC_NoFeedback();
   void GenerateLoadICTrampoline();
   void GenerateLoadICTrampoline_Megamorphic();
+  void GenerateLoadSuperIC();
   void GenerateKeyedLoadIC();
   void GenerateKeyedLoadIC_Megamorphic();
   void GenerateKeyedLoadIC_PolymorphicName();
@@ -103,6 +104,21 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
     TNode<TaggedIndex> slot_;
     TNode<HeapObject> vector_;
     base::Optional<TNode<Object>> holder_;
+  };
+
+  struct LoadWithReceiverICParameters : public LoadICParameters {
+    LoadWithReceiverICParameters(TNode<Context> context,
+                     base::Optional<TNode<Object>> receiver, TNode<Object> object, TNode<Object> name,
+                     TNode<TaggedIndex> slot, TNode<HeapObject> vector,
+                     base::Optional<TNode<Object>> holder = base::nullopt)
+                     : LoadICParameters(context, receiver, name, slot, vector, holder),
+                     object_(object) {}
+
+    TNode<Object> object() const { return object_; }
+
+private:
+    // receiver_ from superclass is the value that should be passed to the accessors; object_ is the object where the search for the property should start from.
+    TNode<Object> object_;
   };
 
   struct LazyLoadICParameters {
@@ -217,6 +233,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                          TNode<HeapObject> feedback,
                          TVariable<MaybeObject>* var_handler, Label* if_handler,
                          Label* miss, ExitPoint* exit_point);
+
+  void LoadSuperIC(const LoadWithReceiverICParameters* p);
 
   TNode<Object> LoadDescriptorValue(TNode<Map> map,
                                     TNode<IntPtrT> descriptor_entry);

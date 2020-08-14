@@ -561,11 +561,15 @@ IGNITION_HANDLER(LdaNamedPropertyFromSuper, InterpreterAssembler) {
   TNode<Object> receiver = LoadRegisterAtOperandIndex(0);
   TNode<Object> home_object = GetAccumulator();
   TNode<Object> name = LoadConstantPoolEntryAtOperandIndex(1);
+  TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(2);
+  TNode<HeapObject> feedback_vector = LoadFeedbackVector();
   TNode<Context> context = GetContext();
 
-  TNode<Object> result = CallRuntime(Runtime::kLoadFromSuper, context, receiver,
-                                     home_object, name);
-  SetAccumulator(result);
+  TVARIABLE(Object, var_result);
+  USE(home_object);
+  var_result = CallBuiltin(Builtins::kLoadSuperIC, context, receiver, home_object, name, slot,
+                           feedback_vector);
+  SetAccumulator(var_result.value());
   Dispatch();
 }
 
