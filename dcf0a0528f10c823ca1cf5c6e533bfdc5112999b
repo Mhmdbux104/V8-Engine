@@ -16,6 +16,167 @@
       "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f1ffbdd_daa00251",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-14T11:57:03Z",
+      "side": 1,
+      "message": "Not used anymore",
+      "range": {
+        "startLine": 45,
+        "startChar": 22,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f4925e8_6b264349",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-14T11:57:03Z",
+      "side": 1,
+      "message": "\u003d\u003e #legend",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a87bfe_131f8f7c",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-14T11:57:03Z",
+      "side": 1,
+      "message": "I like this name 👍, let\u0027s reflect this in the method names as well \n\nrenderStatsWindow \u003d\u003e renderLegend",
+      "range": {
+        "startLine": 104,
+        "startChar": 34,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6028b65a_4ed38f3d",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-14T11:57:03Z",
+      "side": 1,
+      "message": "This is technically not a correct name, since we use the same for the IC events, right?",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 41
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4acced0_e0feb2c9",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-14T11:57:03Z",
+      "side": 1,
+      "message": "you\u0027ve got the color already above.",
+      "range": {
+        "startLine": 123,
+        "startChar": 37,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff4df4e6_bc7b7f99",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-14T11:57:03Z",
+      "side": 1,
+      "message": "I think we only need an event listener on per tr element no?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 78
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e59b708_c24a102d",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-14T11:57:03Z",
+      "side": 1,
+      "message": "no need for the additional division here since you to toFixed below",
+      "range": {
+        "startLine": 134,
+        "startChar": 52,
+        "endLine": 134,
+        "endChar": 62
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
