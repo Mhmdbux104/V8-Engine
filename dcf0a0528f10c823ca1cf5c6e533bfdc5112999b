@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "528e8572_9b9cf115",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-14T13:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f1ffbdd_daa00251",
+      "range": {
+        "startLine": 45,
+        "startChar": 22,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f4925e8_6b264349",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 2
@@ -62,6 +86,30 @@
       "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080e910d_3211f244",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-14T13:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f4925e8_6b264349",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "ea9780a5_fbc63acb",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-14T13:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53a87bfe_131f8f7c",
+      "range": {
+        "startLine": 104,
+        "startChar": 34,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6028b65a_4ed38f3d",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 2
@@ -108,6 +180,30 @@
       "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2752891b_da04e4e8",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-14T13:31:50Z",
+      "side": 1,
+      "message": "Done! Changed to typeToColor 😄",
+      "parentUuid": "6028b65a_4ed38f3d",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 41
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "3cc1facb_ed830687",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-14T13:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4acced0_e0feb2c9",
+      "range": {
+        "startLine": 123,
+        "startChar": 37,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff4df4e6_bc7b7f99",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 2
@@ -145,6 +265,30 @@
       "writtenOn": "2020-08-14T11:57:03Z",
       "side": 1,
       "message": "I think we only need an event listener on per tr element no?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 78
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d115d155_5798b9cb",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-14T13:31:50Z",
+      "side": 1,
+      "message": "adding listener only on the node containing type looked better to me to interact.",
+      "parentUuid": "ff4df4e6_bc7b7f99",
       "range": {
         "startLine": 130,
         "startChar": 0,
@@ -177,6 +321,30 @@
       "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53546d1b_0beaa60b",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-14T13:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e59b708_c24a102d",
+      "range": {
+        "startLine": 134,
+        "startChar": 52,
+        "endLine": 134,
+        "endChar": 62
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
