@@ -75,14 +75,33 @@ found in the LICENSE file. -->
     padding: 20px;
     width: 200px;
   }
+
+  #timeline .rightHandler,
+  #timeline .leftHandler {
+    background-color: rgba(200, 200, 200, 0.5);
+    height: 100%;
+    position: absolute;
+    z-index: 2;
+  }
+
+  #timeline .leftHandler {
+    left: 40%;
+    width: 5px;
+  }
+
+  #timeline .rightHandler {
+    right: 40%;
+    width: 5px;
+  }
 </style>
 <div class="timeline">
   <div id="timelineLegend">
     <p>Category</p>
-    <dl id="timelineLegendContent" style="float:right; padding:20px">
-    </dl>
+    <dl id="timelineLegendContent"></dl>
   </div>
   <div id="timeline">
+    <div class="leftHandler"></div>
+    <div class="rightHandler"></div>
     <div id="timelineLabel">Frequency</div>
     <div id="timelineChunks"></div>
     <canvas id="timelineCanvas"></canvas>
