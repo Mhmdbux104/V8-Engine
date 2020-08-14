@@ -16,6 +16,23 @@
       "revId": "8dfca6d000ec8eda6919fc1cbcae8af9d366b9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a562fd4b_dab479ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-14T12:13:36Z",
+      "side": 1,
+      "message": "Interesting, sounds like this means that on --optimize-for-size we never hit this fast path?",
+      "revId": "8dfca6d000ec8eda6919fc1cbcae8af9d366b9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
