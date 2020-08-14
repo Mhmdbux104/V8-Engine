@@ -177,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "44ce3097_baefe4ca",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-14T14:44:41Z",
+      "side": 1,
+      "message": "Then use gasm_-\u003eSmiLessThan :-)",
+      "parentUuid": "0b48dba0_70296f1e",
+      "range": {
+        "startLine": 3034,
+        "startChar": 38,
+        "endLine": 3034,
+        "endChar": 52
+      },
+      "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebaf8ccd_7552aec9",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 3
@@ -221,6 +245,30 @@
       "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b501a295_2ae6fb40",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-14T14:44:41Z",
+      "side": 1,
+      "message": "Sgtm. I suppose the typed_funcref proposal alone doesn\u0027t make it observable whether functions share the same map or not.",
+      "parentUuid": "5217dcf1_76d9bc04",
+      "range": {
+        "startLine": 1861,
+        "startChar": 34,
+        "endLine": 1861,
+        "endChar": 52
+      },
+      "revId": "e5ad03f107b3b7d0770bfd73693ebe0fe2f9630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
