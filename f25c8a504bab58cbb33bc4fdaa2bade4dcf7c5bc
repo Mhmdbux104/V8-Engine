@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "64589008_2ca5632c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-14T13:13:52Z",
+      "side": 1,
+      "message": "I think this currently only works by keeping track of all promises that you create and collect stack traces for them. (this is what devtools does bascially with async stack traces)",
+      "parentUuid": "8dac55d8_c609e33a",
+      "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "634dc1d0_264cb2c9",
         "filename": "src/objects/source-text-module.cc",
         "patchSetId": 6
