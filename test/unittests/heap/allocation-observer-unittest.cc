@@ -107,5 +107,40 @@ TEST(AllocationObserverTest, Step) {
            20 /* aligned_object_size */ + 100 /* smallest step size*/);
 }
 
+namespace {
+class RemoveObserver : public AllocationObserver {
+ public:
+  explicit RemoveObserver(size_t step_size, AllocationCounter* counter,
+                          AllocationObserver* observer)
+      : AllocationObserver(step_size), counter_(counter), observer_(observer) {}
+
+  void Step(int bytes_allocated, Address soon_object, size_t size) override {
+    counter_->RemoveAllocationObserver(observer_);
+  }
+
+ private:
+  AllocationCounter* counter_;
+  AllocationObserver* observer_;
+};
+}  // namespace
+
+TEST(AllocationObserverTest, Remove) {
+  AllocationCounter counter;
+  const Address kSomeObjectAddress = 8;
+
+  UnusedObserver observer75(75);
+  RemoveObserver observer50(50, &counter, &observer75);
+
+  counter.AddAllocationObserver(&observer50);
+  counter.AddAllocationObserver(&observer75);
+
+  CHECK_EQ(counter.NextBytes(), 50);
+  counter.AdvanceAllocationObservers(40);
+  counter.InvokeAllocationObservers(kSomeObjectAddress, 10, 10);
+
+  CHECK_EQ(counter.NextBytes(),
+           10 /* aligned_object_size */ + 50 /* smallest step size */);
+}
+
 }  // namespace internal
 }  // namespace v8
