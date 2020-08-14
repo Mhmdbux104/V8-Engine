@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb9070e9_1562d5fa",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T06:14:28Z",
+      "side": 1,
+      "message": "Why don\u0027t you have to handle the Simd128 case here as well?",
+      "range": {
+        "startLine": 1921,
+        "startChar": 59,
+        "endLine": 1921,
+        "endChar": 66
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07230cbf_712e9584",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T06:14:28Z",
+      "side": 1,
+      "message": "This should be Simd128, should it not?",
+      "range": {
+        "startLine": 1282,
+        "startChar": 59,
+        "endLine": 1282,
+        "endChar": 66
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20dd39b8_ac642676",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T06:14:28Z",
+      "side": 1,
+      "message": "This should be Simd128(), should it not?",
+      "range": {
+        "startLine": 1698,
+        "startChar": 59,
+        "endLine": 1698,
+        "endChar": 66
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708cbc0b_530a841f",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T06:14:28Z",
+      "side": 1,
+      "message": "Nit: Could you add a multi-value-simd.js test instead of adding tests here? There isn\u0027t really a value in having everything in one file, and this new test would even be easier to find in multi-value-simd.js than here.",
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8618a816_566a05a7",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T06:14:28Z",
+      "side": 1,
+      "message": "Could you add maybe two more returns, to make sure that the stack returns are also in the right order?",
+      "range": {
+        "startLine": 566,
+        "startChar": 2,
+        "endLine": 567,
+        "endChar": 39
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4818964b_b43fd7b0",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T06:14:28Z",
+      "side": 1,
+      "message": "addFunction returns the index of this function. You can use this index below with the kExprCallFunction instruction.",
+      "range": {
+        "startLine": 573,
+        "startChar": 10,
+        "endLine": 573,
+        "endChar": 21
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f175b0e_ce8b837b",
+        "filename": "test/mjsunit/wasm/multi-value.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T06:14:28Z",
+      "side": 1,
+      "message": "Here you should use the return value of addFunction above, instead of \u00270\u0027.",
+      "range": {
+        "startLine": 587,
+        "startChar": 25,
+        "endLine": 587,
+        "endChar": 26
+      },
+      "revId": "4d8a1979d3e0e5c4c17c0bd453c1933557470378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
