@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46c1fefe_b3b3c51a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-14T15:41:53Z",
+      "side": 1,
+      "message": "Hi!\nI uploaded this small change(in size 😄) as a separate CL.\nI want to use the JsToWasmFrame Iterate function for my wrapper, also it was weird that in ComputeType we got this NativeFrame.",
+      "revId": "ac3c6d4aedad71a599aea3864c02776728fd0f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
