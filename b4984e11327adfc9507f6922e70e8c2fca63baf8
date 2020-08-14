@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3877b1a_d400d514",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3283,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T14:35:38Z",
+      "side": 1,
+      "message": "I think you have to be more clear about what order you are talking about here. So clearly say \"The order of pushes\".",
+      "range": {
+        "startLine": 3283,
+        "startChar": 9,
+        "endLine": 3283,
+        "endChar": 15
+      },
+      "revId": "b4984e11327adfc9507f6922e70e8c2fca63baf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6cc143_cd40adf9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3320,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T14:35:38Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "b4984e11327adfc9507f6922e70e8c2fca63baf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68789fcd_d44f4e89",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T14:35:38Z",
+      "side": 1,
+      "message": "In this picture you are missing those parts of the stack that should be scanned by the GC, are you not?",
+      "revId": "b4984e11327adfc9507f6922e70e8c2fca63baf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d76863d_0267c09a",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1976,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T14:35:38Z",
+      "side": 1,
+      "message": "Can you add a comment here that if this is not your generic wrapper, then it\u0027s the TurboFan compiled specific wrapper, so we have to call IterateCompiledFrame?",
+      "revId": "b4984e11327adfc9507f6922e70e8c2fca63baf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd07c3b6_9e9b73f6",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1981,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-14T14:35:38Z",
+      "side": 1,
+      "message": "Is the picture above wrong? If I read it correctly, then fp() - 2* kSystemPointerSize should be the signature_type, or not?",
+      "range": {
+        "startLine": 1981,
+        "startChar": 23,
+        "endLine": 1981,
+        "endChar": 52
+      },
+      "revId": "b4984e11327adfc9507f6922e70e8c2fca63baf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
