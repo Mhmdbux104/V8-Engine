@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "24ede6f5_fd9831ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-14T11:36:28Z",
+      "side": 1,
+      "message": "My best guess would be to not resize in the --optimize-for-size case and just keep the small cache forever.\n\nThis would imply changing the miss-and-grow logic to just replace the entry directly with --optimize-for-size.",
+      "parentUuid": "e0fa7536_eb861469",
+      "revId": "1f3b86ee2a0550c44afcd98b1c84032bcc723553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeeab946_bbbdca10",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 3
