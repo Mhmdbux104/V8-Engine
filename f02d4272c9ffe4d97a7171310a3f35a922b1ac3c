@@ -16,6 +16,24 @@
       "revId": "f02d4272c9ffe4d97a7171310a3f35a922b1ac3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dee12e69_a111c432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-14T07:23:25Z",
+      "side": 1,
+      "message": "The arm simulator change can only be tested with the fast API calls test in test-api.cc. I can put them back in this review, but I thought they were supposed to be separate?",
+      "parentUuid": "7a45f24f_c14a251c",
+      "revId": "f02d4272c9ffe4d97a7171310a3f35a922b1ac3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
