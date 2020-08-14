@@ -22,6 +22,30 @@
       "revId": "78981e5e099ccc2acd1d14a9ad2a8c3368c249b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "680075c9_e1e503cb",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-14T15:59:37Z",
+      "side": 1,
+      "message": "For code lookup I use the function you suggested, I added also that other condition too.\n\nI uploaded patchset 4 (https://chromium-review.googlesource.com/c/v8/v8/+/2351673/4) just to see if the tests detect that this NativeFrame::Iterate was used somewhere. \nEverything passed, so based on the tests, it wasn\u0027t used elsewhere.",
+      "parentUuid": "5bbb9a13_052f3fc9",
+      "range": {
+        "startLine": 655,
+        "startChar": 2,
+        "endLine": 655,
+        "endChar": 27
+      },
+      "revId": "78981e5e099ccc2acd1d14a9ad2a8c3368c249b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
