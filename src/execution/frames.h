@@ -318,7 +318,7 @@ class NativeFrame : public StackFrame {
   Code unchecked_code() const override;
 
   // Garbage collection support.
-  void Iterate(RootVisitor* v) const override {}
+  void Iterate(RootVisitor* v) const override;
 
  protected:
   inline explicit NativeFrame(StackFrameIteratorBase* iterator);
