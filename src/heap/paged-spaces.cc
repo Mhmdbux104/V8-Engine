@@ -87,6 +87,8 @@ Page* PagedSpace::InitializePage(MemoryChunk* chunk) {
   page->InitializeFreeListCategories();
   page->list_node().Initialize();
   page->InitializationMemoryFence();
+  *page->object_start_bitmap() = ObjectStartBitmap();
+
   return page;
 }
 
