@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "cabc25f1_c791b937",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-16T22:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f820727b_7fee8391",
+      "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dce5bd2c_917d1752",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
@@ -68,6 +86,24 @@
       "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "589ffc27_42711c36",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-16T22:10:26Z",
+      "side": 1,
+      "message": "Sure, we can leave it uninitialized until the first exec call.",
+      "parentUuid": "dce5bd2c_917d1752",
+      "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -102,6 +138,24 @@
       "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16238764_83940e71",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-16T22:10:26Z",
+      "side": 1,
+      "message": "I changed it to simply ``operator\u003c\u003c``, seems to do the same thing as `ShortPrint`.",
+      "parentUuid": "b3a736dc_0020e2fd",
+      "revId": "2847def38cc7117bcb020f4db66ef9eeb046f975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -277,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "159e8662_cb88b09f",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-16T22:10:26Z",
+      "side": 1,
+      "message": "Okay, like this? I\u0027ve made the trampolines for the old interpreter and the new experimental engine external refs without isolate.",
+      "parentUuid": "59e7e1fa_4919e86e",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efddb1bc_aaafedeb",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 6
@@ -309,6 +327,24 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08738952_8803bd82",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-16T22:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b060b12_64da10c1",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -592,6 +628,24 @@
     },
     {
       "key": {
+        "uuid": "0d77eeda_67ae243e",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-16T22:10:26Z",
+      "side": 1,
+      "message": "I\u0027ve refactored the new engine into a new directory, `src/regexp/experimental`. I wanted to have two \"modules\" (header + implementation pairs), `compile` and `execution`. There\u0027s already `execution.cc` in a different directory, and `gn` complained about this. Is it really not supported to have two `.cc` files with the same name but in separate directories? For now the files are `src/regexp/experimental/regexp-experimental-{compilation, execution}.{cc, h}`, but that seems excessively long. `compilation.cc` is unused afaik, so at least that could be used (at the cost of some inconsistency).",
+      "parentUuid": "72975524_47501ff8",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69b8464b_a9e17e6e",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 6
@@ -784,6 +838,24 @@
     },
     {
       "key": {
+        "uuid": "5da84bef_0a7d3637",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-16T22:10:26Z",
+      "side": 1,
+      "message": "I\u0027ve simply implemented a top level loop now.",
+      "parentUuid": "6381852e_e70a3979",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f59d857f_cb3cd5fa",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 6
@@ -883,6 +955,24 @@
     },
     {
       "key": {
+        "uuid": "40221a34_8b058082",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-16T22:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd483df8_ce328efd",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42bb8885_cc546a5f",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 6
@@ -897,6 +987,24 @@
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49a80491_cab124a0",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-16T22:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42bb8885_cc546a5f",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
