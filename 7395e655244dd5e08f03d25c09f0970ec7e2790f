@@ -16,6 +16,41 @@
       "revId": "7395e655244dd5e08f03d25c09f0970ec7e2790f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3448da1_8243a3b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426783
+      },
+      "writtenOn": "2020-08-16T12:08:01Z",
+      "side": 1,
+      "message": "Should I just submit this in a new, \u0027clean\u0027 CL ?",
+      "parentUuid": "65700e4d_73834af6",
+      "revId": "7395e655244dd5e08f03d25c09f0970ec7e2790f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69b0bb13_375fb098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426783
+      },
+      "writtenOn": "2020-08-16T12:08:01Z",
+      "side": 1,
+      "message": "Hi all!\n\nShould I do anything else?",
+      "revId": "7395e655244dd5e08f03d25c09f0970ec7e2790f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
