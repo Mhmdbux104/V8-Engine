@@ -1219,6 +1219,36 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
       CHECK(arr.get(JSRegExp::kAtomPatternIndex).IsString());
       break;
     }
+    case JSRegExp::EXPERIMENTAL: {
+      FixedArray arr = FixedArray::cast(data());
+      auto check_uninitialized = [&arr](int index) {
+        CHECK(arr.get(index).IsSmi());
+        CHECK_EQ(Smi::ToInt(arr.get(index)), JSRegExp::kUninitializedValue);
+      };
+
+      if (arr.get(JSRegExp::kIrregexpLatin1CodeIndex).IsCode()) {
+        // `this` should be a compiled regexp.
+        CHECK(arr.get(JSRegExp::kIrregexpUC16CodeIndex).IsCode());
+        CHECK(arr.get(JSRegExp::kExperimentalPatternIndex).IsString());
+      } else {
+        check_uninitialized(JSRegExp::kIrregexpLatin1CodeIndex);
+        check_uninitialized(JSRegExp::kIrregexpUC16CodeIndex);
+        check_uninitialized(JSRegExp::kExperimentalPatternIndex);
+      }
+
+      check_uninitialized(JSRegExp::kIrregexpMaxRegisterCountIndex);
+      // Once the EXPERIMENTAL regexps support captures, this should be allowed
+      // to be a Smi >= 0:
+      Object capture_count = arr.get(JSRegExp::kIrregexpCaptureCountIndex);
+      CHECK(capture_count.IsSmi());
+      CHECK_EQ(Smi::ToInt(capture_count), 0);
+      check_uninitialized(JSRegExp::kIrregexpCaptureNameMapIndex);
+
+      check_uninitialized(JSRegExp::kIrregexpTicksUntilTierUpIndex);
+      check_uninitialized(JSRegExp::kIrregexpBacktrackLimit);
+
+      break;
+    }
     case JSRegExp::IRREGEXP: {
       bool can_be_interpreted = RegExp::CanGenerateBytecode();
 
