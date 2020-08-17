@@ -33,6 +33,24 @@
       "revId": "1ac01e72062702e2294cbf3f78e475d97703d4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d016bc11_a6585946",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-08-17T12:13:42Z",
+      "side": 1,
+      "message": "Can you explain what is not valid about it?",
+      "parentUuid": "5108e415_64d3bced",
+      "revId": "1ac01e72062702e2294cbf3f78e475d97703d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
