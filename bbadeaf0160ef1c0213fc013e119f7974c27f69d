@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d9113fa_ec739222",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-17T13:05:20Z",
+      "side": 1,
+      "message": "what was wrong with the previous implementation?\nI think that was pretty much correct, and you have to maybe add an offset on the outside since everything might be shifted a bit.",
+      "revId": "bbadeaf0160ef1c0213fc013e119f7974c27f69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8f63a84_0ba6c4d9",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-17T13:05:20Z",
+      "side": 1,
+      "message": "this seems like it would be worth factoring out into a method.\n\nI see several things to be improved here:\n- only check once if the left / right handler is being dragged\n- set left/rightSelection on a timeline track as property",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "bbadeaf0160ef1c0213fc013e119f7974c27f69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c7183f_0b44fccf",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-17T13:05:20Z",
+      "side": 1,
+      "message": "this is a confusing name.\nTurn this into a bool, since it can have only two states.",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "bbadeaf0160ef1c0213fc013e119f7974c27f69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f6ed45_db752290",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-17T13:05:20Z",
+      "side": 1,
+      "message": "just keep the original implementation and add an offset.",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 48
+      },
+      "revId": "bbadeaf0160ef1c0213fc013e119f7974c27f69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
