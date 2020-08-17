@@ -22,6 +22,30 @@
       "revId": "de928148090ad68bcdbdd897568fa5139bc23631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2ea763_22ed30c5",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-08-17T09:40:06Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/c/2358732",
+      "parentUuid": "40738cfd_5b15d1a5",
+      "range": {
+        "startLine": 655,
+        "startChar": 16,
+        "endLine": 655,
+        "endChar": 25
+      },
+      "revId": "de928148090ad68bcdbdd897568fa5139bc23631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
