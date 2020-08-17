@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3fc0d24c_a0c69aa7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-17T08:36:47Z",
+      "side": 1,
+      "message": "Code search points me to this use https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d5437;drc\u003de0c92eeb480cd01f26acb6a8d25ef0fa57357a44",
+      "parentUuid": "fd3737af_826353c2",
+      "revId": "30daccd088b8ae5d9bacf651fdf95f0daa8f0ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0a33337_374461b3",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 6
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "FooRef::object() has type Handle\u003cFoo\u003e.",
       "parentUuid": "953f383b_b240439c",
+      "revId": "30daccd088b8ae5d9bacf651fdf95f0daa8f0ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbd786f_d83f9eaa",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-17T08:36:47Z",
+      "side": 1,
+      "message": "This is FooData though, not FooRef (i.e BytecodeArrayData and not BytecodeArrayRef)\n\nobject() has type Handle\u003cObject\u003e, defined here https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d166;drc\u003d5e82bb633a75e0d76758632c9288e01966294ed8\n\nIf I try to use object() like if it were a Handle\u003cBytecodeArray\u003e I get errors like\n\u003e no member named \u0027constant_pool\u0027 in \u0027v8::internal::Object\u0027",
+      "parentUuid": "eb771caf_18f64060",
       "revId": "30daccd088b8ae5d9bacf651fdf95f0daa8f0ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
