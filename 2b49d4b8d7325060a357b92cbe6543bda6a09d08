@@ -34,6 +34,24 @@
       "revId": "2b49d4b8d7325060a357b92cbe6543bda6a09d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c707d0d5_3a37875d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2075,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-17T11:59:34Z",
+      "side": 1,
+      "message": "Currently the expected map isn\u0027t available with DynamicMapCheck operator. We need to plumb it through. \n\nAlso, +Ross, if he meant something different here or any other ideas.",
+      "parentUuid": "195a0116_748f4829",
+      "revId": "2b49d4b8d7325060a357b92cbe6543bda6a09d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
