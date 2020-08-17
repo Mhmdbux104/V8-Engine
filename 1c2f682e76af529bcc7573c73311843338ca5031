@@ -16,6 +16,41 @@
       "revId": "1c2f682e76af529bcc7573c73311843338ca5031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c1c8bbd_4095eeca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T13:49:26Z",
+      "side": 1,
+      "message": "From my side I\u0027d be okay with implementing simulator support in a separate followup CL and skipping tests until then.",
+      "parentUuid": "7d0c9e98_22abe8fa",
+      "revId": "1c2f682e76af529bcc7573c73311843338ca5031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27ba6130_330f80e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T13:49:26Z",
+      "side": 1,
+      "message": "Fr",
+      "revId": "1c2f682e76af529bcc7573c73311843338ca5031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
