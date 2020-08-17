@@ -134,6 +134,30 @@
       "revId": "cf032005c0e56432f4bb4d1a1933c2e6a0b922bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "636df914_5c37f4ba",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-17T12:19:42Z",
+      "side": 1,
+      "message": "Can\u0027t you just remove/replace the tbody?",
+      "parentUuid": "2445ada9_7fa1c8f4",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "cf032005c0e56432f4bb4d1a1933c2e6a0b922bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
