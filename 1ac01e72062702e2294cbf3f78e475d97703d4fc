@@ -16,6 +16,23 @@
       "revId": "1ac01e72062702e2294cbf3f78e475d97703d4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5108e415_64d3bced",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T11:51:39Z",
+      "side": 1,
+      "message": "Discussed offline: I don\u0027t think this solution can work, it\u0027s not valid to call arbitrary C function signatures by passing 10 double args + 10 int args. AFAIK to fix it correctly we\u0027d have to specify the target signature per function call. (E.g.: store {target,signature} tuples in a side table that is then used by the simulator.)",
+      "revId": "1ac01e72062702e2294cbf3f78e475d97703d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
