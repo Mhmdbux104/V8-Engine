@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "989e57a0_95c119dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-17T22:06:08Z",
+      "side": 1,
+      "message": "PTAL, thanks. I tried to write a unit test but gave up after many failed attempts at copying the right stuff into kTestTorquePrelude.",
+      "revId": "08f1db241980d0037cdcaa55bcfec66330b5f36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
