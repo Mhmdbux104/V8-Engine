@@ -103,6 +103,24 @@
       "revId": "fad21c278c4567eee4d346671b1c1538e99bf327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0efb1732_4e3fed57",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5542,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-17T16:10:59Z",
+      "side": 1,
+      "message": "I added a flag, otherwise the AllocationObserver::Step would need to reset itself.",
+      "parentUuid": "c62d2097_70f8daa1",
+      "revId": "fad21c278c4567eee4d346671b1c1538e99bf327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
