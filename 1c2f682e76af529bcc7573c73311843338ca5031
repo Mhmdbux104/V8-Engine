@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d0c9e98_22abe8fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-17T13:46:02Z",
+      "side": 1,
+      "message": "Ok folks, those 2 additional tests seem to fail locally, I expect them to also fail on the bots. Thanks to Jakob for pointing out!\n\nThe CL is WIP again until I implement the side-table approach. Please feel free to review the tests themselves!",
+      "revId": "1c2f682e76af529bcc7573c73311843338ca5031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
