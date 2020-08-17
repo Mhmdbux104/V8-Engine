@@ -266,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "d6528b39_6418e836",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-17T16:09:50Z",
+      "side": 1,
+      "message": "I don\u0027t understand, in the non-simulator code you are signing the PC (with the asm) then stripping the PAC before checking it is a valid PC. On the simulator build you are stripping the PAC then calling AddPAC to sign the code. Why do they need to be the opposite way around?",
+      "parentUuid": "1104e8ea_b2cefd2a",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfc8729b_3cd3afe6",
         "filename": "src/deoptimizer/deoptimizer-cfi-empty.cc",
         "patchSetId": 5
