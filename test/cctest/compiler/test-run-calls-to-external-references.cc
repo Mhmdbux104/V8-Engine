@@ -373,6 +373,38 @@ TEST(RunCallFloat64Pow) {
                                       ValueHelper::float64_vector());
 }
 
+// TODO(mslekova): Implement support for 32-bit arm
+#if defined(V8_ENABLE_FP_PARAMS_IN_C_LINKAGE) && !defined(V8_TARGET_ARCH_ARM)
+// TODO(mslekova): Implement support for double return type
+int64_t test_api_func(int64_t arg0, double arg1, int64_t arg2) {
+  return arg0 * 100 + arg2 * 10 + arg1;
+}
+
+TEST(RunCallWithMixedSignature) {
+  RawMachineAssemblerTester<int64_t> m(
+      MachineType::Int64(), MachineType::Float64(), MachineType::Int64());
+  Address func_address = FUNCTION_ADDR(&test_api_func);
+  ExternalReference::Type func_type = ExternalReference::BUILTIN_CALL;
+  ApiFunction func(func_address);
+  ExternalReference ref = ExternalReference::Create(&func, func_type);
+
+  Node* function = m.ExternalConstant(ref);
+  Node* param = m.Parameter(1);
+  m.Return(
+      m.CallCFunction(function, MachineType::Int64(),
+                      std::make_pair(MachineType::Int64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Float64(), param),
+                      std::make_pair(MachineType::Int64(), m.Parameter(2))));
+
+  for (double input : ValueHelper::float64_vector()) {
+    double const x = input;
+    if (std::isnan(x)) continue;
+    int64_t c = m.Call(static_cast<int64_t>(42), x, static_cast<int64_t>(137));
+    CHECK_EQ(c, static_cast<int64_t>(42 * 100 + 137 * 10 + x));
+  }
+}
+#endif  // V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

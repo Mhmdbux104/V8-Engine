@@ -429,6 +429,11 @@ using SimulatorRuntimeCall = ObjectPair (*)(int64_t arg0, int64_t arg1,
                                             int64_t arg4, int64_t arg5,
                                             int64_t arg6, int64_t arg7,
                                             int64_t arg8, int64_t arg9);
+using SimulatorRuntimeMixedCall = ObjectPair (*)(
+    int64_t arg0, int64_t arg1, int64_t arg2, int64_t arg3, int64_t arg4,
+    int64_t arg5, int64_t arg6, int64_t arg7, int64_t arg8, int64_t arg9,
+    double darg0, double darg1, double darg2, double darg3, double darg4,
+    double darg5, double darg6, double darg7, double darg8, double darg9);
 
 using SimulatorRuntimeCompareCall = int64_t (*)(double arg1, double arg2);
 using SimulatorRuntimeFPFPCall = double (*)(double arg1, double arg2);
@@ -446,16 +451,22 @@ using SimulatorRuntimeProfilingGetterCall = void (*)(int64_t arg0, int64_t arg1,
                                                      void* arg2);
 
 // Separate for fine-grained UBSan blocklisting. Casting any given C++
-// function to {SimulatorRuntimeCall} is undefined behavior; but since
+// function to {SimulatorRuntimeMixedCall} is undefined behavior; but since
 // the target function can indeed be any function that's exposed via
 // the "fast C call" mechanism, we can't reconstruct its signature here.
 ObjectPair UnsafeGenericFunctionCall(int64_t function, int64_t arg0,
                                      int64_t arg1, int64_t arg2, int64_t arg3,
                                      int64_t arg4, int64_t arg5, int64_t arg6,
-                                     int64_t arg7, int64_t arg8, int64_t arg9) {
-  SimulatorRuntimeCall target =
-      reinterpret_cast<SimulatorRuntimeCall>(function);
-  return target(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+                                     int64_t arg7, int64_t arg8, int64_t arg9,
+                                     double darg0, double darg1, double darg2,
+                                     double darg3, double darg4, double darg5,
+                                     double darg6, double darg7, double darg8,
+                                     double darg9) {
+  SimulatorRuntimeMixedCall target =
+      reinterpret_cast<SimulatorRuntimeMixedCall>(function);
+  return target(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9,
+                darg0, darg1, darg2, darg3, darg4, darg5, darg6, darg7, darg8,
+                darg9);
 }
 void UnsafeDirectApiCall(int64_t function, int64_t arg0) {
   SimulatorRuntimeDirectApiCall target =
@@ -494,6 +505,7 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
   }
 
   int64_t* stack_pointer = reinterpret_cast<int64_t*>(sp());
+  double* double_stack_pointer = reinterpret_cast<double*>(sp());
 
   const int64_t arg0 = xreg(0);
   const int64_t arg1 = xreg(1);
@@ -505,6 +517,16 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
   const int64_t arg7 = xreg(7);
   const int64_t arg8 = stack_pointer[0];
   const int64_t arg9 = stack_pointer[1];
+  const double darg0 = dreg(0);
+  const double darg1 = dreg(1);
+  const double darg2 = dreg(2);
+  const double darg3 = dreg(3);
+  const double darg4 = dreg(4);
+  const double darg5 = dreg(5);
+  const double darg6 = dreg(6);
+  const double darg7 = dreg(7);
+  const double darg8 = double_stack_pointer[0];
+  const double darg9 = double_stack_pointer[1];
   STATIC_ASSERT(kMaxCParameters == 10);
 
   switch (redirection->type()) {
@@ -575,7 +597,8 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
           "0x%016" PRIx64 ", 0x%016" PRIx64,
           arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
       ObjectPair result = UnsafeGenericFunctionCall(
-          external, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+          external, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9,
+          darg0, darg1, darg2, darg3, darg4, darg5, darg6, darg7, darg8, darg9);
       TraceSim("Returned: {%p, %p}\n", reinterpret_cast<void*>(result.x),
                reinterpret_cast<void*>(result.y));
 #ifdef DEBUG

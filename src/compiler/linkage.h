@@ -540,6 +540,11 @@ class V8_EXPORT_PRIVATE Linkage : public NON_EXPORTED_BASE(ZoneObject) {
   DISALLOW_COPY_AND_ASSIGN(Linkage);
 };
 
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM) || \
+    defined(V8_TARGET_ARCH_ARM64)
+#define V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+#endif
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
