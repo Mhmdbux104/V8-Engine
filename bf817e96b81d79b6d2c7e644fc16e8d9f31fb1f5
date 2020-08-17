@@ -682,6 +682,24 @@
     },
     {
       "key": {
+        "uuid": "14896f01_7729ff0b",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T12:34:48Z",
+      "side": 1,
+      "message": "I don\u0027t know precisely what it was, but it was about a name collision in `.cc` files. In any case, there are no collisions now anymore.",
+      "parentUuid": "f812e6ce_027979ed",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69b8464b_a9e17e6e",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 6
