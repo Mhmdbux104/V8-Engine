@@ -7,12 +7,14 @@
 
 #include "src/heap/heap.h"
 #include "src/heap/list.h"
+#include "src/heap/object-start-bitmap.h"
 #include "src/heap/slot-set.h"
 
 namespace v8 {
 namespace internal {
 
 class Bitmap;
+class ObjectStartBitmap;
 class CodeObjectRegistry;
 class FreeListCategory;
 class Heap;
@@ -63,8 +65,12 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
     FIELD(Bitmap*, YoungGenerationBitmap),
     FIELD(CodeObjectRegistry*, CodeObjectRegistry),
     FIELD(PossiblyEmptyBuckets, PossiblyEmptyBuckets),
+    // Page fields:
+    FIELD(ObjectStartBitmap, ObjectStartBitmap),
     kMarkingBitmapOffset,
-    kMemoryChunkHeaderSize = kMarkingBitmapOffset,
+    kPageHeaderStart = kObjectStartBitmapOffset,
+    kPageHeaderSize = kMarkingBitmapOffset,
+    kMemoryChunkHeaderSize = kObjectStartBitmapOffset,
     kMemoryChunkHeaderStart = kSlotSetOffset,
     kBasicMemoryChunkHeaderSize = kMemoryChunkHeaderStart,
     kBasicMemoryChunkHeaderStart = 0,

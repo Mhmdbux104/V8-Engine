@@ -249,6 +249,31 @@ HEAP_TEST(DoNotEvacuatePinnedPages) {
   }
 }
 
+HEAP_TEST(ObjectStartBitmap) {
+  if (!FLAG_single_generation) return;
+
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope sc(CcTest::isolate());
+
+  Heap* heap = isolate->heap();
+  heap::SealCurrentObjects(heap);
+
+  auto* factory = isolate->factory();
+
+  Handle<Object> s = factory->NewStringFromStaticChars("hello");
+  Page* page = Page::FromAddress(s.address());
+
+  CHECK(page->object_start_bitmap()->CheckBit(s.address()));
+
+  Address interior = s.address() + 2;
+  CHECK(page->object_start_bitmap()->FindBasePtr(interior) == s.address());
+
+  /* CcTest::CollectAllGarbage(); */
+  /* CHECK((*s).IsString()); */
+  /* CHECK(!page->object_start_bitmap()->CheckBit(s.address())); */
+}
+
 // TODO(1600): compaction of map space is temporary removed from GC.
 #if 0
 static Handle<Map> CreateMap(Isolate* isolate) {

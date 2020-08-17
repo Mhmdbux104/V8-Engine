@@ -19,6 +19,7 @@
 #include "src/heap/heap.h"
 #include "src/heap/list.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/object-start-bitmap.h"
 #include "src/objects/objects.h"
 #include "src/utils/allocation.h"
 #include "src/utils/utils.h"
@@ -215,6 +216,8 @@ class Page : public MemoryChunk {
       static_cast<intptr_t>(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING) |
       static_cast<intptr_t>(MemoryChunk::INCREMENTAL_MARKING);
 
+  static constexpr size_t kHeaderSize = MemoryChunkLayout::kPageHeaderSize;
+
   // Returns the page containing a given address. The address ranges
   // from [page_addr .. page_addr + kPageSize[. This only works if the object
   // is in fact in a page.
@@ -296,6 +299,11 @@ class Page : public MemoryChunk {
   void MoveOldToNewRememberedSetForSweeping();
   void MergeOldToNewRememberedSets();
 
+  ObjectStartBitmap* object_start_bitmap() { return &object_start_bitmap_; }
+
+ protected:
+  ObjectStartBitmap object_start_bitmap_;
+
  private:
   friend class MemoryAllocator;
 };
@@ -303,7 +311,7 @@ class Page : public MemoryChunk {
 // Validate our estimates on the header size.
 STATIC_ASSERT(sizeof(BasicMemoryChunk) <= BasicMemoryChunk::kHeaderSize);
 STATIC_ASSERT(sizeof(MemoryChunk) <= MemoryChunk::kHeaderSize);
-STATIC_ASSERT(sizeof(Page) <= MemoryChunk::kHeaderSize);
+STATIC_ASSERT(sizeof(Page) <= Page::kHeaderSize);
 
 // -----------------------------------------------------------------------------
 // Interface for heap object iterator to be implemented by all object space

@@ -32,6 +32,8 @@ class ReadOnlyPage : public BasicMemoryChunk {
 
   size_t ShrinkToHighWaterMark();
 
+  static constexpr size_t kHeaderSize = MemoryChunkLayout::kPageHeaderSize;
+
   // Returns the address for a given offset in this page.
   Address OffsetToAddress(size_t offset) const {
     Address address_in_page = address() + offset;
@@ -53,6 +55,11 @@ class ReadOnlyPage : public BasicMemoryChunk {
     return address() +
            MemoryChunkLayout::ObjectStartOffsetInMemoryChunk(RO_SPACE);
   }
+
+  ObjectStartBitmap* object_start_bitmap() { return &object_start_bitmap_; }
+
+ protected:
+  ObjectStartBitmap object_start_bitmap_;
 
  private:
   friend class ReadOnlySpace;

@@ -269,6 +269,10 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
             ->RegisterNewlyAllocatedCodeObject(object.address());
       }
     }
+
+    Page::FromHeapObject(object)->object_start_bitmap()->SetBit(
+        object.address());
+
     OnAllocationEvent(object, size_in_bytes);
   }
 

@@ -744,6 +744,7 @@ ReadOnlyPage* ReadOnlySpace::InitializePage(BasicMemoryChunk* chunk) {
       ->bitmap(chunk)
       ->MarkAllBits();
   chunk->SetFlag(BasicMemoryChunk::READ_ONLY_HEAP);
+  page->object_start_bitmap_ = ObjectStartBitmap(ReadOnlyPage::kHeaderSize);
 
   return page;
 }
