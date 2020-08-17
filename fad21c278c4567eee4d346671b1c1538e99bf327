@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "4276fa3a_85e5d69d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-17T14:27:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "fad21c278c4567eee4d346671b1c1538e99bf327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7efd1ffe_14813e88",
         "filename": "src/heap/allocation-observer.cc",
         "patchSetId": 2
@@ -36,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "b7d300eb_4a416c6d",
+        "filename": "src/heap/allocation-observer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-17T14:27:57Z",
+      "side": 1,
+      "message": "+1 to the strict check.",
+      "parentUuid": "7efd1ffe_14813e88",
+      "revId": "fad21c278c4567eee4d346671b1c1538e99bf327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "790c19d4_7b4f556a",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -47,6 +82,24 @@
       "writtenOn": "2020-08-17T14:22:19Z",
       "side": 1,
       "message": "Here we do not know whether the observer was already removed. I could keep track of this in a field in Heap. What do you think?",
+      "revId": "fad21c278c4567eee4d346671b1c1538e99bf327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62d2097_70f8daa1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5542,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-17T14:27:57Z",
+      "side": 1,
+      "message": "+1, maybe reset stress_concurrent_allocation_observer_ when it is removed and check it here?",
+      "parentUuid": "790c19d4_7b4f556a",
       "revId": "fad21c278c4567eee4d346671b1c1538e99bf327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
