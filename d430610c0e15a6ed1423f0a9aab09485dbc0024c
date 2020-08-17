@@ -22,6 +22,30 @@
       "revId": "d430610c0e15a6ed1423f0a9aab09485dbc0024c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5c3e71_203239f9",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-08-17T18:18:15Z",
+      "side": 0,
+      "message": "thanks, I marked it V8_DEPRECATED and return 0.",
+      "parentUuid": "a72655a6_cf7dd216",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 19
+      },
+      "revId": "d430610c0e15a6ed1423f0a9aab09485dbc0024c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
