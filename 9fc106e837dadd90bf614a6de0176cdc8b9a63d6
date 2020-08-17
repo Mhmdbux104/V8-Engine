@@ -16,6 +16,23 @@
       "revId": "9fc106e837dadd90bf614a6de0176cdc8b9a63d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ccb016a_cfa0dd36",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-17T10:01:29Z",
+      "side": 1,
+      "message": "Are you sure we never modify the contents of the source position table? (I\u0027d hope so.)\n\nOne issue I see is that SourcePositionTableIfCollected unnecessarily reads the table twice and that could race with live edit setting a different source position table (liveedit.cc, TranslateSourcePositionTable).\n\nWe might also need synchronization to ensure the table is fully initialized when it\u0027s set on the bytecode array.",
+      "revId": "9fc106e837dadd90bf614a6de0176cdc8b9a63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
