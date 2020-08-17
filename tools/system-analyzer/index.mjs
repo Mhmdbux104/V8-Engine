@@ -13,12 +13,13 @@ import "./ic-panel.mjs";
 import "./timeline-panel.mjs";
 import "./map-panel.mjs";
 import "./log-file-reader.mjs";
+import "./source-panel.mjs";
 class App {
   #state;
   #view;
   #navigation;
   constructor(fileReaderId, mapPanelId, timelinePanelId,
-    icPanelId, mapTrackId, icTrackId) {
+    icPanelId, mapTrackId, icTrackId, sourcePanelId) {
     this.#view = {
       logFileReader: $(fileReaderId),
       icPanel: $(icPanelId),
@@ -26,6 +27,7 @@ class App {
       timelinePanel: $(timelinePanelId),
       mapTrack: $(mapTrackId),
       icTrack: $(icTrackId),
+      sourcePanel: $(sourcePanelId)
     };
     this.#state = new State();
     this.#navigation = new Navigation(this.#state, this.#view);
@@ -122,6 +124,9 @@ class App {
       //TODO(zcankara) Assign timeline directly to the ic panel
       //TODO(zcankara) Exe: this.#icPanel.timeline = document.state.icTimeline
       //TODO(zcankara) Set the data of the State object first
+
+      //TODO(zcankara) How can I use JS file and not the log file
+      this.#view.sourcePanel.sourceField.textContent = evt.target.result;
       this.#state.icTimeline = icProcessor.processString(fileData.chunk);
       this.#view.icTrack.data = this.#state.icTimeline;
       this.#view.icPanel.filteredEntries = this.#view.icTrack.data.all;
@@ -150,6 +155,15 @@ class App {
     }
     this.loadICLogFile(fileData);
     this.fileLoaded = true;
+  }
+
+  populatePre(url) {
+    var xhr = new XMLHttpRequest();
+    xhr.onload = function () {
+      $("#sourceContent").textContent = this.responseText;
+    };
+    xhr.open('GET', url);
+    xhr.send();
   }
 
   refreshTimelineTrackView() {
