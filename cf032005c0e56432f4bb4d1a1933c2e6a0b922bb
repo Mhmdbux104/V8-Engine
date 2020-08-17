@@ -16,6 +16,52 @@
       "revId": "cf032005c0e56432f4bb4d1a1933c2e6a0b922bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5efb8a8e_a8b05932",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-17T08:37:31Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 9
+      },
+      "revId": "cf032005c0e56432f4bb4d1a1933c2e6a0b922bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2e9f77f_27e7c1e2",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-17T08:37:31Z",
+      "side": 1,
+      "message": "Can this be moved to the .html file since it\u0027s just static content?",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "cf032005c0e56432f4bb4d1a1933c2e6a0b922bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
