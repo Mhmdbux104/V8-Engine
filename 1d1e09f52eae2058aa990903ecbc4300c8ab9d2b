@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b292f949_e9ab506c",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "Please briefly describe this flag and perhaps why it\u0027s enabled for these particular platforms in a comment. For these kinds of global defines (especially if they\u0027re used inside #ifdef), it seems safer to move them e.g. to v8config.h. Otherwise I\u0027d be concerned that the #include for this header could be forgotten, in which case #ifdef would silently (and incorrectly) be false.",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e111db_241a8e26",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6601,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "q: Why is this using LoadFromPointer instead of PointerConstant(\u0026double_foo10)?",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7506226a_506951dc",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6602,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "Why not inline this below?",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd7e95c_9408a591",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6616,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "Why reassign to x? It\u0027s already available in i, no?",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb5dfee_174d9d5b",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6619,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "nit: These verification functions are a good candidate for a helper (they\u0027re used in all of these related test variants).\n\nAlso, couldn\u0027t we be hiding test failures through this continue? With the current test logic, nan is only valid if `i` is nan, right? IMO the checker should reflect that.",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5369616f_92bb43ef",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6625,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "Same comments here as above.",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0d4df5_b2f43f24",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6647,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "q: are these casts needed?",
+      "range": {
+        "startLine": 6647,
+        "startChar": 22,
+        "endLine": 6647,
+        "endChar": 45
+      },
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

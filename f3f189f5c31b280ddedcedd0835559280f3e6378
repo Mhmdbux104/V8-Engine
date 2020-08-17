@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9b24df40_c836256d",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b06e668e_2f96b317",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d083990_68d7d58f",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 8
@@ -206,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "166180c1_95bb89f8",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "regloc: nah just a TODO mentioning duplication and future cleanup is fine for me.",
+      "parentUuid": "b0ce8cd6_87515595",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce033e3f_85cbfd0d",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 8
@@ -235,6 +271,24 @@
       "side": 1,
       "message": "We could, but I find the file is structured better with the macro, because one has an overview of all registers used for all platforms. Why do you suggest inlining all the ifdef\u0027s here?",
       "parentUuid": "ce033e3f_85cbfd0d",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c78a649_2a33e40c",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "We would still have that overview with the other declaration style, no? The reason I suggest it is it looks way cleaner at the impl spot (here, line 207) since we can simply reference the array directly instead of having messy ifdef sections. Anyway, this is just a suggestion and not a blocking comment, also a candidate for future cleanup.",
+      "parentUuid": "31476bc0_f66bab83",
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -311,6 +365,24 @@
     },
     {
       "key": {
+        "uuid": "1588c1fb_5bbf26ea",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "I mean \u0027passes the first four arguments to a function in registers\u0027. What we do is different, since we may use all available fp/gp registers, not just 4. Mainly I\u0027m saying we should be very sure of how calling conventions work on these platforms, and verify through tests.",
+      "parentUuid": "4e7f068b_95c96813",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fea167b8_23ba77cf",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 8
@@ -340,6 +412,24 @@
       "side": 1,
       "message": "If you propose that the dont_spill calculation goes into `ParameterIsInRegister`, it would also need to take num_fp_params and num_gp_params. I\u0027m not particularly happy with functions with 4 arguments (large part of which - output params), but if you find the code much more readable this way, I could implement it.",
       "parentUuid": "fea167b8_23ba77cf",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fb03e0_c8739cbc",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "It doesn\u0027t need to take num_fp_params since they\u0027re available globally (currently through the macro). Here\u0027s what it could look like with the global register array as suggested above:\n\n static constexpr DoubleRegister kFPParamRegisters[] \u003d {...};\n static constexpr int kFPParamRegisterCount \u003d arraysize(kFPParamRegisters);\n\n bool ParameterIsInRegister(int index, MachineType type) {\n  return IsFloatingPint(...) ? index \u003c kFPParamRegisterCount : ..;\n }",
+      "parentUuid": "4184c4c1_a25c19c3",
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -416,6 +506,24 @@
     },
     {
       "key": {
+        "uuid": "35d7e6a1_de374cf6",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6466,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "SGTM. Please also for all the similar cases below in double_foo8 etc.",
+      "parentUuid": "64556bff_08823899",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "59debfa8_a809f978",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 8
@@ -448,6 +556,24 @@
       "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd64b51_92d6ea88",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6468,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:30:58Z",
+      "side": 1,
+      "message": "Please also add the interleaved case (int64_t, double, int64_t, double, ...).",
+      "parentUuid": "76f988c9_f8e72c7f",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
