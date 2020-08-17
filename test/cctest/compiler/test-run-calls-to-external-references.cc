@@ -373,6 +373,135 @@ TEST(RunCallFloat64Pow) {
                                       ValueHelper::float64_vector());
 }
 
+// TODO(mslekova): Implement support for 32-bit arm
+#if defined(V8_ENABLE_FP_PARAMS_IN_C_LINKAGE) && !defined(V8_TARGET_ARCH_ARM)
+// TODO(mslekova): Implement support for double return type
+int64_t test_api_func(int64_t arg0, double arg1, int64_t arg2) {
+  return arg0 * 100 + arg2 * 10 + arg1;
+}
+
+TEST(RunCallWithMixedSignature) {
+  RawMachineAssemblerTester<int64_t> m(
+      MachineType::Int64(), MachineType::Float64(), MachineType::Int64());
+  Address func_address = FUNCTION_ADDR(&test_api_func);
+  ExternalReference::Type func_type = ExternalReference::BUILTIN_CALL;
+  ApiFunction func(func_address);
+  ExternalReference ref = ExternalReference::Create(&func, func_type);
+
+  Node* function = m.ExternalConstant(ref);
+  Node* param = m.Parameter(1);
+  m.Return(
+      m.CallCFunction(function, MachineType::Int64(),
+                      std::make_pair(MachineType::Int64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Float64(), param),
+                      std::make_pair(MachineType::Int64(), m.Parameter(2))));
+
+  for (double input : ValueHelper::float64_vector()) {
+    double const x = input;
+    if (std::isnan(x)) continue;
+    int64_t c = m.Call(static_cast<int64_t>(42), x, static_cast<int64_t>(137));
+    CHECK_EQ(c, static_cast<int64_t>(42 * 100 + 137 * 10 + x));
+  }
+}
+
+int func_mixed_double_int(double d0, double d1, double d2, double d3, double d4,
+                          double d5, double d6, double d7, double d8, double d9,
+                          int i0, int i1, int i2, int i3, int i4, int i5,
+                          int i6, int i7, int i8, int i9) {
+  return i9;
+}
+
+TEST(RunCallWithMixedSignatureDoubleInt) {
+  RawMachineAssemblerTester<int64_t> m(
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64());
+  Address func_address = FUNCTION_ADDR(&func_mixed_double_int);
+  ExternalReference::Type func_type = ExternalReference::BUILTIN_CALL;
+  ApiFunction func(func_address);
+  ExternalReference ref = ExternalReference::Create(&func, func_type);
+
+  Node* function = m.ExternalConstant(ref);
+  Node* param = m.Parameter(19);
+  m.Return(
+      m.CallCFunction(function, MachineType::Int64(),
+                      std::make_pair(MachineType::Float64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(1)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(2)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(3)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(4)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(5)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(6)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(7)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(8)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(9)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(10)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(11)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(12)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(13)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(14)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(15)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(16)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(17)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(18)),
+                      std::make_pair(MachineType::Int64(), param)));
+
+  for (int64_t input : ValueHelper::int64_vector()) {
+    int64_t const x = input;
+    int64_t c = m.Call(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0,
+                       static_cast<int64_t>(1), static_cast<int64_t>(2),
+                       static_cast<int64_t>(3), static_cast<int64_t>(4),
+                       static_cast<int64_t>(5), static_cast<int64_t>(6),
+                       static_cast<int64_t>(7), static_cast<int64_t>(8),
+                       static_cast<int64_t>(9), x);
+    CHECK_EQ(c, x);
+  }
+}
+
+double func_only_double(double d0, double d1, double d2, double d3, double d4,
+                        double d5, double d6, double d7, double d8, double d9) {
+  return d9;
+}
+
+TEST(RunCallWithMixedSignatureOnlyDouble) {
+  RawMachineAssemblerTester<double> m(
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64());
+  Address func_address = FUNCTION_ADDR(&func_only_double);
+  ExternalReference::Type func_type = ExternalReference::BUILTIN_CALL;
+  ApiFunction func(func_address);
+  ExternalReference ref = ExternalReference::Create(&func, func_type);
+
+  Node* function = m.ExternalConstant(ref);
+  Node* param = m.Parameter(9);
+  m.Return(
+      m.CallCFunction(function, MachineType::Float64(),
+                      std::make_pair(MachineType::Float64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(1)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(2)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(3)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(4)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(5)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(6)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(7)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(8)),
+                      std::make_pair(MachineType::Float64(), param)));
+
+  for (double input : ValueHelper::float64_vector()) {
+    double const x = input;
+    if (std::isnan(x)) continue;
+    double c = m.Call(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, x);
+    CHECK_EQ(c, x);
+  }
+}
+#endif  // V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
