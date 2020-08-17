@@ -54,6 +54,10 @@ class MapProcessor extends LogReader {
         ],
         processor: this.processV8Version
       },
+      'script-source': {
+        parsers: [parseInt, parseString, parseString],
+        processor: this.processScriptSource
+      },
       'code-move': {
         parsers: [parseInt, parseInt],
         'sfi-move':
@@ -181,6 +185,10 @@ class MapProcessor extends LogReader {
     }
   }
 
+  processScriptSource(script, url, source) {
+    this.#profile.addScriptSource(script, url, source);
+  }
+
   processCodeMove(from, to) {
     this.#profile.moveCode(from, to);
   }
@@ -250,6 +258,10 @@ class MapProcessor extends LogReader {
       return this.createMap(id, time);
     };
     return map;
+  }
+
+  get sourceCode() {
+    return this.#profile.scripts_.source;
   }
 }
 
