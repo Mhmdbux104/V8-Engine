@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "714edfa2_79f64af3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-17T18:03:57Z",
+      "side": 1,
+      "message": "PTAL. See CL description for rationale. I\u0027m not including a repro case because (1) such a test would be slow and (2) we are unlikely to reintroduce the exact same bug, and I can\u0027t think of a way to write a generic test for this (covering all current and future object types).",
+      "revId": "c744cbed2776e287ce51425d5ccc48e51b96e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
