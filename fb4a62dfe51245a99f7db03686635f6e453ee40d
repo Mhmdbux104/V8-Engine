@@ -16,6 +16,40 @@
       "revId": "fb4a62dfe51245a99f7db03686635f6e453ee40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a5cfae8_be08865f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-17T14:24:41Z",
+      "side": 1,
+      "message": "Thanks! lgtm.",
+      "revId": "fb4a62dfe51245a99f7db03686635f6e453ee40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ce10f55_b4e6e25a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3793,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-17T14:24:41Z",
+      "side": 1,
+      "message": "Not for this cl, but we can change ToParameterConstant to take a TNode\u003cTIndex\u003e too and drop parameter_mode here I think",
+      "revId": "fb4a62dfe51245a99f7db03686635f6e453ee40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
