@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "364f904d_4ef6455d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2075,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-17T11:29:10Z",
+      "side": 1,
+      "message": "I was more thinking that we could move all these checks to builtin, and only do the receiver_map \u003d\u003d expected_map here. i.e. embed the map constant here. So something like \n\nmap_match \u003d __ TaggedEqual(value_map, HeapConstant(expected_map));\n__ GotoIf(map_match, \u0026done);\nCallBuiltin(Builtins::kDynamicMapChecks,...);\nDeoptimizeIf(); // Deoptimize or Bailout.\n__Goto(\u0026done);\n\nThe builtin would have to load the feedback vector and re-check for monomorphic check and polymorphic check.\n\nThere are very few cases where we stay monomorphic but with a different map. So I think that doesn\u0027t happen quite often. The common case is when we stay monomorphic with same map, and we can make that check fast by just a Tagged comparison. If we do what I am suggesting, for the case where we are monomorphic but with a different map we do call the builtin where as in this implementation we don\u0027t. Though I think that is a relatively uncommon one, so overall I think just moving all these checks to builtin might be good.",
+      "revId": "2b49d4b8d7325060a357b92cbe6543bda6a09d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
