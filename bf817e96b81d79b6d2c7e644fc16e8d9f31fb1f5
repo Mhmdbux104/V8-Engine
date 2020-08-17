@@ -295,6 +295,24 @@
     },
     {
       "key": {
+        "uuid": "83fd02ff_f572668d",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T10:24:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "159e8662_cb88b09f",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efddb1bc_aaafedeb",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 6
@@ -640,6 +658,24 @@
       "side": 1,
       "message": "I\u0027ve refactored the new engine into a new directory, `src/regexp/experimental`. I wanted to have two \"modules\" (header + implementation pairs), `compile` and `execution`. There\u0027s already `execution.cc` in a different directory, and `gn` complained about this. Is it really not supported to have two `.cc` files with the same name but in separate directories? For now the files are `src/regexp/experimental/regexp-experimental-{compilation, execution}.{cc, h}`, but that seems excessively long. `compilation.cc` is unused afaik, so at least that could be used (at the cost of some inconsistency).",
       "parentUuid": "72975524_47501ff8",
+      "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f812e6ce_027979ed",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T10:24:15Z",
+      "side": 1,
+      "message": "Afaik we already have same names in different dirs, what does it complain about?",
+      "parentUuid": "0d77eeda_67ae243e",
       "revId": "bf817e96b81d79b6d2c7e644fc16e8d9f31fb1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
