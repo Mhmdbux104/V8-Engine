@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a798d717_e85cc0d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-08-17T09:39:14Z",
+      "side": 1,
+      "message": "Hi there,\n\nThe Arm bits LGTM!\n\nThanks,\nPierre ",
+      "revId": "f48043236a50f2196a24196541a21023cc9f7b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
