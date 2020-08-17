@@ -33,6 +33,29 @@
       "revId": "056a814a19f82db312d869ed10f836658b4b8c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af9a249_64197353",
+        "filename": "tools/system-analyzer/map-panel/map-transitions-template.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-17T07:57:45Z",
+      "side": 1,
+      "message": "Does the follow also work (inside #transitionView)? \n  \n  scrollbar-width: none;\n\nMight be a bit cleaner.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "056a814a19f82db312d869ed10f836658b4b8c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
