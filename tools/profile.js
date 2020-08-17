@@ -226,8 +226,12 @@ Profile.prototype.addSourcePositions = function(
 /**
  * Adds script source code.
  */
-Profile.prototype.addScriptSource = function(script, source) {
+Profile.prototype.addScriptSource = function(script, url, source) {
   // CLI does not need source code => ignore.
+  this.scripts_ = {
+    name: url,
+    source: source
+  };
 };
 
 /**

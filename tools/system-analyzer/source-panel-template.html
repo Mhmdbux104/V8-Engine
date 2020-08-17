@@ -1,0 +1,33 @@
+<!-- Copyright 2020 the V8 project authors. All rights reserved.
+Use of this source code is governed by a BSD-style license that can be
+found in the LICENSE file. -->
+
+<style>
+  @import "./index.css";
+
+  #sourceField {
+    overflow-y: scroll;
+    max-height: 400px;
+  }
+  pre.code {
+  white-space: pre-wrap;
+  }
+  pre.code:before {
+    counter-reset: listing;
+  }
+  pre.code code {
+    counter-increment: listing;
+  }
+  pre.code code::before {
+    content: counter(listing) ". ";
+    display: inline-block;
+    width: 4em;
+    padding-left: auto;
+    margin-left: auto;
+    text-align: left;;
+  }
+</style>
+<div class="panel">
+  <h2>Source Panel</h2>
+  <pre class="code"></pre>
+</div>
