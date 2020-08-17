@@ -158,6 +158,24 @@
       "revId": "30daccd088b8ae5d9bacf651fdf95f0daa8f0ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e16fe89_0c7a73d4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-17T08:38:06Z",
+      "side": 1,
+      "message": "I didn\u0027t realize we are in the BytecodearrayData class here.\nAnyways, I still think we should remove the bytecodes_ member. It\u0027s fine with me to have a local variable bytecodes in this function:\n    auto bytecodes \u003d Handle\u003cBytecodeArray\u003e::cast(object());\nand then use that instead of bytecodes_ below.\n\nThe get method, however, should be eliminated here in the *Data class. The *Ref method of the same name should instead be changed to bypass the data() and do the direct access - namely by removing the \"if (data_-\u003eshould_access_heap()) {\" check and always doing the direct access.",
+      "parentUuid": "eb771caf_18f64060",
+      "revId": "30daccd088b8ae5d9bacf651fdf95f0daa8f0ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
