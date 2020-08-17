@@ -16,6 +16,23 @@
       "revId": "596b17a98280be4b46044fe163679132b601a9ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5538ce0a_15edc182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-17T16:15:20Z",
+      "side": 1,
+      "message": "PS3 lgtm, thanks!",
+      "revId": "596b17a98280be4b46044fe163679132b601a9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
