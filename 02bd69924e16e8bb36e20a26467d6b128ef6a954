@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "7df3f5b7_b3a6d547",
+        "filename": "src/deoptimizer/arm64/deoptimizer-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-17T12:49:18Z",
+      "side": 1,
+      "message": "It\u0027s generally preferred to avoid #ifdef\u0027s if possible and just use regular program control flow since it makes the code easier to read. The generated code will end up being the same either way since the ENABLE_CONTROL_FLOW_INTEGRITY_BOOL is a constexpr.",
+      "parentUuid": "8d11e7a8_30d2bb64",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98f37701_f3e7c573",
         "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
         "patchSetId": 5
@@ -100,6 +118,24 @@
       "side": 1,
       "message": "The idea here was that since SignAndCheckPC was only used in the deoptimizer it would make more sense to have it inside a deoptimizer-specific file.",
       "parentUuid": "98f37701_f3e7c573",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd70ad0_3900805e",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-17T12:49:18Z",
+      "side": 1,
+      "message": "I\u0027d still prefer all the pointer authentication things live in pointer-authentication-arm64.h so we only need a single dummy file for non-CFI builds rather than multiple.",
+      "parentUuid": "d6733ac3_154f8101",
       "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -141,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "dc439903_e7d3c0fe",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-17T12:49:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c85ee9e_cccdf682",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cecbbd6e_2e8470ee",
         "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
         "patchSetId": 5
@@ -170,6 +224,24 @@
       "side": 1,
       "message": "No, because then we would have a generic signing gadget in the code base that could be used by an attacker to sign and return a random address. Performing the check between the signing and the returning of the pc prevents that.",
       "parentUuid": "cecbbd6e_2e8470ee",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "594a90a0_76d9c393",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-17T12:49:18Z",
+      "side": 1,
+      "message": "Let\u0027s make the simulator logic the same then.",
+      "parentUuid": "769992d0_633880dc",
       "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -208,6 +280,24 @@
       "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec28b2aa_ab90a046",
+        "filename": "src/deoptimizer/deoptimizer-cfi-empty.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-17T12:49:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2dae574c_14a92110",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
