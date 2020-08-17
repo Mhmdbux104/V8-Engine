@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "9fca78fa_2dda9a4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-17T09:24:45Z",
+      "side": 1,
+      "message": "Thanks 😊",
+      "revId": "056a814a19f82db312d869ed10f836658b4b8c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1af9a249_64197353",
         "filename": "tools/system-analyzer/map-panel/map-transitions-template.html",
         "patchSetId": 2
@@ -71,6 +88,30 @@
       "side": 1,
       "message": "Missed the rest of the article, my suggestion is not working in chrome 😊",
       "parentUuid": "1af9a249_64197353",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "056a814a19f82db312d869ed10f836658b4b8c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148f92b2_582611e2",
+        "filename": "tools/system-analyzer/map-panel/map-transitions-template.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-17T09:24:45Z",
+      "side": 1,
+      "message": "Thanks for letting me know 😄",
+      "parentUuid": "7fb311f6_8e7366dc",
       "range": {
         "startLine": 21,
         "startChar": 0,
