@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "912a090b_61183a67",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-17T08:49:04Z",
+      "side": 1,
+      "message": "Related to the other comment, we restructured the code. Done",
+      "parentUuid": "3fc0d24c_a0c69aa7",
+      "revId": "30daccd088b8ae5d9bacf651fdf95f0daa8f0ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0a33337_374461b3",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 6
@@ -194,6 +212,24 @@
       "revId": "30daccd088b8ae5d9bacf651fdf95f0daa8f0ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8446cb4_9bca4c06",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-17T08:49:04Z",
+      "side": 1,
+      "message": "Ack. I understand what you meant now. Done",
+      "parentUuid": "0e16fe89_0c7a73d4",
+      "revId": "30daccd088b8ae5d9bacf651fdf95f0daa8f0ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
