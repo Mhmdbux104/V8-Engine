@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26b610e8_8c74a05b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-17T09:47:40Z",
+      "side": 1,
+      "message": "Worked only on the arm64 simulator fix, so Nico, PTAL at the latest PS, thanks!",
+      "revId": "1ac01e72062702e2294cbf3f78e475d97703d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "revId": "f02d4272c9ffe4d97a7171310a3f35a922b1ac3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4d93975_f66c8efc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-17T09:47:40Z",
+      "side": 1,
+      "message": "Good point, thanks! Added some basic test + the support we talked about for arm64 simulator: https://chromium-review.googlesource.com/c/v8/v8/+/2343072/17..18. If it looks ok to you, I\u0027ll add the same code to arm simulator.",
+      "parentUuid": "ccb65178_3795e540",
+      "revId": "f02d4272c9ffe4d97a7171310a3f35a922b1ac3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
