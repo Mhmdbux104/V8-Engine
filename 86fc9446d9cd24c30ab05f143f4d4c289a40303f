@@ -106,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "1dd20391_00e8fb45",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-17T08:22:04Z",
+      "side": 1,
+      "message": "This should be safe, although it might be better to use IsReadOnlyHeapObject from heap-write-barrier-inl.h, since this file is intended to be included in other components.",
+      "parentUuid": "999815b7_f47ee9f6",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 55
+      },
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbf2a3d0_5764f955",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 4
