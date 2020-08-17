@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5de0978b_1a3669c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-17T15:03:09Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nWe might need to do more work regarding the source position table, but this seems like a needed change.",
+      "revId": "ff4d6868c5de1a747bb7ecfb82c33d3bbe6de6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
