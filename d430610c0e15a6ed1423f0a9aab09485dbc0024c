@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a72655a6_cf7dd216",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-17T07:19:23Z",
+      "side": 0,
+      "message": "this should go through the proper deprecation process: https://v8.dev/docs/api#how-to-change-v8%E2%80%99s-public-api:~:text\u003dFor%20example%2C%20let%E2%80%99s%20say%20we%20want%20to%20rename%20function%20foo%20to%20function%20bar\n\nLet\u0027s mark this function V8_DEPRECATED and either delay this change until the next branch, or make it return, I guess, 0",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 19
+      },
+      "revId": "d430610c0e15a6ed1423f0a9aab09485dbc0024c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
