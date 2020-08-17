@@ -16,6 +16,23 @@
       "revId": "3108a3ad8de2c72ce6631f1e2be3080361dc9fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0112f7f2_5dde3f7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-17T08:57:43Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e PTAL, I\u0027m not 100% happy with this solution but OTOH the logger is used plenty in the parser so it\u0027s probably fine. Ideally there should be logger level locking I guess.\n\n+1 to adding a logger level mutex to avoid log events being mixed up, could we do that? Otherwise LGTM",
+      "revId": "3108a3ad8de2c72ce6631f1e2be3080361dc9fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
