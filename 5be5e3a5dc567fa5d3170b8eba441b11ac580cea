@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bcd22c6_8f22af03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T13:19:01Z",
+      "side": 1,
+      "message": "LGTM with comments, once tests pass.",
+      "revId": "5be5e3a5dc567fa5d3170b8eba441b11ac580cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6157b952_6af39853",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T13:19:01Z",
+      "side": 1,
+      "message": "nit: \u0027.\u0027",
+      "revId": "5be5e3a5dc567fa5d3170b8eba441b11ac580cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0714037_1d395b8d",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T13:19:01Z",
+      "side": 1,
+      "message": "nit: NOT_COMPILED instead of default.",
+      "revId": "5be5e3a5dc567fa5d3170b8eba441b11ac580cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
