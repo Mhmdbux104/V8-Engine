@@ -383,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "d4cd9e93_9ccc62ef",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T07:44:58Z",
+      "side": 1,
+      "message": "To elaborate, try this function in godbolt.org with MSVC compilers:\n\n int f(double a, int b, int c, int d, int e) {\n     return a+b+c+d+e;\n }\n\nBehavior is interesting. a: fp[0], b: gp[1], c: gp[2], ... Note the gp[1] instead of gp[0].\n\nAnother variant:\n\n int f(int a, int b, int c, int d, double e) {...}\n\nHere `e` is on the stack. Windows seems to behave very differently from linux here.",
+      "parentUuid": "1588c1fb_5bbf26ea",
+      "revId": "f3f189f5c31b280ddedcedd0835559280f3e6378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fea167b8_23ba77cf",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 8
