@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3f996beb_9ef66020",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5fdbd5_d77347ca",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25ef7dd9_88833ccf",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 10
@@ -50,6 +68,24 @@
       "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2df68e90_2fc8cab9",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ef7dd9_88833ccf",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "4edf3e57_bf920b0e",
+        "filename": "src/regexp/experimental/regexp-experimental-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "That comment should\u0027ve been removed anyway when I split up initialization and compilation.",
+      "parentUuid": "961800fd_4fc182ba",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4133d18d_5700e6e7",
         "filename": "src/regexp/experimental/regexp-experimental-compilation.cc",
         "patchSetId": 10
@@ -84,6 +138,24 @@
       "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1298dd22_c17c55af",
+        "filename": "src/regexp/experimental/regexp-experimental-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4133d18d_5700e6e7",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "a66059c1_9701d1d8",
+        "filename": "src/regexp/experimental/regexp-experimental-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b3f9585_d2a59d8d",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc539b5f_ec726372",
         "filename": "src/regexp/experimental/regexp-experimental-compilation.h",
         "patchSetId": 10
@@ -115,6 +205,24 @@
       "writtenOn": "2020-08-17T08:42:48Z",
       "side": 1,
       "message": "In V8 we usually don\u0027t use namespaces to bundle these things (yes I know there\u0027s a small exception in regexp.h). A class that inherits from AllStatic is more expected. Up to you.",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28f93108_53b0b838",
+        "filename": "src/regexp/experimental/regexp-experimental-compilation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "To do that I think I\u0027d have to merge the compilation and execution headers, because I can only declare the class once. Is that what you had in mind?",
+      "parentUuid": "cc539b5f_ec726372",
       "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -135,6 +243,24 @@
       "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b4d134_ed4e4e8b",
+        "filename": "src/regexp/experimental/regexp-experimental-execution.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4d64d3_9fce9bc4",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "25ecf27f_f8bd8399",
+        "filename": "src/regexp/experimental/regexp-experimental-execution.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2158af7a_3e5cd447",
+      "range": {
+        "startLine": 49,
+        "startChar": 59,
+        "endLine": 49,
+        "endChar": 68
+      },
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c215cbd3_0a5bbaf4",
         "filename": "src/regexp/experimental/regexp-experimental-execution.cc",
         "patchSetId": 10
@@ -175,6 +325,24 @@
       "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5cd6cb_c3b47739",
+        "filename": "src/regexp/experimental/regexp-experimental-execution.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c215cbd3_0a5bbaf4",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +363,24 @@
     },
     {
       "key": {
+        "uuid": "8e7accb5_5feb1c25",
+        "filename": "src/regexp/experimental/regexp-experimental-execution.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe29e9ea_dfeb2d68",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c20e253_76587e14",
         "filename": "src/regexp/experimental/regexp-experimental-execution.cc",
         "patchSetId": 10
@@ -209,6 +395,24 @@
       "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a81d1edd_92a28f0f",
+        "filename": "src/regexp/experimental/regexp-experimental-execution.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c20e253_76587e14",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -235,6 +439,30 @@
     },
     {
       "key": {
+        "uuid": "3f3459d2_f4765e63",
+        "filename": "src/regexp/experimental/regexp-experimental-execution.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a45ce5_c6ce4f27",
+      "range": {
+        "startLine": 141,
+        "startChar": 51,
+        "endLine": 141,
+        "endChar": 63
+      },
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18b54f07_d6cbb245",
         "filename": "src/regexp/experimental/regexp-experimental-execution.h",
         "patchSetId": 10
@@ -252,6 +480,24 @@
     },
     {
       "key": {
+        "uuid": "48f6cd9d_576bf1db",
+        "filename": "src/regexp/experimental/regexp-experimental-execution.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "I don\u0027t think we can avoid much. The `string.h` include was actually redundant, seems to be included in `regexp.h`. `regexp.h` is needed in `...execution.h` because we use the enum `RegExp::CallOrigin`, and `...compilation.h` needs the enum `JSRegExp::Flags` from `js-regexp.h`.",
+      "parentUuid": "18b54f07_d6cbb245",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d58304b8_ecab0fd1",
         "filename": "src/regexp/experimental/regexp-experimental-execution.h",
         "patchSetId": 10
@@ -263,6 +509,24 @@
       "writtenOn": "2020-08-17T08:42:48Z",
       "side": 1,
       "message": "Is this used somewhere outside the .cc file? If not, let\u0027s move the declaration there.",
+      "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6464fd77_742ba60c",
+        "filename": "src/regexp/experimental/regexp-experimental-execution.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-08-17T10:12:52Z",
+      "side": 1,
+      "message": "It\u0027s used in `RegExpGlobalCache::FetchNext()` similarly to the `RawExec`s of the other engines.",
+      "parentUuid": "d58304b8_ecab0fd1",
       "revId": "b3a4e9438c5c5013bb93c67c988821720700c391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
