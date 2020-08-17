@@ -16,6 +16,24 @@
       "revId": "2b49d4b8d7325060a357b92cbe6543bda6a09d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "195a0116_748f4829",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2075,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-17T11:47:32Z",
+      "side": 1,
+      "message": "We could also create two different builtins, one that migrates the instance on a deprecated map and the other that doesn\u0027t. Depending on p.flags() \u0026 CheckMapsFlag::kTryMigrateInstance we could call the correct builtin. That way we won\u0027t do extra checks when not necessary.",
+      "parentUuid": "364f904d_4ef6455d",
+      "revId": "2b49d4b8d7325060a357b92cbe6543bda6a09d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
