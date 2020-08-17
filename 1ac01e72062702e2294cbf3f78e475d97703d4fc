@@ -51,6 +51,24 @@
       "revId": "1ac01e72062702e2294cbf3f78e475d97703d4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d19ec7f9_6dca2ad2",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-17T12:16:09Z",
+      "side": 1,
+      "message": "One of Jakob\u0027s points was that this solution is host-architecture dependent. E.g. if the host is running x64 with Windows, we might get an issue, because when we pass \u003e4 args, the rest end up written on the stack in reverse order (https://docs.microsoft.com/en-us/cpp/build/x64-calling-convention?view\u003dvs-2019#parameter-passing). So I\u0027m now running a MSVC build to prove or disprove that: https://ci.chromium.org/p/v8/builders/try/v8_win64_msvc_rel_ng/b8871720921784109536?",
+      "parentUuid": "d016bc11_a6585946",
+      "revId": "1ac01e72062702e2294cbf3f78e475d97703d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
