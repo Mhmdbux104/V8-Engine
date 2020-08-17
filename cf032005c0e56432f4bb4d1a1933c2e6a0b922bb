@@ -62,6 +62,30 @@
       "revId": "cf032005c0e56432f4bb4d1a1933c2e6a0b922bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e484ca63_b3058166",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-17T08:39:45Z",
+      "side": 1,
+      "message": "ah yes, you can use thead for this, and add a tbody for the content.",
+      "parentUuid": "c2e9f77f_27e7c1e2",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "cf032005c0e56432f4bb4d1a1933c2e6a0b922bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
