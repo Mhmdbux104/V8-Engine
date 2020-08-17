@@ -33,6 +33,24 @@
       "revId": "9fc106e837dadd90bf614a6de0176cdc8b9a63d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6f6798_861181e2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-17T10:09:51Z",
+      "side": 1,
+      "message": "As you pointed out offline, if this is an issue then it\u0027s already an issue before this change. So let\u0027s land this CL in any case and then think about the potential races.",
+      "parentUuid": "7ccb016a_cfa0dd36",
+      "revId": "9fc106e837dadd90bf614a6de0176cdc8b9a63d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
