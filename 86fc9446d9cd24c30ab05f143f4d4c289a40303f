@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "011aa95c_3eb22c4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T06:33:12Z",
+      "side": 1,
+      "message": "+Dominik for a question below.\n\nLooking good overall, thanks! One more general comment in code-generator-x64.cc.",
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80f49afa_258bcb93",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T06:33:12Z",
+      "side": 1,
+      "message": "At other spots we check is_int32 in this case; but I like your approach for more predictable perf.",
+      "range": {
+        "startLine": 171,
+        "startChar": 50,
+        "endLine": 171,
+        "endChar": 77
+      },
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1227e9c8_f5f9e755",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 4
@@ -36,6 +76,81 @@
         "endLine": 180,
         "endChar": 55
       },
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999815b7_f47ee9f6",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T06:33:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure and things are currently happening in this space.. Dominik ptal.",
+      "parentUuid": "1227e9c8_f5f9e755",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 55
+      },
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbf2a3d0_5764f955",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T06:33:12Z",
+      "side": 1,
+      "message": "nit: is_int32",
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fbcd66c_9527ed2f",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T06:33:12Z",
+      "side": 1,
+      "message": "nit: I\u0027d put this on CallDescriptor.",
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27cbe33f_4826d5ac",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4726,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-17T06:33:12Z",
+      "side": 1,
+      "message": "I wonder if we should simplify these two spots and move this logic into Move(Register, Handle). Here, the impl would just be `Move(dst, src_object)`, and inside Move we could handle all optimizations. That would also address one of the TODOs inside Move.\n\nInside Move, there are three cases:\n\n1. Generating builtins, loads must be through kRootRegister\n2. Compressed ptrs, movl + RelocInfo.\n3. Everything else, go for the best available load variant.\n\nActually I\u0027m curious how the optimization you\u0027re adding here differs from a compressed ptr, it seems like the only difference is that we don\u0027t emit a RelocInfo? Where does the speedup come from?",
       "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
