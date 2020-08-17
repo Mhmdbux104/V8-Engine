@@ -45,9 +45,13 @@ void AllocationCounter::RemoveAllocationObserver(AllocationObserver* observer) {
                          [observer](const AllocationObserverCounter& aoc) {
                            return aoc.observer_ == observer;
                          });
+
+  // If observer wasn't found, there is nothing left to do.
+  if (it == observers_.end()) return;
   DCHECK_NE(observers_.end(), it);
 
   if (step_in_progress_) {
+    DCHECK_EQ(pending_removed_.count(observer), 0);
     pending_removed_.insert(observer);
     return;
   }
