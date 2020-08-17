@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd66a40b_44b0d843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-17T13:21:50Z",
+      "side": 1,
+      "message": "I started working on Source Panel. This CL is not complete. I\u0027m trying to figure out from where to fetch and load the JS file. Any feedback is really appreciated. 😊",
+      "revId": "9cad39ca0bc3912b5c1299bd8285d1042085e14f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
