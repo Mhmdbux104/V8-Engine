@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "9ef4ff1c_87d6c4f8",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-17T11:00:11Z",
+      "side": 1,
+      "message": "I think it is okay since \"no heap allocation\" property is important even in the release mode.",
+      "parentUuid": "c15a779c_6175dea4",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 31
+      },
+      "revId": "0377a48d936df4f76b640c7edb2d7ad27a6d7008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a654c0fc_c6108b07",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 1
@@ -284,6 +308,30 @@
       "side": 1,
       "message": "I don\u0027t think it can (this is the main thread of the Isolate), this is just conservative coding for ensuring the \"don\u0027t allocate while holding the mutex\" invariant.\n\n-\u003e For code simplicity, making heap allocation disallowed here too, now that I\u0027m using the NoHeapAllocationMutexGuard. We could strictly speaking allow it, since we\u0027re not holding the mutex, but prob not worth the added complexity.",
       "parentUuid": "aaf6d34c_cdaeaf53",
+      "range": {
+        "startLine": 488,
+        "startChar": 7,
+        "endLine": 488,
+        "endChar": 22
+      },
+      "revId": "0377a48d936df4f76b640c7edb2d7ad27a6d7008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a6ac99_eecc41e6",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-17T11:00:11Z",
+      "side": 1,
+      "message": "+1 to keeping it simple. Background threads cannot GC if the main thread is blocked.",
+      "parentUuid": "cf4c351b_7d1040f0",
       "range": {
         "startLine": 488,
         "startChar": 7,
