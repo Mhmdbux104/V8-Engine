@@ -208,21 +208,12 @@ void Code::clear_padding() {
          CodeSize() - (data_end - address()));
 }
 
-ByteArray Code::SourcePositionTableIfCollected() const {
-  ReadOnlyRoots roots = GetReadOnlyRoots();
-  Object maybe_table = source_position_table();
-  if (maybe_table.IsUndefined(roots) || maybe_table.IsException(roots)) {
-    return roots.empty_byte_array();
-  }
-  DCHECK(maybe_table.IsByteArray());
-  return ByteArray::cast(maybe_table);
-}
-
 ByteArray Code::SourcePositionTable() const {
   Object maybe_table = source_position_table();
-  DCHECK(!maybe_table.IsUndefined() && !maybe_table.IsException());
-  DCHECK(maybe_table.IsByteArray());
-  return ByteArray::cast(maybe_table);
+  if (maybe_table.IsByteArray()) return ByteArray::cast(maybe_table);
+  ReadOnlyRoots roots = GetReadOnlyRoots();
+  DCHECK(maybe_table.IsUndefined(roots) || maybe_table.IsException(roots));
+  return roots.empty_byte_array();
 }
 
 Object Code::next_code_link() const {
@@ -711,6 +702,8 @@ ACCESSORS(BytecodeArray, constant_pool, FixedArray, kConstantPoolOffset)
 ACCESSORS(BytecodeArray, handler_table, ByteArray, kHandlerTableOffset)
 ACCESSORS(BytecodeArray, source_position_table, Object,
           kSourcePositionTableOffset)
+SYNCHRONIZED_ACCESSORS(BytecodeArray, synchronized_source_position_table,
+                       Object, kSourcePositionTableOffset)
 
 void BytecodeArray::clear_padding() {
   int data_size = kHeaderSize + length();
@@ -735,18 +728,15 @@ void BytecodeArray::SetSourcePositionsFailedToCollect() {
   set_source_position_table(GetReadOnlyRoots().exception());
 }
 
-ByteArray BytecodeArray::SourcePositionTable() const {
-  Object maybe_table = source_position_table();
+// Return the source position table (or empty array if the table doesn't exist).
+// WARNING: This function is also called from a background thread, hence changes
+// to how it accesses the heap can easily lead to bugs.
+ByteArray BytecodeArray::SourcePositionTable() const {  // XXX Rename
+  Object maybe_table = synchronized_source_position_table();
   if (maybe_table.IsByteArray()) return ByteArray::cast(maybe_table);
   ReadOnlyRoots roots = GetReadOnlyRoots();
-  DCHECK(maybe_table.IsException(roots));
+  DCHECK(maybe_table.IsUndefined(roots) || maybe_table.IsException(roots));
   return roots.empty_byte_array();
-}
-
-ByteArray BytecodeArray::SourcePositionTableIfCollected() const {
-  if (!HasSourcePositionTable()) return GetReadOnlyRoots().empty_byte_array();
-
-  return SourcePositionTable();
 }
 
 int BytecodeArray::BytecodeArraySize() { return SizeFor(this->length()); }
