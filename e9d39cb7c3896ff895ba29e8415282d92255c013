@@ -16,6 +16,57 @@
       "revId": "e9d39cb7c3896ff895ba29e8415282d92255c013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0a51b75_c043b8f9",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-18T15:43:11Z",
+      "side": 1,
+      "message": "This is a code path which is not taken during standard compilation. I think you have to put this code in {NativeModule::PublishCode}.",
+      "revId": "e9d39cb7c3896ff895ba29e8415282d92255c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9912afb_2e84a2e8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-18T15:43:11Z",
+      "side": 1,
+      "message": "Storing a shared_ptr is problematic since it won\u0027t allow the NativeModule to die before tier-up is finished. That would result in unnecessary compilation and delayed freeing of code space. I think we should switch to a weak pointer here, and if in the callback we cannot re-gain a shared_ptr from it, then we just don\u0027t report anything.",
+      "revId": "e9d39cb7c3896ff895ba29e8415282d92255c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37333cab_16f7de60",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-18T15:43:11Z",
+      "side": 1,
+      "message": "Can we use the more explicit \"fetch_add\" method instead? That makes it way easier to see that this is an atomic update.",
+      "revId": "e9d39cb7c3896ff895ba29e8415282d92255c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
