@@ -1413,7 +1413,7 @@ MaybeHandle<HeapObject> JSProxy::GetPrototype(Handle<JSProxy> proxy) {
 MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
   Isolate* isolate = it->isolate();
   Handle<Object> structure = it->GetAccessors();
-  Handle<Object> receiver = it->GetReceiver();
+  Handle<Object> receiver = it->GetReceiverForAccessorCall();
   // In case of global IC, the receiver is the global object. Replace by the
   // global proxy.
   if (receiver->IsJSGlobalObject()) {
@@ -1514,7 +1514,7 @@ Maybe<bool> Object::SetPropertyWithAccessor(
     Maybe<ShouldThrow> maybe_should_throw) {
   Isolate* isolate = it->isolate();
   Handle<Object> structure = it->GetAccessors();
-  Handle<Object> receiver = it->GetReceiver();
+  Handle<Object> receiver = it->GetReceiverForAccessorCall();
   // In case of global IC, the receiver is the global object. Replace by the
   // global proxy.
   if (receiver->IsJSGlobalObject()) {
