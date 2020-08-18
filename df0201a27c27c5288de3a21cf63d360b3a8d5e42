@@ -33,6 +33,23 @@
       "revId": "df0201a27c27c5288de3a21cf63d360b3a8d5e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e06ac7ff_9f00b5e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-18T08:48:09Z",
+      "side": 1,
+      "message": "GC related parts lgtm",
+      "revId": "df0201a27c27c5288de3a21cf63d360b3a8d5e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
