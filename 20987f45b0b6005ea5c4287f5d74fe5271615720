@@ -16,6 +16,46 @@
       "revId": "20987f45b0b6005ea5c4287f5d74fe5271615720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20a6527b_e020f9a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-18T20:32:54Z",
+      "side": 1,
+      "message": "Sorry, I only looked at minimizing the function, I didn\u0027t check if we could minimize the test header as well.",
+      "revId": "20987f45b0b6005ea5c4287f5d74fe5271615720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e99a7b75_640fb074",
+        "filename": "test/mjsunit/regress/wasm/regress-1116019.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-18T20:32:54Z",
+      "side": 1,
+      "message": "I just realized that we could make the repro even smaller.\n* We don\u0027t need a table;\n* We don\u0027t need element segments;\n\nWe could also remove the parameters, and make the memory smaller. With a smaller memory we would have to adjust the offset.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "20987f45b0b6005ea5c4287f5d74fe5271615720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
