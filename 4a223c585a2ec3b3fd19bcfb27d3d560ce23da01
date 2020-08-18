@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "b43adac3_78dfebb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-18T13:48:06Z",
+      "side": 1,
+      "message": "Thanks for the early look! A few responses below, will follow up on the rest in a bit.",
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f130c6c_917080df",
         "filename": "src/compiler/backend/instruction-selector.cc",
         "patchSetId": 2
@@ -30,6 +47,24 @@
       "writtenOn": "2020-08-18T13:09:25Z",
       "side": 1,
       "message": "I\u0027m not sure what this is trying to do? Is this why you have issues with argument adapter frames currently?",
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6496bdc9_98ad7e4f",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-18T13:48:06Z",
+      "side": 1,
+      "message": "It\u0027s a dirty wip hack, and yes it\u0027s the spot where the issues involves AA frames comes from. I\u0027m going to fix this before putting this review up for real.",
+      "parentUuid": "8f130c6c_917080df",
       "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "e2a0d588_7f5c447c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3717,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-18T13:48:06Z",
+      "side": 1,
+      "message": "It\u0027s necessary because Bind requires effect/control to be nullptr. I have separate CLs (https://chromium-review.googlesource.com/c/v8/v8/+/2362690) that clean this up for both Unreachable and TailCall that I will land before this CL.",
+      "parentUuid": "f1e7c7df_9cffb4aa",
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12bcf2cd_6436d1c0",
         "filename": "src/compiler/graph-assembler.cc",
         "patchSetId": 2
@@ -138,6 +191,30 @@
       "writtenOn": "2020-08-18T13:09:25Z",
       "side": 1,
       "message": "Should we call it something else then? Maybe something like TestIfTierUpRequested or similar?",
+      "range": {
+        "startLine": 407,
+        "startChar": 29,
+        "endLine": 407,
+        "endChar": 78
+      },
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd4b6de_03e97b45",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-18T13:48:06Z",
+      "side": 1,
+      "message": "Yes another name makes sense, given the current naming convention.\n\nOTOH (unrelated to this CL) I\u0027d vote for clarifying the deopting opcodes by calling them DeoptIfNotSmi or IfNotSmiDeoptimize or similar. As someone new to TF it\u0027s not at all clear that CheckX opcodes deopt.",
+      "parentUuid": "9559b2c8_3ba4cf6e",
       "range": {
         "startLine": 407,
         "startChar": 29,
