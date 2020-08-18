@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 
+#include <atomic>
 #include <cstdarg>
 
 #include "src/base/compiler-specific.h"
@@ -30,7 +31,7 @@ class Log {
  public:
   Log(Logger* log, const char* log_file_name);
   // Disables logging, but preserves acquired resources.
-  void stop() { is_stopped_ = true; }
+  void stop() { is_enabled_.store(true, std::memory_order_relaxed); }
 
   static bool InitLogAtStart() {
     return FLAG_log || FLAG_log_api || FLAG_log_code || FLAG_log_handles ||
@@ -47,7 +48,7 @@ class Log {
   FILE* Close();
 
   // Returns whether logging is enabled.
-  bool IsEnabled() { return !is_stopped_ && output_handle_ != nullptr; }
+  bool IsEnabled() { return is_enabled_.load(std::memory_order_relaxed); }
 
   // Size of buffer used for formatting log messages.
   static const int kMessageBufferSize = 2048;
@@ -112,13 +113,13 @@ class Log {
     return length;
   }
 
-  // Whether logging is stopped (e.g. due to insufficient resources).
-  bool is_stopped_;
-
   // When logging is active output_handle_ is used to store a pointer to log
   // destination.  mutex_ should be acquired before using output_handle_.
   FILE* output_handle_;
   OFStream os_;
+
+  // Whether logging is stopped (e.g. due to insufficient resources).
+  std::atomic<bool> is_enabled_;
 
   // mutex_ is a Mutex used for enforcing exclusive
   // access to the formatting buffer and the log file or log memory buffer.
