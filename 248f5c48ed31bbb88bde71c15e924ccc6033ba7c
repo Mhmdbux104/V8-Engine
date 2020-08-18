@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca51c7f8_c68cfa53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-18T08:17:18Z",
+      "side": 1,
+      "message": "PTAL. There was a line missing to skip wasm fuzzer tests in jitless (other wasm fuzzers were already skipped).",
+      "revId": "248f5c48ed31bbb88bde71c15e924ccc6033ba7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
