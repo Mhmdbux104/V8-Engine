@@ -224,6 +224,30 @@
       "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1bedec8_4a1e7dbc",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T14:42:53Z",
+      "side": 1,
+      "message": "\u003e OTOH (unrelated to this CL) I\u0027d vote for clarifying the deopting opcodes by calling them DeoptIfNotSmi or IfNotSmiDeoptimize or similar. As someone new to TF it\u0027s not at all clear that CheckX opcodes deopt.\n\nAgreed!",
+      "parentUuid": "fbd4b6de_03e97b45",
+      "range": {
+        "startLine": 407,
+        "startChar": 29,
+        "endLine": 407,
+        "endChar": 78
+      },
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
