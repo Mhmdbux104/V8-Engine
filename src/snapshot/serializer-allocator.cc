@@ -35,6 +35,27 @@ uint32_t SerializerAllocator::TargetChunkSize(SnapshotSpace space) {
   return custom_chunk_size_;
 }
 
+void SerializerAllocator::MaybePutNextChunk(SnapshotSpace space,
+                                            uint32_t size) {
+  const int space_number = static_cast<int>(space);
+  DCHECK(IsPreAllocatedSpace(space));
+  DCHECK(size > 0 && size <= PageSizeOfSpace(space));
+
+  // Maps are allocated through AllocateMap.
+  DCHECK_NE(SnapshotSpace::kMap, space);
+
+  uint32_t old_chunk_size = pending_chunk_[space_number];
+  uint32_t new_chunk_size = old_chunk_size + size;
+  // Start a new chunk if the new size exceeds the target chunk size.
+  // We may exceed the target chunk size if the single object size does.
+  if (new_chunk_size > TargetChunkSize(space) && old_chunk_size != 0) {
+    serializer_->PutNextChunk(space);
+    completed_chunks_[space_number].push_back(pending_chunk_[space_number]);
+    pending_chunk_[space_number] = 0;
+    new_chunk_size = size;
+  }
+}
+
 SerializerReference SerializerAllocator::Allocate(SnapshotSpace space,
                                                   uint32_t size) {
   const int space_number = static_cast<int>(space);

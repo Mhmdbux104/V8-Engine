@@ -22,6 +22,8 @@ class SerializerAllocator final {
   SerializerReference AllocateLargeObject(uint32_t size);
   SerializerReference AllocateOffHeapBackingStore();
 
+  void MaybePutNextChunk(SnapshotSpace space, uint32_t size);
+
   void UseCustomChunkSize(uint32_t chunk_size);
 
 #ifdef DEBUG
