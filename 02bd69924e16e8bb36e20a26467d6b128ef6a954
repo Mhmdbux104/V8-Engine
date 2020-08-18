@@ -374,6 +374,24 @@
     },
     {
       "key": {
+        "uuid": "ed260c76_56eb754a",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-08-18T12:48:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "847f787d_579aa9a3",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfc8729b_3cd3afe6",
         "filename": "src/deoptimizer/deoptimizer-cfi-empty.cc",
         "patchSetId": 5
