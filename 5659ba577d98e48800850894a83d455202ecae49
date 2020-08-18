@@ -16,6 +16,213 @@
       "revId": "5659ba577d98e48800850894a83d455202ecae49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8753a3c_717ee39b",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T16:38:22Z",
+      "side": 1,
+      "message": "inconsistent naming.",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 20
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f68d8c1b_d1303bd8",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T16:38:22Z",
+      "side": 1,
+      "message": "Create proper limited interfaces with components and don\u0027t just reach into them because methods and properties happen to be public.\n\nThink about what the minimal interface is needed to make this work.",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 61
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe8b256a_c0f7948d",
+        "filename": "tools/system-analyzer/timeline/timeline-track-template.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T16:38:22Z",
+      "side": 1,
+      "message": "common property to both, move to common style.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 15
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a38cf46_2c472f8c",
+        "filename": "tools/system-analyzer/timeline/timeline-track-template.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T16:38:22Z",
+      "side": 1,
+      "message": "let\u0027s rename them to be less confusing. *Handler are usually event handlers.\nI think you want left/rightHandle and selection.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 36
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bdb885b_5132e666",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T16:38:22Z",
+      "side": 1,
+      "message": "Don\u0027t you already set this in CSS?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 45
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cba4a2f1_acf56ea0",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T16:38:22Z",
+      "side": 1,
+      "message": "early return is usually more readable",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44ce969_34d1c812",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T16:38:22Z",
+      "side": 1,
+      "message": "After some thinking, the interface will become much easier if you\n- convert every click position to time first\n- record a selectionMouseDownTime position on mouse down\n- record a selectionMouseUpTime position on mouse move\n\nThen start is the min of the two, and end the max and you don\u0027t have to keep track whether you selected the start or the end.",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ef2bff_dde800b1",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T16:38:22Z",
+      "side": 1,
+      "message": "I would imagine that on mouseUp you would only have stuff selected before. Unless you click outside the timeline view and drag into it.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 34
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "606512a1_3a7b88b3",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T16:38:22Z",
+      "side": 1,
+      "message": "confusing naming: *handler is for event handlers.",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 25
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
