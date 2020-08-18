@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c16fa62_cf14948d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T12:34:33Z",
+      "side": 1,
+      "message": "I prefer the old name - I prefer we have a more specific name given how many different types of caches we have.",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "4a5fbff8980708c686eb1e83f924f21760137d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc9ca0b_95a03e48",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T12:34:33Z",
+      "side": 1,
+      "message": "Can we move this somewhere it can be used both here and in runtime-compiler.cc",
+      "revId": "4a5fbff8980708c686eb1e83f924f21760137d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ba0d6e_38ad3bca",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T12:34:33Z",
+      "side": 1,
+      "message": "In my view --stress-opt should always stress the top-tier, not the next tier up.",
+      "revId": "4a5fbff8980708c686eb1e83f924f21760137d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
