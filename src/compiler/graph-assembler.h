@@ -254,10 +254,16 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   CHECKED_ASSEMBLER_MACH_BINOP_LIST(BINOP_DECL)
 #undef BINOP_DECL
 
-  // Debugging
   Node* DebugBreak();
 
+  // Unreachable nodes are similar to Goto in that they reset effect/control to
+  // nullptr and it's thus not possible to append other nodes without first
+  // binding a new label.
   Node* Unreachable();
+  // This special variant doesn't connect the Unreachable node to end, and does
+  // not reset current effect/control. Intended only for special use-cases like
+  // lowering DeadValue.
+  Node* UnreachableWithoutConnectToEnd();
 
   Node* IntPtrEqual(Node* left, Node* right);
   Node* TaggedEqual(Node* left, Node* right);
@@ -377,7 +383,6 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   // finalized block (which may be different from the original block).
   BasicBlock* FinalizeCurrentBlock(BasicBlock* block);
 
-  void ConnectUnreachableToEnd();
   void ConnectTailCallToEnd();
 
   Control control() { return Control(control_); }
@@ -485,6 +490,8 @@ class V8_EXPORT_PRIVATE GraphAssembler {
                                   Node* if_false_control,
                                   BasicBlock* if_true_block,
                                   BasicBlock* if_false_block);
+
+  void ConnectUnreachableToEnd();
 
   Zone* temp_zone_;
   MachineGraph* mcgraph_;

@@ -639,6 +639,13 @@ Node* GraphAssembler::DebugBreak() {
 }
 
 Node* GraphAssembler::Unreachable() {
+  Node* result = UnreachableWithoutConnectToEnd();
+  ConnectUnreachableToEnd();
+  InitializeEffectControl(nullptr, nullptr);
+  return result;
+}
+
+Node* GraphAssembler::UnreachableWithoutConnectToEnd() {
   return AddNode(
       graph()->NewNode(common()->Unreachable(), effect(), control()));
 }
