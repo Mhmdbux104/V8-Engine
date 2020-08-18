@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "126bb1c5_bb0fc022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-18T15:47:26Z",
+      "side": 1,
+      "message": "Now user can start selection anywhere on the timeline and make adjustments using the drag handlers. Improves the user experience 😊 👍",
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
