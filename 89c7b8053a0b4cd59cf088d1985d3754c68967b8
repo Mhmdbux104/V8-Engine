@@ -16,6 +16,75 @@
       "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f9313ec_247a8527",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T07:45:32Z",
+      "side": 1,
+      "message": "if you return the scripts above, this is not necessary.\n\nPlease add a `get script` helper that get\u0027s the script where this IC\u0027s source position is (see above, findEntry...).",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 3
+      },
+      "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe8ba2b_e314fb20",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T07:45:32Z",
+      "side": 1,
+      "message": "- this is not correct\n- script is not used",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 36
+      },
+      "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4d080b_2fd97821",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T07:45:32Z",
+      "side": 1,
+      "message": "I would prefer if you would not upload intermediate code.\n\nIt makes it much easier for me to review if you upload only the cleaned up code.\n\nOr if you prefer having many intermediate steps, you can do that and I only review once you pinged me and the CL is ready.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 8
+      },
+      "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
