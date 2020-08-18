@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "44294576_ac1eb218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-18T07:35:58Z",
+      "side": 1,
+      "message": "I think we have to decide now whether we somehow want to return std::pair\u003cMessage, Promise\u003e or just the message, since we cannot easily change the API afterwards.\n\nThe rest will be on the embedder side anyway, so no additional work required there IMO.",
+      "parentUuid": "3a9ccf66_6b75b208",
+      "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "634dc1d0_264cb2c9",
         "filename": "src/objects/source-text-module.cc",
         "patchSetId": 6
