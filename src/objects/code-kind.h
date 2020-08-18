@@ -77,11 +77,6 @@ inline constexpr bool CodeKindChecksOptimizationMarker(CodeKind kind) {
          kind == CodeKind::NATIVE_CONTEXT_INDEPENDENT;
 }
 
-inline CodeKind CodeKindForTopTier() {
-  return FLAG_turbo_nci_as_highest_tier ? CodeKind::NATIVE_CONTEXT_INDEPENDENT
-                                        : CodeKind::OPTIMIZED_FUNCTION;
-}
-
 // The dedicated CodeKindFlag enum represents all code kinds in a format
 // suitable for bit sets.
 enum class CodeKindFlag {
