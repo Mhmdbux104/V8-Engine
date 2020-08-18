@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82072ac3_7ef8d77a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-18T09:09:31Z",
+      "side": 1,
+      "message": "Ross PTAL\nThis was reverted but it seems to be unrelated since A) this is a cleanup CL that inlines constant values, and B) A second CL was reverted later on that seemed to have been the cause",
+      "revId": "3a283dd6a1045b4f85bc8a2a2bdf2dd1f944f055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
