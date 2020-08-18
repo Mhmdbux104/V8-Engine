@@ -16,6 +16,23 @@
       "revId": "658a787e611a66b0bfca2232013fcc9e2c53120b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae8ac528_f292d8e8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-18T13:56:30Z",
+      "side": 1,
+      "message": "Let\u0027s put a DCHECK(data_-\u003eshould_access_heap()) at the beginning of these methods.",
+      "revId": "658a787e611a66b0bfca2232013fcc9e2c53120b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
