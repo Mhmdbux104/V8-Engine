@@ -74,24 +74,52 @@ std::ostream& operator<<(std::ostream& os, OptimizationReason reason) {
   return os << OptimizationReasonToString(reason);
 }
 
-RuntimeProfiler::RuntimeProfiler(Isolate* isolate)
-    : isolate_(isolate), any_ic_changed_(false) {}
+namespace {
 
-static void TraceRecompile(JSFunction function, const char* reason,
-                           const char* type, Isolate* isolate) {
+void TraceInOptimizationQueue(JSFunction function) {
+  if (FLAG_trace_opt_verbose) {
+    PrintF("[function ");
+    function.PrintName();
+    PrintF(" has been marked manually for optimization]\n");
+  }
+}
+
+void TraceHeuristicOptimizationDisallowed(JSFunction function) {
+  if (FLAG_trace_opt_verbose) {
+    PrintF("[function ");
+    function.PrintName();
+    PrintF(" has been marked manually for optimization]\n");
+  }
+}
+
+void TraceRecompile(JSFunction function, OptimizationReason reason,
+                    Isolate* isolate) {
   if (FLAG_trace_opt) {
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintF(scope.file(), "[marking ");
     function.ShortPrint(scope.file());
-    PrintF(scope.file(), " for %s recompilation, reason: %s", type, reason);
+    PrintF(scope.file(), " for optimized recompilation, reason: %s",
+           OptimizationReasonToString(reason));
     PrintF(scope.file(), "]\n");
   }
 }
 
+void TraceNCIRecompile(JSFunction function, OptimizationReason reason) {
+  if (FLAG_trace_turbo_nci) {
+    StdoutStream os;
+    os << "NCI tierup mark: " << Brief(function) << ", "
+       << OptimizationReasonToString(reason) << std::endl;
+  }
+}
+
+}  // namespace
+
+RuntimeProfiler::RuntimeProfiler(Isolate* isolate)
+    : isolate_(isolate), any_ic_changed_(false) {}
+
 void RuntimeProfiler::Optimize(JSFunction function, OptimizationReason reason) {
   DCHECK_NE(reason, OptimizationReason::kDoNotOptimize);
-  TraceRecompile(function, OptimizationReasonToString(reason), "optimized",
-                 isolate_);
+  TraceRecompile(function, reason, isolate_);
   function.MarkForOptimization(ConcurrencyMode::kConcurrent);
 }
 
@@ -125,23 +153,14 @@ void RuntimeProfiler::AttemptOnStackReplacement(InterpretedFrame* frame,
 void RuntimeProfiler::MaybeOptimize(JSFunction function,
                                     InterpretedFrame* frame) {
   if (function.IsInOptimizationQueue()) {
-    if (FLAG_trace_opt_verbose) {
-      PrintF("[function ");
-      function.PrintName();
-      PrintF(" is already in optimization queue]\n");
-    }
+    TraceInOptimizationQueue(function);
     return;
   }
-  if (FLAG_testing_d8_test_runner) {
-    if (!PendingOptimizationTable::IsHeuristicOptimizationAllowed(isolate_,
-                                                                  function)) {
-      if (FLAG_trace_opt_verbose) {
-        PrintF("[function ");
-        function.PrintName();
-        PrintF(" has been marked manually for optimization]\n");
-      }
-      return;
-    }
+  if (FLAG_testing_d8_test_runner &&
+      !PendingOptimizationTable::IsHeuristicOptimizationAllowed(isolate_,
+                                                                function)) {
+    TraceHeuristicOptimizationDisallowed(function);
+    return;
   }
 
   if (FLAG_always_osr) {
@@ -157,6 +176,34 @@ void RuntimeProfiler::MaybeOptimize(JSFunction function,
       ShouldOptimize(function, function.shared().GetBytecodeArray());
 
   if (reason != OptimizationReason::kDoNotOptimize) {
+    Optimize(function, reason);
+  }
+}
+
+void RuntimeProfiler::MaybeOptimize(JSFunction function) {
+  DCHECK_EQ(function.code().kind(), CodeKind::NATIVE_CONTEXT_INDEPENDENT);
+
+  if (function.IsInOptimizationQueue()) {
+    TraceInOptimizationQueue(function);
+    return;
+  }
+  if (FLAG_testing_d8_test_runner &&
+      !PendingOptimizationTable::IsHeuristicOptimizationAllowed(isolate_,
+                                                                function)) {
+    TraceHeuristicOptimizationDisallowed(function);
+    return;
+  }
+
+  // Note: NCI code does not OSR except when FLAG_turbo_nci_as_highest_tier
+  // is enabled, in which case we do not tier up from NCI code.
+
+  if (function.shared().optimization_disabled()) return;
+
+  OptimizationReason reason =
+      ShouldOptimize(function, function.shared().GetBytecodeArray());
+
+  if (reason != OptimizationReason::kDoNotOptimize) {
+    TraceNCIRecompile(function, reason);
     Optimize(function, reason);
   }
 }
@@ -190,7 +237,7 @@ bool RuntimeProfiler::MaybeOSR(JSFunction function, InterpretedFrame* frame) {
 
 OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
                                                    BytecodeArray bytecode) {
-  if (function.HasAvailableOptimizedCode()) {
+  if (function.ActiveTierIsTurbofan()) {
     return OptimizationReason::kDoNotOptimize;
   }
   int ticks = function.feedback_vector().profiler_ticks();
@@ -229,7 +276,7 @@ void RuntimeProfiler::MarkCandidatesForOptimizationFromBytecode() {
                "V8.MarkCandidatesForOptimization");
 
   // Run through the JavaScript frames and collect them. If we already
-  // have a sample of the function, we mark it for optimizations
+  // have a sample of the function, we mark it for optimization
   // (eagerly or lazily).
   int frame_count = 0;
   int frame_count_limit = FLAG_frame_count;
@@ -248,20 +295,43 @@ void RuntimeProfiler::MarkCandidatesForOptimizationFromBytecode() {
 
     // TODO(leszeks): Move this increment to before the maybe optimize checks,
     // and update the tests to assume the increment has already happened.
-    int ticks = function.feedback_vector().profiler_ticks();
-    if (ticks < Smi::kMaxValue) {
-      function.feedback_vector().set_profiler_ticks(ticks + 1);
-    }
+    function.feedback_vector().SaturatingIncrementProfilerTicks();
   }
   any_ic_changed_ = false;
 }
 
 void RuntimeProfiler::MarkCandidatesForOptimizationFromCode() {
-  if (FLAG_trace_turbo_nci) {
-    StdoutStream os;
-    os << "NCI tier-up: Marking candidates for optimization" << std::endl;
+  HandleScope scope(isolate_);
+
+  if (!isolate_->use_optimizer()) return;
+
+  DisallowHeapAllocation no_gc;
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+               "V8.MarkCandidatesForOptimization");
+
+  // Run through the JavaScript frames and collect them. If we already
+  // have a sample of the function, we mark it for optimization
+  // (eagerly or lazily).
+  int frame_count = 0;
+  int frame_count_limit = FLAG_frame_count;
+  for (JavaScriptFrameIterator it(isolate_);
+       frame_count++ < frame_count_limit && !it.done(); it.Advance()) {
+    JavaScriptFrame* frame = it.frame();
+    if (!frame->is_optimized()) continue;
+
+    JSFunction function = frame->function();
+    if (function.code().kind() != CodeKind::NATIVE_CONTEXT_INDEPENDENT) {
+      continue;
+    }
+
+    DCHECK(function.shared().is_compiled());
+    DCHECK(function.has_feedback_vector());
+
+    function.feedback_vector().SaturatingIncrementProfilerTicks();
+
+    MaybeOptimize(function);
   }
-  // TODO(jgruber,v8:8888): Implement.
+  any_ic_changed_ = false;
 }
 
 }  // namespace internal
