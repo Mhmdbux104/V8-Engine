@@ -237,7 +237,7 @@ void JSFunction::ClearOptimizedCodeSlot(const char* reason) {
 void JSFunction::SetOptimizationMarker(OptimizationMarker marker) {
   DCHECK(has_feedback_vector());
   DCHECK(ChecksOptimizationMarker());
-  DCHECK(!HasAvailableOptimizedCode());
+  DCHECK(!ActiveTierIsTurbofan());
 
   feedback_vector().SetOptimizationMarker(marker);
 }
@@ -458,9 +458,9 @@ void JSFunction::MarkForOptimization(ConcurrencyMode mode) {
     mode = ConcurrencyMode::kNotConcurrent;
   }
 
-  DCHECK(!is_compiled() || ActiveTierIsIgnition());
+  DCHECK(!is_compiled() || ActiveTierIsIgnition() || ActiveTierIsNCI());
+  DCHECK(!ActiveTierIsTurbofan());
   DCHECK(shared().IsInterpreted());
-  DCHECK(!HasAvailableOptimizedCode());
   DCHECK(shared().allows_lazy_compilation() ||
          !shared().optimization_disabled());
 
