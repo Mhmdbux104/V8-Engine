@@ -172,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "ebcf308c_6ebd7e0c",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-18T08:34:57Z",
+      "side": 1,
+      "message": "Throwing an exception is one of the use cases for MaybeLocal. IMO it is cleaner to return MaybeLocal if the handle may be empty, so +1 to Georg\u0027s suggestion.",
+      "parentUuid": "9fa4e7c0_9897cbe9",
+      "range": {
+        "startLine": 1634,
+        "startChar": 34,
+        "endLine": 1634,
+        "endChar": 37
+      },
+      "revId": "f99843959dee0c9fc711bf839658df92f52d9196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80a40be3_846306f0",
         "filename": "src/api/api.cc",
         "patchSetId": 3
