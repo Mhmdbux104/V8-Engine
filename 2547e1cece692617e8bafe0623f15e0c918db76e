@@ -16,6 +16,24 @@
       "revId": "2547e1cece692617e8bafe0623f15e0c918db76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ec57d2_4445cc61",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-18T16:21:39Z",
+      "side": 1,
+      "message": "Yes, please do.",
+      "parentUuid": "645300b4_754957da",
+      "revId": "2547e1cece692617e8bafe0623f15e0c918db76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
