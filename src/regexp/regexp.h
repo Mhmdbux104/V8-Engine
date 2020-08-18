@@ -34,6 +34,11 @@ struct RegExpCompileData {
   // regexp features, and can be implemented as a standard string search.
   bool simple = true;
 
+  // True, iff the pattern is actually a "regular" expression, i.e. does not
+  // contain back references or other features that cannot be implemented in
+  // the experimental breadth-first regexp engine.
+  bool regular = true;
+
   // True, iff the pattern is anchored at the start of the string with '^'.
   bool contains_anchor = false;
 

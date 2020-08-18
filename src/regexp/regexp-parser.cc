@@ -39,6 +39,7 @@ RegExpParser::RegExpParser(FlatStringReader* in, JSRegExp::Flags flags,
       capture_count_(0),
       has_more_(true),
       simple_(false),
+      regular_(true),
       contains_anchor_(false),
       is_scanned_for_captures_(false),
       has_named_captures_(false),
@@ -258,6 +259,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
               RegExpAssertion::START_OF_INPUT, builder->flags()));
           set_contains_anchor();
         }
+        regular_ = false;
         continue;
       }
       case '$': {
@@ -267,6 +269,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
                                  : RegExpAssertion::END_OF_INPUT;
         builder->AddAssertion(
             zone()->New<RegExpAssertion>(assertion_type, builder->flags()));
+        regular_ = false;
         continue;
       }
       case '.': {
@@ -285,6 +288,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
         RegExpCharacterClass* cc =
             zone()->New<RegExpCharacterClass>(zone(), ranges, builder->flags());
         builder->AddCharacterClass(cc);
+        regular_ = false;
         break;
       }
       case '(': {
@@ -295,6 +299,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
       case '[': {
         RegExpTree* cc = ParseCharacterClass(builder CHECK_FAILED);
         builder->AddCharacterClass(cc->AsCharacterClass());
+        regular_ = false;
         break;
       }
       // Atom ::
@@ -307,11 +312,13 @@ RegExpTree* RegExpParser::ParseDisjunction() {
             Advance(2);
             builder->AddAssertion(zone()->New<RegExpAssertion>(
                 RegExpAssertion::BOUNDARY, builder->flags()));
+            regular_ = false;
             continue;
           case 'B':
             Advance(2);
             builder->AddAssertion(zone()->New<RegExpAssertion>(
                 RegExpAssertion::NON_BOUNDARY, builder->flags()));
+            regular_ = false;
             continue;
           // AtomEscape ::
           //   CharacterClassEscape
@@ -333,6 +340,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
             RegExpCharacterClass* cc = zone()->New<RegExpCharacterClass>(
                 zone(), ranges, builder->flags());
             builder->AddCharacterClass(cc);
+            regular_ = false;
             break;
           }
           case 'p':
@@ -348,12 +356,14 @@ RegExpTree* RegExpParser::ParseDisjunction() {
                 if (AddPropertyClassRange(ranges, p == 'P', name_1, name_2)) {
                   RegExpCharacterClass* cc = zone()->New<RegExpCharacterClass>(
                       zone(), ranges, builder->flags());
+                  regular_ = false;
                   builder->AddCharacterClass(cc);
                   break;
                 }
                 if (p == 'p' && name_2.empty()) {
                   RegExpTree* sequence = GetPropertySequence(name_1);
                   if (sequence != nullptr) {
+                    regular_ = false;
                     builder->AddAtom(sequence);
                     break;
                   }
@@ -377,6 +387,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
             int index = 0;
             bool is_backref = ParseBackReferenceIndex(&index CHECK_FAILED);
             if (is_backref) {
+              regular_ = false;
               if (state->IsInsideCaptureGroup(index)) {
                 // The back reference is inside the capture group it refers to.
                 // Nothing can possibly have been captured yet, so we use empty
@@ -388,6 +399,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
                 RegExpCapture* capture = GetCapture(index);
                 RegExpTree* atom =
                     zone()->New<RegExpBackReference>(capture, builder->flags());
+                regular_ = false;
                 builder->AddAtom(atom);
               }
               break;
@@ -493,6 +505,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
             // in all other cases.
             if (unicode() || HasNamedCaptures()) {
               Advance(2);
+              regular_ = false;
               ParseNamedBackReference(builder, state CHECK_FAILED);
               break;
             }
@@ -869,6 +882,7 @@ const ZoneVector<uc16>* RegExpParser::ParseCaptureGroupName() {
     }
   }
 
+  regular_ = false;
   return name;
 }
 
@@ -897,6 +911,7 @@ bool RegExpParser::CreateNamedCaptureAtIndex(const ZoneVector<uc16>* name,
 
   named_captures_->emplace(capture);
 
+  regular_ = false;
   return true;
 }
 
@@ -930,6 +945,7 @@ bool RegExpParser::ParseNamedBackReference(RegExpBuilder* builder,
     named_back_references_->Add(atom, zone());
   }
 
+  regular_ = false;
   return true;
 }
 
@@ -1694,6 +1710,7 @@ void RegExpParser::ParseClassEscape(ZoneList<CharacterRange>* ranges,
                                        add_unicode_case_equivalents, zone);
         Advance(2);
         *is_class_escape = true;
+        regular_ = false;
         return;
       }
       case kEndMarker:
@@ -1710,6 +1727,7 @@ void RegExpParser::ParseClassEscape(ZoneList<CharacterRange>* ranges,
               !AddPropertyClassRange(ranges, negate, name_1, name_2)) {
             ReportError(RegExpError::kInvalidClassPropertyName);
           }
+          regular_ = false;
           *is_class_escape = true;
           return;
         }
@@ -1781,6 +1799,7 @@ RegExpTree* RegExpParser::ParseCharacterClass(const RegExpBuilder* builder) {
   Advance();
   RegExpCharacterClass::CharacterClassFlags character_class_flags;
   if (is_negated) character_class_flags = RegExpCharacterClass::NEGATED;
+  regular_ = false;
   return zone()->New<RegExpCharacterClass>(zone(), ranges, builder->flags(),
                                            character_class_flags);
 }
@@ -1808,6 +1827,7 @@ bool RegExpParser::Parse(RegExpCompileData* result,
     result->tree = tree;
     int capture_count = captures_started();
     result->simple = tree->IsAtom() && simple() && capture_count == 0;
+    result->regular = regular();
     result->contains_anchor = contains_anchor();
     result->capture_count = capture_count;
   }

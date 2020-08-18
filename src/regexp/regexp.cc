@@ -172,6 +172,12 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
     return ThrowRegExpException(isolate, re, pattern, parse_result.error);
   }
 
+  // TODO(mbid,v8:10765): Ultimately this should be an equivalence. Currently
+  // the two differ on how they evaluate singleton character ranges, i.e.
+  // something like `[x]`.
+  DCHECK_IMPLIES(parse_result.regular,
+                 ExperimentalRegExp::IsRegularRegExp(parse_result.tree, &zone));
+
   bool has_been_compiled = false;
 
   if (FLAG_enable_experimental_regexp_engine && parse_result.simple &&

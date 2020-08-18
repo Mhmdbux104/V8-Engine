@@ -218,6 +218,7 @@ class V8_EXPORT_PRIVATE RegExpParser {
   // Reports whether the pattern might be used as a literal search string.
   // Only use if the result of the parse is a single atom node.
   bool simple();
+  bool regular() { return regular_; }
   bool contains_anchor() { return contains_anchor_; }
   void set_contains_anchor() { contains_anchor_ = true; }
   int captures_started() { return captures_started_; }
@@ -359,6 +360,7 @@ class V8_EXPORT_PRIVATE RegExpParser {
   int capture_count_;  // Only valid after we have scanned for captures.
   bool has_more_;
   bool simple_;
+  bool regular_;
   bool contains_anchor_;
   bool is_scanned_for_captures_;
   bool has_named_captures_;  // Only valid after we have scanned for captures.

@@ -13,6 +13,10 @@ namespace internal {
 class ExperimentalRegExp final : public AllStatic {
  public:
   // Initialization & Compilation:
+  // TODO(mbid,v8:10765): Should we pass by mutable reference here? Nothing is
+  // really mutated, but RegExpTree::Accept is not overloaded for const `this`.
+  // The arguments must not be null though.
+  static bool IsRegularRegExp(RegExpTree* tree, Zone* zone);
   static void Initialize(Isolate* isolate, Handle<JSRegExp> re,
                          Handle<String> pattern, JSRegExp::Flags flags,
                          int capture_count);

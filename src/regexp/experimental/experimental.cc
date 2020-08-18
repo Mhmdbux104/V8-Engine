@@ -7,9 +7,80 @@
 #include <vector>
 
 #include "src/objects/js-regexp-inl.h"
+#include "src/regexp/regexp-ast.h"
 
 namespace v8 {
 namespace internal {
+
+class IsRegularRegExpVisitor final : public RegExpVisitor {
+ public:
+  explicit IsRegularRegExpVisitor(Zone* zone) : zone_(zone) {}
+
+  void* VisitDisjunction(RegExpDisjunction* that, void* data) override {
+    bool result = true;
+    for (int i = 0; i < that->alternatives()->length(); ++i) {
+      result = result && reinterpret_cast<bool>(
+                             that->alternatives()->at(i)->Accept(this, data));
+    }
+    return reinterpret_cast<void*>(result);
+  }
+  void* VisitAlternative(RegExpAlternative* that, void* data) override {
+    bool result = true;
+    for (int i = 0; i < that->nodes()->length(); i++) {
+      result = result &&
+               reinterpret_cast<bool>(that->nodes()->at(i)->Accept(this, data));
+    }
+    return reinterpret_cast<void*>(result);
+  }
+  void* VisitCharacterClass(RegExpCharacterClass* that, void* data) override {
+    if (that->ranges(zone_)->length() != 1) {
+      return reinterpret_cast<void*>(false);
+    }
+    CharacterRange range = that->ranges(zone_)->at(0);
+    return reinterpret_cast<void*>(range).IsSingleton();
+  }
+  void* VisitAssertion(RegExpAssertion* that, void* data) override {
+    return reinterpret_cast<void*>(false);
+  }
+  void* VisitAtom(RegExpAtom* that, void* data) override {
+    return reinterpret_cast<void*>(true);
+  }
+  void* VisitText(RegExpText* that, void* data) override {
+    bool result = true;
+    for (int i = 0; i < that->elements()->length(); i++) {
+      result =
+          result && reinterpret_cast<bool>(
+                        that->elements()->at(i).tree()->Accept(this, data));
+    }
+    return reinterpret_cast<void*>(result);
+  }
+  void* VisitQuantifier(RegExpQuantifier* that, void* data) override {
+    return that->body()->Accept(this, data);
+  }
+  void* VisitCapture(RegExpCapture* that, void* data) override {
+    return that->body()->Accept(this, data);
+  }
+  void* VisitGroup(RegExpGroup* that, void* data) override {
+    return that->body()->Accept(this, data);
+  }
+  void* VisitLookaround(RegExpLookaround* that, void* data) override {
+    return reinterpret_cast<void*>(false);
+  }
+  void* VisitBackReference(RegExpBackReference* that, void* data) override {
+    return reinterpret_cast<void*>(false);
+  }
+  void* VisitEmpty(RegExpEmpty* that, void* data) override {
+    return reinterpret_cast<void*>(true);
+  }
+
+ private:
+  Zone* zone_;
+};
+
+bool ExperimentalRegExp::IsRegularRegExp(RegExpTree* tree, Zone* zone) {
+  IsRegularRegExpVisitor visitor{zone};
+  return reinterpret_cast<bool>(tree->Accept(&visitor, nullptr);
+}
 
 void ExperimentalRegExp::Initialize(Isolate* isolate, Handle<JSRegExp> re,
                                     Handle<String> source,
