@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d5f308c_786586ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T13:09:25Z",
+      "side": 1,
+      "message": "Added a few comments. I think it would also be good to add a compiler OWNER as a reviewer too.",
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f130c6c_917080df",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T13:09:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this is trying to do? Is this why you have issues with argument adapter frames currently?",
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75a714c6_3a15a1d7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3697,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T13:09:25Z",
+      "side": 1,
+      "message": "I think this code (below here) should all be kDeferred since it shouldn\u0027t be on the fast-path. You\u0027d need to change the GotoIf above to a Branch to be able to add a deferred label here.",
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed9d689c_766eaee4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T13:09:25Z",
+      "side": 1,
+      "message": "Can you add a comment as to why we are tail calling the interpreter entry trampoline here (i.e., that this will self-heal and tier up the function itself).",
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1e7c7df_9cffb4aa",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3717,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T13:09:25Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary, the ConnectTailCallToEnd sets control and effect to kDead which is what is should be at this point.",
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12bcf2cd_6436d1c0",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T13:09:25Z",
+      "side": 1,
+      "message": "I think you need to add:\n\n if (state_ \u003d\u003d kUnchanged) {\n   CopyForChange();\n }\n\nTo make this work in all cases.",
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dadcdfd_087ba583",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T13:09:25Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem the right place to add the linkage, etc. I think we should keep this at the same level as GraphAssembler::Call and have the caller code deal with creating the linkage and forming the inputs.",
+      "range": {
+        "startLine": 787,
+        "startChar": 2,
+        "endLine": 792,
+        "endChar": 49
+      },
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9559b2c8_3ba4cf6e",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-18T13:09:25Z",
+      "side": 1,
+      "message": "Should we call it something else then? Maybe something like TestIfTierUpRequested or similar?",
+      "range": {
+        "startLine": 407,
+        "startChar": 29,
+        "endLine": 407,
+        "endChar": 78
+      },
+      "revId": "4a223c585a2ec3b3fd19bcfb27d3d560ce23da01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
