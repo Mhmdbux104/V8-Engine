@@ -65,7 +65,13 @@ Object CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   if (check.JsHasOverflowed(kStackSpaceRequiredForCompilation * KB)) {
     return isolate->StackOverflow();
   }
-  if (!Compiler::CompileOptimized(function, mode, CodeKindForTopTier())) {
+
+  CodeKind target_code_kind = CodeKind::OPTIMIZED_FUNCTION;
+  if (FLAG_turbo_nci_as_midtier && function->ActiveTierIsIgnition()) {
+    target_code_kind = CodeKind::NATIVE_CONTEXT_INDEPENDENT;
+  }
+
+  if (!Compiler::CompileOptimized(function, mode, target_code_kind)) {
     return ReadOnlyRoots(isolate).exception();
   }
   if (ShouldSpawnExtraNativeContextIndependentCompilationJob()) {
