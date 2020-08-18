@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f888785_bd3571b4",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-18T12:35:10Z",
+      "side": 0,
+      "message": "Is there a reason this got removed from here?\nIt seems like we need to modify other macros because of this.\n\nIf it is because it is not serialized anymore, maybe you can rebase on top of Georg\u0027s CL? https://chromium-review.googlesource.com/c/v8/v8/+/2346405\nThat should take care of the macros for you.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "revId": "754ebe08388cee105e9283fae1e2bfde3842a068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
