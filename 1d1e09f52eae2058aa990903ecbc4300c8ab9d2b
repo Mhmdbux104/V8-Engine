@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "61470b0d_5e78fef2",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-18T07:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b292f949_e9ab506c",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1e111db_241a8e26",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 17
@@ -30,6 +48,24 @@
       "writtenOn": "2020-08-17T07:30:58Z",
       "side": 1,
       "message": "q: Why is this using LoadFromPointer instead of PointerConstant(\u0026double_foo10)?",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ce37ec_64c21e5b",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6601,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-18T07:26:18Z",
+      "side": 1,
+      "message": "Because the value is known only at compile time, therefore it must be loaded before being used, right? I tried using PointerConstant and I get a segmentation fault.",
+      "parentUuid": "b1e111db_241a8e26",
       "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "13b39216_745b6230",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6602,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-18T07:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7506226a_506951dc",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cd7e95c_9408a591",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 17
@@ -67,6 +121,24 @@
       "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82756372_bb404979",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6616,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-18T07:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cd7e95c_9408a591",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0ec67e9a_0bd30abc",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6619,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-18T07:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb5dfee_174d9d5b",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5369616f_92bb43ef",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 17
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "02f10bc9_b69ca3a3",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6625,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-18T07:26:18Z",
+      "side": 1,
+      "message": "Please see above.",
+      "parentUuid": "5369616f_92bb43ef",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0d4df5_b2f43f24",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 17
@@ -115,6 +223,30 @@
       "writtenOn": "2020-08-17T07:30:58Z",
       "side": 1,
       "message": "q: are these casts needed?",
+      "range": {
+        "startLine": 6647,
+        "startChar": 22,
+        "endLine": 6647,
+        "endChar": 45
+      },
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "128f913a_d52ef74a",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6647,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-18T07:26:18Z",
+      "side": 1,
+      "message": "Yes, because otherwise those get treated as int32 on some platforms, and if I use 1L/1LL instead, those get different representations on different platforms. This is the most robust way to write it AFAIK.",
+      "parentUuid": "0c0d4df5_b2f43f24",
       "range": {
         "startLine": 6647,
         "startChar": 22,
