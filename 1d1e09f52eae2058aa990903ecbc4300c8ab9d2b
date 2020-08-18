@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "9dd7ddb6_1ab5c174",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6601,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-18T07:39:44Z",
+      "side": 1,
+      "message": "The double_foo10 function (and others) are constants at runtime, so PointerConstant should work. Perhaps some details of usage are wrong. It\u0027s a small point but IMO worth understanding.",
+      "parentUuid": "05ce37ec_64c21e5b",
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7506226a_506951dc",
         "filename": "test/cctest/compiler/test-run-machops.cc",
         "patchSetId": 17
@@ -256,6 +274,30 @@
       "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0ea544_46238413",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6647,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-18T07:39:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "128f913a_d52ef74a",
+      "range": {
+        "startLine": 6647,
+        "startChar": 22,
+        "endLine": 6647,
+        "endChar": 45
+      },
+      "revId": "1d1e09f52eae2058aa990903ecbc4300c8ab9d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
