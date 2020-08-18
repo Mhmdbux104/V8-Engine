@@ -36,6 +36,10 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/ordered-hash-table.h"
 
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+#include "src/execution/arm64/simulator-arm64.h"
+#endif
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -940,6 +944,14 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     ApiFunction api_function(call_handler_info.callback());
     ExternalReference function_reference = ExternalReference::Create(
         &api_function, ExternalReference::DIRECT_API_CALL);
+
+    // TODO(mslekova): the side-table entry outlives the call_descriptor
+    // #if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    //     isolate()
+    //         ->CurrentPerIsolateThreadData()
+    //         ->simulator()
+    //         ->AddSignatureForTarget(c_function_, call_descriptor);
+    // #endif
 
     Node* continuation_frame_state =
         CreateGenericLazyDeoptContinuationFrameState(
