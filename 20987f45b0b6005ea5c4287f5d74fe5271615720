@@ -56,6 +56,30 @@
       "revId": "20987f45b0b6005ea5c4287f5d74fe5271615720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9012b56d_22702fd1",
+        "filename": "test/mjsunit/regress/wasm/regress-1116019.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-18T22:28:26Z",
+      "side": 1,
+      "message": "Removed the table, element segments, and the parameters.\nThe memory I kept the same, couldn\u0027t figure out something to trigger the same ASAN failure.\nTried adding memory with min \u003d 1 and max \u003d 2 and loading somewhere after the end of 1 (seems to be what the reproducer is doing, but not working out. I guess we can leave it as it is?",
+      "parentUuid": "e99a7b75_640fb074",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "20987f45b0b6005ea5c4287f5d74fe5271615720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
