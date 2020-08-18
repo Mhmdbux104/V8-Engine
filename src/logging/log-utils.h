@@ -47,7 +47,7 @@ class Log {
   FILE* Close();
 
   // Returns whether logging is enabled.
-  bool IsEnabled() { return !is_stopped_ && output_handle_ != nullptr; }
+  bool IsEnabled() { return !is_stopped_; }
 
   // Size of buffer used for formatting log messages.
   static const int kMessageBufferSize = 2048;
