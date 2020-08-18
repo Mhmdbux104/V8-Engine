@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5f60a7d_7f2fe794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-18T14:03:25Z",
+      "side": 1,
+      "message": "Hi folks, the side-table is here with some quirk (see my comment). PTAL again, thanks!",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d9163bb_eeb2e080",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-18T14:03:25Z",
+      "side": 1,
+      "message": "This is unfortunate and causes use-after-free of the CallDescriptor. Should I store CFunctionInfo instead in this case? E.g. make the side-table store void*, which contains either CallDescriptor for the low-level tests or CFunctionInfo for fast API calls, WDYT?",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
