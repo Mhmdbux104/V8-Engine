@@ -239,6 +239,8 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* Projection(int index, Node* value);
   Node* ExternalConstant(ExternalReference ref);
 
+  Node* Parameter(int index);
+
   Node* LoadFramePointer();
 
   Node* LoadHeapNumberValue(Node* heap_number);
@@ -315,6 +317,8 @@ class V8_EXPORT_PRIVATE GraphAssembler {
                      Args... args);
   template <typename... Args>
   TNode<Object> Call(const Operator* op, Node* first_arg, Args... args);
+  void TailCallJSCode(Node* code, Node* target, Node* new_target, Node* argc,
+                      Node* context);
 
   // Basic control operations.
   template <size_t VarCount>
@@ -374,6 +378,7 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   BasicBlock* FinalizeCurrentBlock(BasicBlock* block);
 
   void ConnectUnreachableToEnd();
+  void ConnectTailCallToEnd();
 
   Control control() { return Control(control_); }
   Effect effect() { return Effect(effect_); }

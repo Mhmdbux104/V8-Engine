@@ -282,6 +282,9 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   // like the context register and the function register.
   void AssembleRegisterArgumentPoisoning();
 
+  // Checks the feedback vector's optimization marke
+  void AssembleOptimizationMarkerCheck();
+
   // Generates an architecture-specific, descriptor-specific prologue
   // to set up a stack frame.
   void AssembleConstructFrame();

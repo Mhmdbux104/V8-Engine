@@ -997,7 +997,7 @@ bool GetOptimizedCodeLater(std::unique_ptr<OptimizedCompilationJob> job,
 
   function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
 
-  DCHECK(function->ActiveTierIsIgnition());
+  DCHECK(function->ActiveTierIsIgnition() || function->ActiveTierIsNCI());
   DCHECK(function->shared().HasBytecodeArray());
   return true;
 }
@@ -1032,8 +1032,8 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   // turbo_filter.
   if (!FLAG_opt || !shared->PassesFilter(FLAG_turbo_filter)) return {};
 
-  // If code was pending optimization for testing, delete remove the entry
-  // from the table that was preventing the bytecode from being flushed
+  // If code was pending optimization for testing, remove the entry from the
+  // table that was preventing the bytecode from being flushed.
   if (V8_UNLIKELY(FLAG_testing_d8_test_runner)) {
     PendingOptimizationTable::FunctionWasOptimized(isolate, function);
   }
@@ -1079,7 +1079,7 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
                                             has_script, osr_offset, osr_frame));
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
 
-  // Prepare the job and launch cocncurrent compilation, or compile now.
+  // Prepare the job and launch concurrent compilation, or compile now.
   if (mode == ConcurrencyMode::kConcurrent) {
     if (GetOptimizedCodeLater(std::move(job), isolate, compilation_info,
                               code_kind, function)) {
@@ -1843,7 +1843,8 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
                                 ConcurrencyMode mode, CodeKind code_kind) {
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
 
-  if (function->HasAttachedOptimizedCode()) return true;
+  // If the requested code kind is already available, do nothing.
+  if (function->HasAvailableCodeKind(code_kind)) return true;
 
   Isolate* isolate = function->GetIsolate();
   DCHECK(AllowCompilation::IsAllowed(isolate));
@@ -2920,8 +2921,7 @@ MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,
   DCHECK(!osr_offset.IsNone());
   DCHECK_NOT_NULL(osr_frame);
   return GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent,
-                          OptimizedCodeKindFor(function), osr_offset,
-                          osr_frame);
+                          CodeKind::OPTIMIZED_FUNCTION, osr_offset, osr_frame);
 }
 
 // static

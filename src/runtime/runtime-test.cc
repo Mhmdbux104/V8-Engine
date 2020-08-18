@@ -446,7 +446,10 @@ RUNTIME_FUNCTION(Runtime_OptimizeOsr) {
   }
 
   if (FLAG_testing_d8_test_runner) {
-    PendingOptimizationTable::MarkedForOptimization(isolate, function);
+    if (!function->ActiveTierIsNCI()) {
+      // TODO(jgruber): Multi-tier architectures muck with this.
+      PendingOptimizationTable::MarkedForOptimization(isolate, function);
+    }
   }
 
   if (function->HasAvailableOptimizedCode()) {
