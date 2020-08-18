@@ -476,6 +476,7 @@ let kExprI64AtomicCompareExchange32U = 0x4e;
 
 // Simd opcodes.
 let kExprS128LoadMem = 0x00;
+let kExprI16x8Load8x8U = 0x02;
 let kExprS128StoreMem = 0x0b;
 let kExprS128Const = 0x0c;
 let kExprS8x16Shuffle = 0x0d;
@@ -483,6 +484,7 @@ let kExprI8x16Splat = 0x0f;
 let kExprI16x8Splat = 0x10;
 let kExprI32x4Splat = 0x11;
 let kExprF32x4Splat = 0x13;
+let kExprI16x8ExtractLaneS = 0x18;
 let kExprI32x4ExtractLane = 0x1b;
 let kExprI8x16LtU = 0x26;
 let kExprI8x16LeU = 0x2a;
