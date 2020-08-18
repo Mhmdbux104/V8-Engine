@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "645300b4_754957da",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-08-18T16:13:41Z",
+      "side": 1,
+      "message": "Hi Clemens, should we skip this test on PPC and S390 as we don\u0027t have liftoff enabled yet?",
+      "revId": "2547e1cece692617e8bafe0623f15e0c918db76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
