@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d000999a_74dc5884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-18T13:57:10Z",
+      "side": 1,
+      "message": "Sorry that I forgot to update the type there.",
+      "revId": "f8db00acf46c8edf2f0c6b74f7035b2e6aa6b45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
