@@ -941,6 +941,10 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     ExternalReference function_reference = ExternalReference::Create(
         &api_function, ExternalReference::DIRECT_API_CALL);
 
+#ifdef USE_SIMULATOR
+    isolate()->AddSignatureForTarget(c_function_, call_descriptor);
+#endif
+
     Node* continuation_frame_state =
         CreateGenericLazyDeoptContinuationFrameState(
             jsgraph(), shared_, target_, ContextInput(), receiver_,

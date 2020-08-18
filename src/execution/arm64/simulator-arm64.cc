@@ -7,15 +7,16 @@
 #if defined(USE_SIMULATOR)
 
 #include <stdlib.h>
+
 #include <cmath>
 #include <cstdarg>
 #include <type_traits>
 
-#include "src/base/lazy-instance.h"
 #include "src/base/overflowing-math.h"
 #include "src/codegen/arm64/decoder-arm64-inl.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
+#include "src/compiler/linkage.h"
 #include "src/diagnostics/disasm.h"
 #include "src/heap/combined-heap.h"
 #include "src/objects/objects-inl.h"
@@ -429,7 +430,6 @@ using SimulatorRuntimeCall = ObjectPair (*)(int64_t arg0, int64_t arg1,
                                             int64_t arg4, int64_t arg5,
                                             int64_t arg6, int64_t arg7,
                                             int64_t arg8, int64_t arg9);
-
 using SimulatorRuntimeCompareCall = int64_t (*)(double arg1, double arg2);
 using SimulatorRuntimeFPFPCall = double (*)(double arg1, double arg2);
 using SimulatorRuntimeFPCall = double (*)(double arg1);
@@ -473,6 +473,81 @@ void UnsafeDirectGetterCall(int64_t function, int64_t arg0, int64_t arg1) {
   target(arg0, arg1);
 }
 
+void Simulator::CallMixedTypesBuiltin(int64_t external,
+                                      compiler::CallDescriptor* signature) {
+  TraceSim("Type: BUILTIN_CALL\n");
+
+  int64_t* stack_pointer = reinterpret_cast<int64_t*>(sp());
+  double* double_stack_pointer = reinterpret_cast<double*>(sp());
+  USE(stack_pointer);
+  USE(double_stack_pointer);
+
+  if (signature->ParameterCount() == 3) {
+    CHECK_EQ(signature->GetParameterType(0).representation(),
+             MachineRepresentation::kWord64);
+    CHECK_EQ(signature->GetParameterType(1).representation(),
+             MachineRepresentation::kFloat64);
+    CHECK_EQ(signature->GetParameterType(0).representation(),
+             MachineRepresentation::kWord64);
+
+    using SimulatorRuntimeCall_ReturnPtr =
+        int64_t (*)(int64_t arg0, double arg1, int64_t arg2);
+    SimulatorRuntimeCall_ReturnPtr target =
+        reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+    int64_t result = target(xreg(0), dreg(0), xreg(1));
+#ifdef DEBUG
+    CorruptAllCallerSavedCPURegisters();
+#endif
+    set_xreg(0, result);
+  } else if (signature->ParameterCount() == 10) {
+    for (int i = 0; i < 10; ++i) {
+      CHECK_EQ(signature->GetParameterType(i).representation(),
+               MachineRepresentation::kFloat64);
+    }
+    using SimulatorRuntimeCall_ReturnPtr = double (*)(
+        double darg0, double darg1, double darg2, double darg3, double darg4,
+        double darg5, double darg6, double darg7, double darg8, double darg9);
+    SimulatorRuntimeCall_ReturnPtr target =
+        reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+    double result =
+        target(dreg(0), dreg(1), dreg(2), dreg(3), dreg(4), dreg(5), dreg(6),
+               dreg(7), double_stack_pointer[0], double_stack_pointer[1]);
+#ifdef DEBUG
+    CorruptAllCallerSavedCPURegisters();
+#endif
+    set_dreg(0, result);
+  } else if (signature->ParameterCount() == 20) {
+    for (int i = 0; i < 10; ++i) {
+      CHECK_EQ(signature->GetParameterType(i).representation(),
+               MachineRepresentation::kFloat64);
+    }
+    for (int i = 10; i < 20; ++i) {
+      CHECK_EQ(signature->GetParameterType(i).representation(),
+               MachineRepresentation::kWord64);
+    }
+
+    using SimulatorRuntimeCall_ReturnPtr = int64_t (*)(
+        double darg0, double darg1, double darg2, double darg3, double darg4,
+        double darg5, double darg6, double darg7, double darg8, double darg9,
+        int64_t arg0, int64_t arg1, int64_t arg2, int64_t arg3, int64_t arg4,
+        int64_t arg5, int64_t arg6, int64_t arg7, int64_t arg8, int64_t arg9);
+    SimulatorRuntimeCall_ReturnPtr target =
+        reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+    int64_t result =
+        target(dreg(0), dreg(1), dreg(2), dreg(3), dreg(4), dreg(5), dreg(6),
+               dreg(7), double_stack_pointer[0], double_stack_pointer[1],
+               xreg(0), xreg(1), xreg(2), xreg(3), xreg(4), xreg(5), xreg(6),
+               xreg(7), stack_pointer[2], stack_pointer[3]);
+#ifdef DEBUG
+    CorruptAllCallerSavedCPURegisters();
+#endif
+    set_xreg(0, result);
+  }
+}
+
 void Simulator::DoRuntimeCall(Instruction* instr) {
   Redirection* redirection = Redirection::FromInstruction(instr);
 
@@ -493,6 +568,19 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
     FATAL("ALIGNMENT EXCEPTION");
   }
 
+  Address func_addr =
+      reinterpret_cast<Address>(redirection->external_function());
+  compiler::CallDescriptor* signature =
+      isolate_->GetSignatureForTarget(func_addr);
+  if (signature) {
+    CHECK(redirection->type() == ExternalReference::BUILTIN_CALL);
+    CallMixedTypesBuiltin(external, signature);
+
+    set_lr(return_address);
+    set_pc(return_address);
+    return;
+  }
+
   int64_t* stack_pointer = reinterpret_cast<int64_t*>(sp());
 
   const int64_t arg0 = xreg(0);
@@ -505,7 +593,7 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
   const int64_t arg7 = xreg(7);
   const int64_t arg8 = stack_pointer[0];
   const int64_t arg9 = stack_pointer[1];
-  STATIC_ASSERT(kMaxCParameters == 10);
+  STATIC_ASSERT(kMaxCParameters == 20);
 
   switch (redirection->type()) {
     default:

@@ -4703,6 +4703,21 @@ void Isolate::RemoveCodeMemoryChunk(MemoryChunk* chunk) {
 #endif  // !defined(V8_TARGET_ARCH_ARM)
 }
 
+#ifdef USE_SIMULATOR
+void Isolate::AddSignatureForTarget(Address target,
+                                    compiler::CallDescriptor* signature) {
+  target_to_signature_table_[target] = signature;
+}
+
+compiler::CallDescriptor* Isolate::GetSignatureForTarget(Address target) {
+  auto entry = target_to_signature_table_.find(target);
+  if (entry != target_to_signature_table_.end()) {
+    return entry->second;
+  }
+  return nullptr;
+}
+#endif
+
 #undef TRACE_ISOLATE
 
 // static
