@@ -58,13 +58,20 @@ namespace internal {
 
 namespace {
 
-bool IsForNativeContextIndependentCachingOnly(CodeKind kind) {
+bool CodeKindIsOnlyCached(CodeKind kind) {
+  // NCI code is only cached (and not installed on the JSFunction upon
+  // successful compilation), unless the testing-only
+  // FLAG_turbo_nci_as_midtier is enabled.
   return CodeKindIsNativeContextIndependentJSFunction(kind) &&
-         !FLAG_turbo_nci_as_highest_tier;
+         !FLAG_turbo_nci_as_midtier;
 }
 
-bool IsForNativeContextIndependentCachingOnly(OptimizedCompilationInfo* info) {
-  return IsForNativeContextIndependentCachingOnly(info->code_kind());
+CodeKind OptimizedCodeKindFor(Handle<JSFunction> function) {
+  CodeKind target_code_kind = CodeKind::OPTIMIZED_FUNCTION;
+  if (FLAG_turbo_nci_as_midtier && function->ActiveTierIsIgnition()) {
+    target_code_kind = CodeKind::NATIVE_CONTEXT_INDEPENDENT;
+  }
+  return target_code_kind;
 }
 
 class CompilerTracer : public AllStatic {
@@ -851,16 +858,20 @@ void ClearOptimizedCodeCache(OptimizedCompilationInfo* compilation_info) {
 
 void InsertCodeIntoOptimizedCodeCache(
     OptimizedCompilationInfo* compilation_info) {
-  // Cached NCI code currently does not use the optimization marker field.
-  if (IsForNativeContextIndependentCachingOnly(compilation_info)) return;
+  const CodeKind kind = compilation_info->code_kind();
+  if (!CodeKindIsOptimizedJSFunction(kind)) return;
 
-  if (!CodeKindIsOptimizedJSFunction(compilation_info->code_kind())) return;
+  // NCI code is currently not shared through the optimized code cache.
+  if (CodeKindIsNativeContextIndependentJSFunction(kind)) {
+    ClearOptimizedCodeCache(compilation_info);
+    return;
+  }
 
-  // Function context specialization folds-in the function context,
-  // so no sharing can occur.
+  // Function context specialization folds-in the function context, so no
+  // sharing can occur.
   if (compilation_info->function_context_specializing()) {
-    // Native context specialized code is not shared, so make sure the optimized
-    // code cache is clear.
+    // Native context specialized code is not shared, so make sure the
+    // optimized code cache is clear.
     ClearOptimizedCodeCache(compilation_info);
     return;
   }
@@ -984,11 +995,8 @@ bool GetOptimizedCodeLater(std::unique_ptr<OptimizedCompilationJob> job,
     PrintF(" for concurrent optimization.\n");
   }
 
-  // Set the optimization marker and return a code object which checks it.
-  if (!IsForNativeContextIndependentCachingOnly(code_kind)) {
-    // Cached NCI code currently does not use the optimization marker field.
-    function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
-  }
+  function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
+
   DCHECK(function->ActiveTierIsIgnition());
   DCHECK(function->shared().HasBytecodeArray());
   return true;
@@ -1030,7 +1038,7 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
     PendingOptimizationTable::FunctionWasOptimized(isolate, function);
   }
 
-  if (!IsForNativeContextIndependentCachingOnly(code_kind)) {
+  if (!CodeKindIsNativeContextIndependentJSFunction(code_kind)) {
     Handle<Code> cached_code;
     if (GetCodeFromOptimizedCodeCache(function, osr_offset)
             .ToHandle(&cached_code)) {
@@ -1771,7 +1779,7 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag,
 
     Handle<Code> maybe_code;
     if (GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent,
-                         CodeKindForTopTier())
+                         OptimizedCodeKindFor(function))
             .ToHandle(&maybe_code)) {
       code = maybe_code;
     }
@@ -1850,9 +1858,7 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
     code = BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
   }
 
-  if (!IsForNativeContextIndependentCachingOnly(code_kind)) {
-    function->set_code(*code);
-  }
+  if (!CodeKindIsOnlyCached(code_kind)) function->set_code(*code);
 
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
@@ -2914,7 +2920,7 @@ MaybeHandle<Code> Compiler::GetOptimizedCodeForOSR(Handle<JSFunction> function,
   DCHECK(!osr_offset.IsNone());
   DCHECK_NOT_NULL(osr_frame);
   return GetOptimizedCode(function, ConcurrencyMode::kNotConcurrent,
-                          CodeKindForTopTier(), osr_offset, osr_frame);
+                          CodeKind::OPTIMIZED_FUNCTION, osr_offset, osr_frame);
 }
 
 // static
@@ -2934,7 +2940,7 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
   Handle<SharedFunctionInfo> shared = compilation_info->shared_info();
 
   const bool should_install_code_on_function =
-      !IsForNativeContextIndependentCachingOnly(compilation_info);
+      !CodeKindIsOnlyCached(compilation_info->code_kind());
   if (should_install_code_on_function) {
     // Reset profiler ticks, function is no longer considered hot.
     compilation_info->closure()->feedback_vector().set_profiler_ticks(0);
