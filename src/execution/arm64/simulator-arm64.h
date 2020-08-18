@@ -25,6 +25,10 @@
 namespace v8 {
 namespace internal {
 
+namespace compiler {
+class CallDescriptor;
+}
+
 // Assemble the specified IEEE-754 components into the target type and apply
 // appropriate rounding.
 //  sign:     0 = positive, 1 = negative
@@ -1431,6 +1435,10 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
                                            PACKey key, PointerType type);
   V8_EXPORT_PRIVATE static uint64_t StripPAC(uint64_t ptr, PointerType type);
 
+  void AddSignatureForTarget(Address target,
+                             compiler::CallDescriptor* signature);
+  compiler::CallDescriptor* GetSignatureForTarget(Address target);
+
  protected:
   // Simulation helpers ------------------------------------
   bool ConditionPassed(Condition cond) {
@@ -2431,6 +2439,9 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
 
   V8_EXPORT_PRIVATE void CallImpl(Address entry, CallArgument* args);
 
+  void CallMixedTypesBuiltin(int64_t external,
+                             compiler::CallDescriptor* signature);
+
   // Read floating point return values.
   template <typename T>
   typename std::enable_if<std::is_floating_point<T>::value, T>::type
@@ -2496,6 +2507,9 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   // Instruction counter only valid if FLAG_stop_sim_at isn't 0.
   int icount_for_stop_sim_at_;
   Isolate* isolate_;
+
+  typedef std::map<Address, compiler::CallDescriptor*> TargetToSignatureTable;
+  TargetToSignatureTable target_to_signature_table_;
 };
 
 template <>
