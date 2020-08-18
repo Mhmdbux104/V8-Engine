@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ac6ee42_37b2e8b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-18T12:17:51Z",
+      "side": 1,
+      "message": "Hi!\nI realized that I don\u0027t need the wasm_instance after calling the wasm function. (Before we needed it only to access the isolate root. But we can get the isolate_root from the base register.)\n\nAlso, we don\u0027t use closure anywhere else, only in the beginning, so I set it to no_reg after that.\n",
+      "revId": "a5f7d157c77e510d2039f278f2f3a035ff13f5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
