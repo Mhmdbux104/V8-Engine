@@ -116,6 +116,10 @@ class Interpreter;
 
 namespace compiler {
 class PerIsolateCompilerCache;
+
+#ifdef USE_SIMULATOR
+class CallDescriptor;
+#endif
 }  // namespace compiler
 
 namespace wasm {
@@ -1551,6 +1555,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   MaybeLocal<v8::Context> GetContextFromRecorderContextId(
       v8::metrics::Recorder::ContextId id);
 
+#ifdef USE_SIMULATOR
+  void AddSignatureForTarget(Address target,
+                             compiler::CallDescriptor* signature);
+  compiler::CallDescriptor* GetSignatureForTarget(Address target);
+#endif
+
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator);
   ~Isolate();
@@ -1907,6 +1917,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Delete new/delete operators to ensure that Isolate::New() and
   // Isolate::Delete() are used for Isolate creation and deletion.
   void* operator new(size_t, void* ptr) { return ptr; }
+
+#ifdef USE_SIMULATOR
+  typedef std::map<Address, compiler::CallDescriptor*> TargetToSignatureTable;
+  TargetToSignatureTable target_to_signature_table_;
+#endif
 
   friend class heap::HeapTester;
   friend class TestSerializer;
