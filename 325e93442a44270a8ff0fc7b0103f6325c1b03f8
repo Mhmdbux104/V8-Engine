@@ -195,6 +195,30 @@
     },
     {
       "key": {
+        "uuid": "dbda6e9e_b2d5e12e",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-18T08:45:09Z",
+      "side": 1,
+      "message": "It does not make sense to upload this change (mapping JS_TO_WASM marker to JsToWasmFrame) in a separate CL. (We don\u0027t want to use IterateCompiledFrame for our generic wrapper)",
+      "parentUuid": "1accad86_44b93bce",
+      "range": {
+        "startLine": 654,
+        "startChar": 5,
+        "endLine": 654,
+        "endChar": 16
+      },
+      "revId": "325e93442a44270a8ff0fc7b0103f6325c1b03f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f74dcdf_e406b946",
         "filename": "src/execution/frames.cc",
         "patchSetId": 2
