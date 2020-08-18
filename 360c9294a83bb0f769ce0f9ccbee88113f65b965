@@ -16,6 +16,24 @@
       "revId": "360c9294a83bb0f769ce0f9ccbee88113f65b965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "473c1138_98942b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-18T16:47:27Z",
+      "side": 1,
+      "message": "Sorry Clemens, I saw that I got necessary OWNERS permission and submitted it too quickly, forgot to wait for you for Liftoff. I\u0027ll pay closer attention in the future, thanks for getting to this!",
+      "parentUuid": "46408bb5_bf064467",
+      "revId": "360c9294a83bb0f769ce0f9ccbee88113f65b965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
