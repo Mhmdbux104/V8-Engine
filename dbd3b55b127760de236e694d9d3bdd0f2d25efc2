@@ -16,6 +16,46 @@
       "revId": "dbd3b55b127760de236e694d9d3bdd0f2d25efc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9681d41c_910239d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-18T17:16:29Z",
+      "side": 1,
+      "message": "LGTM with a minor comment.",
+      "revId": "dbd3b55b127760de236e694d9d3bdd0f2d25efc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b990ffcd_99faf150",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-18T17:16:29Z",
+      "side": 1,
+      "message": "Since we need these two lines for all events, we should just move it to the beginning of this method. Also the computation of the duration could be put there.\n(Since all this callback does is recording events, I think it\u0027s OK to just do nothing if the module is already dead.)",
+      "range": {
+        "startLine": 1353,
+        "startChar": 0,
+        "endLine": 1354,
+        "endChar": 26
+      },
+      "revId": "dbd3b55b127760de236e694d9d3bdd0f2d25efc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
