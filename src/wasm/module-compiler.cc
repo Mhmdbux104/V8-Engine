@@ -256,6 +256,15 @@ class CompilationUnitQueues {
     }
   }
 
+  void AddPriorityUnit(WasmCompilationUnit unit, size_t priority) {
+    num_units_[kTopTier].fetch_add(1, std::memory_order_relaxed);
+
+    base::MutexGuard guard(&priority_units_queue_.mutex);
+    priority_units_queue_.has_units[kTopTier].store(true,
+                                                    std::memory_order_relaxed);
+    priority_units_queue_.units[kTopTier].emplace(priority, unit);
+  }
+
   // Get the current total number of units in all queues. This is only a
   // momentary snapshot, it's not guaranteed that {GetNextUnit} returns a unit
   // if this method returns non-zero.
@@ -298,6 +307,18 @@ class CompilationUnitQueues {
     }
   };
 
+  struct PriorityUnit {
+    PriorityUnit(int priority, WasmCompilationUnit unit)
+        : priority(priority), unit(unit) {}
+
+    size_t priority;
+    WasmCompilationUnit unit;
+
+    bool operator<(const PriorityUnit& other) const {
+      return priority < other.priority;
+    }
+  };
+
   struct BigUnitsQueue {
     BigUnitsQueue() {
       for (auto& atomic : has_units) std::atomic_init(&atomic, false);
@@ -312,8 +333,23 @@ class CompilationUnitQueues {
     std::priority_queue<BigUnit> units[kNumTiers];
   };
 
+  struct PriorityUnitsQueue {
+    PriorityUnitsQueue() {
+      for (auto& atomic : has_units) std::atomic_init(&atomic, false);
+    }
+    base::Mutex mutex;
+
+    // Can be read concurrently to check whether any elements are in the queue.
+    std::atomic<bool> has_units[kNumTiers];
+
+    // Protected by {mutex}:
+    std::priority_queue<PriorityUnit> units[kNumTiers];
+    std::unordered_map<int, bool> treated[kNumTiers];
+  };
+
   std::vector<Queue> queues_;
   BigUnitsQueue big_units_queue_;
+  PriorityUnitsQueue priority_units_queue_;
 
   std::atomic<size_t> num_units_[kNumTiers];
   std::atomic<int> next_queue_to_add{0};
@@ -335,7 +371,10 @@ class CompilationUnitQueues {
     // First check whether there is a big unit of that tier. Execute that first.
     if (auto unit = GetBigUnitOfTier(tier)) return unit;
 
-    // Then check whether our own queue has a unit of the wanted tier. If
+    // Then check whether there is a priority unit of that tier.
+    if (auto unit = GetPriorityUnitOfTier(tier)) return unit;
+
+    // Finally check whether our own queue has a unit of the wanted tier. If
     // so, return it, otherwise get the task id to steal from.
     int steal_task_id;
     {
@@ -374,6 +413,32 @@ class CompilationUnitQueues {
     big_units_queue_.units[tier].pop();
     if (big_units_queue_.units[tier].empty()) {
       big_units_queue_.has_units[tier].store(false, std::memory_order_relaxed);
+    }
+    return unit;
+  }
+
+  base::Optional<WasmCompilationUnit> GetPriorityUnitOfTier(int tier) {
+    // Fast-path without locking.
+    if (!priority_units_queue_.has_units[tier].load(
+            std::memory_order_relaxed)) {
+      return {};
+    }
+    base::MutexGuard guard(&priority_units_queue_.mutex);
+    if (priority_units_queue_.units[tier].empty()) return {};
+    WasmCompilationUnit unit = priority_units_queue_.units[tier].top().unit;
+    priority_units_queue_.units[tier].pop();
+
+    while (!priority_units_queue_.units[tier].empty() &&
+           priority_units_queue_.treated[tier][unit.func_index()]) {
+      unit = priority_units_queue_.units[tier].top().unit;
+      priority_units_queue_.units[tier].pop();
+    }
+
+    priority_units_queue_.treated[tier][unit.func_index()] = true;
+
+    if (priority_units_queue_.units[tier].empty()) {
+      priority_units_queue_.has_units[tier].store(false,
+                                                  std::memory_order_relaxed);
     }
     return unit;
   }
@@ -478,6 +543,7 @@ class CompilationStateImpl {
       Vector<std::shared_ptr<JSToWasmWrapperCompilationUnit>>
           js_to_wasm_wrapper_units);
   void AddTopTierCompilationUnit(WasmCompilationUnit);
+  void AddTopTierPriorityCompilationUnit(WasmCompilationUnit, size_t);
   base::Optional<WasmCompilationUnit> GetNextCompilationUnit(
       int task_id, CompileBaselineOnly baseline_only);
 
@@ -1044,7 +1110,15 @@ void TriggerTierUp(Isolate* isolate, NativeModule* native_module,
       Impl(native_module->compilation_state());
   WasmCompilationUnit tiering_unit{func_index, ExecutionTier::kTurbofan,
                                    kNoDebugging};
-  compilation_state->AddTopTierCompilationUnit(tiering_unit);
+
+  uint32_t* call_array = native_module->num_liftoff_function_calls_array();
+  int offset =
+      wasm::declared_function_index(native_module->module(), func_index);
+  size_t func_size =
+      native_module->module()->functions[func_index].code.length();
+
+  size_t priority = call_array[offset] * func_size;
+  compilation_state->AddTopTierPriorityCompilationUnit(tiering_unit, priority);
 }
 
 namespace {
@@ -2703,6 +2777,12 @@ void CompilationStateImpl::AddCompilationUnits(
 
 void CompilationStateImpl::AddTopTierCompilationUnit(WasmCompilationUnit unit) {
   AddCompilationUnits({}, {&unit, 1}, {});
+}
+
+void CompilationStateImpl::AddTopTierPriorityCompilationUnit(
+    WasmCompilationUnit unit, size_t priority) {
+  compilation_unit_queues_.AddPriorityUnit(unit, priority);
+  ScheduleCompileJobForNewUnits(1);
 }
 
 std::shared_ptr<JSToWasmWrapperCompilationUnit>
