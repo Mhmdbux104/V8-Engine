@@ -284,6 +284,24 @@
     },
     {
       "key": {
+        "uuid": "790aa3fa_3baeea41",
+        "filename": "src/deoptimizer/arm64/deoptimizer-pointer-auth.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-08-18T07:16:02Z",
+      "side": 1,
+      "message": "The ideal way to do that is indeed to sign, then check, then return (to avoid having a gadget that signs and returns), we do that in non simulator code, but in the simulator it is not possible because we return directly AddPAC. If we wanted to do the same thing we would have to add the check inside AddPAC, which is not possible because the method is used in places where the check does not apply. I could add a special AddPAC method but since ultimately the code won\u0027t be run in the simulator, we figured it was ok to just add the check before AddPAC.",
+      "parentUuid": "d6528b39_6418e836",
+      "revId": "02bd69924e16e8bb36e20a26467d6b128ef6a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfc8729b_3cd3afe6",
         "filename": "src/deoptimizer/deoptimizer-cfi-empty.cc",
         "patchSetId": 5
