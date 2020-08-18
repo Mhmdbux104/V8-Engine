@@ -16,6 +16,40 @@
       "revId": "413c126ee614738471bc3fc616dc1f3a37efc7ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50f34e1d_45107191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-18T14:36:13Z",
+      "side": 1,
+      "message": "LGTM modulo what we discussed offline, see comment.",
+      "revId": "413c126ee614738471bc3fc616dc1f3a37efc7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afa3560c_73e5c1eb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-18T14:36:13Z",
+      "side": 1,
+      "message": "I think it would be nice to have a comment explaining why it is fine if the type here is extern ref even when the declared type is e.g. func ref.",
+      "revId": "413c126ee614738471bc3fc616dc1f3a37efc7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
