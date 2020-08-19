@@ -1021,6 +1021,10 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
   // The function was mentioned explicitly in the BEGIN_FRAME.
   frame_writer.PushTranslatedValue(function_iterator, "function");
 
+  // Actual argument count.
+  // TODO(victorgomes): propagate this value from the optimized stack.
+  frame_writer.PushRawValue(0, "actual argument count\n");
+
   // Set the bytecode array pointer.
   Object bytecode_array = shared.HasBreakInfo()
                               ? shared.GetDebugInfo().DebugBytecodeArray()

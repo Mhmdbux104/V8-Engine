@@ -2313,7 +2313,7 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
 
 void TurboAssembler::Prologue() {
   Push<TurboAssembler::kSignLR>(lr, fp, cp, x1);
-  Add(fp, sp, StandardFrameConstants::kFixedFrameSizeFromFp);
+  Sub(fp, sp, StandardFrameConstants::kFunctionOffset);
 }
 
 void TurboAssembler::EnterFrame(StackFrame::Type type) {
