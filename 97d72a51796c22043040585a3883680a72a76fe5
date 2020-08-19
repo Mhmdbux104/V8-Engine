@@ -2,6 +2,103 @@
   "comments": [
     {
       "key": {
+        "uuid": "6da6dd8f_05c09c12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Did you mean \u0027is\u0027? IMO this side-comment is a bit confusing since there are subtleties involved (reservations, RO space). Please either explain fully or just leave this out.",
+      "range": {
+        "startLine": 16,
+        "startChar": 44,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b49c8793_8d67d0e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Would be clearer if the pending terminology had already been introduced, since the relevant part here is that the pending object has not yet been allocated and thus can\u0027t be back-referenced.",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 59
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff97de1_67049848",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "q (I haven\u0027t looked at the impl yet): this cannot be a pending forward reference?",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b809410_909b3639",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Reading this paragraph raises the q if reservations still match up given this order change. I assume we changed the map reservation to come first both during serialization and deserialization?",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fcdfbb8_ea6b4e95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Please add a tracking bug",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6aee20da_b44ea46a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -16,6 +113,410 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "936766c8_9986a4fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Okay, despite there being quite a few comments I like this approach :) ",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081c34b7_181ff214",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "nit: inline ReadObject here.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade338ac_86cbe875",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Please add a brief summary of why and how (alloc before manually setting the map field due to cycle?) the metamap is different.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ed8a4a_40d2006d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "q: Does this happen for the metamap? If behavior is always the same for metamap I\u0027d prefer a CHECK to the if.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca4246ed_249aa84e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Is this still the case?",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c039cc90_26398a26",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Please update (\u0027Deferred\u0027, \u0027ho header\u0027).",
+      "range": {
+        "startLine": 685,
+        "startChar": 11,
+        "endLine": 685,
+        "endChar": 19
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7583bdf_0398e289",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Do we need the index / isn\u0027t this guaranteed to be unresolved_forward_refs_.back()?",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6d7b1c_3657e358",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Why not pop_back()?",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 9
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "047fc079_ffefc7b8",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Short comment documenting contents please.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98038e90_39216466",
+        "filename": "src/snapshot/serializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Call MaybePutNextChunk here?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e2a200_cb9a09d7",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "0x2b (and git-cl format :)",
+      "range": {
+        "startLine": 78,
+        "startChar": 16,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27803fb0_dc97b2ef",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Short comment please.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a5a1933_de299d9f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "nit: here and below, prefer the bytecode name \u0027RegisterPendingForwardRef\u0027.",
+      "range": {
+        "startLine": 276,
+        "startChar": 41,
+        "endLine": 276,
+        "endChar": 55
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc19afd6_0b6973df",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Note the Put/Resolve could also be done without bytecodes at deserialization time by runtime bookkeeping there, right? I\u0027m okay with making it explicit through the bytecode though.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c7f547_4f0f456e",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "The const auto\u0026 could also be called \u0027int\u0027 right? :D",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ddd406_b348c962",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Wdyt about flipping this around and checking map \u003d\u003d Roots(MetaMap) in the condition, and DCHECK_EQ/NE(map, object_) in the then/else branches?",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec37a5f_dcd64f7b",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Referring back to the comment on the commit msg, is this condition necessary / could we solve the metamap cycle using the pending/forward system too?",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc37b68_f2844f2b",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Unless there\u0027s a good reason to move this, I\u0027d vote for keeping it next to kNewObject after L362, it\u0027s essentially the 2nd argument to kNewObject.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00cd4dbe_e3143e8d",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "Please move this inside SerializePendingObject.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f3f9a5d_5828e9da",
+        "filename": "src/snapshot/serializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "The pending object / forward_ref system is complex enough for a comment giving an overview of the system to be useful. For example, when is an object pending, when is a forward ref introduced, what does this solve, etc. I appreciate the comments next to related methods but meaning is easier to piece together if there\u0027s also an overall summary somewhere :) Perhaps here next to related member vars?",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1cb3e67_3936d418",
+        "filename": "src/snapshot/serializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "q: Do we have a DisallowHeapAllocation scope somewhere protecting these raw references?",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c47a019f_21adfabf",
+        "filename": "src/snapshot/snapshot-source-sink.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T08:28:41Z",
+      "side": 1,
+      "message": "nit: const",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
