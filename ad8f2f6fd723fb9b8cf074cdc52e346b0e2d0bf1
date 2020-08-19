@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94cc70bb_4a31940f",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-aix.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-08-19T20:03:39Z",
+      "side": 0,
+      "message": "Hello,\n\nDoes this line need to be removed? `.global` is required on AIX, if the label is used/referenced in another file later to be linked with this file.\n\nWe are getting the following linker errors at the moment:\n\nld: 0711-317 ERROR: Undefined symbol: v8_Default_embedded_blob_code_\nld: 0711-317 ERROR: Undefined symbol: v8_Default_embedded_blob_metadata_",
+      "revId": "ad8f2f6fd723fb9b8cf074cdc52e346b0e2d0bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
