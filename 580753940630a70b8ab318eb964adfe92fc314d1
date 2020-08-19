@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8f64c41_83bc62ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-19T15:55:48Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fd5cd76_8e39afc5",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-19T15:55:48Z",
+      "side": 1,
+      "message": "Please clarify how it differs from DisallowHeapAllocation.\n\nShould we also add a comment to DisallowHeapAllocation to mention that it is deprecated and DisallowGarbageCollection should be used instead?",
+      "range": {
+        "startLine": 130,
+        "startChar": 63,
+        "endLine": 130,
+        "endChar": 64
+      },
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660b4395_33623805",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-19T15:55:48Z",
+      "side": 1,
+      "message": "DisallowGarbageCollection",
+      "range": {
+        "startLine": 134,
+        "startChar": 38,
+        "endLine": 134,
+        "endChar": 62
+      },
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
