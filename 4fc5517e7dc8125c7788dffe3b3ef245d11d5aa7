@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "8b315b4d_865bf740",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "You could include simulator.h, that already contains platform magic.",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d9163bb_eeb2e080",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 26
@@ -30,6 +47,160 @@
       "writtenOn": "2020-08-18T14:03:25Z",
       "side": 1,
       "message": "This is unfortunate and causes use-after-free of the CallDescriptor. Should I store CFunctionInfo instead in this case? E.g. make the side-table store void*, which contains either CallDescriptor for the low-level tests or CFunctionInfo for fast API calls, WDYT?",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5a6277_dade3aa9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "What about defining a simple representation (for purposes of the sidetable), e.g. based on a bitfield + parameter count? That way we don\u0027t need to worry about memory, plus we don\u0027t need to expose src/compiler/linkage.h outside compiler/. Could be:\n\n struct EncodedCSignature {\n  uint32_t bitfield;  // Bit i is set if floating point, unset if not.\n  int parameter_count;\n }",
+      "parentUuid": "7d9163bb_eeb2e080",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b8e3e3_042430bc",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "Please comment somewhere how this system works, why it\u0027s necessary, etc.",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc6684f_5e16f2bc",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "Looks like these can be removed.",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9757834_20dbf284",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "suggest:\n\n else { \n  // Comment explaining what to do if this is reached.\n  UNREACHABLE();\n }",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd92a856_f64043da",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 2511,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "nit: unordered_map for a hash table unless we need in-order iterability.",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4748ac17_701f9c4c",
+        "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "Are these needed?",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e3568c_828a00c8",
+        "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "I would move the second part of this define inside the simulator. Here, we\u0027d only check for #ifdef USE_SIMULATOR; and all simulator implementations except arm64 have \n\n .. AddSignatureForTarget(Address,EncodedCSignature) { // TODO(bug): Implement. }",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba2c359_392fcc0f",
+        "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "For purposes of our tests IMO we should check all parameter values have the expected value. Same for other related tests.\n\nTBH I don\u0027t think repeating the tests for multiple values, like we do with e.g. float64_vector, is very useful, since we are only testing whether the calling convention is implemented correctly. A single call in which all param values and the return value is checked seems sufficient. It\u0027d also make the tests simpler.",
+      "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5899dd0_8a2288bf",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 6484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T05:29:02Z",
+      "side": 1,
+      "message": "Same here, why not call all of these once, check all param values, and check the return value?",
       "revId": "4fc5517e7dc8125c7788dffe3b3ef245d11d5aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
