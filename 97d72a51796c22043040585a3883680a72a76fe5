@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f932b8df_2af7374d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-19T09:22:18Z",
+      "side": 1,
+      "message": "The point here was that we can\u0027t simply serialize the map first (emit a kNewObject or whatever for the map straight away) because then the map will be written into the \"current\" pointer, rather than the object. So, we have to first \"start\" the object, and _then_ serialize the map.",
+      "parentUuid": "6da6dd8f_05c09c12",
+      "range": {
+        "startLine": 16,
+        "startChar": 44,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b49c8793_8d67d0e2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -65,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "07d296d5_5a7f5812",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-19T09:22:18Z",
+      "side": 1,
+      "message": "I tried it, but it had problems -- maybe I\u0027ll try it again.",
+      "parentUuid": "aff97de1_67049848",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b809410_909b3639",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -76,6 +118,24 @@
       "writtenOn": "2020-08-19T08:28:41Z",
       "side": 1,
       "message": "Reading this paragraph raises the q if reservations still match up given this order change. I assume we changed the map reservation to come first both during serialization and deserialization?",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fb72b8_29be5fa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-19T09:22:18Z",
+      "side": 1,
+      "message": "Right, both changes had to of course be made on both sides.",
+      "parentUuid": "7b809410_909b3639",
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -201,6 +261,24 @@
     },
     {
       "key": {
+        "uuid": "2f5c9684_6de30e42",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-19T09:22:18Z",
+      "side": 1,
+      "message": "Yes -- there can be kNextChunk and kResolvePendingForwardRef before it, but those don\u0027t increment the current pointer.",
+      "parentUuid": "ca4246ed_249aa84e",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c039cc90_26398a26",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -241,6 +319,24 @@
     },
     {
       "key": {
+        "uuid": "20a161c2_1fdd39b7",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-19T09:22:18Z",
+      "side": 1,
+      "message": "Not necessarily, e.g. if there are two objects A B, A\u0027s map refers to B, B\u0027s map refers to A.",
+      "parentUuid": "c7583bdf_0398e289",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d6d7b1c_3657e358",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -261,6 +357,30 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cd3c23_36ac7a25",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-19T09:22:18Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "3d6d7b1c_3657e358",
+      "range": {
+        "startLine": 693,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 9
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -418,6 +538,24 @@
     },
     {
       "key": {
+        "uuid": "8134a267_215b2c85",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-19T09:22:18Z",
+      "side": 1,
+      "message": "checking pointer identity here seemed more efficient? I imagine I should also guard it by whether this is mksnapshot...",
+      "parentUuid": "a7ddd406_b348c962",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ec37a5f_dcd64f7b",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -452,6 +590,24 @@
     },
     {
       "key": {
+        "uuid": "7bb04b5b_fe526257",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-19T09:22:18Z",
+      "side": 1,
+      "message": "The plan was to afterwards make this conditional on map.instance_size() \u003d\u003d kVariableSizeSentinel, and save some space in the snapshot",
+      "parentUuid": "2dc37b68_f2844f2b",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00cd4dbe_e3143e8d",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -463,6 +619,24 @@
       "writtenOn": "2020-08-19T08:28:41Z",
       "side": 1,
       "message": "Please move this inside SerializePendingObject.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fe1b7c4_6de7962d",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-19T09:22:18Z",
+      "side": 1,
+      "message": "but we do it manually below for SerializeObject?",
+      "parentUuid": "00cd4dbe_e3143e8d",
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
