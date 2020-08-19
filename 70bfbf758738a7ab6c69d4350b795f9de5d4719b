@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73cc24ae_df87fb99",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-19T10:11:16Z",
+      "side": 0,
+      "message": "Should we be removing this? Won\u0027t this have the same issue of clearing the optimized code (by setting the marker which overwrites the optimized code) if we are spawning the NCI and TF jobs together?",
+      "revId": "70bfbf758738a7ab6c69d4350b795f9de5d4719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

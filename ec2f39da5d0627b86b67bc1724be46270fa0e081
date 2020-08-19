@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f95ffb4c_e582414f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-19T10:11:16Z",
+      "side": 1,
+      "message": "Why are we clearing the optimized code cache in this case? Won\u0027t that break the non \u0027--turbo-nci-as-midtier\u0027 case where we run both jobs in parallel and might have already inserted the TF code by the time we get to this point with NCI code?",
+      "range": {
+        "startLine": 858,
+        "startChar": 4,
+        "endLine": 858,
+        "endChar": 27
+      },
+      "revId": "ec2f39da5d0627b86b67bc1724be46270fa0e081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
