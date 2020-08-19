@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abe3c9e6_6e397ddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-19T14:27:31Z",
+      "side": 1,
+      "message": "I\u0027ve introduced a method NewMessageBuilder(). PTALA",
+      "revId": "a63d002006fd415c0d19ab7467b1d9bc4ac535be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
