@@ -755,6 +755,8 @@ void Deoptimizer::DoComputeOutputFrames() {
     caller_fp_ = Memory<intptr_t>(fp_address);
     caller_pc_ =
         Memory<intptr_t>(fp_address + CommonFrameConstants::kCallerPCOffset);
+    actual_argument_count_ =
+        Memory<intptr_t>(fp_address + StandardFrameConstants::kArgCOffset);
     // Sign caller_pc_ with caller_frame_top_ to be consistent with everything
     // else here.
     uint64_t sp = stack_fp_ + StandardFrameConstants::kCallerSPOffset;
@@ -1020,6 +1022,9 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
 
   // The function was mentioned explicitly in the BEGIN_FRAME.
   frame_writer.PushTranslatedValue(function_iterator, "function");
+
+  // Actual argument count.
+  frame_writer.PushRawValue(actual_argument_count_, "actual argument count\n");
 
   // Set the bytecode array pointer.
   Object bytecode_array = shared.HasBreakInfo()
