@@ -178,6 +178,24 @@
       "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8efb6c6_c3f26fd5",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4726,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-19T14:30:54Z",
+      "side": 1,
+      "message": "\u003e Actually I\u0027m curious how the optimization you\u0027re adding here differs from a compressed ptr, it seems like the only difference is that we don\u0027t emit a RelocInfo? Where does the speedup come from?\n\nGood question; I might need to reconsider some of this. Comparing patchset 3 and patchset 4, where patchset 4 added checking for objects in read-only space, I can see that some `movq register, imm64` instructions became `leaq register, [r13+imm32]`. This is three bytes shorter and avoids the relocation info as you said, but also seems to have made some tests just slightly slower.\n\n  Patchset 4 vs 3:\n  Name               Median change (95% CI)    U test result\n  -----------------  ------------------------  -------------------\n  Richards           -0.21% to +0.02%          inconclusive\n  DeltaBlue          -0.76% to -0.35%          regressed p\u003d1.6e-11\n  Crypto             -0.20% to +0.01%          regressed p\u003d0.017\n  RayTrace           -2.87% to +3.82%          inconclusive\n  EarleyBoyer        +0.11% to +0.46%          improved  p\u003d0.0054\n  RegExp             -0.31% to +0.50%          inconclusive\n  Splay              -0.14% to +0.26%          inconclusive\n  SplayLatency       -0.61% to +0.41%          inconclusive\n  NavierStokes       +0.00% to +0.00%          inconclusive\n  PdfJS              -1.09% to -0.10%          regressed p\u003d0.00022\n  Mandreel           -0.19% to +0.28%          inconclusive\n  MandreelLatency    +0.00% to +0.58%          inconclusive\n  Gameboy            -0.30% to +0.20%          inconclusive\n  CodeLoad           -0.16% to +0.18%          inconclusive\n  Box2D              -0.65% to +0.10%          regressed p\u003d0.026\n  zlib               -0.06% to +0.12%          inconclusive\n  Typescript         -0.51% to +0.17%          regressed p\u003d0.04\n  Score (version 9)  -0.25% to +0.08%          inconclusive",
+      "parentUuid": "27cbe33f_4826d5ac",
+      "revId": "86fc9446d9cd24c30ab05f143f4d4c289a40303f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
