@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5af46e05_ad478bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2020-08-19T21:23:33Z",
+      "side": 1,
+      "message": "This patch breaks regress-8133-1.js\n\n\nThat\u0027s because with the patch, we are operating directly on the array instead of a copy.\n\nBut if the array (or the array prototype) are modified in the mapper in Firefox or Safari, that modification is taken into account. It\u0027s also the current behavior of v8 with a typed array.\n\nIs v8 current behavior the correct one? If yes, should other browsers modify their behaviors too? And should v8 modify the behavior of TypedArray.from(anotherTypedArray) too?\n",
+      "revId": "1e58c496bb10a043148983907c67e2e8481f3fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
