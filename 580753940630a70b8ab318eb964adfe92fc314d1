@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "8f15981f_53c70932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-19T15:58:30Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fd5cd76_8e39afc5",
         "filename": "src/common/assert-scope.h",
         "patchSetId": 4
