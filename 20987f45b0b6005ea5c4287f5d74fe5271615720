@@ -80,6 +80,30 @@
       "revId": "20987f45b0b6005ea5c4287f5d74fe5271615720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ce0fb1_86f3afcc",
+        "filename": "test/mjsunit/regress/wasm/regress-1116019.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-19T06:05:22Z",
+      "side": 1,
+      "message": "Sure",
+      "parentUuid": "9012b56d_22702fd1",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "20987f45b0b6005ea5c4287f5d74fe5271615720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
