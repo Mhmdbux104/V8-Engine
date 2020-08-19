@@ -16,6 +16,23 @@
       "revId": "023752b582ece5f037b8e90714991b68338ca307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "975973a6_c8086caf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-08-19T11:14:56Z",
+      "side": 1,
+      "message": "Thanks! lgtm from my side. Just double checking with Tobias to be sure it\u0027s safe to remove the function.",
+      "revId": "023752b582ece5f037b8e90714991b68338ca307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
