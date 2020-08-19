@@ -391,6 +391,8 @@ int Sweeper::RawSweep(
   // The free ranges map is used for filtering typed slots.
   FreeRangesMap free_ranges_map;
 
+  p->object_start_bitmap()->Clear();
+
   // Iterate over the page using the live objects and free the memory before
   // the given live object.
   Address free_start = p->area_start();
@@ -415,6 +417,7 @@ int Sweeper::RawSweep(
     int size = object.SizeFromMap(map);
     live_bytes += size;
     free_start = free_end + size;
+    p->object_start_bitmap()->SetBit(object.address());
   }
 
   // If there is free memory after the last live object also free that.

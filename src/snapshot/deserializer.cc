@@ -410,6 +410,7 @@ HeapObject Deserializer::ReadObject(SnapshotSpace space) {
 
   Address address = allocator()->Allocate(space, size);
   HeapObject obj = HeapObject::FromAddress(address);
+  Page::FromAddress(address)->object_start_bitmap()->SetBit(address);
 
   local_isolate()->heap()->OnAllocationEvent(obj, size);
   MaybeObjectSlot current(address);

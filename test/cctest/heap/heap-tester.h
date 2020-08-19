@@ -62,7 +62,9 @@
   V(WriteBarrier_Marking)                                   \
   V(WriteBarrier_MarkingExtension)                          \
   V(WriteBarriersInCopyJSObject)                            \
-  V(DoNotEvacuatePinnedPages)
+  V(DoNotEvacuatePinnedPages)                               \
+  V(ObjectStartBitmap)                                      \
+  V(ObjectStartBitmapSetAndFindPtrs)
 
 #define HEAP_TEST(Name)                                                   \
   CcTest register_test_##Name(v8::internal::heap::HeapTester::Test##Name, \

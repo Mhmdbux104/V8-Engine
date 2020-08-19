@@ -8,6 +8,7 @@
 
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/incremental-marking.h"
+#include "src/heap/object-start-bitmap.h"
 #include "src/objects/heap-object.h"
 
 namespace v8 {
@@ -49,6 +50,8 @@ BasicMemoryChunk* BasicMemoryChunk::Initialize(Heap* heap, Address base,
   chunk->allocated_bytes_ = chunk->area_size();
   chunk->wasted_memory_ = 0;
   chunk->marking_bitmap<AccessMode::NON_ATOMIC>()->Clear();
+  chunk->object_start_bitmap_ =
+      ObjectStartBitmap(BasicMemoryChunk::kHeaderSize);
 
   return chunk;
 }

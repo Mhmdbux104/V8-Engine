@@ -37,11 +37,11 @@
 
 #include <utility>
 
-#include "src/init/v8.h"
-
+#include "src/builtins/builtins.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
+#include "src/init/v8.h"
 #include "src/objects/objects-inl.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-tester.h"
@@ -247,6 +247,81 @@ HEAP_TEST(DoNotEvacuatePinnedPages) {
   for (Handle<FixedArray> object : handles) {
     CHECK_NE(page, Page::FromHeapObject(*object));
   }
+}
+
+HEAP_TEST(ObjectStartBitmap) {
+  if (!FLAG_single_generation) return;
+
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope sc(CcTest::isolate());
+
+  Heap* heap = isolate->heap();
+  heap::SealCurrentObjects(heap);
+
+  auto* factory = isolate->factory();
+
+  Object obj = *factory->NewStringFromStaticChars("hello");
+  Page* page = Page::FromAddress(obj.ptr());
+
+  CHECK(page->object_start_bitmap()->CheckBit((obj.ptr() - 1)));
+
+  Address interior = obj.ptr() + 2;
+  CHECK(page->object_start_bitmap()->FindBasePtr(interior) == (obj.ptr() - 1));
+
+  CcTest::CollectAllGarbage();
+  CHECK((obj).IsString());
+  CHECK(page->object_start_bitmap()->CheckBit(obj.ptr() - 1));
+}
+
+HEAP_TEST(ObjectStartBitmapSetAndFindPtrs) {
+  if (!FLAG_single_generation) return;
+
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope sc(CcTest::isolate());
+
+  Heap* heap = isolate->heap();
+  heap::SealCurrentObjects(heap);
+
+  auto* factory = isolate->factory();
+
+  // Test read only space heap
+  Object builtin = *isolate->builtins()->builtin_handle(0);
+  BasicMemoryChunk* c1 = BasicMemoryChunk::FromAddress(builtin.ptr());
+
+  CHECK(c1->object_start_bitmap()->CheckBit((builtin.ptr() - 1)));
+  CHECK(c1->object_start_bitmap()->FindBasePtr(builtin.ptr() + 4) ==
+        (builtin.ptr() - 1));
+
+  // Test old space heap
+  Object obj = *factory->NewStringFromStaticChars("hello");
+  Object obj2 = *factory->NewStringFromStaticChars("world");
+  CHECK(BasicMemoryChunk::FromAddress(obj2.ptr()) ==
+        BasicMemoryChunk::FromAddress(obj.ptr()));
+
+  // Test that we are allocating to the start of a fresh page
+  auto page_start = Page::FromAddress(obj.ptr() - 1)->area_start();
+  CHECK(obj.ptr() - 1 == page_start);
+  BasicMemoryChunk* c2 = BasicMemoryChunk::FromAddress(obj.ptr());
+
+  CHECK(c2->object_start_bitmap()->CheckBit((obj.ptr() - 1)));
+  CHECK(c2->object_start_bitmap()->CheckBit((obj2.ptr() - 1)));
+  CHECK(c2->object_start_bitmap()->FindBasePtr(obj.ptr() + 3) ==
+        (obj.ptr() - 1));
+  CHECK(c2->object_start_bitmap()->FindBasePtr(obj2.ptr() + 3) ==
+        (obj2.ptr() - 1));
+
+  CcTest::CollectAllGarbage();
+  CHECK((obj).IsString());
+  CHECK((obj2).IsString());
+
+  CHECK(c2->object_start_bitmap()->CheckBit((obj.ptr() - 1)));
+  CHECK(c2->object_start_bitmap()->CheckBit((obj2.ptr() - 1)));
+  CHECK(c2->object_start_bitmap()->FindBasePtr(obj.ptr() + 3) ==
+        (obj.ptr() - 1));
+  CHECK(c2->object_start_bitmap()->FindBasePtr(obj2.ptr() + 3) ==
+        (obj2.ptr() - 1));
 }
 
 // TODO(1600): compaction of map space is temporary removed from GC.

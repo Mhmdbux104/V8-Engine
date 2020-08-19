@@ -317,6 +317,8 @@ class BasicMemoryChunk {
 
   VirtualMemory* reserved_memory() { return &reservation_; }
 
+  ObjectStartBitmap* object_start_bitmap() { return &object_start_bitmap_; }
+
   void ResetAllocationStatistics() {
     allocated_bytes_ = area_size();
     wasted_memory_ = 0;
@@ -371,6 +373,8 @@ class BasicMemoryChunk {
 
   // If the chunk needs to remember its memory reservation, it is stored here.
   VirtualMemory reservation_;
+
+  ObjectStartBitmap object_start_bitmap_;
 
   friend class BasicMemoryChunkValidator;
   friend class ConcurrentMarkingState;
