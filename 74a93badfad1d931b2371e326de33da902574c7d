@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f9c1dd2_c0eda66c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-19T12:26:06Z",
+      "side": 1,
+      "message": "PTAL, thank you!",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a453d4ce_6951e374",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-19T12:26:06Z",
+      "side": 1,
+      "message": "The previous implementation turned out not to work in all circumstances as start and end keep being updated depending on the coding process. Instead I\u0027m using module_start_ and module_end_ now which never change. These were not always initialized, so I also added a default initialization and an update mechanism in the case of streaming where the module_end_ is only known at the end of streaming.",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7047db7_ce49737a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-19T12:26:06Z",
+      "side": 1,
+      "message": "This change is necessary to ensure that the test case receives the correct result as it had failed on arm architectures not syncing the latest function compilation updates. The question here is if we want to have this in the productive code or if we should instead relax the test case (which effectively means that it cannot check for perfect accuracy of the compiled bytes in the module).\nSee https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8871982559043646112/+/steps/Check_-_trusted__flakes_/0/logs/AsyncTestEventMetrics/0 for failed test.",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
