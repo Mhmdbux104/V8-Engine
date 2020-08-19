@@ -282,7 +282,7 @@ class EffectControlLinearizer {
                               DeoptimizeReason reason);
 
   // Helper functions used in LowerDynamicCheckMaps
-  void CheckPolymorphic(Node* feedback, Node* value_map, Node* handler,
+  void CheckPolymorphic(Node* feedback, Node* value_map,
                         GraphAssemblerLabel<0>* done, Node* frame_state);
   void ProcessMonomorphic(Node* handler, GraphAssemblerLabel<0>* done,
                           Node* frame_state, int slot, Node* vector);
@@ -1882,17 +1882,9 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
 }
 
 void EffectControlLinearizer::CheckPolymorphic(Node* feedback_slot,
-                                               Node* value_map, Node* handler,
+                                               Node* value_map,
                                                GraphAssemblerLabel<0>* done,
                                                Node* frame_state) {
-  Node* feedback_slot_map =
-      __ LoadField(AccessBuilder::ForMap(), feedback_slot);
-  Node* is_weak_fixed_array_check =
-      __ TaggedEqual(feedback_slot_map, __ WeakFixedArrayMapConstant());
-  __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMegamorphicIC,
-                     FeedbackSource(), is_weak_fixed_array_check, frame_state,
-                     IsSafetyCheck::kCriticalSafetyCheck);
-
   Node* length = ChangeSmiToInt32(
       __ LoadField(AccessBuilder::ForWeakFixedArrayLength(), feedback_slot));
   auto loop = __ MakeLoopLabel(MachineRepresentation::kWord32);
@@ -1907,21 +1899,8 @@ void EffectControlLinearizer::CheckPolymorphic(Node* feedback_slot,
 
     Node* maybe_map = __ LoadElement(AccessBuilder::ForWeakFixedArrayElement(),
                                      feedback_slot, index);
-    auto continue_loop = __ MakeLabel();
+    __ GotoIf(BuildIsWeakReferenceTo(maybe_map, value_map), done);
 
-    __ GotoIfNot(BuildIsWeakReferenceTo(maybe_map, value_map), &continue_loop);
-    constexpr int kHandlerOffsetInEntry = 1;
-    Node* maybe_handler = __ LoadElement(
-        AccessBuilder::ForWeakFixedArrayElement(), feedback_slot,
-        __ Int32Add(index, __ Int32Constant(kHandlerOffsetInEntry)));
-    Node* handler_check = __ TaggedEqual(maybe_handler, handler);
-    __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
-                       handler_check, frame_state,
-                       IsSafetyCheck::kCriticalSafetyCheck);
-
-    __ Goto(done);
-
-    __ Bind(&continue_loop);
     constexpr int kEntrySize = 2;
     index = __ Int32Add(index, __ Int32Constant(kEntrySize));
     __ Goto(&loop, index);
@@ -1987,9 +1966,15 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
   Node* handler = p.handler()->IsSmi()
                       ? __ SmiConstant(Smi::ToInt(*p.handler()))
                       : __ HeapConstant(Handle<HeapObject>::cast(p.handler()));
+  /*Node* polymorphic_handler = p.polymorphic_handler()->IsSmi()
+                      ? __ SmiConstant(Smi::ToInt(*p.handler()))
+                      : __
+     HeapConstant(Handle<HeapObject>::cast(p.handler()));*/
 
   auto done = __ MakeLabel();
 
+  Node* feedback_slot_handler = __ LoadField(
+      AccessBuilder::ForFeedbackVectorSlot(feedback.index() + 1), vector);
   // Emit monomorphic checks only if current state is monomorphic. In
   // case the current state is polymorphic, and if we ever go back to
   // monomorphic start, we will deopt and reoptimize the code.
@@ -2042,17 +2027,17 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
     CheckPolymorphic(poly_array, value_map, handler, &done, frame_state);*/
   } else {
     DCHECK_EQ(p.state(), DynamicCheckMapsParameters::kPolymorphic);
+    Node* poly_check = __ TaggedEqual(handler, feedback_slot_handler);
+    __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMonomorphicIC,
+                       FeedbackSource(), poly_check, frame_state,
+                       IsSafetyCheck::kCriticalSafetyCheck);
     Node* feedback_slot = __ LoadField(
         AccessBuilder::ForFeedbackVectorSlot(feedback.index()), vector);
     // If the IC state at code generation time is not monomorphic, we don't
     // handle monomorphic states and just deoptimize if IC transitions to
     // monomorphic. For polymorphic ICs it is not required to migrate deprecated
     // maps since ICs don't discard deprecated maps from feedback.
-    Node* is_poly_or_megamorphic = BuildIsStrongReference(feedback_slot);
-    __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMonomorphicIC,
-                       FeedbackSource(), is_poly_or_megamorphic, frame_state,
-                       IsSafetyCheck::kCriticalSafetyCheck);
-    CheckPolymorphic(feedback_slot, value_map, handler, &done, frame_state);
+    CheckPolymorphic(feedback_slot, value_map, &done, frame_state);
   }
   __ Bind(&done);
 }
