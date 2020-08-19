@@ -349,6 +349,30 @@
     },
     {
       "key": {
+        "uuid": "9f376556_29daf2a7",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-19T07:46:15Z",
+      "side": 1,
+      "message": "I just tried adding tr.onclick and on the existing stats panel and it worked well. \nCould you figure out why this is not the case here?",
+      "parentUuid": "4a030629_97a2f6f8",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 78
+      },
+      "revId": "dcf0a0528f10c823ca1cf5c6e533bfdc5112999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e59b708_c24a102d",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 2
