@@ -139,6 +139,24 @@
       "revId": "d1932eed17e9a40e51622c407ebbed4cc7cc677f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8439545f_3fccfab7",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-19T14:31:50Z",
+      "side": 1,
+      "message": "Thanks Ross! I tested in a different CL (still WIP), and managed to tear down the arguments correctly without an adaptor frame. So, I\u0027ve modified this CL accordingly.",
+      "parentUuid": "bc9f8ed4_fa1dcb04",
+      "revId": "d1932eed17e9a40e51622c407ebbed4cc7cc677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
