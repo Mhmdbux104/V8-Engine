@@ -79,8 +79,10 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                         Handle<JSReceiver> holder,
                         Configuration configuration = DEFAULT);
 
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                        const Key& key, Configuration configuration = DEFAULT);
+  inline LookupIterator(
+      Isolate* isolate, Handle<Object> receiver, const Key& key,
+      Configuration configuration = DEFAULT,
+      Handle<Object> receiver_for_accessor_calls = Handle<Object>());
   inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
                         const Key& key, Handle<JSReceiver> holder,
                         Configuration configuration = DEFAULT);
@@ -119,6 +121,12 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   Heap* heap() const { return isolate_->heap(); }
   Factory* factory() const { return isolate_->factory(); }
   Handle<Object> GetReceiver() const { return receiver_; }
+  Handle<Object> GetReceiverForAccessorCall() const {
+    if (receiver_for_accessor_calls_.is_null()) {
+      return receiver_;
+    }
+    return receiver_for_accessor_calls_;
+  }
 
   template <class T>
   inline Handle<T> GetStoreTarget() const;
@@ -194,9 +202,10 @@ class V8_EXPORT_PRIVATE LookupIterator final {
  private:
   static const size_t kInvalidIndex = std::numeric_limits<size_t>::max();
 
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                        Handle<Name> name, size_t index,
-                        Handle<JSReceiver> holder, Configuration configuration);
+  inline LookupIterator(
+      Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
+      size_t index, Handle<JSReceiver> holder, Configuration configuration,
+      Handle<Object> receiver_for_accessor_calls = Handle<Object>());
 
   // For |ForTransitionHandler|.
   LookupIterator(Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
@@ -279,6 +288,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   Handle<Name> name_;
   Handle<Object> transition_;
   const Handle<Object> receiver_;
+  const Handle<Object> receiver_for_accessor_calls_;
   Handle<JSReceiver> holder_;
   const Handle<JSReceiver> initial_holder_;
   const size_t index_;

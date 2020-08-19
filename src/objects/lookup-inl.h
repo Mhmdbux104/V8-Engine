@@ -46,9 +46,11 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
 }
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               const Key& key, Configuration configuration)
+                               const Key& key, Configuration configuration,
+                               Handle<Object> receiver_for_accessor_calls)
     : LookupIterator(isolate, receiver, key.name(), key.index(),
-                     GetRoot(isolate, receiver, key.index()), configuration) {}
+                     GetRoot(isolate, receiver, key.index()), configuration,
+                     receiver_for_accessor_calls) {}
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
                                const Key& key, Handle<JSReceiver> holder,
@@ -61,11 +63,13 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
                                Handle<Name> name, size_t index,
                                Handle<JSReceiver> holder,
-                               Configuration configuration)
+                               Configuration configuration,
+                               Handle<Object> receiver_for_accessor_calls)
     : configuration_(ComputeConfiguration(isolate, configuration, name)),
       isolate_(isolate),
       name_(name),
       receiver_(receiver),
+      receiver_for_accessor_calls_(receiver_for_accessor_calls),
       initial_holder_(holder),
       index_(index) {
   if (IsElement()) {
