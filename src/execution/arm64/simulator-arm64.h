@@ -1431,6 +1431,19 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
                                            PACKey key, PointerType type);
   V8_EXPORT_PRIVATE static uint64_t StripPAC(uint64_t ptr, PointerType type);
 
+  struct EncodedCSignature {
+    uint32_t bitfield = 0;  // Bit i is set if floating point, unset if not.
+    int parameter_count = 255;
+
+    bool IsFloat(int index) const;
+    void SetFloat(int index);
+    bool IsValid() const { return parameter_count < 255; }
+
+    static EncodedCSignature kInvalid;
+  };
+  void AddSignatureForTarget(Address target, EncodedCSignature signature);
+  EncodedCSignature GetSignatureForTarget(Address target);
+
  protected:
   // Simulation helpers ------------------------------------
   bool ConditionPassed(Condition cond) {
@@ -2431,6 +2444,8 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
 
   V8_EXPORT_PRIVATE void CallImpl(Address entry, CallArgument* args);
 
+  void CallMixedTypesBuiltin(int64_t external, EncodedCSignature signature);
+
   // Read floating point return values.
   template <typename T>
   typename std::enable_if<std::is_floating_point<T>::value, T>::type
@@ -2496,6 +2511,9 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   // Instruction counter only valid if FLAG_stop_sim_at isn't 0.
   int icount_for_stop_sim_at_;
   Isolate* isolate_;
+
+  typedef std::unordered_map<Address, EncodedCSignature> TargetToSignatureTable;
+  TargetToSignatureTable target_to_signature_table_;
 };
 
 template <>

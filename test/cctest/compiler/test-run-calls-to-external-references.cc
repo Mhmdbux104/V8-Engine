@@ -2,6 +2,7 @@
 // source code is governed by a BSD-style license that can be found in the
 // LICENSE file.
 
+#include "src/codegen/external-reference.h"
 #include "src/objects/objects-inl.h"
 #include "src/wasm/wasm-external-refs.h"
 #include "test/cctest/cctest.h"
@@ -372,6 +373,251 @@ TEST(RunCallFloat64Pow) {
   TestExternalReference_BinOp<double>(&m, ref, wasm::float64_pow_wrapper,
                                       ValueHelper::float64_vector());
 }
+
+// TODO(mslekova): Implement support for 32-bit arm
+#if defined(V8_ENABLE_FP_PARAMS_IN_C_LINKAGE) && !defined(V8_TARGET_ARCH_ARM)
+Simulator::EncodedCSignature EncodeSignature(compiler::CallDescriptor* desc) {
+  Simulator::EncodedCSignature ret;
+  ret.parameter_count = static_cast<int>(desc->ParameterCount());
+  for (int i = 0; i < ret.parameter_count; ++i) {
+    if (desc->GetParameterType(i).representation() ==
+            MachineRepresentation::kFloat64 ||
+        desc->GetParameterType(i).representation() ==
+            MachineRepresentation::kFloat32) {
+      ret.SetFloat(i);
+    }
+  }
+  return ret;
+}
+
+int64_t test_api_func(int64_t arg0, double arg1, int64_t arg2) {
+  CHECK_EQ(arg0, 1);
+  CHECK_EQ(arg1, 2.0);
+  CHECK_EQ(arg2, 3);
+
+  return 42;
+}
+
+TEST(RunCallWithMixedSignature) {
+  RawMachineAssemblerTester<int64_t> m(
+      MachineType::Int64(), MachineType::Float64(), MachineType::Int64());
+  Address func_address = FUNCTION_ADDR(&test_api_func);
+  ExternalReference::Type func_type = ExternalReference::BUILTIN_CALL;
+  ApiFunction func(func_address);
+  ExternalReference ref = ExternalReference::Create(&func, func_type);
+
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  Simulator::EncodedCSignature sig = EncodeSignature(m.call_descriptor());
+  if (sig.bitfield != 0) {
+    m.main_isolate()
+        ->CurrentPerIsolateThreadData()
+        ->simulator()
+        ->AddSignatureForTarget(func_address, sig);
+  }
+#endif
+
+  Node* function = m.ExternalConstant(ref);
+  m.Return(
+      m.CallCFunction(function, MachineType::Int64(),
+                      std::make_pair(MachineType::Int64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(1)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(2))));
+
+  int64_t c = m.Call(static_cast<int64_t>(1), 2.0, static_cast<int64_t>(3));
+  CHECK_EQ(c, 42);
+}
+
+int64_t func_mixed_double_int(double d0, double d1, double d2, double d3,
+                              double d4, double d5, double d6, double d7,
+                              double d8, double d9, int64_t i0, int64_t i1,
+                              int64_t i2, int64_t i3, int64_t i4, int64_t i5,
+                              int64_t i6, int64_t i7, int64_t i8, int64_t i9) {
+  CHECK_EQ(d0, 1.0);
+  CHECK_EQ(d1, 2.0);
+  CHECK_EQ(d2, 3.0);
+  CHECK_EQ(d3, 4.0);
+  CHECK_EQ(d4, 5.0);
+  CHECK_EQ(d5, 6.0);
+  CHECK_EQ(d6, 7.0);
+  CHECK_EQ(d7, 8.0);
+  CHECK_EQ(d8, 9.0);
+  CHECK_EQ(d9, 10.0);
+  CHECK_EQ(i0, 1);
+  CHECK_EQ(i1, 2);
+  CHECK_EQ(i2, 3);
+  CHECK_EQ(i3, 4);
+  CHECK_EQ(i4, 5);
+  CHECK_EQ(i5, 6);
+  CHECK_EQ(i6, 7);
+  CHECK_EQ(i7, 8);
+  CHECK_EQ(i8, 9);
+  CHECK_EQ(i9, 10);
+
+  return 42;
+}
+
+TEST(RunCallWithMixedSignatureDoubleInt) {
+  RawMachineAssemblerTester<int64_t> m(
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64());
+  Address func_address = FUNCTION_ADDR(&func_mixed_double_int);
+  ExternalReference::Type func_type = ExternalReference::BUILTIN_CALL;
+  ApiFunction func(func_address);
+  ExternalReference ref = ExternalReference::Create(&func, func_type);
+
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  Simulator::EncodedCSignature sig = EncodeSignature(m.call_descriptor());
+  if (sig.bitfield != 0) {
+    m.main_isolate()
+        ->CurrentPerIsolateThreadData()
+        ->simulator()
+        ->AddSignatureForTarget(func_address, sig);
+  }
+#endif
+
+  Node* function = m.ExternalConstant(ref);
+  m.Return(
+      m.CallCFunction(function, MachineType::Int64(),
+                      std::make_pair(MachineType::Float64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(1)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(2)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(3)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(4)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(5)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(6)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(7)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(8)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(9)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(10)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(11)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(12)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(13)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(14)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(15)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(16)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(17)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(18)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(19))));
+
+  int64_t c = m.Call(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0,
+                     static_cast<int64_t>(1), static_cast<int64_t>(2),
+                     static_cast<int64_t>(3), static_cast<int64_t>(4),
+                     static_cast<int64_t>(5), static_cast<int64_t>(6),
+                     static_cast<int64_t>(7), static_cast<int64_t>(8),
+                     static_cast<int64_t>(9), static_cast<int64_t>(10));
+  CHECK_EQ(c, 42);
+}
+
+double func_only_double(double d0, double d1, double d2, double d3, double d4,
+                        double d5, double d6, double d7, double d8, double d9) {
+  CHECK_EQ(d0, 1.0);
+  CHECK_EQ(d1, 2.0);
+  CHECK_EQ(d2, 3.0);
+  CHECK_EQ(d3, 4.0);
+  CHECK_EQ(d4, 5.0);
+  CHECK_EQ(d5, 6.0);
+  CHECK_EQ(d6, 7.0);
+  CHECK_EQ(d7, 8.0);
+  CHECK_EQ(d8, 9.0);
+  CHECK_EQ(d9, 10.0);
+
+  return 3.14;
+}
+
+TEST(RunCallWithMixedSignatureOnlyDouble) {
+  RawMachineAssemblerTester<double> m(
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64());
+  Address func_address = FUNCTION_ADDR(&func_only_double);
+  ExternalReference::Type func_type = ExternalReference::BUILTIN_CALL;
+  ApiFunction func(func_address);
+  ExternalReference ref = ExternalReference::Create(&func, func_type);
+
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  Simulator::EncodedCSignature sig = EncodeSignature(m.call_descriptor());
+  if (sig.bitfield != 0) {
+    m.main_isolate()
+        ->CurrentPerIsolateThreadData()
+        ->simulator()
+        ->AddSignatureForTarget(func_address, sig);
+  }
+#endif
+
+  Node* function = m.ExternalConstant(ref);
+  m.Return(
+      m.CallCFunction(function, MachineType::Float64(),
+                      std::make_pair(MachineType::Float64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(1)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(2)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(3)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(4)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(5)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(6)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(7)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(8)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(9))));
+
+  double c = m.Call(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0);
+  CHECK_EQ(c, 3.14);
+}
+
+int64_t func_only_int64_t(int64_t i0, int64_t i1, int64_t i2, int64_t i3,
+                          int64_t i4, int64_t i5, int64_t i6, int64_t i7,
+                          int64_t i8, int64_t i9) {
+  CHECK_EQ(i0, 1);
+  CHECK_EQ(i1, 2);
+  CHECK_EQ(i2, 3);
+  CHECK_EQ(i3, 4);
+  CHECK_EQ(i4, 5);
+  CHECK_EQ(i5, 6);
+  CHECK_EQ(i6, 7);
+  CHECK_EQ(i7, 8);
+  CHECK_EQ(i8, 9);
+  CHECK_EQ(i9, 10);
+
+  return 42;
+}
+
+TEST(RunCallWithMixedSignatureOnlyInt) {
+  RawMachineAssemblerTester<int64_t> m(
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64());
+  Address func_address = FUNCTION_ADDR(&func_only_int64_t);
+  ExternalReference::Type func_type = ExternalReference::BUILTIN_CALL;
+  ApiFunction func(func_address);
+  ExternalReference ref = ExternalReference::Create(&func, func_type);
+
+  Node* function = m.ExternalConstant(ref);
+  m.Return(
+      m.CallCFunction(function, MachineType::Int64(),
+                      std::make_pair(MachineType::Int64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(1)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(2)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(3)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(4)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(5)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(6)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(7)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(8)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(9))));
+
+  int64_t c = m.Call(static_cast<int64_t>(1), static_cast<int64_t>(2),
+                     static_cast<int64_t>(3), static_cast<int64_t>(4),
+                     static_cast<int64_t>(5), static_cast<int64_t>(6),
+                     static_cast<int64_t>(7), static_cast<int64_t>(8),
+                     static_cast<int64_t>(9), static_cast<int64_t>(10));
+  CHECK_EQ(c, 42);
+}
+#endif  // V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 
 }  // namespace compiler
 }  // namespace internal
