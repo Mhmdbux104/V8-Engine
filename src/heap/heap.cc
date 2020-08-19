@@ -31,6 +31,8 @@
 #include "src/handles/global-handles.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/barrier.h"
+#include "src/heap/base/stack.h"
+#include "src/heap/basic-memory-chunk.h"
 #include "src/heap/code-object-registry.h"
 #include "src/heap/code-stats.h"
 #include "src/heap/combined-heap.h"
@@ -4490,6 +4492,52 @@ class FixStaleLeftTrimmedHandlesVisitor : public RootVisitor {
   Heap* heap_;
 };
 
+class ConservativeStackVisitor : public ::heap::base::StackVisitor {
+ public:
+  ConservativeStackVisitor(Isolate* isolate, RootVisitor* delegate)
+      : isolate_(isolate), delegate_(delegate) {}
+
+  void VisitPointer(const void* pointer) final {
+    MarkConservativelyIfPointer(pointer);
+  }
+
+ private:
+  void MarkConservativelyIfPointer(const void* pointer) {
+    // TODO: Check heap boundaries.
+
+    auto visit_page = [this, pointer](BasicMemoryChunk* page) {
+      auto address = reinterpret_cast<Address>(pointer);
+      if (address < page->area_start() || address >= page->area_end())
+        return false;
+
+      auto base_ptr = page->object_start_bitmap()->FindBasePtr(address);
+
+      // Tag the pointer.
+      ++base_ptr;
+
+      // TODO: Check object size.
+      // At this point, base_ptr *must* refer to the valid object. We need to
+      // access the map to check the object size.
+
+      page->SetFlag(BasicMemoryChunk::Flag::PINNED);
+      delegate_->VisitRootPointer(
+          Root::kHandleScope, nullptr,
+          FullObjectSlot(reinterpret_cast<Address>(&base_ptr)));
+      return true;
+    };
+
+    for (Page* page : *isolate_->heap()->old_space()) {
+      if (visit_page(page)) return;
+    }
+    for (LargePage* page : *isolate_->heap()->lo_space()) {
+      if (visit_page(page)) return;
+    }
+  }
+
+  Isolate* isolate_ = nullptr;
+  RootVisitor* delegate_ = nullptr;
+};
+
 void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
   v->VisitRootPointers(Root::kStrongRootList, nullptr,
                        roots_table().strong_roots_begin(),
@@ -4560,8 +4608,16 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
 
     // Iterate over local handles in handle scopes.
     FixStaleLeftTrimmedHandlesVisitor left_trim_visitor(this);
+    // TODO: Change to conditional compilation based on whether conservative
+    // stack scanning is enabled.
+#if 0
     isolate_->handle_scope_implementer()->Iterate(&left_trim_visitor);
     isolate_->handle_scope_implementer()->Iterate(v);
+#else
+    // Iterate the native stack.
+    ConservativeStackVisitor stack_visitor(isolate_, v);
+    isolate_->isolate_data()->stack().IteratePointers(&stack_visitor);
+#endif
 
     if (FLAG_local_heaps) {
       safepoint_->Iterate(&left_trim_visitor);
