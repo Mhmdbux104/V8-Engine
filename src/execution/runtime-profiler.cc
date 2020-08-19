@@ -150,8 +150,8 @@ void RuntimeProfiler::AttemptOnStackReplacement(InterpretedFrame* frame,
       Min(level + loop_nesting_levels, AbstractCode::kMaxLoopNestingMarker));
 }
 
-void RuntimeProfiler::MaybeOptimizeInterpretedFrame(JSFunction function,
-                                                    InterpretedFrame* frame) {
+void RuntimeProfiler::MaybeOptimize(JSFunction function,
+                                    InterpretedFrame* frame) {
   if (function.IsInOptimizationQueue()) {
     TraceInOptimizationQueue(function);
     return;
@@ -163,14 +163,14 @@ void RuntimeProfiler::MaybeOptimizeInterpretedFrame(JSFunction function,
     return;
   }
 
-  if (function.shared().optimization_disabled()) return;
-
   if (FLAG_always_osr) {
     AttemptOnStackReplacement(frame, AbstractCode::kMaxLoopNestingMarker);
     // Fall through and do a normal optimized compile as well.
   } else if (MaybeOSR(function, frame)) {
     return;
   }
+
+  if (function.shared().optimization_disabled()) return;
 
   OptimizationReason reason =
       ShouldOptimize(function, function.shared().GetBytecodeArray());
@@ -180,7 +180,7 @@ void RuntimeProfiler::MaybeOptimizeInterpretedFrame(JSFunction function,
   }
 }
 
-void RuntimeProfiler::MaybeOptimizeNCIFrame(JSFunction function) {
+void RuntimeProfiler::MaybeOptimize(JSFunction function) {
   DCHECK_EQ(function.code().kind(), CodeKind::NATIVE_CONTEXT_INDEPENDENT);
 
   if (function.IsInOptimizationQueue()) {
@@ -194,10 +194,10 @@ void RuntimeProfiler::MaybeOptimizeNCIFrame(JSFunction function) {
     return;
   }
 
-  if (function.shared().optimization_disabled()) return;
+  // Note: We currently do not trigger OSR compilation from NCI code.
+  // TODO(jgruber,v8:8888): But we should.
 
-  // Note: NCI code does not OSR except when FLAG_turbo_nci_as_highest_tier
-  // is enabled, in which case we do not tier up from NCI code.
+  if (function.shared().optimization_disabled()) return;
 
   OptimizationReason reason =
       ShouldOptimize(function, function.shared().GetBytecodeArray());
@@ -266,24 +266,22 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   return OptimizationReason::kDoNotOptimize;
 }
 
-RuntimeProfiler::MarkCandidatesForOptimizationScope::
-    MarkCandidatesForOptimizationScope(RuntimeProfiler* profiler)
-    : handle_scope_(profiler->isolate_), profiler_(profiler) {
+void RuntimeProfiler::MarkCandidatesForOptimizationFromBytecode() {
+  HandleScope scope(isolate_);
+
+  if (!isolate_->use_optimizer()) return;
+
+  DisallowHeapAllocation no_gc;
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.MarkCandidatesForOptimization");
-}
 
-RuntimeProfiler::MarkCandidatesForOptimizationScope::
-    ~MarkCandidatesForOptimizationScope() {
-  profiler_->any_ic_changed_ = false;
-}
-
-void RuntimeProfiler::MarkCandidatesForOptimizationFromBytecode() {
-  if (!isolate_->use_optimizer()) return;
-  MarkCandidatesForOptimizationScope scope(this);
-  int i = 0;
-  for (JavaScriptFrameIterator it(isolate_); i < FLAG_frame_count && !it.done();
-       i++, it.Advance()) {
+  // Run through the JavaScript frames and collect them. If we already
+  // have a sample of the function, we mark it for optimization
+  // (eagerly or lazily).
+  int frame_count = 0;
+  int frame_count_limit = FLAG_frame_count;
+  for (JavaScriptFrameIterator it(isolate_);
+       frame_count++ < frame_count_limit && !it.done(); it.Advance()) {
     JavaScriptFrame* frame = it.frame();
     if (!frame->is_interpreted()) continue;
 
@@ -293,20 +291,31 @@ void RuntimeProfiler::MarkCandidatesForOptimizationFromBytecode() {
 
     if (!function.has_feedback_vector()) continue;
 
-    MaybeOptimizeInterpretedFrame(function, InterpretedFrame::cast(frame));
+    MaybeOptimize(function, InterpretedFrame::cast(frame));
 
     // TODO(leszeks): Move this increment to before the maybe optimize checks,
     // and update the tests to assume the increment has already happened.
     function.feedback_vector().SaturatingIncrementProfilerTicks();
   }
+  any_ic_changed_ = false;
 }
 
 void RuntimeProfiler::MarkCandidatesForOptimizationFromCode() {
+  HandleScope scope(isolate_);
+
   if (!isolate_->use_optimizer()) return;
-  MarkCandidatesForOptimizationScope scope(this);
-  int i = 0;
-  for (JavaScriptFrameIterator it(isolate_); i < FLAG_frame_count && !it.done();
-       i++, it.Advance()) {
+
+  DisallowHeapAllocation no_gc;
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+               "V8.MarkCandidatesForOptimization");
+
+  // Run through the JavaScript frames and collect them. If we already
+  // have a sample of the function, we mark it for optimization
+  // (eagerly or lazily).
+  int frame_count = 0;
+  int frame_count_limit = FLAG_frame_count;
+  for (JavaScriptFrameIterator it(isolate_);
+       frame_count++ < frame_count_limit && !it.done(); it.Advance()) {
     JavaScriptFrame* frame = it.frame();
     if (!frame->is_optimized()) continue;
 
@@ -320,8 +329,9 @@ void RuntimeProfiler::MarkCandidatesForOptimizationFromCode() {
 
     function.feedback_vector().SaturatingIncrementProfilerTicks();
 
-    MaybeOptimizeNCIFrame(function);
+    MaybeOptimize(function);
   }
+  any_ic_changed_ = false;
 }
 
 }  // namespace internal
