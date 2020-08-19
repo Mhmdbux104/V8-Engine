@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ecf683d5_6cb7ec99",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T06:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c16fa62_cf14948d",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "4a5fbff8980708c686eb1e83f924f21760137d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bc9ca0b_95a03e48",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "34ac32e3_0211999c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T06:53:34Z",
+      "side": 1,
+      "message": "Moved to JSFunction::NextTier().",
+      "parentUuid": "1bc9ca0b_95a03e48",
+      "revId": "4a5fbff8980708c686eb1e83f924f21760137d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03ba0d6e_38ad3bca",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "4a5fbff8980708c686eb1e83f924f21760137d02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c9da8fe_4cfcf934",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-19T06:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ba0d6e_38ad3bca",
+      "revId": "4a5fbff8980708c686eb1e83f924f21760137d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
