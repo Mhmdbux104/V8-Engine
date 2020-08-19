@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40881909_2ffe4e9b",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-19T15:09:45Z",
+      "side": 1,
+      "message": "This should be done wherever you call postion(...).\nposition() will give you the x-position of a chunk startin from chunk-0, but this does not correspond to the actual x position in the compenent,since there might be some padding or other things going on, so that\u0027s where you have to add the offset.\n\nThis is a model method which should know only very little about any UI related stuff.",
+      "revId": "45ef3db271f51d9541da4168b7bbdfd8975c4c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
