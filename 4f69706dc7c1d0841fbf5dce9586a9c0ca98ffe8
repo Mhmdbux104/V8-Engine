@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c1ac746_6c410216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-19T13:27:51Z",
+      "side": 1,
+      "message": "The register overwriting issue is still present, debugging...",
+      "revId": "4f69706dc7c1d0841fbf5dce9586a9c0ca98ffe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
