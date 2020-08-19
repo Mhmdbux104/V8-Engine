@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3c9cc5b_2aa2da60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-19T10:11:06Z",
+      "side": 1,
+      "message": "Left some comments. What\u0027s your plan about the benchmark? Should we wait with landing until we can show some improvement? Or do you think it\u0027s nicer to land improvements later on top of this one?",
+      "revId": "9e0818aa97c53ba08fd79864483135f67ff8a2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8789581d_0821ff6e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-19T10:11:06Z",
+      "side": 1,
+      "message": "nit: \"Check\"",
+      "range": {
+        "startLine": 652,
+        "startChar": 9,
+        "endLine": 652,
+        "endChar": 15
+      },
+      "revId": "9e0818aa97c53ba08fd79864483135f67ff8a2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044018fb_7499aa35",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-19T10:11:06Z",
+      "side": 1,
+      "message": "This is a nice trick :)",
+      "revId": "9e0818aa97c53ba08fd79864483135f67ff8a2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "497e5968_4fe30f22",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-19T10:11:06Z",
+      "side": 1,
+      "message": "Should we call this AddTopTierPriorityUnit?",
+      "range": {
+        "startLine": 259,
+        "startChar": 7,
+        "endLine": 259,
+        "endChar": 22
+      },
+      "revId": "9e0818aa97c53ba08fd79864483135f67ff8a2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77873189_1be3d4cb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-19T10:11:06Z",
+      "side": 1,
+      "message": "This queue is only used for the top tier, right? Can we restrict it to that tier then?",
+      "revId": "9e0818aa97c53ba08fd79864483135f67ff8a2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f817d7ec_8cb5b635",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-19T10:11:06Z",
+      "side": 1,
+      "message": "I think we should even put this before the big units.\nThe big units queue is basically just there to ensure better load balancing. And bigger functions have a tendency to get higher priority anyway, so the priority queue also kind of puts them first.",
+      "revId": "9e0818aa97c53ba08fd79864483135f67ff8a2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7da0195f_541f8651",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-19T10:11:06Z",
+      "side": 1,
+      "message": "Combining these two checks might make us return a unit that is already treated, right?\n\nWDYT about such a structure?\nwhile (true) {\n  if (... empty()) return {};\n  unit \u003d ...\n  ...pop();\n  if (!...treated) return unit;\n}",
+      "revId": "9e0818aa97c53ba08fd79864483135f67ff8a2b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
