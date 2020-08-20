@@ -16,6 +16,24 @@
       "revId": "f081b6a8afe94b16dbccf69c02a869aae12d1b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22caaad6_95dff45b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T13:34:24Z",
+      "side": 1,
+      "message": "Thanks! Probably just needs exports for shared builds.",
+      "parentUuid": "e8b56821_17f41d6e",
+      "revId": "f081b6a8afe94b16dbccf69c02a869aae12d1b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
