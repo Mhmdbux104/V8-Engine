@@ -16,6 +16,46 @@
       "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d18a958_06cf9f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-08-20T11:49:13Z",
+      "side": 1,
+      "message": "Definitely run the tests locally and check they work as expected, other than that and the file comment this LGTM for usage of js-perf-test",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e3f57c_56629132",
+        "filename": "test/js-perf-test/SuperIC.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-08-20T11:49:13Z",
+      "side": 1,
+      "message": "I think you need to add these tests to an existing .json file because a bot needs to be configured to run the file. The only reason they are split into different files is so that bots can share the load, but I think they don\u0027t pick up new files automatically so you would need to ask machenbach or someone else from infra if you think these tests will run slowly enough to justify a new file",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 22
+      },
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
