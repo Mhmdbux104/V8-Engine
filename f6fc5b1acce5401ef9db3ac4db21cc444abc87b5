@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0470a8ff_151f4a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-20T14:24:57Z",
+      "side": 1,
+      "message": "PTAL! The idea is to turn v8_reverse_jsargs for a few days to check any possible issues in the waterfall and fuzzers.",
+      "revId": "f6fc5b1acce5401ef9db3ac4db21cc444abc87b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
