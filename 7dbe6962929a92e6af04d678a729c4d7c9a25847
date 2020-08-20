@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5322ab6d_60275aee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-20T16:28:17Z",
+      "side": 1,
+      "message": "PTAL this merge cl, requested for merge in https://crbug.com/1116019.",
+      "revId": "7dbe6962929a92e6af04d678a729c4d7c9a25847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
