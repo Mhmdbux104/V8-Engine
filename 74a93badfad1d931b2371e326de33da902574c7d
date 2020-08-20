@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "f23593ac_19e56f39",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-20T13:09:23Z",
+      "side": 1,
+      "message": "Thank you! I\u0027ll check how complicated it would be to implement it the way you suggested and might upload another CL on that. Now that we have the test case, it shouldn\u0027t be too complex to implement and test it.",
+      "parentUuid": "a8dad88b_5089efd4",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7047db7_ce49737a",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 11
