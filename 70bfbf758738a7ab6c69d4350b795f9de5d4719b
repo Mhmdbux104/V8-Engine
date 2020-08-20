@@ -16,6 +16,24 @@
       "revId": "70bfbf758738a7ab6c69d4350b795f9de5d4719b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d153a700_656ed0e2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T05:50:57Z",
+      "side": 0,
+      "message": "Thanks Ross, good point. \n\nAn optimizing compilation can either use the optimization-marker-plus-optimized-code-cache field, or not. TF and nci-as-midtier use the field, the standard caching-only NCI configuration does not. \n\nThe reflect that I added a CodeKindCompilationUsesOptimizationMarker predicate, which we now check in relevant spots in compiler.cc.\n\nPTALA.",
+      "parentUuid": "73cc24ae_df87fb99",
+      "revId": "70bfbf758738a7ab6c69d4350b795f9de5d4719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

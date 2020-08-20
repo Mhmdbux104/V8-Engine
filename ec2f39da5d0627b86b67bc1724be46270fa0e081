@@ -22,6 +22,30 @@
       "revId": "ec2f39da5d0627b86b67bc1724be46270fa0e081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa71e8b1_284c5ae9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T05:50:57Z",
+      "side": 1,
+      "message": "See the other comment.",
+      "parentUuid": "f95ffb4c_e582414f",
+      "range": {
+        "startLine": 858,
+        "startChar": 4,
+        "endLine": 858,
+        "endChar": 27
+      },
+      "revId": "ec2f39da5d0627b86b67bc1724be46270fa0e081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
