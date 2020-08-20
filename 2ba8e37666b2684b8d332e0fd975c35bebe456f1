@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0d2eac1e_299e9fee",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:03:07Z",
+      "side": 1,
+      "message": "Now it is working, forgot to delete it. 😐 but it would be really good to have tests for the chunk positions",
+      "parentUuid": "729ec75f_22ec2abc",
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ef79369_8a98c517",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 16
@@ -39,6 +57,30 @@
       "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8bbb692_1addf531",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:03:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ef79369_8a98c517",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "e163b75f_6d60f746",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:03:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "305bf0a6_4e766197",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59c41aec_82c430ea",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 16
@@ -85,6 +151,30 @@
       "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa0d4416_e995cf55",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c41aec_82c430ea",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 65
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "784080ff_1e3f2aad",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59898fb0_aae0e895",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5403d52c_f1769b21",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 16
@@ -122,6 +236,30 @@
       "writtenOn": "2020-08-20T07:54:40Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12af3524_7f807864",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:03:07Z",
+      "side": 1,
+      "message": "Using while setting the width of the selection component",
+      "parentUuid": "5403d52c_f1769b21",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "2cc6e50a_34acd40c",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:03:07Z",
+      "side": 1,
+      "message": "I addressed most of the comments but I need further explanation to implement that.",
+      "parentUuid": "c535a2a3_8198831b",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 33
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b3d594e_fda63a05",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 16
@@ -177,6 +339,30 @@
       "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70646309_3930d5d5",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b3d594e_fda63a05",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
