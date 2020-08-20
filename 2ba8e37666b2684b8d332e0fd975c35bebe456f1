@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "729ec75f_22ec2abc",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T07:54:40Z",
+      "side": 1,
+      "message": "future-CL: This would be great opportunity to add tests then",
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ef79369_8a98c517",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T07:54:40Z",
+      "side": 1,
+      "message": "future-cl: this should go away",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305bf0a6_4e766197",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T07:54:40Z",
+      "side": 1,
+      "message": "future-cl: this should go away",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c41aec_82c430ea",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T07:54:40Z",
+      "side": 1,
+      "message": "Please design everything around a very minimal interface:\n\n  track.selectionStartTime \u003d startTime;\n  track.selectionEndTime \u003d endTime;\n\nYou should not need anything else from the outside.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 65
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59898fb0_aae0e895",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T07:54:40Z",
+      "side": 1,
+      "message": "do you need the event listeners on the handles?\nCan\u0027t they just ignore the mouse and you handle it in the parent component, the timeline itself?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5403d52c_f1769b21",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T07:54:40Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c535a2a3_8198831b",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T07:54:40Z",
+      "side": 1,
+      "message": "remove the distintion about left or right selected.\nJust build everything around startTime and endTime and reduce complexity wherever possible.",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 33
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3d594e_fda63a05",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T07:54:40Z",
+      "side": 1,
+      "message": "that is the only even needed.\nMake sure it only passes out the information of start- and endTime of the current selection.",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
