@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "63c74bad_30cb9485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T08:15:18Z",
+      "side": 1,
+      "message": "How about this more general interface (modulo argument order) we can extend later on:\n\n  std::unique_ptr\u003cstd::vector\u003c\n    std::tuple\u003c\n      Local\u003cModule\u003e, Local\u003cJSMessage\u003e \u003e\u003e\u003e\n\nThis way you get all the information to process stalled modules.\n\n- An empty vector suggests no stalled modules\\\n- The first value is always the module that stalled current execution\n- Values at position 1+ are for other blocked modules\n\nWe could potentially extend the API later to also include a Local\u003cPromise\u003e in the tuple.",
+      "parentUuid": "44294576_ac1eb218",
+      "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "634dc1d0_264cb2c9",
         "filename": "src/objects/source-text-module.cc",
         "patchSetId": 6
