@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "775324fd_631c2ba5",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "call this selectionStartTime and selectionEndTime respectively.",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93696d01_da227437",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this one. I\u0027m not 100% certain though.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfd84c00_1fb95ccd",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "you\u0027ve got this information already from the properties above.",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 65
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66929a83_088721ff",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "Not needed.\n\nYou only need:\n\nFor displaying the selection and maybe filtering stuff:\n- selectionStartTime or timeselection.start\n- selectionEndTime or timeselection.end\n\nFor and / during dragging\n- mouseDownTime\n- mouseMoveTime",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15634c1b_263d6532",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "use the same interface as you would when setting the selection from the parent component when you dispatch a SynchronizeSelectionEvent",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 59
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd60454_94d50338",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "I think this case should be supported as well",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80cdbb35_918fd408",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "only update the selection once you get the feedback from the parent component triggered by the SynchronizeSelectionEvent event.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 7
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c9a2ac_dd15b065",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "Maybe only send this on mouse up.\n\nJust send a single even that bubbles up to update the UI (you don\u0027t want to constantly update all components while dragging).\n\nSynchronizeSelectionEvent(this.mouseDownTime, this.mouseMoveTime)\n\nAlso, only dispatch if the delta between mouseDownTime and mouseMoveTime is large enough.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c23804_436823e8",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "this should be updated if the selectionStartTime or the selectionEndTime are changed.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9f7b8a8_585af4e8",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "isn\u0027t this the same as the leftHandlePosition ?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 57
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d6e5ebd_7e6588a8",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "isn\u0027t this already an int at this point?",
+      "range": {
+        "startLine": 118,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df987bde_e6a745d3",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "only use parseInt to convert a string to an int.\nThis is quite wasteful here since it does Number \u003d\u003e String \u003d\u003e Number.\n\nMath.round is probably what you want.",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 25
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5755da5d_fb5a26b5",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:44:42Z",
+      "side": 1,
+      "message": "this is unexpected, can\u0027t you just shift the whole canvas b 57 pixels?\n\nI\u0027d expect you to need the offset for the absolute position, but not this one.",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 26
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
