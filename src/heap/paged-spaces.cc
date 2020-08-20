@@ -76,6 +76,7 @@ Page* PagedSpace::InitializePage(MemoryChunk* chunk) {
   page->InitializeFreeListCategories();
   page->list_node().Initialize();
   page->InitializationMemoryFence();
+
   return page;
 }
 

@@ -8,6 +8,7 @@
 
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/incremental-marking.h"
+#include "src/heap/object-start-bitmap.h"
 #include "src/objects/heap-object.h"
 
 namespace v8 {

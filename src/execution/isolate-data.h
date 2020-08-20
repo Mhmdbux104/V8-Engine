@@ -8,14 +8,18 @@
 #include "src/builtins/builtins.h"
 #include "src/codegen/constants-arch.h"
 #include "src/codegen/external-reference-table.h"
+#include "src/common/globals.h"
 #include "src/execution/stack-guard.h"
 #include "src/execution/thread-local-top.h"
+#include "src/heap/base/stack.h"
 #include "src/roots/roots.h"
 #include "src/utils/utils.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"
 
 namespace v8 {
 namespace internal {
+
+using Stack = ::heap::base::Stack;
 
 class Isolate;
 
@@ -28,7 +32,8 @@ class Isolate;
 // register.
 class IsolateData final {
  public:
-  explicit IsolateData(Isolate* isolate) : stack_guard_(isolate) {}
+  explicit IsolateData(Isolate* isolate)
+      : stack_guard_(isolate), stack_(base::Stack::GetStackStart()) {}
 
   static constexpr intptr_t kIsolateRootBias = kRootRegisterBias;
 
@@ -113,6 +118,8 @@ class IsolateData final {
   Address* builtin_entry_table() { return builtin_entry_table_; }
   Address* builtins() { return builtins_; }
 
+  Stack& stack() { return stack_; }
+
  private:
   // Static layout definition.
   //
@@ -131,6 +138,7 @@ class IsolateData final {
   V(kThreadLocalTopOffset, ThreadLocalTop::kSizeInBytes)                      \
   V(kBuiltinEntryTableOffset, Builtins::builtin_count* kSystemPointerSize)    \
   V(kBuiltinsTableOffset, Builtins::builtin_count* kSystemPointerSize)        \
+  V(kStackOffset, kSystemPointerSize)                                         \
   V(kStackIsIterableOffset, kUInt8Size)                                       \
   /* This padding aligns IsolateData size by 8 bytes. */                      \
   V(kPaddingOffset,                                                           \
@@ -171,6 +179,8 @@ class IsolateData final {
 
   // The entries in this array are tagged pointers to Code objects.
   Address builtins_[Builtins::builtin_count] = {};
+
+  Stack stack_;
 
   // Whether the SafeStackFrameIterator can successfully iterate the current
   // stack. Only valid values are 0 or 1.

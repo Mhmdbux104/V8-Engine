@@ -227,6 +227,8 @@ class MemoryChunk : public BasicMemoryChunk {
   // read-only space chunks.
   void ReleaseAllocatedMemoryNeededForWritableChunk();
 
+  ObjectStartBitmap* object_start_bitmap() { return &object_start_bitmap_; }
+
  protected:
   static MemoryChunk* Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
                                  Executability executable);
@@ -300,6 +302,8 @@ class MemoryChunk : public BasicMemoryChunk {
   CodeObjectRegistry* code_object_registry_;
 
   PossiblyEmptyBuckets possibly_empty_buckets_;
+
+  ObjectStartBitmap object_start_bitmap_;
 
  private:
   friend class ConcurrentMarkingState;
