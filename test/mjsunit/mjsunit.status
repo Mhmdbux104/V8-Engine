@@ -175,6 +175,13 @@
 
   # Needs to be adapted after changes to Function constructor. chromium:1065094
   'cross-realm-filtering': [SKIP],
+
+  # Dynamic map checks is temporarily disabled for monomorphic ICs.
+  # TODO(turboprop): Re-enable these tests when we use dynamic map checks for
+  # monomorphic ICs.
+  'compiler/test-dynamic-map-checks-wrong-handler': [SKIP],
+  'compiler/test-dynamic-map-checks': [SKIP],
+  'compiler/test-dynamic-map-check-deprecated-maps': [SKIP],
 }],  # ALWAYS
 
 ##############################################################################
@@ -1200,7 +1207,7 @@
   # fixed in a later cl.
   # TODO(mythria): Reenable this when the cl that migrates deprecated maps
   # lands
-  'regress/regress-932953': [FAIL],
+  'regress/regress-932953': [SKIP],
 }],  # variant == turboprop
 
 ##############################################################################
