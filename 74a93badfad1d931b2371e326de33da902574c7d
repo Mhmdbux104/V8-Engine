@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "67ff8873_901a14f6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-20T11:51:46Z",
+      "side": 1,
+      "message": "This makes us record the header size (i.e. 8 bytes) as the module size, right? What would be recorded otherwise? 0 bytes? If so, I think I would actually prefer the 0, since the 8 is still wrong, but that\u0027s less obviously from the recorded metrics then.\n(Similarly for the calls to SetModuleWireBytes below)",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a453d4ce_6951e374",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 11
@@ -53,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "f2d004af_234617d4",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-20T11:51:46Z",
+      "side": 1,
+      "message": "Hm, this actually makes me wonder if the ModuleDecoder is the right place to do metrics recording, or if it should rather be done in the caller/owner. In the synchronous {DecodeWasmModule} method, it seems to be straight-forward to do that. In the {AsyncStreamingProcessor} we would have to add metrics recording for every \"exit path\". It would probably make sense to put it in the {AsyncCompileJob} (in the DecodeFail/CompileFailed/CompileFinished classes).\n\nWDYT?\nWe could also land this as-is to have the tests running, and then refactor in a follow-up CL (even though most of the \"SetModuleWireBytes\" calls would be unnecessary then).",
+      "parentUuid": "a453d4ce_6951e374",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7047db7_ce49737a",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 11
@@ -64,6 +99,58 @@
       "writtenOn": "2020-08-19T12:26:06Z",
       "side": 1,
       "message": "This change is necessary to ensure that the test case receives the correct result as it had failed on arm architectures not syncing the latest function compilation updates. The question here is if we want to have this in the productive code or if we should instead relax the test case (which effectively means that it cannot check for perfect accuracy of the compiled bytes in the module).\nSee https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8871982559043646112/+/steps/Check_-_trusted__flakes_/0/logs/AsyncTestEventMetrics/0 for failed test.",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6b42d5_a478842c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-20T11:51:46Z",
+      "side": 1,
+      "message": "Interesting that the missing memory barrier really does make an observable difference in this case. LGTM for release ordering then, especially since we already do quite some synchronization in this method, so an additional barrier really does not bite us here.",
+      "parentUuid": "b7047db7_ce49737a",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdd37980_4017ee6f",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-20T11:51:46Z",
+      "side": 1,
+      "message": "nit: There is a loose convention to put the expected value first. Even though it does not really matter for the CHECK and DCHECK macros, there are other (like the EXPECT and ASSERT macros, and the JS assertEquals and friends) that rely on this convention, and format error messages accordingly. In order to avoid confusion there when you mix up the order, I would propose to be consistent and just always put the expected value first.\nIt\u0027s also closer to e.g. the CHECK_NOT_NULL macro.\n\nFor relational comparisons, you would need to flip the condition (GT-\u003eLT, ...), which might feel counterintuitive at first, but once you get used to it, I think it reads equally well.",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc51f26_2a178580",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-20T11:51:46Z",
+      "side": 1,
+      "message": "nit: In this case I would put the comment in a separate line to avoid the awkward line break.",
       "revId": "74a93badfad1d931b2371e326de33da902574c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
