@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "5d561e09_61f94f4c",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T08:34:23Z",
+      "side": 1,
+      "message": "I don\u0027t keep an instance of IC-processor in index.mjs so I added a getter to get url to source mapping?\n\nInstead I can keep the IC-processor in index.mjs and use `get script` helper? Also, I can\u0027t pass arguments to getter methods that\u0027s why I used `getScript`function name instead :D",
+      "parentUuid": "7f9313ec_247a8527",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 3
+      },
+      "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fe8ba2b_e314fb20",
         "filename": "tools/system-analyzer/ic-processor.mjs",
         "patchSetId": 11
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "afef9b5e_c7ae331d",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T08:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe8ba2b_e314fb20",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 36
+      },
+      "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c4d080b_2fd97821",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 11
@@ -85,6 +133,30 @@
       "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b4c9c79_0c3c77c1",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T08:34:23Z",
+      "side": 1,
+      "message": "Sure thing will keep in mind to delete those before sending out! 😊",
+      "parentUuid": "8c4d080b_2fd97821",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 8
+      },
+      "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
