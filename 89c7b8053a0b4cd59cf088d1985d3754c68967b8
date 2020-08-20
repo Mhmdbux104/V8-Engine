@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41b8632a_ebbe0efd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eab3fe3_54c9226b",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e70c4756_042a2db5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -101,6 +125,30 @@
       "side": 1,
       "message": "Ah yes, sorry for the confusing comment.\nAs you mentioned in the CL comment, just store a script property on the ICLogEvent itself, that is the easiest solution.",
       "parentUuid": "5d561e09_61f94f4c",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 3
+      },
+      "revId": "89c7b8053a0b4cd59cf088d1985d3754c68967b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee8b88a_813dde7b",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 11
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T14:38:53Z",
+      "side": 1,
+      "message": "In the new patchset, I addressed it as you suggested but I think keeping an instance of `urlToSource` hashmap in global App might help us when we click on  map details pane and switch the file on the source position panel. Right now MapLogEvents don\u0027t have source associated with them. \n\nWhat is your suggestion for adding source property to MapLogEvents.",
+      "parentUuid": "b314ebfd_a929448e",
       "range": {
         "startLine": 194,
         "startChar": 0,
