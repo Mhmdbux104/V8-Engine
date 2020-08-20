@@ -339,6 +339,24 @@
     },
     {
       "key": {
+        "uuid": "abc9c13e_bea2aac1",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T07:58:39Z",
+      "side": 1,
+      "message": "Ah gotcha, sure.",
+      "parentUuid": "1e34ef9f_efdaa0c9",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c039cc90_26398a26",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -565,6 +583,30 @@
     },
     {
       "key": {
+        "uuid": "b6a7f29b_29abcfd6",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T07:58:39Z",
+      "side": 1,
+      "message": "I\u0027m actually unclear on what the purpose of this string is at all...",
+      "parentUuid": "8a5a1933_de299d9f",
+      "range": {
+        "startLine": 276,
+        "startChar": 41,
+        "endLine": 276,
+        "endChar": 55
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc19afd6_0b6973df",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -576,6 +618,24 @@
       "writtenOn": "2020-08-19T08:28:41Z",
       "side": 1,
       "message": "Note the Put/Resolve could also be done without bytecodes at deserialization time by runtime bookkeeping there, right? I\u0027m okay with making it explicit through the bytecode though.",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "109bea9d_422e90d6",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T07:58:39Z",
+      "side": 1,
+      "message": "I don\u0027t see it, can you explain more about how this would work?",
+      "parentUuid": "fc19afd6_0b6973df",
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -669,6 +729,24 @@
     },
     {
       "key": {
+        "uuid": "9b364c59_d81fe6ad",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T07:58:39Z",
+      "side": 1,
+      "message": "I\u0027ll double check.",
+      "parentUuid": "7ec37a5f_dcd64f7b",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2dc37b68_f2844f2b",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -722,6 +800,24 @@
     },
     {
       "key": {
+        "uuid": "eda9a107_54347a97",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T07:58:39Z",
+      "side": 1,
+      "message": "We can\u0027t do that in 362, because then on deserializing we don\u0027t have the map yet. I\u0027ll check to see how much space it saves (both compressed and uncompressed, I don\u0027t thing code caches are compressed), I can move it to 362 for now though.",
+      "parentUuid": "fa10b610_a94c0def",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00cd4dbe_e3143e8d",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -769,6 +865,24 @@
       "side": 1,
       "message": "Yes I\u0027m not saying this file is totally self-consistent :p If you search for bytes_processed_so_far_ in this file, in some spots it\u0027s done inside the serialization methods, in some cases manually here. \n\nI prefer the former since to me it\u0027s part of the packet of work a serialization task does.. Process some bytes, track how many bytes were processed.",
       "parentUuid": "4fe1b7c4_6de7962d",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb285d41_e5e6ff06",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T07:58:39Z",
+      "side": 1,
+      "message": "Ah, I see what\u0027s going on here -- the SerializeFoo methods in Serializer::ObjectSerializer advance bytes_processed_so_far_, but the SerializeFoo methods in Serializer don\u0027t (because bytes_processed_so_far_ is a field on ObjectSerializer). So I can\u0027t do this.",
+      "parentUuid": "5b6ecc4b_c49a8cc1",
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
