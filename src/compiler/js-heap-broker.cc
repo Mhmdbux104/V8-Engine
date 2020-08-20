@@ -4729,9 +4729,9 @@ void FilterRelevantReceiverMaps(Isolate* isolate, MapHandles* maps) {
 }
 
 MaybeObjectHandle TryGetMinimorphicHandler(
-    std::vector<MapAndHandler> const& maps_and_handlers,
-    FeedbackSlotKind kind) {
-  if (!FLAG_dynamic_map_checks || !IsLoadICKind(kind))
+    std::vector<MapAndHandler> const& maps_and_handlers, FeedbackSlotKind kind,
+    InlineCacheState state) {
+  if (!FLAG_dynamic_map_checks || !IsLoadICKind(kind) || state == MONOMORPHIC)
     return MaybeObjectHandle();
 
   MaybeObjectHandle initial_handler;
@@ -4791,7 +4791,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
 
   base::Optional<NameRef> name =
       static_name.has_value() ? static_name : GetNameFeedback(nexus);
-  MaybeObjectHandle handler = TryGetMinimorphicHandler(maps_and_handlers, kind);
+  MaybeObjectHandle handler =
+      TryGetMinimorphicHandler(maps_and_handlers, kind, nexus.ic_state());
   if (!handler.is_null()) {
     return *zone()->New<MinimorphicLoadPropertyAccessFeedback>(
         *name, kind, nexus.ic_state() == MONOMORPHIC, handler.object(),
