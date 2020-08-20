@@ -2055,11 +2055,11 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
   if (p.state() == DynamicCheckMapsParameters::kMonomorphic) {
     auto monomorphic_map_match = __ MakeLabel();
     auto maybe_poly = __ MakeLabel();
+    auto map_check_failed = __ MakeDeferredLabel();
     Node* strong_feedback;
     Node* poly_array;
 
     if (p.flags() & CheckMapsFlag::kTryMigrateInstance) {
-      auto map_check_failed = __ MakeDeferredLabel();
       BranchOnICState(feedback.index(), vector, value_map, frame_state,
                       &monomorphic_map_match, &maybe_poly, &map_check_failed,
                       &strong_feedback, &poly_array);
@@ -2081,8 +2081,25 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
       }
     } else {
       BranchOnICState(feedback.index(), vector, value_map, frame_state,
-                      &monomorphic_map_match, &maybe_poly, nullptr,
+                      &monomorphic_map_match, &maybe_poly, &map_check_failed,
                       &strong_feedback, &poly_array);
+
+      __ Bind(&map_check_failed);
+      {
+        Node* bitfield3 =
+            __ LoadField(AccessBuilder::ForMapBitField3(), value_map);
+        Node* is_not_deprecated = __ Word32Equal(
+            __ Word32And(bitfield3,
+                         __ Int32Constant(Map::Bits3::IsDeprecatedBit::kMask)),
+            __ Int32Constant(0));
+        __ DeoptimizeIf(DeoptimizeKind::kBailout, DeoptimizeReason::kMissingMap,
+                        FeedbackSource(), is_not_deprecated, frame_state,
+                        IsSafetyCheck::kCriticalSafetyCheck);
+        __ DeoptimizeIfNot(DeoptimizeReason::kMissingMap, FeedbackSource(),
+                           is_not_deprecated, frame_state,
+                           IsSafetyCheck::kCriticalSafetyCheck);
+        __ Goto(&done);
+      }
     }
 
     __ Bind(&monomorphic_map_match);
