@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "d05c28f3_5c140f5f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-20T12:49:30Z",
+      "side": 1,
+      "message": "Yes, it would be 0. I\u0027m fine with leaving the error cases out. I thought it could be interesting to see how far it gotten, but I understand that it might be misleading.",
+      "parentUuid": "67ff8873_901a14f6",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a453d4ce_6951e374",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 11
@@ -100,6 +118,24 @@
       "side": 1,
       "message": "Hm, this actually makes me wonder if the ModuleDecoder is the right place to do metrics recording, or if it should rather be done in the caller/owner. In the synchronous {DecodeWasmModule} method, it seems to be straight-forward to do that. In the {AsyncStreamingProcessor} we would have to add metrics recording for every \"exit path\". It would probably make sense to put it in the {AsyncCompileJob} (in the DecodeFail/CompileFailed/CompileFinished classes).\n\nWDYT?\nWe could also land this as-is to have the tests running, and then refactor in a follow-up CL (even though most of the \"SetModuleWireBytes\" calls would be unnecessary then).",
       "parentUuid": "a453d4ce_6951e374",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50bf2ebd_18f200f2",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-20T12:49:30Z",
+      "side": 1,
+      "message": "If I take out all the error cases of SetModuleWireBytes to keep them at 0, then only one call is left. This does not look like it\u0027s too difficult to handle.\nAlso, since those fields are there anyway, I think it makes sense to populate them with meaningful values.",
+      "parentUuid": "f2d004af_234617d4",
       "revId": "74a93badfad1d931b2371e326de33da902574c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -158,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "bfcf57a2_16d06688",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-20T12:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd37980_4017ee6f",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cc51f26_2a178580",
         "filename": "test/cctest/wasm/test-wasm-metrics.cc",
         "patchSetId": 11
@@ -172,6 +226,24 @@
       "revId": "74a93badfad1d931b2371e326de33da902574c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f77dee_9ff873a4",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-20T12:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc51f26_2a178580",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
