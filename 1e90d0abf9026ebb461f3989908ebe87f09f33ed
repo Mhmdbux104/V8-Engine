@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce57e175_ba22743a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-20T11:40:32Z",
+      "side": 1,
+      "message": "One last question, LGTM if you agree.",
+      "revId": "1e90d0abf9026ebb461f3989908ebe87f09f33ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf931e23_b1a00acb",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-08-20T11:40:32Z",
+      "side": 1,
+      "message": "Can we call this CodeKindIsStoredInOptimizedCodeCache instead? I think this is equivalent and is more clear to me (note the marker is just a marker in that optimized code cache slot of the feedback vector, so we shouldn\u0027t be using the optimized code slot if we don\u0027t use the marker).",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 63
+      },
+      "revId": "1e90d0abf9026ebb461f3989908ebe87f09f33ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
