@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "a8dad88b_5089efd4",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-20T12:59:23Z",
+      "side": 1,
+      "message": "Ack, with these minimal changes it looks much better. I still have the feeling that metrics collection shouldn\u0027t be the job of the decoder itself, but this would be a refactoring unrelated to this CL.",
+      "parentUuid": "50bf2ebd_18f200f2",
+      "revId": "74a93badfad1d931b2371e326de33da902574c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7047db7_ce49737a",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 11
