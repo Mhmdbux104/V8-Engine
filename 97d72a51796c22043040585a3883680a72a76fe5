@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "7f2222bc_6da543c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Yeah, it can\u0027t, as now described in the CL.",
+      "parentUuid": "07d296d5_5a7f5812",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b809410_909b3639",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -201,6 +219,24 @@
     },
     {
       "key": {
+        "uuid": "ccbe59a0_e7ee9c50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fcdfbb8_ea6b4e95",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6aee20da_b44ea46a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -252,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "0b386deb_cc749900",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081c34b7_181ff214",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ade338ac_86cbe875",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -269,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "6cd0b4a8_d1c3214d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Documented on the bytecode.",
+      "parentUuid": "ade338ac_86cbe875",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92ed8a4a_40d2006d",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -283,6 +355,24 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28136346_a174cbba",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92ed8a4a_40d2006d",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -357,6 +447,24 @@
     },
     {
       "key": {
+        "uuid": "870ae833_6a12e6e3",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "This was technically also the case before, but I like the cleaner comment.",
+      "parentUuid": "abc9c13e_bea2aac1",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c039cc90_26398a26",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -377,6 +485,30 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4409f77_4c614fab",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c039cc90_26398a26",
+      "range": {
+        "startLine": 685,
+        "startChar": 11,
+        "endLine": 685,
+        "endChar": 19
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -497,6 +629,24 @@
     },
     {
       "key": {
+        "uuid": "2a1234dd_57756e20",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047fc079_ffefc7b8",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98038e90_39216466",
         "filename": "src/snapshot/serializer-allocator.cc",
         "patchSetId": 1
@@ -517,6 +667,30 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13c0749f_46b741a0",
+        "filename": "src/snapshot/serializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "oh, I actually don\u0027t need MaybePutNextChunk anymore.",
+      "parentUuid": "98038e90_39216466",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -543,6 +717,30 @@
     },
     {
       "key": {
+        "uuid": "c1c21184_0198b2d6",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e2a200_cb9a09d7",
+      "range": {
+        "startLine": 78,
+        "startChar": 16,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27803fb0_dc97b2ef",
         "filename": "src/snapshot/serializer-deserializer.h",
         "patchSetId": 1
@@ -557,6 +755,24 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00f88bf_798cc015",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27803fb0_dc97b2ef",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -604,6 +820,30 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f71ef8b_bce0bcff",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a7f29b_29abcfd6",
+      "range": {
+        "startLine": 276,
+        "startChar": 41,
+        "endLine": 276,
+        "endChar": 55
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -656,6 +896,24 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e17b2c_eeb0b7d0",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "haha, yes, this wasn\u0027t the case during initial implementation but it is now.",
+      "parentUuid": "61c7f547_4f0f456e",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -712,6 +970,24 @@
     },
     {
       "key": {
+        "uuid": "d2aeb264_639ece81",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e7bff7_b63f9598",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ec37a5f_dcd64f7b",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -744,6 +1020,24 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035c7922_c4657980",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Yeah, it is, for the reason given as a comment at the bytecode",
+      "parentUuid": "9b364c59_d81fe6ad",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -818,6 +1112,24 @@
     },
     {
       "key": {
+        "uuid": "8c4552fc_4d157e9f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda9a107_54347a97",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00cd4dbe_e3143e8d",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -889,6 +1201,24 @@
     },
     {
       "key": {
+        "uuid": "c7c6243e_cd528750",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Closing as WAI :)",
+      "parentUuid": "fb285d41_e5e6ff06",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f3f9a5d_5828e9da",
         "filename": "src/snapshot/serializer.h",
         "patchSetId": 1
@@ -937,6 +1267,24 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907f0a24_ecaeb513",
+        "filename": "src/snapshot/snapshot-source-sink.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-20T12:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c47a019f_21adfabf",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
