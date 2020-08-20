@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cfea05d_14463819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2020-08-20T16:11:23Z",
+      "side": 1,
+      "message": "Hello Victor, could you please exclude s390 and ppc for now as we are still working on it. Thanks.",
+      "revId": "b7079cd08c1b3c7fd48a1313a10d362a3cbc896b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
