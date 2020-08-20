@@ -948,6 +948,24 @@
     },
     {
       "key": {
+        "uuid": "3ed438d6_568e8516",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T13:28:57Z",
+      "side": 1,
+      "message": "Let\u0027s stick with your current solution 👍. I didn\u0027t have a finished idea in mind.",
+      "parentUuid": "109bea9d_422e90d6",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61c7f547_4f0f456e",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -1279,6 +1297,24 @@
       "side": 1,
       "message": "Closing as WAI :)",
       "parentUuid": "fb285d41_e5e6ff06",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76dccdf7_92e247b4",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T13:28:57Z",
+      "side": 1,
+      "message": "Ack thanks for checking.",
+      "parentUuid": "c7c6243e_cd528750",
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8b56821_17f41d6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T13:28:57Z",
+      "side": 1,
+      "message": "Thanks! lgtm % red bots. If anything interesting changes I can take another look on Monday, otherwise feel free to land.",
+      "revId": "f081b6a8afe94b16dbccf69c02a869aae12d1b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
