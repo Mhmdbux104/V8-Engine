@@ -148,6 +148,7 @@ class V8_EXPORT_PRIVATE MarkerBase {
   MarkingWorklists marking_worklists_;
   MarkingState mutator_marking_state_;
   bool is_marking_started_ = false;
+  bool should_finalize_marking_ = false;
 };
 
 class V8_EXPORT_PRIVATE Marker final : public MarkerBase {

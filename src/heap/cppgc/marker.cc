@@ -150,7 +150,8 @@ void MarkerBase::IncrementalMarkingTask::Run() {
 
   // TODO(chromium:1056170): Replace hardcoded expected marked bytes with
   // schedule.
-  if (marker_->IncrementalMarkingStep(
+  if (marker_->should_finalize_marking_ ||
+      marker_->IncrementalMarkingStep(
           MarkingConfig::StackState::kNoHeapPointers,
           kMinimumMarkedBytesPerIncrementalStep)) {
     // Incremental marking is done so should finalize GC.
@@ -290,7 +291,14 @@ bool MarkerBase::IncrementalMarkingStep(MarkingConfig::StackState stack_state,
 
 bool MarkerBase::AdvanceMarkingOnAllocation() {
   // Replace with schedule based deadline.
-  return AdvanceMarkingWithDeadline(kMinimumMarkedBytesPerIncrementalStep);
+  bool is_done =
+      AdvanceMarkingWithDeadline(kMinimumMarkedBytesPerIncrementalStep);
+  if (is_done) {
+    // Schedule another incremental task for finalizing without a stack.
+    should_finalize_marking_ = true;
+    ScheduleIncrementalMarkingTask();
+  }
+  return is_done;
 }
 
 bool MarkerBase::AdvanceMarkingWithDeadline(size_t expected_marked_bytes,
