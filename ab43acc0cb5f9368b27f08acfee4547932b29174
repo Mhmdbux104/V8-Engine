@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e0e4fdd_d7b836bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-20T20:48:11Z",
+      "side": 1,
+      "message": "I wonder if cctest/test-parsing.cc would need this flag as well\n\nLGTM % question",
+      "revId": "ab43acc0cb5f9368b27f08acfee4547932b29174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f10278b_424f82e0",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-20T20:48:11Z",
+      "side": 1,
+      "message": "Seems unfortunate that we\u0027ll be applying this flag for all the test files, rather than just compiling test-bytecode-generator.cc with this flag.\n\nIs it possible to apply the flag to just that one file?",
+      "revId": "ab43acc0cb5f9368b27f08acfee4547932b29174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
