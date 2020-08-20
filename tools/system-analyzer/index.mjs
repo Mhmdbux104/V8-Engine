@@ -13,12 +13,14 @@ import "./ic-panel.mjs";
 import "./timeline-panel.mjs";
 import "./map-panel.mjs";
 import "./log-file-reader.mjs";
+import "./source-panel.mjs";
 class App {
   #state;
   #view;
   #navigation;
+  #urlToSource;
   constructor(fileReaderId, mapPanelId, timelinePanelId,
-    icPanelId, mapTrackId, icTrackId) {
+    icPanelId, mapTrackId, icTrackId, sourcePanelId) {
     this.#view = {
       logFileReader: $(fileReaderId),
       icPanel: $(icPanelId),
@@ -26,6 +28,7 @@ class App {
       timelinePanel: $(timelinePanelId),
       mapTrack: $(mapTrackId),
       icTrack: $(icTrackId),
+      sourcePanel: $(sourcePanelId)
     };
     this.#state = new State();
     this.#navigation = new Navigation(this.#state, this.#view);
@@ -102,6 +105,7 @@ class App {
   selectICLogEvent(entry) {
     this.#state.ic = entry;
     this.#view.icPanel.filteredEntries = [entry];
+    this.#view.sourcePanel.source = this.#urlToSource.get(entry.file);
   }
   selectSourcePositionEvent(sourcePositions) {
     console.log("source positions: ", sourcePositions);
@@ -123,6 +127,7 @@ class App {
       //TODO(zcankara) Exe: this.#icPanel.timeline = document.state.icTimeline
       //TODO(zcankara) Set the data of the State object first
       this.#state.icTimeline = icProcessor.processString(fileData.chunk);
+      this.#urlToSource = icProcessor.urlToSource;
       this.#view.icTrack.data = this.#state.icTimeline;
       this.#view.icPanel.filteredEntries = this.#view.icTrack.data.all;
       this.#view.icPanel.count.innerHTML = this.#view.icTrack.data.all.length;
