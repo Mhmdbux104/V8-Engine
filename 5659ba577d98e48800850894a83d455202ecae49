@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "f0dd350e_505fd3f1",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T04:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8753a3c_717ee39b",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 20
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f68d8c1b_d1303bd8",
         "filename": "tools/system-analyzer/timeline-panel.mjs",
         "patchSetId": 14
@@ -53,6 +77,30 @@
       "writtenOn": "2020-08-18T16:38:22Z",
       "side": 1,
       "message": "Create proper limited interfaces with components and don\u0027t just reach into them because methods and properties happen to be public.\n\nThink about what the minimal interface is needed to make this work.",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 61
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9a2772_53dc03b2",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T04:02:37Z",
+      "side": 1,
+      "message": "Tried to address the issue by implementing getter/setters to the timeline-tracks",
+      "parentUuid": "f68d8c1b_d1303bd8",
       "range": {
         "startLine": 85,
         "startChar": 4,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "b3be8a59_fb00d5ad",
+        "filename": "tools/system-analyzer/timeline/timeline-track-template.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T04:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8b256a_c0f7948d",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 15
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a38cf46_2c472f8c",
         "filename": "tools/system-analyzer/timeline/timeline-track-template.html",
         "patchSetId": 14
@@ -108,6 +180,30 @@
       "revId": "5659ba577d98e48800850894a83d455202ecae49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646965fc_847f0797",
+        "filename": "tools/system-analyzer/timeline/timeline-track-template.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T04:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a38cf46_2c472f8c",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 36
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "be721f13_fa91c688",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T04:02:37Z",
+      "side": 1,
+      "message": "Deleted from there now 😊",
+      "parentUuid": "0bdb885b_5132e666",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 45
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cba4a2f1_acf56ea0",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 14
@@ -154,6 +274,30 @@
       "revId": "5659ba577d98e48800850894a83d455202ecae49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7074f8_a6c08d1e",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T04:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba4a2f1_acf56ea0",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +367,30 @@
       "revId": "5659ba577d98e48800850894a83d455202ecae49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed039f7_0736aa60",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-20T04:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606512a1_3a7b88b3",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 25
+      },
+      "revId": "5659ba577d98e48800850894a83d455202ecae49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
