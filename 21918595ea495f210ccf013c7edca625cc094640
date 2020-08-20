@@ -16,6 +16,46 @@
       "revId": "21918595ea495f210ccf013c7edca625cc094640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d5fbb31_1f419c61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T18:28:35Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "21918595ea495f210ccf013c7edca625cc094640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f4eff91_6bfe1589",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T18:28:35Z",
+      "side": 1,
+      "message": "Maybe even\n  source_length + target_length \u003e kMaxNumberOfDescriptors\nto be more precise?\n\nIt might also be useful to check for overflow when from is a fast mode object.",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 326,
+        "endChar": 21
+      },
+      "revId": "21918595ea495f210ccf013c7edca625cc094640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
