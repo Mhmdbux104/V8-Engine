@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "45afc5cf_26a28040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "looks good, just nits and suggestions",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36e3f57c_56629132",
         "filename": "test/js-perf-test/SuperIC.json",
         "patchSetId": 1
@@ -53,6 +70,193 @@
         "endLine": 3,
         "endChar": 22
       },
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b76bb4_c3f82aef",
+        "filename": "test/js-perf-test/SuperIC/megamorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "How about using a more canonical way of adding an instance field:\n  class A {\n    constructor() {\n      this.super_prop \u003d 10;\n    }\n  };\n\nBTW, it might be interesting to test this case too:\n  class A {\n    get super_prop() {\n      return 10;\n    }\n  };",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d417df61_541855a0",
+        "filename": "test/js-perf-test/SuperIC/megamorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "Nit: class A could have been defined right here.",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e21f0d_9a452127",
+        "filename": "test/js-perf-test/SuperIC/megamorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "Maybe just\n  objects[ix].test();\n  if (++ix \u003e\u003d objects.length) ix \u003d 0;\nto avoid the overhead of % operation?\n\nWe might also need to use the result of test() somehow to ensure the test() code is not removed by TF.",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc7dd43_d3db7987",
+        "filename": "test/js-perf-test/SuperIC/monomorphic-mega-receivers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7080181_9dc2c608",
+        "filename": "test/js-perf-test/SuperIC/monomorphic-mega-receivers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc60a037_86703931",
+        "filename": "test/js-perf-test/SuperIC/monomorphic.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64177a5b_cfa7e7fb",
+        "filename": "test/js-perf-test/SuperIC/monomorphic.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "We might also need to use the result of test().",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee1b68b9_1926e0e2",
+        "filename": "test/js-perf-test/SuperIC/polymorphic-mixin-mega-receivers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4afe7f_1e36ffa8",
+        "filename": "test/js-perf-test/SuperIC/polymorphic-mixin-mega-receivers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "633ac124_45ebe331",
+        "filename": "test/js-perf-test/SuperIC/polymorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9aecbc3_c0c91dd0",
+        "filename": "test/js-perf-test/SuperIC/polymorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-20T16:38:07Z",
+      "side": 1,
+      "message": "Ditto.",
       "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
