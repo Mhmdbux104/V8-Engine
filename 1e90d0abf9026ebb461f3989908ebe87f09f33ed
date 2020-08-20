@@ -39,6 +39,30 @@
       "revId": "1e90d0abf9026ebb461f3989908ebe87f09f33ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec223c9_6026f6e3",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T12:19:02Z",
+      "side": 1,
+      "message": "IMO the old name CodeKindCompilationUsesOptimizationMarker is more descriptive; reasoning: the \u0027optimization marker\u0027 is the system that controls the tier-up flow, while the opt-code-cache is just one step of that flow. I don\u0027t feel strongly enough to make a stand here though, so updated to CodeKindIsStoredInOptimizedCodeCache 👍",
+      "parentUuid": "bf931e23_b1a00acb",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 63
+      },
+      "revId": "1e90d0abf9026ebb461f3989908ebe87f09f33ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
