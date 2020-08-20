@@ -16,6 +16,40 @@
       "revId": "4f69706dc7c1d0841fbf5dce9586a9c0ca98ffe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c71a9f8_ede57931",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T07:51:30Z",
+      "side": 1,
+      "message": "Summarizing thoughts from offline discussion:\n\n- Adding double param support to C calls is *very* complex.\n- I don\u0027t think it\u0027s possible in a platform-independent way (see comment below).\n- Simulator support, while necessary if we want to do this, is not sufficient for correctness since the new simulator impl itself could be buggy. So we\u0027d need testing on real devices.\n- Having debugged a bit, we pass num_float_params\u003d0 in a few spots in the pipeline, so this would also still have to be fixed.\n- Given all that, I think we should consider a different approach of argument passing for for fast API calls.",
+      "revId": "4f69706dc7c1d0841fbf5dce9586a9c0ca98ffe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4717d982_b114dbea",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T07:51:30Z",
+      "side": 1,
+      "message": "After offline discussion and investigation, I\u0027m not sure we can keep this part platform-independent, given how calling conventions might differ between platforms in this more complicated case that may mix FP and GP parameters.\n\nIf we want to keep going down this path of supporting FP params, IMO we should investigate the calling convention of all our supported platforms (\u003d {architecture,os}) very carefully before settling on an implementation path.\n\nFor fast API calls specifically, have you considered passing arguments using a custom Arguments type where we define the layout, instead of trying to match C calling conventions? That seems a lot less problematic to me. To clarify, the target C function would not be:\n\n void f(int a, double b);\n\nInstead:\n\n // An example for a possible layout.\n struct Arguments {\n   uint64_t gp_args[];  // contains a.\n   double fp_args[];    // contains b.\n }\n void f(const Arguments* arguments);",
+      "revId": "4f69706dc7c1d0841fbf5dce9586a9c0ca98ffe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
