@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "1ce355e4_a97906d3",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-20T14:46:52Z",
+      "side": 1,
+      "message": "Do that based on the current timeSelection values.",
+      "parentUuid": "12af3524_7f807864",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "2ba8e37666b2684b8d332e0fd975c35bebe456f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c535a2a3_8198831b",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 16
