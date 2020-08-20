@@ -1389,6 +1389,62 @@ TEST(CpuProfileDeepStack) {
   profile->Delete();
 }
 
+// static const char* slow_startup = R"(
+//   function start() {
+//     for (let i = 0; i < 10000; i++) {
+//       eval(`function foo${i}() {
+//         return ${i} * 2 + ${i};
+//       }`);
+//       eval(`foo${i}()`);
+//     }
+//     startProfiling('my_profile');
+//     for (let i = 0; i < 10000; i++) {
+//       eval(`foo${i}()`);
+//     }
+//   }
+// )";
+
+TEST(CpuProfileSlowStartup) {
+  v8::HandleScope scope(CcTest::isolate());
+  v8::Local<v8::Context> env = CcTest::NewContext({PROFILER_EXTENSION_ID});
+  v8::Context::Scope context_scope(env);
+  ProfilerHelper helper(env);
+
+  std::string source = R"(function start() {
+    startProfiling('my_profile');
+    for (let i = 0; i < 1000; i++) {
+      eval(`foo${i}()`);
+    }
+  })";
+  for (int i = 0; i < 500000; ++i) {
+    source += "function foo" + std::to_string(i) + "() { return " +
+              std::to_string(i) +
+              "; }\n"
+              "foo" +
+              std::to_string(i) + "();\n";
+  }
+  CompileRun(source.c_str());
+
+  // CompileRun(slow_startup);
+  v8::Local<v8::Function> function = GetFunction(env, "start");
+
+  v8::Local<v8::String> profile_name = v8_str("my_profile");
+  function->Call(env, env->Global(), 0, nullptr).ToLocalChecked();
+  v8::CpuProfile* profile = helper.profiler()->StopProfiling(profile_name);
+  CHECK(profile);
+  // Dump collected profile to have a better diagnostic in case of failure.
+  reinterpret_cast<i::CpuProfile*>(profile)->Print();
+
+  // const v8::CpuProfileNode* root = profile->GetTopDownRoot();
+  // const v8::CpuProfileNode* node = GetChild(env, root, "start");
+  // for (int i = 0; i <= 250; ++i) {
+  //   node = GetChild(env, node, "foo");
+  // }
+  // CHECK(!FindChild(env, node, "foo"));
+
+  profile->Delete();
+}
+
 static const char* js_native_js_test_source =
     "%NeverOptimizeFunction(foo);\n"
     "%NeverOptimizeFunction(bar);\n"

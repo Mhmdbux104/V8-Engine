@@ -30,6 +30,9 @@
 #include "test/cctest/profiler-extension.h"
 #include "test/cctest/cctest.h"
 
+#include <chrono>
+using namespace std::chrono;
+
 namespace v8 {
 namespace internal {
 
@@ -58,9 +61,13 @@ v8::Local<v8::FunctionTemplate> ProfilerExtension::GetNativeFunctionTemplate(
 void ProfilerExtension::StartProfiling(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
   last_profile = nullptr;
+  auto start = high_resolution_clock::now();
   profiler_->StartProfiling(args.Length() > 0
                                 ? args[0].As<v8::String>()
                                 : v8::String::Empty(args.GetIsolate()));
+  auto stop = high_resolution_clock::now();
+  auto duration = duration_cast<microseconds>(stop - start);
+  fprintf(stderr, "StartProfiling done: %lld\n", duration.count());
 }
 
 void ProfilerExtension::StopProfiling(

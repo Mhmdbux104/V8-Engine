@@ -40,6 +40,9 @@
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-objects-inl.h"
 
+#include <chrono>
+using namespace std::chrono;
+
 namespace v8 {
 namespace internal {
 
@@ -2216,14 +2219,26 @@ void ExistingCodeLogger::LogCodeObjects() {
 }
 
 void ExistingCodeLogger::LogCompiledFunctions() {
+  auto start = high_resolution_clock::now();
   Heap* heap = isolate_->heap();
   HandleScope scope(isolate_);
   const int compiled_funcs_count =
       EnumerateCompiledFunctions(heap, nullptr, nullptr);
+  auto stop = high_resolution_clock::now();
+  auto duration = duration_cast<microseconds>(stop - start);
+  fprintf(stderr, "first EnumerateCompiledFunctions done: %lld\n", duration.count());
+
+  start = high_resolution_clock::now();
   ScopedVector<Handle<SharedFunctionInfo>> sfis(compiled_funcs_count);
   ScopedVector<Handle<AbstractCode>> code_objects(compiled_funcs_count);
   EnumerateCompiledFunctions(heap, sfis.begin(), code_objects.begin());
+  stop = high_resolution_clock::now();
+  duration = duration_cast<microseconds>(stop - start);
+  fprintf(stderr, "second EnumerateCompiledFunctions done: %lld\n", duration.count());
 
+  fprintf(stderr, "LogCompiledFunctions n=%d\n", compiled_funcs_count);
+
+  start = high_resolution_clock::now();
   // During iteration, there can be heap allocation due to
   // GetScriptLineNumber call.
   for (int i = 0; i < compiled_funcs_count; ++i) {
@@ -2239,7 +2254,11 @@ void ExistingCodeLogger::LogCompiledFunctions() {
       continue;
     LogExistingFunction(sfis[i], code_objects[i]);
   }
+  stop = high_resolution_clock::now();
+  duration = duration_cast<microseconds>(stop - start);
+  fprintf(stderr, "loop over compiled_funcs_count done: %lld\n", duration.count());
 
+  start = high_resolution_clock::now();
   const int wasm_module_objects_count =
       EnumerateWasmModuleObjects(heap, nullptr);
   ScopedVector<Handle<WasmModuleObject>> module_objects(
@@ -2248,6 +2267,9 @@ void ExistingCodeLogger::LogCompiledFunctions() {
   for (int i = 0; i < wasm_module_objects_count; ++i) {
     module_objects[i]->native_module()->LogWasmCodes(isolate_);
   }
+  stop = high_resolution_clock::now();
+  duration = duration_cast<microseconds>(stop - start);
+  fprintf(stderr, "loop over wasm modules done: %lld\n", duration.count());
 }
 
 void ExistingCodeLogger::LogExistingFunction(
