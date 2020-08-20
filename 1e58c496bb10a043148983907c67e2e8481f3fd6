@@ -33,6 +33,24 @@
       "revId": "1e58c496bb10a043148983907c67e2e8481f3fd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aa3ba11_00a156d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364447
+      },
+      "writtenOn": "2020-08-20T05:18:58Z",
+      "side": 1,
+      "message": "I uploaded a new patch that falls back to the previous behavior if a mapping is present. It also fixes the wrong behavior with typed arrays.",
+      "parentUuid": "8899a9b9_f8a796e4",
+      "revId": "1e58c496bb10a043148983907c67e2e8481f3fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
