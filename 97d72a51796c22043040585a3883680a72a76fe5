@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2544ebf2_17902b3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T06:14:27Z",
+      "side": 1,
+      "message": "I see.. Yeah this is subtle, please explain in the CL message :)",
+      "parentUuid": "f932b8df_2af7374d",
+      "range": {
+        "startLine": 16,
+        "startChar": 44,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b49c8793_8d67d0e2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -139,6 +163,24 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5133b77b_7320ae60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T06:14:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8fb72b8_29be5fa6",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -279,6 +321,24 @@
     },
     {
       "key": {
+        "uuid": "1e34ef9f_efdaa0c9",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T06:14:27Z",
+      "side": 1,
+      "message": "I guess part of my q when reading the comment was what \u0027ho header\u0027 is. It sounds like it\u0027s the map field, but is that what we\u0027d usually think of when referring to \u0027ho header\u0027 in V8? If you agree, could you perhaps update to \u0027the heap object\u0027s map field\u0027 here and below?",
+      "parentUuid": "2f5c9684_6de30e42",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c039cc90_26398a26",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -334,6 +394,24 @@
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d57260f_bcb6b0c5",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T06:14:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "20a161c2_1fdd39b7",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -556,6 +634,24 @@
     },
     {
       "key": {
+        "uuid": "27e7bff7_b63f9598",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T06:14:27Z",
+      "side": 1,
+      "message": "I doubt it makes a big perf difference, and at least to me it\u0027s more intuitive to check for the metamap explicitly rather than indirectly (through the cycle property). If you prefer, I\u0027m okay with the current check but then let\u0027s add a DCHECK_EQ(map, Roots(MetaMap)).",
+      "parentUuid": "8134a267_215b2c85",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ec37a5f_dcd64f7b",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -608,6 +704,24 @@
     },
     {
       "key": {
+        "uuid": "fa10b610_a94c0def",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T06:14:27Z",
+      "side": 1,
+      "message": "We could do that in line 362 as well, right? In general I don\u0027t think such size microoptimizations in snapshot bytecode are that important; the chrome snapshot is zlib-compressed by now, and I\u0027d assume the code cache snapshot doesn\u0027t contain many objects.",
+      "parentUuid": "7bb04b5b_fe526257",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00cd4dbe_e3143e8d",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -637,6 +751,24 @@
       "side": 1,
       "message": "but we do it manually below for SerializeObject?",
       "parentUuid": "00cd4dbe_e3143e8d",
+      "revId": "97d72a51796c22043040585a3883680a72a76fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6ecc4b_c49a8cc1",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-20T06:14:27Z",
+      "side": 1,
+      "message": "Yes I\u0027m not saying this file is totally self-consistent :p If you search for bytes_processed_so_far_ in this file, in some spots it\u0027s done inside the serialization methods, in some cases manually here. \n\nI prefer the former since to me it\u0027s part of the packet of work a serialization task does.. Process some bytes, track how many bytes were processed.",
+      "parentUuid": "4fe1b7c4_6de7962d",
       "revId": "97d72a51796c22043040585a3883680a72a76fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
