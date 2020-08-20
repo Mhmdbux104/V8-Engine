@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "ff7ee9f8_5b8df810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-20T11:08:30Z",
+      "side": 1,
+      "message": "Nice that this is getting traction! LGTM, just one question/comment about the added test.",
+      "revId": "413c126ee614738471bc3fc616dc1f3a37efc7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afa3560c_73e5c1eb",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 4
@@ -47,6 +64,23 @@
       "writtenOn": "2020-08-18T14:36:13Z",
       "side": 1,
       "message": "I think it would be nice to have a comment explaining why it is fine if the type here is extern ref even when the declared type is e.g. func ref.",
+      "revId": "413c126ee614738471bc3fc616dc1f3a37efc7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7098e174_0dde09b5",
+        "filename": "test/mjsunit/wasm/liftoff-externref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-20T11:08:30Z",
+      "side": 1,
+      "message": "What is the purpose of this file? We already have Liftoff coverage for the existing externref tests.\nIf you want to explicitly test that Liftoff is available for this code, you should add a \"%IsLiftoffFunction(instance.exports.main)\" check.",
       "revId": "413c126ee614738471bc3fc616dc1f3a37efc7ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
