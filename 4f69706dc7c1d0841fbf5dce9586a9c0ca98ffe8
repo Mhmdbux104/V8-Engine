@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "a006b0bd_1f1e2c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-08-20T08:53:25Z",
+      "side": 1,
+      "message": "Listed all possible solutions to the current problems here: https://docs.google.com/document/d/1SAHn7d8M7CoazTd1laVF8gduFC_ikZWiYuytrR9c4Oc/edit#bookmark\u003did.n2byprjbzotw\n\nPlease join us for a discussion!",
+      "revId": "4f69706dc7c1d0841fbf5dce9586a9c0ca98ffe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4717d982_b114dbea",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 28
