@@ -33,6 +33,7 @@ class V8_EXPORT_PRIVATE SyncStreamingDecoder : public StreamingDecoder {
   }
 
   void Finish() override {
+    stream_finished_ = true;
     // We copy all received chunks into one byte buffer.
     auto bytes = std::make_unique<uint8_t[]>(buffer_size_);
     uint8_t* destination = bytes.get();
@@ -75,9 +76,11 @@ class V8_EXPORT_PRIVATE SyncStreamingDecoder : public StreamingDecoder {
     resolver_->OnCompilationSucceeded(module);
   }
 
-  void Abort() override {
-    // Abort is fully handled by the API, we only clear the buffer.
+  AbortResult Abort() override {
+    if (stream_finished_) return StreamingDecoder::kStreamAlreadyFinished;
+    stream_finished_ = true;
     buffer_.clear();
+    return StreamingDecoder::kStreamAborted;
   }
 
   void NotifyCompilationEnded() override { buffer_.clear(); }
@@ -97,6 +100,7 @@ class V8_EXPORT_PRIVATE SyncStreamingDecoder : public StreamingDecoder {
 
   std::vector<std::vector<uint8_t>> buffer_;
   size_t buffer_size_ = 0;
+  bool stream_finished_ = false;
 };
 
 std::unique_ptr<StreamingDecoder> StreamingDecoder::CreateSyncStreamingDecoder(

@@ -610,7 +610,7 @@ STREAM_TEST(TestErrorInCodeSectionDetectedByCompiler) {
 // Test Abort before any bytes arrive.
 STREAM_TEST(TestAbortImmediately) {
   StreamTester tester;
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -626,7 +626,7 @@ STREAM_TEST(TestAbortWithinSection1) {
   };
   tester.OnBytesReceived(bytes, arraysize(bytes));
   tester.RunCompilerTasks();
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -646,7 +646,7 @@ STREAM_TEST(TestAbortWithinSection2) {
   };
   tester.OnBytesReceived(bytes, arraysize(bytes));
   tester.RunCompilerTasks();
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -662,7 +662,7 @@ STREAM_TEST(TestAbortAfterSection) {
   };
   tester.OnBytesReceived(bytes, arraysize(bytes));
   tester.RunCompilerTasks();
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -688,7 +688,7 @@ STREAM_TEST(TestAbortAfterFunctionsCount1) {
   };
   tester.OnBytesReceived(bytes, arraysize(bytes));
   tester.RunCompilerTasks();
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -713,7 +713,7 @@ STREAM_TEST(TestAbortAfterFunctionsCount2) {
       U32V_1(3),                            // functions count
   };
   tester.OnBytesReceived(bytes, arraysize(bytes));
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -747,7 +747,7 @@ STREAM_TEST(TestAbortAfterFunctionGotCompiled1) {
   tester.OnBytesReceived(bytes, arraysize(bytes));
   tester.OnBytesReceived(code, arraysize(code));
   tester.RunCompilerTasks();
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -780,7 +780,7 @@ STREAM_TEST(TestAbortAfterFunctionGotCompiled2) {
   };
   tester.OnBytesReceived(bytes, arraysize(bytes));
   tester.OnBytesReceived(code, arraysize(code));
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -816,7 +816,7 @@ STREAM_TEST(TestAbortAfterCodeSection1) {
   tester.OnBytesReceived(code, arraysize(code));
   tester.OnBytesReceived(code, arraysize(code));
   tester.RunCompilerTasks();
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -851,7 +851,7 @@ STREAM_TEST(TestAbortAfterCodeSection2) {
   tester.OnBytesReceived(code, arraysize(code));
   tester.OnBytesReceived(code, arraysize(code));
   tester.OnBytesReceived(code, arraysize(code));
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -893,7 +893,7 @@ STREAM_TEST(TestAbortAfterCompilationError1) {
   tester.OnBytesReceived(invalid_code, arraysize(invalid_code));
   tester.OnBytesReceived(code, arraysize(code));
   tester.RunCompilerTasks();
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -934,7 +934,7 @@ STREAM_TEST(TestAbortAfterCompilationError2) {
   tester.OnBytesReceived(code, arraysize(code));
   tester.OnBytesReceived(invalid_code, arraysize(invalid_code));
   tester.OnBytesReceived(code, arraysize(code));
-  tester.stream()->Abort();
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
   tester.RunCompilerTasks();
 }
 
@@ -1338,6 +1338,28 @@ STREAM_TEST(TestProfilingMidStreaming) {
       cpu_profiler->StopProfiling(v8::String::Empty(isolate));
   profile->Delete();
   cpu_profiler->Dispose();
+}
+
+// Test that all bytes arrive before doing any compilation. FinishStream is
+// called immediately.
+STREAM_TEST(TestAbortAfterFinish) {
+  StreamTester tester;
+  ZoneBuffer buffer = GetValidModuleBytes(tester.zone());
+
+  tester.OnBytesReceived(buffer.begin(), buffer.end() - buffer.begin());
+  tester.FinishStream();
+  tester.RunCompilerTasks();
+  CHECK_EQ(StreamingDecoder::kStreamAlreadyFinished, tester.stream()->Abort());
+
+  CHECK(tester.IsPromiseFulfilled());
+}
+
+// Test Abort before any bytes arrive.
+STREAM_TEST(TestAbortAfterAbort) {
+  StreamTester tester;
+  CHECK_EQ(StreamingDecoder::kStreamAborted, tester.stream()->Abort());
+  CHECK_EQ(StreamingDecoder::kStreamAlreadyFinished, tester.stream()->Abort());
+  tester.RunCompilerTasks();
 }
 
 #undef STREAM_TEST

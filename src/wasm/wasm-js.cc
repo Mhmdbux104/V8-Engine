@@ -55,7 +55,10 @@ class WasmStreaming::WasmStreamingImpl {
 
   void Abort(MaybeLocal<Value> exception) {
     i::HandleScope scope(reinterpret_cast<i::Isolate*>(isolate_));
-    streaming_decoder_->Abort();
+    if (i::wasm::StreamingDecoder::kStreamAlreadyFinished ==
+        streaming_decoder_->Abort()) {
+      return;
+    }
 
     // If no exception value is provided, we do not reject the promise. This can
     // happen when streaming compilation gets aborted when no script execution

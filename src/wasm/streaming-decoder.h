@@ -74,7 +74,9 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
 
   virtual void Finish() = 0;
 
-  virtual void Abort() = 0;
+  enum AbortResult { kStreamAborted, kStreamAlreadyFinished };
+
+  virtual AbortResult Abort() = 0;
 
   // Notify the StreamingDecoder that compilation ended and the
   // StreamingProcessor should not be called anymore.

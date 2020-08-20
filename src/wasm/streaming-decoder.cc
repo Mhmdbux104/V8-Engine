@@ -34,7 +34,7 @@ class V8_EXPORT_PRIVATE AsyncStreamingDecoder : public StreamingDecoder {
 
   void Finish() override;
 
-  void Abort() override;
+  AbortResult Abort() override;
 
   // Notify the StreamingDecoder that compilation ended and the
   // StreamingProcessor should not be called anymore.
@@ -296,11 +296,15 @@ void AsyncStreamingDecoder::Finish() {
   processor_->OnFinishedStream(std::move(bytes));
 }
 
-void AsyncStreamingDecoder::Abort() {
+StreamingDecoder::AbortResult AsyncStreamingDecoder::Abort() {
   TRACE_STREAMING("Abort\n");
-  if (!ok()) return;  // Failed already.
+  if (!ok()) {
+    // The stream either failed or finished already.
+    return StreamingDecoder::kStreamAlreadyFinished;
+  }
   processor_->OnAbort();
   Fail();
+  return StreamingDecoder::kStreamAborted;
 }
 
 namespace {
