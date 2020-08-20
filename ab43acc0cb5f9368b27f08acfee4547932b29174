@@ -33,6 +33,24 @@
       "revId": "ab43acc0cb5f9368b27f08acfee4547932b29174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d0fe3a0_8c41382b",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1401232
+      },
+      "writtenOn": "2020-08-20T20:54:55Z",
+      "side": 1,
+      "message": "I think that would require creating a new target. Not sure that the benefit outweighs the maintenance cost, but feel free to do that if you want.",
+      "parentUuid": "0f10278b_424f82e0",
+      "revId": "ab43acc0cb5f9368b27f08acfee4547932b29174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
