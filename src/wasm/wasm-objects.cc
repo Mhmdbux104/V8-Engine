@@ -1825,8 +1825,9 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
   function_data->set_wasm_call_target(Smi::zero(), SKIP_WRITE_BARRIER);
   function_data->set_packed_args_size(0);
   const wasm::FunctionSig* sig = instance->module()->functions[func_index].sig;
-  sig->parameters().empty() ? function_data->set_signature_type(0)
-                            : function_data->set_signature_type(1);
+  Handle<Foreign> foreign =
+      isolate->factory()->NewForeign(reinterpret_cast<Address>(sig));
+  function_data->set_signature(*foreign);
 
   MaybeHandle<String> maybe_name;
   bool is_asm_js_module = instance->module_object().is_asm_js();
