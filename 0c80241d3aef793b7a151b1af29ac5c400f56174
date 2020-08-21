@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ad0cdd8_20889aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-08-21T06:18:31Z",
+      "side": 1,
+      "message": "PTAL, I had issues with git cl format on my other CL because of these case statements not looking to the formatter like real case statements.",
+      "revId": "0c80241d3aef793b7a151b1af29ac5c400f56174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
