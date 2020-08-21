@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc20270e_bab9e295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-21T10:14:09Z",
+      "side": 1,
+      "message": "I\u0027ve updated the CL. I\u0027ve also moved src/snapshot over from DisallowHeapAllocation to DisallowGarbageCollection. This was necessary for the DCHECK(!AllowGarbageCollection::IsAllowed())s in serializer-deserializer.h to hold.",
+      "revId": "1c539ed0b03645034ede0301ac8c4e1c9c2c83fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8f6911d4_b39014e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-21T10:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba87002_0da6681a",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8f64c41_83bc62ae",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -99,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "22d79f62_438813f0",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-21T10:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd5cd76_8e39afc5",
+      "range": {
+        "startLine": 130,
+        "startChar": 63,
+        "endLine": 130,
+        "endChar": 64
+      },
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "660b4395_33623805",
         "filename": "src/common/assert-scope.h",
         "patchSetId": 4
@@ -122,6 +170,30 @@
     },
     {
       "key": {
+        "uuid": "4d86996a_4611253e",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-21T10:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660b4395_33623805",
+      "range": {
+        "startLine": 134,
+        "startChar": 38,
+        "endLine": 134,
+        "endChar": 62
+      },
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be137e12_08881325",
         "filename": "src/common/assert-scope.h",
         "patchSetId": 4
@@ -133,6 +205,24 @@
       "writtenOn": "2020-08-21T04:51:38Z",
       "side": 1,
       "message": "I didn\u0027t know about this macro. It\u0027s used in a few places. I\u0027m wondering if we want to be more consistent (remove the macro or use it everywhere). [Nothing to do for this CL.]",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd92d183_97efd882",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-21T10:14:09Z",
+      "side": 1,
+      "message": "Agreed, without knowing anything about the reasons it was introduced I would try to remove it...",
+      "parentUuid": "be137e12_08881325",
       "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -173,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "0d8efe80_1cb715de",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-21T10:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fe94e59_2f60ad85",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10540e27_0aebf14b",
         "filename": "src/deoptimizer/deoptimizer.h",
         "patchSetId": 4
@@ -187,6 +295,24 @@
       "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7356f6_0b02d8a8",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-21T10:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10540e27_0aebf14b",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "8a2c0eb4_b35cf0c1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-21T10:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f657fa01_0c545cc1",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21c4bdb3_b1edd5b4",
         "filename": "src/runtime/runtime-compiler.cc",
         "patchSetId": 4
@@ -218,6 +362,24 @@
       "writtenOn": "2020-08-21T04:51:38Z",
       "side": 1,
       "message": "There are a few similar places in serializer-deserializer.h.",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2086d0ae_507b798e",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-21T10:14:09Z",
+      "side": 1,
+      "message": "Right, I tried to not check AllowGarbageCollection there because it is checking \"DCHECK(!AllowGarbageCollection::IsAllowed())\". But that means I already need to update all users to add DisallowGarbageCollection there. I\u0027ve now moved src/snapshot from DisallowHeapAllocation to DisallowGarbageCollection, then it works out.",
+      "parentUuid": "21c4bdb3_b1edd5b4",
       "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
