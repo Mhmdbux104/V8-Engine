@@ -62,16 +62,16 @@ class MapProcessor extends LogReader {
         processor: this.processFunctionMove
       },
       'map-create':
-        { parsers: [parseInt, parseString], processor: this.processMapCreate },
+        { parsers: [parseInt, parseInt], processor: this.processMapCreate },
       'map': {
         parsers: [
-          parseString, parseInt, parseString, parseString, parseInt, parseInt,
+          parseString, parseInt, parseInt, parseInt, parseInt, parseInt,
           parseString, parseString, parseString
         ],
         processor: this.processMap
       },
       'map-details': {
-        parsers: [parseInt, parseString, parseString],
+        parsers: [parseInt, parseInt, parseString],
         processor: this.processMapDetails
       }
     };
@@ -242,7 +242,7 @@ class MapProcessor extends LogReader {
   }
 
   getExistingMap(id, time) {
-    if (id === '0x000000000000') return undefined;
+    if (id === 0) return undefined;
     let map = MapLogEvent.get(id, time);
     if (map === undefined) {
       console.error('No map details provided: id=' + id);
@@ -371,12 +371,14 @@ class MapLogEvent extends Event {
   }
 
   static get(id, time = undefined) {
+    //TODO(zcankara) Delete later for not to braeak anything
     let maps = this.cache.get(id);
+    if (!time && maps) { return maps[maps.length - 1]; }
     if (maps) {
-      for (let i = 0; i < maps.length; i++) {
+      for (let i = 1; i < maps.length; i++) {
         // TODO: Implement time based map search
-        if (maps[i].time === time) {
-          return maps[i];
+        if (maps[i].time > time) {
+          return maps[i - 1];
         }
       }
       // default return the latest
