@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94480e6f_04d4f9ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-21T12:06:28Z",
+      "side": 1,
+      "message": "lgtm with last nit",
+      "revId": "732edab5c141144a4feddb0f60e20ae16d813f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e56608a_9fc10378",
+        "filename": "test/js-perf-test/SuperIC/monomorphic-getter.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-21T12:06:28Z",
+      "side": 1,
+      "message": "Unexpected formatting detected!",
+      "revId": "732edab5c141144a4feddb0f60e20ae16d813f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
