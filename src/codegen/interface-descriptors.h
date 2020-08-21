@@ -920,11 +920,14 @@ class TypeofDescriptor : public CallInterfaceDescriptor {
 
 class DynamicMapChecksDescriptor : public CallInterfaceDescriptor {
  public:
-  DEFINE_PARAMETERS(kFeedback, kMap, kHandler)
-  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::IntPtr(),         // result
-                                    MachineType::TaggedPointer(),  // kFeedback
-                                    MachineType::TaggedPointer(),  // kMap
-                                    MachineType::AnyTagged())      // kHandler
+  DEFINE_PARAMETERS(kFeedbackVector, kSlotIndex, kValue, kMap, kHandler)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(
+      MachineType::IntPtr(),         // result
+      MachineType::TaggedPointer(),  // kFeedbackVector,
+      MachineType::IntPtr(),         // kSlotIndex
+      MachineType::TaggedPointer(),  // kValue
+      MachineType::TaggedPointer(),  // kMap
+      MachineType::AnyTagged())      // kHandler
   DECLARE_DESCRIPTOR(DynamicMapChecksDescriptor, CallInterfaceDescriptor)
 };
 
