@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a30bc37_3d9e2de9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-08-21T21:33:05Z",
+      "side": 1,
+      "message": "almuthanna@ noticed that the atomics-on-arraybuffer-detach test was failing on MIPs. There\u0027s a missing detach check in a runtime function that\u0027s only used by MIPS.",
+      "revId": "647400f6be52b62f8425b496049382898303360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
