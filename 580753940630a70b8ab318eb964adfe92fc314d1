@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ba87002_0da6681a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-21T04:51:38Z",
+      "side": 1,
+      "message": "disallow\n\nMaybe it\u0027s worth mentioning that this is a DCHECK only.",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8f64c41_83bc62ae",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -30,6 +53,23 @@
       "writtenOn": "2020-08-19T15:58:30Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48f0a00a_89ea4f3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-21T04:51:38Z",
+      "side": 1,
+      "message": "Thanks!",
       "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +116,91 @@
         "endLine": 134,
         "endChar": 62
       },
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be137e12_08881325",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-21T04:51:38Z",
+      "side": 1,
+      "message": "I didn\u0027t know about this macro. It\u0027s used in a few places. I\u0027m wondering if we want to be more consistent (remove the macro or use it everywhere). [Nothing to do for this CL.]",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5237e36_799ff225",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-21T04:51:38Z",
+      "side": 1,
+      "message": "I don\u0027t know why we make this distinction between PerThreadAssertScope and PerThreadAssertScopeDebugOnly if we only use the debug versions!?\n\n[Nothing to do for this CL.]",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe94e59_2f60ad85",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-21T04:51:38Z",
+      "side": 1,
+      "message": "You can remove this now.",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10540e27_0aebf14b",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-21T04:51:38Z",
+      "side": 1,
+      "message": "You can remove this now.",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c4bdb3_b1edd5b4",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-21T04:51:38Z",
+      "side": 1,
+      "message": "There are a few similar places in serializer-deserializer.h.",
       "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
