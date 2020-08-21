@@ -77,6 +77,12 @@ class App {
       this.selectICLogEvent(e.entry);
     } else if (typeof e.entry === 'string') {
       this.selectSourcePositionEvent(e.entry);
+    } else if (e.entry && e.entry.property && e.entry.property === 'map') {
+      //click on IC-Panel map
+      let id = e.entry.key;
+      let selectedMapLofEvents =
+        this.searchIcLogEventToMapLogEvent(parseInt(id), e.entry.entries);
+      this.showMapEntries(selectedMapLofEvents);
     } else {
       console.log("undefined");
     }
@@ -105,6 +111,19 @@ class App {
   }
   selectSourcePositionEvent(sourcePositions) {
     console.log("source positions: ", sourcePositions);
+  }
+  searchIcLogEventToMapLogEvent(id, icLogEvents) {
+    // searches for mapLogEvents using the id, time
+    let selectedMapLogEvents = [];
+    let selectedMapLogEventsSet = new Set();
+    for (const icLogEvent of icLogEvents) {
+      let time = icLogEvent.time;
+      let selectedMap = MapLogEvent.get(id, time);
+      if (selectedMapLogEventsSet.has(selectedMap.time)) continue;
+      selectedMapLogEventsSet.add(selectedMap.time);
+      selectedMapLogEvents.push(selectedMap);
+    }
+    return selectedMapLogEvents;
   }
   handleFileUpload(e) {
     $("#container").className = "initial";
