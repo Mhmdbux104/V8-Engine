@@ -190,6 +190,23 @@
     },
     {
       "key": {
+        "uuid": "f657fa01_0c545cc1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-08-21T05:09:13Z",
+      "side": 1,
+      "message": "I guess you want DisallowGarbageCollection here too? If that doesn\u0027t work for some reason, then you won\u0027t be able to get rid of DisallowHeapAllocation eventually (unless you give up on having this protection here).",
+      "revId": "580753940630a70b8ab318eb964adfe92fc314d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21c4bdb3_b1edd5b4",
         "filename": "src/runtime/runtime-compiler.cc",
         "patchSetId": 4
