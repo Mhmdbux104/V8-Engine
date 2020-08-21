@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "53762fe9_584bbb74",
+        "filename": "test/js-perf-test/SuperIC.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "K, looking into this...",
+      "parentUuid": "36e3f57c_56629132",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 22
+      },
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53b76bb4_c3f82aef",
         "filename": "test/js-perf-test/SuperIC/megamorphic-mixin.js",
         "patchSetId": 1
@@ -90,6 +114,24 @@
       "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca1fe847_ffa83e06",
+        "filename": "test/js-perf-test/SuperIC/megamorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "The first one won\u0027t work, since it adds the property into the wrong object. The property is added to the object that is the receiver when calling the super ctor), and but super property access looks up the property in the home object\u0027s prototype, which is A.prototype. So the property needs to be either in A.prototype or somewhere along its prototype chain.\n\nExample:\n\nclass A {\n    constructor() {\n      this.x \u003d 5;\n    }\n};\nA.prototype.y \u003d 6;\n\nclass B extends A {\n    constructor() {\n        super();\n    }\n    m() {\n        print(super.x);\n        print(super.y);\n    }\n}\n\nconst o \u003d new B();\no.m();\n\nprints out:\nundefined\n6\n\nAdded getter tests too, though I think they\u0027re slightly less interesting, since we\u0027ll get the overhead of the getter call counted in.",
+      "parentUuid": "53b76bb4_c3f82aef",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "50106b1b_e4755e43",
+        "filename": "test/js-perf-test/SuperIC/megamorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d417df61_541855a0",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08e21f0d_9a452127",
         "filename": "test/js-perf-test/SuperIC/megamorphic-mixin.js",
         "patchSetId": 1
@@ -124,6 +184,24 @@
       "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf8035cd_e024de72",
+        "filename": "test/js-perf-test/SuperIC/megamorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Done + I also added an assert that the value is what we expected, to verify I\u0027m accessing the property I think I am accessing.\n\nlet ix \u003d 0;\nconst EXPECTED_VALUE \u003d 10;\n\nfunction runBenchmark() {\n  const r \u003d objects[ix].test();\n  if (r !\u003d EXPECTED_VALUE) {\n    throw new Error(\"Test error\");\n  }\n  if (++ix \u003d\u003d objects.length) {\n    ix \u003d 0;\n  }\n}",
+      "parentUuid": "08e21f0d_9a452127",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +222,24 @@
     },
     {
       "key": {
+        "uuid": "1ffac99f_85d760b4",
+        "filename": "test/js-perf-test/SuperIC/monomorphic-mega-receivers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8fc7dd43_d3db7987",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7080181_9dc2c608",
         "filename": "test/js-perf-test/SuperIC/monomorphic-mega-receivers.js",
         "patchSetId": 1
@@ -158,6 +254,24 @@
       "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65bc83b_dc8a98ba",
+        "filename": "test/js-perf-test/SuperIC/monomorphic-mega-receivers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7080181_9dc2c608",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +292,24 @@
     },
     {
       "key": {
+        "uuid": "4731da24_698596ea",
+        "filename": "test/js-perf-test/SuperIC/monomorphic.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc60a037_86703931",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64177a5b_cfa7e7fb",
         "filename": "test/js-perf-test/SuperIC/monomorphic.js",
         "patchSetId": 1
@@ -192,6 +324,24 @@
       "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efbb7753_ae466f5b",
+        "filename": "test/js-perf-test/SuperIC/monomorphic.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64177a5b_cfa7e7fb",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -212,6 +362,24 @@
     },
     {
       "key": {
+        "uuid": "799b237e_abccd37b",
+        "filename": "test/js-perf-test/SuperIC/polymorphic-mixin-mega-receivers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee1b68b9_1926e0e2",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb4afe7f_1e36ffa8",
         "filename": "test/js-perf-test/SuperIC/polymorphic-mixin-mega-receivers.js",
         "patchSetId": 1
@@ -226,6 +394,24 @@
       "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef1991a_00910a49",
+        "filename": "test/js-perf-test/SuperIC/polymorphic-mixin-mega-receivers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb4afe7f_1e36ffa8",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -246,6 +432,24 @@
     },
     {
       "key": {
+        "uuid": "d057cff4_9dd781fb",
+        "filename": "test/js-perf-test/SuperIC/polymorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "633ac124_45ebe331",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9aecbc3_c0c91dd0",
         "filename": "test/js-perf-test/SuperIC/polymorphic-mixin.js",
         "patchSetId": 1
@@ -260,6 +464,24 @@
       "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae587175_a79ace38",
+        "filename": "test/js-perf-test/SuperIC/polymorphic-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-08-21T08:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9aecbc3_c0c91dd0",
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
