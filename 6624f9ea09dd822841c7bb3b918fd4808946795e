@@ -16,6 +16,29 @@
       "revId": "6624f9ea09dd822841c7bb3b918fd4808946795e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a0695be_18fa31d4",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-21T08:25:48Z",
+      "side": 1,
+      "message": "More objects may be discovered after we schedule the finalization task and before the task runs.\n\nIn that case we would finalize with non-empty worklist (which may increases the atomic pause time). Is that intended?\n\nIf not, I suggest removing the flag and relying on IncrementalMarkingStep",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "6624f9ea09dd822841c7bb3b918fd4808946795e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
