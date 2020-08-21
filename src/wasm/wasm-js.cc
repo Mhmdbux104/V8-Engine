@@ -250,22 +250,63 @@ class AsyncCompilationResolver : public i::wasm::CompilationResultResolver {
     i::GlobalHandles::Destroy(promise_.location());
   }
 
+  class ResolveTask : public i::CancelableTask {
+   public:
+    explicit ResolveTask(i::Isolate* isolate, i::Handle<i::JSPromise> promise,
+                         i::Handle<i::Object> result, bool success)
+        : i::CancelableTask(promise->GetIsolate()),
+          isolate_(isolate),
+          promise_(isolate->global_handles()->Create(*promise)),
+          result_(isolate->global_handles()->Create(*result)),
+          context_(isolate->global_handles()->Create(isolate->context())),
+          success_(success) {}
+
+    void RunInternal() override {
+      // We have to open a HandleScope and prepare the Context for
+      // CreateNativeModule, PrepareRuntimeObjects and FinishCompile as this is
+      // a callback from the embedder.
+      i::HandleScope scope(isolate_);
+      i::SaveAndSwitchContext saved_context(isolate_, *context_);
+      i::MaybeHandle<i::Object> promise_result;
+      if (success_) {
+        promise_result = i::JSPromise::Resolve(promise_, result_);
+      } else {
+        promise_result = i::JSPromise::Reject(promise_, result_);
+      }
+      CHECK_EQ(promise_result.is_null(),
+               promise_->GetIsolate()->has_pending_exception());
+
+      isolate_->global_handles()->Destroy(context_.location());
+      isolate_->global_handles()->Destroy(result_.location());
+      isolate_->global_handles()->Destroy(promise_.location());
+    }
+
+   private:
+    i::Isolate* isolate_;
+    i::Handle<i::JSPromise> promise_;
+    i::Handle<i::Object> result_;
+    i::Handle<i::Context> context_;
+    bool success_;
+  };
+
   void OnCompilationSucceeded(i::Handle<i::WasmModuleObject> result) override {
     if (finished_) return;
     finished_ = true;
-    i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Resolve(promise_, result);
-    CHECK_EQ(promise_result.is_null(),
-             promise_->GetIsolate()->has_pending_exception());
+    i::Isolate* isolate = promise_->GetIsolate();
+    i::V8::GetCurrentPlatform()
+        ->GetForegroundTaskRunner(reinterpret_cast<v8::Isolate*>(isolate))
+        ->PostTask(
+            std::make_unique<ResolveTask>(isolate, promise_, result, true));
   }
 
   void OnCompilationFailed(i::Handle<i::Object> error_reason) override {
     if (finished_) return;
     finished_ = true;
-    i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Reject(promise_, error_reason);
-    CHECK_EQ(promise_result.is_null(),
-             promise_->GetIsolate()->has_pending_exception());
+    i::Isolate* isolate = promise_->GetIsolate();
+    i::V8::GetCurrentPlatform()
+        ->GetForegroundTaskRunner(reinterpret_cast<v8::Isolate*>(isolate))
+        ->PostTask(std::make_unique<ResolveTask>(isolate, promise_,
+                                                 error_reason, false));
   }
 
  private:
