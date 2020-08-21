@@ -124,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "3b5caff2_9d3ea374",
+        "filename": "test/js-perf-test/SuperIC.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-21T11:09:43Z",
+      "side": 1,
+      "message": "A new file would also require some config changes on infra side to choose a shard for there new tests. Adding them to JSTests5 is equivalent to adding a new file and choosing to run it on the same shard on which JSTests5 is running. So I guess this is a good start.",
+      "parentUuid": "c4972c0d_b2471ffb",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 22
+      },
+      "revId": "c5315f8712cb046cbab17c2b831e8d8112353102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53b76bb4_c3f82aef",
         "filename": "test/js-perf-test/SuperIC/megamorphic-mixin.js",
         "patchSetId": 1
