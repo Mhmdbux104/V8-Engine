@@ -132,6 +132,11 @@ button {
 .failure {
   background-color: var(--error-color);
 }
+
+.highlight {
+  background-color: var(--primary-color);
+  color: var(--on-primary-color);
+}
 a:link {
   color: var(--secondary-color);
   background-color: transparent;

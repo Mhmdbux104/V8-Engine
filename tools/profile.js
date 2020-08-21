@@ -38,6 +38,8 @@ function Profile() {
   this.bottomUpTree_ = new CallTree();
   this.c_entries_ = {};
   this.ticks_ = [];
+  this.scripts_ = [];
+  this.urlToSource_ = new Map();
 };
 
 
@@ -226,8 +228,12 @@ Profile.prototype.addSourcePositions = function(
 /**
  * Adds script source code.
  */
-Profile.prototype.addScriptSource = function(script, source) {
-  // CLI does not need source code => ignore.
+Profile.prototype.addScriptSource = function(scriptId, url, source) {
+  this.scripts_[scriptId] = {
+    name : url,
+    source : source
+  };
+  this.urlToSource_.set(url, source);
 };
 
 /**
@@ -1016,8 +1022,8 @@ JsonProfile.prototype.addSourcePositions = function(
   };
 };
 
-JsonProfile.prototype.addScriptSource = function(script, url, source) {
-  this.scripts_[script] = {
+JsonProfile.prototype.addScriptSource = function(scriptId, url, source) {
+  this.scripts_[scriptId] = {
     name : url,
     source : source
   };
