@@ -58,12 +58,32 @@ IC_BUILTIN_PARAM(LoadGlobalICInsideTypeofTrampoline, LoadGlobalICTrampoline,
                  INSIDE_TYPEOF)
 
 TF_BUILTIN(DynamicMapChecks, CodeStubAssembler) {
-  TNode<HeapObject> feedback = CAST(Parameter(Descriptor::kFeedback));
+  TNode<FeedbackVector> vector = CAST(Parameter(Descriptor::kFeedbackVector));
+  TNode<TaggedIndex> slot = CAST(Parameter(Descriptor::kSlot));
   TNode<HeapObject> incoming_value = CAST(Parameter(Descriptor::kValue));
-  TNode<Object> incoming_handler = CAST(Parameter(Descriptor::kHandler));
+  TNode<Object> poly_handler = CAST(Parameter(Descriptor::kPolyHandler));
+  TNode<Object> mono_handler = CAST(Parameter(Descriptor::kMonoHandler));
 
-  Label deoptimize(this), bailout(this), done(this);
-  GotoIfNot(IsWeakFixedArrayMap(LoadMap(feedback)), &deoptimize);
+  Label deoptimize(this), bailout(this), done(this), poly_check(this);
+  int32_t header_size = FeedbackVector::kFeedbackSlotsOffset - kHeapObjectTag;
+  // Adding |header_size| with a separate IntPtrAdd rather than passing it
+  // into ElementOffsetFromIndex() allows it to be folded into a single
+  // [base, index, offset] indirect memory access on x64.
+  TNode<IntPtrT> offset = ElementOffsetFromIndex(slot, HOLEY_ELEMENTS);
+  TNode<MaybeObject> feedback = ReinterpretCast<MaybeObject>(
+      Load(MachineType::AnyTagged(), vector,
+           IntPtrAdd(offset, IntPtrConstant(header_size))));
+  TNode<MaybeObject> handler = UncheckedCast<MaybeObject>(
+      Load(MachineType::AnyTagged(), vector,
+           IntPtrAdd(offset, IntPtrConstant(header_size + kTaggedSize))));
+  TNode<Map> incoming_map = LoadMap(incoming_value);
+
+  GotoIfNot(TaggedEqual(handler, mono_handler), &poly_check);
+  GotoIf(IsWeakReferenceTo(feedback, incoming_map), &done);
+  Branch(IsDeprecatedMap(incoming_map), &deoptimize, &bailout);
+
+  BIND(&poly_check);
+  GotoIfNot(TaggedEqual(handler, poly_handler), &deoptimize);
   TNode<WeakFixedArray> polymorphic_array = CAST(feedback);
 
   // Iterate {feedback} array.
@@ -73,7 +93,6 @@ TF_BUILTIN(DynamicMapChecks, CodeStubAssembler) {
   TNode<IntPtrT> length = LoadAndUntagWeakFixedArrayLength(polymorphic_array);
   CSA_ASSERT(this, IntPtrLessThanOrEqual(IntPtrConstant(kEntrySize), length));
 
-  TNode<Map> incoming_map = LoadMap(incoming_value);
 
   // TODO(gsathya): Unroll this loop to make it faster.
   //
@@ -82,10 +101,6 @@ TF_BUILTIN(DynamicMapChecks, CodeStubAssembler) {
   // single entry in the {feedback} array anyways.
   TVARIABLE(IntPtrT, var_index1, IntPtrSub(length, IntPtrConstant(kEntrySize)));
   Label loop1(this, &var_index1), loop_next1(this);
-  Label try_migrate(this);
-
-  TVARIABLE(IntPtrT, var_index2, IntPtrSub(length, IntPtrConstant(kEntrySize)));
-  Label loop2(this, &var_index2), loop_next2(this);
 
   Goto(&loop1);
   BIND(&loop1);
@@ -94,49 +109,13 @@ TF_BUILTIN(DynamicMapChecks, CodeStubAssembler) {
         LoadWeakFixedArrayElement(polymorphic_array, var_index1.value());
     CSA_ASSERT(this, IsWeakOrCleared(maybe_cached_map));
     GotoIfNot(IsWeakReferenceTo(maybe_cached_map, incoming_map), &loop_next1);
-
-    // Found, now call handler.
-    TNode<MaybeObject> handler = LoadWeakFixedArrayElement(
-        polymorphic_array, var_index1.value(), kTaggedSize);
-    GotoIf(TaggedEqual(handler, incoming_handler), &done);
-    Return(IntPtrConstant(2));
+    Goto(&done);
 
     BIND(&loop_next1);
     var_index1 =
         Signed(IntPtrSub(var_index1.value(), IntPtrConstant(kEntrySize)));
     Branch(IntPtrGreaterThanOrEqual(var_index1.value(), IntPtrConstant(0)),
-           &loop1, &try_migrate);
-  }
-
-  BIND(&try_migrate);
-  {
-    // TODO(gsathya): Bailout or deopt here?
-    GotoIfNot(IsDeprecatedMap(incoming_map), &bailout);
-    TNode<Object> result = CallRuntime(Runtime::kTryMigrateInstance,
-                                       NoContextConstant(), incoming_value);
-    GotoIf(TaggedIsSmi(result), &deoptimize);
-    incoming_map = LoadMap(incoming_value);
-    Goto(&loop2);
-  }
-
-  BIND(&loop2);
-  {
-    TNode<MaybeObject> maybe_cached_map =
-        LoadWeakFixedArrayElement(polymorphic_array, var_index2.value());
-    CSA_ASSERT(this, IsWeakOrCleared(maybe_cached_map));
-    GotoIfNot(IsWeakReferenceTo(maybe_cached_map, incoming_map), &loop_next2);
-
-    // Found, now call handler.
-    TNode<MaybeObject> handler = LoadWeakFixedArrayElement(
-        polymorphic_array, var_index2.value(), kTaggedSize);
-    GotoIf(TaggedEqual(handler, incoming_handler), &done);
-    Return(IntPtrConstant(2));
-
-    BIND(&loop_next2);
-    var_index2 =
-        Signed(IntPtrSub(var_index2.value(), IntPtrConstant(kEntrySize)));
-    Branch(IntPtrGreaterThanOrEqual(var_index2.value(), IntPtrConstant(0)),
-           &loop2, &bailout);
+           &loop1, &bailout);
   }
 
   BIND(&done);

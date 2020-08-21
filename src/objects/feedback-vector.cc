@@ -969,7 +969,7 @@ MaybeObjectHandle TryGetMinimorphicHandler(
     }
   }
   if (initial_handler.is_null()) return initial_handler;
-  DCHECK(initial_handler.object().IsSmi());
+  DCHECK(initial_handler.object()->IsSmi());
   return MaybeObjectHandle(LoadHandler::MarkPolymorphicBits(
       isolate, initial_handler.object()->ToSmi()));
 }

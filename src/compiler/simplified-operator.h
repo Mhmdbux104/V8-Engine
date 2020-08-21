@@ -442,7 +442,8 @@ class DynamicCheckMapsParameters final {
         elements_kind_(elements_kind) {}
 
   CheckMapsFlags flags() const { return flags_; }
-  Handle<Object> handler() const { return handler_; }
+  Handle<Object> mono_handler() const { return handler_; }
+  Handle<Object> poly_handler() const { return handler_; }
   Handle<Map> map() const { return map_; }
   ElementsKind elements_kind() const { return elements_kind_; }
   FeedbackSource const& feedback() const { return feedback_; }

@@ -4699,12 +4699,13 @@ bool ElementAccessFeedback::HasOnlyStringMaps(JSHeapBroker* broker) const {
 
 MinimorphicLoadPropertyAccessFeedback::MinimorphicLoadPropertyAccessFeedback(
     NameRef const& name, FeedbackSlotKind slot_kind, bool is_monomorphic,
-    Handle<Object> handler, Handle<Map> map, bool has_migration_target_maps,
-    ElementsKind elements_kind)
+    Handle<Object> handler, Handle<Object> poly_handler, Handle<Map> map,
+    bool has_migration_target_maps, ElementsKind elements_kind)
     : ProcessedFeedback(kMinimorphicPropertyAccess, slot_kind),
       name_(name),
       is_monomorphic_(is_monomorphic),
       handler_(handler),
+      poly_handler_(poly_handler),
       map_(map),
       has_migration_target_maps_(has_migration_target_maps),
       elements_kind_(elements_kind) {
@@ -4804,11 +4805,7 @@ MaybeObjectHandle TryGetMinimorphicHandler(
       return MaybeObjectHandle();
     }
   }
-  if (initial_handler.is_null()) return initial_handler;
-  DCHECK(initial_handler.object().IsSmi());
-  if (state == MONOMORPHIC) return initial_handler;
-  return MaybeObjectHandle(LoadHandler::MarkPolymorphicBits(
-      isolate, initial_handler.object()->ToSmi()));
+  return initial_handler;
 }
 
 bool HasMigrationTargets(const MapHandles& maps) {
@@ -4867,9 +4864,13 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
       DCHECK_EQ(maps.size(), 1);
       map = maps[0];
     }
+    DCHECK(handler.object()->IsSmi());
+    Handle<Object> polymorphic_handler =
+        LoadHandler::MarkPolymorphicBits(isolate(), handler.object()->ToSmi());
     return *zone()->New<MinimorphicLoadPropertyAccessFeedback>(
-        *name, kind, nexus.ic_state() == MONOMORPHIC, handler.object(), map,
-        HasMigrationTargets(maps), GetElementsKind(handler.object()));
+        *name, kind, nexus.ic_state() == MONOMORPHIC, handler.object(),
+        polymorphic_handler, map, HasMigrationTargets(maps),
+        GetElementsKind(handler.object()));
   }
 
   FilterRelevantReceiverMaps(isolate(), &maps);

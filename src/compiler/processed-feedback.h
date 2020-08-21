@@ -175,15 +175,14 @@ class NamedAccessFeedback : public ProcessedFeedback {
 
 class MinimorphicLoadPropertyAccessFeedback : public ProcessedFeedback {
  public:
-  MinimorphicLoadPropertyAccessFeedback(NameRef const& name,
-                                        FeedbackSlotKind slot_kind,
-                                        bool is_monomorphic,
-                                        Handle<Object> handler, Handle<Map> map,
-                                        bool has_migration_target_maps,
-                                        ElementsKind elements_kind);
+  MinimorphicLoadPropertyAccessFeedback(
+      NameRef const& name, FeedbackSlotKind slot_kind, bool is_monomorphic,
+      Handle<Object> handler, Handle<Object> poly_handler, Handle<Map> map,
+      bool has_migration_target_maps, ElementsKind elements_kind);
   NameRef const& name() const { return name_; }
   bool is_monomorphic() const { return is_monomorphic_; }
-  Handle<Object> handler() const { return handler_; }
+  Handle<Object> mono_handler() const { return handler_; }
+  Handle<Object> poly_handler() const { return poly_handler_; }
   Handle<Map> map() const { return map_; }
   bool has_migration_target_maps() const { return has_migration_target_maps_; }
   ElementsKind elements_kind() const { return elements_kind_; }
@@ -192,6 +191,7 @@ class MinimorphicLoadPropertyAccessFeedback : public ProcessedFeedback {
   NameRef const name_;
   bool const is_monomorphic_;
   Handle<Object> const handler_;
+  Handle<Object> const poly_handler_;
   Handle<Map> const map_;
   bool const has_migration_target_maps_;
   ElementsKind elements_kind_;

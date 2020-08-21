@@ -289,19 +289,21 @@ CheckMapsParameters const& CheckMapsParametersOf(Operator const* op) {
 
 bool operator==(DynamicCheckMapsParameters const& lhs,
                 DynamicCheckMapsParameters const& rhs) {
-  return lhs.handler().address() == rhs.handler().address() &&
+  return lhs.mono_handler().address() == rhs.mono_handler().address() &&
+         lhs.poly_handler().address() == rhs.poly_handler().address() &&
          lhs.feedback() == rhs.feedback() && lhs.state() == rhs.state();
 }
 
 size_t hash_value(DynamicCheckMapsParameters const& p) {
   FeedbackSource::Hash feedback_hash;
-  return base::hash_combine(p.handler().address(), feedback_hash(p.feedback()),
-                            p.state());
+  return base::hash_combine(p.poly_handler().address(),
+                            p.mono_handler().address(),
+                            feedback_hash(p.feedback()), p.state());
 }
 
 std::ostream& operator<<(std::ostream& os,
                          DynamicCheckMapsParameters const& p) {
-  return os << p.handler() << ", " << p.feedback() << "," << p.state();
+  return os << p.mono_handler() << ", " << p.feedback() << "," << p.state();
 }
 
 DynamicCheckMapsParameters const& DynamicCheckMapsParametersOf(

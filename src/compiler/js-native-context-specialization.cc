@@ -1071,9 +1071,12 @@ Reduction JSNativeContextSpecialization::ReduceMinimorphicPropertyAccess(
   if (feedback.has_migration_target_maps()) {
     flags |= CheckMapsFlag::kTryMigrateInstance;
   }
+  // TODO(mythria): In this implementtion we aren't checking for monomorphic ->
+  // minomorphic but we should and Dynamic map checks should also take
+  // mono_handler as an argument
   effect = graph()->NewNode(
       simplified()->DynamicCheckMaps(
-          flags, feedback.handler(), feedback.map(), source,
+          flags, feedback.poly_handler(), feedback.map(), source,
           feedback.is_monomorphic()
               ? DynamicCheckMapsParameters::ICState::kMonomorphic
               : DynamicCheckMapsParameters::ICState::kPolymorphic,

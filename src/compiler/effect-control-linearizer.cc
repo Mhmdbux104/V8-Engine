@@ -2042,13 +2042,15 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
   FeedbackSource const& feedback = p.feedback();
   Node* vector = __ HeapConstant(feedback.vector);
   Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
-  Node* handler = p.handler()->IsSmi()
-                      ? __ SmiConstant(Smi::ToInt(*p.handler()))
-                      : __ HeapConstant(Handle<HeapObject>::cast(p.handler()));
-  /*Node* polymorphic_handler = p.polymorphic_handler()->IsSmi()
-                      ? __ SmiConstant(Smi::ToInt(*p.handler()))
-                      : __
-     HeapConstant(Handle<HeapObject>::cast(p.handler()));*/
+  // TODO(mythria): See comment in js-native-context-specialization
+  Node* mono_handler =
+      p.mono_handler()->IsSmi()
+          ? __ SmiConstant(Smi::ToInt(*p.mono_handler()))
+          : __ HeapConstant(Handle<HeapObject>::cast(p.mono_handler()));
+  Node* polymorphic_handler =
+      p.poly_handler()->IsSmi()
+          ? __ SmiConstant(Smi::ToInt(*p.poly_handler()))
+          : __ HeapConstant(Handle<HeapObject>::cast(p.poly_handler()));
 
   auto done = __ MakeLabel();
 
@@ -2064,13 +2066,24 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
     __ Branch(check, &done, &call_builtin);
 
     __ Bind(&call_builtin);
-    Node* feedback_slot = __ LoadField(
-        AccessBuilder::ForFeedbackVectorSlot(feedback.index()), vector);
-    CheckPolymorphic(feedback_slot, value, value_map, handler, &done,
-                     frame_state, true);
+    Operator::Properties properties = Operator::kNoDeopt | Operator::kNoThrow;
+    Node* result = CallBuiltin(Builtins::kDynamicMapChecks, properties, vector,
+                               __ SmiConstant(feedback.index()), value,
+                               polymorphic_handler, mono_handler);
+    __ GotoIf(__ WordEqual(result, __ IntPtrConstant(0)), &done);
+    __ DeoptimizeIf(DeoptimizeKind::kBailout, DeoptimizeReason::kMissingMap,
+                    FeedbackSource(),
+                    __ WordEqual(result, __ IntPtrConstant(1)), frame_state,
+                    IsSafetyCheck::kCriticalSafetyCheck);
+    __ DeoptimizeIf(DeoptimizeReason::kWrongHandler, FeedbackSource(),
+                    __ WordEqual(result, __ IntPtrConstant(2)), frame_state,
+                    IsSafetyCheck::kCriticalSafetyCheck);
+    __ Unreachable();
+    __ Goto(&done);
   } else {
     DCHECK_EQ(p.state(), DynamicCheckMapsParameters::kPolymorphic);
-    Node* poly_check = __ TaggedEqual(handler, feedback_slot_handler);
+    Node* poly_check =
+        __ TaggedEqual(polymorphic_handler, feedback_slot_handler);
     __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMonomorphicIC,
                        FeedbackSource(), poly_check, frame_state,
                        IsSafetyCheck::kCriticalSafetyCheck);
@@ -2080,8 +2093,8 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
     // handle monomorphic states and just deoptimize if IC transitions to
     // monomorphic. For polymorphic ICs it is not required to migrate deprecated
     // maps since ICs don't discard deprecated maps from feedback.
-    CheckPolymorphic(feedback_slot, value, value_map, handler, &done,
-                     frame_state, false);
+    CheckPolymorphic(feedback_slot, value, value_map, polymorphic_handler,
+                     &done, frame_state, false);
   }
   __ Bind(&done);
 }
