@@ -50,6 +50,24 @@
       "revId": "499ba71b276c3df6ba651cf06a742c5716bbce98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e13552_0f9d4a7b",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3224,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-21T16:23:45Z",
+      "side": 1,
+      "message": "My idea was to eventually have TNode\u003cUnionT\u003cFixedArray, PropertyArray\u003e\u003e only (i.e without the HeapObject) since that\u0027s what it is supposed to be.\nWe can\u0027t do it just now because one use of this method gives us a FixedArray or a PropertyArray through a HeapObject (and we currently don\u0027t know which one it is until runtime). This can be changed without too much of a hassle but it entails some refactoring of the code and is not needed for TNodifying this particular method.\n\nAn alternative could be to have TNode\u003cHeapObject\u003e but it is more declarative to have TNode\u003cUnionT\u003cFixedArray, PropertyArray\u003e\u003e.",
+      "parentUuid": "72264bac_4c83efc0",
+      "revId": "499ba71b276c3df6ba651cf06a742c5716bbce98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
