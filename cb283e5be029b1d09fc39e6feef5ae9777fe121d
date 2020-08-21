@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "090bd96a_d31f3158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-08-21T21:41:40Z",
+      "side": 1,
+      "message": "lgtm in terms of the observable behavior implications, but please wait for another review to weigh in on reusing the existing fast paths.",
+      "revId": "cb283e5be029b1d09fc39e6feef5ae9777fe121d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
