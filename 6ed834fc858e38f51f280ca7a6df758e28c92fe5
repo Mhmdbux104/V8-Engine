@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b04d750a_ab95d932",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-21T15:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c0a18b_c8b2ee58",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "6ed834fc858e38f51f280ca7a6df758e28c92fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "873059f5_1f129257",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fe88bec2_30b8bb5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-21T15:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "873059f5_1f129257",
+      "range": {
+        "startLine": 10,
+        "startChar": 60,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "6ed834fc858e38f51f280ca7a6df758e28c92fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "048e8900_0a690668",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "6ed834fc858e38f51f280ca7a6df758e28c92fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0ea3a5_32b515f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-21T15:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "048e8900_0a690668",
+      "range": {
+        "startLine": 12,
+        "startChar": 60,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "6ed834fc858e38f51f280ca7a6df758e28c92fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
