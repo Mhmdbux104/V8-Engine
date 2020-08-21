@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "71dcbda8_02906d39",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-21T07:08:30Z",
+      "side": 1,
+      "message": "Can you explain more the SynchronizeSelectionEvent?",
+      "parentUuid": "15634c1b_263d6532",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 59
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6dd60454_94d50338",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 17
@@ -128,6 +152,30 @@
       "writtenOn": "2020-08-20T14:44:42Z",
       "side": 1,
       "message": "I think this case should be supported as well",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c99ae9d8_73a34b58",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-21T07:08:30Z",
+      "side": 1,
+      "message": "We already have click and dblclik events associated with mouse chunks below. Those interactions don\u0027t work when we are able to start selection directly on chunk position.\n\n I\u0027m just preventing starting selection directly clicking on chunk but it is possible to click on anywhere else for selection where chunk is not present.",
+      "parentUuid": "6dd60454_94d50338",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -186,6 +234,30 @@
     },
     {
       "key": {
+        "uuid": "6b89eff7_3debe3ff",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-21T07:08:30Z",
+      "side": 1,
+      "message": "I couldn\u0027t simulate dragging motion of drag handlers on UI with it.",
+      "parentUuid": "95c9a2ac_dd15b065",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17c23804_436823e8",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 17
@@ -232,6 +304,30 @@
     },
     {
       "key": {
+        "uuid": "7a039164_42bf8944",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-21T07:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f7b8a8_585af4e8",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 57
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d6e5ebd_7e6588a8",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 17
@@ -255,6 +351,30 @@
     },
     {
       "key": {
+        "uuid": "5bbfa4f4_9c53d990",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-21T07:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6e5ebd_7e6588a8",
+      "range": {
+        "startLine": 118,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df987bde_e6a745d3",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 17
@@ -275,6 +395,30 @@
       "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0368f695_e210058a",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 17
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-21T07:08:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df987bde_e6a745d3",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 25
+      },
+      "revId": "01c993cf2e965e0e242a1daec5ce99943895e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9dd2a83_bee674ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-21T07:08:30Z",
+      "side": 1,
+      "message": "I simplified but still the approach for selecting drag handlers using time information I caused many bugs and end up with not so pleasant UI interactions. ",
+      "revId": "ef20bbb82eadf422efa1c5b3b878ad39688b13b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
