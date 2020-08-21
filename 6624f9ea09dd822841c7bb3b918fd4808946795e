@@ -39,6 +39,30 @@
       "revId": "6624f9ea09dd822841c7bb3b918fd4808946795e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae9b5fc4_e8c7f21c",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-21T08:57:06Z",
+      "side": 1,
+      "message": "It was what I intended, in order to limit the time in the write barrier is active. The worklist may contain at most one labs worth of objects. If it was more than that, we would get another mark on allocation step before the task runs. Given that the minimum step size is 64kb and a page is 128kb, it means the finalization step can be at most 2 minimum incremental step durations. I considered letting a regular incremental step run (instead of forcing finalization), but the at most 2x step seemed like a reasonable tradeoff to me (compared to cost of write barrier, etc). I\u0027m also happy not forcing finalization (and it would make the code simpler).",
+      "parentUuid": "4a0695be_18fa31d4",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "6624f9ea09dd822841c7bb3b918fd4808946795e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
