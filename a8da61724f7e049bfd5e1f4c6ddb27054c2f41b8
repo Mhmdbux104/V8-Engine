@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dade0e2b_9953d9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-22T18:38:27Z",
+      "side": 1,
+      "message": "Have to reland this because there still were some race conditions, sometimes reporting Liftoff code after tier-up before the code gc kicked in. Instead of using the generated_code_size() method, this version now uses the separate sizes for Liftoff and TurboFan code.\n\nI also moved out the WasmModuleDecoded recording from the module decoder to the calling code as suggested in the original review.\n\nPTAL, thank you!",
+      "revId": "a8da61724f7e049bfd5e1f4c6ddb27054c2f41b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
