@@ -976,6 +976,11 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
     ExecutionTier tier, ForDebugging for_debugging) {
   Vector<byte> code_space =
       code_allocator_.AllocateForCode(this, desc.instr_size);
+  if (for_debugging == ForDebugging::kNoDebugging) {
+    if (tier == ExecutionTier::kLiftoff) {
+      liftoff_code_size_.fetch_add(code_space.size());
+    }
+  }
   auto jump_table_ref =
       FindJumpTablesForRegion(base::AddressRegionOf(code_space));
   return AddCodeWithCodeSpace(index, desc, stack_slots, tagged_parameter_slots,
