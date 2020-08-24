@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "be63a8d2_9c0e4e5d",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-24T09:40:05Z",
+      "side": 1,
+      "message": "This should be static, not per instance",
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a57ae25_c7849094",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 19
@@ -88,6 +105,29 @@
     },
     {
       "key": {
+        "uuid": "4a40aa35_4233ae34",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-24T09:40:05Z",
+      "side": 1,
+      "message": "Do we want to send events for each mouse move? Seems like we could send a lot of these events. Should we debounce this?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 7
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a812eab6_b7f2a916",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 19
@@ -127,6 +167,53 @@
         "startChar": 3,
         "endLine": 87,
         "endChar": 19
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f966a7_4ed3e418",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-24T09:40:05Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "e5fb4b83_b56f4f96",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f22c0245_5f5a3c25",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-24T09:40:05Z",
+      "side": 1,
+      "message": "These cause re-renders which are expensive.. I tend to associate setting properties to be pretty fast and not cause re-renders. I wonder if these should be methods to make it more explicit that these can get expensive?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 5
       },
       "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
