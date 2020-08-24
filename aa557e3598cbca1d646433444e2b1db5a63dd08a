@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "f98af189_1e4bd788",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T12:09:19Z",
+      "side": 1,
+      "message": "What kind of event is this?\nI don\u0027t see the code where you send the event.\n\nI think this should be a normal show-details event, and you select the Map event that you want to see at the place you click.\n\nThe filtering method has to be implemented in the model, maybe event better, directly point to the V8MapLogEvent from the ICLogEvent.",
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b5106b6_c70e3c62",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 6
@@ -52,6 +69,52 @@
         "startLine": 115,
         "startChar": 2,
         "endLine": 115,
+        "endChar": 31
+      },
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bbc97d4_afa4a57b",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T12:09:19Z",
+      "side": 1,
+      "message": "We should globally settle for either strings or ints.",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 26
+      },
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faa27d8f_9598960e",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T12:09:19Z",
+      "side": 1,
+      "message": "why do you need both of them?\nYou can just add stuff to a set to make sure we deduplicate it and then return a Array.from(set)",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 120,
         "endChar": 31
       },
       "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
