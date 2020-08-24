@@ -39,6 +39,30 @@
       "revId": "a6e73efaad1dbe1819c4ac2db85bca0c6db240ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2490bf_7972214b",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T09:37:16Z",
+      "side": 1,
+      "message": "Either all of them are the same width (which should be checked and enforced) or they have all different widths, in which case you have to take the max somehow..\n\nI think you should keep track of the properties that you just take from the first timelineTrack in the TimelinePanel itself.\n\n\nI would probably settle for setting all timeline-tracks to the same width. But I\u0027m not sure what the best way for this would be.",
+      "parentUuid": "9f736065_d5e7a3d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "a6e73efaad1dbe1819c4ac2db85bca0c6db240ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
