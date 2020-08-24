@@ -174,8 +174,8 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
 
   bool has_been_compiled = false;
 
-  if (FLAG_enable_experimental_regexp_engine && parse_result.simple &&
-      !IgnoreCase(flags) && !IsSticky(flags)) {
+  if (FLAG_enable_experimental_regexp_engine &&
+      ExperimentalRegExp::IsSuitableRegExp(parse_result.tree, flags)) {
     // Parse-tree is a single atom that is equal to the pattern. For now we let
     // the experimental regexp engine deal with this case instead of string
     // search via ATOM (modulo some performance-related heuristic).
