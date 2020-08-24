@@ -16,6 +16,64 @@
       "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee78b50_ddeb7068",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-24T09:54:03Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "91dda674_cc1bd2a3",
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5106b6_c70e3c62",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-24T09:54:03Z",
+      "side": 1,
+      "message": "nit: searchMapLogEventForIcLogEvent? we\u0027re searching the list of map events for the ic event right?",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 31
+      },
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "399a607d_6a23ba98",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-24T09:54:03Z",
+      "side": 1,
+      "message": "This can go out of bounds for an empty array right?",
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
