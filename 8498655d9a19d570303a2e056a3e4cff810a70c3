@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "d306a6a2_0cc9d448",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T16:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be63a8d2_9c0e4e5d",
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a57ae25_c7849094",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 19
@@ -56,6 +74,30 @@
       "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbb6223_63402822",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T16:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a57ae25_c7849094",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "c34bf089_827b2cfb",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T16:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac05c95_6546e0ee",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7db6a7c8_4335c053",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 19
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "24730467_f57cd2d5",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T16:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7db6a7c8_4335c053",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a40aa35_4233ae34",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 19
@@ -116,6 +206,30 @@
       "writtenOn": "2020-08-24T09:40:05Z",
       "side": 1,
       "message": "Do we want to send events for each mouse move? Seems like we could send a lot of these events. Should we debounce this?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 7
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d72c625_9a3c5600",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T16:45:08Z",
+      "side": 1,
+      "message": "This don\u0027t update other panels, I update the selection only at mouseup event. This one updates the UI of timeline-tracks. I need to update UI from timeline-panel to sync selection in other timeline-tracks.\n\nDo you have any suggestions to implement it while keeping the dragging handler functionality?",
+      "parentUuid": "4a40aa35_4233ae34",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -148,6 +262,30 @@
       "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c979eb_f9d7d679",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T16:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a812eab6_b7f2a916",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -198,6 +336,30 @@
     },
     {
       "key": {
+        "uuid": "57fec298_8f5cb9f2",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T16:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7f966a7_4ed3e418",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f22c0245_5f5a3c25",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 19
@@ -221,6 +383,30 @@
     },
     {
       "key": {
+        "uuid": "a09cd1cf_e3fd3b2a",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T16:45:08Z",
+      "side": 1,
+      "message": "Can you explain more? I can isolate the assignments causing UI re-renders to separate methods but I need to do the re-rendering throughout selection.",
+      "parentUuid": "f22c0245_5f5a3c25",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f4b0670_3b5b04c2",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 19
@@ -232,6 +418,30 @@
       "writtenOn": "2020-08-24T08:28:31Z",
       "side": 1,
       "message": "The position is only wrong for drawing, can\u0027t you just shift the canvas by OFFSET_X in css and everything will work as expected?",
+      "range": {
+        "startLine": 496,
+        "startChar": 21,
+        "endLine": 496,
+        "endChar": 29
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a50206b_adab2d33",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T16:45:08Z",
+      "side": 1,
+      "message": "Actually I found out that it is not offset related because I position the chunks based on time. I need to find another way to handle x position. Do you have any recommendations?",
+      "parentUuid": "7f4b0670_3b5b04c2",
       "range": {
         "startLine": 496,
         "startChar": 21,
