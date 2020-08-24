@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e815025_0818c162",
+        "filename": "tools/profile.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:47:30Z",
+      "side": 1,
+      "message": "nit: set the scriptId on the script itself as well.",
+      "revId": "bf0855d45ff587e6e4ea741eb2d36a829a24da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2e8a0bc_80f243ec",
+        "filename": "tools/profile.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:47:30Z",
+      "side": 1,
+      "message": "nit: urlToScript",
+      "range": {
+        "startLine": 236,
+        "startChar": 7,
+        "endLine": 236,
+        "endChar": 19
+      },
+      "revId": "bf0855d45ff587e6e4ea741eb2d36a829a24da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b22bd61_2d03efc5",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:47:30Z",
+      "side": 1,
+      "message": "Law-of-demeter comes in action again here.\nCreate a single helper method on #profile that hides the internal implementation.",
+      "revId": "bf0855d45ff587e6e4ea741eb2d36a829a24da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60e504b_454f6517",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:47:30Z",
+      "side": 1,
+      "message": "source vs. script.\n\nLet\u0027s stick with script consistently.",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 42
+      },
+      "revId": "bf0855d45ff587e6e4ea741eb2d36a829a24da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbc8424_468cc937",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:47:30Z",
+      "side": 1,
+      "message": "this is an inconsistent name please fix.",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "bf0855d45ff587e6e4ea741eb2d36a829a24da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cebe027a_123c940f",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:47:30Z",
+      "side": 1,
+      "message": "plural vs. singular.\nYous should be able to select/highlight multiple source positions.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "bf0855d45ff587e6e4ea741eb2d36a829a24da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "756e82e2_643deb32",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:47:30Z",
+      "side": 1,
+      "message": "I think it would be better to directly create proper objects at the place we send the event?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 61
+      },
+      "revId": "bf0855d45ff587e6e4ea741eb2d36a829a24da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bac811_f9f0e450",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:47:30Z",
+      "side": 1,
+      "message": "is this needed?",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "bf0855d45ff587e6e4ea741eb2d36a829a24da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d3e79cd_828ec6ae",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 15
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:47:30Z",
+      "side": 1,
+      "message": "you incrementally build up the sources view, this might force a layout render on every addition.\n\nBetter create a new sources node and replace it once you\u0027ve added all new source lines to it. This way you don\u0027t even remove all children from it in the first place",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "bf0855d45ff587e6e4ea741eb2d36a829a24da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
