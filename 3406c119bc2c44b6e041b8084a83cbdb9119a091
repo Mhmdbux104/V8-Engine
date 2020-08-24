@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "189d77d8_d004d05b",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-08-24T14:14:21Z",
+      "side": 1,
+      "message": "This calls the C++ startProfiling function",
+      "range": {
+        "startLine": 1414,
+        "startChar": 4,
+        "endLine": 1414,
+        "endChar": 18
+      },
+      "revId": "3406c119bc2c44b6e041b8084a83cbdb9119a091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255c7bad_383a57b3",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-08-24T14:14:21Z",
+      "side": 1,
+      "message": "Before we start profiling we create and run 500k functions",
+      "range": {
+        "startLine": 1419,
+        "startChar": 2,
+        "endLine": 1426,
+        "endChar": 29
+      },
+      "revId": "3406c119bc2c44b6e041b8084a83cbdb9119a091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
