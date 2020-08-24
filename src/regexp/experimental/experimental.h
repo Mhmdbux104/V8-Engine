@@ -13,6 +13,7 @@ namespace internal {
 class ExperimentalRegExp final : public AllStatic {
  public:
   // Initialization & Compilation:
+  static bool IsSuitableRegExp(RegExpTree* tree, JSRegExp::Flags flags);
   static void Initialize(Isolate* isolate, Handle<JSRegExp> re,
                          Handle<String> pattern, JSRegExp::Flags flags,
                          int capture_count);
