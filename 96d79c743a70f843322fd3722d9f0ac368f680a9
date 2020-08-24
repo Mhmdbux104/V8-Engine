@@ -16,6 +16,161 @@
       "revId": "96d79c743a70f843322fd3722d9f0ac368f680a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "609dea22_a9d65599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:36:16Z",
+      "side": 1,
+      "message": "very nice!\n\nDid you check that the tools/*-tick-processor tools still work?",
+      "revId": "96d79c743a70f843322fd3722d9f0ac368f680a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "793e3891_ca302d8a",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:36:16Z",
+      "side": 1,
+      "message": "This should probably also be a class, but just not directly exported.\n\n\n  class DynamicFuncCodeEntry extends CodeEntry ...",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 0
+      },
+      "revId": "96d79c743a70f843322fd3722d9f0ac368f680a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1d2984_6252bef1",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:36:16Z",
+      "side": 1,
+      "message": "This one could be a class as well:\n\n  class FunctionEntry extends CodeEntry { ...",
+      "range": {
+        "startLine": 575,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 41
+      },
+      "revId": "96d79c743a70f843322fd3722d9f0ac368f680a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de6fb8b7_62e8af1d",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:36:16Z",
+      "side": 1,
+      "message": "Another hidden class.",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 755,
+        "endChar": 46
+      },
+      "revId": "96d79c743a70f843322fd3722d9f0ac368f680a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d030ba_afeb7d5f",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:36:16Z",
+      "side": 1,
+      "message": "this one should extend the default Profile and only override what is different, most code is the same.",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 875,
+        "endChar": 19
+      },
+      "revId": "96d79c743a70f843322fd3722d9f0ac368f680a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c974c02_96729327",
+        "filename": "tools/profile_view.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:36:16Z",
+      "side": 1,
+      "message": "If possible turn this into a class as well (not exported from the module)",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 29
+      },
+      "revId": "96d79c743a70f843322fd3722d9f0ac368f680a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e1500a1_be3364d5",
+        "filename": "tools/splaytree.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:36:16Z",
+      "side": 1,
+      "message": "Turn this into a local (not exported) class if possible.",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 40
+      },
+      "revId": "96d79c743a70f843322fd3722d9f0ac368f680a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
