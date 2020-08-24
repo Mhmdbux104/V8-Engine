@@ -7,10 +7,14 @@ import {
   typeToColor, CSSColor
 } from '../helper.mjs';
 import { kChunkWidth, kChunkHeight } from '../map-processor.mjs';
-import { SelectionEvent, FocusEvent, SelectTimeEvent } from '../events.mjs';
+import {
+  SelectionEvent, FocusEvent, SelectTimeEvent,
+  SynchronizeSelectionEvent
+} from '../events.mjs';
 
 defineCustomElement('./timeline/timeline-track', (templateText) =>
   class TimelineTrack extends V8CustomElement {
+    #OFFSET_X = 57;
     #timeline;
     #nofChunks = 400;
     #chunks;
@@ -19,14 +23,119 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
     #timeSelection = { start: 0, end: Infinity };
     constructor() {
       super(templateText);
-      this.timeline.addEventListener("mousedown",
-        e => this.handleTimeRangeSelectionStart(e));
-      this.timeline.addEventListener("mouseup",
-        e => this.handleTimeRangeSelectionEnd(e));
       this.timeline.addEventListener("scroll",
         e => this.handleTimelineScroll(e));
+      this.timeline.addEventListener("mousedown",
+        e => this.handleTimeSelectionMouseDown(e));
+      this.timeline.addEventListener("mouseup",
+        e => this.handleTimeSelectionMouseUp(e));
+      this.timeline.addEventListener("mousemove",
+        e => this.handleTimeSelectionMouseMove(e));
       this.backgroundCanvas = document.createElement('canvas');
       this.isLocked = false;
+      this.isSelected = false;
+      this.mouseMoveTime;
+      this.mouseDownTime;
+    }
+
+    handleTimeSelectionMouseDown(e) {
+      if (e.target.className === "chunk") return;
+      this.isSelected = true;
+      this.mouseDownTime = this.positionToTime(e.clientX);
+    }
+    handleTimeSelectionMouseMove(e) {
+      if (!this.isSelected) return;
+      this.mouseMoveTime = this.positionToTime(e.clientX);
+      let startTime;
+      let endTime;
+      if (this.isOnLeftHandle(e.clientX)) {
+        startTime = this.mouseMoveTime;
+        endTime = parseInt(this.rightHandlePosX) / this.#timeToPixel;
+      } else if (this.isOnRightHandle(e.clientX)) {
+        startTime = parseInt(this.leftHandlePosX) / this.#timeToPixel;
+        endTime = this.mouseMoveTime;
+      } else {
+        startTime = this.mouseDownTime;
+        endTime = this.mouseMoveTime;
+      }
+      if (startTime && endTime) {
+        this.dispatchEvent(new SynchronizeSelectionEvent(
+          Math.min(startTime, endTime),
+          Math.max(startTime, endTime)));
+      }
+    }
+    handleTimeSelectionMouseUp(e) {
+      this.isSelected = false;
+      this.dispatchEvent(new SelectTimeEvent(
+        Math.min(this.#timeSelection.start, this.#timeSelection.end),
+        Math.max(this.#timeSelection.start, this.#timeSelection.end)));
+    }
+    isOnLeftHandle(posX) {
+      const offset = 20;
+      if (Math.abs(this.leftHandlePosX - this.positionOnTimeline(posX))
+        <= offset) {
+        return true;
+      }
+      return false;
+    }
+    isOnRightHandle(posX) {
+      const offset = 20;
+      if (Math.abs(this.rightHandlePosX - this.positionOnTimeline(posX))
+        <= offset) {
+        return true;
+      }
+      return false;
+    }
+
+
+    set startTime(value) {
+      this.#timeSelection.start = value;
+      let posX = this.timeToPosition(value);
+      this.leftHandle.style.left = posX + "px";
+      this.selection.style.left = posX + "px";
+      this.updateSelectionWidth();
+    }
+    set endTime(value) {
+      this.#timeSelection.end = value;
+      let posX = this.timeToPosition(value);
+      this.rightHandle.style.left = posX + "px";
+    }
+    updateSelectionWidth() {
+      this.selection.style.width =
+        Math.abs(this.rightHandlePosX - this.leftHandlePosX) + "px";
+    }
+
+    get leftHandlePosX() {
+      return this.leftHandle.style.left.replace("px", "");
+    }
+    get rightHandlePosX() {
+      return this.rightHandle.style.left.replace("px", "");
+    }
+
+    positionOnTimeline(posX) {
+      let rect = this.timeline.getBoundingClientRect();
+      let posClickedX = posX - rect.left + this.timeline.scrollLeft;
+      return posClickedX;
+    }
+
+    positionToTime(posX) {
+      let posTimelineX = this.positionOnTimeline(posX);
+      return posTimelineX / this.#timeToPixel;
+    }
+
+    timeToPosition(time) {
+      let posX = time * this.#timeToPixel;
+      return posX;
+    }
+
+    get leftHandle() {
+      return this.$('.leftHandle');
+    }
+    get rightHandle() {
+      return this.$('.rightHandle');
+    }
+    get selection() {
+      return this.$('.selection');
     }
 
     get timelineCanvas() {
@@ -140,24 +249,6 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
 
     timelineIndicatorMove(offset) {
       this.timeline.scrollLeft += offset;
-    }
-
-    handleTimeRangeSelectionStart(e) {
-      this.#timeSelection.start = this.positionToTime(e.clientX);
-    }
-
-    handleTimeRangeSelectionEnd(e) {
-      this.#timeSelection.end = this.positionToTime(e.clientX);
-      this.dispatchEvent(new SelectTimeEvent(
-        Math.min(this.#timeSelection.start, this.#timeSelection.end),
-        Math.max(this.#timeSelection.start, this.#timeSelection.end)));
-    }
-
-    positionToTime(posX) {
-      let rect = this.timeline.getBoundingClientRect();
-      let posClickedX = posX - rect.left + this.timeline.scrollLeft;
-      let selectedTime = posClickedX / this.#timeToPixel;
-      return selectedTime;
     }
 
     handleTimelineScroll(e) {
@@ -339,6 +430,7 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
 
     markMap(ctx, map) {
       let [x, y] = map.position(this.chunks);
+      x += this.#OFFSET_X;
       ctx.beginPath();
       this.setMapStyle(map, ctx);
       ctx.arc(x, y, 3, 0, 2 * Math.PI);
@@ -351,6 +443,7 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
 
     markSelectedMap(ctx, map) {
       let [x, y] = map.position(this.chunks);
+      x += this.#OFFSET_X;
       ctx.beginPath();
       this.setMapStyle(map, ctx);
       ctx.arc(x, y, 6, 0, 2 * Math.PI);
@@ -400,7 +493,9 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
     drawEdge(ctx, edge, showLabel = true, labelOffset = 20) {
       if (!edge.from || !edge.to) return [-1, -1];
       let [xFrom, yFrom] = edge.from.position(this.chunks);
+      xFrom += this.#OFFSET_X;
       let [xTo, yTo] = edge.to.position(this.chunks);
+      xTo += this.#OFFSET_X;
       let sameChunk = xTo == xFrom;
       if (sameChunk) labelOffset += 8;
 
