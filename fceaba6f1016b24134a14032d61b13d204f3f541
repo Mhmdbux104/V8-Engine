@@ -16,6 +16,97 @@
       "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b87295c_b487bb72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T06:30:18Z",
+      "side": 1,
+      "message": "Very nice cleanup.",
+      "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4618aea4_b8ee8339",
+        "filename": "src/snapshot/context-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T06:30:18Z",
+      "side": 1,
+      "message": "Yes this is much nicer 👍",
+      "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bb09ea2_37dbb7a8",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T06:30:18Z",
+      "side": 1,
+      "message": "I was puzzling about this until I remembered that we encode a minvalue \u003e 0 as 0. Worth a brief comment IMO, thanks :)\n\nAlso please mention that params are not encoded into specific bits, instead we allocate an entire bytecode range, e.g. kHotObject \u003d { 0x90, 0x91, ..}, kAlignmentPrefix \u003d { 0x17, 0x18, 0x19 }.",
+      "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1217abe5_331ef8a7",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T06:30:18Z",
+      "side": 1,
+      "message": "kNumberOfSpaces - 1?",
+      "range": {
+        "startLine": 245,
+        "startChar": 40,
+        "endLine": 245,
+        "endChar": 55
+      },
+      "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c362d5ad_ac202fd6",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T06:30:18Z",
+      "side": 1,
+      "message": "q: Looks like an opportunity for encoding into the bytecode?",
+      "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
