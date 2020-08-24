@@ -97,7 +97,18 @@ defineCustomElement('ic-panel', (templateText) =>
     }
 
     handleFilePositionClick(e) {
-      this.dispatchEvent(new FocusEvent(e.target.parentNode.entry.key));
+      let filePosition =
+        this.processFilePosition(e.target.parentNode.entry.key);
+      this.dispatchEvent(new FocusEvent(filePosition));
+    }
+
+    processFilePosition(filePositionLine) {
+      let processedFilePosition = filePositionLine.split(':');
+      let filePosition = {
+        file: processedFilePosition[0],
+        line: processedFilePosition[1], col: processedFilePosition[2]
+      };
+      return filePosition
     }
 
     render(entries, parent) {
