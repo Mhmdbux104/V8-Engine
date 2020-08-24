@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "985320ba_67f19ca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-24T10:26:05Z",
+      "side": 1,
+      "message": "Drive-by comments...",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff264de7_82a7e0e1",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -87,6 +104,41 @@
       "writtenOn": "2020-08-24T10:15:05Z",
       "side": 1,
       "message": "Do you have to rebase your CL? Isn\u0027t this change already landed?",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02a20dd_f95ae28e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-24T10:26:05Z",
+      "side": 1,
+      "message": "This has been temporarily landed to catch errors in the waterfall.",
+      "parentUuid": "63c5fb65_5fa5de35",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b12692_1021f419",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3261,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-24T10:26:05Z",
+      "side": 1,
+      "message": "This is actually pointing to the last argument instead of the first one. You should use some kind of DCHECK here to assess that we only have 1 parameter + receiver.\n\nOr you can use something similar to the StackArgumentsAccessor: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/x64/macro-assembler-x64.h;drc\u003d51f4305826247833786796320ec3e1f3f1e61051;l\u003d37\n\nIf you need, you can also improve the StackArgumentsAccessor to access the parameters using the frame pointer as well (instead of the stack pointer).",
       "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
