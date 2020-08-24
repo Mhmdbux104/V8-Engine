@@ -37,11 +37,11 @@
 
 #include <utility>
 
-#include "src/init/v8.h"
-
+#include "src/builtins/builtins.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
+#include "src/init/v8.h"
 #include "src/objects/objects-inl.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-tester.h"
@@ -247,6 +247,129 @@ HEAP_TEST(DoNotEvacuatePinnedPages) {
   for (Handle<FixedArray> object : handles) {
     CHECK_NE(page, Page::FromHeapObject(*object));
   }
+}
+
+HEAP_TEST(ObjectStartBitmap) {
+  if (!FLAG_single_generation) return;
+
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope sc(CcTest::isolate());
+
+  Heap* heap = isolate->heap();
+  heap::SealCurrentObjects(heap);
+
+  auto* factory = isolate->factory();
+  Object obj = *factory->NewStringFromStaticChars("hello");
+  Page* page = Page::FromAddress(obj.ptr());
+
+  CHECK(page->object_start_bitmap()->CheckBit((obj.ptr() - 1)));
+
+  Address interior = obj.ptr() + 2;
+  CHECK(page->object_start_bitmap()->FindBasePtr(interior) == (obj.ptr() - 1));
+
+  CcTest::CollectAllGarbage();
+  CHECK((obj).IsString());
+  CHECK(page->object_start_bitmap()->CheckBit(obj.ptr() - 1));
+}
+
+HEAP_TEST(ObjectStartBitmapSetAndFindPtrs) {
+  if (!FLAG_single_generation) return;
+
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope sc(CcTest::isolate());
+
+  Heap* heap = isolate->heap();
+  heap::SealCurrentObjects(heap);
+
+  auto* factory = isolate->factory();
+
+  // Test old space heap
+  Object obj = *factory->NewStringFromStaticChars("hello");
+  Object obj2 = *factory->NewStringFromStaticChars("world");
+  CHECK(Page::FromAddress(obj2.ptr()) == Page::FromAddress(obj.ptr()));
+
+  // Test that we are allocating to the start of a fresh page
+  auto page_start = Page::FromAddress(obj.ptr() - 1)->area_start();
+  CHECK(obj.ptr() - 1 == page_start);
+  Page* p = Page::FromAddress(obj.ptr());
+
+  CHECK(p->object_start_bitmap()->CheckBit((obj.ptr() - 1)));
+  CHECK(p->object_start_bitmap()->CheckBit((obj2.ptr() - 1)));
+  CHECK(p->object_start_bitmap()->FindBasePtr(obj.ptr() + 3) ==
+        (obj.ptr() - 1));
+  CHECK(p->object_start_bitmap()->FindBasePtr(obj.ptr() - 1) == obj.ptr() - 1);
+  CHECK(p->object_start_bitmap()->FindBasePtr(obj2.ptr() + 3) ==
+        (obj2.ptr() - 1));
+
+  CcTest::CollectAllGarbage();
+  CHECK((obj).IsString());
+  CHECK((obj2).IsString());
+
+  CHECK(p->object_start_bitmap()->CheckBit((obj.ptr() - 1)));
+  CHECK(p->object_start_bitmap()->CheckBit((obj2.ptr() - 1)));
+  CHECK(p->object_start_bitmap()->FindBasePtr(obj.ptr() + 3) ==
+        (obj.ptr() - 1));
+  CHECK(p->object_start_bitmap()->FindBasePtr(obj2.ptr() + 3) ==
+        (obj2.ptr() - 1));
+}
+
+HEAP_TEST(ConservativeStackScanningNormalPages) {
+  if (!FLAG_single_generation) return;
+
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope sc(CcTest::isolate());
+
+  Heap* heap = isolate->heap();
+  heap::SealCurrentObjects(heap);
+
+  auto* factory = isolate->factory();
+  Handle<Object> s = factory->NewStringFromStaticChars("fisk");
+  /* Handle<Object> n = factory->NewNumber(1.12344); */
+
+  /* CHECK(!Heap::InYoungGeneration(*s) && !Heap::InYoungGeneration(*n)); */
+
+  // Check that handles are direct.
+  CHECK(s.address() & 0x1);
+  /* CHECK(n.address() & 0x1); */
+
+
+  CcTest::CollectAllGarbage();
+
+  CHECK((*s).IsString());
+  /* CHECK((*n).IsHeapNumber()); */
+}
+
+HEAP_TEST(ConservativeStackScanningLargePages) {
+  if (!FLAG_single_generation) return;
+
+  CcTest::InitializeVM();
+  Isolate* isolate = CcTest::i_isolate();
+  v8::HandleScope sc(CcTest::isolate());
+
+  Heap* heap = isolate->heap();
+  heap::SealCurrentObjects(heap);
+
+  auto* factory = isolate->factory();
+  Handle<Object> obj;
+  {
+    constexpr int kLargeSize = kMaxRegularHeapObjectSize + 1;
+    auto str = std::make_unique<char[]>(kLargeSize);
+    for (size_t i = 0; i < kLargeSize - 1; ++i) str[i] = 'a';
+    str[kLargeSize - 1] = '\0';
+    obj = factory->NewStringFromAsciiChecked(str.get(), AllocationType::kOld);
+  }
+
+  CHECK(!Heap::InYoungGeneration(*obj));
+
+  // Check that the handle is direct.
+  CHECK(obj.address() & 0x1);
+
+  CcTest::CollectAllGarbage();
+
+  CHECK((*obj).IsString());
 }
 
 // TODO(1600): compaction of map space is temporary removed from GC.

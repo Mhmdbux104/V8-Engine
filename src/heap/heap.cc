@@ -31,6 +31,8 @@
 #include "src/handles/global-handles.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/barrier.h"
+#include "src/heap/base/stack.h"
+#include "src/heap/basic-memory-chunk.h"
 #include "src/heap/code-object-registry.h"
 #include "src/heap/code-stats.h"
 #include "src/heap/combined-heap.h"
@@ -1488,6 +1490,7 @@ Heap::DevToolsTraceEventScope::~DevToolsTraceEventScope() {
 bool Heap::CollectGarbage(AllocationSpace space,
                           GarbageCollectionReason gc_reason,
                           const v8::GCCallbackFlags gc_callback_flags) {
+#if 1
   const char* collector_reason = nullptr;
   GarbageCollector collector = SelectGarbageCollector(space, &collector_reason);
   is_current_gc_forced_ = gc_callback_flags & v8::kGCCallbackFlagForced ||
@@ -1674,6 +1677,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
   }
 
   return freed_global_handles > 0;
+#endif
 }
 
 
@@ -4470,6 +4474,75 @@ class FixStaleLeftTrimmedHandlesVisitor : public RootVisitor {
   Heap* heap_;
 };
 
+class ConservativeStackVisitor : public ::heap::base::StackVisitor {
+ public:
+  ConservativeStackVisitor(Isolate* isolate, RootVisitor* delegate)
+      : isolate_(isolate), delegate_(delegate) {}
+
+  void VisitPointer(const void* pointer) final {
+    MarkConservativelyIfPointer(pointer);
+  }
+
+ private:
+  bool CheckPointer(const void* pointer, MemoryChunk* page) {
+      auto address = reinterpret_cast<Address>(pointer);
+      if (address < page->area_start() || address >= page->area_end())
+        return false;
+
+      auto base_ptr = page->object_start_bitmap()->FindBasePtr(address);
+
+      auto obj = HeapObject::FromAddress(base_ptr);
+      auto obj_end = obj.address() + obj.Size();
+
+
+      if (address > (Address)obj_end) {
+        // We are pointing to empty memory and OSB has found the closest
+        // previous object. We bail because marking it here is wrong and could
+        // leak memory.
+        return false;
+      }
+
+      ++base_ptr;
+
+      // TODO: Check object size.
+      // At this point, base_ptr *must* refer to the valid object. We need to
+      // access the map to check the object size.
+
+      page->SetFlag(BasicMemoryChunk::Flag::PINNED);
+      delegate_->VisitRootPointer(
+          Root::kHandleScope, nullptr,
+          FullObjectSlot(reinterpret_cast<Address>(&base_ptr)));
+      return true;
+
+  }
+
+  void MarkConservativelyIfPointer(const void* pointer) {
+    // TODO: Check heap boundaries.
+    /* if (!((Address) pointer <= isolate_->heap()->old_space()->top() &&
+     * (Address) pointer >= isolate_->heap()->old_space()->limit())) { */
+    /*     return; */
+    /* } */
+
+    for (Page* page : *isolate_->heap()->old_space()) {
+       if (page->object_start_bitmap()->IsClear()) {
+           continue;
+       }
+      if (CheckPointer(pointer, page)) return;
+    }
+    for (LargePage* page : *isolate_->heap()->lo_space()) {
+       if (page->object_start_bitmap()->IsClear()) {
+           continue;
+       }
+      if (CheckPointer(pointer, page)) return;
+    }
+  }
+
+  Isolate* isolate_ = nullptr;
+  RootVisitor* delegate_ = nullptr;
+};
+
+
+
 void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
   v->VisitRootPointers(Root::kStrongRootList, nullptr,
                        roots_table().strong_roots_begin(),
@@ -4540,8 +4613,16 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options) {
 
     // Iterate over local handles in handle scopes.
     FixStaleLeftTrimmedHandlesVisitor left_trim_visitor(this);
+    // TODO: Change to conditional compilation based on whether conservative
+    // stack scanning is enabled.
+#if 0
     isolate_->handle_scope_implementer()->Iterate(&left_trim_visitor);
     isolate_->handle_scope_implementer()->Iterate(v);
+#else
+    // Iterate the native stack.
+    ConservativeStackVisitor stack_visitor(isolate_, v);
+    isolate_->isolate_data()->stack().IteratePointers(&stack_visitor);
+#endif
 
     if (FLAG_local_heaps) {
       safepoint_->Iterate(&left_trim_visitor);
