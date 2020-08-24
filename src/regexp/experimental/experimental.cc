@@ -4,12 +4,101 @@
 
 #include "src/regexp/experimental/experimental.h"
 
+#include <iomanip>
+#include <ios>
 #include <vector>
 
+#include "src/base/optional.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/regexp/regexp-ast.h"
+#include "src/regexp/regexp-parser.h"
 
 namespace v8 {
 namespace internal {
+
+namespace {
+
+bool AreSuitableFlags(JSRegExp::Flags flags) {
+  static constexpr JSRegExp::Flags allowed_flags = JSRegExp::kGlobal;
+  return (flags & ~allowed_flags) == 0;
+}
+
+class IsSuitableRegExpVisitor final : public RegExpVisitor {
+ public:
+  IsSuitableRegExpVisitor() : result_(true) {}
+
+  bool check(RegExpTree* that) && {
+    that->Accept(this, nullptr);
+    return result_;
+  }
+
+  void* VisitDisjunction(RegExpDisjunction* that, void*) override {
+    for (RegExpTree* alt : *that->alternatives()) {
+      alt->Accept(this, nullptr);
+    }
+    return nullptr;
+  }
+  void* VisitAlternative(RegExpAlternative* that, void*) override {
+    for (RegExpTree* node : *that->nodes()) {
+      node->Accept(this, nullptr);
+    }
+    return nullptr;
+  }
+  void* VisitCharacterClass(RegExpCharacterClass* that, void*) override {
+    result_ = false;
+    return nullptr;
+  }
+  void* VisitAssertion(RegExpAssertion* that, void*) override {
+    result_ = false;
+    return nullptr;
+  }
+  void* VisitAtom(RegExpAtom* that, void*) override {
+    result_ = result_ && AreSuitableFlags(that->flags());
+    return nullptr;
+  }
+  void* VisitText(RegExpText* that, void*) override {
+    for (TextElement& el : *that->elements()) {
+      el.tree()->Accept(this, nullptr);
+    }
+    return nullptr;
+  }
+  void* VisitQuantifier(RegExpQuantifier* that, void*) override {
+    result_ = result_ && that->min() == 0 &&
+              that->max() == RegExpTree::kInfinity && that->is_greedy();
+    that->body()->Accept(this, nullptr);
+    return nullptr;
+  }
+  void* VisitCapture(RegExpCapture* that, void*) override {
+    result_ = false;
+    return nullptr;
+  }
+  void* VisitGroup(RegExpGroup* that, void*) override {
+    that->body()->Accept(this, nullptr);
+    return nullptr;
+  }
+  void* VisitLookaround(RegExpLookaround* that, void*) override {
+    result_ = false;
+    return nullptr;
+  }
+  void* VisitBackReference(RegExpBackReference* that, void*) override {
+    result_ = false;
+    return nullptr;
+  }
+  void* VisitEmpty(RegExpEmpty* that, void*) override {
+    // OK.
+    return nullptr;
+  }
+
+ private:
+  bool result_;
+};
+
+}  // namespace
+
+bool ExperimentalRegExp::IsSuitableRegExp(RegExpTree* tree,
+                                          JSRegExp::Flags flags) {
+  return AreSuitableFlags(flags) && IsSuitableRegExpVisitor().check(tree);
+}
 
 void ExperimentalRegExp::Initialize(Isolate* isolate, Handle<JSRegExp> re,
                                     Handle<String> source,
@@ -24,103 +113,525 @@ void ExperimentalRegExp::Initialize(Isolate* isolate, Handle<JSRegExp> re,
 }
 
 bool ExperimentalRegExp::IsCompiled(Handle<JSRegExp> re) {
-  return re->DataAt(JSRegExp::kExperimentalPatternIndex).IsString();
+  return re->DataAt(JSRegExp::kIrregexpLatin1BytecodeIndex) !=
+         Smi::FromInt(JSRegExp::kUninitializedValue);
 }
+
+namespace {
+
+// Bytecode format.
+struct Instruction {
+  enum Opcode {
+    CONSUME_CHAR,
+    FORK,
+    JMP,
+    MATCH,
+    NOP,
+  };
+
+  static Instruction ConsumeChar(uc16 c) {
+    Instruction result;
+    result.opcode = CONSUME_CHAR;
+    result.payload.consume_char = c;
+    return result;
+  }
+  static Instruction Fork(int32_t alt_index) {
+    Instruction result;
+    result.opcode = FORK;
+    result.payload.pc = alt_index;
+    return result;
+  }
+  static Instruction Jmp(int32_t alt_index) {
+    Instruction result;
+    result.opcode = JMP;
+    result.payload.pc = alt_index;
+    return result;
+  }
+  static Instruction Match() {
+    Instruction result;
+    result.opcode = MATCH;
+    return result;
+  }
+  static Instruction Nop() {
+    Instruction result;
+    result.opcode = NOP;
+    return result;
+  }
+
+  Opcode opcode;
+  union {
+    // Payload of CONSUME_CHAR:
+    uc16 consume_char;
+    // Payload of FORK and JMP:
+    int32_t pc;
+  } payload;
+};
+
+std::ostream& operator<<(std::ostream& os, const Instruction& inst) {
+  switch (inst.opcode) {
+    case Instruction::CONSUME_CHAR: {
+      os << "CONSUME_CHAR ";
+      uc16 c = inst.payload.consume_char;
+      if (c < 128 && std::isprint(c)) {
+        os << static_cast<char>(c);
+      } else {
+        os << std::hex << static_cast<int>(c);
+      }
+      break;
+    }
+    case Instruction::FORK:
+      os << "FORK " << inst.payload.pc;
+      break;
+    case Instruction::JMP:
+      os << "JMP " << inst.payload.pc;
+      break;
+    case Instruction::MATCH:
+      os << "MATCH";
+      break;
+    case Instruction::NOP:
+      os << "NOP";
+      break;
+  }
+  return os;
+}
+
+int digits_up_to(int n) {
+  int result = 1;
+  for (int i = 10; n > i; i *= 10) {
+    result += 1;
+  }
+  return result;
+}
+
+std::ostream& operator<<(std::ostream& os, Vector<const Instruction> insts) {
+  int inst_num = insts.length();
+  int line_digit_num = digits_up_to(inst_num);
+
+  for (int i = 0; i != inst_num; ++i) {
+    const Instruction& inst = insts[i];
+    os << std::setfill('0') << std::setw(line_digit_num) << i << ": " << inst
+       << std::endl;
+  }
+  return os;
+}
+
+Vector<Instruction> AsBytecode(ByteArray raw_bytes) {
+  Instruction* inst_begin =
+      reinterpret_cast<Instruction*>(raw_bytes.GetDataStartAddress());
+  int inst_num = raw_bytes.length() / sizeof(Instruction);
+  DCHECK_EQ(sizeof(Instruction) * inst_num, raw_bytes.length());
+  return Vector<Instruction>(inst_begin, inst_num);
+}
+
+class Compiler : public RegExpVisitor {
+ public:
+  // TODO(mbid,v8:10765): Use some upper bound for code_ capacity computed from
+  // the `tree` size we're going to compile?
+  explicit Compiler(Zone* zone) : zone_(zone), code_(0, zone) {}
+
+  Handle<ByteArray> compile(RegExpTree* tree, Isolate* isolate) && {
+    tree->Accept(this, nullptr);
+    code_.Add(Instruction::Match(), zone_);
+
+    int byte_length = sizeof(Instruction) * code_.length();
+    Handle<ByteArray> array = isolate->factory()->NewByteArray(byte_length);
+    MemCopy(array->GetDataStartAddress(), code_.begin(), byte_length);
+
+    return array;
+  }
+
+  void* VisitDisjunction(RegExpDisjunction* that, void*) override {
+    // An alternative a0 | a1 | a2 is compiled into
+    //   FORK <a2>
+    //   FORK <a1>
+    //   <a0>
+    //   JMP $end
+    //   <a1>
+    //   JMP $end
+    //   <a2>
+    // where $end is the index of the next instruction after <a2>.
+
+    ZoneList<RegExpTree*>& alts = *that->alternatives();
+    int alt_num = alts.length();
+
+    if (alt_num == 0) {
+      return nullptr;
+    }
+
+    // Record the index of the first of the alt_num - 1 fork instructions in the
+    // beginning.
+    int32_t forks_begin = code_.length();
+    // Add FORKs to alts[alt_num - 1], alts[alt_num - 2], ..., alts[1].
+    for (int i = alt_num - 1; i != 0; i--) {
+      code_.Add(Instruction::Fork(-1), zone_);
+    }
+
+    // List of indices of the final JMP instruction after each alternative but
+    // the last.
+    ZoneList<int32_t> jmp_indices(alt_num - 1, zone_);
+
+    for (int i = 0; i != alt_num; ++i) {
+      if (i != 0) {
+        code_[forks_begin + alt_num - 1 - i].payload.pc = code_.length();
+      }
+      RegExpTree* alt = alts[i];
+      alt->Accept(this, nullptr);
+      if (i != alt_num - 1) {
+        jmp_indices.Add(code_.length(), zone_);
+        code_.Add(Instruction::Jmp(-1), zone_);
+      }
+    }
+
+    int32_t end_index = code_.length();
+    for (int32_t jmp_index : jmp_indices) {
+      code_[jmp_index].payload.pc = end_index;
+    }
+    return nullptr;
+  }
+  void* VisitAlternative(RegExpAlternative* that, void*) override {
+    for (RegExpTree* child : *that->nodes()) {
+      child->Accept(this, nullptr);
+    }
+    return nullptr;
+  }
+  void* VisitAssertion(RegExpAssertion* that, void*) override {
+    // TODO(mbid,v8:10765): Support this case.
+    UNREACHABLE();
+  }
+  void* VisitCharacterClass(RegExpCharacterClass* that, void*) override {
+    // TODO(mbid,v8:10765): Support this case.
+    UNREACHABLE();
+  }
+  void* VisitAtom(RegExpAtom* that, void*) override {
+    for (uc16 c : that->data()) {
+      code_.Add(Instruction::ConsumeChar(c), zone_);
+    }
+    return nullptr;
+  }
+  void* VisitQuantifier(RegExpQuantifier* that, void*) override {
+    // Currently only a quanitifier of the form /x*/ is supported, i.e. greedy
+    // match of any number of /x/. This is compiled into
+    //
+    //   a: FORK d
+    //   b: <x>
+    //   c: JMP a
+    //   d: ...
+    int32_t initial_fork_index = code_.length();
+    code_.Add(Instruction::Fork(-1), zone_);
+    that->body()->Accept(this, nullptr);
+    code_.Add(Instruction::Jmp(initial_fork_index), zone_);
+    int32_t end_index = code_.length();
+    code_[initial_fork_index].payload.pc = end_index;
+    return nullptr;
+  }
+  void* VisitCapture(RegExpCapture* that, void*) override {
+    // TODO(mbid,v8:10765): Support this case.
+    UNREACHABLE();
+  }
+  void* VisitGroup(RegExpGroup* that, void*) override {
+    that->body()->Accept(this, nullptr);
+    return nullptr;
+  }
+  void* VisitLookaround(RegExpLookaround* that, void*) override {
+    // TODO(mbid,v8:10765): Support this case.
+    UNREACHABLE();
+  }
+  void* VisitBackReference(RegExpBackReference* that, void*) override {
+    UNREACHABLE();
+  }
+  void* VisitEmpty(RegExpEmpty* that, void*) override { return nullptr; }
+  void* VisitText(RegExpText* that, void*) override {
+    for (TextElement& text_el : *that->elements()) {
+      text_el.tree()->Accept(this, nullptr);
+    }
+    return nullptr;
+  }
+
+ private:
+  Zone* zone_;
+  ZoneList<Instruction> code_;
+};
+
+}  // namespace
 
 void ExperimentalRegExp::Compile(Isolate* isolate, Handle<JSRegExp> re) {
   DCHECK_EQ(re->TypeTag(), JSRegExp::EXPERIMENTAL);
-  // TODO(mbid,v8:10765): Actually compile here.
-  Handle<FixedArray> data =
-      Handle<FixedArray>(FixedArray::cast(re->data()), isolate);
+
+  Zone zone(isolate->allocator(), ZONE_NAME);
+
+  // Parse and compile the regexp source.
+  RegExpCompileData parse_result;
+  JSRegExp::Flags flags = re->GetFlags();
+  Handle<String> source(re->Pattern(), isolate);
+  FlatStringReader reader(isolate, source);
+  // TODO(mbid,v8:10765): What's the purpose of the next DCHECK? I found this in
+  // `Regexp::Compile`.
+  DCHECK(!isolate->has_pending_exception());
+  bool parse_success =
+      RegExpParser::ParseRegExp(isolate, &zone, &reader, flags, &parse_result);
+  CHECK(parse_success);  // DCHECK? This should never fail.
+  Handle<ByteArray> bytecode =
+      Compiler(&zone).compile(parse_result.tree, isolate);
+  if (FLAG_trace_experimental_regexp_engine) {
+    std::cout << "Compiled pattern " << *source << " into bytecode program"
+              << std::endl;
+    std::cout << AsBytecode(*bytecode);
+  }
+  re->SetDataAt(JSRegExp::kIrregexpLatin1BytecodeIndex, *bytecode);
+
+  // Set CodeIndex to the trampoline.
   Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpExperimentalTrampoline);
-
-  data->set(JSRegExp::kIrregexpLatin1CodeIndex, *trampoline);
-  data->set(JSRegExp::kIrregexpUC16CodeIndex, *trampoline);
-
-  data->set(JSRegExp::kExperimentalPatternIndex,
-            data->get(JSRegExp::kSourceIndex));
+  re->SetDataAt(JSRegExp::kIrregexpLatin1CodeIndex, *trampoline);
+  re->SetDataAt(JSRegExp::kIrregexpUC16CodeIndex, *trampoline);
 }
 
-struct match_range {
+namespace {
+
+struct MatchRange {
   int32_t begin;
   int32_t end;
 };
+
+template <class Character>
+class NfaSimulation {
+ public:
+  explicit NfaSimulation(Vector<Instruction> bytecode,
+                         Vector<const Character> input, int32_t input_index)
+      : bytecode_(bytecode),
+        input_(input),
+        input_index_(input_index),
+        pc_last_input_index_(bytecode.size(), -1),
+        active_threads_(),
+        blocked_threads_(),
+        best_match_(base::nullopt) {
+    DCHECK(!bytecode_.empty());
+    DCHECK_GE(input_index_, 0);
+    DCHECK_LE(input_index_, input_.length());
+
+    active_threads_.reserve(bytecode_.size());
+    blocked_threads_.reserve(bytecode_.size());
+  }
+  int32_t FindMatches(MatchRange* matches_out, int32_t max_match_num) {
+    int32_t match_num;
+    for (match_num = 0; match_num != max_match_num; ++match_num) {
+      base::Optional<MatchRange> match = FindNextMatch();
+      if (match.has_value()) {
+        if (FLAG_trace_experimental_regexp_engine) {
+          std::cout << "Found match at [" << match->begin << ", " << match->end
+                    << ")" << std::endl;
+        }
+        matches_out[match_num] = *match;
+        SetInputIndex(match->end);
+      } else {
+        return match_num;
+      }
+    }
+    DCHECK_EQ(match_num, max_match_num);
+    return match_num;
+  }
+  base::Optional<MatchRange> FindNextMatch() {
+    DCHECK(active_threads_.empty());
+    // TODO(mbid,v8:10765): Can we get around resetting `pc_last_input_index_`
+    // here? As long as
+    //   `pc_last_input_index_[k] < input_index_`
+    // for all values `k` of `pc` that are reachable without input from `pc =
+    // 0`, and
+    //   `pc_last_input_index_[k] <= input_index_`
+    // for all `k > 0` hold I think everything should be fine. Maybe we can do
+    // something about this in `SetInputIndex`.
+    pc_last_input_index_.assign(pc_last_input_index_.size(), -1);
+    blocked_threads_.clear();
+    best_match_ = base::nullopt;
+
+    PushActiveThreadUnchecked(Thread{0, input_index_});
+    RunActiveThreads();
+    while (input_index_ != input_.length() &&
+           !(best_match_.has_value() && blocked_threads_.empty())) {
+      DCHECK(active_threads_.empty());
+      uc16 input_char = input_[input_index_];
+      // input_index_ is the index of the character *after* `input_char`.
+      ++input_index_;
+
+      // If we haven't found a match yet, we add a thread with least priority
+      // that attempts a match starting at `input_index_`.
+      if (!best_match_.has_value()) {
+        PushActiveThreadUnchecked(Thread{0, input_index_});
+      }
+
+      for (auto t_it = blocked_threads_.rbegin();
+           t_it != blocked_threads_.rend(); ++t_it) {
+        Thread t = *t_it;
+        Instruction inst = bytecode_[t.pc];
+        DCHECK_EQ(inst.opcode, Instruction::CONSUME_CHAR);
+        if (inst.payload.consume_char == input_char) {
+          ++t.pc;
+          PushActiveThreadUnchecked(t);
+        }
+      }
+      blocked_threads_.clear();
+      RunActiveThreads();
+    }
+    return best_match_;
+  }
+  void SetInputIndex(int32_t new_input_index) {
+    DCHECK_GE(input_index_, 0);
+    DCHECK_LE(input_index_, input_.length());
+
+    input_index_ = new_input_index;
+  }
+
+ private:
+  struct Thread {
+    int32_t pc;
+    int32_t match_begin;
+  };
+
+  // Check whether there has been an active thread with a given pc value since
+  // the last increment of `input_index_`.
+  bool PcActive(int32_t pc) {
+    DCHECK_LE(pc_last_input_index_[pc], input_index_);
+    return pc_last_input_index_[pc] == input_index_;
+  }
+  // Mark a pc as having been activated since the last increment of
+  // `input_index_`.
+  void SetPcActive(int32_t pc) {
+    DCHECK_LE(pc_last_input_index_[pc], input_index_);
+    pc_last_input_index_[pc] = input_index_;
+  }
+
+  // Functions to push a thread `t` onto the list of active threads, but only
+  // if `t.pc` was not already the pc of some other thread at the current
+  // subject index.
+  void PushActiveThreadUnchecked(Thread t) {
+    DCHECK(!PcActive(t.pc));
+
+    SetPcActive(t.pc);
+    active_threads_.push_back(t);
+  }
+  void PushActiveThread(Thread t) {
+    if (PcActive(t.pc)) {
+      return;
+    }
+    PushActiveThreadUnchecked(t);
+  }
+
+  // Run each active thread  `t` until it executes a CONSUME_CHAR or MATCH
+  // instruction.
+  // - If processing of `t` can't continue because of CONSUME_CHAR, move it to
+  //   `blocked_threads`.
+  // - If `t` executes MATCH, set `best_match` according to `t.match_begin` and
+  //   the current input index. Discard all remaining `active_threads` and
+  //   return.
+  // In any case, `active_threads` is empty afterwards.
+  void RunActiveThreads() {
+    while (!active_threads_.empty()) {
+      Thread t = active_threads_.back();
+      active_threads_.pop_back();
+    LOOP:
+      Instruction inst = bytecode_[t.pc];
+      switch (inst.opcode) {
+        case Instruction::CONSUME_CHAR: {
+          blocked_threads_.push_back(t);
+          break;
+        }
+        case Instruction::FORK: {
+          Thread fork = t;
+          fork.pc = inst.payload.pc;
+          ++t.pc;
+
+          // `t` has higher priority than `fork`.  If `t.pc` was not active for
+          // this input_index_, we push `fork` on the `active_thread_` stack
+          // and continue directly with `t`.  Otherwise we continue directly
+          // with `fork`.
+          if (!PcActive(t.pc)) {
+            SetPcActive(t.pc);
+            PushActiveThread(fork);
+            goto LOOP;
+          } else if (!PcActive(t.pc)) {
+            t = fork;
+            SetPcActive(t.pc);
+            goto LOOP;
+          }
+          break;
+        }
+        case Instruction::JMP:
+          t.pc = inst.payload.pc;
+          if (!PcActive(t.pc)) {
+            SetPcActive(t.pc);
+            goto LOOP;
+          }
+          break;
+        case Instruction::MATCH:
+          best_match_ = MatchRange{t.match_begin, input_index_};
+          active_threads_.clear();
+          return;
+        case Instruction::NOP:
+          ++t.pc;
+          if (!PcActive(t.pc)) {
+            SetPcActive(t.pc);
+            goto LOOP;
+          }
+          break;
+      }
+    }
+  }
+
+  Vector<Instruction> bytecode_;
+  Vector<const Character> input_;
+  int32_t input_index_;
+
+  // `pc_last_input_index_[k]` records the value of `input_index` the last
+  // time a thread `t` such that `t.pc == k ` was activated, i.e. put on
+  // `active_threads_`.
+  std::vector<int32_t> pc_last_input_index_;
+
+  // Active threads can potentially (but not necessarily) continue without
+  // input. Later threads have higher priority.
+  std::vector<Thread> active_threads_;
+
+  // The pc of a blocked thread points to an instruction that consumes a
+  // character. Earlier threads have higher priority.
+  std::vector<Thread> blocked_threads_;
+
+  // The best match found so far in the current search.
+  base::Optional<MatchRange> best_match_;
+};
+
+}  // namespace
 
 // Returns the number of matches.
 int32_t ExperimentalRegExp::ExecRaw(JSRegExp regexp, String subject,
                                     int32_t* output_registers,
                                     int32_t output_register_count,
                                     int32_t subject_index) {
-  String needle =
-      String::cast(regexp.DataAt(JSRegExp::kExperimentalPatternIndex));
+  Vector<Instruction> bytecode = AsBytecode(
+      ByteArray::cast(regexp.DataAt(JSRegExp::kIrregexpLatin1BytecodeIndex)));
 
   if (FLAG_trace_experimental_regexp_engine) {
+    String source = String::cast(regexp.DataAt(JSRegExp::kSourceIndex));
     std::cout << "Searching for " << output_register_count / 2
-              << " occurences of " << needle << " in " << subject << std::endl;
+              << " occurences of " << source << " in " << subject
+              << " using bytecode" << std::endl
+              << bytecode;
   }
 
-  DCHECK(needle.IsFlat());
   DCHECK(subject.IsFlat());
-
-  const int needle_len = needle.length();
-  const int subject_len = subject.length();
-
-  DCHECK_GT(needle_len, 0);
-
-  DCHECK_EQ(output_register_count % 2, 0);
-
-  if (subject_index + needle_len > subject_len) {
-    return 0;
-  }
-
-  match_range* matches = reinterpret_cast<match_range*>(output_registers);
-  const int32_t max_match_num = output_register_count / 2;
-
-  // `state_num` does not overflow because the max length of strings is
-  // strictly less than INT_MAX.
-  const int state_num = needle_len + 1;
-  const int start_state = 0;
-  const int accepting_state = needle_len;
-  // TODO(mbid,v8:10765): We probably don't want to allocate a new vector here
-  // in every execution.
-  std::vector<int8_t> in_state(state_num, false);
-  in_state[start_state] = true;
-
   DisallowHeapAllocation no_gc;
-  String::FlatContent needle_content = needle.GetFlatContent(no_gc);
   String::FlatContent subject_content = subject.GetFlatContent(no_gc);
 
-  DCHECK(needle_content.IsFlat());
-  DCHECK(subject_content.IsFlat());
+  DCHECK_EQ(output_register_count % 2, 0);
+  MatchRange* matches = reinterpret_cast<MatchRange*>(output_registers);
+  const int32_t max_match_num = output_register_count / 2;
 
-  int32_t match_num = 0;
-  while (subject_index != subject_len && match_num != max_match_num) {
-    uc16 subject_char = subject_content.Get(subject_index);
-
-    for (int needle_index = needle_len - 1; needle_index >= 0; --needle_index) {
-      uc16 needle_char = needle_content.Get(needle_index);
-      if (in_state[needle_index] && needle_char == subject_char) {
-        in_state[needle_index + 1] = true;
-      } else {
-        in_state[needle_index + 1] = false;
-      }
-    }
-    if (in_state[accepting_state]) {
-      match_range& match = matches[match_num];
-      match.end = subject_index + 1;
-      match.begin = match.end - needle_len;
-      if (FLAG_trace_experimental_regexp_engine) {
-        std::cout << "Found match at [" << match.begin << ", " << match.end
-                  << ")" << std::endl;
-      }
-      ++match_num;
-      in_state.assign(state_num, false);
-      in_state[start_state] = true;
-    }
-    ++subject_index;
+  if (subject_content.IsOneByte()) {
+    NfaSimulation<uint8_t> simulation(
+        bytecode, subject_content.ToOneByteVector(), subject_index);
+    return simulation.FindMatches(matches, max_match_num);
+  } else {
+    NfaSimulation<uc16> simulation(bytecode, subject_content.ToUC16Vector(),
+                                   subject_index);
+    return simulation.FindMatches(matches, max_match_num);
   }
-
-  return match_num;
 }
 
 int32_t ExperimentalRegExp::MatchForCallFromJs(
@@ -148,17 +659,16 @@ int32_t ExperimentalRegExp::MatchForCallFromJs(
 MaybeHandle<Object> ExperimentalRegExp::Exec(
     Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject,
     int subject_index, Handle<RegExpMatchInfo> last_match_info) {
-  regexp->DataAt(JSRegExp::kExperimentalPatternIndex);
   if (!IsCompiled(regexp)) {
     Compile(isolate, regexp);
   }
 
   subject = String::Flatten(isolate, subject);
 
-  match_range match;
+  MatchRange match;
 
   int32_t* output_registers = &match.begin;
-  int32_t output_register_count = sizeof(match_range) / sizeof(int32_t);
+  int32_t output_register_count = sizeof(MatchRange) / sizeof(int32_t);
 
   int capture_count = regexp->CaptureCount();
 
