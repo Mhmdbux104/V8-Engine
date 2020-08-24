@@ -16,6 +16,24 @@
       "revId": "c6eb6d6b0333a8e1e3068ff27f16fc6fea5cd313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aadc8d7_a9784a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-08-24T16:42:16Z",
+      "side": 1,
+      "message": "Thanks, the issue was fortunately only in the MockPlatform and I fixed it.",
+      "parentUuid": "1ef71296_e298574c",
+      "revId": "c6eb6d6b0333a8e1e3068ff27f16fc6fea5cd313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
