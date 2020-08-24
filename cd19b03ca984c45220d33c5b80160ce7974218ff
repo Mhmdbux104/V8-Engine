@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bd3ea9d_b66d7cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T05:55:15Z",
+      "side": 1,
+      "message": "Thanks, lgtm.",
+      "revId": "cd19b03ca984c45220d33c5b80160ce7974218ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d76b05ea_a617481c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T05:55:15Z",
+      "side": 1,
+      "message": "Since we\u0027re here please change: FATAL(msg) instead of CHECK_WITH_MSG(false, msg)",
+      "revId": "cd19b03ca984c45220d33c5b80160ce7974218ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94c9523b_7e56e403",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T05:55:15Z",
+      "side": 1,
+      "message": "Please CONSTEXPR_DCHECK((bytecode \u0026 kSpaceMask) \u003d\u003d 0)",
+      "revId": "cd19b03ca984c45220d33c5b80160ce7974218ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8e7a9b_380f3fec",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T05:55:15Z",
+      "side": 1,
+      "message": "No constexpr here and below? You can use CONSTEXPR_DCHECK if that\u0027s the problem.",
+      "revId": "cd19b03ca984c45220d33c5b80160ce7974218ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
