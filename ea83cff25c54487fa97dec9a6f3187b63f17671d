@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ea2d8a0_0067c4da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-24T09:49:14Z",
+      "side": 1,
+      "message": "Hi!\nCould you please review my code? 😊\n\nCheers, Eva",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
