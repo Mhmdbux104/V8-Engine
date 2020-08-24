@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "106d6acc_99303ae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-24T10:15:05Z",
+      "side": 1,
+      "message": "LGTM, once Jakob\u0027s comment is addressed.",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff264de7_82a7e0e1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-24T10:15:05Z",
+      "side": 1,
+      "message": "I think foreign_signature and signature could share a register.",
+      "range": {
+        "startLine": 3230,
+        "startChar": 0,
+        "endLine": 3231,
+        "endChar": 27
+      },
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "881bdea8_d78c302d",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -30,6 +70,23 @@
       "writtenOn": "2020-08-24T10:05:51Z",
       "side": 1,
       "message": "Drive-by: to ensure the offsets match between compile-time and runtime, consider something similar to \n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/isolate-data.h;l\u003d202;drc\u003d2e37bfc5b9f8bd6f1633ad1461e7eafc3c833a39\n\nand\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/isolate.cc;l\u003d2960;drc\u003d929dd3748e9e29b8c858fa2e587187b84cdcfeac",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c5fb65_5fa5de35",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-24T10:15:05Z",
+      "side": 1,
+      "message": "Do you have to rebase your CL? Isn\u0027t this change already landed?",
       "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
