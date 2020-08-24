@@ -16,6 +16,144 @@
       "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a57ae25_c7849094",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:28:31Z",
+      "side": 1,
+      "message": "make these private.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac05c95_6546e0ee",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:28:31Z",
+      "side": 1,
+      "message": "mouseMoveTime is only used locally here, we can remove it as an instance from the class.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7db6a7c8_4335c053",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:28:31Z",
+      "side": 1,
+      "message": "you can always initilize the variables with these values, then you only need the custom lines for the start or end handle click.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a812eab6_b7f2a916",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:28:31Z",
+      "side": 1,
+      "message": "define this outside, since both left and right handling need the same one.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5fb4b83_b56f4f96",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:28:31Z",
+      "side": 1,
+      "message": "directly return the bool you get from the if(condition) itself.",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f4b0670_3b5b04c2",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:28:31Z",
+      "side": 1,
+      "message": "The position is only wrong for drawing, can\u0027t you just shift the canvas by OFFSET_X in css and everything will work as expected?",
+      "range": {
+        "startLine": 496,
+        "startChar": 21,
+        "endLine": 496,
+        "endChar": 29
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
