@@ -63,6 +63,30 @@
       "revId": "6624f9ea09dd822841c7bb3b918fd4808946795e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d2d7c6_274b057d",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-24T08:25:21Z",
+      "side": 1,
+      "message": "The mutator can accumulate large sub-graphs that are rooted at registers and stack. So we cannot compute the upper bound based on the number of steps.\n\n+1 to not forcing the finalization.",
+      "parentUuid": "ae9b5fc4_e8c7f21c",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 153,
+        "endChar": 42
+      },
+      "revId": "6624f9ea09dd822841c7bb3b918fd4808946795e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
