@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daab1323_6782b9a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-24T13:38:27Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "e496ef2ca921d5bd2156c7fc8394cf6f3bd76b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6c538fe_311b23c2",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-24T13:38:27Z",
+      "side": 1,
+      "message": "The new field is missing an underscore suffix.",
+      "revId": "e496ef2ca921d5bd2156c7fc8394cf6f3bd76b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
