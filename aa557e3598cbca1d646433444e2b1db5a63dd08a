@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91dda674_cc1bd2a3",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:20:38Z",
+      "side": 1,
+      "message": "fixe the log line parser instead which is the source of the error.\nThis avoids a string \u003d\u003e int \u003d\u003e string roundtrip.",
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
