@@ -16,6 +16,137 @@
       "revId": "7d58cbb40eb8cdcefb573ce4704c7080dc136114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c755ffa2_97baabdf",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "no longer needed.",
+      "revId": "7d58cbb40eb8cdcefb573ce4704c7080dc136114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f687b5c_90ac670b",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "make this static as well.",
+      "revId": "7d58cbb40eb8cdcefb573ce4704c7080dc136114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01bcaed7_88a05846",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "else if, you cannot click on both handles at the same time ;)",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "7d58cbb40eb8cdcefb573ce4704c7080dc136114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e6c792_01d7e6b7",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "Avoid implicit bool conversions, \n\n  if (startTime \u003e 0 \u0026\u0026 endTime \u003e 0)\n\nAlso, aren\u0027t these values guaranteed to be \u003e\u003d 0 if #isSelected is true?",
+      "revId": "7d58cbb40eb8cdcefb573ce4704c7080dc136114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd3256c_b4e70de9",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "the #timeSelection.start and #timeSelection.end are always in order, since you do that check already in handleTimeSelectionMouseMove",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 67
+      },
+      "revId": "7d58cbb40eb8cdcefb573ce4704c7080dc136114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fb39a1c_54cfbec1",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "assert start \u003c\u003d end",
+      "revId": "7d58cbb40eb8cdcefb573ce4704c7080dc136114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7459739_5885f5a6",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "assert start \u003c\u003d end",
+      "revId": "7d58cbb40eb8cdcefb573ce4704c7080dc136114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

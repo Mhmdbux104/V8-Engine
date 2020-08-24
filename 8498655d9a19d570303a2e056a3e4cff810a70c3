@@ -242,6 +242,30 @@
     },
     {
       "key": {
+        "uuid": "a177fa64_fccfd875",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "This should just be for updating the selection, I think this is ok.\nIt might even look weird if you have a delay in there, no?",
+      "parentUuid": "4a40aa35_4233ae34",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 7
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a812eab6_b7f2a916",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 19
@@ -407,6 +431,30 @@
     },
     {
       "key": {
+        "uuid": "f6cc4bb0_df32fd95",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "I would say this is expected, we do update the current selection on the timeline track, thus we update the UI.\n\nAnd we\u0027ve kind of agreed to stick to the set-properties from the outside on custom elements, no?",
+      "parentUuid": "a09cd1cf_e3fd3b2a",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f4b0670_3b5b04c2",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 19
@@ -442,6 +490,30 @@
       "side": 1,
       "message": "Actually I found out that it is not offset related because I position the chunks based on time. I need to find another way to handle x position. Do you have any recommendations?",
       "parentUuid": "7f4b0670_3b5b04c2",
+      "range": {
+        "startLine": 496,
+        "startChar": 21,
+        "endLine": 496,
+        "endChar": 29
+      },
+      "revId": "8498655d9a19d570303a2e056a3e4cff810a70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed8bffb8_62c84d4b",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 19
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T19:53:51Z",
+      "side": 1,
+      "message": "Chunks have a fixed, known width, so that\u0027s fine.\n\n\nThe chunks are actual div\u0027s and the canvas is laid on top.\nBut your view is offset by 57px, which means you can simply shift the canvas by 57px (since it\u0027s an overlay) and everything should be fine.",
+      "parentUuid": "3a50206b_adab2d33",
       "range": {
         "startLine": 496,
         "startChar": 21,
