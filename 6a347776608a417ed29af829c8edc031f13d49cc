@@ -16,6 +16,23 @@
       "revId": "6a347776608a417ed29af829c8edc031f13d49cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79549b47_0beaad3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-08-24T08:48:41Z",
+      "side": 1,
+      "message": "This should probably be just a timeline event.",
+      "revId": "6a347776608a417ed29af829c8edc031f13d49cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
