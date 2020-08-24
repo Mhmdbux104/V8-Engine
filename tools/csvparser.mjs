@@ -89,7 +89,7 @@ class CsvParser {
     var fields = [];
     if (endPos == 0) return fields;
     let nextPos = 0;
-    while(nextPos !== -1) {
+    while (nextPos !== -1) {
       nextPos = line.indexOf(',', pos);
       let field;
       if (nextPos === -1) {
@@ -103,3 +103,5 @@ class CsvParser {
     return fields
   }
 }
+
+export { CsvParser };
