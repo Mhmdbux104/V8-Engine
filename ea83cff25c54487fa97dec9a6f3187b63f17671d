@@ -16,6 +16,23 @@
       "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "881bdea8_d78c302d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-24T10:05:51Z",
+      "side": 1,
+      "message": "Drive-by: to ensure the offsets match between compile-time and runtime, consider something similar to \n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/isolate-data.h;l\u003d202;drc\u003d2e37bfc5b9f8bd6f1633ad1461e7eafc3c833a39\n\nand\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/isolate.cc;l\u003d2960;drc\u003d929dd3748e9e29b8c858fa2e587187b84cdcfeac",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
