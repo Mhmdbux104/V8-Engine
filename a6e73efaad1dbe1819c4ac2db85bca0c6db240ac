@@ -16,6 +16,29 @@
       "revId": "a6e73efaad1dbe1819c4ac2db85bca0c6db240ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f736065_d5e7a3d1",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T06:44:25Z",
+      "side": 1,
+      "message": "I wanted to address a TODO comment in my drag handlers CL about deleting those but I need to access width of timeline tracks while moving the timeline indicator. \n\nDo you have any idea how to remove dependency of accessing timeline-tracks width?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "a6e73efaad1dbe1819c4ac2db85bca0c6db240ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
