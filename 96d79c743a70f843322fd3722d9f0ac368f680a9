@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b5c7ecc_6961425b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-24T04:39:24Z",
+      "side": 1,
+      "message": "I did the cleanup of converting all the files used by indicium to modules. \n\nQuestions: \n* There was a file called SourceMap.js which was not used by the app so I did not convert that one to modules and delete import from index.html of the Indicium App. If you know what it is being used for I can convert that one to module as well. \n* I couldn\u0027t understand how to handle nested objects. Feel free to comment on the tool. \nexe: \n`ConsArray.Cell \u003d function (data, next) {\n  this.data \u003d data;\n  this.next \u003d next;\n};`\n\nThanks 😊",
+      "revId": "96d79c743a70f843322fd3722d9f0ac368f680a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
