@@ -2779,6 +2779,7 @@ void BundleBuilder::BuildBundles() {
       TRACE("Processing phi for v%d with %d:%d\n", phi->virtual_register(),
             out_range->TopLevel()->vreg(), out_range->relative_id());
       bool phi_interferes_with_backedge_input = false;
+      bool any_backedge_input_merged = false;
       for (auto input : phi->operands()) {
         LiveRange* input_range = data()->GetOrCreateLiveRangeFor(input);
         TRACE("Input value v%d with range %d:%d\n", input,
@@ -2786,32 +2787,60 @@ void BundleBuilder::BuildBundles() {
         LiveRangeBundle* input_bundle = input_range->get_bundle();
         if (input_bundle != nullptr) {
           TRACE("Merge\n");
-          if (out->TryMerge(input_bundle, data()->is_trace_alloc())) {
+          bool merged = out->TryMerge(input_bundle, data()->is_trace_alloc());
+          if (merged) {
             TRACE("Merged %d and %d to %d\n", phi->virtual_register(), input,
                   out->id());
-          } else if (input_range->Start() > out_range->Start()) {
-            // We are only interested in values defined after the phi, because
-            // those are values that will go over a back-edge.
-            phi_interferes_with_backedge_input = true;
+          }
+          if (input_range->Start() >= out_range->Start()) {
+            // We are only interested in values defined at or after the phi,
+            // because those are values that will go over a back-edge.
+            if (merged) {
+              any_backedge_input_merged = true;
+            } else {
+              phi_interferes_with_backedge_input = true;
+            }
           }
         } else {
           TRACE("Add\n");
-          if (out->TryAddRange(input_range)) {
+          bool added = out->TryAddRange(input_range);
+          if (added) {
             TRACE("Added %d and %d to %d\n", phi->virtual_register(), input,
                   out->id());
-          } else if (input_range->Start() > out_range->Start()) {
-            // We are only interested in values defined after the phi, because
-            // those are values that will go over a back-edge.
-            phi_interferes_with_backedge_input = true;
+          }
+          if (input_range->Start() >= out_range->Start()) {
+            // We are only interested in values defined at or after the phi,
+            // because those are values that will go over a back-edge.
+            if (added) {
+              any_backedge_input_merged = true;
+            } else {
+              phi_interferes_with_backedge_input = true;
+            }
           }
         }
       }
-      // Spilling the phi at the loop header is not beneficial if there is
-      // a back-edge with an input for the phi that interferes with the phi's
-      // value, because in case that input gets spilled it might introduce
-      // a stack-to-stack move at the back-edge.
-      if (phi_interferes_with_backedge_input)
+      // Determine whether it is likely beneficial to mark this phi value as
+      // spilled from its definition, meaning predecessor blocks would be
+      // responsible for getting it onto the stack. This logic is
+      // architecture-specific.
+      //
+      // ia32:   V8 does not reserve any scratch register for resolving
+      //         stack-to-stack moves, so stack-to-stack moves require a push &
+      //         pop, which is very slow. Spilling the phi at the loop header is
+      //         not beneficial if there is a back-edge with an input for the
+      //         phi that interferes with the phi's value, because in case that
+      //         input gets spilled it might introduce a stack-to-stack move at
+      //         the back-edge.
+      // others: A scratch register is available for stack-to-stack moves, so
+      //         stack-to-stack moves are not much more expensive than a load at
+      //         the end of the loop followed by a store at the beginning of the
+      //         loop. Thus, it's worth attempting to avoid the store at the
+      //         loop top if at least one back-edge input can be bundled with
+      //         the phi value.
+      if (kHasScratchRegister ? !any_backedge_input_merged
+                              : phi_interferes_with_backedge_input) {
         out_range->TopLevel()->set_spilling_at_loop_header_not_beneficial();
+      }
     }
     TRACE("Done block B%d\n", block_id);
   }
