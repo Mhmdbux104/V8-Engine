@@ -4,7 +4,9 @@
 
 import { typeToColor } from './helper.mjs';
 import { Timeline } from './timeline.mjs';
-
+import { LogReader } from '../logreader.mjs';
+import { Profile } from '../profile.mjs';
+import { BaseArgumentsProcessor } from '../arguments.mjs';
 // ===========================================================================
 import { Event } from './event.mjs';
 const kChunkHeight = 250;
@@ -43,8 +45,8 @@ class MapProcessor extends LogReader {
       __proto__: null,
       'code-creation': {
         parsers: [
-          parseString, parseInt, parseInt, parseInt, parseInt, parseString,
-          parseVarArgs
+          this.parseString, parseInt, parseInt, parseInt, parseInt, this.parseString,
+          this.parseVarArgs
         ],
         processor: this.processCodeCreation
       },
@@ -62,16 +64,16 @@ class MapProcessor extends LogReader {
         processor: this.processFunctionMove
       },
       'map-create':
-        { parsers: [parseInt, parseString], processor: this.processMapCreate },
+        { parsers: [parseInt, this.parseString], processor: this.processMapCreate },
       'map': {
         parsers: [
-          parseString, parseInt, parseString, parseString, parseInt, parseInt,
-          parseString, parseString, parseString
+          this.parseString, parseInt, this.parseString, this.parseString, parseInt, parseInt,
+          this.parseString, this.parseString, this.parseString
         ],
         processor: this.processMap
       },
       'map-details': {
-        parsers: [parseInt, parseString, parseString],
+        parsers: [parseInt, this.parseString, this.parseString],
         processor: this.processMapDetails
       }
     };

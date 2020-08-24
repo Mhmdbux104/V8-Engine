@@ -24,8 +24,8 @@ class BaseArgumentsProcessor {
 
   printUsageAndExit() {
     print('Cmdline args: [options] [log-file-name]\n' +
-          'Default log file name is "' +
-          this.result_.logFileName + '".\n');
+      'Default log file name is "' +
+      this.result_.logFileName + '".\n');
     print('Options:');
     for (var arg in this.argsDispatch_) {
       var synonyms = [arg];
@@ -76,3 +76,5 @@ function parseBool(str) {
   if (str == "true" || str == "1") return true;
   return false;
 }
+
+export { BaseArgumentsProcessor };
