@@ -16,6 +16,29 @@
       "revId": "7ef58cbc671e1152f9eb90010279168cd3cdabce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a3e10e4_0090bf44",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-25T10:08:37Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 110,
+        "startChar": 10,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "7ef58cbc671e1152f9eb90010279168cd3cdabce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
