@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "c9027971_1b32e6b8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3290,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-25T14:51:40Z",
+      "side": 1,
+      "message": "Sorry, we are right! LGTM!",
+      "parentUuid": "53ca0e7b_1469bf70",
+      "revId": "396e2335c153c89074c668c469efefc37d4a2140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4661375_f178ff10",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
