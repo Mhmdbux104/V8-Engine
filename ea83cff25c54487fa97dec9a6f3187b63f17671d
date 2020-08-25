@@ -135,6 +135,24 @@
     },
     {
       "key": {
+        "uuid": "f732f931_850af5bd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T11:11:13Z",
+      "side": 1,
+      "message": "You could also add\n\n // Necessary because internal fields are accessed from generated builtins code.\n STATIC_ASSERT(std::is_standard_layout\u003cSignature\u003e::value);\n\nnext to the member definitions. With that I think it\u0027s okay to remove the CHECKs you added.",
+      "parentUuid": "f15a9d0f_5a01f1ca",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63c5fb65_5fa5de35",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
