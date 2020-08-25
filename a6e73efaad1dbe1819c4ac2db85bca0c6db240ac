@@ -63,6 +63,30 @@
       "revId": "a6e73efaad1dbe1819c4ac2db85bca0c6db240ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d32fc74_c9056ed7",
+        "filename": "tools/system-analyzer/timeline-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-25T11:03:56Z",
+      "side": 1,
+      "message": "I realised consecutive file uploads result in timeline-track timestamps not aligned. I think we have a bug about aligning timeline-trakcs. I looked a bit into the issue but couldn\u0027t figure out how to solve it? \n\nI checked out both timeline trakcs and realised we set timelines to timeline-trakcs when we haven\u0027t finished processing all timelines(ic \u0026 map) instead we first set map timeline to the map-track and then set the ic-timeline to ic-track. If ic timeline has a bigger endTime the tracks do not align properly",
+      "parentUuid": "bb2490bf_7972214b",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "a6e73efaad1dbe1819c4ac2db85bca0c6db240ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
