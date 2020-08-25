@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61ea6097_05f677ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-25T17:18:07Z",
+      "side": 1,
+      "message": "PTAL. I saw a decommit storm while profiling something else, this CL mitigates that a bit (50-80% reduction measured locally).\nIt\u0027s purely a performance optimization.",
+      "revId": "72d1f9ae5286df4a73b8def56696eb6e9b4539d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
