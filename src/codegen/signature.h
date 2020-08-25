@@ -26,6 +26,16 @@ class Signature : public ZoneObject {
   size_t return_count() const { return return_count_; }
   size_t parameter_count() const { return parameter_count_; }
 
+  static constexpr size_t get_return_count_offset() {
+    return offsetof(Signature, return_count_);
+  }
+  static constexpr size_t get_parameter_count_offset() {
+    return offsetof(Signature, parameter_count_);
+  }
+  static constexpr size_t get_reps_offset() {
+    return get_parameter_count_offset() + sizeof(size_t);
+  }
+
   T GetParam(size_t index) const {
     DCHECK_LT(index, parameter_count_);
     return reps_[return_count_ + index];
@@ -91,6 +101,10 @@ class Signature : public ZoneObject {
       DCHECK_EQ(pcursor_, parameter_count_);
       return zone_->New<Signature<T>>(return_count_, parameter_count_, buffer_);
     }
+
+    // Necessary because internal fields are accessed from generated builtins
+    // code.
+    STATIC_ASSERT(std::is_standard_layout<Signature>::value);
 
    private:
     Zone* zone_;
