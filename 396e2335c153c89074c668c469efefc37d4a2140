@@ -155,6 +155,24 @@
       "revId": "396e2335c153c89074c668c469efefc37d4a2140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef7171cf_9bc67963",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T13:28:31Z",
+      "side": 1,
+      "message": "I mean variables, not member functions, see the example in my comment above.",
+      "parentUuid": "2b6fb03f_790ca808",
+      "revId": "396e2335c153c89074c668c469efefc37d4a2140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

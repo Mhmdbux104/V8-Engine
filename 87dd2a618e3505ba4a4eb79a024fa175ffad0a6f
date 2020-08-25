@@ -16,6 +16,29 @@
       "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09950f93_1fa0a44b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T13:28:31Z",
+      "side": 1,
+      "message": "Sorry it\u0027s still hard to understand the reason here. I\u0027d suggest \u0027Make sure we have exactly one argument in order to be able to load the argument using static offsets below.\u0027",
+      "range": {
+        "startLine": 3301,
+        "startChar": 64,
+        "endLine": 3302,
+        "endChar": 30
+      },
+      "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
