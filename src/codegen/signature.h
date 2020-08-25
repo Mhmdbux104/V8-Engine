@@ -26,6 +26,22 @@ class Signature : public ZoneObject {
   size_t return_count() const { return return_count_; }
   size_t parameter_count() const { return parameter_count_; }
 
+  static constexpr size_t get_return_count_offset() {
+    const size_t offset = offsetof(Signature, return_count_);
+    STATIC_ASSERT(offset == 0);
+    return offset;
+  }
+  static constexpr size_t get_parameter_count_offset() {
+    const size_t offset = offsetof(Signature, parameter_count_);
+    STATIC_ASSERT(offset == sizeof(size_t));
+    return offset;
+  }
+  static constexpr size_t get_reps_offset() {
+    const size_t offset = offsetof(Signature, reps_);
+    STATIC_ASSERT(offset == get_parameter_count_offset() + sizeof(size_t));
+    return offset;
+  }
+
   T GetParam(size_t index) const {
     DCHECK_LT(index, parameter_count_);
     return reps_[return_count_ + index];
