@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "462ae814_f62b4d5f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-25T11:41:00Z",
+      "side": 1,
+      "message": "I changed the implementation now. The {RefNull} function here receives the ValueType, and passes this ValueType to PushRegister. I tried to change the way VarState stores the type to ValueType::Kind, but that would cause problems with debugging I think.",
+      "parentUuid": "afa3560c_73e5c1eb",
+      "revId": "413c126ee614738471bc3fc616dc1f3a37efc7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7098e174_0dde09b5",
         "filename": "test/mjsunit/wasm/liftoff-externref.js",
         "patchSetId": 4
@@ -84,6 +102,24 @@
       "revId": "413c126ee614738471bc3fc616dc1f3a37efc7ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8439f472_90de7afd",
+        "filename": "test/mjsunit/wasm/liftoff-externref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-25T11:41:00Z",
+      "side": 1,
+      "message": "The test file would be useful for development, as I can easily run the tests with the correct parameters. However, I agree that in general, this test file is not needed. I removed it.",
+      "parentUuid": "7098e174_0dde09b5",
+      "revId": "413c126ee614738471bc3fc616dc1f3a37efc7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
