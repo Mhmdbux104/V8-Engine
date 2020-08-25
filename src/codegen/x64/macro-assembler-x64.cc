@@ -2380,7 +2380,7 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
     }
     bind(&regular_invoke);
   } else {
-    Move(rax, actual_parameter_count);
+    Move(kJavaScriptCallArgCountRegister, actual_parameter_count);
   }
 }
 
