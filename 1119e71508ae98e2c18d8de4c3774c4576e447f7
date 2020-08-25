@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4f68a3d_81c34a8d",
+        "filename": "src/handles/handles.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-08-25T08:22:33Z",
+      "side": 1,
+      "message": "Maybe V8_UNLIKELY doesn\u0027t apply here anymore. We could move LocalHeap::Current() after checking FLAG_local_heaps as well.",
+      "revId": "1119e71508ae98e2c18d8de4c3774c4576e447f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
