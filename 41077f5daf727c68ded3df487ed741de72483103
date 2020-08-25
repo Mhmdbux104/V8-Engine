@@ -1,0 +1,1095 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd66b861_accd7001",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please include the [regexp] tag, i.e. \u0027[regexp] Support some ...\u0027",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971fcd14_ea36c0e9",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please add a bit of documentation here, like 1 sentence on what the class does, and why it is solved here instead of in the parser.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "207e4c73_37c9d114",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: let\u0027s remove this and initialize `bool result_ \u003d true;` at the declaration.",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d418e4b0_3761478c",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Wdyt of a name like \u0027CanBeHandledByExperimentalEngine\u0027 or so? Also, we could simplify usage by exposing a static function that constructs a class instance (-\u003e we could make the constructor private) and runs the checker function.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081a8340_c81866e2",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Here and in the other visitor class: Why are these arguments called \u0027that\u0027? It\u0027d make sense to me in methods where we compare `this` against `*that`, but that\u0027s not the case here.. Please call it `node` or similar.",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec10a6a_a70ff6df",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: in these loops (here and below) we could abort early if result_ \u003d\u003d false.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "420ce534_ae276df5",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "For all the spots where we may set false, please leave a comment with either a TODO to implement, or a short explanation why implementation is hard or impossible.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb2dc50_730e10c0",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: please remove :)",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad5337b1_7a52f022",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "suggestion: move this into the visitor\u0027s checker method.",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9851ab5d_5e0403e8",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please add DCHECK(FLAG_enable_experimental_regexp_engine) here and at other entry points (initialization, compilation, execution).",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a0da3e_a4131694",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Also here let\u0027s check that if this slot is initialized, it contains the expected values. Pseudo-code: `DCHECK_IMPLIES(is_compiled, bytecode_instance_kind_is_bytearray \u0026\u0026 code_is_expected_trampoline)`.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef51d76_423088be",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "It looks like this isn\u0027t used anywhere?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1343c36f_51c70ed2",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "At least currently while it\u0027s this easy to make each instruction 32 bits, let\u0027s do that and STATIC_ASSERT(sizeof.. \u003d\u003d 4). In constructors for instructions that take a parameter above, we\u0027d have to check is_uint28 if the opcode fits into 4 bytes.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f96dc8d_56f76b8f",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "What is `pc`? Bytes? Instruction index?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9aa0e5_d3b46403",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "q: is the \u003c128 necessary given that we have isprint?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a2c4e58_61132161",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: Camel case naming convention, and I\u0027d suggest DecimalDigitsIn or similar. Also I\u0027m not sure the impl is correct, for example with input n\u003d10.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79317b81_273accc3",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Maybe it\u0027s just me but the reversed condition (`n \u003e i` vs. the usual `i \u003c n`) is making this difficult to understand. Let\u0027s also DCHECK_GE(n, 0);",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab60e16e_a09ce61f",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "AsInstructionSequence?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "855c7e69_400fc19b",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please split these parts into files, I\u0027d suggest bytecodes/interpreter/compiler. Let\u0027s do this in a follow-up CL to keep the diff here reviewable.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea0cf3af_52ef890c",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Camel case.",
+      "range": {
+        "startLine": 232,
+        "startChar": 20,
+        "endLine": 232,
+        "endChar": 27
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad305de_0eca690d",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "In which order are the forked threads processed? Please describe here that order matters and how we guarantee that the correct result is returned if the input could match either a1 or a2.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ff4b07_177d437e",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: for cases in which we don\u0027t care much about integer representation, I\u0027d just use int (otherwise future readers my ask themselves why int32_t is necessary here). Same for the other int32_t fields below.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebc69705_a8d62675",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "super nit: please stay consistent in loop style in these standard loops; either pre- or post- inc/decrement. Personally I\u0027d go with `(int i \u003d x; i \u003c y; i++)` but anything is fine really as long as it\u0027s consistent.",
+      "range": {
+        "startLine": 265,
+        "startChar": 38,
+        "endLine": 265,
+        "endChar": 41
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71633b1d_7bd36faf",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please comment what this will be patched to, same below for Jmps.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c0a204e_db479e87",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "The logic in this loop looks worth a brief comment.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c85ad6_2eefa4d4",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: one empty line between these methods.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239c3c5f_bb43394d",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Again, order is important here, right?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34771489_7274c5db",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: int",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad4e18c_c29a44ae",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "At this point no thrown exception should exist.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023b0c04_aa9d1989",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Why not? A CHECK + comment why it should never fail sgtm.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c31b7126_da956770",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Tracing vs. printing: IMO tracing should output one-line messages when 1. recognizing a candidate in regexp.cc, 2. when compiling (\u003d here), 3. when executing. Printing (--print-experimental-regexp-bytecode) should print the generated bytecode. Please split into two flags.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37168655_365679f4",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "StdoutStream",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526b905a_f789baaf",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t seem necessary.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38509f3e_c3bba722",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please comment. How does this relate to output registers? Is end inclusive or exclusive?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d500ae_a4d33ded",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Also document here.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c5dfeb_c8a46f48",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: explicit can be removed since there\u0027s !\u003d 1 params.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "768b7590_d48927bb",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: also here, whitespace between methods.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d90a87d8_82248358",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "int?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c4488f_7af5a338",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Suggest: `if (!match.has_value()) break;`. That reduces the nesting level and the duplicate return statement.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67cfbccd_222be440",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "StdoutStream",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b396d481_71d6c5f0",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "These could all be private right?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c70156_817f11c3",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Terminology: Can we somehow clarify that this function only processes a single (the current) string position?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3916903_16ebf1db",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please explain what\u0027s going on in this loop, also the loop conditions.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c3c1c9f_29e99c0e",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Suggestion: extract into FlushBlockedThreads().",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04bd0527_e4c1cb5d",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Comment ;) And consider renaming to InterpreterThread (and the class to Interpreter) to at least slightly disambiguate with OS threads.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7cc38f0_1e52c140",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "The \u0027PcActive\u0027 terminology is a bit hard to grasp for me.. Essentially what this is saying is \u0027has the {graph_state,string_index} tuple been processed before\u0027, right? Perhaps we can find better names for it. Maybe IsProcessed / SetProcessed?",
+      "range": {
+        "startLine": 491,
+        "startChar": 7,
+        "endLine": 491,
+        "endChar": 15
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd335c4_e4764e35",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Instead of the label/goto pattern, would it be natural to structure as\n\n  RunActiveThread() // loops over active_threads_ and calls RunActiveThread\n  RunActiveThread(t). // implements interpretation of the given thread.\n\n? It feels a bit too implicit that a \u0027goto LOOP\u0027 essentially means to continue the current thread, while naturally continuing the loop means switching to the next thread.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6a60fb_8d6d449a",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "nit: const Instruction\u0026",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17a35b96_26a9d0a1",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "I assume this should be fork.pc",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c1a2e6b_488a2ce4",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "int",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd167788_f34f2d1b",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "q: So the length of this vector is |bytecode|?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c188f9cd_5c6b1794",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Let\u0027s make all these vectors SmallVector.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44aa2caf_99086a3f",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Does this reversed logic (from active_threads_) make some other spot more natural?",
+      "range": {
+        "startLine": 593,
+        "startChar": 16,
+        "endLine": 593,
+        "endChar": 31
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67220ca4_d34dfe8b",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "What is a \"best match\"? Please mention why we need it here.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a43bf6bb_344d7065",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please add a DisallowHeapAllocation scope here, we are iterating bytecodes located on the JS heap.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbacb363_3cc550cf",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "StdoutStream",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28bc9853_72e80702",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "\u0027occurrences\u0027. As above, please don\u0027t print the bytecode as part of tracing.",
+      "range": {
+        "startLine": 613,
+        "startChar": 19,
+        "endLine": 613,
+        "endChar": 29
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59019e11_77263c5c",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please move this up to before AsBytecode.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "668b4d9d_457f4d57",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Do we support this case in this CL? Do all tests pass?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80482f81_febd671b",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Rather than translating MatchRange to registers, only to translate back to MatchRange inside ExecRaw, I\u0027d suggest changing ExecRaw to take a MatchRange*.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa66f763_77ca6d0c",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-25T09:30:04Z",
+      "side": 1,
+      "message": "Please update this comment.",
+      "range": {
+        "startLine": 179,
+        "startChar": 18,
+        "endLine": 179,
+        "endChar": 34
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
