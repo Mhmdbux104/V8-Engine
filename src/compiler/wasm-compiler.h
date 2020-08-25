@@ -10,9 +10,11 @@
 
 // Clients of this interface shouldn't depend on lots of compiler internals.
 // Do not include anything from src/compiler here!
+#include "src/builtins/builtins.h"
 #include "src/runtime/runtime.h"
 #include "src/wasm/function-body-decoder.h"
 #include "src/wasm/function-compiler.h"
+#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-opcodes.h"
 #include "src/wasm/wasm-result.h"
@@ -662,6 +664,72 @@ class WasmGraphBuilder {
 };
 
 enum WasmCallKind { kWasmFunction, kWasmImportWrapper, kWasmCapiFunction };
+
+class WasmWrapperGraphBuilder : public WasmGraphBuilder {
+ public:
+  WasmWrapperGraphBuilder(Zone* zone, MachineGraph* mcgraph,
+                          const wasm::FunctionSig* sig,
+                          compiler::SourcePositionTable* spt,
+                          StubCallMode stub_mode, wasm::WasmFeatures features)
+      : WasmGraphBuilder(nullptr, zone, mcgraph, sig, spt),
+        stub_mode_(stub_mode),
+        enabled_features_(features) {}
+
+  CallDescriptor* GetI64ToBigIntCallDescriptor();
+  CallDescriptor* GetBigIntToI64CallDescriptor();
+
+  Node* GetTargetForBuiltinCall(wasm::WasmCode::RuntimeStubId wasm_stub,
+                                Builtins::Name builtin_id);
+
+  Node* BuildLoadUndefinedValueFromInstance();
+  Node* BuildChangeInt32ToNumber(Node* value);
+  Node* BuildChangeTaggedToInt32(Node* value, Node* context);
+  Node* BuildChangeFloat32ToNumber(Node* value);
+  Node* BuildChangeFloat64ToNumber(Node* value);
+  Node* BuildChangeTaggedToFloat64(Node* value, Node* context);
+
+  int AddArgumentNodes(Vector<Node*> args, int pos, int param_count,
+                       const wasm::FunctionSig* sig);
+
+  Node* ToJS(Node* node, wasm::ValueType type);
+
+  Node* BuildAllocateObjectWrapper(Node* input);
+  Node* BuildUnpackObjectWrapper(Node* input);
+  Node* BuildChangeInt64ToBigInt(Node* input);
+  Node* BuildChangeBigIntToInt64(Node* input, Node* context);
+
+  Node* FromJS(Node* input, Node* js_context, wasm::ValueType type);
+
+  void BuildModifyThreadInWasmFlag(bool new_value);
+  Node* BuildLoadInstanceFromExportedFunctionData(Node* function_data);
+  Node* BuildMultiReturnFixedArrayFromIterable(const wasm::FunctionSig* sig,
+                                               Node* iterable, Node* context);
+  Node* BuildLoadArrayBackingStorage(Node* js_array);
+  Node* BuildCallAllocateJSArray(Node* array_length, Node* context);
+
+  void BuildJSToWasmWrapper(bool is_import);
+  void BuildInlinedJSToWasmWrapper(
+      const std::vector<bool>& need_param_conversion);
+
+  Node* BuildReceiverNode(Node* callable_node, Node* native_context,
+                          Node* undefined_node);
+  bool BuildWasmImportCallWrapper(WasmImportCallKind kind, int expected_arity);
+  void BuildCapiCallWrapper(Address address);
+  void BuildJSToJSWrapper(Isolate* isolate);
+  void BuildCWasmEntry();
+
+ private:
+  StubCallMode stub_mode_;
+  SetOncePointer<Node> undefined_value_node_;
+  SetOncePointer<const Operator> int32_to_heapnumber_operator_;
+  SetOncePointer<const Operator> tagged_non_smi_to_int32_operator_;
+  SetOncePointer<const Operator> float32_to_number_operator_;
+  SetOncePointer<const Operator> float64_to_number_operator_;
+  SetOncePointer<const Operator> tagged_to_float64_operator_;
+  wasm::WasmFeatures enabled_features_;
+  CallDescriptor* bigint_to_i64_descriptor_ = nullptr;
+  CallDescriptor* i64_to_bigint_descriptor_ = nullptr;
+};
 
 V8_EXPORT_PRIVATE CallDescriptor* GetWasmCallDescriptor(
     Zone* zone, const wasm::FunctionSig* signature,

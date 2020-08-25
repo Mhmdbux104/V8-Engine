@@ -5849,1068 +5849,1130 @@ void WasmGraphBuilder::RemoveBytecodePositionDecorator() {
   decorator_ = nullptr;
 }
 
-namespace {
+CallDescriptor* WasmWrapperGraphBuilder::GetI64ToBigIntCallDescriptor() {
+  if (i64_to_bigint_descriptor_) return i64_to_bigint_descriptor_;
 
-class WasmWrapperGraphBuilder : public WasmGraphBuilder {
- public:
-  WasmWrapperGraphBuilder(Zone* zone, MachineGraph* mcgraph,
-                          const wasm::FunctionSig* sig,
-                          compiler::SourcePositionTable* spt,
-                          StubCallMode stub_mode, wasm::WasmFeatures features)
-      : WasmGraphBuilder(nullptr, zone, mcgraph, sig, spt),
-        stub_mode_(stub_mode),
-        enabled_features_(features) {}
+  i64_to_bigint_descriptor_ =
+      GetBuiltinCallDescriptor<I64ToBigIntDescriptor>(this, stub_mode_);
 
-  CallDescriptor* GetI64ToBigIntCallDescriptor() {
-    if (i64_to_bigint_descriptor_) return i64_to_bigint_descriptor_;
+  AddInt64LoweringReplacement(
+      i64_to_bigint_descriptor_,
+      GetBuiltinCallDescriptor<I32PairToBigIntDescriptor>(this, stub_mode_));
+  return i64_to_bigint_descriptor_;
+}
 
-    i64_to_bigint_descriptor_ =
-        GetBuiltinCallDescriptor<I64ToBigIntDescriptor>(this, stub_mode_);
+CallDescriptor* WasmWrapperGraphBuilder::GetBigIntToI64CallDescriptor() {
+  if (bigint_to_i64_descriptor_) return bigint_to_i64_descriptor_;
 
-    AddInt64LoweringReplacement(
-        i64_to_bigint_descriptor_,
-        GetBuiltinCallDescriptor<I32PairToBigIntDescriptor>(this, stub_mode_));
-    return i64_to_bigint_descriptor_;
+  bigint_to_i64_descriptor_ =
+      GetBuiltinCallDescriptor<BigIntToI64Descriptor>(this, stub_mode_);
+
+  AddInt64LoweringReplacement(
+      bigint_to_i64_descriptor_,
+      GetBuiltinCallDescriptor<BigIntToI32PairDescriptor>(this, stub_mode_));
+  return bigint_to_i64_descriptor_;
+}
+
+Node* WasmWrapperGraphBuilder::GetTargetForBuiltinCall(
+    wasm::WasmCode::RuntimeStubId wasm_stub, Builtins::Name builtin_id) {
+  return (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
+             ? mcgraph()->RelocatableIntPtrConstant(wasm_stub,
+                                                    RelocInfo::WASM_STUB_CALL)
+             : GetBuiltinPointerTarget(builtin_id);
+}
+
+Node* WasmWrapperGraphBuilder::BuildLoadUndefinedValueFromInstance() {
+  if (undefined_value_node_ == nullptr) {
+    Node* isolate_root = graph()->NewNode(
+        mcgraph()->machine()->Load(MachineType::Pointer()),
+        instance_node_.get(),
+        mcgraph()->Int32Constant(WASM_INSTANCE_OBJECT_OFFSET(IsolateRoot)),
+        graph()->start(), graph()->start());
+    undefined_value_node_ = graph()->NewNode(
+        mcgraph()->machine()->Load(MachineType::Pointer()), isolate_root,
+        mcgraph()->Int32Constant(
+            IsolateData::root_slot_offset(RootIndex::kUndefinedValue)),
+        isolate_root, graph()->start());
   }
+  return undefined_value_node_.get();
+}
 
-  CallDescriptor* GetBigIntToI64CallDescriptor() {
-    if (bigint_to_i64_descriptor_) return bigint_to_i64_descriptor_;
-
-    bigint_to_i64_descriptor_ =
-        GetBuiltinCallDescriptor<BigIntToI64Descriptor>(this, stub_mode_);
-
-    AddInt64LoweringReplacement(
-        bigint_to_i64_descriptor_,
-        GetBuiltinCallDescriptor<BigIntToI32PairDescriptor>(this, stub_mode_));
-    return bigint_to_i64_descriptor_;
+Node* WasmWrapperGraphBuilder::BuildChangeInt32ToNumber(Node* value) {
+  // We expect most integers at runtime to be Smis, so it is important for
+  // wrapper performance that Smi conversion be inlined.
+  if (SmiValuesAre32Bits()) {
+    return BuildChangeInt32ToSmi(value);
   }
+  DCHECK(SmiValuesAre31Bits());
 
-  Node* GetTargetForBuiltinCall(wasm::WasmCode::RuntimeStubId wasm_stub,
-                                Builtins::Name builtin_id) {
-    return (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
-               ? mcgraph()->RelocatableIntPtrConstant(wasm_stub,
-                                                      RelocInfo::WASM_STUB_CALL)
-               : GetBuiltinPointerTarget(builtin_id);
+  auto builtin = gasm_->MakeDeferredLabel();
+  auto done = gasm_->MakeLabel(MachineRepresentation::kTagged);
+
+  // Double value to test if value can be a Smi, and if so, to convert it.
+  Node* add = gasm_->Int32AddWithOverflow(value, value);
+  Node* ovf = gasm_->Projection(1, add);
+  gasm_->GotoIf(ovf, &builtin);
+
+  // If it didn't overflow, the result is {2 * value} as pointer-sized value.
+  Node* smi_tagged = BuildChangeInt32ToIntPtr(gasm_->Projection(0, add));
+  gasm_->Goto(&done, smi_tagged);
+
+  // Otherwise, call builtin, to convert to a HeapNumber.
+  gasm_->Bind(&builtin);
+  CommonOperatorBuilder* common = mcgraph()->common();
+  Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmInt32ToHeapNumber,
+                                         Builtins::kWasmInt32ToHeapNumber);
+  if (!int32_to_heapnumber_operator_.is_set()) {
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        mcgraph()->zone(), WasmInt32ToHeapNumberDescriptor(), 0,
+        CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
+    int32_to_heapnumber_operator_.set(common->Call(call_descriptor));
   }
+  Node* call = gasm_->Call(int32_to_heapnumber_operator_.get(), target, value);
+  gasm_->Goto(&done, call);
+  gasm_->Bind(&done);
+  return done.PhiAt(0);
+}
 
-  Node* BuildLoadUndefinedValueFromInstance() {
-    if (undefined_value_node_ == nullptr) {
-      Node* isolate_root = graph()->NewNode(
-          mcgraph()->machine()->Load(MachineType::Pointer()),
-          instance_node_.get(),
-          mcgraph()->Int32Constant(WASM_INSTANCE_OBJECT_OFFSET(IsolateRoot)),
-          graph()->start(), graph()->start());
-      undefined_value_node_ = graph()->NewNode(
-          mcgraph()->machine()->Load(MachineType::Pointer()), isolate_root,
-          mcgraph()->Int32Constant(
-              IsolateData::root_slot_offset(RootIndex::kUndefinedValue)),
-          isolate_root, graph()->start());
+Node* WasmWrapperGraphBuilder::BuildChangeTaggedToInt32(Node* value,
+                                                        Node* context) {
+  // We expect most integers at runtime to be Smis, so it is important for
+  // wrapper performance that Smi conversion be inlined.
+  auto builtin = gasm_->MakeDeferredLabel();
+  auto done = gasm_->MakeLabel(MachineRepresentation::kWord32);
+
+  // Test if value is a Smi.
+  Node* is_smi =
+      gasm_->Word32Equal(gasm_->Word32And(BuildTruncateIntPtrToInt32(value),
+                                          gasm_->Int32Constant(kSmiTagMask)),
+                         gasm_->Int32Constant(0));
+  gasm_->GotoIfNot(is_smi, &builtin);
+
+  // If Smi, convert to int32.
+  Node* smi = BuildChangeSmiToInt32(value);
+  gasm_->Goto(&done, smi);
+
+  // Otherwise, call builtin which changes non-Smi to Int32.
+  gasm_->Bind(&builtin);
+  CommonOperatorBuilder* common = mcgraph()->common();
+  Node* target =
+      GetTargetForBuiltinCall(wasm::WasmCode::kWasmTaggedNonSmiToInt32,
+                              Builtins::kWasmTaggedNonSmiToInt32);
+  if (!tagged_non_smi_to_int32_operator_.is_set()) {
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        mcgraph()->zone(), WasmTaggedNonSmiToInt32Descriptor(), 0,
+        CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
+    tagged_non_smi_to_int32_operator_.set(common->Call(call_descriptor));
+  }
+  Node* call = gasm_->Call(tagged_non_smi_to_int32_operator_.get(), target,
+                           value, context);
+  SetSourcePosition(call, 1);
+  gasm_->Goto(&done, call);
+  gasm_->Bind(&done);
+  return done.PhiAt(0);
+}
+
+Node* WasmWrapperGraphBuilder::BuildChangeFloat32ToNumber(Node* value) {
+  CommonOperatorBuilder* common = mcgraph()->common();
+  Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmFloat32ToNumber,
+                                         Builtins::kWasmFloat32ToNumber);
+  if (!float32_to_number_operator_.is_set()) {
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        mcgraph()->zone(), WasmFloat32ToNumberDescriptor(), 0,
+        CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
+    float32_to_number_operator_.set(common->Call(call_descriptor));
+  }
+  return gasm_->Call(float32_to_number_operator_.get(), target, value);
+}
+
+Node* WasmWrapperGraphBuilder::BuildChangeFloat64ToNumber(Node* value) {
+  CommonOperatorBuilder* common = mcgraph()->common();
+  Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmFloat64ToNumber,
+                                         Builtins::kWasmFloat64ToNumber);
+  if (!float64_to_number_operator_.is_set()) {
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        mcgraph()->zone(), WasmFloat64ToNumberDescriptor(), 0,
+        CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
+    float64_to_number_operator_.set(common->Call(call_descriptor));
+  }
+  return gasm_->Call(float64_to_number_operator_.get(), target, value);
+}
+
+Node* WasmWrapperGraphBuilder::BuildChangeTaggedToFloat64(Node* value,
+                                                          Node* context) {
+  CommonOperatorBuilder* common = mcgraph()->common();
+  Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmTaggedToFloat64,
+                                         Builtins::kWasmTaggedToFloat64);
+  if (!tagged_to_float64_operator_.is_set()) {
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        mcgraph()->zone(), WasmTaggedToFloat64Descriptor(), 0,
+        CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
+    tagged_to_float64_operator_.set(common->Call(call_descriptor));
+  }
+  Node* call =
+      gasm_->Call(tagged_to_float64_operator_.get(), target, value, context);
+  SetSourcePosition(call, 1);
+  return call;
+}
+
+int WasmWrapperGraphBuilder::AddArgumentNodes(Vector<Node*> args, int pos,
+                                              int param_count,
+                                              const wasm::FunctionSig* sig) {
+  // Convert wasm numbers to JS values.
+  for (int i = 0; i < param_count; ++i) {
+    Node* param =
+        Param(i + 1);  // Start from index 1 to drop the instance_node.
+    args[pos++] = ToJS(param, sig->GetParam(i));
+  }
+  return pos;
+}
+
+Node* WasmWrapperGraphBuilder::ToJS(Node* node, wasm::ValueType type) {
+  switch (type.kind()) {
+    case wasm::ValueType::kI32:
+      return BuildChangeInt32ToNumber(node);
+    case wasm::ValueType::kS128:
+      UNREACHABLE();
+    case wasm::ValueType::kI64: {
+      DCHECK(enabled_features_.has_bigint());
+      return BuildChangeInt64ToBigInt(node);
     }
-    return undefined_value_node_.get();
-  }
-
-  Node* BuildChangeInt32ToNumber(Node* value) {
-    // We expect most integers at runtime to be Smis, so it is important for
-    // wrapper performance that Smi conversion be inlined.
-    if (SmiValuesAre32Bits()) {
-      return BuildChangeInt32ToSmi(value);
-    }
-    DCHECK(SmiValuesAre31Bits());
-
-    auto builtin = gasm_->MakeDeferredLabel();
-    auto done = gasm_->MakeLabel(MachineRepresentation::kTagged);
-
-    // Double value to test if value can be a Smi, and if so, to convert it.
-    Node* add = gasm_->Int32AddWithOverflow(value, value);
-    Node* ovf = gasm_->Projection(1, add);
-    gasm_->GotoIf(ovf, &builtin);
-
-    // If it didn't overflow, the result is {2 * value} as pointer-sized value.
-    Node* smi_tagged = BuildChangeInt32ToIntPtr(gasm_->Projection(0, add));
-    gasm_->Goto(&done, smi_tagged);
-
-    // Otherwise, call builtin, to convert to a HeapNumber.
-    gasm_->Bind(&builtin);
-    CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target =
-        GetTargetForBuiltinCall(wasm::WasmCode::kWasmInt32ToHeapNumber,
-                                Builtins::kWasmInt32ToHeapNumber);
-    if (!int32_to_heapnumber_operator_.is_set()) {
-      auto call_descriptor = Linkage::GetStubCallDescriptor(
-          mcgraph()->zone(), WasmInt32ToHeapNumberDescriptor(), 0,
-          CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
-      int32_to_heapnumber_operator_.set(common->Call(call_descriptor));
-    }
-    Node* call =
-        gasm_->Call(int32_to_heapnumber_operator_.get(), target, value);
-    gasm_->Goto(&done, call);
-    gasm_->Bind(&done);
-    return done.PhiAt(0);
-  }
-
-  Node* BuildChangeTaggedToInt32(Node* value, Node* context) {
-    // We expect most integers at runtime to be Smis, so it is important for
-    // wrapper performance that Smi conversion be inlined.
-    auto builtin = gasm_->MakeDeferredLabel();
-    auto done = gasm_->MakeLabel(MachineRepresentation::kWord32);
-
-    // Test if value is a Smi.
-    Node* is_smi =
-        gasm_->Word32Equal(gasm_->Word32And(BuildTruncateIntPtrToInt32(value),
-                                            gasm_->Int32Constant(kSmiTagMask)),
-                           gasm_->Int32Constant(0));
-    gasm_->GotoIfNot(is_smi, &builtin);
-
-    // If Smi, convert to int32.
-    Node* smi = BuildChangeSmiToInt32(value);
-    gasm_->Goto(&done, smi);
-
-    // Otherwise, call builtin which changes non-Smi to Int32.
-    gasm_->Bind(&builtin);
-    CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target =
-        GetTargetForBuiltinCall(wasm::WasmCode::kWasmTaggedNonSmiToInt32,
-                                Builtins::kWasmTaggedNonSmiToInt32);
-    if (!tagged_non_smi_to_int32_operator_.is_set()) {
-      auto call_descriptor = Linkage::GetStubCallDescriptor(
-          mcgraph()->zone(), WasmTaggedNonSmiToInt32Descriptor(), 0,
-          CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
-      tagged_non_smi_to_int32_operator_.set(common->Call(call_descriptor));
-    }
-    Node* call = gasm_->Call(tagged_non_smi_to_int32_operator_.get(), target,
-                             value, context);
-    SetSourcePosition(call, 1);
-    gasm_->Goto(&done, call);
-    gasm_->Bind(&done);
-    return done.PhiAt(0);
-  }
-
-  Node* BuildChangeFloat32ToNumber(Node* value) {
-    CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmFloat32ToNumber,
-                                           Builtins::kWasmFloat32ToNumber);
-    if (!float32_to_number_operator_.is_set()) {
-      auto call_descriptor = Linkage::GetStubCallDescriptor(
-          mcgraph()->zone(), WasmFloat32ToNumberDescriptor(), 0,
-          CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
-      float32_to_number_operator_.set(common->Call(call_descriptor));
-    }
-    return gasm_->Call(float32_to_number_operator_.get(), target, value);
-  }
-
-  Node* BuildChangeFloat64ToNumber(Node* value) {
-    CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmFloat64ToNumber,
-                                           Builtins::kWasmFloat64ToNumber);
-    if (!float64_to_number_operator_.is_set()) {
-      auto call_descriptor = Linkage::GetStubCallDescriptor(
-          mcgraph()->zone(), WasmFloat64ToNumberDescriptor(), 0,
-          CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
-      float64_to_number_operator_.set(common->Call(call_descriptor));
-    }
-    return gasm_->Call(float64_to_number_operator_.get(), target, value);
-  }
-
-  Node* BuildChangeTaggedToFloat64(Node* value, Node* context) {
-    CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target = GetTargetForBuiltinCall(wasm::WasmCode::kWasmTaggedToFloat64,
-                                           Builtins::kWasmTaggedToFloat64);
-    if (!tagged_to_float64_operator_.is_set()) {
-      auto call_descriptor = Linkage::GetStubCallDescriptor(
-          mcgraph()->zone(), WasmTaggedToFloat64Descriptor(), 0,
-          CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
-      tagged_to_float64_operator_.set(common->Call(call_descriptor));
-    }
-    Node* call =
-        gasm_->Call(tagged_to_float64_operator_.get(), target, value, context);
-    SetSourcePosition(call, 1);
-    return call;
-  }
-
-  int AddArgumentNodes(Vector<Node*> args, int pos, int param_count,
-                       const wasm::FunctionSig* sig) {
-    // Convert wasm numbers to JS values.
-    for (int i = 0; i < param_count; ++i) {
-      Node* param =
-          Param(i + 1);  // Start from index 1 to drop the instance_node.
-      args[pos++] = ToJS(param, sig->GetParam(i));
-    }
-    return pos;
-  }
-
-  Node* ToJS(Node* node, wasm::ValueType type) {
-    switch (type.kind()) {
-      case wasm::ValueType::kI32:
-        return BuildChangeInt32ToNumber(node);
-      case wasm::ValueType::kS128:
-        UNREACHABLE();
-      case wasm::ValueType::kI64: {
-        DCHECK(enabled_features_.has_bigint());
-        return BuildChangeInt64ToBigInt(node);
+    case wasm::ValueType::kF32:
+      return BuildChangeFloat32ToNumber(node);
+    case wasm::ValueType::kF64:
+      return BuildChangeFloat64ToNumber(node);
+    case wasm::ValueType::kRef:
+    case wasm::ValueType::kOptRef: {
+      uint32_t representation = type.heap_representation();
+      if (representation == wasm::HeapType::kExtern ||
+          representation == wasm::HeapType::kExn ||
+          representation == wasm::HeapType::kFunc) {
+        return node;
       }
-      case wasm::ValueType::kF32:
-        return BuildChangeFloat32ToNumber(node);
-      case wasm::ValueType::kF64:
-        return BuildChangeFloat64ToNumber(node);
-      case wasm::ValueType::kRef:
-      case wasm::ValueType::kOptRef: {
-        uint32_t representation = type.heap_representation();
-        if (representation == wasm::HeapType::kExtern ||
-            representation == wasm::HeapType::kExn ||
-            representation == wasm::HeapType::kFunc) {
-          return node;
+      if (representation == wasm::HeapType::kEq) {
+        return BuildAllocateObjectWrapper(node);
+      }
+      // TODO(7748): Figure out a JS interop story for arrays and structs.
+      // If this is reached, then IsJSCompatibleSignature() is too permissive.
+      UNREACHABLE();
+    }
+    case wasm::ValueType::kRtt:
+      // TODO(7748): Figure out what to do for RTTs.
+      UNIMPLEMENTED();
+    case wasm::ValueType::kI8:
+    case wasm::ValueType::kI16:
+    case wasm::ValueType::kStmt:
+    case wasm::ValueType::kBottom:
+      UNREACHABLE();
+  }
+}
+
+// TODO(7748): Temporary solution to allow round-tripping of Wasm objects
+// through JavaScript, where they show up as opaque boxes. This will disappear
+// once we have a proper WasmGC <-> JS interaction story.
+Node* WasmWrapperGraphBuilder::BuildAllocateObjectWrapper(Node* input) {
+  return CALL_BUILTIN(
+      WasmAllocateObjectWrapper, input,
+      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
+}
+
+Node* WasmWrapperGraphBuilder::BuildUnpackObjectWrapper(Node* input) {
+  Node* obj = CALL_BUILTIN(
+      WasmGetOwnProperty, input,
+      LOAD_FULL_POINTER(BuildLoadIsolateRoot(),
+                        IsolateData::root_slot_offset(
+                            RootIndex::kwasm_wrapped_object_symbol)),
+      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
+  // Invalid object wrappers (i.e. any other JS object that doesn't have the
+  // magic hidden property) will return {undefined}. Map that to {null}.
+  Node* undefined = LOAD_FULL_POINTER(
+      BuildLoadIsolateRoot(),
+      IsolateData::root_slot_offset(RootIndex::kUndefinedValue));
+  Node* is_undefined = gasm_->WordEqual(obj, undefined);
+  Diamond check(graph(), mcgraph()->common(), is_undefined, BranchHint::kFalse);
+  check.Chain(control());
+  return check.Phi(MachineRepresentation::kTagged, RefNull(), obj);
+}
+
+Node* WasmWrapperGraphBuilder::BuildChangeInt64ToBigInt(Node* input) {
+  const Operator* call =
+      mcgraph()->common()->Call(GetI64ToBigIntCallDescriptor());
+
+  Node* target;
+  if (mcgraph()->machine()->Is64()) {
+    target = GetTargetForBuiltinCall(wasm::WasmCode::kI64ToBigInt,
+                                     Builtins::kI64ToBigInt);
+  } else {
+    DCHECK(mcgraph()->machine()->Is32());
+    // On 32-bit platforms we already set the target to the
+    // I32PairToBigInt builtin here, so that we don't have to replace the
+    // target in the int64-lowering.
+    target = GetTargetForBuiltinCall(wasm::WasmCode::kI32PairToBigInt,
+                                     Builtins::kI32PairToBigInt);
+  }
+
+  return SetEffectControl(
+      graph()->NewNode(call, target, input, effect(), control()));
+}
+
+Node* WasmWrapperGraphBuilder::BuildChangeBigIntToInt64(Node* input,
+                                                        Node* context) {
+  const Operator* call =
+      mcgraph()->common()->Call(GetBigIntToI64CallDescriptor());
+
+  Node* target;
+  if (mcgraph()->machine()->Is64()) {
+    target = GetTargetForBuiltinCall(wasm::WasmCode::kBigIntToI64,
+                                     Builtins::kBigIntToI64);
+  } else {
+    DCHECK(mcgraph()->machine()->Is32());
+    // On 32-bit platforms we already set the target to the
+    // BigIntToI32Pair builtin here, so that we don't have to replace the
+    // target in the int64-lowering.
+    target = GetTargetForBuiltinCall(wasm::WasmCode::kBigIntToI32Pair,
+                                     Builtins::kBigIntToI32Pair);
+  }
+
+  return SetEffectControl(
+      graph()->NewNode(call, target, input, context, effect(), control()));
+}
+
+Node* WasmWrapperGraphBuilder::FromJS(Node* input, Node* js_context,
+                                      wasm::ValueType type) {
+  switch (type.kind()) {
+    case wasm::ValueType::kRef:
+    case wasm::ValueType::kOptRef: {
+      switch (type.heap_representation()) {
+        case wasm::HeapType::kExtern:
+        case wasm::HeapType::kExn:
+          return input;
+        case wasm::HeapType::kFunc: {
+          Node* check =
+              BuildChangeSmiToInt32(SetEffect(BuildCallToRuntimeWithContext(
+                  Runtime::kWasmIsValidFuncRefValue, js_context, &input, 1)));
+
+          Diamond type_check(graph(), mcgraph()->common(), check,
+                             BranchHint::kTrue);
+          type_check.Chain(control());
+          SetControl(type_check.if_false);
+
+          Node* old_effect = effect();
+          BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError,
+                                        js_context, nullptr, 0);
+
+          SetEffectControl(type_check.EffectPhi(old_effect, effect()),
+                           type_check.merge);
+
+          return input;
         }
-        if (representation == wasm::HeapType::kEq) {
-          return BuildAllocateObjectWrapper(node);
-        }
-        // TODO(7748): Figure out a JS interop story for arrays and structs.
-        // If this is reached, then IsJSCompatibleSignature() is too permissive.
-        UNREACHABLE();
-      }
-      case wasm::ValueType::kRtt:
-        // TODO(7748): Figure out what to do for RTTs.
-        UNIMPLEMENTED();
-      case wasm::ValueType::kI8:
-      case wasm::ValueType::kI16:
-      case wasm::ValueType::kStmt:
-      case wasm::ValueType::kBottom:
-        UNREACHABLE();
-    }
-  }
-
-  // TODO(7748): Temporary solution to allow round-tripping of Wasm objects
-  // through JavaScript, where they show up as opaque boxes. This will disappear
-  // once we have a proper WasmGC <-> JS interaction story.
-  Node* BuildAllocateObjectWrapper(Node* input) {
-    return CALL_BUILTIN(
-        WasmAllocateObjectWrapper, input,
-        LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
-  }
-
-  Node* BuildUnpackObjectWrapper(Node* input) {
-    Node* obj = CALL_BUILTIN(
-        WasmGetOwnProperty, input,
-        LOAD_FULL_POINTER(BuildLoadIsolateRoot(),
-                          IsolateData::root_slot_offset(
-                              RootIndex::kwasm_wrapped_object_symbol)),
-        LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
-    // Invalid object wrappers (i.e. any other JS object that doesn't have the
-    // magic hidden property) will return {undefined}. Map that to {null}.
-    Node* undefined = LOAD_FULL_POINTER(
-        BuildLoadIsolateRoot(),
-        IsolateData::root_slot_offset(RootIndex::kUndefinedValue));
-    Node* is_undefined = gasm_->WordEqual(obj, undefined);
-    Diamond check(graph(), mcgraph()->common(), is_undefined,
-                  BranchHint::kFalse);
-    check.Chain(control());
-    return check.Phi(MachineRepresentation::kTagged, RefNull(), obj);
-  }
-
-  Node* BuildChangeInt64ToBigInt(Node* input) {
-    const Operator* call =
-        mcgraph()->common()->Call(GetI64ToBigIntCallDescriptor());
-
-    Node* target;
-    if (mcgraph()->machine()->Is64()) {
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kI64ToBigInt,
-                                       Builtins::kI64ToBigInt);
-    } else {
-      DCHECK(mcgraph()->machine()->Is32());
-      // On 32-bit platforms we already set the target to the
-      // I32PairToBigInt builtin here, so that we don't have to replace the
-      // target in the int64-lowering.
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kI32PairToBigInt,
-                                       Builtins::kI32PairToBigInt);
-    }
-
-    return SetEffectControl(
-        graph()->NewNode(call, target, input, effect(), control()));
-  }
-
-  Node* BuildChangeBigIntToInt64(Node* input, Node* context) {
-    const Operator* call =
-        mcgraph()->common()->Call(GetBigIntToI64CallDescriptor());
-
-    Node* target;
-    if (mcgraph()->machine()->Is64()) {
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kBigIntToI64,
-                                       Builtins::kBigIntToI64);
-    } else {
-      DCHECK(mcgraph()->machine()->Is32());
-      // On 32-bit platforms we already set the target to the
-      // BigIntToI32Pair builtin here, so that we don't have to replace the
-      // target in the int64-lowering.
-      target = GetTargetForBuiltinCall(wasm::WasmCode::kBigIntToI32Pair,
-                                       Builtins::kBigIntToI32Pair);
-    }
-
-    return SetEffectControl(
-        graph()->NewNode(call, target, input, context, effect(), control()));
-  }
-
-  Node* FromJS(Node* input, Node* js_context, wasm::ValueType type) {
-    switch (type.kind()) {
-      case wasm::ValueType::kRef:
-      case wasm::ValueType::kOptRef: {
-        switch (type.heap_representation()) {
-          case wasm::HeapType::kExtern:
-          case wasm::HeapType::kExn:
-            return input;
-          case wasm::HeapType::kFunc: {
-            Node* check =
-                BuildChangeSmiToInt32(SetEffect(BuildCallToRuntimeWithContext(
-                    Runtime::kWasmIsValidFuncRefValue, js_context, &input, 1)));
-
-            Diamond type_check(graph(), mcgraph()->common(), check,
-                               BranchHint::kTrue);
-            type_check.Chain(control());
-            SetControl(type_check.if_false);
-
-            Node* old_effect = effect();
-            BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError,
-                                          js_context, nullptr, 0);
-
-            SetEffectControl(type_check.EffectPhi(old_effect, effect()),
-                             type_check.merge);
-
-            return input;
-          }
-          case wasm::HeapType::kEq:
-            return BuildUnpackObjectWrapper(input);
-          default:
-            // If this is reached, then IsJSCompatibleSignature() is too
-            // permissive.
-            UNREACHABLE();
-        }
-      }
-      case wasm::ValueType::kF32:
-        return graph()->NewNode(
-            mcgraph()->machine()->TruncateFloat64ToFloat32(),
-            BuildChangeTaggedToFloat64(input, js_context));
-
-      case wasm::ValueType::kF64:
-        return BuildChangeTaggedToFloat64(input, js_context);
-
-      case wasm::ValueType::kI32:
-        return BuildChangeTaggedToInt32(input, js_context);
-
-      case wasm::ValueType::kI64:
-        // i64 values can only come from BigInt.
-        DCHECK(enabled_features_.has_bigint());
-        return BuildChangeBigIntToInt64(input, js_context);
-
-      case wasm::ValueType::kRtt:  // TODO(7748): Implement.
-      case wasm::ValueType::kS128:
-      case wasm::ValueType::kI8:
-      case wasm::ValueType::kI16:
-      case wasm::ValueType::kBottom:
-      case wasm::ValueType::kStmt:
-        UNREACHABLE();
-        break;
-    }
-  }
-
-  void BuildModifyThreadInWasmFlag(bool new_value) {
-    if (!trap_handler::IsTrapHandlerEnabled()) return;
-    Node* isolate_root = BuildLoadIsolateRoot();
-
-    Node* thread_in_wasm_flag_address =
-        gasm_->Load(MachineType::Pointer(), isolate_root,
-                    Isolate::thread_in_wasm_flag_address_offset());
-
-    if (FLAG_debug_code) {
-      Node* flag_value = SetEffect(
-          graph()->NewNode(mcgraph()->machine()->Load(MachineType::Pointer()),
-                           thread_in_wasm_flag_address,
-                           mcgraph()->Int32Constant(0), effect(), control()));
-      Node* check =
-          graph()->NewNode(mcgraph()->machine()->Word32Equal(), flag_value,
-                           mcgraph()->Int32Constant(new_value ? 0 : 1));
-
-      Diamond flag_check(graph(), mcgraph()->common(), check,
-                         BranchHint::kTrue);
-      flag_check.Chain(control());
-      SetControl(flag_check.if_false);
-      Node* message_id = graph()->NewNode(
-          mcgraph()->common()->NumberConstant(static_cast<int32_t>(
-              new_value ? AbortReason::kUnexpectedThreadInWasmSet
-                        : AbortReason::kUnexpectedThreadInWasmUnset)));
-
-      Node* old_effect = effect();
-      BuildCallToRuntimeWithContext(Runtime::kAbort, NoContextConstant(),
-                                    &message_id, 1);
-
-      SetEffectControl(flag_check.EffectPhi(old_effect, effect()),
-                       flag_check.merge);
-    }
-
-    SetEffect(graph()->NewNode(
-        mcgraph()->machine()->Store(StoreRepresentation(
-            MachineRepresentation::kWord32, kNoWriteBarrier)),
-        thread_in_wasm_flag_address, mcgraph()->Int32Constant(0),
-        mcgraph()->Int32Constant(new_value ? 1 : 0), effect(), control()));
-  }
-
-  Node* BuildLoadInstanceFromExportedFunctionData(Node* function_data) {
-    return gasm_->Load(
-        MachineType::AnyTagged(), function_data,
-        WasmExportedFunctionData::kInstanceOffset - kHeapObjectTag);
-  }
-
-  Node* BuildMultiReturnFixedArrayFromIterable(const wasm::FunctionSig* sig,
-                                               Node* iterable, Node* context) {
-    Node* length = BuildChangeUint31ToSmi(
-        Uint32Constant(static_cast<uint32_t>(sig->return_count())));
-    return CALL_BUILTIN(IterableToFixedArrayForWasm, iterable, length, context);
-  }
-
-  // Extract the FixedArray implementing
-  // the backing storage of a JavaScript array.
-  Node* BuildLoadArrayBackingStorage(Node* js_array) {
-    return gasm_->Load(MachineType::AnyTagged(), js_array,
-                       JSObject::kElementsOffset - kHeapObjectTag);
-  }
-
-  // Generate a call to the AllocateJSArray builtin.
-  Node* BuildCallAllocateJSArray(Node* array_length, Node* context) {
-    // Since we don't check that args will fit in an array,
-    // we make sure this is true based on statically known limits.
-    STATIC_ASSERT(wasm::kV8MaxWasmFunctionMultiReturns <=
-                  JSArray::kInitialMaxFastElementArray);
-    return SetControl(CALL_BUILTIN(WasmAllocateJSArray, array_length, context));
-  }
-
-  void BuildJSToWasmWrapper(bool is_import) {
-    const int wasm_count = static_cast<int>(sig_->parameter_count());
-    const int rets_count = static_cast<int>(sig_->return_count());
-
-    // Build the start and the JS parameter nodes.
-    SetEffectControl(Start(wasm_count + 5));
-
-    // Create the js_closure and js_context parameters.
-    Node* js_closure =
-        graph()->NewNode(mcgraph()->common()->Parameter(
-                             Linkage::kJSCallClosureParamIndex, "%closure"),
-                         graph()->start());
-    Node* js_context = graph()->NewNode(
-        mcgraph()->common()->Parameter(
-            Linkage::GetJSCallContextParamIndex(wasm_count + 1), "%context"),
-        graph()->start());
-
-    // Create the instance_node node to pass as parameter. It is loaded from
-    // an actual reference to an instance or a placeholder reference,
-    // called {WasmExportedFunction} via the {WasmExportedFunctionData}
-    // structure.
-    Node* function_data = BuildLoadFunctionDataFromExportedFunction(js_closure);
-    instance_node_.set(
-        BuildLoadInstanceFromExportedFunctionData(function_data));
-
-    if (!wasm::IsJSCompatibleSignature(sig_, enabled_features_)) {
-      // Throw a TypeError. Use the js_context of the calling javascript
-      // function (passed as a parameter), such that the generated code is
-      // js_context independent.
-      BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError, js_context,
-                                    nullptr, 0);
-      TerminateThrow(effect(), control());
-      return;
-    }
-
-    const int args_count = wasm_count + 1;  // +1 for wasm_code.
-    base::SmallVector<Node*, 16> args(args_count);
-    base::SmallVector<Node*, 1> rets(rets_count);
-
-    // Convert JS parameters to wasm numbers.
-    for (int i = 0; i < wasm_count; ++i) {
-      Node* param = Param(i + 1);
-      Node* wasm_param = FromJS(param, js_context, sig_->GetParam(i));
-      args[i + 1] = wasm_param;
-    }
-
-    // Set the ThreadInWasm flag before we do the actual call.
-    BuildModifyThreadInWasmFlag(true);
-
-    if (is_import) {
-      // Call to an imported function.
-      // Load function index from {WasmExportedFunctionData}.
-      Node* function_index =
-          BuildLoadFunctionIndexFromExportedFunctionData(function_data);
-      BuildImportCall(sig_, VectorOf(args), VectorOf(rets),
-                      wasm::kNoCodePosition, function_index, kCallContinues);
-    } else {
-      // Call to a wasm function defined in this module.
-      // The call target is the jump table slot for that function.
-      Node* jump_table_start =
-          LOAD_INSTANCE_FIELD(JumpTableStart, MachineType::Pointer());
-      Node* jump_table_offset =
-          BuildLoadJumpTableOffsetFromExportedFunctionData(function_data);
-      Node* jump_table_slot = graph()->NewNode(
-          mcgraph()->machine()->IntAdd(), jump_table_start, jump_table_offset);
-      args[0] = jump_table_slot;
-
-      BuildWasmCall(sig_, VectorOf(args), VectorOf(rets), wasm::kNoCodePosition,
-                    nullptr, kNoRetpoline);
-    }
-
-    // Clear the ThreadInWasm flag.
-    BuildModifyThreadInWasmFlag(false);
-
-    Node* jsval;
-    if (sig_->return_count() == 0) {
-      jsval = BuildLoadUndefinedValueFromInstance();
-    } else if (sig_->return_count() == 1) {
-      jsval = ToJS(rets[0], sig_->GetReturn());
-    } else {
-      int32_t return_count = static_cast<int32_t>(sig_->return_count());
-      Node* size =
-          graph()->NewNode(mcgraph()->common()->NumberConstant(return_count));
-
-      jsval = BuildCallAllocateJSArray(size, js_context);
-
-      Node* fixed_array = BuildLoadArrayBackingStorage(jsval);
-
-      for (int i = 0; i < return_count; ++i) {
-        Node* value = ToJS(rets[i], sig_->GetReturn(i));
-        STORE_FIXED_ARRAY_SLOT_ANY(fixed_array, i, value);
+        case wasm::HeapType::kEq:
+          return BuildUnpackObjectWrapper(input);
+        default:
+          // If this is reached, then IsJSCompatibleSignature() is too
+          // permissive.
+          UNREACHABLE();
       }
     }
-    Return(jsval);
-    if (ContainsInt64(sig_)) LowerInt64(kCalledFromJS);
+    case wasm::ValueType::kF32:
+      return graph()->NewNode(mcgraph()->machine()->TruncateFloat64ToFloat32(),
+                              BuildChangeTaggedToFloat64(input, js_context));
+
+    case wasm::ValueType::kF64:
+      return BuildChangeTaggedToFloat64(input, js_context);
+
+    case wasm::ValueType::kI32:
+      return BuildChangeTaggedToInt32(input, js_context);
+
+    case wasm::ValueType::kI64:
+      // i64 values can only come from BigInt.
+      DCHECK(enabled_features_.has_bigint());
+      return BuildChangeBigIntToInt64(input, js_context);
+
+    case wasm::ValueType::kRtt:  // TODO(7748): Implement.
+    case wasm::ValueType::kS128:
+    case wasm::ValueType::kI8:
+    case wasm::ValueType::kI16:
+    case wasm::ValueType::kBottom:
+    case wasm::ValueType::kStmt:
+      UNREACHABLE();
+      break;
   }
+}
 
-  Node* BuildReceiverNode(Node* callable_node, Node* native_context,
-                          Node* undefined_node) {
-    // Check function strict bit.
-    Node* shared_function_info = gasm_->Load(
-        MachineType::TaggedPointer(), callable_node,
-        wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction());
-    Node* flags =
-        gasm_->Load(MachineType::Int32(), shared_function_info,
-                    wasm::ObjectAccess::FlagsOffsetInSharedFunctionInfo());
-    Node* strict_check =
-        Binop(wasm::kExprI32And, flags,
-              mcgraph()->Int32Constant(SharedFunctionInfo::IsNativeBit::kMask |
-                                       SharedFunctionInfo::IsStrictBit::kMask));
+void WasmWrapperGraphBuilder::BuildModifyThreadInWasmFlag(bool new_value) {
+  if (!trap_handler::IsTrapHandlerEnabled()) return;
+  Node* isolate_root = BuildLoadIsolateRoot();
 
-    // Load global receiver if sloppy else use undefined.
-    Diamond strict_d(graph(), mcgraph()->common(), strict_check,
-                     BranchHint::kNone);
+  Node* thread_in_wasm_flag_address =
+      gasm_->Load(MachineType::Pointer(), isolate_root,
+                  Isolate::thread_in_wasm_flag_address_offset());
+
+  if (FLAG_debug_code) {
+    Node* flag_value = SetEffect(
+        graph()->NewNode(mcgraph()->machine()->Load(MachineType::Pointer()),
+                         thread_in_wasm_flag_address,
+                         mcgraph()->Int32Constant(0), effect(), control()));
+    Node* check =
+        graph()->NewNode(mcgraph()->machine()->Word32Equal(), flag_value,
+                         mcgraph()->Int32Constant(new_value ? 0 : 1));
+
+    Diamond flag_check(graph(), mcgraph()->common(), check, BranchHint::kTrue);
+    flag_check.Chain(control());
+    SetControl(flag_check.if_false);
+    Node* message_id = graph()->NewNode(mcgraph()->common()->NumberConstant(
+        static_cast<int32_t>(new_value
+                                 ? AbortReason::kUnexpectedThreadInWasmSet
+                                 : AbortReason::kUnexpectedThreadInWasmUnset)));
+
     Node* old_effect = effect();
-    SetControl(strict_d.if_false);
-    Node* global_proxy =
-        LOAD_FIXED_ARRAY_SLOT_PTR(native_context, Context::GLOBAL_PROXY_INDEX);
-    SetEffectControl(strict_d.EffectPhi(old_effect, global_proxy),
-                     strict_d.merge);
-    return strict_d.Phi(MachineRepresentation::kTagged, undefined_node,
-                        global_proxy);
+    BuildCallToRuntimeWithContext(Runtime::kAbort, NoContextConstant(),
+                                  &message_id, 1);
+
+    SetEffectControl(flag_check.EffectPhi(old_effect, effect()),
+                     flag_check.merge);
   }
 
-  bool BuildWasmImportCallWrapper(WasmImportCallKind kind, int expected_arity) {
-    int wasm_count = static_cast<int>(sig_->parameter_count());
+  SetEffect(graph()->NewNode(
+      mcgraph()->machine()->Store(
+          StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier)),
+      thread_in_wasm_flag_address, mcgraph()->Int32Constant(0),
+      mcgraph()->Int32Constant(new_value ? 1 : 0), effect(), control()));
+}
 
-    // Build the start and the parameter nodes.
-    SetEffectControl(Start(wasm_count + 4));
+Node* WasmWrapperGraphBuilder::BuildLoadInstanceFromExportedFunctionData(
+    Node* function_data) {
+  return gasm_->Load(
+      MachineType::AnyTagged(), function_data,
+      WasmExportedFunctionData::kInstanceOffset - kHeapObjectTag);
+}
 
-    instance_node_.set(Param(wasm::kWasmInstanceParameterIndex));
+Node* WasmWrapperGraphBuilder::BuildMultiReturnFixedArrayFromIterable(
+    const wasm::FunctionSig* sig, Node* iterable, Node* context) {
+  Node* length = BuildChangeUint31ToSmi(
+      Uint32Constant(static_cast<uint32_t>(sig->return_count())));
+  return CALL_BUILTIN(IterableToFixedArrayForWasm, iterable, length, context);
+}
 
-    Node* native_context =
-        LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer());
+// Extract the FixedArray implementing
+// the backing storage of a JavaScript array.
+Node* WasmWrapperGraphBuilder::BuildLoadArrayBackingStorage(Node* js_array) {
+  return gasm_->Load(MachineType::AnyTagged(), js_array,
+                     JSObject::kElementsOffset - kHeapObjectTag);
+}
 
-    if (kind == WasmImportCallKind::kRuntimeTypeError) {
-      // =======================================================================
-      // === Runtime TypeError =================================================
-      // =======================================================================
-      BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError,
-                                    native_context, nullptr, 0);
-      TerminateThrow(effect(), control());
-      return false;
-    }
+// Generate a call to the AllocateJSArray builtin.
+Node* WasmWrapperGraphBuilder::BuildCallAllocateJSArray(Node* array_length,
+                                                        Node* context) {
+  // Since we don't check that args will fit in an array,
+  // we make sure this is true based on statically known limits.
+  STATIC_ASSERT(wasm::kV8MaxWasmFunctionMultiReturns <=
+                JSArray::kInitialMaxFastElementArray);
+  return SetControl(CALL_BUILTIN(WasmAllocateJSArray, array_length, context));
+}
 
-    // The callable is passed as the last parameter, after Wasm arguments.
-    Node* callable_node = Param(wasm_count + 1);
+void WasmWrapperGraphBuilder::BuildJSToWasmWrapper(bool is_import) {
+  const int wasm_count = static_cast<int>(sig_->parameter_count());
+  const int rets_count = static_cast<int>(sig_->return_count());
 
-    Node* undefined_node = BuildLoadUndefinedValueFromInstance();
+  // Build the start and the JS parameter nodes.
+  SetEffectControl(Start(wasm_count + 5));
 
-    Node* call = nullptr;
+  // Create the js_closure and js_context parameters.
+  Node* js_closure =
+      graph()->NewNode(mcgraph()->common()->Parameter(
+                           Linkage::kJSCallClosureParamIndex, "%closure"),
+                       graph()->start());
+  Node* js_context = graph()->NewNode(
+      mcgraph()->common()->Parameter(
+          Linkage::GetJSCallContextParamIndex(wasm_count + 1), "%context"),
+      graph()->start());
 
-    // Clear the ThreadInWasm flag.
-    BuildModifyThreadInWasmFlag(false);
+  // Create the instance_node node to pass as parameter. It is loaded from
+  // an actual reference to an instance or a placeholder reference,
+  // called {WasmExportedFunction} via the {WasmExportedFunctionData}
+  // structure.
+  Node* function_data = BuildLoadFunctionDataFromExportedFunction(js_closure);
+  instance_node_.set(BuildLoadInstanceFromExportedFunctionData(function_data));
 
-    switch (kind) {
-      // =======================================================================
-      // === JS Functions with matching arity ==================================
-      // =======================================================================
-      case WasmImportCallKind::kJSFunctionArityMatch: {
-        base::SmallVector<Node*, 16> args(wasm_count + 7);
-        int pos = 0;
-        Node* function_context =
-            gasm_->Load(MachineType::TaggedPointer(), callable_node,
-                        wasm::ObjectAccess::ContextOffsetInTaggedJSFunction());
-        args[pos++] = callable_node;  // target callable.
-
-        // Determine receiver at runtime.
-        args[pos++] =
-            BuildReceiverNode(callable_node, native_context, undefined_node);
-
-        auto call_descriptor = Linkage::GetJSCallDescriptor(
-            graph()->zone(), false, wasm_count + 1, CallDescriptor::kNoFlags);
-
-        // Convert wasm numbers to JS values.
-        pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
-
-        args[pos++] = undefined_node;                        // new target
-        args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
-        args[pos++] = function_context;
-        args[pos++] = effect();
-        args[pos++] = control();
-
-        DCHECK_EQ(pos, args.size());
-        call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
-                                args.begin());
-        break;
-      }
-      // =======================================================================
-      // === JS Functions with arguments adapter ===============================
-      // =======================================================================
-      case WasmImportCallKind::kJSFunctionArityMismatch: {
-        base::SmallVector<Node*, 16> args(wasm_count + 9);
-        int pos = 0;
-        Node* function_context =
-            gasm_->Load(MachineType::TaggedPointer(), callable_node,
-                        wasm::ObjectAccess::ContextOffsetInTaggedJSFunction());
-        args[pos++] = mcgraph()->RelocatableIntPtrConstant(
-            wasm::WasmCode::kArgumentsAdaptorTrampoline,
-            RelocInfo::WASM_STUB_CALL);
-        args[pos++] = callable_node;                         // target callable
-        args[pos++] = undefined_node;                        // new target
-        args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
-
-        // Load shared function info, and then the formal parameter count.
-        Node* shared_function_info = gasm_->Load(
-            MachineType::TaggedPointer(), callable_node,
-            wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction());
-        Node* formal_param_count = SetEffect(graph()->NewNode(
-            mcgraph()->machine()->Load(MachineType::Uint16()),
-            shared_function_info,
-            mcgraph()->Int32Constant(
-                wasm::ObjectAccess::
-                    FormalParameterCountOffsetInSharedFunctionInfo()),
-            effect(), control()));
-        args[pos++] = formal_param_count;
-
-        // Determine receiver at runtime.
-        args[pos++] =
-            BuildReceiverNode(callable_node, native_context, undefined_node);
-
-        auto call_descriptor = Linkage::GetStubCallDescriptor(
-            mcgraph()->zone(), ArgumentsAdaptorDescriptor{}, 1 + wasm_count,
-            CallDescriptor::kNoFlags, Operator::kNoProperties,
-            StubCallMode::kCallWasmRuntimeStub);
-
-        // Convert wasm numbers to JS values.
-        pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
-        args[pos++] = function_context;
-        args[pos++] = effect();
-        args[pos++] = control();
-
-        DCHECK_EQ(pos, args.size());
-        call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
-                                args.begin());
-        break;
-      }
-      // =======================================================================
-      // === JS Functions without arguments adapter ============================
-      // =======================================================================
-      case WasmImportCallKind::kJSFunctionArityMismatchSkipAdaptor: {
-        base::SmallVector<Node*, 16> args(expected_arity + 7);
-        int pos = 0;
-        Node* function_context =
-            gasm_->Load(MachineType::TaggedPointer(), callable_node,
-                        wasm::ObjectAccess::ContextOffsetInTaggedJSFunction());
-        args[pos++] = callable_node;  // target callable.
-
-        // Determine receiver at runtime.
-        args[pos++] =
-            BuildReceiverNode(callable_node, native_context, undefined_node);
-
-        auto call_descriptor = Linkage::GetJSCallDescriptor(
-            graph()->zone(), false, expected_arity + 1,
-            CallDescriptor::kNoFlags);
-
-        // Convert wasm numbers to JS values.
-        if (expected_arity <= wasm_count) {
-          pos = AddArgumentNodes(VectorOf(args), pos, expected_arity, sig_);
-        } else {
-          pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
-          for (int i = wasm_count; i < expected_arity; ++i) {
-            args[pos++] = undefined_node;
-          }
-        }
-
-        args[pos++] = undefined_node;  // new target
-        args[pos++] =
-            mcgraph()->Int32Constant(expected_arity);  // argument count
-        args[pos++] = function_context;
-        args[pos++] = effect();
-        args[pos++] = control();
-
-        DCHECK_EQ(pos, args.size());
-        call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
-                                args.begin());
-        break;
-      }
-      // =======================================================================
-      // === General case of unknown callable ==================================
-      // =======================================================================
-      case WasmImportCallKind::kUseCallBuiltin: {
-        base::SmallVector<Node*, 16> args(wasm_count + 7);
-        int pos = 0;
-        args[pos++] = GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
-        args[pos++] = callable_node;
-        args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
-        args[pos++] = undefined_node;                        // receiver
-
-        auto call_descriptor = Linkage::GetStubCallDescriptor(
-            graph()->zone(), CallTrampolineDescriptor{}, wasm_count + 1,
-            CallDescriptor::kNoFlags, Operator::kNoProperties,
-            StubCallMode::kCallBuiltinPointer);
-
-        // Convert wasm numbers to JS values.
-        pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
-
-        // The native_context is sufficient here, because all kind of callables
-        // which depend on the context provide their own context. The context
-        // here is only needed if the target is a constructor to throw a
-        // TypeError, if the target is a native function, or if the target is a
-        // callable JSObject, which can only be constructed by the runtime.
-        args[pos++] = native_context;
-        args[pos++] = effect();
-        args[pos++] = control();
-
-        DCHECK_EQ(pos, args.size());
-        call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
-                                args.begin());
-        break;
-      }
-      default:
-        UNREACHABLE();
-    }
-    DCHECK_NOT_NULL(call);
-
-    SetEffect(call);
-    SetSourcePosition(call, 0);
-
-    // Convert the return value(s) back.
-    if (sig_->return_count() <= 1) {
-      Node* val = sig_->return_count() == 0
-                      ? mcgraph()->Int32Constant(0)
-                      : FromJS(call, native_context, sig_->GetReturn());
-      BuildModifyThreadInWasmFlag(true);
-      Return(val);
-    } else {
-      Node* fixed_array =
-          BuildMultiReturnFixedArrayFromIterable(sig_, call, native_context);
-      base::SmallVector<Node*, 8> wasm_values(sig_->return_count());
-      for (unsigned i = 0; i < sig_->return_count(); ++i) {
-        wasm_values[i] = FromJS(LOAD_FIXED_ARRAY_SLOT_ANY(fixed_array, i),
-                                native_context, sig_->GetReturn(i));
-      }
-      BuildModifyThreadInWasmFlag(true);
-      Return(VectorOf(wasm_values));
-    }
-
-    if (ContainsInt64(sig_)) LowerInt64(kCalledFromWasm);
-    return true;
+  if (!wasm::IsJSCompatibleSignature(sig_, enabled_features_)) {
+    // Throw a TypeError. Use the js_context of the calling javascript
+    // function (passed as a parameter), such that the generated code is
+    // js_context independent.
+    BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError, js_context,
+                                  nullptr, 0);
+    TerminateThrow(effect(), control());
+    return;
   }
 
-  void BuildCapiCallWrapper(Address address) {
-    // Store arguments on our stack, then align the stack for calling to C.
-    int param_bytes = 0;
-    for (wasm::ValueType type : sig_->parameters()) {
-      param_bytes += type.element_size_bytes();
-    }
-    int return_bytes = 0;
-    for (wasm::ValueType type : sig_->returns()) {
-      return_bytes += type.element_size_bytes();
-    }
+  const int args_count = wasm_count + 1;  // +1 for wasm_code.
+  base::SmallVector<Node*, 16> args(args_count);
+  base::SmallVector<Node*, 1> rets(rets_count);
 
-    int stack_slot_bytes = std::max(param_bytes, return_bytes);
-    Node* values = stack_slot_bytes == 0
-                       ? mcgraph()->IntPtrConstant(0)
-                       : graph()->NewNode(mcgraph()->machine()->StackSlot(
-                             stack_slot_bytes, kDoubleAlignment));
-
-    int offset = 0;
-    int param_count = static_cast<int>(sig_->parameter_count());
-    for (int i = 0; i < param_count; ++i) {
-      wasm::ValueType type = sig_->GetParam(i);
-      // Start from the parameter with index 1 to drop the instance_node.
-      // TODO(jkummerow): When a values is a reference type, we should pass it
-      // in a GC-safe way, not just as a raw pointer.
-      SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), values,
-                                 Int32Constant(offset), Param(i + 1), effect(),
-                                 control()));
-      offset += type.element_size_bytes();
-    }
-    // The function is passed as the last parameter, after Wasm arguments.
-    Node* function_node = Param(param_count + 1);
-    Node* shared = gasm_->Load(
-        MachineType::AnyTagged(), function_node,
-        wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction());
-    Node* sfi_data =
-        gasm_->Load(MachineType::AnyTagged(), shared,
-                    SharedFunctionInfo::kFunctionDataOffset - kHeapObjectTag);
-    Node* host_data_foreign =
-        gasm_->Load(MachineType::AnyTagged(), sfi_data,
-                    WasmCapiFunctionData::kEmbedderDataOffset - kHeapObjectTag);
-
-    BuildModifyThreadInWasmFlag(false);
-    Node* isolate_root = BuildLoadIsolateRoot();
-    Node* fp_value = graph()->NewNode(mcgraph()->machine()->LoadFramePointer());
-    STORE_RAW(isolate_root, Isolate::c_entry_fp_offset(), fp_value,
-              MachineType::PointerRepresentation(), kNoWriteBarrier);
-
-    // TODO(jkummerow): Load the address from the {host_data}, and cache
-    // wrappers per signature.
-    const ExternalReference ref = ExternalReference::Create(address);
-    Node* function =
-        graph()->NewNode(mcgraph()->common()->ExternalConstant(ref));
-
-    // Parameters: Address host_data_foreign, Address arguments.
-    MachineType host_sig_types[] = {
-        MachineType::Pointer(), MachineType::Pointer(), MachineType::Pointer()};
-    MachineSignature host_sig(1, 2, host_sig_types);
-    Node* return_value =
-        BuildCCall(&host_sig, function, host_data_foreign, values);
-
-    BuildModifyThreadInWasmFlag(true);
-
-    Node* exception_branch =
-        graph()->NewNode(mcgraph()->common()->Branch(BranchHint::kTrue),
-                         graph()->NewNode(mcgraph()->machine()->WordEqual(),
-                                          return_value, IntPtrConstant(0)),
-                         control());
-    SetControl(
-        graph()->NewNode(mcgraph()->common()->IfFalse(), exception_branch));
-    WasmThrowDescriptor interface_descriptor;
-    auto call_descriptor = Linkage::GetStubCallDescriptor(
-        mcgraph()->zone(), interface_descriptor,
-        interface_descriptor.GetStackParameterCount(), CallDescriptor::kNoFlags,
-        Operator::kNoProperties, StubCallMode::kCallWasmRuntimeStub);
-    Node* call_target = mcgraph()->RelocatableIntPtrConstant(
-        wasm::WasmCode::kWasmRethrow, RelocInfo::WASM_STUB_CALL);
-    Node* throw_effect =
-        graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
-                         call_target, return_value, effect(), control());
-    TerminateThrow(throw_effect, control());
-
-    SetControl(
-        graph()->NewNode(mcgraph()->common()->IfTrue(), exception_branch));
-    DCHECK_LT(sig_->return_count(), wasm::kV8MaxWasmFunctionMultiReturns);
-    size_t return_count = sig_->return_count();
-    if (return_count == 0) {
-      Return(Int32Constant(0));
-    } else {
-      base::SmallVector<Node*, 8> returns(return_count);
-      offset = 0;
-      for (size_t i = 0; i < return_count; ++i) {
-        wasm::ValueType type = sig_->GetReturn(i);
-        Node* val = SetEffect(
-            graph()->NewNode(GetSafeLoadOperator(offset, type), values,
-                             Int32Constant(offset), effect(), control()));
-        returns[i] = val;
-        offset += type.element_size_bytes();
-      }
-      Return(VectorOf(returns));
-    }
-
-    if (ContainsInt64(sig_)) LowerInt64(kCalledFromWasm);
+  // Convert JS parameters to wasm numbers.
+  for (int i = 0; i < wasm_count; ++i) {
+    Node* param = Param(i + 1);
+    Node* wasm_param = FromJS(param, js_context, sig_->GetParam(i));
+    args[i + 1] = wasm_param;
   }
 
-  void BuildJSToJSWrapper(Isolate* isolate) {
-    int wasm_count = static_cast<int>(sig_->parameter_count());
+  // Set the ThreadInWasm flag before we do the actual call.
+  BuildModifyThreadInWasmFlag(true);
 
-    // Build the start and the parameter nodes.
-    int param_count = 1 /* closure */ + 1 /* receiver */ + wasm_count +
-                      1 /* new.target */ + 1 /* #arg */ + 1 /* context */;
-    SetEffectControl(Start(param_count));
-    Node* closure = Param(Linkage::kJSCallClosureParamIndex);
-    Node* context = Param(Linkage::GetJSCallContextParamIndex(wasm_count + 1));
+  if (is_import) {
+    // Call to an imported function.
+    // Load function index from {WasmExportedFunctionData}.
+    Node* function_index =
+        BuildLoadFunctionIndexFromExportedFunctionData(function_data);
+    BuildImportCall(sig_, VectorOf(args), VectorOf(rets), wasm::kNoCodePosition,
+                    function_index, kCallContinues);
+  } else {
+    // Call to a wasm function defined in this module.
+    // The call target is the jump table slot for that function.
+    Node* jump_table_start =
+        LOAD_INSTANCE_FIELD(JumpTableStart, MachineType::Pointer());
+    Node* jump_table_offset =
+        BuildLoadJumpTableOffsetFromExportedFunctionData(function_data);
+    Node* jump_table_slot = graph()->NewNode(
+        mcgraph()->machine()->IntAdd(), jump_table_start, jump_table_offset);
+    args[0] = jump_table_slot;
 
-    // Since JS-to-JS wrappers are specific to one Isolate, it is OK to embed
-    // values (for undefined and root) directly into the instruction stream.
-    isolate_root_node_ = mcgraph()->IntPtrConstant(isolate->isolate_root());
-    undefined_value_node_ = graph()->NewNode(mcgraph()->common()->HeapConstant(
-        isolate->factory()->undefined_value()));
+    BuildWasmCall(sig_, VectorOf(args), VectorOf(rets), wasm::kNoCodePosition,
+                  nullptr, kNoRetpoline);
+  }
 
-    // Throw a TypeError if the signature is incompatible with JavaScript.
-    if (!wasm::IsJSCompatibleSignature(sig_, enabled_features_)) {
-      BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError, context,
-                                    nullptr, 0);
-      TerminateThrow(effect(), control());
-      return;
+  // Clear the ThreadInWasm flag.
+  BuildModifyThreadInWasmFlag(false);
+
+  Node* jsval;
+  if (sig_->return_count() == 0) {
+    jsval = BuildLoadUndefinedValueFromInstance();
+  } else if (sig_->return_count() == 1) {
+    jsval = ToJS(rets[0], sig_->GetReturn());
+  } else {
+    int32_t return_count = static_cast<int32_t>(sig_->return_count());
+    Node* size =
+        graph()->NewNode(mcgraph()->common()->NumberConstant(return_count));
+
+    jsval = BuildCallAllocateJSArray(size, js_context);
+
+    Node* fixed_array = BuildLoadArrayBackingStorage(jsval);
+
+    for (int i = 0; i < return_count; ++i) {
+      Node* value = ToJS(rets[i], sig_->GetReturn(i));
+      STORE_FIXED_ARRAY_SLOT_ANY(fixed_array, i, value);
     }
+  }
+  Return(jsval);
+  if (ContainsInt64(sig_)) LowerInt64(kCalledFromJS);
+}
 
-    // Load the original callable from the closure.
-    Node* shared = LOAD_TAGGED_ANY(
-        closure,
-        wasm::ObjectAccess::ToTagged(JSFunction::kSharedFunctionInfoOffset));
-    Node* func_data = LOAD_TAGGED_ANY(
-        shared,
-        wasm::ObjectAccess::ToTagged(SharedFunctionInfo::kFunctionDataOffset));
-    Node* callable = LOAD_TAGGED_ANY(
-        func_data,
-        wasm::ObjectAccess::ToTagged(WasmJSFunctionData::kCallableOffset));
+void WasmWrapperGraphBuilder::BuildInlinedJSToWasmWrapper(
+    const std::vector<bool>& need_param_conversion) {
+  const int wasm_count = static_cast<int>(sig_->parameter_count());
+  const int rets_count = static_cast<int>(sig_->return_count());
+  DCHECK(sig_->parameter_count() == need_param_conversion.size());
 
-    // Call the underlying closure.
-    base::SmallVector<Node*, 16> args(wasm_count + 7);
-    int pos = 0;
-    args[pos++] = GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
-    args[pos++] = callable;
-    args[pos++] = mcgraph()->Int32Constant(wasm_count);   // argument count
-    args[pos++] = BuildLoadUndefinedValueFromInstance();  // receiver
+  // Build the start and the JS parameter nodes.
+  SetEffectControl(Start(wasm_count + 5));
 
-    auto call_descriptor = Linkage::GetStubCallDescriptor(
-        graph()->zone(), CallTrampolineDescriptor{}, wasm_count + 1,
-        CallDescriptor::kNoFlags, Operator::kNoProperties,
-        StubCallMode::kCallBuiltinPointer);
+  // Create the js_closure and js_context parameters.
+  Node* js_closure =
+      graph()->NewNode(mcgraph()->common()->Parameter(
+                           Linkage::kJSCallClosureParamIndex, "%closure"),
+                       graph()->start());
+  Node* js_context = graph()->NewNode(
+      mcgraph()->common()->Parameter(
+          Linkage::GetJSCallContextParamIndex(wasm_count + 1), "%context"),
+      graph()->start());
 
-    // Convert parameter JS values to wasm numbers and back to JS values.
-    for (int i = 0; i < wasm_count; ++i) {
-      Node* param = Param(i + 1);  // Start from index 1 to skip receiver.
+  // Create the instance_node node to pass as parameter. It is loaded from
+  // an actual reference to an instance or a placeholder reference,
+  // called {WasmExportedFunction} via the {WasmExportedFunctionData}
+  // structure.
+  Node* function_data = BuildLoadFunctionDataFromExportedFunction(js_closure);
+  instance_node_.set(BuildLoadInstanceFromExportedFunctionData(function_data));
+
+  if (!wasm::IsJSCompatibleSignature(sig_, enabled_features_)) {
+    // Throw a TypeError. Use the js_context of the calling javascript
+    // function (passed as a parameter), such that the generated code is
+    // js_context independent.
+    BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError, js_context,
+                                  nullptr, 0);
+    TerminateThrow(effect(), control());
+    return;
+  }
+
+  const int args_count = wasm_count + 1;  // +1 for wasm_code.
+  base::SmallVector<Node*, 16> args(args_count);
+  base::SmallVector<Node*, 1> rets(rets_count);
+
+  // Convert JS parameters to wasm numbers.
+  for (int i = 0; i < wasm_count; ++i) {
+    Node* param = Param(i + 1);
+    Node* wasm_param = need_param_conversion[i]
+                           ? FromJS(param, js_context, sig_->GetParam(i))
+                           : param;
+    args[i + 1] = wasm_param;
+  }
+
+  // Set the ThreadInWasm flag before we do the actual call.
+  BuildModifyThreadInWasmFlag(true);
+
+  // Call to a wasm function defined in this module.
+  // The call target is the jump table slot for that function.
+  Node* jump_table_start =
+      LOAD_INSTANCE_FIELD(JumpTableStart, MachineType::Pointer());
+  Node* jump_table_offset =
+      BuildLoadJumpTableOffsetFromExportedFunctionData(function_data);
+  Node* jump_table_slot = graph()->NewNode(mcgraph()->machine()->IntAdd(),
+                                           jump_table_start, jump_table_offset);
+  args[0] = jump_table_slot;
+
+  BuildWasmCall(sig_, VectorOf(args), VectorOf(rets), wasm::kNoCodePosition,
+                nullptr, kNoRetpoline);
+
+  // Clear the ThreadInWasm flag.
+  BuildModifyThreadInWasmFlag(false);
+
+  Node* jsval;
+  if (sig_->return_count() == 0) {
+    jsval = BuildLoadUndefinedValueFromInstance();
+  } else if (sig_->return_count() == 1) {
+    jsval = ToJS(rets[0], sig_->GetReturn());
+  } else {
+    int32_t return_count = static_cast<int32_t>(sig_->return_count());
+    Node* size =
+        graph()->NewNode(mcgraph()->common()->NumberConstant(return_count));
+
+    jsval = BuildCallAllocateJSArray(size, js_context);
+
+    Node* fixed_array = BuildLoadArrayBackingStorage(jsval);
+
+    for (int i = 0; i < return_count; ++i) {
+      Node* value = ToJS(rets[i], sig_->GetReturn(i));
+      STORE_FIXED_ARRAY_SLOT_ANY(fixed_array, i, value);
+    }
+  }
+  Return(jsval);
+  if (ContainsInt64(sig_)) LowerInt64(kCalledFromJS);
+}
+
+Node* WasmWrapperGraphBuilder::BuildReceiverNode(Node* callable_node,
+                                                 Node* native_context,
+                                                 Node* undefined_node) {
+  // Check function strict bit.
+  Node* shared_function_info = gasm_->Load(
+      MachineType::TaggedPointer(), callable_node,
+      wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction());
+  Node* flags =
+      gasm_->Load(MachineType::Int32(), shared_function_info,
+                  wasm::ObjectAccess::FlagsOffsetInSharedFunctionInfo());
+  Node* strict_check =
+      Binop(wasm::kExprI32And, flags,
+            mcgraph()->Int32Constant(SharedFunctionInfo::IsNativeBit::kMask |
+                                     SharedFunctionInfo::IsStrictBit::kMask));
+
+  // Load global receiver if sloppy else use undefined.
+  Diamond strict_d(graph(), mcgraph()->common(), strict_check,
+                   BranchHint::kNone);
+  Node* old_effect = effect();
+  SetControl(strict_d.if_false);
+  Node* global_proxy =
+      LOAD_FIXED_ARRAY_SLOT_PTR(native_context, Context::GLOBAL_PROXY_INDEX);
+  SetEffectControl(strict_d.EffectPhi(old_effect, global_proxy),
+                   strict_d.merge);
+  return strict_d.Phi(MachineRepresentation::kTagged, undefined_node,
+                      global_proxy);
+}
+
+bool WasmWrapperGraphBuilder::BuildWasmImportCallWrapper(
+    WasmImportCallKind kind, int expected_arity) {
+  int wasm_count = static_cast<int>(sig_->parameter_count());
+
+  // Build the start and the parameter nodes.
+  SetEffectControl(Start(wasm_count + 4));
+
+  instance_node_.set(Param(wasm::kWasmInstanceParameterIndex));
+
+  Node* native_context =
+      LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer());
+
+  if (kind == WasmImportCallKind::kRuntimeTypeError) {
+    // =======================================================================
+    // === Runtime TypeError =================================================
+    // =======================================================================
+    BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError, native_context,
+                                  nullptr, 0);
+    TerminateThrow(effect(), control());
+    return false;
+  }
+
+  // The callable is passed as the last parameter, after Wasm arguments.
+  Node* callable_node = Param(wasm_count + 1);
+
+  Node* undefined_node = BuildLoadUndefinedValueFromInstance();
+
+  Node* call = nullptr;
+
+  // Clear the ThreadInWasm flag.
+  BuildModifyThreadInWasmFlag(false);
+
+  switch (kind) {
+    // =======================================================================
+    // === JS Functions with matching arity ==================================
+    // =======================================================================
+    case WasmImportCallKind::kJSFunctionArityMatch: {
+      base::SmallVector<Node*, 16> args(wasm_count + 7);
+      int pos = 0;
+      Node* function_context =
+          gasm_->Load(MachineType::TaggedPointer(), callable_node,
+                      wasm::ObjectAccess::ContextOffsetInTaggedJSFunction());
+      args[pos++] = callable_node;  // target callable.
+
+      // Determine receiver at runtime.
       args[pos++] =
-          ToJS(FromJS(param, context, sig_->GetParam(i)), sig_->GetParam(i));
+          BuildReceiverNode(callable_node, native_context, undefined_node);
+
+      auto call_descriptor = Linkage::GetJSCallDescriptor(
+          graph()->zone(), false, wasm_count + 1, CallDescriptor::kNoFlags);
+
+      // Convert wasm numbers to JS values.
+      pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
+
+      args[pos++] = undefined_node;                        // new target
+      args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
+      args[pos++] = function_context;
+      args[pos++] = effect();
+      args[pos++] = control();
+
+      DCHECK_EQ(pos, args.size());
+      call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
+                              args.begin());
+      break;
     }
+    // =======================================================================
+    // === JS Functions with arguments adapter ===============================
+    // =======================================================================
+    case WasmImportCallKind::kJSFunctionArityMismatch: {
+      base::SmallVector<Node*, 16> args(wasm_count + 9);
+      int pos = 0;
+      Node* function_context =
+          gasm_->Load(MachineType::TaggedPointer(), callable_node,
+                      wasm::ObjectAccess::ContextOffsetInTaggedJSFunction());
+      args[pos++] = mcgraph()->RelocatableIntPtrConstant(
+          wasm::WasmCode::kArgumentsAdaptorTrampoline,
+          RelocInfo::WASM_STUB_CALL);
+      args[pos++] = callable_node;                         // target callable
+      args[pos++] = undefined_node;                        // new target
+      args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
 
-    args[pos++] = context;
-    args[pos++] = effect();
-    args[pos++] = control();
+      // Load shared function info, and then the formal parameter count.
+      Node* shared_function_info = gasm_->Load(
+          MachineType::TaggedPointer(), callable_node,
+          wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction());
+      Node* formal_param_count = SetEffect(graph()->NewNode(
+          mcgraph()->machine()->Load(MachineType::Uint16()),
+          shared_function_info,
+          mcgraph()->Int32Constant(
+              wasm::ObjectAccess::
+                  FormalParameterCountOffsetInSharedFunctionInfo()),
+          effect(), control()));
+      args[pos++] = formal_param_count;
 
-    DCHECK_EQ(pos, args.size());
-    Node* call = SetEffect(graph()->NewNode(
-        mcgraph()->common()->Call(call_descriptor), pos, args.begin()));
+      // Determine receiver at runtime.
+      args[pos++] =
+          BuildReceiverNode(callable_node, native_context, undefined_node);
 
-    // Convert return JS values to wasm numbers and back to JS values.
-    Node* jsval;
-    if (sig_->return_count() == 0) {
-      jsval = BuildLoadUndefinedValueFromInstance();
-    } else if (sig_->return_count() == 1) {
-      jsval = ToJS(FromJS(call, context, sig_->GetReturn()), sig_->GetReturn());
-    } else {
-      Node* fixed_array =
-          BuildMultiReturnFixedArrayFromIterable(sig_, call, context);
-      int32_t return_count = static_cast<int32_t>(sig_->return_count());
-      Node* size =
-          graph()->NewNode(mcgraph()->common()->NumberConstant(return_count));
-      jsval = BuildCallAllocateJSArray(size, context);
-      Node* result_fixed_array = BuildLoadArrayBackingStorage(jsval);
-      for (unsigned i = 0; i < sig_->return_count(); ++i) {
-        const auto& type = sig_->GetReturn(i);
-        Node* elem = LOAD_FIXED_ARRAY_SLOT_ANY(fixed_array, i);
-        Node* cast = ToJS(FromJS(elem, context, type), type);
-        STORE_FIXED_ARRAY_SLOT_ANY(result_fixed_array, i, cast);
+      auto call_descriptor = Linkage::GetStubCallDescriptor(
+          mcgraph()->zone(), ArgumentsAdaptorDescriptor{}, 1 + wasm_count,
+          CallDescriptor::kNoFlags, Operator::kNoProperties,
+          StubCallMode::kCallWasmRuntimeStub);
+
+      // Convert wasm numbers to JS values.
+      pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
+      args[pos++] = function_context;
+      args[pos++] = effect();
+      args[pos++] = control();
+
+      DCHECK_EQ(pos, args.size());
+      call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
+                              args.begin());
+      break;
+    }
+    // =======================================================================
+    // === JS Functions without arguments adapter ============================
+    // =======================================================================
+    case WasmImportCallKind::kJSFunctionArityMismatchSkipAdaptor: {
+      base::SmallVector<Node*, 16> args(expected_arity + 7);
+      int pos = 0;
+      Node* function_context =
+          gasm_->Load(MachineType::TaggedPointer(), callable_node,
+                      wasm::ObjectAccess::ContextOffsetInTaggedJSFunction());
+      args[pos++] = callable_node;  // target callable.
+
+      // Determine receiver at runtime.
+      args[pos++] =
+          BuildReceiverNode(callable_node, native_context, undefined_node);
+
+      auto call_descriptor = Linkage::GetJSCallDescriptor(
+          graph()->zone(), false, expected_arity + 1, CallDescriptor::kNoFlags);
+
+      // Convert wasm numbers to JS values.
+      if (expected_arity <= wasm_count) {
+        pos = AddArgumentNodes(VectorOf(args), pos, expected_arity, sig_);
+      } else {
+        pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
+        for (int i = wasm_count; i < expected_arity; ++i) {
+          args[pos++] = undefined_node;
+        }
       }
+
+      args[pos++] = undefined_node;                            // new target
+      args[pos++] = mcgraph()->Int32Constant(expected_arity);  // argument count
+      args[pos++] = function_context;
+      args[pos++] = effect();
+      args[pos++] = control();
+
+      DCHECK_EQ(pos, args.size());
+      call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
+                              args.begin());
+      break;
     }
-    Return(jsval);
+    // =======================================================================
+    // === General case of unknown callable ==================================
+    // =======================================================================
+    case WasmImportCallKind::kUseCallBuiltin: {
+      base::SmallVector<Node*, 16> args(wasm_count + 7);
+      int pos = 0;
+      args[pos++] = GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
+      args[pos++] = callable_node;
+      args[pos++] = mcgraph()->Int32Constant(wasm_count);  // argument count
+      args[pos++] = undefined_node;                        // receiver
+
+      auto call_descriptor = Linkage::GetStubCallDescriptor(
+          graph()->zone(), CallTrampolineDescriptor{}, wasm_count + 1,
+          CallDescriptor::kNoFlags, Operator::kNoProperties,
+          StubCallMode::kCallBuiltinPointer);
+
+      // Convert wasm numbers to JS values.
+      pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
+
+      // The native_context is sufficient here, because all kind of callables
+      // which depend on the context provide their own context. The context
+      // here is only needed if the target is a constructor to throw a
+      // TypeError, if the target is a native function, or if the target is a
+      // callable JSObject, which can only be constructed by the runtime.
+      args[pos++] = native_context;
+      args[pos++] = effect();
+      args[pos++] = control();
+
+      DCHECK_EQ(pos, args.size());
+      call = graph()->NewNode(mcgraph()->common()->Call(call_descriptor), pos,
+                              args.begin());
+      break;
+    }
+    default:
+      UNREACHABLE();
+  }
+  DCHECK_NOT_NULL(call);
+
+  SetEffect(call);
+  SetSourcePosition(call, 0);
+
+  // Convert the return value(s) back.
+  if (sig_->return_count() <= 1) {
+    Node* val = sig_->return_count() == 0
+                    ? mcgraph()->Int32Constant(0)
+                    : FromJS(call, native_context, sig_->GetReturn());
+    BuildModifyThreadInWasmFlag(true);
+    Return(val);
+  } else {
+    Node* fixed_array =
+        BuildMultiReturnFixedArrayFromIterable(sig_, call, native_context);
+    base::SmallVector<Node*, 8> wasm_values(sig_->return_count());
+    for (unsigned i = 0; i < sig_->return_count(); ++i) {
+      wasm_values[i] = FromJS(LOAD_FIXED_ARRAY_SLOT_ANY(fixed_array, i),
+                              native_context, sig_->GetReturn(i));
+    }
+    BuildModifyThreadInWasmFlag(true);
+    Return(VectorOf(wasm_values));
   }
 
-  void BuildCWasmEntry() {
-    // +1 offset for first parameter index being -1.
-    SetEffectControl(Start(CWasmEntryParameters::kNumParameters + 1));
+  if (ContainsInt64(sig_)) LowerInt64(kCalledFromWasm);
+  return true;
+}
 
-    Node* code_entry = Param(CWasmEntryParameters::kCodeEntry);
-    Node* object_ref = Param(CWasmEntryParameters::kObjectRef);
-    Node* arg_buffer = Param(CWasmEntryParameters::kArgumentsBuffer);
-    Node* c_entry_fp = Param(CWasmEntryParameters::kCEntryFp);
+void WasmWrapperGraphBuilder::BuildCapiCallWrapper(Address address) {
+  // Store arguments on our stack, then align the stack for calling to C.
+  int param_bytes = 0;
+  for (wasm::ValueType type : sig_->parameters()) {
+    param_bytes += type.element_size_bytes();
+  }
+  int return_bytes = 0;
+  for (wasm::ValueType type : sig_->returns()) {
+    return_bytes += type.element_size_bytes();
+  }
 
-    Node* fp_value = graph()->NewNode(mcgraph()->machine()->LoadFramePointer());
-    STORE_RAW(fp_value, TypedFrameConstants::kFirstPushedFrameValueOffset,
-              c_entry_fp, MachineType::PointerRepresentation(),
-              kNoWriteBarrier);
+  int stack_slot_bytes = std::max(param_bytes, return_bytes);
+  Node* values = stack_slot_bytes == 0
+                     ? mcgraph()->IntPtrConstant(0)
+                     : graph()->NewNode(mcgraph()->machine()->StackSlot(
+                           stack_slot_bytes, kDoubleAlignment));
 
-    int wasm_arg_count = static_cast<int>(sig_->parameter_count());
-    base::SmallVector<Node*, 16> args(wasm_arg_count + 4);
+  int offset = 0;
+  int param_count = static_cast<int>(sig_->parameter_count());
+  for (int i = 0; i < param_count; ++i) {
+    wasm::ValueType type = sig_->GetParam(i);
+    // Start from the parameter with index 1 to drop the instance_node.
+    // TODO(jkummerow): When a values is a reference type, we should pass it
+    // in a GC-safe way, not just as a raw pointer.
+    SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), values,
+                               Int32Constant(offset), Param(i + 1), effect(),
+                               control()));
+    offset += type.element_size_bytes();
+  }
+  // The function is passed as the last parameter, after Wasm arguments.
+  Node* function_node = Param(param_count + 1);
+  Node* shared = gasm_->Load(
+      MachineType::AnyTagged(), function_node,
+      wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction());
+  Node* sfi_data =
+      gasm_->Load(MachineType::AnyTagged(), shared,
+                  SharedFunctionInfo::kFunctionDataOffset - kHeapObjectTag);
+  Node* host_data_foreign =
+      gasm_->Load(MachineType::AnyTagged(), sfi_data,
+                  WasmCapiFunctionData::kEmbedderDataOffset - kHeapObjectTag);
 
-    int pos = 0;
-    args[pos++] = code_entry;
-    args[pos++] = object_ref;
+  BuildModifyThreadInWasmFlag(false);
+  Node* isolate_root = BuildLoadIsolateRoot();
+  Node* fp_value = graph()->NewNode(mcgraph()->machine()->LoadFramePointer());
+  STORE_RAW(isolate_root, Isolate::c_entry_fp_offset(), fp_value,
+            MachineType::PointerRepresentation(), kNoWriteBarrier);
 
-    int offset = 0;
-    for (wasm::ValueType type : sig_->parameters()) {
-      Node* arg_load = SetEffect(
-          graph()->NewNode(GetSafeLoadOperator(offset, type), arg_buffer,
-                           Int32Constant(offset), effect(), control()));
-      args[pos++] = arg_load;
-      offset += type.element_size_bytes();
-    }
+  // TODO(jkummerow): Load the address from the {host_data}, and cache
+  // wrappers per signature.
+  const ExternalReference ref = ExternalReference::Create(address);
+  Node* function = graph()->NewNode(mcgraph()->common()->ExternalConstant(ref));
 
-    args[pos++] = effect();
-    args[pos++] = control();
+  // Parameters: Address host_data_foreign, Address arguments.
+  MachineType host_sig_types[] = {
+      MachineType::Pointer(), MachineType::Pointer(), MachineType::Pointer()};
+  MachineSignature host_sig(1, 2, host_sig_types);
+  Node* return_value =
+      BuildCCall(&host_sig, function, host_data_foreign, values);
 
-    // Call the wasm code.
-    auto call_descriptor = GetWasmCallDescriptor(mcgraph()->zone(), sig_);
+  BuildModifyThreadInWasmFlag(true);
 
-    DCHECK_EQ(pos, args.size());
-    Node* call = SetEffect(graph()->NewNode(
-        mcgraph()->common()->Call(call_descriptor), pos, args.begin()));
+  Node* exception_branch =
+      graph()->NewNode(mcgraph()->common()->Branch(BranchHint::kTrue),
+                       graph()->NewNode(mcgraph()->machine()->WordEqual(),
+                                        return_value, IntPtrConstant(0)),
+                       control());
+  SetControl(
+      graph()->NewNode(mcgraph()->common()->IfFalse(), exception_branch));
+  WasmThrowDescriptor interface_descriptor;
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      mcgraph()->zone(), interface_descriptor,
+      interface_descriptor.GetStackParameterCount(), CallDescriptor::kNoFlags,
+      Operator::kNoProperties, StubCallMode::kCallWasmRuntimeStub);
+  Node* call_target = mcgraph()->RelocatableIntPtrConstant(
+      wasm::WasmCode::kWasmRethrow, RelocInfo::WASM_STUB_CALL);
+  Node* throw_effect =
+      graph()->NewNode(mcgraph()->common()->Call(call_descriptor), call_target,
+                       return_value, effect(), control());
+  TerminateThrow(throw_effect, control());
 
-    Node* if_success = graph()->NewNode(mcgraph()->common()->IfSuccess(), call);
-    Node* if_exception =
-        graph()->NewNode(mcgraph()->common()->IfException(), call, call);
-
-    // Handle exception: return it.
-    SetControl(if_exception);
-    Return(if_exception);
-
-    // Handle success: store the return value(s).
-    SetControl(if_success);
-    pos = 0;
+  SetControl(graph()->NewNode(mcgraph()->common()->IfTrue(), exception_branch));
+  DCHECK_LT(sig_->return_count(), wasm::kV8MaxWasmFunctionMultiReturns);
+  size_t return_count = sig_->return_count();
+  if (return_count == 0) {
+    Return(Int32Constant(0));
+  } else {
+    base::SmallVector<Node*, 8> returns(return_count);
     offset = 0;
-    for (wasm::ValueType type : sig_->returns()) {
-      Node* value = sig_->return_count() == 1
-                        ? call
-                        : graph()->NewNode(mcgraph()->common()->Projection(pos),
-                                           call, control());
-      SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), arg_buffer,
-                                 Int32Constant(offset), value, effect(),
-                                 control()));
+    for (size_t i = 0; i < return_count; ++i) {
+      wasm::ValueType type = sig_->GetReturn(i);
+      Node* val = SetEffect(graph()->NewNode(GetSafeLoadOperator(offset, type),
+                                             values, Int32Constant(offset),
+                                             effect(), control()));
+      returns[i] = val;
       offset += type.element_size_bytes();
-      pos++;
     }
-
-    Return(mcgraph()->IntPtrConstant(0));
-
-    if (mcgraph()->machine()->Is32() && ContainsInt64(sig_)) {
-      // No special lowering should be requested in the C entry.
-      DCHECK_NULL(lowering_special_case_);
-
-      MachineRepresentation sig_reps[] = {
-          MachineType::PointerRepresentation(),  // return value
-          MachineType::PointerRepresentation(),  // target
-          MachineRepresentation::kTagged,        // object_ref
-          MachineType::PointerRepresentation(),  // argv
-          MachineType::PointerRepresentation()   // c_entry_fp
-      };
-      Signature<MachineRepresentation> c_entry_sig(1, 4, sig_reps);
-      Int64Lowering r(mcgraph()->graph(), mcgraph()->machine(),
-                      mcgraph()->common(), mcgraph()->zone(), &c_entry_sig);
-      r.LowerGraph();
-    }
+    Return(VectorOf(returns));
   }
 
- private:
-  StubCallMode stub_mode_;
-  SetOncePointer<Node> undefined_value_node_;
-  SetOncePointer<const Operator> int32_to_heapnumber_operator_;
-  SetOncePointer<const Operator> tagged_non_smi_to_int32_operator_;
-  SetOncePointer<const Operator> float32_to_number_operator_;
-  SetOncePointer<const Operator> float64_to_number_operator_;
-  SetOncePointer<const Operator> tagged_to_float64_operator_;
-  wasm::WasmFeatures enabled_features_;
-  CallDescriptor* bigint_to_i64_descriptor_ = nullptr;
-  CallDescriptor* i64_to_bigint_descriptor_ = nullptr;
-};
+  if (ContainsInt64(sig_)) LowerInt64(kCalledFromWasm);
+}
 
-}  // namespace
+void WasmWrapperGraphBuilder::BuildJSToJSWrapper(Isolate* isolate) {
+  int wasm_count = static_cast<int>(sig_->parameter_count());
+
+  // Build the start and the parameter nodes.
+  int param_count = 1 /* closure */ + 1 /* receiver */ + wasm_count +
+                    1 /* new.target */ + 1 /* #arg */ + 1 /* context */;
+  SetEffectControl(Start(param_count));
+  Node* closure = Param(Linkage::kJSCallClosureParamIndex);
+  Node* context = Param(Linkage::GetJSCallContextParamIndex(wasm_count + 1));
+
+  // Since JS-to-JS wrappers are specific to one Isolate, it is OK to embed
+  // values (for undefined and root) directly into the instruction stream.
+  isolate_root_node_ = mcgraph()->IntPtrConstant(isolate->isolate_root());
+  undefined_value_node_ = graph()->NewNode(
+      mcgraph()->common()->HeapConstant(isolate->factory()->undefined_value()));
+
+  // Throw a TypeError if the signature is incompatible with JavaScript.
+  if (!wasm::IsJSCompatibleSignature(sig_, enabled_features_)) {
+    BuildCallToRuntimeWithContext(Runtime::kWasmThrowTypeError, context,
+                                  nullptr, 0);
+    TerminateThrow(effect(), control());
+    return;
+  }
+
+  // Load the original callable from the closure.
+  Node* shared = LOAD_TAGGED_ANY(
+      closure,
+      wasm::ObjectAccess::ToTagged(JSFunction::kSharedFunctionInfoOffset));
+  Node* func_data = LOAD_TAGGED_ANY(
+      shared,
+      wasm::ObjectAccess::ToTagged(SharedFunctionInfo::kFunctionDataOffset));
+  Node* callable = LOAD_TAGGED_ANY(
+      func_data,
+      wasm::ObjectAccess::ToTagged(WasmJSFunctionData::kCallableOffset));
+
+  // Call the underlying closure.
+  base::SmallVector<Node*, 16> args(wasm_count + 7);
+  int pos = 0;
+  args[pos++] = GetBuiltinPointerTarget(Builtins::kCall_ReceiverIsAny);
+  args[pos++] = callable;
+  args[pos++] = mcgraph()->Int32Constant(wasm_count);   // argument count
+  args[pos++] = BuildLoadUndefinedValueFromInstance();  // receiver
+
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), CallTrampolineDescriptor{}, wasm_count + 1,
+      CallDescriptor::kNoFlags, Operator::kNoProperties,
+      StubCallMode::kCallBuiltinPointer);
+
+  // Convert parameter JS values to wasm numbers and back to JS values.
+  for (int i = 0; i < wasm_count; ++i) {
+    Node* param = Param(i + 1);  // Start from index 1 to skip receiver.
+    args[pos++] =
+        ToJS(FromJS(param, context, sig_->GetParam(i)), sig_->GetParam(i));
+  }
+
+  args[pos++] = context;
+  args[pos++] = effect();
+  args[pos++] = control();
+
+  DCHECK_EQ(pos, args.size());
+  Node* call = SetEffect(graph()->NewNode(
+      mcgraph()->common()->Call(call_descriptor), pos, args.begin()));
+
+  // Convert return JS values to wasm numbers and back to JS values.
+  Node* jsval;
+  if (sig_->return_count() == 0) {
+    jsval = BuildLoadUndefinedValueFromInstance();
+  } else if (sig_->return_count() == 1) {
+    jsval = ToJS(FromJS(call, context, sig_->GetReturn()), sig_->GetReturn());
+  } else {
+    Node* fixed_array =
+        BuildMultiReturnFixedArrayFromIterable(sig_, call, context);
+    int32_t return_count = static_cast<int32_t>(sig_->return_count());
+    Node* size =
+        graph()->NewNode(mcgraph()->common()->NumberConstant(return_count));
+    jsval = BuildCallAllocateJSArray(size, context);
+    Node* result_fixed_array = BuildLoadArrayBackingStorage(jsval);
+    for (unsigned i = 0; i < sig_->return_count(); ++i) {
+      const auto& type = sig_->GetReturn(i);
+      Node* elem = LOAD_FIXED_ARRAY_SLOT_ANY(fixed_array, i);
+      Node* cast = ToJS(FromJS(elem, context, type), type);
+      STORE_FIXED_ARRAY_SLOT_ANY(result_fixed_array, i, cast);
+    }
+  }
+  Return(jsval);
+}
+
+void WasmWrapperGraphBuilder::BuildCWasmEntry() {
+  // +1 offset for first parameter index being -1.
+  SetEffectControl(Start(CWasmEntryParameters::kNumParameters + 1));
+
+  Node* code_entry = Param(CWasmEntryParameters::kCodeEntry);
+  Node* object_ref = Param(CWasmEntryParameters::kObjectRef);
+  Node* arg_buffer = Param(CWasmEntryParameters::kArgumentsBuffer);
+  Node* c_entry_fp = Param(CWasmEntryParameters::kCEntryFp);
+
+  Node* fp_value = graph()->NewNode(mcgraph()->machine()->LoadFramePointer());
+  STORE_RAW(fp_value, TypedFrameConstants::kFirstPushedFrameValueOffset,
+            c_entry_fp, MachineType::PointerRepresentation(), kNoWriteBarrier);
+
+  int wasm_arg_count = static_cast<int>(sig_->parameter_count());
+  base::SmallVector<Node*, 16> args(wasm_arg_count + 4);
+
+  int pos = 0;
+  args[pos++] = code_entry;
+  args[pos++] = object_ref;
+
+  int offset = 0;
+  for (wasm::ValueType type : sig_->parameters()) {
+    Node* arg_load = SetEffect(
+        graph()->NewNode(GetSafeLoadOperator(offset, type), arg_buffer,
+                         Int32Constant(offset), effect(), control()));
+    args[pos++] = arg_load;
+    offset += type.element_size_bytes();
+  }
+
+  args[pos++] = effect();
+  args[pos++] = control();
+
+  // Call the wasm code.
+  auto call_descriptor = GetWasmCallDescriptor(mcgraph()->zone(), sig_);
+
+  DCHECK_EQ(pos, args.size());
+  Node* call = SetEffect(graph()->NewNode(
+      mcgraph()->common()->Call(call_descriptor), pos, args.begin()));
+
+  Node* if_success = graph()->NewNode(mcgraph()->common()->IfSuccess(), call);
+  Node* if_exception =
+      graph()->NewNode(mcgraph()->common()->IfException(), call, call);
+
+  // Handle exception: return it.
+  SetControl(if_exception);
+  Return(if_exception);
+
+  // Handle success: store the return value(s).
+  SetControl(if_success);
+  pos = 0;
+  offset = 0;
+  for (wasm::ValueType type : sig_->returns()) {
+    Node* value = sig_->return_count() == 1
+                      ? call
+                      : graph()->NewNode(mcgraph()->common()->Projection(pos),
+                                         call, control());
+    SetEffect(graph()->NewNode(GetSafeStoreOperator(offset, type), arg_buffer,
+                               Int32Constant(offset), value, effect(),
+                               control()));
+    offset += type.element_size_bytes();
+    pos++;
+  }
+
+  Return(mcgraph()->IntPtrConstant(0));
+
+  if (mcgraph()->machine()->Is32() && ContainsInt64(sig_)) {
+    // No special lowering should be requested in the C entry.
+    DCHECK_NULL(lowering_special_case_);
+
+    MachineRepresentation sig_reps[] = {
+        MachineType::PointerRepresentation(),  // return value
+        MachineType::PointerRepresentation(),  // target
+        MachineRepresentation::kTagged,        // object_ref
+        MachineType::PointerRepresentation(),  // argv
+        MachineType::PointerRepresentation()   // c_entry_fp
+    };
+    Signature<MachineRepresentation> c_entry_sig(1, 4, sig_reps);
+    Int64Lowering r(mcgraph()->graph(), mcgraph()->machine(),
+                    mcgraph()->common(), mcgraph()->zone(), &c_entry_sig);
+    r.LowerGraph();
+  }
+}
 
 std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
     Isolate* isolate, wasm::WasmEngine* wasm_engine,

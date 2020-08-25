@@ -468,6 +468,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceCallOperation(
     const Operator* op, Node* const* args, int arg_count, Node* effect,
     Node* control, FeedbackSlot slot) const {
   DCHECK(op->opcode() == IrOpcode::kJSCall ||
+         op->opcode() == IrOpcode::kJSWasmCall ||
          op->opcode() == IrOpcode::kJSCallWithSpread);
   if (Node* node = TryBuildSoftDeopt(
           slot, effect, control,

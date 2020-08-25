@@ -6,8 +6,10 @@
 
 #include "src/codegen/code-factory.h"
 #include "src/compiler/graph-reducer.h"
+#include "src/compiler/js-operator.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/opcodes.h"
+#include "src/wasm/value-type.h"
 
 namespace v8 {
 namespace internal {
@@ -52,6 +54,11 @@ class JSGenericLowering final : public AdvancedReducer {
                                       Builtins::Name builtin_without_feedback,
                                       Builtins::Name builtin_with_feedback);
 
+  Reduction ReduceJSWasmCall(JSGraph* jsgraph,
+                             const compiler::WasmCallParameters& p, Node* node,
+                             CallDescriptor::Flags flags);
+  Reduction InlineCall(Node* call, const wasm::FunctionSig* sig, Node* start,
+                       Node* end);
   Zone* zone() const;
   Isolate* isolate() const;
   JSGraph* jsgraph() const { return jsgraph_; }
