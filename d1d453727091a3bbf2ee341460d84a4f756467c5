@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0130c5d_1691ed18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-08-25T13:40:22Z",
+      "side": 1,
+      "message": "lgtm, can you add a disasm test for vpalignr too?",
+      "revId": "d1d453727091a3bbf2ee341460d84a4f756467c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78d85a7a_a12c48aa",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-08-25T13:40:22Z",
+      "side": 1,
+      "message": "nit: should follow all register version below to match other orderings.",
+      "range": {
+        "startLine": 1644,
+        "startChar": 0,
+        "endLine": 1644,
+        "endChar": 80
+      },
+      "revId": "d1d453727091a3bbf2ee341460d84a4f756467c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
