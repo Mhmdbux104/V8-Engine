@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "b5300590_931b64d0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3287,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T16:50:44Z",
+      "side": 1,
+      "message": "Ok, done.",
+      "parentUuid": "1ba4f0d2_e6c03f2e",
+      "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09950f93_1fa0a44b",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 5
@@ -76,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "69a71dd7_637a09c6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T16:50:44Z",
+      "side": 1,
+      "message": "Ok, done.",
+      "parentUuid": "09950f93_1fa0a44b",
+      "range": {
+        "startLine": 3301,
+        "startChar": 64,
+        "endLine": 3302,
+        "endChar": 30
+      },
+      "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bde5992_a84ddd77",
         "filename": "src/codegen/signature.h",
         "patchSetId": 5
@@ -90,6 +132,24 @@
       "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3745886c_ff11b375",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T16:50:44Z",
+      "side": 1,
+      "message": "Yes, this was a mistake. But moving it anywhere else (like line 108) causes an error:\n\"definition of \u0027v8::internal::Signature\u003cv8::internal::wasm::ValueType\u003e\u0027 is not complete until the closing \u0027}\u0027 class Signature;\"\n\nI wrote an email to Jakob.",
+      "parentUuid": "3bde5992_a84ddd77",
+      "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

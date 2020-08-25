@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e46e3bd_f790c6c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T16:50:44Z",
+      "side": 1,
+      "message": "Thank you for the comments!\n\nThis latest version is with the checks I wrote before, because I couldn\u0027t add this check: STATIC_ASSERT(std::is_standard_layout\u003cSignature\u003e::value);\n\nBut otherwise all the other comments should be resolved by now. ",
+      "revId": "3f45aaa6a07b63077a8cd54cfeddf63599b90bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

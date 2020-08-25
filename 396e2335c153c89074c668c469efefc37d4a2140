@@ -191,6 +191,24 @@
       "revId": "396e2335c153c89074c668c469efefc37d4a2140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99cd195e_484b5e68",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T16:50:44Z",
+      "side": 1,
+      "message": "Sorry! But it seems like it\u0027s not ok, I get an error:\n\"definition of \u0027v8::internal::Signature\u003cv8::internal::wasm::ValueType\u003e\u0027 is not complete until the closing \u0027}\u0027\nclass Signature;\"",
+      "parentUuid": "ef7171cf_9bc67963",
+      "revId": "396e2335c153c89074c668c469efefc37d4a2140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
