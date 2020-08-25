@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "53ca0e7b_1469bf70",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3290,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T12:58:10Z",
+      "side": 1,
+      "message": "I think it shouldn\u0027t be that.\nThis param_offset is just the offset to access the parameter_count_ field in the Signature class and does not depend on the parameter count. It is always sizeof(size_t), because it\u0027s after the return_count_ field.\n\nclass Signature : public ZoneObject {\n  protected:\n    size_t return_count_;\n    size_t parameter_count_;\n    reps_;\n};\n\n\nI added a check for JS argument count in line 3301.",
+      "parentUuid": "c7d6cd0c_97af0de2",
+      "revId": "396e2335c153c89074c668c469efefc37d4a2140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4661375_f178ff10",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
@@ -87,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "23b98d0c_f4934a82",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3300,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T12:58:10Z",
+      "side": 1,
+      "message": "Ok, sure.",
+      "parentUuid": "f4661375_f178ff10",
+      "revId": "396e2335c153c89074c668c469efefc37d4a2140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "980fc390_fccc9c82",
         "filename": "src/codegen/signature.h",
         "patchSetId": 4
@@ -101,6 +137,24 @@
       "revId": "396e2335c153c89074c668c469efefc37d4a2140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b6fb03f_790ca808",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T12:58:10Z",
+      "side": 1,
+      "message": "Yes, sure.",
+      "parentUuid": "980fc390_fccc9c82",
+      "revId": "396e2335c153c89074c668c469efefc37d4a2140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
