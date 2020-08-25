@@ -18,4 +18,13 @@ class Event {
   }
 }
 
-export { Event };
+class SourcePositionLogEvent extends Event {
+  constructor(type, time, file, line, col) {
+    super(type, time);
+    this.file = file;
+    this.line = line;
+    this.col = col;
+  }
+}
+
+export { Event, SourcePositionLogEvent };

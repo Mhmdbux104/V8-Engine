@@ -5,6 +5,7 @@
 import { Group } from './ic-model.mjs';
 import CustomIcProcessor from "./ic-processor.mjs";
 import { FocusEvent, SelectTimeEvent } from './events.mjs';
+import { SourcePositionLogEvent } from './event.mjs';
 import { defineCustomElement, V8CustomElement } from './helper.mjs';
 
 defineCustomElement('ic-panel', (templateText) =>
@@ -108,7 +109,21 @@ defineCustomElement('ic-panel', (templateText) =>
     }
 
     handleFilePositionClick(e) {
-      this.dispatchEvent(new FocusEvent(e.target.parentNode.entry.key));
+      let filePosition =
+        this.processFilePosition(e.target.parentNode.entry);
+      this.dispatchEvent(new FocusEvent(filePosition));
+    }
+
+    processFilePosition(entry) {
+      // take the first entry's time to keep standard event format
+      let time = entry.entries[0].time;
+      // never seen type differs in the selected source position?
+      let type = entry.entries[0].type;
+      let filePositionLine = entry.key;
+      let [file, line, col] = filePositionLine.split(':');
+      let filePosition = new SourcePositionLogEvent(type, time,
+        file, line, col);
+      return filePosition
     }
 
     render(entries, parent) {
