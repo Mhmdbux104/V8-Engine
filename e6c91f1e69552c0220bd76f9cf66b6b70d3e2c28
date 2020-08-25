@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a06dd9a_c371db16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-25T14:23:27Z",
+      "side": 1,
+      "message": "Much nicer, thanks for refactoring!\nLGTM with two comments.",
+      "revId": "e6c91f1e69552c0220bd76f9cf66b6b70d3e2c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb89d9e1_2a6262bb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-25T14:23:27Z",
+      "side": 1,
+      "message": "Isn\u0027t this always true here?",
+      "range": {
+        "startLine": 2500,
+        "startChar": 33,
+        "endLine": 2500,
+        "endChar": 62
+      },
+      "revId": "e6c91f1e69552c0220bd76f9cf66b6b70d3e2c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96fb9a8c_20df769c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-25T14:23:27Z",
+      "side": 1,
+      "message": "This is missing an \"else\" case for turbofan code.",
+      "revId": "e6c91f1e69552c0220bd76f9cf66b6b70d3e2c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
