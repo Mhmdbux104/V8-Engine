@@ -1223,8 +1223,6 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
 
       Object latin1_code = arr.get(JSRegExp::kIrregexpLatin1CodeIndex);
       Object uc16_code = arr.get(JSRegExp::kIrregexpUC16CodeIndex);
-      Object experimental_pattern =
-          arr.get(JSRegExp::kExperimentalPatternIndex);
       if (latin1_code.IsCode()) {
         // `this` should be a compiled regexp.
         CHECK(latin1_code.IsCode());
@@ -1234,12 +1232,9 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
         CHECK(uc16_code.IsCode());
         CHECK_EQ(Code::cast(uc16_code).builtin_index(),
                  Builtins::kRegExpExperimentalTrampoline);
-
-        CHECK(experimental_pattern.IsString());
       } else {
         CHECK_EQ(latin1_code, uninitialized);
         CHECK_EQ(uc16_code, uninitialized);
-        CHECK_EQ(experimental_pattern, uninitialized);
       }
 
       CHECK_EQ(arr.get(JSRegExp::kIrregexpMaxRegisterCountIndex),
