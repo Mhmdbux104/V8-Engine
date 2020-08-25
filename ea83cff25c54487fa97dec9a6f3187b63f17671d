@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "512b25b4_cbfbaa18",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T10:57:44Z",
+      "side": 1,
+      "message": "Ok, done.",
+      "parentUuid": "ff264de7_82a7e0e1",
+      "range": {
+        "startLine": 3230,
+        "startChar": 0,
+        "endLine": 3231,
+        "endChar": 27
+      },
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "881bdea8_d78c302d",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -90,6 +114,24 @@
       "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f15a9d0f_5a01f1ca",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3246,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T10:57:44Z",
+      "side": 1,
+      "message": "Ok, I added a static assert into signature.h and check into builtins-x64.cc. I don\u0027t know what constants I should use, so I put there sizeof(size_t).",
+      "parentUuid": "881bdea8_d78c302d",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +170,24 @@
     },
     {
       "key": {
+        "uuid": "ab605309_f8b3d97b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T10:57:44Z",
+      "side": 1,
+      "message": "I will leave it like this and then use StackArgumentsAccessor in the n parameter case.",
+      "parentUuid": "e02a20dd_f95ae28e",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47b12692_1021f419",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -142,6 +202,24 @@
       "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2869ec2b_924ce8d0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3261,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-25T10:57:44Z",
+      "side": 1,
+      "message": "I added a check if the number of JS arguments is 1. \nI will add later a new method into StackArgumentsAccessor accessing the the JS arguments using the frame pointer \u0026 with Register input.",
+      "parentUuid": "47b12692_1021f419",
+      "revId": "ea83cff25c54487fa97dec9a6f3187b63f17671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
