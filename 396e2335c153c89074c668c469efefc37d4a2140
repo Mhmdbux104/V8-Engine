@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "1798ee36_887eb23f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-25T12:02:48Z",
+      "side": 1,
+      "message": "Just a quick comment. Otherwise lgtm.",
+      "revId": "396e2335c153c89074c668c469efefc37d4a2140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7d6cd0c_97af0de2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3290,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-25T12:02:48Z",
+      "side": 1,
+      "message": "Please use expected_argc * kSystemPointerSize, instead of size_t.",
+      "revId": "396e2335c153c89074c668c469efefc37d4a2140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4661375_f178ff10",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
