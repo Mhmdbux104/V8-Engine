@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "5d2bbce8_8e4875e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-25T14:40:51Z",
+      "side": 1,
+      "message": "Thanks, two minor comments.",
+      "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ba4f0d2_e6c03f2e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3287,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-25T14:40:51Z",
+      "side": 1,
+      "message": "This could also be r9 to save a register, since we don\u0027t use the signature after the mov below.",
+      "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09950f93_1fa0a44b",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 5
@@ -36,6 +70,23 @@
         "endLine": 3302,
         "endChar": 30
       },
+      "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bde5992_a84ddd77",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-25T14:40:51Z",
+      "side": 1,
+      "message": "The static assert is not related to Builder, let\u0027s move this next to the Signature fields instead.",
       "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
