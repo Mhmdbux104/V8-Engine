@@ -238,10 +238,6 @@ class JobTask {
    * it must not call back any JobHandle methods.
    */
   virtual size_t GetMaxConcurrency(size_t worker_count) const = 0;
-
-  // Deprecated. Use the version above.
-  // TODO(1114823): Clean up once all overrides are removed.
-  virtual size_t GetMaxConcurrency() const { return 0; }
 };
 
 /**
