@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bce11adc_b5570b97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd66b861_accd7001",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "971fcd14_ea36c0e9",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f81bfa5_27a6cdb8",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done. The comment for why it\u0027s not solved in the parser ATM is in the header file.",
+      "parentUuid": "971fcd14_ea36c0e9",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3de6963f_866c383b",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "207e4c73_37c9d114",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d418e4b0_3761478c",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -70,6 +130,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "Wdyt of a name like \u0027CanBeHandledByExperimentalEngine\u0027 or so? Also, we could simplify usage by exposing a static function that constructs a class instance (-\u003e we could make the constructor private) and runs the checker function.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95d5de76_3ae2ead8",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "I\u0027ve made the `Check` function static and moved the whole logic there (including checking the global regexp flags). Given that the containing class is already called `IsSuitableRegExpVisitor`, do you think the name you suggest would add much information over simply `Check`?\n\nI agree that `CanBeHandled` is more descriptive than `IsSuitable`, I\u0027ve changed it.\nBut also here I\u0027m not sure an `Experimental` in the name would add much given that it\u0027s all exposed as static method of the `ExperimentalRegExp` class.",
+      "parentUuid": "d418e4b0_3761478c",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "fcfe42b5_72f85864",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "That\u0027s the name that the AST formatter in regexp-ast.cc uses. I\u0027ve changed it to `node` now.",
+      "parentUuid": "081a8340_c81866e2",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bec10a6a_a70ff6df",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -113,6 +215,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "414c9d25_04eeff8f",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec10a6a_a70ff6df",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "43773355_48c7c65a",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "420ce534_ae276df5",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcb2dc50_730e10c0",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -147,6 +285,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84de264_7c3116c7",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb2dc50_730e10c0",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +346,48 @@
     },
     {
       "key": {
+        "uuid": "4289fc0c_34c03412",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9851ab5d_5e0403e8",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd31e62f_623e031a",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5337b1_7a52f022",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95a0da3e_a4131694",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -201,6 +399,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "Also here let\u0027s check that if this slot is initialized, it contains the expected values. Pseudo-code: `DCHECK_IMPLIES(is_compiled, bytecode_instance_kind_is_bytearray \u0026\u0026 code_is_expected_trampoline)`.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b95a4955_62f49baf",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Can I put this in JSRegExpVerify and then just call that from here if in debug mode?",
+      "parentUuid": "95a0da3e_a4131694",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -224,6 +440,24 @@
     },
     {
       "key": {
+        "uuid": "2efef35f_abf5f782",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve removed it. re2 has a NOP instruction, so maybe we\u0027ll have to add it again for some feature.",
+      "parentUuid": "7ef51d76_423088be",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1343c36f_51c70ed2",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -238,6 +472,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d815c92_779fea30",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1343c36f_51c70ed2",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -258,6 +510,24 @@
     },
     {
       "key": {
+        "uuid": "4da90ce2_ca345447",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f96dc8d_56f76b8f",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef9aa0e5_d3b46403",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -269,6 +539,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "q: is the \u003c128 necessary given that we have isprint?",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9f2888_f6ad7170",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "According to https://en.cppreference.com/w/cpp/string/byte/isprint:\n\n\u003e The behavior is undefined if the value of ch is not representable as unsigned char and is not \u003e equal to EOF.\n\nSo I suppose it would suffice to check \u003c 256, but at that point we might as well check for ascii, i.e. \u003c 128.",
+      "parentUuid": "ef9aa0e5_d3b46403",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -292,6 +580,24 @@
     },
     {
       "key": {
+        "uuid": "01980566_04a4857f",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "I think the function is correct, it should give you the number of digits of numbers that are *smaller* than the argument. I\u0027ve improved (hopefully) the name of the function and added a comment.",
+      "parentUuid": "1a2c4e58_61132161",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79317b81_273accc3",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -309,6 +615,24 @@
     },
     {
       "key": {
+        "uuid": "99007d2b_ea321020",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79317b81_273accc3",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab60e16e_a09ce61f",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -323,6 +647,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "495d57f2_19467e25",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab60e16e_a09ce61f",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -366,6 +708,30 @@
     },
     {
       "key": {
+        "uuid": "873798c5_42780780",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea0cf3af_52ef890c",
+      "range": {
+        "startLine": 232,
+        "startChar": 20,
+        "endLine": 232,
+        "endChar": 27
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ad305de_0eca690d",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -383,6 +749,24 @@
     },
     {
       "key": {
+        "uuid": "6771e457_bb9b1152",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad305de_0eca690d",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ff4b07_177d437e",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -394,6 +778,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "nit: for cases in which we don\u0027t care much about integer representation, I\u0027d just use int (otherwise future readers my ask themselves why int32_t is necessary here). Same for the other int32_t fields below.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af0627e_7bc77013",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Can we assume that an int is 4 bytes? AFAIK the C-standard guarantees only at least 2 bytes. It also wouldn\u0027t be efficient to use lists of 8 byte ints because the FORK and JMP payloads (i.e. new program counters) are 4 byte values.\n\nI\u0027ve changed it to int where it appeared reasonable to me though.",
+      "parentUuid": "34ff4b07_177d437e",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -423,6 +825,30 @@
     },
     {
       "key": {
+        "uuid": "6d7c4d92_2cd38c2b",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebc69705_a8d62675",
+      "range": {
+        "startLine": 265,
+        "startChar": 38,
+        "endLine": 265,
+        "endChar": 41
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71633b1d_7bd36faf",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -437,6 +863,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5453b8ba_e506173c",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71633b1d_7bd36faf",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -457,6 +901,24 @@
     },
     {
       "key": {
+        "uuid": "a8fb5bc2_5d9bcb28",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0a204e_db479e87",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89c85ad6_2eefa4d4",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -471,6 +933,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b839250_1bb89362",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c85ad6_2eefa4d4",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -491,6 +971,24 @@
     },
     {
       "key": {
+        "uuid": "e289300c_247a9918",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "239c3c5f_bb43394d",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34771489_7274c5db",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -508,6 +1006,24 @@
     },
     {
       "key": {
+        "uuid": "c7ba2dd0_cd6e0364",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34771489_7274c5db",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ad4e18c_c29a44ae",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -519,6 +1035,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "At this point no thrown exception should exist.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50646fd7_2180542f",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Sure, but why is it only relevant here?",
+      "parentUuid": "2ad4e18c_c29a44ae",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -542,6 +1076,24 @@
     },
     {
       "key": {
+        "uuid": "66c38f19_403af63d",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "023b0c04_aa9d1989",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c31b7126_da956770",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -553,6 +1105,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "Tracing vs. printing: IMO tracing should output one-line messages when 1. recognizing a candidate in regexp.cc, 2. when compiling (\u003d here), 3. when executing. Printing (--print-experimental-regexp-bytecode) should print the generated bytecode. Please split into two flags.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15e4ad8a_f9b622fc",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "AFAIK --trace-regexp-bytecodes will print execution traces of the irregexp interpreter.  It\u0027s not exactly the same thing, but can\u0027t we just use that flag to print the experimental bytecode before it\u0027s executed? Ultimately I think we want to have an actual execution trace, but for now it\u0027d just be the disassembly.",
+      "parentUuid": "c31b7126_da956770",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -576,6 +1146,24 @@
     },
     {
       "key": {
+        "uuid": "07e668ce_e424038c",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37168655_365679f4",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "526b905a_f789baaf",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -590,6 +1178,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc79d94e_87c31d62",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "526b905a_f789baaf",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -610,6 +1216,24 @@
     },
     {
       "key": {
+        "uuid": "29a629fb_0f3d6af3",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38509f3e_c3bba722",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57d500ae_a4d33ded",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -624,6 +1248,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36244cf1_fed84205",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d500ae_a4d33ded",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -644,6 +1286,24 @@
     },
     {
       "key": {
+        "uuid": "89dc9772_fe2684c8",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c5dfeb_c8a46f48",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768b7590_d48927bb",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -658,6 +1318,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b4a0562_a76a3344",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "768b7590_d48927bb",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -678,6 +1356,24 @@
     },
     {
       "key": {
+        "uuid": "9821df0c_df3b2e92",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90a87d8_82248358",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87c4488f_7af5a338",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -692,6 +1388,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f09ae97_1fac665d",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c4488f_7af5a338",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -712,6 +1426,24 @@
     },
     {
       "key": {
+        "uuid": "926d9e27_80774115",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67cfbccd_222be440",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b396d481_71d6c5f0",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -726,6 +1458,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2414a154_ddf3edf8",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Yes, although I don\u0027t think you can break some invariant by calling FindNextMatch or SetInputIndex.",
+      "parentUuid": "b396d481_71d6c5f0",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -746,6 +1496,24 @@
     },
     {
       "key": {
+        "uuid": "2428353f_5ed11aba",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "I think this is explained in the comments now.",
+      "parentUuid": "09c70156_817f11c3",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3916903_16ebf1db",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -760,6 +1528,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab0c035_bea66c0d",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3916903_16ebf1db",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -780,6 +1566,24 @@
     },
     {
       "key": {
+        "uuid": "225a7671_7f0730a1",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3c1c9f_29e99c0e",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04bd0527_e4c1cb5d",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -791,6 +1595,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "Comment ;) And consider renaming to InterpreterThread (and the class to Interpreter) to at least slightly disambiguate with OS threads.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee0a414_dc0daebf",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "If the surrounding class is already called Interpreter, isn\u0027t calling the structure inside it InterpreterThread redundant?",
+      "parentUuid": "04bd0527_e4c1cb5d",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -820,6 +1642,30 @@
     },
     {
       "key": {
+        "uuid": "a9e76b16_fc3569d6",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Yep, that\u0027s right. I\u0027ve renamed it to `IsPcProcessed` as you suggest, but I\u0027ve chosen \"MarkPcProcessed\" because you \"SetPcProcessed\" sounds like you get to choose whether you want to set it to true or false.",
+      "parentUuid": "f7cc38f0_1e52c140",
+      "range": {
+        "startLine": 491,
+        "startChar": 7,
+        "endLine": 491,
+        "endChar": 15
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdd335c4_e4764e35",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -837,6 +1683,24 @@
     },
     {
       "key": {
+        "uuid": "c02d57ae_02e5aefb",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd335c4_e4764e35",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd6a60fb_8d6d449a",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -848,6 +1712,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "nit: const Instruction\u0026",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1560c4_013d241c",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Instruction is a POD of size 8, isn\u0027t it OK to copy it? AFAIK accessing small structs by reference instead of copying can decrease performance if the optimizer fails to prove that the array is not mutated.",
+      "parentUuid": "cd6a60fb_8d6d449a",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -871,6 +1753,24 @@
     },
     {
       "key": {
+        "uuid": "3e2f2485_15144fc0",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Yes, I noticed that too. Weird that the tests passed anyway.",
+      "parentUuid": "17a35b96_26a9d0a1",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c1a2e6b_488a2ce4",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -885,6 +1785,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96fdbd5_a49089cb",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c1a2e6b_488a2ce4",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -905,6 +1823,24 @@
     },
     {
       "key": {
+        "uuid": "0441cb85_4ec5d388",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "bd167788_f34f2d1b",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c188f9cd_5c6b1794",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -922,6 +1858,24 @@
     },
     {
       "key": {
+        "uuid": "11975e6c_68df2990",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c188f9cd_5c6b1794",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44aa2caf_99086a3f",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -933,6 +1887,30 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "Does this reversed logic (from active_threads_) make some other spot more natural?",
+      "range": {
+        "startLine": 593,
+        "startChar": 16,
+        "endLine": 593,
+        "endChar": 31
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e4a8935_dac481e8",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Yes. When we process them in RunActiveThreads, they become blocked in order from high to low priority. So we put high priority threads on blocked_threads_ first. We could use a queue here and push_front, but that would be slower.",
+      "parentUuid": "44aa2caf_99086a3f",
       "range": {
         "startLine": 593,
         "startChar": 16,
@@ -962,6 +1940,24 @@
     },
     {
       "key": {
+        "uuid": "4a44eb36_f85c819e",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67220ca4_d34dfe8b",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a43bf6bb_344d7065",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -973,6 +1969,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "Please add a DisallowHeapAllocation scope here, we are iterating bytecodes located on the JS heap.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3b8cbb1_9cf94370",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "You mean as member of this class? IMO this is the responsibility of the user of the class, after all the class takes the bytecode as `Vector`, so it doesn\u0027t assume that it\u0027s stored on the JS heap.",
+      "parentUuid": "a43bf6bb_344d7065",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -993,6 +2007,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "051f087a_bb00ac10",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbacb363_3cc550cf",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1019,6 +2051,30 @@
     },
     {
       "key": {
+        "uuid": "943643f2_26ca98ee",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28bc9853_72e80702",
+      "range": {
+        "startLine": 613,
+        "startChar": 19,
+        "endLine": 613,
+        "endChar": 29
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59019e11_77263c5c",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -1033,6 +2089,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc0db8c_c21d914d",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59019e11_77263c5c",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1053,6 +2127,24 @@
     },
     {
       "key": {
+        "uuid": "d6ba940f_3ef61a44",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "Yes, they do on my machine at least.",
+      "parentUuid": "668b4d9d_457f4d57",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80482f81_febd671b",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -1064,6 +2156,24 @@
       "writtenOn": "2020-08-25T09:30:04Z",
       "side": 1,
       "message": "Rather than translating MatchRange to registers, only to translate back to MatchRange inside ExecRaw, I\u0027d suggest changing ExecRaw to take a MatchRange*.",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f948cac_48b51b51",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-25T20:31:29Z",
+      "side": 1,
+      "message": "ExecRaw is exposed via the header and called from regexp.cc, I think in the implementation `MatchAll`, so its signature shouldn\u0027t change. I think it\u0027d best to get rid  of MatchRange once captures are implemented because the interpreter doesn\u0027t need to be aware of captures always occuring in pairs.",
+      "parentUuid": "80482f81_febd671b",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
