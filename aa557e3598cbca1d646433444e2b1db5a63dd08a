@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "afcd298d_baf59d15",
+        "filename": "tools/system-analyzer/ic-processor.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-25T09:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dee78b50_ddeb7068",
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f98af189_1e4bd788",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 6
@@ -51,6 +69,24 @@
       "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0417a93_fdd40f86",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-25T09:31:56Z",
+      "side": 1,
+      "message": "That came from clicking map on ic-panel. I modified it so that I can return MapLogEvent...",
+      "parentUuid": "f98af189_1e4bd788",
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -77,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "bbd2a08f_121cf247",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-25T09:31:56Z",
+      "side": 1,
+      "message": "Yep! That\u0027s right, based on an address grouped in ic-panel :D",
+      "parentUuid": "7b5106b6_c70e3c62",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 31
+      },
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bbc97d4_afa4a57b",
         "filename": "tools/system-analyzer/index.mjs",
         "patchSetId": 6
@@ -97,6 +157,30 @@
       "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6b6fc24_546df1bf",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-25T09:31:56Z",
+      "side": 1,
+      "message": "Done! Then, went for the string now. :)",
+      "parentUuid": "8bbc97d4_afa4a57b",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 26
+      },
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "68493a08_bada5941",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-25T09:31:56Z",
+      "side": 1,
+      "message": "Thanks sounds like better solutions to me :D",
+      "parentUuid": "faa27d8f_9598960e",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 31
+      },
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "399a607d_6a23ba98",
         "filename": "tools/system-analyzer/map-processor.mjs",
         "patchSetId": 6
@@ -137,6 +245,24 @@
       "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e10da1b_d9a93edd",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-25T09:31:56Z",
+      "side": 1,
+      "message": "Done! Refined the method to handle that as well.",
+      "parentUuid": "399a607d_6a23ba98",
+      "revId": "aa557e3598cbca1d646433444e2b1db5a63dd08a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
