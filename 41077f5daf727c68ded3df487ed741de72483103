@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "0aca36ec_9b42810f",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "95d5de76_3ae2ead8",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "081a8340_c81866e2",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -423,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "dd764967_50bc4552",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Yep good idea.",
+      "parentUuid": "b95a4955_62f49baf",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ef51d76_423088be",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -581,6 +617,24 @@
     },
     {
       "key": {
+        "uuid": "ae91217e_2d3c2fe5",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Huh, okay. What a weird API, it begs to be misused.",
+      "parentUuid": "ebe20612_4cf8c1a0",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a2c4e58_61132161",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -610,6 +664,24 @@
       "side": 1,
       "message": "I think the function is correct, it should give you the number of digits of numbers that are *smaller* than the argument. I\u0027ve improved (hopefully) the name of the function and added a comment.",
       "parentUuid": "1a2c4e58_61132161",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d1619e_b6160f51",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Right I didn\u0027t realize that the function is intended to count `digits(n-1)`. IMO a bit unexpected but okay :)",
+      "parentUuid": "01980566_04a4857f",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -814,6 +886,24 @@
       "side": 1,
       "message": "Can we assume that an int is 4 bytes? AFAIK the C-standard guarantees only at least 2 bytes. It also wouldn\u0027t be efficient to use lists of 8 byte ints because the FORK and JMP payloads (i.e. new program counters) are 4 byte values.\n\nI\u0027ve changed it to int where it appeared reasonable to me though.",
       "parentUuid": "34ff4b07_177d437e",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb0f94ea_f7737b0f",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Even if it\u0027ll be 4 bytes in practice, I would use int iff we don\u0027t care whether it\u0027s 4 or 8 bytes. In places where we do care (like if the value is encoded into 32 bits at any point), use more specific types. \n\nOptimizing the size of runtime vectors seems like premature optimization to me and I\u0027d prefer readability in this case. (Always a judgement call of course, like we expect these arrays to get very big regularly, then optimization can make sense.)",
+      "parentUuid": "4af0627e_7bc77013",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1077,6 +1167,24 @@
     },
     {
       "key": {
+        "uuid": "3a735419_6edd6e6a",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "¯\\_(ツ)_/¯ if you\u0027re interested you could try digging through git blame. Otherwise I think it\u0027s okay to just remove the comment.",
+      "parentUuid": "50646fd7_2180542f",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "023b0c04_aa9d1989",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -1141,6 +1249,24 @@
       "side": 1,
       "message": "AFAIK --trace-regexp-bytecodes will print execution traces of the irregexp interpreter.  It\u0027s not exactly the same thing, but can\u0027t we just use that flag to print the experimental bytecode before it\u0027s executed? Ultimately I think we want to have an actual execution trace, but for now it\u0027d just be the disassembly.",
       "parentUuid": "c31b7126_da956770",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ad6e30_ca187879",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Use which flag? IMO a useful split would be --trace-experimental-regexp-engine, --print-regexp-bytecode (already exists), --trace-regexp-bytecodes (already exists). The reason to keep trace/trace-bytecodes separate is because sometimes we\u0027re only interested in tracing events, and then output doesn\u0027t have to be super-verbose.",
+      "parentUuid": "15e4ad8a_f9b622fc",
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1497,6 +1623,24 @@
     },
     {
       "key": {
+        "uuid": "189917ce_42716da7",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Right, it\u0027s more about clarifying the public API of the class.",
+      "parentUuid": "2414a154_ddf3edf8",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09c70156_817f11c3",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -1637,6 +1781,24 @@
     },
     {
       "key": {
+        "uuid": "872f8d6f_579ddb0c",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Since references to Thread are all from inside of the Interpreter class, the source code will still read \u0027Thread\u0027. I think there\u0027s a (small) improvement in having these all read \u0027InterpreterThread\u0027.\n\nIn general, unless we pick new terminology there\u0027s always going to be at least a small amount of remaining confusion over \u0027Thread\u0027.",
+      "parentUuid": "8ee0a414_dc0daebf",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7cc38f0_1e52c140",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -1754,6 +1916,24 @@
     },
     {
       "key": {
+        "uuid": "3966f204_144601c0",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Ack, fine with me since Instruction is expected to shrink, not grow in the future.",
+      "parentUuid": "4c1560c4_013d241c",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17a35b96_26a9d0a1",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -1786,6 +1966,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "877c8c73_1c9495d5",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Yeah indeed.. That\u0027s one of the spots where I started wondering if the test suite actually tests what we expect. I think we should start a dedicated mjsunit test file as part of this CL, that not only sanity-checks a few simple regexp executions, but also asserts that the regexps are compiled as EXPERIMENTAL type (with a runtime function). Please also make sure manually (using gdb or whatever) that we actually reach this spot during execution.",
+      "parentUuid": "3e2f2485_15144fc0",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -1941,6 +2139,30 @@
     },
     {
       "key": {
+        "uuid": "3107a077_20bc1966",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e4a8935_dac481e8",
+      "range": {
+        "startLine": 593,
+        "startChar": 16,
+        "endLine": 593,
+        "endChar": 31
+      },
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67220ca4_d34dfe8b",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -2008,6 +2230,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320d8da3_e5ed934f",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "a3b8cbb1_9cf94370",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2163,6 +2403,24 @@
     },
     {
       "key": {
+        "uuid": "0c2fcf62_56c9b839",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d6ba940f_3ef61a44",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80482f81_febd671b",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -2195,6 +2453,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5097bab0_ce10e5f8",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T08:03:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f948cac_48b51b51",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
