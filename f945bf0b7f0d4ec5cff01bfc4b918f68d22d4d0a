@@ -34,6 +34,24 @@
       "revId": "f945bf0b7f0d4ec5cff01bfc4b918f68d22d4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d001c51_4b306be4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-26T10:38:02Z",
+      "side": 1,
+      "message": "The assert was added in PS6 btw",
+      "parentUuid": "99491cc4_67ef5a3e",
+      "revId": "f945bf0b7f0d4ec5cff01bfc4b918f68d22d4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
