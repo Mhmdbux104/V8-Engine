@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "3e013844_d186ec71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T10:28:15Z",
+      "side": 1,
+      "message": "After more discussion \u0026 investigation (thanks!) I\u0027m going to abandon this CL.\n\n- The argc register is part of the JSTrampoline calling convention, but it\u0027s not fully clear whether it should be preserved for the optimized Code object. There is a reference inside compiler/ here [0] that suggests access to the incoming argc parameter, but it doesn\u0027t appear to be used. Igor says it might be a leftover from the JS tailcall implementation.\n- There is a second issue (which originally led me to this one), in that the argc register is not being set up properly before a tailcall. Again, this might just be incomplete/buggy support of a TailCall that we currently don\u0027t use much/at all. It\u0027s unrelated to this CL though.\n\n[0] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/linkage.h;l\u003d519;drc\u003dc51041f45400928cd64fbc8f389c0dd0dd15f82f",
+      "revId": "3e32a6c36c7b03ea20e7e043c97e8d825993cd05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74a1a6cd_33f965dd",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
