@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e69ea6d_59813568",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-26T07:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf586dbf_dcea980b",
+      "revId": "36b0ebf74025ca337912940f90af50749a8d2efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41a6f6f5_ce95de43",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "revId": "36b0ebf74025ca337912940f90af50749a8d2efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1110212_0a4d3f12",
+        "filename": "test/mjsunit/regress-1120905.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-26T07:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80f8c1c_53e450f1",
+      "revId": "36b0ebf74025ca337912940f90af50749a8d2efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
