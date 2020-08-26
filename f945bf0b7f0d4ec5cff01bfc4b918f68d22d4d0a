@@ -70,6 +70,24 @@
       "revId": "f945bf0b7f0d4ec5cff01bfc4b918f68d22d4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1169932c_6a4c3eb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-26T14:17:36Z",
+      "side": 1,
+      "message": "I was taking a look at the tests and the stack is set up for x64. Both Arm and Arm64 do not have the stack in the way we would expect a JSEntry frame to be. This wasn\u0027t failing because it wasn\u0027t being detected as a JSEntry frame since the pc was not within the bounds of a JSEntry frame. Therefore it was unwound like any other frame ... which was fine since that\u0027s how the test was set up. However, this is not how it would look in the wild.\n\nCreated a bug for this, and I am skipping the tests that set up the stack like x64 needs for now.",
+      "parentUuid": "1108122a_90c0d124",
+      "revId": "f945bf0b7f0d4ec5cff01bfc4b918f68d22d4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
