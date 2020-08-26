@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efb0dc2d_4a7adab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-26T18:32:53Z",
+      "side": 1,
+      "message": "Looking good",
+      "revId": "463042894947e6777aac78721a7570fc221b5569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76099c71_8ec93487",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-26T18:32:53Z",
+      "side": 1,
+      "message": "I think we need both the lower and upper bound for this because the speed estimate may be off in either direction.\n\nTo avoid setting the limit for incremental GC smaller than size, would it make sense to use a percentage of (limit_for_atomic_gc - size) both for the lower and upper bound?\n\nE.g.\n\nbytes_to_limit_for_atomic_gc \u003d limit_for_atomic_gc - size;\nlimit_for_incremental_gc \u003d size +\n    max(50% * bytes_to_limit_for_atomic_gc,\n        min(90% * bytes_to_limit_for_atomic_gc,\n            limit_for_atomic_gc - estimated_bytes...);",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 76
+      },
+      "revId": "463042894947e6777aac78721a7570fc221b5569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
