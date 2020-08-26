@@ -70,6 +70,30 @@
       "revId": "0ffab1c65520e07a50a103d2c9dac58a21e753c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd228693_9fabb0af",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3114,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-26T12:48:32Z",
+      "side": 0,
+      "message": "Resolving to merge the CL.",
+      "parentUuid": "0fc2d2b3_a08adbd4",
+      "range": {
+        "startLine": 3111,
+        "startChar": 0,
+        "endLine": 3114,
+        "endChar": 3
+      },
+      "revId": "0ffab1c65520e07a50a103d2c9dac58a21e753c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
