@@ -39,6 +39,30 @@
       "revId": "463042894947e6777aac78721a7570fc221b5569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "772d80a1_6f9a753e",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-26T20:28:06Z",
+      "side": 1,
+      "message": "We can do that. I didn\u0027t do it because I didn\u0027t think it would be worth it:\n1) kGrowingFactor is 1.5, so 50% of it would below the current heap size which would mean incremental GC would start on the next allocation and that\u0027s the same outcome we would get if there was no lower bound. Your lower bound can\u0027t realistically be below ~70%, which leave a rather narrow range for possible limits for incremental GC.\n2) If the application is allocating at a super high frequency, such that estimated_bytes_allocated_during_incremental_gc is super high, maybe the best thing to do is to start another GC as soon as possible (otherwise incremental GC would have no chance to keep up).\nwdyt?",
+      "parentUuid": "76099c71_8ec93487",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 76
+      },
+      "revId": "463042894947e6777aac78721a7570fc221b5569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
