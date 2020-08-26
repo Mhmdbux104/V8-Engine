@@ -51,6 +51,23 @@
       "revId": "7395e655244dd5e08f03d25c09f0970ec7e2790f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "834d110d_c80b4a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-08-26T14:48:48Z",
+      "side": 1,
+      "message": "You\u0027ll have to make sure that the patch actually applies. You\u0027ll want to change the relation chain. You can simply reupload the change here.",
+      "revId": "7395e655244dd5e08f03d25c09f0970ec7e2790f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
