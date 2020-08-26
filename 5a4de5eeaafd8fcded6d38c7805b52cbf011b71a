@@ -16,6 +16,23 @@
       "revId": "5a4de5eeaafd8fcded6d38c7805b52cbf011b71a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22a32dfe_92707a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-26T10:51:45Z",
+      "side": 1,
+      "message": "Nice solution! Looking good, will take another look once the bots are green (please ping).",
+      "revId": "5a4de5eeaafd8fcded6d38c7805b52cbf011b71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
