@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1000e5e0_ca0bc065",
+        "filename": "test/mjsunit/regress-1120905.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-26T12:41:38Z",
+      "side": 1,
+      "message": "nit: Please use the short copyright header in all new files. E.g. https://source.chromium.org/chromium/chromium/src/+/master:v8/test/mjsunit/regress/regress-926036.js;l\u003d1",
+      "revId": "d721dc8f14c2756720db9f06ee606dc9e482370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8ae41e_12cf1ddb",
+        "filename": "test/mjsunit/regress-1120905.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-26T12:41:38Z",
+      "side": 1,
+      "message": "nit: This looks like some fuzzer construct. Could you make it more imperative to make it more readable? (unless the sequence expression is essential for the repro)",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "d721dc8f14c2756720db9f06ee606dc9e482370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
