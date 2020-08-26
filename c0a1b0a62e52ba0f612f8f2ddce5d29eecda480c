@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bdb6491_f7d9b0b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-26T15:45:47Z",
+      "side": 1,
+      "message": "Ross PTAL\nGeorg and Nico FYI",
+      "revId": "c0a1b0a62e52ba0f612f8f2ddce5d29eecda480c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "396741b2_4e89acd2",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-26T15:45:47Z",
+      "side": 1,
+      "message": "This is a list which is empty for now.",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 48
+      },
+      "revId": "c0a1b0a62e52ba0f612f8f2ddce5d29eecda480c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73e59c88_2847e08c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3719,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-26T15:45:47Z",
+      "side": 1,
+      "message": "There are a couple of drive-by changes like this one, which were on the CL that I am relanding.",
+      "range": {
+        "startLine": 3719,
+        "startChar": 28,
+        "endLine": 3719,
+        "endChar": 53
+      },
+      "revId": "c0a1b0a62e52ba0f612f8f2ddce5d29eecda480c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
