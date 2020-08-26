@@ -50,6 +50,24 @@
       "revId": "b03b5e378a645bab3d55acef4e1e93aae4e83249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa7d1662_68bff2fa",
+        "filename": "test/common/wasm/wasm-module-runner.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-26T11:51:17Z",
+      "side": 1,
+      "message": "The comment above spans those two declarations, which is why I kept them together. Would you recommend repeating the comment then?",
+      "parentUuid": "fd90146e_96300e09",
+      "revId": "b03b5e378a645bab3d55acef4e1e93aae4e83249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
