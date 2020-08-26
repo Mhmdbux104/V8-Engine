@@ -150,6 +150,24 @@
       "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff0fbf07_282d8809",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T05:57:04Z",
+      "side": 1,
+      "message": "Replied offline with a suggestion on how to address the comments above (offsets as constants and is_standard_layout).",
+      "parentUuid": "3745886c_ff11b375",
+      "revId": "87dd2a618e3505ba4a4eb79a024fa175ffad0a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
