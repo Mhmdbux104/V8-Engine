@@ -5566,6 +5566,10 @@ void Heap::TearDown() {
   scavenger_collector_.reset();
   array_buffer_sweeper_.reset();
   incremental_marking_.reset();
+
+  if (FLAG_concurrent_marking || FLAG_parallel_marking) {
+    concurrent_marking_->Pause();
+  }
   concurrent_marking_.reset();
 
   gc_idle_time_handler_.reset();
