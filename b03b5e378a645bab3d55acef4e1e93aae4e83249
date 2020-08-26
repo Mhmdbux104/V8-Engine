@@ -16,6 +16,40 @@
       "revId": "b03b5e378a645bab3d55acef4e1e93aae4e83249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "199d5aee_086ce65e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-26T11:50:11Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "b03b5e378a645bab3d55acef4e1e93aae4e83249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd90146e_96300e09",
+        "filename": "test/common/wasm/wasm-module-runner.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-26T11:50:11Z",
+      "side": 1,
+      "message": "Please add a newline between declarations.",
+      "revId": "b03b5e378a645bab3d55acef4e1e93aae4e83249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
