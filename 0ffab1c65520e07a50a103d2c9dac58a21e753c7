@@ -46,6 +46,30 @@
       "revId": "0ffab1c65520e07a50a103d2c9dac58a21e753c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc2d2b3_a08adbd4",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3114,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-26T10:33:32Z",
+      "side": 0,
+      "message": "In a way, yes. However, elements it\u0027s not always RawPtrT. Then, there is no way to eliminate ParameterMode without eliminating this version since they would have the same position and number of parameters.\n\nSince StoreElement needs a second look for elements and value nevertheless, I think this is acceptable.",
+      "parentUuid": "08528261_39dd8e72",
+      "range": {
+        "startLine": 3111,
+        "startChar": 0,
+        "endLine": 3114,
+        "endChar": 3
+      },
+      "revId": "0ffab1c65520e07a50a103d2c9dac58a21e753c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
