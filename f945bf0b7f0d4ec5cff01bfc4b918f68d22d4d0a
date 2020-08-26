@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f5d2b24_c08743be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2020-08-26T00:12:40Z",
+      "side": 1,
+      "message": "Is it feasible to implement tests and/or DCHECKs for this code? It seems like it might be fragile in the face of future changes to the JSEntry function...",
+      "revId": "f945bf0b7f0d4ec5cff01bfc4b918f68d22d4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
