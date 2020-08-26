@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "bf586dbf_dcea980b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T06:11:16Z",
+      "side": 1,
+      "message": "nit: typo",
+      "revId": "36b0ebf74025ca337912940f90af50749a8d2efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41a6f6f5_ce95de43",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -33,6 +50,23 @@
       "revId": "36b0ebf74025ca337912940f90af50749a8d2efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f80f8c1c_53e450f1",
+        "filename": "test/mjsunit/regress-1120905.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-26T06:11:16Z",
+      "side": 1,
+      "message": "nit: line length",
+      "revId": "36b0ebf74025ca337912940f90af50749a8d2efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
