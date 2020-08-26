@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2efd3c35_eb9140ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1401232
+      },
+      "writtenOn": "2020-08-26T16:50:37Z",
+      "side": 1,
+      "message": "machenbach@, it looks like the Clang in the node trybots is old and doesn\u0027t recognize the flag I\u0027m trying to add. Do you know who updates that Clang?",
+      "revId": "4be34fcff8be4ffe402adb676acc112370986901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
