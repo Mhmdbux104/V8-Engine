@@ -16,6 +16,46 @@
       "revId": "ccb9b6c99ee3983fa5d6c123603c9783a88833ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac6c0ebe_47a59da5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-26T18:21:04Z",
+      "side": 1,
+      "message": "Looking good!",
+      "revId": "ccb9b6c99ee3983fa5d6c123603c9783a88833ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b22b099_eb6be88d",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-26T18:21:04Z",
+      "side": 1,
+      "message": "In the existing implementation each tasks starts from its own index to avoid contention.\n\nCan we do a similar heuristic here?",
+      "range": {
+        "startLine": 201,
+        "startChar": 18,
+        "endLine": 201,
+        "endChar": 19
+      },
+      "revId": "ccb9b6c99ee3983fa5d6c123603c9783a88833ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
