@@ -88,6 +88,24 @@
       "revId": "f945bf0b7f0d4ec5cff01bfc4b918f68d22d4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213b3871_9bedb9fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2020-08-26T15:40:34Z",
+      "side": 1,
+      "message": "Thanks, the static assert helps.\n\nTests are still important though: we\u0027ll be relying on the sampled profiles in Chrome to investigate Core Web Vitals performance regressions. It\u0027s important to avoid silently introducing stack unwinding regressions, which would prevent us from obtaining profiling coverage of Chrome releases.",
+      "parentUuid": "1169932c_6a4c3eb3",
+      "revId": "f945bf0b7f0d4ec5cff01bfc4b918f68d22d4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
