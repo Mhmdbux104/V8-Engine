@@ -86,6 +86,24 @@
       "revId": "b03b5e378a645bab3d55acef4e1e93aae4e83249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99dbe4e7_e094d39d",
+        "filename": "test/common/wasm/wasm-module-runner.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-26T12:53:53Z",
+      "side": 1,
+      "message": "Ack, added the newline and extended the comment to make the relation between the two methods clear.",
+      "parentUuid": "2c42b874_7fb3a803",
+      "revId": "b03b5e378a645bab3d55acef4e1e93aae4e83249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
