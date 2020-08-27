@@ -14,18 +14,39 @@ namespace wasm {
 // The implementation is compact enough to implement it inline here. If it gets
 // much bigger, we might want to split it in a separate file per architecture.
 #if V8_TARGET_ARCH_X64
+namespace {
+
+int64_t TargetOffset(Address target, Address from) {
+  int64_t displacement = static_cast<int64_t>(
+      target - from - JumpTableAssembler::kNearJmpInstrSize);
+  return displacement;
+}
+
+bool IsNearJumpTarget(JumpTableAssembler* jtasm, Address target) {
+  int offset = jtasm->pc_offset();
+  Address from = jtasm->rx_addr() + offset;
+  return is_int32(TargetOffset(target, from));
+}
+
+void NearJump(JumpTableAssembler* jtasm, Address target) {
+  DCHECK(IsNearJumpTarget(jtasm, target));
+  Address from = jtasm->rx_addr() + jtasm->pc_offset();
+  int32_t offset = static_cast<int32_t>(TargetOffset(target, from));
+  jtasm->near_jmp(offset, RelocInfo::NONE);  // 5 bytes
+}
+
+}  // namespace
+
 void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
                                                  Address lazy_compile_target) {
   // Use a push, because mov to an extended register takes 6 bytes.
-  pushq_imm32(func_index);            // 5 bytes
-  EmitJumpSlot(lazy_compile_target);  // 5 bytes
+  pushq_imm32(func_index);              // 5 bytes
+  NearJump(this, lazy_compile_target);  // 5 bytes
 }
 
 bool JumpTableAssembler::EmitJumpSlot(Address target) {
-  intptr_t displacement = static_cast<intptr_t>(
-      reinterpret_cast<byte*>(target) - pc_ - kNearJmpInstrSize);
-  if (!is_int32(displacement)) return false;
-  near_jmp(displacement, RelocInfo::NONE);  // 5 bytes
+  if (!IsNearJumpTarget(this, target)) return false;
+  NearJump(this, target);  // 5 bytes
   return true;
 }
 
@@ -131,26 +152,47 @@ void JumpTableAssembler::NopBytes(int bytes) {
 }
 
 #elif V8_TARGET_ARCH_ARM64
+namespace {
+
+int64_t TargetOffset(Address target, Address from) {
+  return static_cast<int64_t>(target - from) / kInstrSize;
+}
+
+bool IsNearJumpTarget(JumpTableAssembler* jtasm, Address target) {
+  int offset = jtasm->pc_offset();
+  Address from = jtasm->rx_addr() + offset;
+  return TurboAssembler::IsNearCallOffset(TargetOffset(target, from));
+}
+
+void NearJump(JumpTableAssembler* jtasm, Address target) {
+  DCHECK(IsNearJumpTarget(jtasm, target));
+  Address from = jtasm->rx_addr() + jtasm->pc_offset();
+  int offset = static_cast<int>(TargetOffset(target, from));
+  jtasm->near_jump(offset, RelocInfo::NONE);
+}
+
+}  // namespace
+
 void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
                                                  Address lazy_compile_target) {
   int start = pc_offset();
   CodeEntry();                                             // 0-1 instr
   Mov(kWasmCompileLazyFuncIndexRegister.W(), func_index);  // 1-2 instr
-  Jump(lazy_compile_target, RelocInfo::NONE);              // 1 instr
+  DCHECK(IsNearJumpTarget(this, lazy_compile_target));
+  NearJump(this, lazy_compile_target);  // 1 instr
   int nop_bytes = start + kLazyCompileTableSlotSize - pc_offset();
   DCHECK(nop_bytes == 0 || nop_bytes == kInstrSize);
   if (nop_bytes) nop();
 }
 
 bool JumpTableAssembler::EmitJumpSlot(Address target) {
-  if (!TurboAssembler::IsNearCallOffset(
-          (reinterpret_cast<byte*>(target) - pc_) / kInstrSize)) {
+  if (!IsNearJumpTarget(this, target)) {
     return false;
   }
 
   CodeEntry();
 
-  Jump(target, RelocInfo::NONE);
+  NearJump(this, target);
   return true;
 }
 

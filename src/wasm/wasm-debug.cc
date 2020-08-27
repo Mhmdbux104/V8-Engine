@@ -171,7 +171,8 @@ Address FindNewPC(WasmFrame* frame, WasmCode* wasm_code, int byte_offset,
   // Find the size of the call instruction by computing the distance from the
   // source position entry to the return address.
   WasmCode* old_code = frame->wasm_code();
-  int pc_offset = static_cast<int>(frame->pc() - old_code->instruction_start());
+  int pc_offset =
+      static_cast<int>(frame->pc() - old_code->rx_instruction_start());
   Vector<const uint8_t> old_pos_table = old_code->source_positions();
   SourcePositionTableIterator old_it(old_pos_table);
   int call_offset = -1;
@@ -193,7 +194,7 @@ Address FindNewPC(WasmFrame* frame, WasmCode* wasm_code, int byte_offset,
   if (return_location == kAfterBreakpoint) {
     while (!it.is_statement()) it.Advance();
     DCHECK_EQ(byte_offset, it.source_position().ScriptOffset());
-    return wasm_code->instruction_start() + it.code_offset() +
+    return wasm_code->rx_instruction_start() + it.code_offset() +
            call_instruction_size;
   }
 
@@ -203,7 +204,8 @@ Address FindNewPC(WasmFrame* frame, WasmCode* wasm_code, int byte_offset,
     code_offset = it.code_offset();
     it.Advance();
   } while (!it.done() && it.source_position().ScriptOffset() == byte_offset);
-  return wasm_code->instruction_start() + code_offset + call_instruction_size;
+  return wasm_code->rx_instruction_start() + code_offset +
+         call_instruction_size;
 }
 
 }  // namespace
@@ -650,7 +652,7 @@ class DebugInfoImpl {
     FrameInspectionScope(DebugInfoImpl* debug_info, Address pc)
         : code(debug_info->native_module_->engine()->code_manager()->LookupCode(
               pc)),
-          pc_offset(static_cast<int>(pc - code->instruction_start())),
+          pc_offset(static_cast<int>(pc - code->rx_instruction_start())),
           debug_side_table(
               code->is_inspectable()
                   ? debug_info->GetDebugSideTable(

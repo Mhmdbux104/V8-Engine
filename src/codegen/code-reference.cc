@@ -32,14 +32,11 @@ struct WasmOps {
   const wasm::WasmCode* code;
 
   Address constant_pool() const { return code->constant_pool(); }
-  Address instruction_start() const {
-    return reinterpret_cast<Address>(code->instructions().begin());
-  }
+  Address instruction_start() const { return code->rx_instruction_start(); }
   Address instruction_end() const {
-    return reinterpret_cast<Address>(code->instructions().begin() +
-                                     code->instructions().size());
+    return code->rx_instruction_start() + code->instruction_size();
   }
-  int instruction_size() const { return code->instructions().length(); }
+  int instruction_size() const { return code->instruction_size(); }
   const byte* relocation_start() const { return code->reloc_info().begin(); }
   const byte* relocation_end() const {
     return code->reloc_info().begin() + code->reloc_info().length();

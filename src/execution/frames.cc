@@ -1826,7 +1826,7 @@ void WasmFrame::Print(StringStream* accumulator, PrintMode mode,
                                   ->wasm_engine()
                                   ->code_manager()
                                   ->LookupCode(pc())
-                                  ->instruction_start();
+                                  ->rx_instruction_start();
   Vector<const uint8_t> raw_func_name =
       module_object().GetRawFunctionName(function_index());
   const int kMaxPrintedFunctionName = 64;
@@ -1888,7 +1888,7 @@ int WasmFrame::position() const {
 
 int WasmFrame::byte_offset() const {
   wasm::WasmCode* code = wasm_code();
-  int offset = static_cast<int>(pc() - code->instruction_start());
+  int offset = static_cast<int>(pc() - code->rx_instruction_start());
   return code->GetSourcePositionBefore(offset);
 }
 
@@ -1905,7 +1905,7 @@ void WasmFrame::Summarize(std::vector<FrameSummary>* functions) const {
   // since this code object is part of our stack.
   wasm::WasmCodeRefScope code_ref_scope;
   wasm::WasmCode* code = wasm_code();
-  int offset = static_cast<int>(pc() - code->instruction_start());
+  int offset = static_cast<int>(pc() - code->rx_instruction_start());
   Handle<WasmInstanceObject> instance(wasm_instance(), isolate());
   FrameSummary::WasmFrameSummary summary(isolate(), instance, code, offset,
                                          at_to_number_conversion());
@@ -1920,7 +1920,7 @@ bool WasmFrame::at_to_number_conversion() const {
           ? isolate()->wasm_engine()->code_manager()->LookupCode(callee_pc())
           : nullptr;
   if (!code || code->kind() != wasm::WasmCode::kWasmToJsWrapper) return false;
-  int offset = static_cast<int>(callee_pc() - code->instruction_start());
+  int offset = static_cast<int>(callee_pc() - code->rx_instruction_start());
   int pos = code->GetSourcePositionBefore(offset);
   // The imported call has position 0, ToNumber has position 1.
   // If there is no source position available, this is also not a ToNumber call.
@@ -1933,7 +1933,7 @@ int WasmFrame::LookupExceptionHandlerInTable() {
       isolate()->wasm_engine()->code_manager()->LookupCode(pc());
   if (!code->IsAnonymous() && code->handler_table_size() > 0) {
     HandlerTable table(code);
-    int pc_offset = static_cast<int>(pc() - code->instruction_start());
+    int pc_offset = static_cast<int>(pc() - code->rx_instruction_start());
     return table.LookupReturn(pc_offset);
   }
   return -1;
