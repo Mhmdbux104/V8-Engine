@@ -68,6 +68,24 @@
       "revId": "3daf4d33b0c44cad03c9fa2d431f3cdf351a0932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23b7130_59242e0e",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T14:05:17Z",
+      "side": 1,
+      "message": "Ack, even nicer, thanks!",
+      "parentUuid": "c4abe74a_b2478104",
+      "revId": "3daf4d33b0c44cad03c9fa2d431f3cdf351a0932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
