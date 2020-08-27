@@ -2380,7 +2380,7 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
     }
     bind(&regular_invoke);
   } else {
-    Move(rax, actual_parameter_count);
+    Move(kJavaScriptCallArgCountRegister, actual_parameter_count);
   }
 }
 
@@ -2430,8 +2430,8 @@ void TurboAssembler::StubPrologue(StackFrame::Type type) {
 void TurboAssembler::Prologue() {
   pushq(rbp);  // Caller's frame pointer.
   movq(rbp, rsp);
-  Push(rsi);  // Callee's context.
-  Push(rdi);  // Callee's JS function.
+  Push(kContextRegister);               // Callee's context.
+  Push(kJavaScriptCallTargetRegister);  // Callee's JS function.
 }
 
 void TurboAssembler::EnterFrame(StackFrame::Type type) {
