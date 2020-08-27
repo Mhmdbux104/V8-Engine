@@ -337,8 +337,8 @@ void PerfBasicLogger::LogRecordedBuffer(Handle<AbstractCode> code,
 
 void PerfBasicLogger::LogRecordedBuffer(const wasm::WasmCode* code,
                                         const char* name, int length) {
-  WriteLogRecordedBuffer(static_cast<uintptr_t>(code->instruction_start()),
-                         code->instructions().length(), name, length);
+  WriteLogRecordedBuffer(static_cast<uintptr_t>(code->rx_instruction_start()),
+                         code->instruction_size(), name, length);
 }
 #endif  // V8_OS_LINUX
 
@@ -614,12 +614,12 @@ void LowLevelLogger::LogRecordedBuffer(const wasm::WasmCode* code,
                                        const char* name, int length) {
   CodeCreateStruct event;
   event.name_size = length;
-  event.code_address = code->instruction_start();
-  event.code_size = code->instructions().length();
+  event.code_address = code->rx_instruction_start();
+  event.code_size = code->instruction_size();
   LogWriteStruct(event);
   LogWriteBytes(name, length);
-  LogWriteBytes(reinterpret_cast<const char*>(code->instruction_start()),
-                code->instructions().length());
+  LogWriteBytes(reinterpret_cast<const char*>(code->rx_instruction_start()),
+                code->instruction_size());
 }
 
 void LowLevelLogger::CodeMoveEvent(AbstractCode from, AbstractCode to) {
@@ -697,8 +697,8 @@ void JitLogger::LogRecordedBuffer(const wasm::WasmCode* code, const char* name,
   memset(static_cast<void*>(&event), 0, sizeof(event));
   event.type = JitCodeEvent::CODE_ADDED;
   event.code_type = JitCodeEvent::JIT_CODE;
-  event.code_start = code->instructions().begin();
-  event.code_len = code->instructions().length();
+  event.code_start = reinterpret_cast<void*>(code->rx_instruction_start());
+  event.code_len = code->instruction_size();
   event.name.str = name;
   event.name.len = length;
   event.isolate = reinterpret_cast<v8::Isolate*>(isolate_);
@@ -1360,9 +1360,10 @@ void Logger::CodeCreateEvent(LogEventsAndTags tag, const wasm::WasmCode* code,
   std::unique_ptr<Log::MessageBuilder> msg_ptr = log_->NewMessageBuilder();
   if (!msg_ptr) return;
   Log::MessageBuilder& msg = *msg_ptr.get();
-  AppendCodeCreateHeader(msg, tag, CodeKind::WASM_FUNCTION,
-                         code->instructions().begin(),
-                         code->instructions().length(), &timer_);
+  AppendCodeCreateHeader(
+      msg, tag, CodeKind::WASM_FUNCTION,
+      reinterpret_cast<uint8_t*>(code->rx_instruction_start()),
+      code->instruction_size(), &timer_);
   DCHECK(!name.empty());
   msg.AppendString(name);
 

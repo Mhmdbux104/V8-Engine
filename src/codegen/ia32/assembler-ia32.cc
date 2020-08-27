@@ -1681,6 +1681,12 @@ void Assembler::jmp(Address entry, RelocInfo::Mode rmode) {
   }
 }
 
+void Assembler::jmp(uint32_t offset) {
+  EnsureSpace ensure_space(this);
+  EMIT(0xE9);
+  emit(offset);
+}
+
 void Assembler::jmp(Operand adr) {
   EnsureSpace ensure_space(this);
   EMIT(0xFF);
@@ -3167,10 +3173,10 @@ void Assembler::GrowBuffer() {
   // Relocate pc-relative references.
   int mode_mask = RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET);
   DCHECK_EQ(mode_mask, RelocInfo::kApplyMask & mode_mask);
-  Vector<byte> instructions{buffer_start_, static_cast<size_t>(pc_offset())};
   Vector<const byte> reloc_info{reloc_info_writer.pos(), reloc_size};
-  for (RelocIterator it(instructions, reloc_info, 0, mode_mask); !it.done();
-       it.next()) {
+  for (RelocIterator it(reinterpret_cast<Address>(buffer_start_), reloc_info, 0,
+                        mode_mask);
+       !it.done(); it.next()) {
     it.rinfo()->apply(pc_delta);
   }
 

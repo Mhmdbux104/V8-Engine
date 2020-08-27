@@ -107,28 +107,29 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
     return slot_count * kLazyCompileTableSlotSize;
   }
 
-  static void GenerateLazyCompileTable(Address base, uint32_t num_slots,
+  static void GenerateLazyCompileTable(Address rw_base, Address rx_base,
+                                       uint32_t num_slots,
                                        uint32_t num_imported_functions,
                                        Address wasm_compile_lazy_target) {
     uint32_t lazy_compile_table_size = num_slots * kLazyCompileTableSlotSize;
     // Assume enough space, so the Assembler does not try to grow the buffer.
-    JumpTableAssembler jtasm(base, lazy_compile_table_size + 256);
+    JumpTableAssembler jtasm(rw_base, rx_base, lazy_compile_table_size + 256);
     for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {
       DCHECK_EQ(slot_index * kLazyCompileTableSlotSize, jtasm.pc_offset());
       jtasm.EmitLazyCompileJumpSlot(slot_index + num_imported_functions,
                                     wasm_compile_lazy_target);
     }
     DCHECK_EQ(lazy_compile_table_size, jtasm.pc_offset());
-    FlushInstructionCache(base, lazy_compile_table_size);
+    FlushInstructionCache(rx_base, lazy_compile_table_size);
   }
 
-  static void GenerateFarJumpTable(Address base, Address* stub_targets,
-                                   int num_runtime_slots,
+  static void GenerateFarJumpTable(Address rw_base, Address rx_base,
+                                   Address* stub_targets, int num_runtime_slots,
                                    int num_function_slots) {
     uint32_t table_size =
         SizeForNumberOfFarJumpSlots(num_runtime_slots, num_function_slots);
     // Assume enough space, so the Assembler does not try to grow the buffer.
-    JumpTableAssembler jtasm(base, table_size + 256);
+    JumpTableAssembler jtasm(rw_base, rx_base, table_size + 256);
     int offset = 0;
     for (int index = 0; index < num_runtime_slots + num_function_slots;
          ++index) {
@@ -136,36 +137,46 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
       // Functions slots initially jump to themselves. They are patched before
       // being used.
       Address target =
-          index < num_runtime_slots ? stub_targets[index] : base + offset;
+          index < num_runtime_slots ? stub_targets[index] : rx_base + offset;
+      // {target} is an executable address of an embedded builtin here.
       jtasm.EmitFarJumpSlot(target);
       offset += kFarJumpTableSlotSize;
       DCHECK_EQ(offset, jtasm.pc_offset());
     }
-    FlushInstructionCache(base, table_size);
+    FlushInstructionCache(rx_base, table_size);
   }
 
-  static void PatchJumpTableSlot(Address jump_table_slot,
-                                 Address far_jump_table_slot, Address target) {
+  static void PatchJumpTableSlot(Address rw_jump_table_slot,
+                                 Address rx_jump_table_slot,
+                                 Address rw_far_jump_table_slot,
+                                 Address rx_far_jump_table_slot,
+                                 Address target) {
     // First, try to patch the jump table slot.
-    JumpTableAssembler jtasm(jump_table_slot);
+    JumpTableAssembler jtasm(rw_jump_table_slot, rx_jump_table_slot);
     if (!jtasm.EmitJumpSlot(target)) {
       // If that fails, we need to patch the far jump table slot, and then
       // update the jump table slot to jump to this far jump table slot.
-      DCHECK_NE(kNullAddress, far_jump_table_slot);
-      JumpTableAssembler::PatchFarJumpSlot(far_jump_table_slot, target);
-      CHECK(jtasm.EmitJumpSlot(far_jump_table_slot));
+      DCHECK_NE(kNullAddress, rw_far_jump_table_slot);
+      DCHECK_NE(kNullAddress, rx_far_jump_table_slot);
+      JumpTableAssembler::PatchFarJumpSlot(rw_far_jump_table_slot, target);
+      CHECK(jtasm.EmitJumpSlot(rx_far_jump_table_slot));
     }
     jtasm.NopBytes(kJumpTableSlotSize - jtasm.pc_offset());
-    FlushInstructionCache(jump_table_slot, kJumpTableSlotSize);
+    FlushInstructionCache(rx_jump_table_slot, kJumpTableSlotSize);
   }
+
+  Address rx_addr() { return rx_addr_; }
 
  private:
   // Instantiate a {JumpTableAssembler} for patching.
-  explicit JumpTableAssembler(Address slot_addr, int size = 256)
-      : MacroAssembler(nullptr, JumpTableAssemblerOptions(),
-                       CodeObjectRequired::kNo,
-                       ExternalAssemblerBuffer(
-                           reinterpret_cast<uint8_t*>(slot_addr), size)) {}
+  explicit JumpTableAssembler(Address rw_addr, Address rx_addr, int size = 256)
+      : MacroAssembler(
+            nullptr, JumpTableAssemblerOptions(), CodeObjectRequired::kNo,
+            ExternalAssemblerBuffer(reinterpret_cast<uint8_t*>(rw_addr), size)),
+        rx_addr_(rx_addr) {}
+
+  // The RX view of the start of the "buffer".
+  Address rx_addr_;
 
 // To allow concurrent patching of the jump table entries, we need to ensure
 // that the instruction containing the call target does not cross cache-line

@@ -461,6 +461,7 @@ class Instruction {
   static bool IsValidPCRelOffset(ptrdiff_t offset) { return is_int21(offset); }
   void SetPCRelImmTarget(const AssemblerOptions& options, Instruction* target);
   void SetBranchImmTarget(Instruction* target);
+  void SetBranchImmDistance(ptrdiff_t target_distance);
 };
 
 // Simulator/Debugger debug instructions ---------------------------------------

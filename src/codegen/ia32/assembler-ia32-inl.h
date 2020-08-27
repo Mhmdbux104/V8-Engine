@@ -59,11 +59,11 @@ void RelocInfo::apply(intptr_t delta) {
                          RelocInfo::ModeMask(RelocInfo::RUNTIME_ENTRY)));
   if (IsRuntimeEntry(rmode_) || IsCodeTarget(rmode_) ||
       IsOffHeapTarget(rmode_)) {
-    base::WriteUnalignedValue(pc_,
+    base::WriteUnalignedValue(writable_pc_,
                               base::ReadUnalignedValue<int32_t>(pc_) - delta);
   } else if (IsInternalReference(rmode_)) {
     // Absolute code pointer inside code object moves with the code object.
-    base::WriteUnalignedValue(pc_,
+    base::WriteUnalignedValue(writable_pc_,
                               base::ReadUnalignedValue<int32_t>(pc_) + delta);
   }
 }
@@ -118,7 +118,7 @@ Address RelocInfo::target_external_reference() {
 void RelocInfo::set_target_external_reference(
     Address target, ICacheFlushMode icache_flush_mode) {
   DCHECK(rmode_ == RelocInfo::EXTERNAL_REFERENCE);
-  WriteUnalignedValue(pc_, target);
+  WriteUnalignedValue(writable_pc_, target);
   if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
     FlushInstructionCache(pc_, sizeof(Address));
   }
@@ -160,7 +160,7 @@ void RelocInfo::WipeOut() {
   } else if (IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_) ||
              IsOffHeapTarget(rmode_)) {
     // Effectively write zero into the relocation.
-    Assembler::set_target_address_at(pc_, constant_pool_,
+    Assembler::set_target_address_at(writable_pc_, pc_, constant_pool_,
                                      pc_ + sizeof(int32_t));
   } else {
     UNREACHABLE();
@@ -234,10 +234,10 @@ Address Assembler::target_address_at(Address pc, Address constant_pool) {
   return pc + sizeof(int32_t) + ReadUnalignedValue<int32_t>(pc);
 }
 
-void Assembler::set_target_address_at(Address pc, Address constant_pool,
-                                      Address target,
+void Assembler::set_target_address_at(Address writable_pc, Address pc,
+                                      Address constant_pool, Address target,
                                       ICacheFlushMode icache_flush_mode) {
-  WriteUnalignedValue(pc, target - (pc + sizeof(int32_t)));
+  WriteUnalignedValue(writable_pc, target - (pc + sizeof(int32_t)));
   if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
     FlushInstructionCache(pc, sizeof(int32_t));
   }
@@ -245,7 +245,7 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
 
 void Assembler::deserialization_set_special_target_at(
     Address instruction_payload, Code code, Address target) {
-  set_target_address_at(instruction_payload,
+  set_target_address_at(instruction_payload, instruction_payload,
                         !code.is_null() ? code.constant_pool() : kNullAddress,
                         target);
 }
@@ -281,8 +281,8 @@ void Assembler::emit_near_disp(Label* L) {
 }
 
 void Assembler::deserialization_set_target_internal_reference_at(
-    Address pc, Address target, RelocInfo::Mode mode) {
-  WriteUnalignedValue(pc, target);
+    Address writable_pc, Address target, RelocInfo::Mode mode) {
+  WriteUnalignedValue(writable_pc, target);
 }
 
 void Operand::set_sib(ScaleFactor scale, Register index, Register base) {

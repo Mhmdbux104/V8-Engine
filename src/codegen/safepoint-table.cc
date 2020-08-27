@@ -20,9 +20,10 @@ SafepointTable::SafepointTable(Code code)
                      code.stack_slots(), true) {}
 
 SafepointTable::SafepointTable(const wasm::WasmCode* code)
-    : SafepointTable(code->instruction_start(),
-                     code->instruction_start() + code->safepoint_table_offset(),
-                     code->stack_slots(), false) {}
+    : SafepointTable(
+          code->rx_instruction_start(),
+          code->rx_instruction_start() + code->safepoint_table_offset(),
+          code->stack_slots(), false) {}
 
 SafepointTable::SafepointTable(Address instruction_start,
                                Address safepoint_table_address,
