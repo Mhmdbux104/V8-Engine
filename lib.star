@@ -87,7 +87,7 @@ multibot_caches = [
     ),
 ]
 
-def v8_try_builder(**kv_args):
+def try_builder(**kv_args):
     v8_builder(**kv_args)
 
 def v8_builder(**kv_args):
@@ -118,15 +118,18 @@ branch_console_dict = {
     ("ci.br.stable", "ports"): "br.stable.ports",
 }
 
-def v8_branch_coverage_builder(**kv_args):
+def branch_coverage_builder(**kv_args):
+    builder_names = []
     for bucket_name in ["ci", "ci.br.beta", "ci.br.stable"]:
         args = dict(kv_args)
         triggered_by_gitiles = args.pop("triggered_by_gitiles")
         if triggered_by_gitiles:
             args["triggered_by"] = [trigger_dict[bucket_name]]
+        builder_names.append(args["name"])
         v8_basic_builder(defaults_ci, bucket = bucket_name, **args)
+    return builder_names
 
-def v8_try_ng_pair(name, **kv_args):
+def try_ng_pair(name, **kv_args):
     triggered_timeout = kv_args.pop("triggered_timeout", None)
     kv_args["properties"]["triggers"] = [name + "_ng_triggered"]
     cq_tg = kv_args.pop("cq_properties_trigger", None)
@@ -140,7 +143,7 @@ def v8_try_ng_pair(name, **kv_args):
         cq_properties = cq_td,
     )
 
-def v8_auto(name, recipe, cipd_package = None, cipd_version = None, execution_timeout = None, properties = None, **kv_args):
+def auto_builder(name, recipe, cipd_package = None, cipd_version = None, execution_timeout = None, properties = None, **kv_args):
     properties = dict((properties or {}).items() + goma_props.items())
     executable = dict()
     executable["name"] = recipe
@@ -160,23 +163,7 @@ def v8_auto(name, recipe, cipd_package = None, cipd_version = None, execution_ti
         **kv_args
     )
 
-def v8_perf_builder(**kv_args):
-    properties = {"triggers_proxy": True, "build_config": "Release", "mastername": "client.v8.perf"}
-    extra_properties = kv_args.pop("properties", None)
-    if extra_properties:
-        properties.update(extra_properties)
-    v8_builder(
-        bucket = "ci",
-        triggered_by = ["v8-trigger"],
-        triggering_policy = scheduler.policy(
-            kind = scheduler.GREEDY_BATCHING_KIND,
-            max_batch_size = 1,
-        ),
-        dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
-        properties = properties,
-        use_goma = GOMA.DEFAULT,
-        **kv_args
-    )
+
 
 def fix_args(defaults, **kv_args):
     args = dict(kv_args)

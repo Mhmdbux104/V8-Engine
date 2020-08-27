@@ -1,6 +1,6 @@
-load("//lib.star", "v8_auto", "v8_builder")
+load("//lib/lib.star", "auto_builder", "v8_builder")
 
-v8_auto(
+auto_builder(
     name = "Auto-tag",
     recipe = "v8/auto_tag",
     execution_timeout = 21600,
@@ -12,7 +12,7 @@ v8_auto(
     ),
     triggered_by = ["v8-trigger-branches-auto-tag"],
 )
-v8_auto(
+auto_builder(
     name = "V8 lkgr finder",
     recipe = "lkgr_finder",
     cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/infra",
@@ -23,32 +23,32 @@ v8_auto(
     },
     schedule = "8,23,38,53 * * * *",
 )
-v8_auto(
+auto_builder(
     name = "Auto-roll - push",
     recipe = "v8/auto_roll_push",
     schedule = "12,27,42,57 * * * *",
 )
-v8_auto(
+auto_builder(
     name = "Auto-roll - deps",
     recipe = "v8/auto_roll_deps",
     schedule = "0,15,30,45 * * * *",
 )
-v8_auto(
+auto_builder(
     name = "Auto-roll - v8 deps",
     recipe = "v8/auto_roll_v8_deps",
     schedule = "0 3 * * *",
 )
-v8_auto(
+auto_builder(
     name = "Auto-roll - test262",
     recipe = "v8/auto_roll_v8_deps",
     schedule = "0 14 * * *",
 )
-v8_auto(
+auto_builder(
     name = "Auto-roll - wasm-spec",
     recipe = "v8/auto_roll_v8_deps",
     schedule = "0 4 * * *",
 )
-v8_auto(
+auto_builder(
     name = "Auto-roll - release process",
     recipe = "v8/auto_roll_release_process",
     schedule = "10,25,40,55 * * * *",
