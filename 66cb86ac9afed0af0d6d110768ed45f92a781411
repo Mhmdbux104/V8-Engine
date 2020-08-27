@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ae21a23_64bc8b15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-27T05:25:08Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this paragraph, and why you don\u0027t do the staging according to https://v8.dev/docs/wasm-shipping-checklist#how-to-stage-a-webassembly-feature.\n\nMy questions are: Would it make sense to run the simd spec tests on our bots, at least the core spec tests?\n\nDoes the spec say that SIMD not exposed to JS, or is it just that the V8 implementation has not been done yet? If it\u0027s part of the spec, then the js-api tests of the SIMD proposal should just be the same as the js-api tests in the main spec. In that case it would not matter if we enable the tests, because they get de-duplicated. If the V8 implementation is missing, we could just skip the js-api tests (or stage SIMD only when the implementation is done). If the js-api tests are just out-dated in the SIMD proposal, then we can also just skip them.\n\nMy preferred solution would be to follow the normal staging process, and disable all the spec tests that are failing for now.\n\nIf you have problems running v8/tools/wasm/update-wasm-spec-tests.sh, I can run it for you and then upload a separate CL.",
+      "range": {
+        "startLine": 13,
+        "startChar": 51,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "66cb86ac9afed0af0d6d110768ed45f92a781411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f561de97_a38a73c8",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-27T05:25:08Z",
+      "side": 1,
+      "message": "Can you add your name here as well, as Deepti is not here at the moment.",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "66cb86ac9afed0af0d6d110768ed45f92a781411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
