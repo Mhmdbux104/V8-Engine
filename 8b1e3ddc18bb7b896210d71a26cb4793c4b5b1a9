@@ -39,6 +39,30 @@
       "revId": "8b1e3ddc18bb7b896210d71a26cb4793c4b5b1a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74602027_bfbf96c9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-27T08:58:27Z",
+      "side": 1,
+      "message": "If it is never serialized, doesn\u0027t this mean that object() is a canonical \u0026 persistent handle? Then, an allow scope shouldn\u0027t be needed.\n\nIs your point that this have a change of failing if FLAG_local_heaps is off?",
+      "parentUuid": "54ad8eeb_cb8dc278",
+      "range": {
+        "startLine": 3309,
+        "startChar": 4,
+        "endLine": 3310,
+        "endChar": 75
+      },
+      "revId": "8b1e3ddc18bb7b896210d71a26cb4793c4b5b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
