@@ -47,6 +47,7 @@ class JSCallAccessor {
  public:
   explicit JSCallAccessor(Node* call) : call_(call) {
     DCHECK(call->opcode() == IrOpcode::kJSCall ||
+           call->opcode() == IrOpcode::kJSWasmCall ||
            call->opcode() == IrOpcode::kJSConstruct);
   }
 
@@ -65,13 +66,15 @@ class JSCallAccessor {
   }
 
   int argument_count() const {
-    return (call_->opcode() == IrOpcode::kJSCall)
+    return (call_->opcode() == IrOpcode::kJSCall ||
+            call_->opcode() == IrOpcode::kJSWasmCall)
                ? JSCallNode{call_}.ArgumentCount()
                : JSConstructNode{call_}.ArgumentCount();
   }
 
   CallFrequency const& frequency() const {
-    return (call_->opcode() == IrOpcode::kJSCall)
+    return (call_->opcode() == IrOpcode::kJSCall ||
+            call_->opcode() == IrOpcode::kJSWasmCall)
                ? JSCallNode{call_}.Parameters().frequency()
                : JSConstructNode{call_}.Parameters().frequency();
   }

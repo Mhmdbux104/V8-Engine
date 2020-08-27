@@ -28,6 +28,7 @@
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/objects.h"
 #include "src/utils/address-map.h"
+#include "src/wasm/value-type.h"
 
 namespace v8 {
 namespace internal {
@@ -3956,7 +3957,53 @@ void RepresentationSelector::VisitInputs<LOWER>(Node* node) {
   int first_effect_index = NodeProperties::FirstEffectIndex(node);
   // Visit value, context and frame state inputs as tagged.
   for (int i = 0; i < first_effect_index; i++) {
-    ProcessInput<LOWER>(node, i, UseInfo::AnyTagged());
+    if (FLAG_experimental_inline_js_wasm_calls &&
+        node->op()->opcode() == IrOpcode::kJSWasmCall &&
+        (i >= 2 && i < NodeProperties::FirstContextIndex(node) - 1)) {
+      const WasmCallParameters& pc = WasmCallParametersOf(node->op());
+      WasmCallParameters& p = const_cast<WasmCallParameters&>(pc);
+      const wasm::FunctionSig* sig = p.wasm_signature();
+      int param_index = i - 2;
+      Node* input = node->InputAt(i);
+      DCHECK_NOT_NULL(input);
+      NodeInfo* input_info = GetInfo(input);
+      MachineRepresentation input_rep = input_info->representation();
+      UseInfo use = UseInfo::AnyTagged();
+      bool need_type_conversion = true;
+      wasm::ValueType value = sig->GetParam(param_index);
+      switch (value.kind()) {
+        case wasm::ValueType::kI32:
+          if (input_rep == UseInfo::TruncatingWord32().representation()) {
+            use = UseInfo::Word();
+            need_type_conversion = false;
+          }
+          break;
+        case wasm::ValueType::kI64:
+          if (input_rep == UseInfo::Word64().representation()) {
+            use = UseInfo::Word64();
+            need_type_conversion = false;
+          }
+          break;
+        case wasm::ValueType::kF32:
+          if (input_rep == UseInfo::Float32().representation()) {
+            use = UseInfo::Float32();
+            need_type_conversion = false;
+          }
+          break;
+        case wasm::ValueType::kF64:
+          if (input_rep == UseInfo::Float64().representation()) {
+            use = UseInfo::Float64();
+            need_type_conversion = false;
+          }
+          break;
+        default:
+          break;
+      }
+      p.set_need_conversion(param_index, need_type_conversion);
+      ProcessInput<LOWER>(node, i, use);
+    } else {
+      ProcessInput<LOWER>(node, i, UseInfo::AnyTagged());
+    }
   }
 }
 
