@@ -70,6 +70,30 @@
       "revId": "754ebe08388cee105e9283fae1e2bfde3842a068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02703532_6c34df17",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-27T13:20:50Z",
+      "side": 0,
+      "message": "FYI the macros have been merged (https://chromium-review.googlesource.com/c/v8/v8/+/2377690), so now you are free to rebase and use those macros",
+      "parentUuid": "dc322115_5693df80",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "revId": "754ebe08388cee105e9283fae1e2bfde3842a068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
