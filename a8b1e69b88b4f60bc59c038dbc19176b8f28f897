@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9e9cb213_0a9cfd5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-27T11:29:38Z",
+      "side": 1,
+      "message": "This CL only seems to be handling IC events",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c54c6f16_c046c038",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 20
