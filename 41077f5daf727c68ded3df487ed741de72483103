@@ -459,6 +459,24 @@
     },
     {
       "key": {
+        "uuid": "93c8872b_34183c3d",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-27T11:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd764967_50bc4552",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ef51d76_423088be",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -910,6 +928,24 @@
     },
     {
       "key": {
+        "uuid": "c26198c1_937f5e9c",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-27T11:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0f94ea_f7737b0f",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebc69705_a8d62675",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -1185,6 +1221,24 @@
     },
     {
       "key": {
+        "uuid": "07c4a674_1ee7843a",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-27T11:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a735419_6edd6e6a",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "023b0c04_aa9d1989",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -1270,6 +1324,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c78f2d_a82b6adf",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-27T11:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2ad6e30_ca187879",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1799,6 +1871,24 @@
     },
     {
       "key": {
+        "uuid": "e4ebbbb0_6bb273eb",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-27T11:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "872f8d6f_579ddb0c",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7cc38f0_1e52c140",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 7
@@ -1984,6 +2074,24 @@
       "revId": "41077f5daf727c68ded3df487ed741de72483103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fadb9d_f409039c",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-27T11:23:27Z",
+      "side": 1,
+      "message": "I think at the moment we\u0027re simply not generating code that triggers this.  A nonsensical example that would trigger this is e.g.\n\n```\n00: JMP 2\n01: FORK {1,3}\n02: JMP 1\n03: ...\n```\n\nAs discussed, I\u0027ve removed support for loops that don\u0027t consume input now, so it\u0027s not relevant anymore.",
+      "parentUuid": "877c8c73_1c9495d5",
+      "revId": "41077f5daf727c68ded3df487ed741de72483103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
