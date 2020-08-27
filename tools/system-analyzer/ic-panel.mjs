@@ -5,6 +5,7 @@
 import { Group } from './ic-model.mjs';
 import CustomIcProcessor from "./ic-processor.mjs";
 import { MapLogEvent } from "./map-processor.mjs";
+import { SourcePositionLogEvent } from './event.mjs';
 import { FocusEvent, SelectTimeEvent, SelectionEvent } from './events.mjs';
 import { defineCustomElement, V8CustomElement } from './helper.mjs';
 
@@ -12,6 +13,7 @@ defineCustomElement('ic-panel', (templateText) =>
   class ICPanel extends V8CustomElement {
     //TODO(zcankara) Entries never set
     #selectedLogEvents;
+    #sourcePositionLogEvents = [];
     #timeline;
     constructor() {
       super(templateText);
@@ -29,8 +31,9 @@ defineCustomElement('ic-panel', (templateText) =>
       this.selectedLogEvents = this.timeline.all;
       this.updateCount();
     }
-
-
+    get sourcePositionLogEvents() {
+      return this.#sourcePositionLogEvents;
+    }
     get groupKey() {
       return this.$('#group-key');
     }
@@ -107,9 +110,9 @@ defineCustomElement('ic-panel', (templateText) =>
     handleMapClick(e) {
       let entry = e.target.parentNode.entry;
       let id = entry.key;
-      let selectedMapLofEvents =
+      let selectedMapLogEvents =
         this.searchIcLogEventToMapLogEvent(id, entry.entries);
-      this.dispatchEvent(new SelectionEvent(selectedMapLofEvents));
+      this.dispatchEvent(new SelectionEvent(selectedMapLogEvents));
     }
 
     searchIcLogEventToMapLogEvent(id, icLogEvents) {
@@ -124,7 +127,19 @@ defineCustomElement('ic-panel', (templateText) =>
     }
 
     handleFilePositionClick(e) {
-      this.dispatchEvent(new FocusEvent(e.target.parentNode.entry.key));
+      let entry = e.target.parentNode.entry;
+      let filePosition =
+        this.createSourcePositionLogEvent(
+          entry.entries[0].type, entry.entries[0].time, entry.key,
+          entry.entries[0].script);
+      this.dispatchEvent(new FocusEvent(filePosition));
+    }
+
+    createSourcePositionLogEvent(type, time, filePositionLine, script) {
+      let [file, line, col] = filePositionLine.split(':');
+      let filePosition = new SourcePositionLogEvent(type, time,
+        file, line, col, script);
+      return filePosition
     }
 
     render(entries, parent) {
