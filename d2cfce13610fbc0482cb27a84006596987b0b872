@@ -67,6 +67,24 @@
       "revId": "d2cfce13610fbc0482cb27a84006596987b0b872",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d379015_b9221d28",
+        "filename": "src/compiler/escape-analysis-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-08-27T13:05:31Z",
+      "side": 1,
+      "message": "Yes, these are actually the most common cases. Constants are shared across the graph. The initial issue here was that there were multiple uses of Constant[2] with correct type of Range(2, 2), but the NodeProperties::SetType here retyped it to Range(0, \u003clargenumber\u003e) and this triggered one of the uses of this constant (a FoldConstant) that correctly assumed a Constant[2] to by typed to Range(2, 2). \n\nI think, however, if we happen to construct a constant number here that is not coming up somewhere else in the graph already (theoretically this could be possible) it is not typed, so I type it here to be safe.",
+      "parentUuid": "a790f901_b256d947",
+      "revId": "d2cfce13610fbc0482cb27a84006596987b0b872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
