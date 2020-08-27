@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a3824bad_383c47a3",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-08-27T08:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2feed9_4b0afb91",
+      "revId": "2fc466377929d49e8678d82b9a2db47ad0ae74a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9bf8bab_6dd92824",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-08-26T07:14:28Z",
       "side": 1,
       "message": "It seems like the size of this ZoneVector is at most 2. Do you think it would be possible to just create an array of size 2 here, and then potentially fill in the values, similar to https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/backend/arm/instruction-selector-arm.cc;l\u003d2304?\n\nVectors in Zones are not ideal because it is not possible to deallocate memory when they grow. Also, the vectors will live much longer than necessary.",
+      "range": {
+        "startLine": 1054,
+        "startChar": 2,
+        "endLine": 1054,
+        "endChar": 13
+      },
+      "revId": "2fc466377929d49e8678d82b9a2db47ad0ae74a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9731f922_984537b4",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-08-27T08:37:44Z",
+      "side": 1,
+      "message": "This code is actually copied from JSInliner::InlineCall(), which is certainly not a good thing. Need to refactor in such a way to reuse the existing code.",
+      "parentUuid": "e9bf8bab_6dd92824",
       "range": {
         "startLine": 1054,
         "startChar": 2,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "588d4525_bd310b5f",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-08-27T08:37:44Z",
+      "side": 1,
+      "message": "Same here.",
+      "parentUuid": "df714e8f_586429c9",
+      "revId": "2fc466377929d49e8678d82b9a2db47ad0ae74a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c554de0_0e8a46e5",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 2
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "5928ceb3_79056819",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-08-27T08:37:44Z",
+      "side": 1,
+      "message": "Ok, but the suffix \u0027_\u0027 is usually used for data members; I\u0027ll rename the local var.",
+      "parentUuid": "4c554de0_0e8a46e5",
+      "range": {
+        "startLine": 1106,
+        "startChar": 9,
+        "endLine": 1106,
+        "endChar": 16
+      },
+      "revId": "2fc466377929d49e8678d82b9a2db47ad0ae74a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37cf5610_fed9f61b",
         "filename": "src/compiler/wasm-compiler.h",
         "patchSetId": 2
@@ -93,6 +177,24 @@
       "writtenOn": "2020-08-26T07:14:28Z",
       "side": 1,
       "message": "Would it be possible to just add a static function to the header file here that returns the graph, instead of moving the whole class to the header? WasmWrapperGraphBuilder is not at all interesting for other files that include wasm-compiler.h",
+      "revId": "2fc466377929d49e8678d82b9a2db47ad0ae74a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ebce52_1758b621",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-08-27T08:37:44Z",
+      "side": 1,
+      "message": "Very good idea! It will also make the CL much smaller.",
+      "parentUuid": "37cf5610_fed9f61b",
       "revId": "2fc466377929d49e8678d82b9a2db47ad0ae74a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
