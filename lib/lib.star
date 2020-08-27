@@ -87,12 +87,21 @@ multibot_caches = [
     ),
 ]
 
-def v8_try_builder(**kv_args):
+def try_builder(**kv_args):
     v8_builder(**kv_args)
 
 def v8_builder(**kv_args):
     bucket_name = kv_args["bucket"]
+    in_console = kv_args.pop("in_console", None)
     v8_basic_builder(defaults_dict[bucket_name], **kv_args)
+    if in_console:
+        console_name, category_name = in_console.split("/")
+        luci.console_view_entry(
+            console_view = console_name,
+            builder = "%s/%s" % (bucket_name, kv_args["name"]),
+            category = category_name,
+        )
+    return kv_args["name"]
 
 def v8_basic_builder(defaults, **kv_args):
     cq_properties = kv_args.pop("cq_properties", None)
@@ -118,15 +127,16 @@ branch_console_dict = {
     ("ci.br.stable", "ports"): "br.stable.ports",
 }
 
-def v8_branch_coverage_builder(**kv_args):
+def branch_coverage_builder(**kv_args):
     for bucket_name in ["ci", "ci.br.beta", "ci.br.stable"]:
         args = dict(kv_args)
         triggered_by_gitiles = args.pop("triggered_by_gitiles")
         if triggered_by_gitiles:
             args["triggered_by"] = [trigger_dict[bucket_name]]
         v8_basic_builder(defaults_ci, bucket = bucket_name, **args)
+    return kv_args["name"]
 
-def v8_try_ng_pair(name, **kv_args):
+def try_ng_pair(name, **kv_args):
     triggered_timeout = kv_args.pop("triggered_timeout", None)
     kv_args["properties"]["triggers"] = [name + "_ng_triggered"]
     cq_tg = kv_args.pop("cq_properties_trigger", None)
@@ -140,7 +150,7 @@ def v8_try_ng_pair(name, **kv_args):
         cq_properties = cq_td,
     )
 
-def v8_auto(name, recipe, cipd_package = None, cipd_version = None, execution_timeout = None, properties = None, **kv_args):
+def auto_builder(name, recipe, cipd_package = None, cipd_version = None, execution_timeout = None, properties = None, **kv_args):
     properties = dict((properties or {}).items() + goma_props.items())
     executable = dict()
     executable["name"] = recipe
@@ -160,7 +170,7 @@ def v8_auto(name, recipe, cipd_package = None, cipd_version = None, execution_ti
         **kv_args
     )
 
-def v8_perf_builder(**kv_args):
+def perf_builder(**kv_args):
     properties = {"triggers_proxy": True, "build_config": "Release", "mastername": "client.v8.perf"}
     extra_properties = kv_args.pop("properties", None)
     if extra_properties:
@@ -220,3 +230,32 @@ def merge_defaults(defaults, args, key):
 
 def clean_dict_items(dictionary, key):
     return {k: v for k, v in dictionary.get(key, {}).items() if v != None}.items()
+
+branches = [
+    "ci",
+    "ci.br.stable",
+    "ci.br.beta",
+]
+
+def in_branch_console(console_id, *builders):
+    def in_category(category_name, *builders):
+        for branch in branches:
+            for builder in builders:
+                luci.console_view_entry(
+                    console_view = branch_console_dict[branch, console_id],
+                    builder = "%s/%s" % (branch, builder),
+                    category = category_name,
+                )
+
+    return in_category
+
+def in_console(console_id, *builders):
+    def in_category(category_name, *builders):
+        for builder in builders:
+            luci.console_view_entry(
+                console_view = console_id,
+                builder = builder,
+                category = category_name,
+            )
+
+    return in_category
