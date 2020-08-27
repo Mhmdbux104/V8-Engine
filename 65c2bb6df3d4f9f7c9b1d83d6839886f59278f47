@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86798802_b3f89dae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T12:37:34Z",
+      "side": 1,
+      "message": "Thanks, LGTM with a last nit.",
+      "revId": "65c2bb6df3d4f9f7c9b1d83d6839886f59278f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ee2881e_65f5af78",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T12:37:34Z",
+      "side": 1,
+      "message": "nit: This could just be \"while (!queue-\u003eunits.empty()) {\"",
+      "range": {
+        "startLine": 454,
+        "startChar": 6,
+        "endLine": 455,
+        "endChar": 40
+      },
+      "revId": "65c2bb6df3d4f9f7c9b1d83d6839886f59278f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
