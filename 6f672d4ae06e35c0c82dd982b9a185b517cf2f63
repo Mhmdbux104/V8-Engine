@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f56ae98_bdf9eba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-27T16:12:37Z",
+      "side": 1,
+      "message": "Nico PTAL",
+      "revId": "6f672d4ae06e35c0c82dd982b9a185b517cf2f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb82e329_996310f7",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-27T16:12:37Z",
+      "side": 1,
+      "message": "Do we need to keep this invariant here too right?\n\nIf so we also have to make sure we move to the never serialized list all subtypes before the type",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 73
+      },
+      "revId": "6f672d4ae06e35c0c82dd982b9a185b517cf2f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
