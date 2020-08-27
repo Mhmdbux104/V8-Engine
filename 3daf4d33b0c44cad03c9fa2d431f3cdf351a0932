@@ -50,6 +50,24 @@
       "revId": "3daf4d33b0c44cad03c9fa2d431f3cdf351a0932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4abe74a_b2478104",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-27T12:57:46Z",
+      "side": 1,
+      "message": "Ah, actually std::fill would be a better fit for what I use SmallVector::assign.  Going to remove SmallVector::assign from this CL again and use std::fill instead.",
+      "parentUuid": "2faaa60a_72bc4e93",
+      "revId": "3daf4d33b0c44cad03c9fa2d431f3cdf351a0932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
