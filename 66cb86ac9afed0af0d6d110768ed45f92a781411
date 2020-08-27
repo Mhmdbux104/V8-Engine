@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "90900b73_f1511be2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-27T23:35:14Z",
+      "side": 1,
+      "message": "Yup, Ben has it spot on.\nThe SIMD proposal does not currently generate any .js files, so adding it to update-wasm-spec-tests.sh will do nothing (looking at it, it only copies .js files). I have a WIP for this though, so once that\u0027s in, I will follow do the staging according to that process:\n\n- update the spec tests script\n- make sure tests are okay\n- come back to this change to stage it\n\nThanks Andreas, hope this clarifies things a bit.",
+      "parentUuid": "c2269855_9247d40c",
+      "range": {
+        "startLine": 13,
+        "startChar": 51,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "66cb86ac9afed0af0d6d110768ed45f92a781411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f561de97_a38a73c8",
         "filename": "src/wasm/wasm-feature-flags.h",
         "patchSetId": 3
