@@ -106,6 +106,24 @@
       "revId": "f945bf0b7f0d4ec5cff01bfc4b918f68d22d4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f3e3b9_73732f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-27T09:09:56Z",
+      "side": 1,
+      "message": "I understand that the tests are important, however:\n1) Tests were passing in Arm/Arm64 by mistake, so we weren\u0027t having coverage before this CL either.\n2) Tests are not easy to make since we would need to add more infrastructure to the mocking/testing. For example, on the wild we never start unwinding from the JSEntry frame but we are testing that. It is easy to create a mock of this for x64, but not for Arm/Arm64.\n\nI created https://bugs.chromium.org/p/v8/issues/detail?id\u003d10833 to keep track of the test creation.",
+      "parentUuid": "213b3871_9bedb9fe",
+      "revId": "f945bf0b7f0d4ec5cff01bfc4b918f68d22d4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
