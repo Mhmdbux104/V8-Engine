@@ -16,6 +16,199 @@
       "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "630a6b76_aa50bb41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "overall looks good, mostly nits and questions about arm64 code.",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd2c9efa_27562378",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "This mov() could have been left below.",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8803e40d_95c51350",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "This Sub looks confusing. See the comments in arm64\u0027s Prologue().",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065fbb47_d5d34fb4",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "While you are here:\n  kJSFunctionRegister",
+      "range": {
+        "startLine": 2315,
+        "startChar": 44,
+        "endLine": 2315,
+        "endChar": 46
+      },
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3512509_2daa7fcb",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "I think this might be cleaner way of setting up fp (we are just skipping the last two pushed values, especially given that we didn\u0027t fully setup the standard frame yet):\n  Add(fp, sp, 2 * kSystemPointerSize);\n\nAnother option for the whole Prologue() implementation would be:\n  Push\u003cTurboAssembler::kSignLR\u003e(lr, fp);\n  Mov(fp, sp);\n  Push(cp, kJSFunctionRegister);\n\nThe last Push could even include pushing argc and padding:\n  __ Push(cp, kJSFunctionRegister, kJavaScriptCallArgCountRegister, padreg);",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2471ff6a_d884d907",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2914,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "I don\u0027t understand the rounding of UnoptimizedFrameSlots() in OSR case below. I\u0027m also worried that we MarkFrameConstructed() while the frame is not yet constructed.\n\nIf I understand things correctly, then the following approach might be a little bit easier understandable.\n\nCan we say\n  DCHECK_EQ(required_slots % 2, 1);\n  __ Prologue();\n  __ Push(kJavaScriptCallArgCountRegister, padreg);\n  // Update required_slots count since we have just claimed one extra slot.\n  required_slots -\u003d 1;\n\nhere and then\na) Don\u0027t do rounding in OSR case at line 2932\nb) Just claim already aligned required_slots number in the \"case CallDescriptor::kCallJSFunction\" at line 2986:\n  __ Claim(required_slots);",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac6fa42_1c40d152",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2932,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand this rounding here. Is it necessary because we are coming here from an interpreter frame which already has fully setup prologue while we didn\u0027t push the argc value yet?\n\nIf you don\u0027t like the changes I suggested above or if my understanding of the reasons is not correct then please add a comment explaining the RoundUp.",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1651d86_2206408b",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "Please either initialize this field in ctor or move all primitive field initializations from ctor to field definitions.",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d9f823_472c7ae1",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "... and below that an integer (not a Smi) containing the actual number of arguments passed to the JavaScript code.",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "385ae1d5_bc88ce1a",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "Maybe\n  // JavaScript ABI frames also contain arguments count value which is stored untagged, we don\u0027t need to visit it.",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b3fbbb4_a4b4c093",
+        "filename": "test/mjsunit/ignition/regress-672027.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-27T18:49:23Z",
+      "side": 1,
+      "message": "Why did you have to change this?",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
