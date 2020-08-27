@@ -16,6 +16,24 @@
       "revId": "ed6bdc989c070931bde7a1138602559d9944bfe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8174c7e_d886964f",
+        "filename": "test/mjsunit/regexp-experimental-type-tag.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-27T16:05:22Z",
+      "side": 1,
+      "message": "Done. The experimental regexp engine actually got into an infinite loop on one of those regexps, because we *do* generate bytecode with loops that don\u0027t consume input: This happens with quantifiers whose bodies can be zero-width such as /(?:a|)*/. (Note the empty alternative.) I reverted back to the old code that also checks for active threads whether we\u0027ve seen a given pc value for the current input position, and it seems to work now.\n\nIt\u0027s weird though that the other mjsunit tests never triggered this.  Maybe the test suite should be made more comprehensive?",
+      "parentUuid": "47415f9a_39f8f000",
+      "revId": "ed6bdc989c070931bde7a1138602559d9944bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
