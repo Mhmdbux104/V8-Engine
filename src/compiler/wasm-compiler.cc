@@ -6280,9 +6280,13 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     return SetControl(CALL_BUILTIN(WasmAllocateJSArray, array_length, context));
   }
 
-  void BuildJSToWasmWrapper(bool is_import) {
+  void BuildJSToWasmWrapper(
+      bool is_import,
+      const std::vector<bool>* need_param_conversion = nullptr) {
     const int wasm_count = static_cast<int>(sig_->parameter_count());
     const int rets_count = static_cast<int>(sig_->return_count());
+    DCHECK(!need_param_conversion ||
+           sig_->parameter_count() == need_param_conversion->size());
 
     // Build the start and the JS parameter nodes.
     SetEffectControl(Start(wasm_count + 5));
@@ -6322,7 +6326,10 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     // Convert JS parameters to wasm numbers.
     for (int i = 0; i < wasm_count; ++i) {
       Node* param = Param(i + 1);
-      Node* wasm_param = FromJS(param, js_context, sig_->GetParam(i));
+      bool do_conversion =
+          !need_param_conversion || (*need_param_conversion)[i];
+      Node* wasm_param =
+          do_conversion ? FromJS(param, js_context, sig_->GetParam(i)) : param;
       args[i + 1] = wasm_param;
     }
 
@@ -6911,6 +6918,16 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 };
 
 }  // namespace
+
+void BuildInlinedJSToWasmWrapper(
+    Zone* zone, MachineGraph* mcgraph, const wasm::FunctionSig* signature,
+    compiler::SourcePositionTable* spt, StubCallMode stub_mode,
+    wasm::WasmFeatures features,
+    const std::vector<bool>& need_param_conversion) {
+  WasmWrapperGraphBuilder builder(zone, mcgraph, signature, spt, stub_mode,
+                                  features);
+  builder.BuildJSToWasmWrapper(false, &need_param_conversion);
+}
 
 std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
     Isolate* isolate, wasm::WasmEngine* wasm_engine,

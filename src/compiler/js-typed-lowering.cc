@@ -1846,6 +1846,17 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
       node->InsertInput(graph()->zone(), 2, new_target);
       node->InsertInput(graph()->zone(), 3, jsgraph()->Constant(arity));
       NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+    } else if (FLAG_experimental_inline_js_wasm_calls &&
+               shared->HasWasmExportedFunctionData()) {
+      const wasm::FunctionSig* sig = shared->wasm_function_signature();
+      WasmCallParameters parameters(3 + sig->parameter_count(), sig);
+      Operator* op = graph()->zone()->New<Operator1<WasmCallParameters>>(
+          IrOpcode::kJSWasmCall, Operator::kNoProperties,  // opcode
+          "JSWasmCall",                                    // name
+          parameters.arity(), 1, 1, 1, 1, 2,               // inputs/outputs
+          parameters);                                     // parameter
+      NodeProperties::ChangeOp(node, op);
+      return NoChange();
     } else {
       // Patch {node} to a direct call.
       node->RemoveInput(n.FeedbackVectorIndex());

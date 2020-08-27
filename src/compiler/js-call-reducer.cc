@@ -2372,6 +2372,9 @@ Reduction JSCallReducer::Reduce(Node* node) {
       return ReduceJSCallWithArrayLike(node);
     case IrOpcode::kJSCallWithSpread:
       return ReduceJSCallWithSpread(node);
+    case IrOpcode::kJSWasmCall:
+      DCHECK(false);
+      break;
     default:
       break;
   }

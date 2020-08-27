@@ -300,6 +300,41 @@ std::ostream& operator<<(std::ostream&, CallParameters const&);
 
 const CallParameters& CallParametersOf(const Operator* op);
 
+class WasmCallParameters final {
+ public:
+  WasmCallParameters(size_t arity, const wasm::FunctionSig* sig)
+      : arity_(arity), sig_(sig) {
+    need_conversion_.resize(arity);
+  }
+
+  bool operator==(WasmCallParameters const& that) const {
+    return this->arity_ == that.arity_;
+  }
+  bool operator!=(WasmCallParameters const& that) const {
+    return !(*this == that);
+  }
+
+  size_t arity() const { return arity_; }
+  const wasm::FunctionSig* wasm_signature() const { return sig_; }
+
+  void set_need_conversion(int index, bool value) {
+    need_conversion_[index] = value;
+  }
+  const std::vector<bool>& need_conversion() const { return need_conversion_; }
+
+ private:
+  friend size_t hash_value(WasmCallParameters const& p) {
+    return base::hash_combine(p.arity_, p.sig_);
+  }
+
+  size_t arity_;
+  const wasm::FunctionSig* sig_;
+  std::vector<bool> need_conversion_;
+};
+
+size_t hash_value(WasmCallParameters const&);
+std::ostream& operator<<(std::ostream&, WasmCallParameters const&);
+const WasmCallParameters& WasmCallParametersOf(const Operator* op);
 
 // Defines the arity and the ID for a runtime function call. This is used as a
 // parameter by JSCallRuntime operators.
@@ -1227,6 +1262,7 @@ class JSCallOrConstructNode : public JSNodeWrapperBase {
   explicit constexpr JSCallOrConstructNode(Node* node)
       : JSNodeWrapperBase(node) {
     CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSCall ||
+                     node->opcode() == IrOpcode::kJSWasmCall ||
                      node->opcode() == IrOpcode::kJSCallWithArrayLike ||
                      node->opcode() == IrOpcode::kJSCallWithSpread ||
                      node->opcode() == IrOpcode::kJSConstruct ||
@@ -1336,6 +1372,7 @@ class JSCallNodeBase final : public JSCallOrConstructNode {
 };
 
 using JSCallNode = JSCallNodeBase<IrOpcode::kJSCall>;
+using JSCallWasmNode = JSCallNodeBase<IrOpcode::kJSWasmCall>;
 using JSCallWithSpreadNode = JSCallNodeBase<IrOpcode::kJSCallWithSpread>;
 using JSCallWithArrayLikeNode = JSCallNodeBase<IrOpcode::kJSCallWithArrayLike>;
 

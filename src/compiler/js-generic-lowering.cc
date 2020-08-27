@@ -5,6 +5,7 @@
 #include "src/compiler/js-generic-lowering.h"
 
 #include "src/ast/ast.h"
+#include "src/base/small-vector.h"
 #include "src/builtins/builtins-constructor.h"
 #include "src/codegen/code-factory.h"
 #include "src/compiler/common-operator.h"
@@ -15,10 +16,13 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/operator-properties.h"
 #include "src/compiler/processed-feedback.h"
+#include "src/compiler/wasm-compiler.h"
 #include "src/objects/feedback-cell.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/template-objects-inl.h"
+#include "src/wasm/wasm-features.h"
+#include "src/wasm/wasm-linkage.h"
 
 namespace v8 {
 namespace internal {
@@ -975,6 +979,153 @@ void JSGenericLowering::LowerJSCallForwardVarargs(Node* node) {
   node->InsertInput(zone(), 2, stub_arity);
   node->InsertInput(zone(), 3, start_index);
   NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+}
+
+Reduction JSGenericLowering::InlineCall(Node* call,
+                                        const wasm::FunctionSig* sig,
+                                        Node* start, Node* end) {
+  DCHECK(FLAG_experimental_inline_js_wasm_calls);
+  int arity = static_cast<int>(sig->parameter_count());
+
+  Node* context = NodeProperties::GetContextInput(call);
+  Node* frame_state = NodeProperties::GetFrameStateInput(call);
+
+  // The scheduler is smart enough to place our code; we just ensure {control}
+  // becomes the control input of the start of the inlinee, and {effect} becomes
+  // the effect input of the start of the inlinee.
+  Node* control = NodeProperties::GetControlInput(call);
+  Node* effect = NodeProperties::GetEffectInput(call);
+
+  int const inlinee_new_target_index =
+      static_cast<int>(start->op()->ValueOutputCount()) - 3;
+  int const inlinee_arity_index =
+      static_cast<int>(start->op()->ValueOutputCount()) - 2;
+  int const inlinee_context_index =
+      static_cast<int>(start->op()->ValueOutputCount()) - 1;
+
+  // {inliner_inputs} counts the target, receiver/new_target, and arguments; but
+  // not feedback vector, context, effect or control.
+  const int inliner_inputs = arity + JSCallOrConstructNode::kExtraInputCount -
+                             JSCallOrConstructNode::kFeedbackVectorInputCount;
+  // Iterate over all uses of the start node.
+  for (Edge edge : start->use_edges()) {
+    Node* use = edge.from();
+    // printf("use opcode: %s\n", IrOpcode::Mnemonic(use->opcode()));
+    if (use->opcode() == IrOpcode::kParameter) {
+      int index = 1 + ParameterIndexOf(use->op());
+      DCHECK_LE(index, inlinee_context_index);
+      if (index < inliner_inputs && index < inlinee_new_target_index) {
+        // There is an input from the call, and the index is a value
+        // projection but not the context, so rewire the input.
+        Replace(use, call->InputAt(index));
+      } else if (index == inlinee_new_target_index) {
+        // The projection is requesting the new target value.
+        DCHECK(false);  // Replace(use, new_target);
+      } else if (index == inlinee_arity_index) {
+        // The projection is requesting the number of arguments.
+        Replace(use, jsgraph()->Constant(arity));
+      } else if (index == inlinee_context_index) {
+        // The projection is requesting the inlinee function context.
+        Replace(use, context);
+      } else {
+        // Call has fewer arguments than required, fill with undefined.
+        Replace(use, jsgraph()->UndefinedConstant());
+      }
+    } else {
+      if (NodeProperties::IsEffectEdge(edge)) {
+        edge.UpdateTo(effect);
+      } else if (NodeProperties::IsControlEdge(edge)) {
+        edge.UpdateTo(control);
+      } else if (NodeProperties::IsFrameStateEdge(edge)) {
+        edge.UpdateTo(frame_state);
+      } else {
+        UNREACHABLE();
+      }
+    }
+  }
+
+  using NodeVector = ZoneVector<Node*>;
+  Zone* const local_zone = graph()->zone();
+
+  NodeVector values(local_zone);
+  NodeVector effects(local_zone);
+  NodeVector controls(local_zone);
+  for (Node* const input : end->inputs()) {
+    switch (input->opcode()) {
+      case IrOpcode::kReturn:
+        values.push_back(NodeProperties::GetValueInput(input, 1));
+        effects.push_back(NodeProperties::GetEffectInput(input));
+        controls.push_back(NodeProperties::GetControlInput(input));
+        break;
+      case IrOpcode::kDeoptimize:
+      case IrOpcode::kTerminate:
+      case IrOpcode::kThrow:
+        NodeProperties::MergeControlToEnd(graph(), common(), input);
+        Revisit(graph()->end());
+        break;
+      default:
+        UNREACHABLE();
+        break;
+    }
+  }
+  DCHECK_EQ(values.size(), effects.size());
+  DCHECK_EQ(values.size(), controls.size());
+
+  // Depending on whether the inlinee produces a value, we either replace value
+  // uses with said value or kill value uses if no value can be returned.
+  if (values.size() > 0) {
+    int const input_count = static_cast<int>(controls.size());
+    Node* control_output = graph()->NewNode(common()->Merge(input_count),
+                                            input_count, &controls.front());
+    values.push_back(control_output);
+    effects.push_back(control_output);
+    Node* value_output = graph()->NewNode(
+        common()->Phi(MachineRepresentation::kTagged, input_count),
+        static_cast<int>(values.size()), &values.front());
+
+    Node* effect_output =
+        graph()->NewNode(common()->EffectPhi(input_count),
+                         static_cast<int>(effects.size()), &effects.front());
+    ReplaceWithValue(call, value_output, effect_output, control_output);
+    return Changed(value_output);
+  } else {
+    ReplaceWithValue(call, jsgraph()->Dead(), jsgraph()->Dead(),
+                     jsgraph()->Dead());
+    return Changed(call);
+  }
+}
+
+Reduction JSGenericLowering::ReduceJSWasmCall(
+    JSGraph* jsgraph, const compiler::WasmCallParameters& p, Node* node,
+    CallDescriptor::Flags flags) {
+  DCHECK(FLAG_experimental_inline_js_wasm_calls);
+  Graph* graph = JSGenericLowering::graph();
+
+  Node* start = nullptr;
+  Node* end = nullptr;
+  {
+    Graph::SubgraphScope scope(graph);
+    graph->SetEnd(nullptr);
+
+    wasm::WasmFeatures enabled_features = wasm::WasmFeatures::FromFlags();
+    BuildInlinedJSToWasmWrapper(graph->zone(), jsgraph, p.wasm_signature(),
+                                nullptr, StubCallMode::kCallBuiltinPointer,
+                                enabled_features, p.need_conversion());
+
+    // Extract the inlinee start/end nodes.
+    start = graph->start();
+    end = graph->end();
+  }
+  Reduction result = InlineCall(node, p.wasm_signature(), start, end);
+  return result;
+}
+
+void JSGenericLowering::LowerJSWasmCall(Node* node) {
+  DCHECK(FLAG_experimental_inline_js_wasm_calls);
+
+  const WasmCallParameters& p = WasmCallParametersOf(node->op());
+  CallDescriptor::Flags flags = CallDescriptor::kNeedsFrameState;
+  ReduceJSWasmCall(jsgraph(), p, node, flags);
 }
 
 void JSGenericLowering::LowerJSCall(Node* node) {
