@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f32e7db6_697a3e3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-27T15:28:29Z",
+      "side": 1,
+      "message": "Updated CL to handle Map Log events as well",
+      "parentUuid": "9e9cb213_0a9cfd5c",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54c6f16_c046c038",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 20
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4c01250a_281881ce",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-27T15:28:29Z",
+      "side": 1,
+      "message": "Thanks didn\u0027t noticed won\u0027t fall to that case.",
+      "parentUuid": "c54c6f16_c046c038",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87eb6c4b_d77e30af",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 20
@@ -68,6 +116,30 @@
       "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85095bb1_3d81ef4b",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-27T15:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87eb6c4b_d77e30af",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +180,24 @@
       "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba807f1_3de5cc91",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-27T15:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6040195c_c277a44c",
+      "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
