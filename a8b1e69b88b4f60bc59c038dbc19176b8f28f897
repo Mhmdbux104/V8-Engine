@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c54c6f16_c046c038",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-27T11:28:36Z",
+      "side": 1,
+      "message": "When can this happen?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87eb6c4b_d77e30af",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-27T11:28:36Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary right now",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 5
+      },
+      "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0115981e_d7c5353b",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-27T11:28:36Z",
+      "side": 1,
+      "message": "I don\u0027t think these are required right now?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 67
+      },
+      "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6040195c_c277a44c",
+        "filename": "tools/system-analyzer/map-processor.mjs",
+        "patchSetId": 20
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-27T11:28:36Z",
+      "side": 1,
+      "message": "Where is this used?",
+      "revId": "a8b1e69b88b4f60bc59c038dbc19176b8f28f897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
