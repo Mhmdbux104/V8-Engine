@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c8224f8_049c0d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T10:47:23Z",
+      "side": 1,
+      "message": "Nice, looking good generally. Left a few comments.",
+      "revId": "9b3cb39c47f3c36cb8b3ad83db12eab27ff476f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c9e6c35_fb1cb757",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T10:47:23Z",
+      "side": 1,
+      "message": "This is not quite correct, it could happen that between the load and the store, someone else already stored {true} there.\n\nI would recomment a relaxed exchange instead:\nif (!treated_[unit.func_index()].exchange(true, std::memory_order_relaxed)) {\n  return unit;\n}\n({exchange} returns the previous value of the atomic)",
+      "range": {
+        "startLine": 461,
+        "startChar": 8,
+        "endLine": 464,
+        "endChar": 77
+      },
+      "revId": "9b3cb39c47f3c36cb8b3ad83db12eab27ff476f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d75c56e_b779af38",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T10:47:23Z",
+      "side": 1,
+      "message": "nit: else after return is generally not needed. Skipping it often makes the code more readable, and avoids one level of indentation.",
+      "revId": "9b3cb39c47f3c36cb8b3ad83db12eab27ff476f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687fb2b8_3b871431",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T10:47:23Z",
+      "side": 1,
+      "message": "Why is this not needed in the case where we return a unit?",
+      "revId": "9b3cb39c47f3c36cb8b3ad83db12eab27ff476f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8254cdd_4b7e4508",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T10:47:23Z",
+      "side": 1,
+      "message": "Is the \"next_steal_task_id\" ever updated?",
+      "revId": "9b3cb39c47f3c36cb8b3ad83db12eab27ff476f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1845559b_5e44f1d4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T10:47:23Z",
+      "side": 1,
+      "message": "This comment does not describe what this method is actually doing.",
+      "revId": "9b3cb39c47f3c36cb8b3ad83db12eab27ff476f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2426547d_2cf942bb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T10:47:23Z",
+      "side": 1,
+      "message": "All comments from above also apply here:\n1) Use {exchange},\n2) No else after return,\n3) Shouldn\u0027t we also update {num_units_[kTopTier]}?",
+      "revId": "9b3cb39c47f3c36cb8b3ad83db12eab27ff476f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23075a4a_b6d92c83",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T10:47:23Z",
+      "side": 1,
+      "message": "We should add a comment that this access races with updates to the array by other threads, but that\u0027s OK.\n\nTo make this more explicit (and communicate to the compiler that this access should be atomic), we should probably use {base::Relaxed_Load(\u0026call_array[offset])} (from src/base/atomicops.h).",
+      "revId": "9b3cb39c47f3c36cb8b3ad83db12eab27ff476f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d58150d_06ce3103",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-27T10:47:23Z",
+      "side": 1,
+      "message": "Instead of \"to make faster liftoff code\" we should say something like \"to avoid runtime calls for smaller numbers\".",
+      "revId": "9b3cb39c47f3c36cb8b3ad83db12eab27ff476f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
