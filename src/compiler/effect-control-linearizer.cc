@@ -179,6 +179,7 @@ class EffectControlLinearizer {
   void LowerCheckEqualsInternalizedString(Node* node, Node* frame_state);
   void LowerCheckEqualsSymbol(Node* node, Node* frame_state);
   Node* LowerTypeOf(Node* node);
+  Node* LowerCheckOptimizationMarker(Node* node);
   Node* LowerUpdateInterruptBudget(Node* node);
   Node* LowerToBoolean(Node* node);
   Node* LowerPlainPrimitiveToNumber(Node* node);
@@ -1137,6 +1138,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kTypeOf:
       result = LowerTypeOf(node);
+      break;
+    case IrOpcode::kCheckOptimizationMarker:
+      result = LowerCheckOptimizationMarker(node);
       break;
     case IrOpcode::kUpdateInterruptBudget:
       result = LowerUpdateInterruptBudget(node);
@@ -3674,6 +3678,58 @@ Node* EffectControlLinearizer::LowerTypeOf(Node* node) {
       callable.descriptor().GetStackParameterCount(), flags, properties);
   return __ Call(call_descriptor, __ HeapConstant(callable.code()), obj,
                  __ NoContextConstant());
+}
+
+Node* EffectControlLinearizer::LowerCheckOptimizationMarker(Node* node) {
+  CheckOptimizationMarkerNode n(node);
+  TNode<FeedbackVector> vector = n.feedback_vector();
+
+  Node* optimization_marker = __ LoadField(
+      AccessBuilder::ForFeedbackVectorOptimizedCodeWeakOrSmi(), vector);
+
+  // TODO(jgruber): The branch introduces a sequence of spills before the
+  // branch (and restores at `fallthrough`) that are completely unnecessary
+  // since the IfFalse continuation ends in a tail call. Investigate how to
+  // avoid these.
+
+  // TODO(jgruber): Combine the checks below for none/queued.
+
+  auto fallthrough = __ MakeLabel();
+  auto optimization_marker_is_not_none = __ MakeDeferredLabel();
+  auto optimization_marker_is_not_none_or_queued = __ MakeDeferredLabel();
+  __ Branch(__ TaggedEqual(
+                optimization_marker,
+                __ SmiConstant(static_cast<int>(OptimizationMarker::kNone))),
+            &fallthrough, &optimization_marker_is_not_none);
+
+  __ Bind(&optimization_marker_is_not_none);
+  __ Branch(__ TaggedEqual(optimization_marker,
+                           __ SmiConstant(static_cast<int>(
+                               OptimizationMarker::kInOptimizationQueue))),
+            &fallthrough, &optimization_marker_is_not_none_or_queued);
+
+  __ Bind(&optimization_marker_is_not_none_or_queued);
+  StartNode start(graph()->start());
+  const int parameter_count = start.FormalParameterCount();
+  TNode<HeapObject> code =
+      __ HeapConstant(BUILTIN_CODE(isolate(), InterpreterEntryTrampoline));
+  Node* target = __ Parameter(Linkage::kJSCallClosureParamIndex);
+  Node* new_target =
+      __ Parameter(Linkage::GetJSCallNewTargetParamIndex(parameter_count));
+  Node* argc =
+      __ Parameter(Linkage::GetJSCallArgCountParamIndex(parameter_count));
+  Node* context =
+      __ Parameter(Linkage::GetJSCallContextParamIndex(parameter_count));
+
+  // Note: Currently the IET will effectively tier-down the current function
+  // until TF finishes optimizing, because the compiler returns the IET code
+  // object, which is tail-called by the IET. It should instead return the
+  // NCI/TP object.
+  __ TailCallJSCode(code, target, new_target, argc, context);
+
+  __ Bind(&fallthrough);
+
+  return nullptr;
 }
 
 Node* EffectControlLinearizer::LowerUpdateInterruptBudget(Node* node) {

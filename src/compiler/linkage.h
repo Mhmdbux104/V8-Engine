@@ -205,6 +205,9 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     kCallBuiltinPointer,     // target is a builtin pointer
   };
 
+  // NOTE: The lowest 10 bits of the Flags field are encoded in InstructionCode
+  // (for use in the code generator). All higher bits are lost.
+  static constexpr int kFlagsBitsEncodedInInstructionCode = 10;
   enum Flag {
     kNoFlags = 0u,
     kNeedsFrameState = 1u << 0,
@@ -212,8 +215,11 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     kCanUseRoots = 1u << 2,
     // Causes the code generator to initialize the root register.
     kInitializeRootRegister = 1u << 3,
-    // Does not ever try to allocate space on our heap.
-    kNoAllocate = 1u << 4,
+    // Only applies to tail calls. When set, the tail call instruction sequence
+    // must preserve the arguments adaptor frame, if one exists. In other
+    // words, the tail call only restores the stack pointer register before
+    // jumping to the target address.
+    kTailCallPreserveArgumentsAdaptorFrame = 1u << 4,
     // Push argument count as part of function prologue.
     kPushArgumentCount = 1u << 5,
     // Use retpoline for this call if indirect.
@@ -225,9 +231,16 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     // The kCallerSavedFPRegisters only matters (and set) when the more general
     // flag for kCallerSavedRegisters above is also set.
     kCallerSavedFPRegisters = 1u << 9,
+
+    // Flags past here are *not* encoded in InstructionCode and are thus not
+    // accessible from the code generator. See also
+    // kFlagsBitsEncodedInInstructionCode.
+
     // AIX has a function descriptor by default but it can be disabled for a
     // certain CFunction call (only used for Kind::kCallAddress).
     kNoFunctionDescriptor = 1u << 10,
+    // Does not ever try to allocate space on our heap.
+    kNoAllocate = 1u << 11,
   };
   using Flags = base::Flags<Flag>;
 
@@ -320,6 +333,9 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   bool PushArgumentCount() const { return flags() & kPushArgumentCount; }
   bool InitializeRootRegister() const {
     return flags() & kInitializeRootRegister;
+  }
+  bool TailCallPreserveArgumentsAdaptorFrame() const {
+    return flags() & kTailCallPreserveArgumentsAdaptorFrame;
   }
   bool NeedsCallerSavedRegisters() const {
     return flags() & kCallerSavedRegisters;
@@ -511,22 +527,22 @@ class V8_EXPORT_PRIVATE Linkage : public NON_EXPORTED_BASE(ZoneObject) {
   }
 
   // A special {Parameter} index for JSCalls that represents the new target.
-  static int GetJSCallNewTargetParamIndex(int parameter_count) {
+  static constexpr int GetJSCallNewTargetParamIndex(int parameter_count) {
     return parameter_count + 0;  // Parameter (arity + 0) is special.
   }
 
   // A special {Parameter} index for JSCalls that represents the argument count.
-  static int GetJSCallArgCountParamIndex(int parameter_count) {
+  static constexpr int GetJSCallArgCountParamIndex(int parameter_count) {
     return parameter_count + 1;  // Parameter (arity + 1) is special.
   }
 
   // A special {Parameter} index for JSCalls that represents the context.
-  static int GetJSCallContextParamIndex(int parameter_count) {
+  static constexpr int GetJSCallContextParamIndex(int parameter_count) {
     return parameter_count + 2;  // Parameter (arity + 2) is special.
   }
 
   // A special {Parameter} index for JSCalls that represents the closure.
-  static const int kJSCallClosureParamIndex = -1;
+  static constexpr int kJSCallClosureParamIndex = -1;
 
   // A special {OsrValue} index to indicate the context spill slot.
   static const int kOsrContextSpillSlotIndex = -1;

@@ -1315,6 +1315,12 @@ const Operator* SimplifiedOperatorBuilder::UpdateInterruptBudget(int delta) {
       "UpdateInterruptBudget", 1, 1, 1, 0, 1, 0, delta);
 }
 
+const Operator* SimplifiedOperatorBuilder::CheckOptimizationMarker() {
+  return zone()->New<Operator>(IrOpcode::kCheckOptimizationMarker,
+                               Operator::kNoThrow | Operator::kNoDeopt,
+                               "CheckOptimizationMarker", 1, 1, 1, 0, 1, 0);
+}
+
 const Operator* SimplifiedOperatorBuilder::AssertType(Type type) {
   DCHECK(type.IsRange());
   return zone()->New<Operator1<Type>>(IrOpcode::kAssertType,
