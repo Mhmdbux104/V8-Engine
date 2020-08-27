@@ -807,6 +807,9 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
     Node* stub_arity = jsgraph()->Int32Constant(arg_count);
     Node* slot = jsgraph()->Int32Constant(p.feedback().index());
     Node* receiver = jsgraph()->UndefinedConstant();
+#ifdef V8_REVERSE_JSARGS
+    Node* feedback_vector = node->RemoveInput(arg_count + 2);
+#endif
     // Register argument inputs are followed by stack argument inputs (such as
     // feedback_vector). Both are listed in ascending order. Note that
     // the receiver is implicitly placed on the stack and is thus inserted
@@ -815,7 +818,12 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
     node->InsertInput(zone(), 0, stub_code);
     node->InsertInput(zone(), 3, stub_arity);
     node->InsertInput(zone(), 4, slot);
+#ifdef V8_REVERSE_JSARGS
+    node->InsertInput(zone(), 5, feedback_vector);
+    node->InsertInput(zone(), 6, receiver);
+#else
     node->InsertInput(zone(), 5, receiver);
+#endif
 
     // After: {code, target, new_target, arity, slot, receiver, ...args,
     // vector}.
@@ -1109,6 +1117,9 @@ void JSGenericLowering::LowerJSCallWithSpread(Node* node) {
     // Before: {target, receiver, ...args, spread, vector}.
 
     Node* spread = node->RemoveInput(n.LastArgumentIndex());
+#ifdef V8_REVERSE_JSARGS
+    Node* feedback_vector = node->RemoveInput(n.LastArgumentIndex());
+#endif
 
     // Now: {target, receiver, ...args, vector}.
 
@@ -1116,7 +1127,9 @@ void JSGenericLowering::LowerJSCallWithSpread(Node* node) {
     node->InsertInput(zone(), 2, stub_arity);
     node->InsertInput(zone(), 3, spread);
     node->InsertInput(zone(), 4, slot);
-
+#ifdef V8_REVERSE_JSARGS
+    node->InsertInput(zone(), 5, feedback_vector);
+#endif
     // After: {code, target, arity, spread, slot, receiver, ...args, vector}.
 
     NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
