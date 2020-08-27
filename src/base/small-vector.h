@@ -135,6 +135,14 @@ class SmallVector {
     end_of_storage_ = begin_ + kInlineSize;
   }
 
+  // Replaces the contents of the container with `count` copies of `value`.
+  void assign(size_t count, const T& value) {
+    resize_no_init(count);
+    for (T& v : *this) {
+      v = value;
+    }
+  }
+
  private:
   T* begin_ = inline_storage_begin();
   T* end_ = begin_;
