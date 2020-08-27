@@ -11,6 +11,7 @@ import { SelectionEvent, FocusEvent, SelectTimeEvent } from '../events.mjs';
 
 defineCustomElement('./timeline/timeline-track', (templateText) =>
   class TimelineTrack extends V8CustomElement {
+    static OFFSET_X = 10;
     #timeline;
     #nofChunks = 400;
     #chunks;
@@ -240,7 +241,7 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
         if (chunk.isEmpty()) continue;
         let node = this.div();
         node.className = 'chunk';
-        node.style.left = (chunks[i].start * this.#timeToPixel) + 'px';
+        node.style.left = ((chunks[i].start - start) * this.#timeToPixel) + 'px';
         node.style.height = height + 'px';
         node.chunk = chunk;
         node.addEventListener('mousemove', e => this.handleChunkMouseMove(e));
@@ -341,6 +342,7 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
 
     markMap(ctx, map) {
       let [x, y] = map.position(this.chunks);
+      x += TimelineTrack.OFFSET_X;
       ctx.beginPath();
       this.setMapStyle(map, ctx);
       ctx.arc(x, y, 3, 0, 2 * Math.PI);
@@ -353,6 +355,7 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
 
     markSelectedMap(ctx, map) {
       let [x, y] = map.position(this.chunks);
+      x += TimelineTrack.OFFSET_X;
       ctx.beginPath();
       this.setMapStyle(map, ctx);
       ctx.arc(x, y, 6, 0, 2 * Math.PI);
@@ -402,7 +405,9 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
     drawEdge(ctx, edge, showLabel = true, labelOffset = 20) {
       if (!edge.from || !edge.to) return [-1, -1];
       let [xFrom, yFrom] = edge.from.position(this.chunks);
+      xFrom += TimelineTrack.OFFSET_X;
       let [xTo, yTo] = edge.to.position(this.chunks);
+      xTo += TimelineTrack.OFFSET_X;
       let sameChunk = xTo == xFrom;
       if (sameChunk) labelOffset += 8;
 
