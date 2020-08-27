@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47415f9a_39f8f000",
+        "filename": "test/mjsunit/regexp-experimental-type-tag.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-27T12:36:44Z",
+      "side": 1,
+      "message": "Please also pass in a subject string and expected result (and maybe lastIndex) when calling regexp.exec(subject). A call could be\n\n Test(/asdf/, \"xxasdfxx\", [\"asdf\"], 0)\n Test(/asdf/g, \"xxasdfxx\", [\"asdf\"], 6)",
+      "revId": "ed6bdc989c070931bde7a1138602559d9944bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
