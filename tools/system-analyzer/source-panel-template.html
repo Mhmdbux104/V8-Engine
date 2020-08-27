@@ -1,0 +1,35 @@
+<!-- Copyright 2020 the V8 project authors. All rights reserved.
+Use of this source code is governed by a BSD-style license that can be
+found in the LICENSE file. -->
+
+<style>
+  @import "./index.css";
+
+  pre.sources {
+    white-space: pre-wrap;
+  }
+
+  pre.sources:before {
+    counter-reset: listing;
+  }
+
+  pre.sources code {
+    counter-increment: listing;
+  }
+
+  pre.sources code::before {
+    content: counter(listing) ". ";
+    display: inline-block;
+    width: 4em;
+    padding-left: auto;
+    margin-left: auto;
+    text-align: left;
+    ;
+  }
+</style>
+<div class="panel">
+  <h2>Source Panel</h2>
+  <div id="sources">
+    <pre class="sources"></pre>
+  </div>
+</div>
