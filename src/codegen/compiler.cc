@@ -843,7 +843,8 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Code> GetCodeFromOptimizedCodeCache(
 }
 
 void ClearOptimizedCodeCache(OptimizedCompilationInfo* compilation_info) {
-  DCHECK(CodeKindIsStoredInOptimizedCodeCache(compilation_info->code_kind()));
+  DCHECK(
+      CodeKindCompilationUsesOptimizationMarker(compilation_info->code_kind()));
   Handle<JSFunction> function = compilation_info->closure();
   if (compilation_info->osr_offset().IsNone()) {
     Handle<FeedbackVector> vector =
@@ -855,7 +856,12 @@ void ClearOptimizedCodeCache(OptimizedCompilationInfo* compilation_info) {
 void InsertCodeIntoOptimizedCodeCache(
     OptimizedCompilationInfo* compilation_info) {
   const CodeKind kind = compilation_info->code_kind();
-  if (!CodeKindIsStoredInOptimizedCodeCache(kind)) return;
+  if (!CodeKindIsStoredInOptimizedCodeCache(kind)) {
+    if (CodeKindCompilationUsesOptimizationMarker(kind)) {
+      ClearOptimizedCodeCache(compilation_info);
+    }
+    return;
+  }
 
   if (compilation_info->function_context_specializing()) {
     // Function context specialization folds-in the function context, so no
@@ -987,9 +993,24 @@ bool GetOptimizedCodeLater(std::unique_ptr<OptimizedCompilationJob> job,
   if (CodeKindIsStoredInOptimizedCodeCache(code_kind)) {
     function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
   }
-  DCHECK(function->ActiveTierIsIgnition());
+  DCHECK(function->ActiveTierIsIgnition() || function->ActiveTierIsNCI());
   DCHECK(function->shared().HasBytecodeArray());
   return true;
+}
+
+// Returns the code object at which execution continues after a concurrent
+// optimization job has been started (but not finished).
+Handle<Code> ContinuationForConcurrentOptimization(
+    Isolate* isolate, Handle<JSFunction> function) {
+  Handle<Code> cached_code;
+  if (FLAG_turbo_nci && function->NextTier() == CodeKindForTopTier() &&
+      GetCodeFromCompilationCache(isolate, handle(function->shared(), isolate))
+          .ToHandle(&cached_code)) {
+    // Tiering up to Turbofan and cached optimized code exists. Continue
+    // execution there until TF optimization has finished.
+    return cached_code;
+  }
+  return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
 }
 
 MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
@@ -1006,7 +1027,7 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   // If compiling for NCI caching only (which does not use the optimization
   // marker), don't touch the marker to avoid interfering with Turbofan
   // compilation.
-  if (CodeKindIsStoredInOptimizedCodeCache(code_kind) &&
+  if (CodeKindCompilationUsesOptimizationMarker(code_kind) &&
       function->HasOptimizationMarker()) {
     function->ClearOptimizationMarker();
   }
@@ -1026,8 +1047,8 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   // turbo_filter.
   if (!FLAG_opt || !shared->PassesFilter(FLAG_turbo_filter)) return {};
 
-  // If code was pending optimization for testing, delete remove the entry
-  // from the table that was preventing the bytecode from being flushed
+  // If code was pending optimization for testing, remove the entry from the
+  // table that was preventing the bytecode from being flushed.
   if (V8_UNLIKELY(FLAG_testing_d8_test_runner)) {
     PendingOptimizationTable::FunctionWasOptimized(isolate, function);
   }
@@ -1073,11 +1094,11 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
                                             has_script, osr_offset, osr_frame));
   OptimizedCompilationInfo* compilation_info = job->compilation_info();
 
-  // Prepare the job and launch cocncurrent compilation, or compile now.
+  // Prepare the job and launch concurrent compilation, or compile now.
   if (mode == ConcurrencyMode::kConcurrent) {
     if (GetOptimizedCodeLater(std::move(job), isolate, compilation_info,
                               code_kind, function)) {
-      return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
+      return ContinuationForConcurrentOptimization(isolate, function);
     }
   } else {
     DCHECK_EQ(mode, ConcurrencyMode::kNotConcurrent);
@@ -1837,7 +1858,8 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
                                 ConcurrencyMode mode, CodeKind code_kind) {
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
 
-  if (function->HasAttachedOptimizedCode()) return true;
+  // If the requested code kind is already available, do nothing.
+  if (function->HasAvailableCodeKind(code_kind)) return true;
 
   Isolate* isolate = function->GetIsolate();
   DCHECK(AllowCompilation::IsAllowed(isolate));
@@ -1860,7 +1882,7 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
   DCHECK(!isolate->has_pending_exception());
   DCHECK(function->shared().is_compiled());
   DCHECK(function->is_compiled());
-  if (CodeKindIsStoredInOptimizedCodeCache(code_kind)) {
+  if (CodeKindCompilationUsesOptimizationMarker(code_kind)) {
     DCHECK_IMPLIES(function->HasOptimizationMarker(),
                    function->IsInOptimizationQueue());
     DCHECK_IMPLIES(function->HasOptimizationMarker(),
@@ -2974,7 +2996,7 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
   CompilerTracer::TraceAbortedJob(isolate, compilation_info);
   compilation_info->closure()->set_code(shared->GetCode());
   // Clear the InOptimizationQueue marker, if it exists.
-  if (CodeKindIsStoredInOptimizedCodeCache(code_kind) &&
+  if (CodeKindCompilationUsesOptimizationMarker(code_kind) &&
       compilation_info->closure()->IsInOptimizationQueue()) {
     compilation_info->closure()->ClearOptimizationMarker();
   }

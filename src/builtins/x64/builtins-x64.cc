@@ -48,23 +48,34 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
   //  -- rdx : new target (preserved for callee)
   //  -- rdi : target function (preserved for callee)
   // -----------------------------------
+  STATIC_ASSERT(kJavaScriptCallArgCountRegister == rax);
+  STATIC_ASSERT(kJavaScriptCallCodeStartRegister == rcx);
+  STATIC_ASSERT(kJavaScriptCallTargetRegister == rdi);
+  STATIC_ASSERT(kJavaScriptCallNewTargetRegister == rdx);
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     // Push a copy of the target function and the new target.
-    __ Push(rdi);
-    __ Push(rdx);
-    // Function is also the parameter to the runtime call.
-    __ Push(rdi);
+    __ Push(kJavaScriptCallTargetRegister);
+    __ Push(kJavaScriptCallNewTargetRegister);
+    // The target function is also the parameter to the runtime call.
+    __ Push(kJavaScriptCallTargetRegister);
 
     __ CallRuntime(function_id, 1);
-    __ movq(rcx, rax);
+    __ movq(kJavaScriptCallCodeStartRegister, rax);
 
     // Restore target function and new target.
-    __ Pop(rdx);
-    __ Pop(rdi);
+    __ Pop(kJavaScriptCallNewTargetRegister);
+    __ Pop(kJavaScriptCallTargetRegister);
+
+    // Initialize the argument count register.
+    __ LoadTaggedPointerField(
+        rax, FieldOperand(kJavaScriptCallTargetRegister,
+                          JSFunction::kSharedFunctionInfoOffset));
+    __ movzxwq(
+        kJavaScriptCallArgCountRegister,
+        FieldOperand(rax, SharedFunctionInfo::kFormalParameterCountOffset));
   }
-  static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");
-  __ JumpCodeObject(rcx);
+  __ JumpCodeObject(kJavaScriptCallCodeStartRegister);
 }
 
 namespace {
