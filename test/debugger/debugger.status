@@ -32,6 +32,15 @@
 
   # forcing weak callback in asan build change break order
   'debug/debug-stepin-builtin-callback': [['asan == True or msan == True', SKIP]],
+
+  'debug/wasm/breakpoints': [SKIP],
+  'debug/wasm/debug-enabled-tier-down-wasm-streaming': [SKIP],
+  'debug/wasm/debug-enabled-tier-down-wasm-unsupported-liftoff': [SKIP],
+  'debug/wasm/debug-enabled-tier-down-wasm': [SKIP],
+  'debug/wasm/debug-step-into-wasm': [SKIP],
+  'debug/wasm/frame-inspection': [SKIP],
+  'debug/wasm/stepping-from-js ': [SKIP],
+  'regress/regress-crbug-1032042': [SKIP],
 }],  # ALWAYS
 
 ##############################################################################
