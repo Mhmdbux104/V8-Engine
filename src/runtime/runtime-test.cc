@@ -256,6 +256,11 @@ RUNTIME_FUNCTION(Runtime_DynamicMapChecksEnabled) {
   return isolate->heap()->ToBoolean(FLAG_dynamic_map_checks);
 }
 
+RUNTIME_FUNCTION(Runtime_EmptyCall) {
+  HandleScope scope(isolate); // HandleScope makes runtime call more expensive
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
   HandleScope scope(isolate);
 
