@@ -16,6 +16,23 @@
       "revId": "b72a951f30aa2c252fae541cb299fb75b6e558a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7c8da8_a11567c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-08-27T21:23:13Z",
+      "side": 1,
+      "message": "Thank you for the patch!\n\nBuildArrayLiteral is called with a nullptr second argument when generating bytecode for spread operations used outside of array literals, so it should handle a nullptr `expr`.\n\nAlso, the position should be set for all branches in BuildArrayLiteral, not just the first branch.\n\nThe first branch deals with spread operations outside of array literals or where the first element of the array literal is a spread. The current patch still produces the misleading error message when the spread is in another position, for example:\n\n[1, ...({ joinedArray: [1,2,3].join(\u0027, \u0027) })]\n                               ^\nTypeError: [1,2,3].join is not a function\n    at ./test-spread-error-msg.js:1:32",
+      "revId": "b72a951f30aa2c252fae541cb299fb75b6e558a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
