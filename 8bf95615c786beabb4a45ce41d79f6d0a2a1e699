@@ -16,6 +16,23 @@
       "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3611bc11_70c13c7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-08-28T10:34:06Z",
+      "side": 1,
+      "message": "LGTM, but it seems that you only signed the CLA with your @gmail.com address, not with your @oppo.com address. However, you use the latter for both the commit email, and the entry in AUTHORS. Could you fix this?",
+      "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
