@@ -7853,7 +7853,6 @@ class V8_EXPORT ExternalResourceVisitor {  // NOLINT
   virtual void VisitExternalString(Local<String> string) {}
 };
 
-
 /**
  * Interface for iterating through all the persistent handles in the heap.
  */
@@ -7862,6 +7861,16 @@ class V8_EXPORT PersistentHandleVisitor {  // NOLINT
   virtual ~PersistentHandleVisitor() = default;
   virtual void VisitPersistentHandle(Persistent<Value>* value,
                                      uint16_t class_id) {}
+};
+
+/**
+ * Interface for iterating through all the runtime call stats counters.
+ */
+class V8_EXPORT RuntimeCallCounterVisitor {  // NOLINT
+ public:
+  virtual ~RuntimeCallCounterVisitor() = default;
+  virtual void VisitRuntimeCallCounter(const char* name, int64_t count,
+                                       int64_t time_microseconds) {}
 };
 
 /**
@@ -9472,6 +9481,12 @@ class V8_EXPORT Isolate {
    * pending activity for the handle.
    */
   void VisitWeakHandles(PersistentHandleVisitor* visitor);
+
+  /**
+   * Iterates through all the runtime call stats counters in the current
+   * isolate.
+   */
+  void VisitRuntimeCallCounters(RuntimeCallCounterVisitor* visitor);
 
   /**
    * Check if this isolate is in use.
