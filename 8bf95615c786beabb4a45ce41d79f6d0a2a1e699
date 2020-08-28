@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b79c0e3_b5eb2b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450118
+      },
+      "writtenOn": "2020-08-28T10:26:14Z",
+      "side": 1,
+      "message": "Hi, I think V8 supports startup snapshot with all function code without warm up, but I did not find any relevent documentation or test case, so I added a test case here.",
+      "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
