@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a6e68e3e_2a4c1318",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-28T10:34:22Z",
+      "side": 1,
+      "message": "Done :D",
+      "parentUuid": "ec36e4a0_2916b712",
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7ba14fd_2895d7a6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 22
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "85c1e6e9_d1e742bf",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-28T10:34:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d76b67_771ba1c1",
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "165dae2e_86361ad3",
         "filename": "tools/system-analyzer/ic-panel.mjs",
         "patchSetId": 22
@@ -73,6 +109,30 @@
       "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84f46d41_534ffaae",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-28T10:34:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "165dae2e_86361ad3",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "c54ea8c0_3d9034af",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-28T10:34:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adb5d022_c962aa61",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 0
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7242359b_cf370d02",
         "filename": "tools/system-analyzer/map-panel/map-details.mjs",
         "patchSetId": 22
@@ -110,6 +194,30 @@
       "writtenOn": "2020-08-28T08:05:19Z",
       "side": 1,
       "message": "should this be private?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e8f8ec_43f5fde5",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-28T10:34:22Z",
+      "side": 1,
+      "message": "Makes sense to me, I can take note of it and make all such  node item getters private...",
+      "parentUuid": "7242359b_cf370d02",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -145,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "e7b8de8d_31fbfa38",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-28T10:34:22Z",
+      "side": 1,
+      "message": "my plan was to initialise a mapping from filename to script(source) and handle rendering here when initialising the source code panel. `sources` represent array of scripts.  \n\nWhat\u0027s your thoughts, should I change naming of the property or design of it.",
+      "parentUuid": "0333f393_9f27d754",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20277461_f51e668a",
         "filename": "tools/system-analyzer/source-panel.mjs",
         "patchSetId": 22
@@ -156,6 +288,24 @@
       "writtenOn": "2020-08-28T08:05:19Z",
       "side": 1,
       "message": "What happens if source is set to a different file and source position is for another file? I\u0027m wondering if they should be combined into one to prevent bugs from mismatches like this in the future.",
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddd9044d_e3ed76d9",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-28T10:34:22Z",
+      "side": 1,
+      "message": "Sounds good to me I was setting the source in index.mjs before setting the selectedSourcePositions. I can also set the source here to prevent bugs.",
+      "parentUuid": "20277461_f51e668a",
       "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -182,6 +332,30 @@
       "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "742d6f98_5e2ab6eb",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-28T10:34:22Z",
+      "side": 1,
+      "message": "Sorry, done! 😊",
+      "parentUuid": "3de7d8e6_32c7b771",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
