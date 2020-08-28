@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbf0cde3_b2ee65ab",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3292,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-28T17:10:46Z",
+      "side": 1,
+      "message": "We cannot push values onto the stack right before the wasm call. The wasm function expects the parameters, that didn\u0027t fit into the registers, on the top.",
+      "range": {
+        "startLine": 3292,
+        "startChar": 0,
+        "endLine": 3292,
+        "endChar": 71
+      },
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48243c0d_30a06da9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3442,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-08-28T17:10:46Z",
+      "side": 1,
+      "message": "Return cannot have Register argument.\nAlso, I cannot just restore the rsp, because ret also transfers the control to the return address that is expected to be on the top of the stack.",
+      "range": {
+        "startLine": 3442,
+        "startChar": 1,
+        "endLine": 3442,
+        "endChar": 12
+      },
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
