@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c44d803_23e2fe25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-28T12:30:56Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "3621874bda372e3345ea94a7a27712ef9a03bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57863beb_c138954a",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-28T12:30:56Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "3621874bda372e3345ea94a7a27712ef9a03bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
