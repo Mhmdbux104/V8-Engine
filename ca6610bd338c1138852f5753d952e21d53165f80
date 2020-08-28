@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27ba97b2_3c9e903b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-08-28T15:59:55Z",
+      "side": 1,
+      "message": "Hello,\n\nThibaud, could you please take a look at this change?\nRoss, could you please do an OWNER review of instruction.h?\n\nThanks!\n",
+      "revId": "ca6610bd338c1138852f5753d952e21d53165f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
