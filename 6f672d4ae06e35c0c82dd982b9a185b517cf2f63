@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "3e4095b3_2438e784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-08-28T07:29:15Z",
+      "side": 1,
+      "message": "Are local heaps enabled now? Or how can this not produce the same problem without --concurrent-inlining, we have seen in the other CLs?",
+      "revId": "6f672d4ae06e35c0c82dd982b9a185b517cf2f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb82e329_996310f7",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 1
@@ -30,6 +47,30 @@
       "writtenOn": "2020-08-27T16:12:37Z",
       "side": 1,
       "message": "Do we need to keep this invariant here too right?\n\nIf so we also have to make sure we move to the never serialized list all subtypes before the type",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 73
+      },
+      "revId": "6f672d4ae06e35c0c82dd982b9a185b517cf2f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43809474_b8fbfc34",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-08-28T07:29:15Z",
+      "side": 1,
+      "message": "I don\u0027t know. The only thing that I can imagine right now, that could go wrong if this is violated, is that some types are used before declared, in which case we would get a compilation error anyway.\n\nWe should figure that out (maybe discuss with Georg what the initial reason was) and either remove the comment or extend it with a short explanation why this is neccessary.\n\nFor now you can leave it, though.",
+      "parentUuid": "bb82e329_996310f7",
       "range": {
         "startLine": 102,
         "startChar": 0,
