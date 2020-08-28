@@ -33,6 +33,40 @@
       "revId": "0053ead30455fc1bbc98fd397b7b227158ed27bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148445ea_aac2fc54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-28T08:42:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0053ead30455fc1bbc98fd397b7b227158ed27bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe15c590_64648953",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-08-28T08:42:53Z",
+      "side": 1,
+      "message": "It\u0027s a bit not obvious that the factory also starts marking, would it make sense to name the function as CreateAndStartMarking?",
+      "revId": "0053ead30455fc1bbc98fd397b7b227158ed27bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
