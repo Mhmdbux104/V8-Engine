@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b0b4595_f1cf4523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-28T13:56:08Z",
+      "side": 1,
+      "message": "Peter, Ross PTAL\n\nWhile trying to understand the unwinder tests, I created this CL to make it more evident what we are CHECKing and remove magic numbers.",
+      "revId": "064b1cb5ff8fbcd4c5a53ef687823021c617170b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a5382aa_a8b8f0e6",
+        "filename": "test/cctest/test-unwinder-code-pages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-28T13:56:08Z",
+      "side": 1,
+      "message": "Maybe change this one (and similar ones) to:\n  reinterpret_cast\u003cuintptr_t\u003e(stack + arraysize(stack) - 1);\n?",
+      "range": {
+        "startLine": 56,
+        "startChar": 49,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "064b1cb5ff8fbcd4c5a53ef687823021c617170b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5e2e74_f3799a37",
+        "filename": "test/cctest/test-unwinder-code-pages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-28T13:56:08Z",
+      "side": 1,
+      "message": "In this test and below, I have set up the SP as it would have been on the actual stack.\n\nThe sp in stack[i] should be reinterpret_cast\u003cuintptr_t\u003e(stack + i)",
+      "range": {
+        "startLine": 58,
+        "startChar": 57,
+        "endLine": 58,
+        "endChar": 65
+      },
+      "revId": "064b1cb5ff8fbcd4c5a53ef687823021c617170b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c192c813_ef1bf9ec",
+        "filename": "test/cctest/test-unwinder-code-pages.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-28T13:56:08Z",
+      "side": 1,
+      "message": "Now we retrieve the values from the stack as we would in the actual unwinding.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 72
+      },
+      "revId": "064b1cb5ff8fbcd4c5a53ef687823021c617170b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
