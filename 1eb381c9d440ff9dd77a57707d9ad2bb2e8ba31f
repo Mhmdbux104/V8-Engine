@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9ace0a5e_3c4e61da",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd2c9efa_27562378",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8803e40d_95c51350",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 6
@@ -67,6 +85,24 @@
       "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3be6520_c42a9d24",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8803e40d_95c51350",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +129,30 @@
     },
     {
       "key": {
+        "uuid": "451cfef0_a2d298a5",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065fbb47_d5d34fb4",
+      "range": {
+        "startLine": 2315,
+        "startChar": 44,
+        "endLine": 2315,
+        "endChar": 46
+      },
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3512509_2daa7fcb",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 6
@@ -107,6 +167,24 @@
       "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ef6000_245e4a48",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3512509_2daa7fcb",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +205,24 @@
     },
     {
       "key": {
+        "uuid": "6d70c24e_290c7808",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2914,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "The MarkFrameConstructed was already there before, so it was technically wrong for optimised stack frames.\n\nI\u0027ve implemented as you suggested.",
+      "parentUuid": "2471ff6a_d884d907",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ac6fa42_1c40d152",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 6
@@ -141,6 +237,24 @@
       "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f993b740_8fe011af",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2932,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "We have already claimed on unoptimised frame slot, so we need to subtract one here.",
+      "parentUuid": "1ac6fa42_1c40d152",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +275,24 @@
     },
     {
       "key": {
+        "uuid": "017c8ed2_8e650c92",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1651d86_2206408b",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0d9f823_472c7ae1",
         "filename": "src/execution/frame-constants.h",
         "patchSetId": 6
@@ -175,6 +307,24 @@
       "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdb0bbc_ee40d8a7",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d9f823_472c7ae1",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +345,24 @@
     },
     {
       "key": {
+        "uuid": "ec6d10cd_b6b22832",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "385ae1d5_bc88ce1a",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b3fbbb4_a4b4c093",
         "filename": "test/mjsunit/ignition/regress-672027.js",
         "patchSetId": 6
@@ -209,6 +377,24 @@
       "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e8a913_bd1f5f03",
+        "filename": "test/mjsunit/ignition/regress-672027.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T11:57:29Z",
+      "side": 1,
+      "message": "My mistake, I didn\u0027t want to change that. Thanks for spotting this.",
+      "parentUuid": "1b3fbbb4_a4b4c093",
+      "revId": "1eb381c9d440ff9dd77a57707d9ad2bb2e8ba31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
