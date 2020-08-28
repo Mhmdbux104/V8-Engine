@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfca7fa7_dae75354",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-28T12:07:19Z",
+      "side": 1,
+      "message": "Let\u0027s use constants and make it consistent for both cases:\n\nmaximum_limit \u003d size + (limit_for_atomic_gc - size) * kMaximumLimitRatioForIncrementalGC;\nminimum_limit \u003d size + (limit_for_atomic_gc - size) * kMinimumLimitRatioForIncrementalGC;",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 74
+      },
+      "revId": "62ec434a63694b31397e8336ad18bb4099c5c952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
