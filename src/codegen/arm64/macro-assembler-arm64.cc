@@ -2312,8 +2312,8 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
 }
 
 void TurboAssembler::Prologue() {
-  Push<TurboAssembler::kSignLR>(lr, fp, cp, x1);
-  Add(fp, sp, StandardFrameConstants::kFixedFrameSizeFromFp);
+  Push<TurboAssembler::kSignLR>(lr, fp, cp, kJSFunctionRegister);
+  Add(fp, sp, 2 * kSystemPointerSize);
 }
 
 void TurboAssembler::EnterFrame(StackFrame::Type type) {
