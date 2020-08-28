@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5953f347_7854ee87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "PTAL\nThanks!",
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf21c63f_2e8876f9",
+        "filename": "builders/auto.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "Strange builder: no reference in consoles and failing for quite some time. Delete?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31a51c75_570d6f1a",
+        "filename": "builders/others.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "Is this an old experiment that was supposed to be removed? There is no ref to this builder in any console.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 62
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "743bdb8c_2d59ef34",
+        "filename": "builders/others.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "Not sure why I still have this. Maybe delete?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec9f103_2e39605a",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "Note that even though these are out of the original order, this does not affect the actual order in console.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd24036a_0c929242",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "Same as above (stable).",
+      "range": {
+        "startLine": 1371,
+        "startChar": 0,
+        "endLine": 1382,
+        "endChar": 3
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8482bfe5_985ae261",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "Same as above (beta).",
+      "range": {
+        "startLine": 1771,
+        "startChar": 0,
+        "endLine": 1782,
+        "endChar": 3
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "582dab43_da6eb86a",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "Here goes a huge order changes in milo try list view: an _ng pairs are listed first with older builders listed last.\n\nI hope order is not so important for try builders, because I cannot interleave easily _ng with \u0027old g\u0027.",
+      "range": {
+        "startLine": 2373,
+        "startChar": 1,
+        "endLine": 2376,
+        "endChar": 78
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8943a9a8_57be6329",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "However I made a huge effort to keep both _ng and old builders in their relative order (which was not entirely alphabetical in the first place 😞).",
+      "range": {
+        "startLine": 2481,
+        "startChar": 4,
+        "endLine": 2481,
+        "endChar": 62
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c259ba6b_1edea4b1",
+        "filename": "milo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 1,
+      "message": "Exceptional builder with a presence in 3 consoles. The main location is set on the builder definition.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

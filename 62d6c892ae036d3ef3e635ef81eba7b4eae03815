@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "936e901b_91843788",
+        "filename": "milo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-28T08:28:07Z",
+      "side": 0,
+      "message": "We no longer need to keep the order in console on separate structures. The definition order of the builders is reflected directly in the consoles now.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "62d6c892ae036d3ef3e635ef81eba7b4eae03815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
