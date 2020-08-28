@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c01ee552_fe7d6cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-28T12:03:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure why but I just realized that this CL is not on the master branch and gerrit won\u0027t let me move it.\nI uploaded the latest state (with all the fixes following Ulan\u0027s comments) to a new CL:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2381454\n\nLet\u0027s continue the review there.",
+      "revId": "eec0b50c441a4853e8073f97ab374376d76f88e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
