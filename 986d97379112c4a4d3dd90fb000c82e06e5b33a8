@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dd1e776_96b88ee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-28T21:30:55Z",
+      "side": 1,
+      "message": "Bill, ptal again, I decided to change the fix here. Instead of forcing register, use movupd, which does not require aligned memory. I figured this will help a bit on ia32, which is already register constrained.",
+      "revId": "986d97379112c4a4d3dd90fb000c82e06e5b33a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
