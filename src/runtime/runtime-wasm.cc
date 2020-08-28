@@ -223,6 +223,16 @@ RUNTIME_FUNCTION(Runtime_WasmTriggerTierUp) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_WasmRemoveUnusedFunctions) {
+  HandleScope scope(isolate);
+  CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
+
+  auto* native_module = instance->module_object().native_module();
+  native_module->RemoveUnusedFunctions();
+
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 // Should be called from within a handle scope
 Handle<JSArrayBuffer> GetArrayBuffer(Handle<WasmInstanceObject> instance,
                                      Isolate* isolate, uint32_t address) {

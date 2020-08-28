@@ -809,6 +809,8 @@ NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
   if (module_->num_declared_functions > 0) {
     code_table_ =
         std::make_unique<WasmCode*[]>(module_->num_declared_functions);
+    last_function_call_ =
+        std::make_unique<uint64_t[]>(module_->num_declared_functions);
     num_liftoff_function_calls_ =
         std::make_unique<uint32_t[]>(module_->num_declared_functions);
 
@@ -816,6 +818,8 @@ NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
     constexpr int kCounterStart = 4;
     std::fill_n(num_liftoff_function_calls_.get(),
                 module_->num_declared_functions, kCounterStart);
+
+    num_total_function_calls_ = std::make_unique<uint64_t>();
   }
   code_allocator_.Init(this);
 }
@@ -1937,6 +1941,24 @@ void NativeModule::FreeCode(Vector<WasmCode* const> codes) {
   // Remove debug side tables for all removed code objects, after releasing our
   // lock. This is to avoid lock order inversion.
   if (debug_info) debug_info->RemoveDebugSideTables(codes);
+}
+
+void NativeModule::RemoveUnusedFunctions() {
+  uint64_t* last_call = last_function_call_array();
+  uint64_t num_total_calls = *(num_total_function_calls());
+
+  constexpr uint64_t kRemoveThreshold = (1 << 25) - 1;
+  std::vector<WasmCode*> unused_code;
+
+  for (uint32_t i = 0; i < module_->num_declared_functions; i++) {
+    if (code_table_[i] && last_call[i] < num_total_calls - kRemoveThreshold) {
+      unused_code.push_back(code_table_[i]);
+      code_table_[i] = nullptr;
+      UseLazyStub(i + num_imported_functions());
+    }
+  }
+
+  WasmCode::DecrementRefCount(VectorOf(unused_code));
 }
 
 size_t NativeModule::GetNumberOfCodeSpacesForTesting() const {

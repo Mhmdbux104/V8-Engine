@@ -537,6 +537,11 @@ class LiftoffCompiler {
     safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
   }
 
+  void RemoveUnusedFunctions(FullDecoder* decoder) {
+    __ CallRuntimeStub(WasmCode::kWasmRemoveUnusedFunctions);
+    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
+  }
+
   void TraceFunctionEntry(FullDecoder* decoder) {
     DEBUG_CODE_COMMENT("trace function entry");
     __ SpillAllRegisters();
@@ -657,6 +662,59 @@ class LiftoffCompiler {
                         old_number_of_calls.gp());
       TierUpFunction(decoder);
       __ bind(&no_tierup);
+    }
+
+    if (FLAG_wasm_dynamic_code_freeing) {
+      // TODO(arobin): Avoid spilling registers unconditionally.
+      __ SpillAllRegisters();
+      DEBUG_CODE_COMMENT("dynamic code freeing");
+
+      LiftoffRegList pinned;
+
+      // Get the last call array address.
+      LiftoffRegister array_address =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+      LOAD_INSTANCE_FIELD(array_address.gp(), LastFunctionCallArray,
+                          kSystemPointerSize);
+
+      // Compute the correct offset in the array.
+      uint32_t offset =
+          kInt32Size * declared_function_index(env_->module, func_index_);
+
+      // Get the total number of calls address.
+      LiftoffRegister num_calls_address =
+          pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+      LOAD_INSTANCE_FIELD(num_calls_address.gp(), NumTotalFunctionCalls,
+                          kSystemPointerSize);
+
+      // Get the number of calls and update it.
+      LiftoffRegister number_of_calls =
+          pinned.set(__ GetUnusedRegister(reg_class_for(kWasmI64), pinned));
+      __ Load(number_of_calls, num_calls_address.gp(), no_reg, 0,
+              LoadType::kI64Load, pinned);
+      __ emit_i64_addi(number_of_calls, number_of_calls, 1);
+      __ Store(num_calls_address.gp(), no_reg, 0, number_of_calls,
+               StoreType::kI64Store, pinned);
+
+      // Store the value in the array.
+      __ Store(array_address.gp(), no_reg, offset, number_of_calls,
+               StoreType::kI64Store, pinned);
+
+      // Emit the runtime call if necessary.
+      Label no_cleanup;
+      constexpr uint64_t kRemoveThreshold = (1 << 25) - 1;
+      __ emit_i64_andi(number_of_calls, number_of_calls, kRemoveThreshold);
+      // Unary "unequal" means "different from zero". We only need to look the
+      // bottom bits, as the threshold fits on 32bits.
+      if (number_of_calls.is_gp_pair()) {
+        __ emit_cond_jump(kUnequal, &no_cleanup, kWasmI32,
+                          number_of_calls.low_gp());
+      } else {
+        __ emit_cond_jump(kUnequal, &no_cleanup, kWasmI32,
+                          number_of_calls.gp());
+      }
+      RemoveUnusedFunctions(decoder);
+      __ bind(&no_cleanup);
     }
 
     if (FLAG_trace_wasm) TraceFunctionEntry(decoder);

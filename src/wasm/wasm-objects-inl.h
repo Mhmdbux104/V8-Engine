@@ -234,6 +234,10 @@ PRIMITIVE_ACCESSORS(WasmInstanceObject, hook_on_function_call_address, Address,
                     kHookOnFunctionCallAddressOffset)
 PRIMITIVE_ACCESSORS(WasmInstanceObject, num_liftoff_function_calls_array,
                     uint32_t*, kNumLiftoffFunctionCallsArrayOffset)
+PRIMITIVE_ACCESSORS(WasmInstanceObject, last_function_call_array, uint64_t*,
+                    kLastFunctionCallArrayOffset)
+PRIMITIVE_ACCESSORS(WasmInstanceObject, num_total_function_calls, uint64_t*,
+                    kNumTotalFunctionCallsOffset)
 
 ACCESSORS(WasmInstanceObject, module_object, WasmModuleObject,
           kModuleObjectOffset)

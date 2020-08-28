@@ -3830,6 +3830,66 @@ Node* WasmGraphBuilder::TraceFunctionExit(Vector<Node*> vals,
   return call;
 }
 
+void WasmGraphBuilder::MakeRemoveUnusedFunctionsCall() {
+  needs_stack_check_ = true;
+
+  WasmRemoveUnusedFunctionsDescriptor interface_descriptor;
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      mcgraph()->zone(),                              // zone
+      interface_descriptor,                           // descriptor
+      interface_descriptor.GetStackParameterCount(),  // stack parameter count
+      CallDescriptor::kNoFlags,                       // flags
+      Operator::kNoProperties,                        // properties
+      StubCallMode::kCallWasmRuntimeStub);            // stub call mode
+  // A direct call to a wasm runtime stub defined in this module.
+  // Just encode the stub index. This will be patched at relocation.
+  Node* call_target = mcgraph()->RelocatableIntPtrConstant(
+      wasm::WasmCode::kWasmRemoveUnusedFunctions, RelocInfo::WASM_STUB_CALL);
+  SetEffectControl(graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
+                                    call_target, effect(), control()));
+}
+
+void WasmGraphBuilder::UpdateLastCall(int func_index) {
+  // Get the array adresses.
+  Node* last_call_array_address =
+      LOAD_INSTANCE_FIELD(LastFunctionCallArray, MachineType::Uint64());
+  Node* num_calls_adress =
+      LOAD_INSTANCE_FIELD(NumTotalFunctionCalls, MachineType::Uint64());
+
+  // Compute the correct offset in the array.
+  uint32_t offset =
+      kInt32Size * declared_function_index(env_->module, func_index);
+
+  // Get the total number of calls and update it.
+  Node* total_num_calls =
+      gasm_->Load(MachineType::Uint64(), num_calls_adress, 0);
+  total_num_calls =
+      Binop(wasm::kExprI64Add, total_num_calls, gasm_->Int64Constant(1));
+  gasm_->Store(
+      StoreRepresentation(MachineRepresentation::kWord64, kNoWriteBarrier),
+      num_calls_adress, offset, total_num_calls);
+
+  // Store the value in the array.
+  gasm_->Store(
+      StoreRepresentation(MachineRepresentation::kWord64, kNoWriteBarrier),
+      last_call_array_address, offset, num_calls_adress);
+
+  // Emit the runtime call if necessary
+  constexpr uint64_t kRemoveThreshold = (1 << 25) - 1;
+
+  Node* and_value = Binop(wasm::kExprI64And, total_num_calls,
+                          gasm_->Int64Constant(kRemoveThreshold));
+  Node* condition = Binop(wasm::kExprI64Eq, and_value, gasm_->Int64Constant(0));
+
+  auto done = gasm_->MakeLabel();
+
+  gasm_->GotoIfNot(condition, &done);
+  MakeRemoveUnusedFunctionsCall();
+  gasm_->Goto(&done);
+
+  gasm_->Bind(&done);
+}
+
 Node* WasmGraphBuilder::TraceMemoryOperation(bool is_store,
                                              MachineRepresentation rep,
                                              Node* index, uint32_t offset,
@@ -7408,9 +7468,9 @@ bool BuildGraphForWasmFunction(AccountingAllocator* allocator,
   // Create a TF graph during decoding.
   WasmGraphBuilder builder(env, mcgraph->zone(), mcgraph, func_body.sig,
                            source_positions);
-  wasm::VoidResult graph_construction_result =
-      wasm::BuildTFGraph(allocator, env->enabled_features, env->module,
-                         &builder, detected, func_body, node_origins);
+  wasm::VoidResult graph_construction_result = wasm::BuildTFGraph(
+      allocator, env->enabled_features, env->module, &builder, detected,
+      func_body, node_origins, func_index);
   if (graph_construction_result.failed()) {
     if (FLAG_trace_wasm_compiler) {
       StdoutStream{} << "Compilation failed: "

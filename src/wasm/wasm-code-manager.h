@@ -72,6 +72,7 @@ struct WasmModule;
   V(WasmStackOverflow)                   \
   V(WasmThrow)                           \
   V(WasmRethrow)                         \
+  V(WasmRemoveUnusedFunctions)           \
   V(WasmTraceEnter)                      \
   V(WasmTraceExit)                       \
   V(WasmTraceMemory)                     \
@@ -653,6 +654,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // its accounting.
   void FreeCode(Vector<WasmCode* const>);
 
+  // Free code of functions that have not recently been used and set them for
+  // LazyCompilation.
+  void RemoveUnusedFunctions();
+
   // Retrieve the number of separately reserved code spaces for this module.
   size_t GetNumberOfCodeSpacesForTesting() const;
 
@@ -664,6 +669,12 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   uint32_t* num_liftoff_function_calls_array() {
     return num_liftoff_function_calls_.get();
+  }
+
+  uint64_t* last_function_call_array() { return last_function_call_.get(); }
+
+  uint64_t* num_total_function_calls() {
+    return num_total_function_calls_.get();
   }
 
  private:
@@ -752,6 +763,12 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   // Array to handle number of function calls.
   std::unique_ptr<uint32_t[]> num_liftoff_function_calls_;
+
+  // Array to handle the last function call.
+  std::unique_ptr<uint64_t[]> last_function_call_;
+
+  // Handle the number of function calls.
+  std::unique_ptr<uint64_t> num_total_function_calls_;
 
   // This mutex protects concurrent calls to {AddCode} and friends.
   mutable base::Mutex allocation_mutex_;

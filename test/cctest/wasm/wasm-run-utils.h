@@ -283,7 +283,7 @@ class TestingModuleBuilder {
 void TestBuildingGraph(Zone* zone, compiler::JSGraph* jsgraph,
                        CompilationEnv* module, const FunctionSig* sig,
                        compiler::SourcePositionTable* source_position_table,
-                       const byte* start, const byte* end);
+                       const byte* start, const byte* end, int func_index);
 
 class WasmFunctionWrapper : private compiler::GraphAndBuilders {
  public:

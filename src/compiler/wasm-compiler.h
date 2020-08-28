@@ -267,6 +267,10 @@ class WasmGraphBuilder {
   Node* TraceFunctionEntry(wasm::WasmCodePosition position);
   Node* TraceFunctionExit(Vector<Node*> vals, wasm::WasmCodePosition position);
 
+  void MakeRemoveUnusedFunctionsCall();
+
+  void UpdateLastCall(int func_index);
+
   Node* Trap(wasm::TrapReason reason, wasm::WasmCodePosition position);
 
   Node* CallDirect(uint32_t index, Vector<Node*> args, Vector<Node*> rets,
@@ -651,6 +655,8 @@ class WasmGraphBuilder {
   const bool untrusted_code_mitigations_ = true;
 
   const wasm::FunctionSig* const sig_;
+
+  int func_index_;
 
   compiler::WasmDecorator* decorator_ = nullptr;
 

@@ -19,6 +19,7 @@ extern runtime ThrowWasmError(Context, Smi): JSAny;
 extern runtime Throw(Context, Object): JSAny;
 extern runtime ReThrow(Context, Object): JSAny;
 extern runtime WasmTriggerTierUp(Context, WasmInstanceObject): JSAny;
+extern runtime WasmRemoveUnusedFunctions(Context, WasmInstanceObject): JSAny;
 extern runtime WasmStackGuard(Context): JSAny;
 extern runtime ThrowWasmStackOverflow(Context): JSAny;
 extern runtime WasmTraceMemory(Context, Smi): JSAny;
@@ -204,6 +205,11 @@ builtin WasmRethrow(exception: Object): JSAny {
 builtin WasmTriggerTierUp(): JSAny {
   const instance: WasmInstanceObject = LoadInstanceFromFrame();
   tail runtime::WasmTriggerTierUp(LoadContextFromFrame(), instance);
+}
+
+builtin WasmRemoveUnusedFunctions(): JSAny {
+  const instance: WasmInstanceObject = LoadInstanceFromFrame();
+  tail runtime::WasmRemoveUnusedFunctions(LoadContextFromFrame(), instance);
 }
 
 builtin WasmStackGuard(): JSAny {
