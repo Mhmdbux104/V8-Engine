@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "8b5769c0_e17445e4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T13:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c13ca91_fc089a5e",
+      "range": {
+        "startLine": 1289,
+        "startChar": 12,
+        "endLine": 1289,
+        "endChar": 28
+      },
+      "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32016110_843545de",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 7
@@ -154,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "41eacd8c_713f7c56",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T13:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71b80050_941d0358",
+      "range": {
+        "startLine": 2316,
+        "startChar": 14,
+        "endLine": 2316,
+        "endChar": 45
+      },
+      "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1316cda0_cae6dc0a",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 7
@@ -185,6 +233,42 @@
       "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c84162a4_a4ceda78",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T13:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66bc07c4_04c782f1",
+      "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce30d060_5c696692",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-28T13:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66bc07c4_04c782f1",
+      "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
