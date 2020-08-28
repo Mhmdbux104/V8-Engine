@@ -56,6 +56,30 @@
       "revId": "ccb9b6c99ee3983fa5d6c123603c9783a88833ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eabb6821_41ced262",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-08-28T18:24:40Z",
+      "side": 1,
+      "message": "That was my original implementation (based on https://source.chromium.org/chromium/chromium/src/+/master:base/task/job_perftest.cc;l\u003d30?q\u003djob%20perftest\u0026ss\u003dchromium ), with some additional complexity. I figured that memory_chunks_ is relatively small so that wasn\u0027t absolutely necessary. The current implementation just loops over and skips what is already taken (thus we can have threads \u0027racing\u0027 each other for work)\n\nI\u0027d try submitting as a separate CL so we can pinpoint, WDYT?",
+      "parentUuid": "5b22b099_eb6be88d",
+      "range": {
+        "startLine": 201,
+        "startChar": 18,
+        "endLine": 201,
+        "endChar": 19
+      },
+      "revId": "ccb9b6c99ee3983fa5d6c123603c9783a88833ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
