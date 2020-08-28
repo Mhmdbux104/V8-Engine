@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "fa60a570_0dc3091b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-28T08:21:34Z",
+      "side": 1,
+      "message": "Yes they have been enabled in https://chromium-review.googlesource.com/c/v8/v8/+/2375190. Regressions have been acceptable so far (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1121991). I guess we can wait a few more days before submitting anything to be on the safe side.",
+      "parentUuid": "3e4095b3_2438e784",
+      "revId": "6f672d4ae06e35c0c82dd982b9a185b517cf2f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb82e329_996310f7",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 1
@@ -80,6 +98,30 @@
       "revId": "6f672d4ae06e35c0c82dd982b9a185b517cf2f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f953ad_2528aa44",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-08-28T08:21:34Z",
+      "side": 1,
+      "message": "From what I understood from the code, never serialized happens before serialized. As long as all subtypes happen before types we should be okay, no matter if they are serialized or not.\n\nI don\u0027t think we would get a compilation error since we had the categories in the wrong place and it wasn\u0027t causing compilation issues (https://chromium-review.googlesource.com/c/v8/v8/+/2335180)",
+      "parentUuid": "43809474_b8fbfc34",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 73
+      },
+      "revId": "6f672d4ae06e35c0c82dd982b9a185b517cf2f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
