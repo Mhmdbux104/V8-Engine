@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540c7ead_8091fb74",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7869,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-08-28T07:25:27Z",
+      "side": 1,
+      "message": "Let\u0027s not expose this in v8.h. Let\u0027s use src/debug/debug-interface.h instead. That is the private API that we use between V8 and V8 inspector.\n\nAlso, I don\u0027t think we need a virtual method as interface. We could either just pass a function reference for the visitor callback. I\u0027m also curious why you chose an iterator pattern instead of what we use for V8 counters (getCountersMap)?",
+      "range": {
+        "startLine": 7869,
+        "startChar": 16,
+        "endLine": 7869,
+        "endChar": 41
+      },
+      "revId": "a7f7951cd7420e81c7af21f685ce0749c1de5c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
