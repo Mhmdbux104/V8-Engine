@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14383c27_6e238de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-28T15:45:41Z",
+      "side": 1,
+      "message": "Maya: as discussed, PTAL. (For regress-3709, the issue was deoptimization of code depending on weak objects rather than bytecode flushing.)\n\nFrank: when this has landed, you can try relanding Intl.Segmenter again.",
+      "revId": "1942632882af5c4a6e05552d100b04bd097ba23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
