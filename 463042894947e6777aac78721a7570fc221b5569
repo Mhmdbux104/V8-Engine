@@ -63,6 +63,30 @@
       "revId": "463042894947e6777aac78721a7570fc221b5569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdcb3a0a_6f7082ad",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-08-28T10:18:55Z",
+      "side": 1,
+      "message": "1) I suggested 50% of the diff between the current size and the limit, not 50% of the limit.\n\n2) If application is allocating at very high rate, the kGrowingFactor should be increased in response to that. Continuously marking is not good for the mutator utilization.",
+      "parentUuid": "772d80a1_6f9a753e",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 76
+      },
+      "revId": "463042894947e6777aac78721a7570fc221b5569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
