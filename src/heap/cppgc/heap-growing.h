@@ -32,6 +32,9 @@ class V8_EXPORT_PRIVATE HeapGrowing final {
   // before triggering GC again.
   static constexpr size_t kMinLimitIncrease =
       kPageSize * RawHeap::kNumberOfRegularSpaces;
+  // Minimum ratio between limit for incremental GC and limit for atomic GC
+  // (to guarantee that limits are not to close to each other).
+  static constexpr double kMinimumLimitRatioForIncrementalGC = 0.9;
 
   HeapGrowing(GarbageCollector*, StatsCollector*,
               cppgc::Heap::ResourceConstraints);
@@ -40,7 +43,8 @@ class V8_EXPORT_PRIVATE HeapGrowing final {
   HeapGrowing(const HeapGrowing&) = delete;
   HeapGrowing& operator=(const HeapGrowing&) = delete;
 
-  size_t limit() const;
+  size_t limit_for_atomic_gc() const;
+  size_t limit_for_incremental_gc() const;
 
  private:
   class HeapGrowingImpl;
