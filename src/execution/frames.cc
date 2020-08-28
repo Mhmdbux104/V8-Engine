@@ -1966,15 +1966,15 @@ void JsToWasmFrame::Iterate(RootVisitor* v) const {
   //        |  return addr    |
   //    rbp |- - - - - - - - -| <-fp() -------------|
   //        |      rbp        |                     |
-  //  rbp-p |- - - - - - - - -|                     |
-  //        |  frame marker   |                     | no GC scan
-  // rbp-2p | - - - - - - - - | <- spill_slot_limit |
-  //        |  signature_type |                     |
+  //  rbp-p |- - - - - - - - -|                     | no GC scan
+  //        |  frame marker   |                     |
+  // rbp-2p |- - - - - - - - -|                     |
+  //        |   scan_count    |                     | no GC scan
   // rbp-3p |- - - - - - - - -|  -------------------|
-  //        |      ....       |                     |
-  //        |   spill slots   |                     | GC scan
-  //        |      ....       |<- spill_slot_base   |
-  //        |- - - - - - - - -|  -------------------|
+  //        |      ....       | <- spill_slot_limit |
+  //        |   spill slots   |                     | GC scan scan_count slots
+  //        |      ....       | <- spill_slot_base--|
+  //        |- - - - - - - - -|                     |
   if (code.is_null() || !code.is_builtin() ||
       code.builtin_index() != Builtins::kGenericJSToWasmWrapper) {
     // If it's not the  GenericJSToWasmWrapper, then it's the TurboFan compiled
@@ -1982,9 +1982,14 @@ void JsToWasmFrame::Iterate(RootVisitor* v) const {
     IterateCompiledFrame(v);
     return;
   }
+  // The [rbp - 2*kSystemPointerSize] on the stack is a value indicating how
+  // many values should be scanned from the top.
+  int64_t scan_count =
+      *reinterpret_cast<int64_t*>(fp() - 2 * kSystemPointerSize);
+
   FullObjectSlot spill_slot_base(&Memory<Address>(sp()));
   FullObjectSlot spill_slot_limit(
-      &Memory<Address>(fp() - 2 * kSystemPointerSize));
+      &Memory<Address>(sp() + (scan_count)*kSystemPointerSize));
   v->VisitRootPointers(Root::kTop, nullptr, spill_slot_base, spill_slot_limit);
 }
 
