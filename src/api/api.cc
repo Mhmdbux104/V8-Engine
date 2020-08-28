@@ -9104,6 +9104,13 @@ void Isolate::VisitWeakHandles(PersistentHandleVisitor* visitor) {
   isolate->global_handles()->IterateYoungWeakRootsWithClassIds(visitor);
 }
 
+void Isolate::VisitRuntimeCallCounters(RuntimeCallCounterVisitor* visitor) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  if (isolate->counters()) {
+    isolate->counters()->runtime_call_stats()->IterateCounters(visitor);
+  }
+}
+
 void Isolate::SetAllowAtomicsWait(bool allow) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->set_allow_atomics_wait(allow);
