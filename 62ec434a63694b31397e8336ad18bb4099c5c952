@@ -22,6 +22,30 @@
       "revId": "62ec434a63694b31397e8336ad18bb4099c5c952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d032522b_8ecdc2d6",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-28T12:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfca7fa7_dae75354",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 74
+      },
+      "revId": "62ec434a63694b31397e8336ad18bb4099c5c952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
