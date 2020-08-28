@@ -56,6 +56,30 @@
       "revId": "4c41ef3dbe2c593be542baeaee4d0673615bf3b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2784c396_1571d9a0",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-08-28T14:44:31Z",
+      "side": 1,
+      "message": "Thanks! removed now.",
+      "parentUuid": "799d398c_a3b9c036",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 7
+      },
+      "revId": "4c41ef3dbe2c593be542baeaee4d0673615bf3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
