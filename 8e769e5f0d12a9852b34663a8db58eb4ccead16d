@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "1c13ca91_fc089a5e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-28T13:01:42Z",
+      "side": 1,
+      "message": "and one undefined\n\nAnd please move the LoadRoot here (closer to the first use).",
+      "range": {
+        "startLine": 1289,
+        "startChar": 12,
+        "endLine": 1289,
+        "endChar": 28
+      },
+      "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32016110_843545de",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 7
@@ -104,6 +127,64 @@
       "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71b80050_941d0358",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-28T13:01:42Z",
+      "side": 1,
+      "message": "I think it\u0027s meant to be kContextOnStackSize + kFunctionOnStackSize - the sizes of the last two values we have just pushed (but since we don\u0027t have such constants they could be just kSystemPointerSize + kSystemPointerSize).\nAt this point we didn\u0027t push the argc argument yet, so we can\u0027t use StandardFrameConstants::kFixedFrameSizeFromFp as in the old code.\n\nUnfortunately, StandardFrameConstants doesn\u0027t take stack alignment requirements of Arm64 into account, but on the other side we can\u0027t push one argc here and leave the stack unaligned.",
+      "parentUuid": "32016110_843545de",
+      "range": {
+        "startLine": 2316,
+        "startChar": 14,
+        "endLine": 2316,
+        "endChar": 45
+      },
+      "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1316cda0_cae6dc0a",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2923,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-28T13:01:42Z",
+      "side": 1,
+      "message": "Ross, can we check somehow that the unwinding machinery still works on Arm64?",
+      "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66bc07c4_04c782f1",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-28T13:01:42Z",
+      "side": 1,
+      "message": "Maybe also \n  DCHECK(call_descriptor-\u003eIsJSFunctionCall());\nto express the connection between this code and the frame setup above.",
+      "revId": "8e769e5f0d12a9852b34663a8db58eb4ccead16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
