@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "546c10fb_9c53624f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-28T16:09:03Z",
+      "side": 1,
+      "message": "We will be able to once https://github.com/WebAssembly/simd/pull/331 is merged (and I test that it actually works :) )",
+      "parentUuid": "3209a1ba_307edfcd",
+      "range": {
+        "startLine": 13,
+        "startChar": 51,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "66cb86ac9afed0af0d6d110768ed45f92a781411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f561de97_a38a73c8",
         "filename": "src/wasm/wasm-feature-flags.h",
         "patchSetId": 3
