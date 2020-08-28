@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7552c0d9_a7334a5f",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-28T08:42:23Z",
+      "side": 1,
+      "message": "These fields were cleared before we computed the limit for incremental GC in heap_growing.cc so we always got 0 allocation rate.\n\nAlternatively, we can pass the allocation rate to observers via the callbacks (either the ResetAllocatedObjectSize callback as an additional argument or a new callback), but I don\u0027t think that\u0027s needed at the moment.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 39
+      },
+      "revId": "0828d8112e9b076b6d684389d622322e6e354c71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
