@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/codegen/x64/register-x64.h"
+#include "src/common/globals.h"
 #if V8_TARGET_ARCH_X64
 
 #include "src/api/api-arguments.h"
@@ -3250,7 +3251,7 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ EnterFrame(StackFrame::JS_TO_WASM);
 
   Register closure = rdi;
-  Register shared_function_info = rbx;
+  Register shared_function_info = closure;
   __ LoadAnyTaggedField(
       shared_function_info,
       MemOperand(
@@ -3272,22 +3273,33 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
                  WasmExportedFunctionData::kInstanceOffset - kHeapObjectTag));
 
   // Get the signature for the parameter count.
-  Register foreign_signature = r9;
+  Register foreign_signature = r11;
 
   __ LoadAnyTaggedField(
       foreign_signature,
       MemOperand(function_data,
                  WasmExportedFunctionData::kSignatureOffset - kHeapObjectTag));
-  Register signature = r9;
+  Register signature = foreign_signature;
   __ movq(signature,
           MemOperand(foreign_signature, wasm::ObjectAccess::ToTagged(
                                             Foreign::kForeignAddressOffset)));
   foreign_signature = no_reg;
 
-  Register param_count = r9;
+  Register param_count = signature;
   __ movq(param_count,
           MemOperand(signature, wasm::FunctionSig::kParameterCountOffset));
   signature = no_reg;
+
+  // We store values on the stack to restore them after function calls.
+  // We will have to save a value indicating the GC the number of values on the
+  // top of the stack that have to be scanned before calling the Wasm function.
+  const int wasmCallGCScanSlotCount = 0;
+  const int GCScanSlotCountOffset = -2 * kSystemPointerSize;
+  const int paramCountOffset = -3 * kSystemPointerSize;
+  const int rspOffset = -4 * kSystemPointerSize;
+  __ subq(rsp, Immediate(3 * kSystemPointerSize));
+  __ movq(MemOperand(rbp, paramCountOffset), param_count);
+  __ movq(MemOperand(rbp, rspOffset), rsp);
 
   __ cmpl(param_count, Immediate(0));
 
@@ -3295,20 +3307,55 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   Label params_done;
   __ j(equal, &params_done);
 
-  // 1 Param handling.
-  // Make sure we have exactly one argument in order to be able to load the
-  // argument using static offsets below.
-  __ cmpl(kJavaScriptCallArgCountRegister, Immediate(1));
+  // Param handling.
+
+  // Make sure we have the same number of arguments in order to be able to load
+  // the arguments using static offsets below.
+  __ cmpl(kJavaScriptCallArgCountRegister, param_count);
   __ Check(equal, AbortReason::kInvalidNumberOfJsArgs);
 
-  Register param = rax;
+  // We reserve 5 slots that will be always popped to the param registers. This
+  // protects us from popping unwanted slots.
+  __ subq(rsp, Immediate(5 * kSystemPointerSize));
+
+  // Looping through the params, starting with the n-th param.
+  //      Not reversed                Reversed
+  //   +-----------------+------+-----------------+
+  //   |    receiver     |      |     param n     |
+  //   |- - - - - - - - -|      |- - - - - - - - -|
+  //   |      param 1    |      |    param n-1    |
+  //   |       ...       |      |       ...       |
+  //   |    param n-1    |      |     param 1     |
+  //   |- - - - - - - - -|      |- - - - - - - - -|
+  //   |     param n     |      |    receiver     |
+  //  -+-----------------+------+-----------------+
+  //   |  return addr    |      |  return addr    |
+  //   |- - - - - - - - -|<-FP->|- - - - - - - - -|
+  //   |      rbp        |      |      rbp        |
+  //   |- - - - - - - - -|      |- - - - - - - - -|
+  // [rbp + counter] gives us the parameter we are processing
+  // We iterate through half-open interval <n-th param, [rbp + counter_limit])
+  Register counter = r14;
+  Register counter_limit = r15;
 #ifdef V8_REVERSE_JSARGS
-  const int firstParamOffset = kFPOnStackSize + kPCOnStackSize +
-                               kSystemPointerSize;  // Skips the receiver.
+  __ movq(counter, param_count);
+  __ shlq(counter, Immediate(kSystemPointerSizeLog2));
+  __ addq(counter, Immediate(kFPOnStackSize + kPCOnStackSize));
+  __ movq(counter_limit, Immediate(kFPOnStackSize + kPCOnStackSize));
+  const int increment = -kSystemPointerSize;
 #else
-  const int firstParamOffset = kFPOnStackSize + kPCOnStackSize;
+  __ movq(counter, Immediate(kFPOnStackSize + kPCOnStackSize));
+  __ movq(counter_limit, param_count);
+  __ shlq(counter_limit, Immediate(kSystemPointerSizeLog2));
+  __ addq(counter_limit, Immediate(kFPOnStackSize + kPCOnStackSize));
+  const int increment = kSystemPointerSize;
 #endif
-  __ movq(param, MemOperand(rbp, firstParamOffset));
+  Register param = rax;
+  Label loop;
+  __ bind(&loop);
+
+  __ movq(param, MemOperand(rbp, counter, times_1, 0));
+  __ addq(counter, Immediate(increment));
 
   Label not_smi;
   __ JumpIfNotSmi(param, &not_smi);
@@ -3316,10 +3363,25 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // Change from smi to int32.
   __ SmiUntag(param);
 
+  Label conversion_done;
+  __ bind(&conversion_done);
+
+  __ pushq(param);
+
+  __ cmpq(counter, counter_limit);
+  __ j(not_equal, &loop);
+
+  // We pop the top 5 parameters into the proper param registers.
+  __ popq(rax);
+  __ popq(rdx);
+  __ popq(rcx);
+  __ popq(rbx);
+  __ popq(r9);
+
   __ bind(&params_done);
 
   // Set thread_in_wasm_flag.
-  Register thread_in_wasm_flag_addr = rdx;
+  Register thread_in_wasm_flag_addr = r12;
   __ movq(
       thread_in_wasm_flag_addr,
       MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
@@ -3347,12 +3409,15 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   jump_table_offset = no_reg;
   jump_table_start = no_reg;
 
-  __ pushq(param_count);
+  // We set the indicating value for the GC to the proper one for Wasm call.
+  __ movq(MemOperand(rbp, GCScanSlotCountOffset),
+          Immediate(wasmCallGCScanSlotCount));
 
   __ call(function_entry);
   function_entry = no_reg;
 
-  __ popq(param_count);
+  __ movq(rsp, MemOperand(rbp, rspOffset));
+  __ movq(param_count, MemOperand(rbp, paramCountOffset));
 
   // Unset thread_in_wasm_flag.
   thread_in_wasm_flag_addr = r8;
@@ -3363,26 +3428,33 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
 
   Register return_reg = rax;
   __ LoadRoot(return_reg, RootIndex::kUndefinedValue);
-
   // Deconstrunct the stack frame.
   __ LeaveFrame(StackFrame::JS_TO_WASM);
 
-  __ cmpl(param_count, Immediate(0));
-
-  Label ret_0_param;
-  __ j(equal, &ret_0_param);
-
-  __ ret(16);
-
-  __ bind(&ret_0_param);
-  __ ret(8);
+  // We have to remove from the stack the JS arguments + receiver from the
+  // caller frame. The return address should be on the top of the stack.
+  Register return_addr = rbx;
+  __ popq(return_addr);
+  Register caller_frame_slots_count = param_count;
+  __ addq(caller_frame_slots_count, Immediate(1));
+  __ shlq(caller_frame_slots_count, Immediate(kSystemPointerSizeLog2));
+  __ addq(rsp, caller_frame_slots_count);
+  __ pushq(return_addr);
+  __ ret(0);
 
   // Handle the conversion to int32 when the param is not a smi.
   __ bind(&not_smi);
 
   // The order of pushes is important. We want the heap objects, that should be
   // scanned by GC, to be on the top of the stack.
-  __ pushq(param_count);
+  // We have to set the indicating value for the GC to the number of values on
+  // the top of the stack that have to be scanned before calling the builtin
+  // function.
+  const int builtinCallGCScanSlotCount = 2;
+  __ movq(MemOperand(rbp, GCScanSlotCountOffset),
+          Immediate(builtinCallGCScanSlotCount));
+  __ pushq(counter);
+  __ pushq(counter_limit);
   __ pushq(wasm_instance);
   __ pushq(function_data);
   __ LoadAnyTaggedField(
@@ -3396,9 +3468,11 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
 
   __ popq(function_data);
   __ popq(wasm_instance);
-  __ popq(param_count);
+  __ popq(counter_limit);
+  __ popq(counter);
+  __ movq(param_count, MemOperand(rbp, paramCountOffset));
 
-  __ jmp(&params_done);
+  __ jmp(&conversion_done);
 }
 
 namespace {
