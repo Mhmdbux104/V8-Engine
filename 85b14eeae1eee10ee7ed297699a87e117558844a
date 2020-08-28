@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ec36e4a0_2916b712",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-28T08:05:19Z",
+      "side": 1,
+      "message": "It\u0027d be nice to have more information about what the CL does here.",
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7ba14fd_2895d7a6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 22
@@ -16,6 +33,155 @@
       "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8d76b67_771ba1c1",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-28T08:05:19Z",
+      "side": 1,
+      "message": "What is this used for?",
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "165dae2e_86361ad3",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-28T08:05:19Z",
+      "side": 1,
+      "message": "Why is this required?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb5d022_c962aa61",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-28T08:05:19Z",
+      "side": 1,
+      "message": "nit: use const, not let",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 0
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7242359b_cf370d02",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-28T08:05:19Z",
+      "side": 1,
+      "message": "should this be private?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0333f393_9f27d754",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-28T08:05:19Z",
+      "side": 1,
+      "message": "Is it possible to have sources.length \u003e 1?",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20277461_f51e668a",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-28T08:05:19Z",
+      "side": 1,
+      "message": "What happens if source is set to a different file and source position is for another file? I\u0027m wondering if they should be combined into one to prevent bugs from mismatches like this in the future.",
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3de7d8e6_32c7b771",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 22
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-08-28T08:05:19Z",
+      "side": 1,
+      "message": "Please don\u0027t add unused/dead code, let\u0027s remove this from this CL",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "85b14eeae1eee10ee7ed297699a87e117558844a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
