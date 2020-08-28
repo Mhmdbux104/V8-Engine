@@ -145,12 +145,12 @@
   'wasm/asm-wasm-f32': [PASS, SLOW],
   'wasm/asm-wasm-f64': [PASS, SLOW],
   'wasm/embenchen/*': [PASS, SLOW],
-  'wasm/grow-memory': [PASS, SLOW],
+  'wasm/grow-memory': [SKIP],
   'wasm/unreachable-validation': [PASS, SLOW],
   'wasm/atomics-stress': [PASS, SLOW, NO_VARIANTS, ['mode != release or dcheck_always_on', SKIP], ['tsan', SKIP]],
   'wasm/atomics64-stress': [PASS, SLOW, NO_VARIANTS, ['mode != release or dcheck_always_on', SKIP], ['tsan', SKIP]],
-  'wasm/compare-exchange-stress': [PASS, SLOW, NO_VARIANTS],
-  'wasm/compare-exchange64-stress': [PASS, SLOW, NO_VARIANTS],
+  'wasm/compare-exchange-stress': [SKIP],
+  'wasm/compare-exchange64-stress': [SKIP],
 
   # Very slow on ARM and MIPS, contains no architecture dependent code.
   'unicode-case-overoptimization': [PASS, NO_VARIANTS, ['arch in (arm, arm64, mipsel, mips64el, mips64, mips)', SKIP]],
@@ -175,6 +175,52 @@
 
   # Needs to be adapted after changes to Function constructor. chromium:1065094
   'cross-realm-filtering': [SKIP],
+
+  'regress/regress-8947': [SKIP],
+  'regress/regress-9209': [SKIP],
+  'regress/regress-9832': [SKIP],
+  'regress/regress-v8-9106': [SKIP],
+  'regress/wasm/regress-1016515': [SKIP],
+  'regress/wasm/regress-1014798': [SKIP],
+  'regress/wasm/regress-1027410': [SKIP],
+  'regress/wasm/regress-1026680': [SKIP],
+  'regress/wasm/regress-10309': [SKIP],
+  'regress/wasm/regress-1045225': [SKIP],
+  'regress/wasm/regress-1048241': [SKIP],
+  'regress/wasm/regress-1054466': [SKIP],
+  'regress/wasm/regress-10702': [SKIP],
+  'regress/wasm/regress-1070078': [SKIP],
+  'regress/wasm/regress-1075953': [SKIP],
+  'regress/wasm/regress-1074586-b': [SKIP],
+  'regress/wasm/regress-1074586': [SKIP],
+  'regress/wasm/regress-1080902': [SKIP],
+  'regress/wasm/regress-1111522': [SKIP],
+  'regress/wasm/regress-1112124': [SKIP],
+  'regress/wasm/regress-1116019': [SKIP],
+  'regress/wasm/regress-6054': [SKIP],
+  'regress/wasm/regress-5800': [SKIP],
+  'regress/wasm/regress-5884': [SKIP],
+  'regress/wasm/regress-6164': [SKIP],
+  'regress/wasm/regress-651961': [SKIP],
+  'regress/wasm/regress-667745': [SKIP],
+  'regress/wasm/regress-684858': [SKIP],
+  'regress/wasm/regress-688876': [SKIP],
+  'regress/wasm/regress-689450': [SKIP],
+  'regress/wasm/regress-699485': [SKIP],
+  'regress/wasm/regress-7033': [SKIP],
+  'regress/wasm/regress-7035': [SKIP],
+  'regress/wasm/regress-710844': [SKIP],
+  'regress/wasm/regress-711203': [SKIP],
+  'regress/wasm/regress-727222': [SKIP],
+  'regress/wasm/regress-7353': [SKIP],
+  'regress/wasm/regress-736584': [SKIP],
+  'regress/wasm/regress-734345': [SKIP],
+  'regress/wasm/regress-7364': [SKIP],
+  'regress/wasm/regress-739768': [SKIP],
+  'regress/wasm/regress-7366': [SKIP],
+  'regress/wasm/regress-7422': [SKIP],
+  'regress/wasm/regress-7499': [SKIP],
+  'regress/wasm/regress-7508': [SKIP],
 }],  # ALWAYS
 
 ##############################################################################
@@ -522,7 +568,7 @@
   'unicodelctest-no-optimization': [PASS, SLOW],
   'unicodelctest': [PASS, SLOW],
   'unicode-test': [PASS, SLOW],
-  'wasm/atomics': [PASS, SLOW],
+  'wasm/atomics': [SKIP],
   'whitespaces': [PASS, SLOW],
 
   # BUG(v8:10032).
@@ -676,7 +722,7 @@
   'regress/regress-91008': [PASS, SLOW],
   'regress/regress-json-stringify-gc': [PASS, SLOW],
   'string-indexof-2': [PASS, SLOW],
-  'wasm/atomics': [PASS, SLOW],
+  'wasm/atomics': [SKIP],
 }],  # 'arch == arm
 
 ##############################################################################
