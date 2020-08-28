@@ -111,6 +111,30 @@
       "revId": "463042894947e6777aac78721a7570fc221b5569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e906c996_5f5afdf9",
+        "filename": "src/heap/cppgc/heap-growing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-08-28T11:46:59Z",
+      "side": 1,
+      "message": "Done\n\nThis means that |limit_for_incremental_gc_| is effectively limited to 75%-90% of |limit_for_atomic_gc_|.",
+      "parentUuid": "e4906618_b5ba87ac",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 76
+      },
+      "revId": "463042894947e6777aac78721a7570fc221b5569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
