@@ -22,6 +22,189 @@
       "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0536ce15_2c2d8cfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-28T13:50:20Z",
+      "side": 1,
+      "message": "Thanks for working on this. I\u0027m still reviewing... Will continue on Monday. Here are some comments already.",
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e05400fa_445c6e13",
+        "filename": "builders/perf.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-28T13:50:20Z",
+      "side": 1,
+      "message": "nit: Should probably be kw_args everywhere, or also without the _ to keep the convention.",
+      "range": {
+        "startLine": 3,
+        "startChar": 33,
+        "endLine": 3,
+        "endChar": 34
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc63d9f9_da208808",
+        "filename": "builders/perf.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-28T13:50:20Z",
+      "side": 1,
+      "message": "nit: Maybe use {} instead of None, then you don\u0027t need the if-statement. You don\u0027t even need the local var and can just inline this.",
+      "range": {
+        "startLine": 5,
+        "startChar": 23,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43a3fc1_0ca06be8",
+        "filename": "builders/perf.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-28T13:50:20Z",
+      "side": 1,
+      "message": "nit: Is this formatted by lucicfg? I wonder if the convention isn\u0027t to use no spaces for parameters like in python?",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "381cf3d0_85ad1ebd",
+        "filename": "builders/perf.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-28T13:50:20Z",
+      "side": 1,
+      "message": "nit: Let\u0027s have such newlines between all toplevel constructs in all files.",
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121a7137_3bd2b1e2",
+        "filename": "cq.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-28T13:50:20Z",
+      "side": 1,
+      "message": "nit: empty line between toplevel constructs.",
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0efc697_4f35414d",
+        "filename": "cq.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-28T13:50:20Z",
+      "side": 1,
+      "message": "Could you put a TODO to maybe remove these experimental chromium builders? It was a trial, never brought anything. Just wastes resources.",
+      "range": {
+        "startLine": 46,
+        "startChar": 36,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c898a0f9_e5960220",
+        "filename": "gitiles.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-28T13:50:20Z",
+      "side": 1,
+      "message": "Btw, could you add the V8 copyright header to all .star files? The three liner as used in newer python files.",
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ac1aaf_ca8e420b",
+        "filename": "gitiles.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-28T13:50:20Z",
+      "side": 1,
+      "message": "nit: I\u0027d find 8.6 more readable. The . can\u0027t match anything wrong, it\u0027ll just match the real .",
+      "range": {
+        "startLine": 17,
+        "startChar": 32,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
