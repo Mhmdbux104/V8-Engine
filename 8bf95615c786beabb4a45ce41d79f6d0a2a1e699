@@ -33,6 +33,24 @@
       "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e54953a_d5884a8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450118
+      },
+      "writtenOn": "2020-08-29T03:40:56Z",
+      "side": 1,
+      "message": "Sorry for my careless, I have resigned the CLA with my @oppo.com address.",
+      "parentUuid": "3611bc11_70c13c7c",
+      "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
