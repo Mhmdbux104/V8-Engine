@@ -504,6 +504,16 @@ enum class NativeAccessorType {
 
 int64_t GetNextRandomInt64(v8::Isolate* isolate);
 
+class RuntimeCallCounterVisitor {
+ public:
+  virtual ~RuntimeCallCounterVisitor() = default;
+  virtual void VisitRuntimeCallCounter(const char* name, int64_t count,
+                                       int64_t time_microseconds) {}
+};
+
+void VisitRuntimeCallCounters(v8::Isolate* isolate,
+                              RuntimeCallCounterVisitor* visitor);
+
 enum class EvaluateGlobalMode {
   kDefault,
   kDisableBreaks,

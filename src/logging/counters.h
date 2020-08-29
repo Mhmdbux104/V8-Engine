@@ -13,6 +13,7 @@
 #include "src/base/platform/elapsed-timer.h"
 #include "src/base/platform/time.h"
 #include "src/common/globals.h"
+#include "src/debug/debug-interface.h"
 #include "src/execution/isolate.h"
 #include "src/init/heap-symbols.h"
 #include "src/logging/counters-definitions.h"
@@ -654,6 +655,7 @@ class RuntimeCallCounter final {
 
   const char* name() const { return name_; }
   int64_t count() const { return count_; }
+  int64_t time_microseconds() const { return time_; }
   base::TimeDelta time() const {
     return base::TimeDelta::FromMicroseconds(time_);
   }
@@ -1145,6 +1147,9 @@ class RuntimeCallStats final {
   V8_EXPORT_PRIVATE void Print(std::ostream& os);
   V8_EXPORT_PRIVATE void Print();
   V8_NOINLINE void Dump(v8::tracing::TracedValue* value);
+
+  V8_EXPORT_PRIVATE void IterateCounters(
+      debug::RuntimeCallCounterVisitor* visitor);
 
   ThreadId thread_id() const { return thread_id_; }
   RuntimeCallTimer* current_timer() { return current_timer_.Value(); }
