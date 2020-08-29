@@ -10,6 +10,7 @@
 #include "include/v8-inspector.h"
 #include "include/v8-util.h"
 #include "include/v8.h"
+#include "src/base/platform/time.h"
 #include "src/common/globals.h"
 #include "src/debug/interface-types.h"
 #include "src/utils/vector.h"
@@ -503,6 +504,16 @@ enum class NativeAccessorType {
 };
 
 int64_t GetNextRandomInt64(v8::Isolate* isolate);
+
+class RuntimeCallCounterVisitor {
+ public:
+  virtual ~RuntimeCallCounterVisitor() = default;
+  virtual void VisitRuntimeCallCounter(const char* name, int64_t count,
+                                       base::TimeDelta time) {}
+};
+
+void VisitRuntimeCallCounters(v8::Isolate* isolate,
+                              RuntimeCallCounterVisitor* visitor);
 
 enum class EvaluateGlobalMode {
   kDefault,
