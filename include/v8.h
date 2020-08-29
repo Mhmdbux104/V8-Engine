@@ -7853,7 +7853,6 @@ class V8_EXPORT ExternalResourceVisitor {  // NOLINT
   virtual void VisitExternalString(Local<String> string) {}
 };
 
-
 /**
  * Interface for iterating through all the persistent handles in the heap.
  */
