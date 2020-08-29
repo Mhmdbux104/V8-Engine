@@ -324,7 +324,6 @@ void CallPrinter::VisitAssignment(Assignment* node) {
     }
   }
   if (!was_found) {
-    Find(node->target());
     if (node->target()->IsArrayLiteral()) {
       // Special case the visit for destructuring array assignment.
       bool was_found = false;
@@ -339,7 +338,7 @@ void CallPrinter::VisitAssignment(Assignment* node) {
         found_ = false;
       }
     } else {
-      Find(node->value());
+      Find(node->value(), true);
     }
   } else {
     Find(node->value(), true);
