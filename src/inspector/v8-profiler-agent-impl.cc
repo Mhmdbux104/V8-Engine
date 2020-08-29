@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "include/v8-profiler.h"
 #include "src/base/atomicops.h"
 #include "src/base/platform/time.h"
 #include "src/debug/debug-interface.h"
@@ -15,8 +16,7 @@
 #include "src/inspector/v8-inspector-impl.h"
 #include "src/inspector/v8-inspector-session-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
-
-#include "include/v8-profiler.h"
+#include "src/logging/tracing-flags.h"
 
 namespace v8_inspector {
 
@@ -525,10 +525,9 @@ Response V8ProfilerAgentImpl::takeTypeProfile(
   return Response::Success();
 }
 
-Response V8ProfilerAgentImpl::enableRuntimeCallStats() {
+Response V8ProfilerAgentImpl::enableCounters() {
   if (m_counters)
-    return Response::ServerError(
-        "RuntimeCallStats collection already enabled.");
+    return Response::ServerError("Counters collection already enabled.");
 
   if (V8Inspector* inspector = v8::debug::GetInspector(m_isolate))
     m_counters = inspector->enableCounters();
@@ -538,16 +537,16 @@ Response V8ProfilerAgentImpl::enableRuntimeCallStats() {
   return Response::Success();
 }
 
-Response V8ProfilerAgentImpl::disableRuntimeCallStats() {
+Response V8ProfilerAgentImpl::disableCounters() {
   if (m_counters) m_counters.reset();
   return Response::Success();
 }
 
-Response V8ProfilerAgentImpl::getRuntimeCallStats(
+Response V8ProfilerAgentImpl::getCounters(
     std::unique_ptr<protocol::Array<protocol::Profiler::CounterInfo>>*
         out_result) {
   if (!m_counters)
-    return Response::ServerError("RuntimeCallStats collection is not enabled.");
+    return Response::ServerError("Counters collection is not enabled.");
 
   *out_result =
       std::make_unique<protocol::Array<protocol::Profiler::CounterInfo>>();
@@ -560,6 +559,38 @@ Response V8ProfilerAgentImpl::getRuntimeCallStats(
                 .setValue(counter.second)
                 .build());
   }
+
+  return Response::Success();
+}
+
+Response V8ProfilerAgentImpl::enableRuntimeCallStats() {
+  v8::internal::TracingFlags::runtime_stats.store(true);
+  return Response::Success();
+}
+
+Response V8ProfilerAgentImpl::disableRuntimeCallStats() {
+  v8::internal::TracingFlags::runtime_stats.store(false);
+  return Response::Success();
+}
+
+Response V8ProfilerAgentImpl::getRuntimeCallStats(
+    std::unique_ptr<
+        protocol::Array<protocol::Profiler::RuntimeCallCounterInfo>>*
+        out_result) {
+  *out_result = std::make_unique<
+      protocol::Array<protocol::Profiler::RuntimeCallCounterInfo>>();
+
+  v8::debug::EnumerateRuntimeCallCounters(
+      m_isolate,
+      [&](const char* name, int64_t count, v8::base::TimeDelta time) {
+        (*out_result)
+            ->emplace_back(
+                protocol::Profiler::RuntimeCallCounterInfo::create()
+                    .setName(String16(name))
+                    .setValue(static_cast<double>(count))
+                    .setTime(static_cast<double>(time.InMicroseconds()))
+                    .build());
+      });
 
   return Response::Success();
 }
