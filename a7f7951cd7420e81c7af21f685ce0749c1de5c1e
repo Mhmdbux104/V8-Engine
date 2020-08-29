@@ -22,6 +22,30 @@
       "revId": "a7f7951cd7420e81c7af21f685ce0749c1de5c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b022ef87_d4a1db49",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7869,
+      "author": {
+        "id": 1288052
+      },
+      "writtenOn": "2020-08-29T01:53:51Z",
+      "side": 1,
+      "message": "Moved declarations to src/debug/debug-interface.h\n\nReplaced visitor interface with std::function\n\nIterator pattern was chosen because it feels wrong to allocate 1300+ entries then immediately release them upon return. getCountersMap returns less than a 100 entries.\n\nAdditional reason is that we\u0027re considering to add optional regex filter in Profiler.getRuntimeCallStats to minimize amount of entries returned over the protocol.",
+      "parentUuid": "540c7ead_8091fb74",
+      "range": {
+        "startLine": 7869,
+        "startChar": 16,
+        "endLine": 7869,
+        "endChar": 41
+      },
+      "revId": "a7f7951cd7420e81c7af21f685ce0749c1de5c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
