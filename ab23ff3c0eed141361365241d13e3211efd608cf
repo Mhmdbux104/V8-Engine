@@ -88,6 +88,24 @@
       "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b18e3f61_b73fd37c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-31T16:49:54Z",
+      "side": 1,
+      "message": "Actually now that you brought it up, I realize it could be missing a check for ARM...",
+      "parentUuid": "56704246_d5650561",
+      "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
