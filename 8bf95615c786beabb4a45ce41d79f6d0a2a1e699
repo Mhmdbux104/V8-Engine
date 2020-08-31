@@ -68,6 +68,41 @@
       "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d1e8a2e_3a8ff680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450118
+      },
+      "writtenOn": "2020-08-31T12:11:34Z",
+      "side": 1,
+      "message": "Sorry, I forgot to set the @oppo.com address (which is in both AUTHORS file and git commit) as the preferred email in the gerrit setting page, it\u0027s should be working now.",
+      "parentUuid": "3bbe3784_1ad56ff3",
+      "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637cc028_8ebc873b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450118
+      },
+      "writtenOn": "2020-08-31T12:11:34Z",
+      "side": 1,
+      "message": "Sorry, I forgot to set the @oppo.com address (which is in both AUTHORS file and git commit) as the preferred email in the gerrit setting page, it\u0027s should be working now.",
+      "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
