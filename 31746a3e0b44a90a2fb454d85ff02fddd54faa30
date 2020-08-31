@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "617dfdb1_2e85eeab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "Very elegant solution! Just some minor issues.",
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbf0cde3_b2ee65ab",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -25,6 +42,156 @@
     },
     {
       "key": {
+        "uuid": "8407ea1b_45570108",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3292,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it would be good to add this gerrit comment to the code. Maybe it would be helpful.",
+      "parentUuid": "cbf0cde3_b2ee65ab",
+      "range": {
+        "startLine": 3292,
+        "startChar": 0,
+        "endLine": 3292,
+        "endChar": 71
+      },
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6711d701_b8a71856",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "You could move this constant to its use.",
+      "range": {
+        "startLine": 3295,
+        "startChar": 12,
+        "endLine": 3295,
+        "endChar": 35
+      },
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be813c34_7fb55f86",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3297,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "Can you define these offset relative to the previous offset? e.g.\nparamCountOffset \u003d GCScanSlotCountOffset - kSystemPointerSize;\nThis way it\u0027s easier to add or remove offsets, or change the size of some values.",
+      "range": {
+        "startLine": 3297,
+        "startChar": 31,
+        "endLine": 3297,
+        "endChar": 54
+      },
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2f0265_93d543ec",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "You have this special case for the 0-case here, and later you use a do-while loop. Did you consider using a while loop, and no special handling for the 0-case? I thought a bit about it, and it seems that your solution here may actually be nicer: For the while loop you would need one additional jump at the end of the loop, in addition to the jump at the beginning for the loop condition. With the do-while loop, this additional jump is pulled out of the loop. I\u0027m just wondering if this is intentional.",
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2cf940c_02824a3e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "I think the idea here is not obvious. Can you explain the idea in more detail? What is the problem you want to solve? How do you solve it?",
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cab07fb_c513a505",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3337,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "The notion of \u0027counter\u0027 is a bit confusing, because it\u0027s actually a pointer to the current parameter. I wonder if \u0027current_parameter\u0027 would be a better name. I don\u0027t want to start a naming discussion though, so please pick whatever name you think works best.",
+      "range": {
+        "startLine": 3337,
+        "startChar": 11,
+        "endLine": 3337,
+        "endChar": 18
+      },
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "544fcc10_9ff8fd92",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand this sentence correctly. Maybe you can add a bullet list of items that have to be removed, and from where they have to be removed.",
+      "range": {
+        "startLine": 3433,
+        "startChar": 5,
+        "endLine": 3434,
+        "endChar": 17
+      },
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48243c0d_30a06da9",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -45,6 +212,87 @@
       "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e934e3cf_685dc44c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3442,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "Same as before. If this comment is interesting for reviewers, it may also be interesting for someone who reads the code.",
+      "parentUuid": "48243c0d_30a06da9",
+      "range": {
+        "startLine": 3442,
+        "startChar": 1,
+        "endLine": 3442,
+        "endChar": 12
+      },
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d249d3_45b4dd8e",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "Why did you put \u0027scan_count\u0027 into \u0027()\u0027?",
+      "range": {
+        "startLine": 1992,
+        "startChar": 30,
+        "endLine": 1992,
+        "endChar": 42
+      },
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eca9628_203d9db5",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "Can you add a test where you don\u0027t provide enough parameters? And one where pass too many parameters?",
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6624c75_25b483d4",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-08-31T09:55:04Z",
+      "side": 1,
+      "message": "You can have the same line in generic-wrapper.js. There is no need to add it for every WebAssembly test.",
+      "revId": "31746a3e0b44a90a2fb454d85ff02fddd54faa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
