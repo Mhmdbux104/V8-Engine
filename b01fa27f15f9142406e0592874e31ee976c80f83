@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24f6733e_bbce8044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-31T07:05:07Z",
+      "side": 1,
+      "message": "Approach lgtm, please also check with Igor.",
+      "revId": "b01fa27f15f9142406e0592874e31ee976c80f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8311e84b_d4df34ac",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-31T07:05:07Z",
+      "side": 1,
+      "message": "Please move this into the #else branch and add a similar comment for the reverse args case.",
+      "revId": "b01fa27f15f9142406e0592874e31ee976c80f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "135327f5_04fd5642",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-31T07:05:07Z",
+      "side": 1,
+      "message": "Please use n.FeedbackVectorIndex here and above (and move this line to before removing the last argument input).",
+      "range": {
+        "startLine": 1121,
+        "startChar": 46,
+        "endLine": 1121,
+        "endChar": 67
+      },
+      "revId": "b01fa27f15f9142406e0592874e31ee976c80f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68e89f81_16b7d024",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-31T07:05:07Z",
+      "side": 1,
+      "message": "Same here (I\u0027m okay with adding an #else just for the comment).",
+      "revId": "b01fa27f15f9142406e0592874e31ee976c80f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
