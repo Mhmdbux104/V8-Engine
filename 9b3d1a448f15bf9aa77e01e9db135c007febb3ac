@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1df7168b_4949e350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450842
+      },
+      "writtenOn": "2020-08-31T07:12:33Z",
+      "side": 1,
+      "message": "Hi, first time contributor here with a simple patch. This issue was raised to me by a user of my nodejs module, isolated-vm. That issue is here: https://github.com/laverdet/isolated-vm/issues/202\n\nIt\u0027s possible to effectively lock up an isolate by executing `BigInt(\"1\".repeat(1e8))`. Interrupts aren\u0027t checked in this loop so `isolate-\u003eTerminateExecution()` and the DevTools break are both ineffective.",
+      "revId": "9b3d1a448f15bf9aa77e01e9db135c007febb3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
