@@ -51,6 +51,23 @@
       "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bbe3784_1ad56ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-08-31T07:37:43Z",
+      "side": 1,
+      "message": "Presubmit is failing due to the same issue, you need to use the same email for both git commit and entry to AUTHORS file.",
+      "revId": "8bf95615c786beabb4a45ce41d79f6d0a2a1e699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
