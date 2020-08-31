@@ -26,6 +26,7 @@
 #include "src/compiler/property-access-builder.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
+#include "src/execution/simulator.h"
 #include "src/ic/call-optimization.h"
 #include "src/logging/counters.h"
 #include "src/objects/arguments-inl.h"
@@ -873,6 +874,22 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
   JSHeapBroker* const broker_;
 };
 
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+Simulator::EncodedCSignature EncodeSignature(compiler::CallDescriptor* desc) {
+  Simulator::EncodedCSignature ret;
+  ret.parameter_count = static_cast<int>(desc->ParameterCount());
+  for (int i = 0; i < ret.parameter_count; ++i) {
+    if (desc->GetParameterType(i).representation() ==
+            MachineRepresentation::kFloat64 ||
+        desc->GetParameterType(i).representation() ==
+            MachineRepresentation::kFloat32) {
+      ret.SetFloat(i);
+    }
+  }
+  return ret;
+}
+#endif
+
 class FastApiCallReducerAssembler : public JSCallReducerAssembler {
  public:
   FastApiCallReducerAssembler(
@@ -940,6 +957,17 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     ApiFunction api_function(call_handler_info.callback());
     ExternalReference function_reference = ExternalReference::Create(
         &api_function, ExternalReference::DIRECT_API_CALL);
+
+    // TODO(mslekova): the side-table entry outlives the call_descriptor
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    Simulator::EncodedCSignature sig = EncodeSignature(call_descriptor);
+    if (sig.bitfield != 0) {
+      isolate()
+          ->CurrentPerIsolateThreadData()
+          ->simulator()
+          ->AddSignatureForTarget(c_function_, sig);
+    }
+#endif
 
     Node* continuation_frame_state =
         CreateGenericLazyDeoptContinuationFrameState(
