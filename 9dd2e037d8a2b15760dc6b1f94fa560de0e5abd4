@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "d5df1054_7c8856e6",
+        "filename": "builders/perf.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-31T14:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e05400fa_445c6e13",
+      "range": {
+        "startLine": 3,
+        "startChar": 33,
+        "endLine": 3,
+        "endChar": 34
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc63d9f9_da208808",
         "filename": "builders/perf.star",
         "patchSetId": 7
@@ -109,6 +133,30 @@
       "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2468484_d81949a1",
+        "filename": "builders/perf.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-31T14:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc63d9f9_da208808",
+      "range": {
+        "startLine": 5,
+        "startChar": 23,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "92e71718_24de3e64",
+        "filename": "builders/perf.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-31T14:20:25Z",
+      "side": 1,
+      "message": "I always use `lucicfg format` after I edit on big chunks of code. It was very helpful so far.",
+      "parentUuid": "e43a3fc1_0ca06be8",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "381cf3d0_85ad1ebd",
         "filename": "builders/perf.star",
         "patchSetId": 7
@@ -152,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "433f0d18_156ca4d6",
+        "filename": "builders/perf.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-31T14:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381cf3d0_85ad1ebd",
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "121a7137_3bd2b1e2",
         "filename": "cq.star",
         "patchSetId": 7
@@ -166,6 +256,24 @@
       "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f910f5_f94bf547",
+        "filename": "cq.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-31T14:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "121a7137_3bd2b1e2",
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -192,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "1971588c_7a9a1c78",
+        "filename": "cq.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-31T14:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0efc697_4f35414d",
+      "range": {
+        "startLine": 46,
+        "startChar": 36,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c898a0f9_e5960220",
         "filename": "gitiles.star",
         "patchSetId": 7
@@ -206,6 +338,24 @@
       "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd20d4f3_8d83efa6",
+        "filename": "gitiles.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-31T14:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c898a0f9_e5960220",
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +379,30 @@
       "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e45696c_abed68c3",
+        "filename": "gitiles.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-31T14:20:25Z",
+      "side": 1,
+      "message": "Solved in the next CL",
+      "parentUuid": "14ac1aaf_ca8e420b",
+      "range": {
+        "startLine": 17,
+        "startChar": 32,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "9dd2e037d8a2b15760dc6b1f94fa560de0e5abd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
