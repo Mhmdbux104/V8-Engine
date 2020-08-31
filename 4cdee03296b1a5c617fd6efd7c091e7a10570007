@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07736915_cf6c2014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449807
+      },
+      "writtenOn": "2020-08-31T16:34:29Z",
+      "side": 1,
+      "message": "Hi Zhi,\n\nI think your second set of excludes are duplicated.",
+      "revId": "4cdee03296b1a5c617fd6efd7c091e7a10570007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
