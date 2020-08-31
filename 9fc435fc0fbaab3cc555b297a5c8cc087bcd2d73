@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "694ab464_746116d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-31T10:29:29Z",
+      "side": 1,
+      "message": "I meant, please extend the CL message to describe what your CL does. And add a Bug: v8:XXXX line if there is a related bug.",
+      "parentUuid": "cdd3456f_ef7f62d3",
+      "revId": "9fc435fc0fbaab3cc555b297a5c8cc087bcd2d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab6e9ec5_2f360ab2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -100,6 +118,24 @@
       "side": 1,
       "message": "I\u0027m not sure what I would use that for.",
       "parentUuid": "7a89ca0f_033e27a1",
+      "revId": "9fc435fc0fbaab3cc555b297a5c8cc087bcd2d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a734fef3_8fa3a42f",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-31T10:29:29Z",
+      "side": 1,
+      "message": "Because `is_same\u003cData, const Data\u003e::value \u003d\u003d false`, so you could use remove_cv to remove the const qualifier from T.",
+      "parentUuid": "a6f91c11_f3db0a5f",
       "revId": "9fc435fc0fbaab3cc555b297a5c8cc087bcd2d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
