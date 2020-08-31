@@ -246,6 +246,7 @@ class StringToIntHelper {
   void set_state(State state) { state_ = state; }
 
  private:
+  bool CheckTermination();
   template <class Char>
   void DetectRadixInternal(Char current, int length);
   template <class Char>
@@ -293,6 +294,18 @@ void StringToIntHelper<LocalIsolate>::ParseInt() {
     }
   }
   DCHECK_NE(state_, State::kRunning);
+}
+
+template <typename LocalIsolate>
+bool StringToIntHelper<LocalIsolate>::CheckTermination() {
+  return false;
+}
+
+template <>
+bool StringToIntHelper<Isolate>::CheckTermination() {
+  StackLimitCheck interrupt_check(isolate());
+  return interrupt_check.InterruptRequested() &&
+         isolate()->stack_guard()->HandleInterrupts().IsException(isolate());
 }
 
 template <typename LocalIsolate>
@@ -425,7 +438,7 @@ void StringToIntHelper<LocalIsolate>::ParseInternal(Char start) {
       DCHECK(multiplier > part);
 
       ++current;
-      if (current == end) {
+      if (current == end || CheckTermination()) {
         done = true;
         break;
       }
