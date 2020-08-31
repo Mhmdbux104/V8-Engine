@@ -84,6 +84,23 @@
       "revId": "de4f6cf65ffe88e8c695bc5ad00e2380c17e1032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4b24f1_a322b9dd",
+        "filename": "src/execution/arm64/frame-constants-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-31T17:11:16Z",
+      "side": 1,
+      "message": "Maybe\n  STATIC_ASSERT(InterpreterFrameConstants::kFixedFrameSize % 2 \u003d\u003d 1);\n  // Interpreter frame header size is not 16-bytes aligned, so we\u0027ll need at least\n  // one register slot to make the frame a multiple of 16 bytes.\n  // The code below is equivalent to \"RoundUp(register_count - 1, 2) + 1\".\nwould be a bit more clear.",
+      "revId": "de4f6cf65ffe88e8c695bc5ad00e2380c17e1032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
