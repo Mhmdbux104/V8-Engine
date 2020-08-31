@@ -70,6 +70,24 @@
       "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56704246_d5650561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-31T16:48:54Z",
+      "side": 1,
+      "message": "Ah okay, that has to do with the way we detect SIMD support on x64. We rely on the command line SSE flags to determine that, which will be set on the bots. Setting that bool will skip the whole flags process, so the bots won\u0027t catch that. I think we\u0027re fine.\nBasically this test is not able to run on any architectures that require scalar lowering, and we rely on a flag to determine that, because there is no way to tell the bot to match on platforms that support SIMD, besides using the SSE flag on x64 (and the simd_mips on MIPS).",
+      "parentUuid": "cf3bb73a_d72fdf2b",
+      "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
