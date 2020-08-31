@@ -16,6 +16,40 @@
       "revId": "731f69bfeb77cab0707c3f0d40761b6292e83288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d67a0bf0_da414eec",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-31T10:25:27Z",
+      "side": 1,
+      "message": "This is not always the case currently, due to the issue I was looking into last week. Here\u0027s what can happen:\n\n- InterpreterEntryTrampoline is called for the first time, rax properly set.\n- The OptimizationMarker is CompileOptimizedConcurrent, thus we call runtime. Ultimately we end up tail-calling the IET itself again, because it is returned by %CompileOptimized_Concurrent. Note that rax has been clobbered at this point.\n- We reenter the IET, with a clobbered rax.\n\nWe\u0027ll have to spill/restore rax prior to the tail-call. Same on all architectures.",
+      "revId": "731f69bfeb77cab0707c3f0d40761b6292e83288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f18cc11_b88168a3",
+        "filename": "test/debugger/debugger.status",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-08-31T10:25:27Z",
+      "side": 1,
+      "message": "q: Why this skip?",
+      "revId": "731f69bfeb77cab0707c3f0d40761b6292e83288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
