@@ -16,6 +16,69 @@
       "revId": "9b3d1a448f15bf9aa77e01e9db135c007febb3ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2a36733_3671bf42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-31T14:32:22Z",
+      "side": 1,
+      "message": "Hi, and thanks for your contribution to V8!\n\nThis generally looks good to me. I have a question and a suggestion though, see below.\n\nLeszek, can you confirm that not checking for interrupt requests is appropriate behavior for non-default Isolate implementations?\n\n(FWIW, I have a plan for making string-to-BigInt parsing much faster than O(n²). I think it\u0027ll end up being O(n * (log n)²) or thereabouts. But that\u0027ll be a side effect of fairly major changes, so it\u0027ll take a while until that lands.)\n",
+      "revId": "9b3d1a448f15bf9aa77e01e9db135c007febb3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d74c9541_d9d21d5e",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-31T14:32:22Z",
+      "side": 1,
+      "message": "Why is this line needed?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 32
+      },
+      "revId": "9b3d1a448f15bf9aa77e01e9db135c007febb3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8249f73e_1b0b1937",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-31T14:32:22Z",
+      "side": 1,
+      "message": "I think doing a stack limit check for every parsed character is too expensive. I suggest two changes:\n(1) Move this out of the inner loop, e.g. right before or after the call to ResultMultiplyAdd.\n(2) Add a very fast check to see if interrupt checking is needed at all. Ideally we\u0027d use some approximation of the work done / time spent since the last check; that\u0027s difficult because the multiply step will get increasingly expensive. A good-enough workaround might be to just gate it on overall length, e.g.:\n\n  // Check for interrupts if the string is long enough that we expect\n  // to spend more than about 10ms parsing it.\n  if (length_ \u003e 25000 \u0026\u0026 CheckTermination()) break;\n\nThat way, well-behaved cases don\u0027t have to pay the price at all.",
+      "range": {
+        "startLine": 441,
+        "startChar": 28,
+        "endLine": 441,
+        "endChar": 46
+      },
+      "revId": "9b3d1a448f15bf9aa77e01e9db135c007febb3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
