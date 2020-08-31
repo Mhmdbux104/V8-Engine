@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39cc5420_7741941b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-08-31T17:58:34Z",
+      "side": 1,
+      "message": "lgtm from my prospective, but deferring to Yang \u0026 Toon.",
+      "revId": "91f85df48eef41790d5444f163643d74e28aa751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f030862f_24c59f4d",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 8
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-08-31T17:58:34Z",
+      "side": 1,
+      "message": "We mostly return time in seconds in the protocol (at least on the browser side), although Runtime defines Timestamp and TimeDelta in milliseconds. Let\u0027s stick to either of these (perhaps just spec this as Runtime.TimeDelta?) to minimize the variety of representations used.",
+      "revId": "91f85df48eef41790d5444f163643d74e28aa751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0679642f_bdc6685c",
+        "filename": "src/inspector/v8-profiler-agent-impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-08-31T17:58:34Z",
+      "side": 1,
+      "message": "Should we make it multi-agent friendly, or at least detect an attempt to enable it more than once?",
+      "revId": "91f85df48eef41790d5444f163643d74e28aa751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
