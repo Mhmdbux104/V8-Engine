@@ -16,6 +16,23 @@
       "revId": "24ee2a88d3fd7bfc637d4ddc507049b15d64f558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f389b6ae_a7f0ceb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-08-31T08:50:22Z",
+      "side": 1,
+      "message": "I assume that using LLVMFuzzerInitialize does not work because that function is already provided somewhere else? Can we add a comment about this in the two fuzzers?\nOtherwise LGTM.",
+      "revId": "24ee2a88d3fd7bfc637d4ddc507049b15d64f558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
