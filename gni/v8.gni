@@ -111,20 +111,8 @@ v8_add_configs = [
   v8_path_prefix + ":toolchain",
 ]
 
-if (is_debug && !v8_optimized_debug) {
-  v8_remove_configs += [ "//build/config/compiler:default_optimization" ]
-  v8_add_configs += [ "//build/config/compiler:no_optimize" ]
-} else {
-  v8_remove_configs += [ "//build/config/compiler:default_optimization" ]
-
-  # TODO(crbug.com/621335) Rework this so that we don't have the confusion
-  # between "optimize_speed" and "optimize_max".
-  if (((is_posix && !is_android) || is_fuchsia) && !using_sanitizer) {
-    v8_add_configs += [ "//build/config/compiler:optimize_speed" ]
-  } else {
-    v8_add_configs += [ "//build/config/compiler:optimize_max" ]
-  }
-}
+v8_remove_configs += [ "//build/config/compiler:default_optimization" ]
+v8_add_configs += [ "//build/config/compiler:no_optimize" ]
 
 if (!is_debug) {
   v8_remove_configs += [
@@ -140,18 +128,7 @@ if (v8_code_coverage && !is_clang) {
   ]
 }
 
-if (v8_symbol_level != symbol_level) {
-  v8_remove_configs += [ "//build/config/compiler:default_symbols" ]
-  if (v8_symbol_level == 0) {
-    v8_add_configs += [ "//build/config/compiler:no_symbols" ]
-  } else if (v8_symbol_level == 1) {
-    v8_add_configs += [ "//build/config/compiler:minimal_symbols" ]
-  } else if (v8_symbol_level == 2) {
-    v8_add_configs += [ "//build/config/compiler:symbols" ]
-  } else {
-    assert(false)
-  }
-}
+v8_add_configs += [ "//build/config/compiler:symbols" ]
 
 if ((is_posix || is_fuchsia) &&
     (v8_enable_backtrace || v8_monolithic || v8_expose_symbols)) {
