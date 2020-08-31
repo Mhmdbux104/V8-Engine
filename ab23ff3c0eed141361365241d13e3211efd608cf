@@ -124,6 +124,24 @@
       "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0027cdfa_df12f2c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-31T18:11:44Z",
+      "side": 1,
+      "message": "Yup, this is the only test case that unfortunately I couldn\u0027t change to something that doesn\u0027t require i64x2 or f64x2 instructions (those are the only instructions that don\u0027t have scalar lowering yet).",
+      "parentUuid": "d878e674_f6880eca",
+      "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
