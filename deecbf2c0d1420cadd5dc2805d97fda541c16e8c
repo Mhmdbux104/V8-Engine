@@ -110,6 +110,75 @@
     },
     {
       "key": {
+        "uuid": "04bda064_000dcc99",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-31T20:37:12Z",
+      "side": 1,
+      "message": "This should be \"fp\", and then you don\u0027t need \"\u003c-fp()\" on the right.\n\n(On x64, the rbp register holds the frame pointer, but this is platform-independent code, so it should use platform-independent terms.)",
+      "range": {
+        "startLine": 1967,
+        "startChar": 8,
+        "endLine": 1967,
+        "endChar": 11
+      },
+      "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec5a97b_d7b8df3f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-31T20:37:12Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 1985,
+        "startChar": 10,
+        "endLine": 1985,
+        "endChar": 13
+      },
+      "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36bf28e6_36aff8bd",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-08-31T20:37:12Z",
+      "side": 1,
+      "message": "This should be intptr_t to make it platform-independent.",
+      "range": {
+        "startLine": 1988,
+        "startChar": 24,
+        "endLine": 1988,
+        "endChar": 31
+      },
+      "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d25123c8_55ef4cd1",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 3
