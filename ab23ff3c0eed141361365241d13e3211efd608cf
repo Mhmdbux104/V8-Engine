@@ -106,6 +106,24 @@
       "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d878e674_f6880eca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-08-31T17:53:21Z",
+      "side": 1,
+      "message": "I see, so other than this specific test case there shouldn\u0027t be other failures when lowering.",
+      "parentUuid": "b18e3f61_b73fd37c",
+      "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
