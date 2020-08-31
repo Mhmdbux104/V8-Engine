@@ -111,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "896d0ca1_6e49c103",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-08-31T08:03:37Z",
+      "side": 1,
+      "message": "What I meant was: the order is preserved inside the categories and in Milo you will find no apparent change.",
+      "parentUuid": "fec9f103_2e39605a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "4c2839913e625bdfef216e4156bfc9b865f1a5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd24036a_0c929242",
         "filename": "generated/luci-milo.cfg",
         "patchSetId": 6
