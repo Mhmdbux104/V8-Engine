@@ -16,6 +16,24 @@
       "revId": "4be34fcff8be4ffe402adb676acc112370986901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b3036c5_94101002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-08-31T09:46:54Z",
+      "side": 1,
+      "message": "+Victor: He does the node.js updating. Victor, could you update the dependencies in node-ci to make this work?",
+      "parentUuid": "2efd3c35_eb9140ff",
+      "revId": "4be34fcff8be4ffe402adb676acc112370986901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
