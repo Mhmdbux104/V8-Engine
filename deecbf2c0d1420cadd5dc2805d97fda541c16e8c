@@ -16,6 +16,114 @@
       "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a819566_13fc9a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-31T17:21:26Z",
+      "side": 1,
+      "message": "Thanks, looks quite good! Some comments below.",
+      "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ce46b29_e03befc4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3299,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-31T17:21:26Z",
+      "side": 1,
+      "message": "These are compile-time constants so you can declare them \"constexpr\".\nThen the convention is that such constant starts with \"k\".\nAnd just a suggestion: introduce another constant for the frame marker to remove any hardcoded offset:\n\n  constexpr int kFrameMarkerOffset \u003d -kSystemPointerSize;\n  constexpr int kGCScanSlotCountOffset \u003d kFrameMarkerOffset - kSystemPointerSize;",
+      "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02fb0660_b6227ab6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-31T17:21:26Z",
+      "side": 1,
+      "message": "Can you use a named constant such as \"kNumSpillSlots\" to indicate where the \"3\" comes from?",
+      "range": {
+        "startLine": 3302,
+        "startChar": 25,
+        "endLine": 3302,
+        "endChar": 26
+      },
+      "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a009987_7ff98dde",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3426,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-31T17:21:26Z",
+      "side": 1,
+      "message": "You could change this to:\n\n  __ leaq(rsp, MemOperand(rbp, kLastSpillOffset));\n\nwhere kLastSpillOffset is the same as \"paramCountOffset\".\nThis way you don\u0027t need to spill and reload \"rsp\" which should be a bit faster.",
+      "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39dd7677_0ac4fba7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-31T17:21:26Z",
+      "side": 1,
+      "message": "nit: This can also be constexpr, and the name should start with \"k\".",
+      "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d25123c8_55ef4cd1",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-08-31T17:21:26Z",
+      "side": 1,
+      "message": "It would be better if the result depends on parameter order, so that pushing parameters in the wrong order would make the test fail. Same below.",
+      "revId": "deecbf2c0d1420cadd5dc2805d97fda541c16e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
