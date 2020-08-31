@@ -6,7 +6,7 @@ import {
   defineCustomElement, V8CustomElement,
   typeToColor, CSSColor
 } from '../helper.mjs';
-import { kChunkWidth, kChunkHeight } from '../map-processor.mjs';
+import { kChunkWidth, kChunkHeight } from '../event.mjs';
 import { SelectionEvent, FocusEvent, SelectTimeEvent } from '../events.mjs';
 
 defineCustomElement('./timeline/timeline-track', (templateText) =>
