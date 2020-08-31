@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c4bd702_9cf7175f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-08-31T10:06:12Z",
+      "side": 1,
+      "message": "Thanks Jakob! I will wait Igor before landing... 😊",
+      "revId": "3e6337e9b427c02a8bea74351940c9de0f7ef708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
