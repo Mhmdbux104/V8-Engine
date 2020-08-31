@@ -592,7 +592,7 @@
     },
 
     'arm64': {
-      'gn_args': 'target_cpu="arm64"',
+      'gn_args': 'target_cpu="arm64" symbol_level=2',
     },
 
     'asan': {
