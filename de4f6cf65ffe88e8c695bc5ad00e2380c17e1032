@@ -16,6 +16,74 @@
       "revId": "de4f6cf65ffe88e8c695bc5ad00e2380c17e1032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc30595_0374f7d9",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-31T16:30:20Z",
+      "side": 1,
+      "message": "When we get here, rax is still corrupted...",
+      "revId": "de4f6cf65ffe88e8c695bc5ad00e2380c17e1032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44be17d5_ac797ec0",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-31T16:30:20Z",
+      "side": 1,
+      "message": "... which is bad for this case ...",
+      "revId": "de4f6cf65ffe88e8c695bc5ad00e2380c17e1032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac31de4c_6f16e881",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-31T16:30:20Z",
+      "side": 1,
+      "message": "... and for this case.",
+      "revId": "de4f6cf65ffe88e8c695bc5ad00e2380c17e1032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d790cb_d0d392c6",
+        "filename": "src/execution/arm/frame-constants-arm.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-08-31T16:30:20Z",
+      "side": 1,
+      "message": "Please remove the parenthesis.",
+      "revId": "de4f6cf65ffe88e8c695bc5ad00e2380c17e1032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
