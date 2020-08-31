@@ -52,6 +52,24 @@
       "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf3bb73a_d72fdf2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449807
+      },
+      "writtenOn": "2020-08-31T16:33:49Z",
+      "side": 1,
+      "message": "Thank you, \n\nFYI, this is how it can be reproduced on x64:\nI just set this to false under src/codegen/x64/assembler-x64-inl.h:\n\nbool CpuFeatures::SupportsWasmSimd128() { return false; }\n\nand ran the following test:\n\nout/x64.release/d8 --test test/mjsunit/mjsunit.js test/mjsunit/regress/wasm/regress-10831.js --random-seed\u003d727581117 --nohard-abort --testing-d8-test-runner --experimental-wasm-simd\n\nAnd it segfaulted:\n\nReceived signal 11 SEGV_MAPERR 000000000000\nSegmentation fault",
+      "parentUuid": "82ccc8d0_134750a8",
+      "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
