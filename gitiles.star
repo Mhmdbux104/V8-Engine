@@ -1,3 +1,5 @@
+load("//definitions.star", "beta_version", "stable_version")
+
 luci.gitiles_poller(
     name = "chromium-trigger",
     bucket = "ci",
@@ -14,13 +16,13 @@ luci.gitiles_poller(
     name = "v8-trigger-br-beta",
     bucket = "ci.br.beta",
     repo = "https://chromium.googlesource.com/v8/v8",
-    refs = ["refs/branch-heads/8\\.6"],
+    refs = ["refs/branch-heads/" + beta_version],
 )
 luci.gitiles_poller(
     name = "v8-trigger-br-stable",
     bucket = "ci.br.stable",
     repo = "https://chromium.googlesource.com/v8/v8",
-    refs = ["refs/branch-heads/8\\.5"],
+    refs = ["refs/branch-heads/" + stable_version],
 )
 luci.gitiles_poller(
     name = "v8-trigger-official",
