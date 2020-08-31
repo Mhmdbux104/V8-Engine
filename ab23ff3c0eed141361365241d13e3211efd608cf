@@ -34,6 +34,24 @@
       "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82ccc8d0_134750a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-08-31T16:30:10Z",
+      "side": 1,
+      "message": "Oh I think I know what\u0027s going on, I need to skip this test in mjsunit.status for platforms that don\u0027t support SIMD, since scalar lowering is not implemented for some instructions there yet.\nHave put up https://chromium-review.googlesource.com/c/v8/v8/+/2385855",
+      "parentUuid": "508d9753_d4a12676",
+      "revId": "ab23ff3c0eed141361365241d13e3211efd608cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
