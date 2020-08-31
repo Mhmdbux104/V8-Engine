@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e172f36_d2cfcd1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-08-31T19:28:11Z",
+      "side": 1,
+      "message": "Most of it is a 1:1 copy. I\u0027ve changed some things to have more natural module boundaries. I\u0027ve added \"namespace classes\" ExperimentalRegExp{Compiler, Interpreter} that expose the APIs of the respective modules. MatchRange is now a member of ExperimentalRegExpInterpreter, and Uc16Range is a member of RegExpInstruction. (MatchRange is probably going to be axed soon anyway.)\n\nThe most subjective things here are probably:\n- Now that `RegExpInstruction` is not local to a .cc file, should it be renamed to `ExperimentalRegExpInstruction`? I haven\u0027t changed it for now.\n- `CanBeHandled` is in the `...Compiler` namespace/class. It\u0027s not exactly compilation, and it could\u0027ve been added to experimental.cc, but I felt like its logic is closely related to that of the compiler.",
+      "revId": "44ced2b09eb124ec34f9feffc29670c49e30c15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
