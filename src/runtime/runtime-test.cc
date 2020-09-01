@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/runtime/runtime-utils.h"
-
+#include <cstdio>
 #include <memory>
 #include <sstream>
 
 #include "src/api/api-inl.h"
+#include "src/base/logging.h"
 #include "src/base/platform/mutex.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compiler.h"
@@ -24,10 +24,12 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/ic/stub-cache.h"
 #include "src/logging/counters.h"
+#include "src/logging/log-utils.h"
 #include "src/objects/heap-object-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/smi.h"
+#include "src/runtime/runtime-utils.h"
 #include "src/snapshot/snapshot.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/utils/ostreams.h"
@@ -1592,6 +1594,30 @@ RUNTIME_FUNCTION(Runtime_EnableCodeLoggingForTesting) {
   isolate->wasm_engine()->EnableCodeLogging(isolate);
   isolate->code_event_dispatcher()->AddListener(noop_listener.get());
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_GetAndStopLog) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  std::string file_name = isolate->logger()->file_name();
+  if (Log::IsLoggingToConsole(file_name) || !isolate->logger()->is_logging()) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  std::string raw_log;
+  FILE* log_file = isolate->logger()->TearDown();
+  CHECK_NOT_NULL(log_file);
+
+  bool exists = false;
+  raw_log = i::ReadFile(log_file, &exists, true);
+  fclose(log_file);
+
+  if (!exists) return ReadOnlyRoots(isolate).undefined_value();
+  MaybeHandle<String> result =
+      isolate->factory()->NewStringFromUtf8(CStrVector(raw_log.c_str()));
+
+  // Start logging again after reading the file contents.
+  RETURN_RESULT_OR_FAILURE(isolate, result);
 }
 
 RUNTIME_FUNCTION(Runtime_NewRegExpWithBacktrackLimit) {
