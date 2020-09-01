@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50306169_54f80738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-01T15:02:29Z",
+      "side": 1,
+      "message": "Nico, Ross PTAL\n\nWe knew that we needed this extra synchronization and we saw some flakiness on some TSAN tests too. This CL should fix the flakiness on the bots (it does locally at least).\n\nThe CL was done mostly by Georg (PS 1), with some of my changes on top.",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
