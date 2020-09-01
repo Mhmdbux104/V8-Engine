@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b1b9e66_9f21b492",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T11:52:20Z",
+      "side": 1,
+      "message": "Can pass a flag to positionToTime to determine whether it\u0027s a clicked position or a position on timeline, right now it converts the clicked position to position on timeline.",
+      "parentUuid": "bff33e1b_bf664d21",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d82baca_b265f8b9",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 24
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-01T07:35:47Z",
       "side": 1,
       "message": "If leftHandlePosX returns absolute values (like the e.clientX above) you can simplify the code in multiple places.\n\nAlso, here you don\u0027t care about the time difference (which is relative to timeline zooming) but about pixel difference (visually)?\n\nSo this should just be:\n\nMath.abs(this.leftHandlePosX - posX)",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 74
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83ffc94_b4d378a1",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T11:52:20Z",
+      "side": 1,
+      "message": "Not sure I understand but then won\u0027t I need to pass this.positionOnTimeline(e.clientX) to the function since clicked x position is not relative to the timeline canvas at the beginning.",
+      "parentUuid": "9d82baca_b265f8b9",
       "range": {
         "startLine": 70,
         "startChar": 23,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8cd54f83_081bd47d",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T11:52:20Z",
+      "side": 1,
+      "message": "Convert it to return int :D",
+      "parentUuid": "b2e8b0b5_edee25d7",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4eab7575_ff51d60c",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 24
@@ -91,6 +163,30 @@
       "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f06af841_34ee5841",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T11:52:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eab7575_ff51d60c",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 33
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e5887e16_dd18ec6c",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T11:52:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f932df3_5a2464ee",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f05f51bc_569b5a59",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 24
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "a0ee1ced_000216a0",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T11:52:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f05f51bc_569b5a59",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 59
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da1be561_1d206566",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 24
@@ -160,6 +304,30 @@
       "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2618945_71dd4d16",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T11:52:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da1be561_1d206566",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
