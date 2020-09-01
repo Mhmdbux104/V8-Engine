@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f911f4ed_ad15cd31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-01T12:09:16Z",
+      "side": 1,
+      "message": "Thanks Igor! You\u0027re right, eax is clobbered in these locations!\n\nI\u0027ve used xmm0 to recover the arguments count in two locations inside IET:\n- After optimized_code_slot_not_empty\n- After compile_lazy\n\nNote that if one traces from when we save argc in xmm0 to these two points, xmm0 is not modified.\nAnd that we do not need recover it in maybe_has_optimized_code, since it jumps from optimized_code_slot_not_empty.",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
