@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5da80e7_86e7d286",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T07:35:32Z",
+      "side": 1,
+      "message": "fyi this is also not needed (not sure if you\u0027re adding it manually or done by tools).",
+      "revId": "e80694bb5084c90cb5f5d9c274e6c1082af2ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b156f79_7df92d83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T07:35:32Z",
+      "side": 1,
+      "message": "Don\u0027t forget the tracking bug.",
+      "revId": "e80694bb5084c90cb5f5d9c274e6c1082af2ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6816f269_9ba4bf88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T07:35:32Z",
+      "side": 1,
+      "message": "lgtm, answers below.",
+      "revId": "e80694bb5084c90cb5f5d9c274e6c1082af2ca92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

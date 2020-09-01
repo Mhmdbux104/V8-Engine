@@ -16,6 +16,24 @@
       "revId": "44ced2b09eb124ec34f9feffc29670c49e30c15b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "345dae17_059e0e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T07:35:32Z",
+      "side": 1,
+      "message": "\u003e Most of it is a 1:1 copy. I\u0027ve changed some things to have more natural module boundaries. I\u0027ve added \"namespace classes\" ExperimentalRegExp{Compiler, Interpreter} that expose the APIs of the respective modules. MatchRange is now a member of ExperimentalRegExpInterpreter, and Uc16Range is a member of RegExpInstruction. (MatchRange is probably going to be axed soon anyway.)\n\u003e \n\u003e The most subjective things here are probably:\n\u003e - Now that `RegExpInstruction` is not local to a .cc file, should it be renamed to `ExperimentalRegExpInstruction`? I haven\u0027t changed it for now.\n\nIt\u0027s not exposed through experimental.h right? The current name seems fine.\n\n\u003e - `CanBeHandled` is in the `...Compiler` namespace/class. It\u0027s not exactly compilation, and it could\u0027ve been added to experimental.cc, but I felt like its logic is closely related to that of the compiler.\n\nIf used outside the experimental/ directory I\u0027d vote for putting it in experimental.cc/h.",
+      "parentUuid": "8e172f36_d2cfcd1f",
+      "revId": "44ced2b09eb124ec34f9feffc29670c49e30c15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
