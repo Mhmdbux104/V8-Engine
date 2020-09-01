@@ -951,10 +951,10 @@ DEFINE_BOOL(concurrent_marking, V8_CONCURRENT_MARKING_BOOL,
             "use concurrent marking")
 DEFINE_BOOL(concurrent_array_buffer_sweeping, true,
             "concurrently sweep array buffers")
-DEFINE_BOOL(concurrent_allocation, false, "concurrently allocate in old space")
+DEFINE_BOOL(concurrent_allocation, true, "concurrently allocate in old space")
 DEFINE_BOOL(local_heaps, true, "allow heap access from background tasks")
 DEFINE_IMPLICATION(concurrent_inlining, local_heaps)
-DEFINE_BOOL(stress_concurrent_allocation, false,
+DEFINE_BOOL(stress_concurrent_allocation, true,
             "start background threads that allocate memory")
 DEFINE_IMPLICATION(stress_concurrent_allocation, concurrent_allocation)
 DEFINE_IMPLICATION(stress_concurrent_allocation, local_heaps)
