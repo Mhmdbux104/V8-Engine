@@ -445,6 +445,7 @@ class RegExpQuantifier final : public RegExpTree {
   int max_match() override { return max_match_; }
   int min() { return min_; }
   int max() { return max_; }
+  QuantifierType quantifier_type() { return quantifier_type_; }
   bool is_possessive() { return quantifier_type_ == POSSESSIVE; }
   bool is_non_greedy() { return quantifier_type_ == NON_GREEDY; }
   bool is_greedy() { return quantifier_type_ == GREEDY; }

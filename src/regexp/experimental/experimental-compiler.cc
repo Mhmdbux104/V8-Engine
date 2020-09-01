@@ -93,18 +93,33 @@ class CanBeHandledVisitor final : private RegExpVisitor {
   }
 
   void* VisitQuantifier(RegExpQuantifier* node, void*) override {
-    // TODO(mbid, v8:10765): Theoretically we can support arbitrary min() and
-    // max(), but the size of the automaton grows linearly with finite max().
-    // We probably want a cut-off value here, or maybe we can "virtualize" the
-    // repetitions.
-    // Non-greedy quantifiers are easy to implement, but not supported atm.
-    // It's not clear to me how a possessive quantifier would be implemented,
-    // we should check whether re2 supports this.
-    result_ = result_ && node->min() == 0 &&
-              node->max() == RegExpTree::kInfinity && node->is_greedy();
-    if (!result_) {
+    // Finite but large values of `min()` and `max()` are bad for the
+    // breadth-first engine because finite (optional) repetititon is dealt with
+    // by duplicating the body of the quantifier.  Thus we only allow small
+    // numbers for `min()` and `max()`.
+    static constexpr int unroll_max = 16;
+
+    if (node->min() > unroll_max) {
+      result_ = false;
       return nullptr;
     }
+    if (node->max() != RegExpTree::kInfinity && node->max() > unroll_max) {
+      result_ = false;
+      return nullptr;
+    }
+
+    switch (node->quantifier_type()) {
+      case RegExpQuantifier::GREEDY:
+      case RegExpQuantifier::NON_GREEDY:
+        break;
+      case RegExpQuantifier::POSSESSIVE:
+        // TODO(mbid, v8:10765): It's not clear to me how this could be
+        // supported without backtracking.  Maybe we should check whether re2
+        // knows how to do this.
+        result_ = false;
+        return nullptr;
+    }
+
     node->body()->Accept(this, nullptr);
     return nullptr;
   }
@@ -152,6 +167,104 @@ bool ExperimentalRegExpCompiler::CanBeHandled(RegExpTree* tree,
 
 namespace {
 
+// A label in bytecode with known address.
+class Label {
+ public:
+  explicit Label(int index) : index_(index) {
+    DCHECK_GE(index_, 0);
+    DCHECK_LE(index_, std::numeric_limits<int32_t>::max());
+  }
+
+  explicit Label(const ZoneList<RegExpInstruction>& code)
+      : index_(code.length()) {}
+
+  int get_index() { return index_; }
+
+  // Friend functions because `label.AddForkTo(code, zone)` reads like we're
+  // adding code to where `label` is defined, but we're adding a fork with
+  // target `label` at the end of `code`.
+  friend void AddForkTo(Label target, ZoneList<RegExpInstruction>& code,
+                        Zone* zone) {
+    code.Add(RegExpInstruction::Fork(target.index_), zone);
+  }
+
+  friend void AddJmpTo(Label target, ZoneList<RegExpInstruction>& code,
+                       Zone* zone) {
+    code.Add(RegExpInstruction::Jmp(target.index_), zone);
+  }
+
+ private:
+  int index_;
+};
+
+// A label in bytecode whose address is not known yet.  The address *must* be
+// defined using `Define` or `DefineHere` before the deferred label object goes
+// out of scope, and the deferred label *must not* be used after it was defined
+// (because after it's defined it's just a `Label`).
+struct DeferredLabel {
+  // Implemented as a linked list through the `payload.pc` of FORK and JMP
+  // instructions.
+ public:
+  DeferredLabel() : patch_list_begin_(kEmptyList) {}
+  ~DeferredLabel() { DCHECK_EQ(patch_list_begin_, kLabelWasDefined); }
+
+  // Don't copy, don't move.  Moving could be implemented, but it's not
+  // needed anywhere.
+  DeferredLabel(const DeferredLabel&) = delete;
+  DeferredLabel(DeferredLabel&& l) = delete;
+  DeferredLabel& operator=(const DeferredLabel&) = delete;
+  DeferredLabel& operator=(DeferredLabel&&) = delete;
+
+  friend void AddForkTo(DeferredLabel& target,
+                        ZoneList<RegExpInstruction>& code, Zone* zone) {
+    DCHECK_NE(target.patch_list_begin_, DeferredLabel::kLabelWasDefined);
+    int new_list_begin = code.length();
+    DCHECK_GE(new_list_begin, 0);
+    DCHECK_LE(new_list_begin, std::numeric_limits<int32_t>::max());
+    code.Add(RegExpInstruction::Fork(target.patch_list_begin_), zone);
+    target.patch_list_begin_ = new_list_begin;
+  }
+
+  friend void AddJmpTo(DeferredLabel& target, ZoneList<RegExpInstruction>& code,
+                       Zone* zone) {
+    DCHECK_NE(target.patch_list_begin_, DeferredLabel::kLabelWasDefined);
+    int new_list_begin = code.length();
+    DCHECK_GE(new_list_begin, 0);
+    DCHECK_LE(new_list_begin, std::numeric_limits<int32_t>::max());
+    code.Add(RegExpInstruction::Jmp(target.patch_list_begin_), zone);
+    target.patch_list_begin_ = new_list_begin;
+  }
+
+  // Define the deferred label as referring to some index in `bytecode`.
+  Label Define(ZoneList<RegExpInstruction>& code, int index) && {
+    DCHECK_NE(patch_list_begin_, kLabelWasDefined);
+    DCHECK_GE(index, 0);
+    DCHECK_LE(index, std::numeric_limits<int32_t>::max());
+    while (patch_list_begin_ != kEmptyList) {
+      RegExpInstruction& inst = code[patch_list_begin_];
+      DCHECK(inst.opcode == RegExpInstruction::FORK ||
+             inst.opcode == RegExpInstruction::JMP);
+
+      patch_list_begin_ = inst.payload.pc;
+      inst.payload.pc = index;
+    }
+
+    patch_list_begin_ = kLabelWasDefined;
+    return Label(index);
+  }
+
+  // Define the deferred label as  referring to the next instruction that will
+  // be pushed to `code`.
+  Label DefineHere(ZoneList<RegExpInstruction>& code) && {
+    return std::move(*this).Define(code, code.length());
+  }
+
+ private:
+  static constexpr int kEmptyList = -1;
+  static constexpr int kLabelWasDefined = -2;
+  int patch_list_begin_;  // -1 if empty
+};
+
 class CompileVisitor : private RegExpVisitor {
  public:
   static ZoneList<RegExpInstruction> Compile(RegExpTree* tree,
@@ -175,62 +288,45 @@ class CompileVisitor : private RegExpVisitor {
   // 1` and should push code corresponding to the ith alternative onto `code_`.
   template <class F>
   void CompileDisjunction(int alt_num, F gen_alt) {
-    // An alternative a0 | a1 | a2 is compiled into
-    //   FORK <a2>
-    //   FORK <a1>
-    //   <a0>
-    //   JMP $end
-    //   <a1>
-    //   JMP $end
-    //   <a2>
-    // where $end is the index of the next instruction after <a2>.
+    // An alternative a1 | ... | an is compiled into
+    //
+    //     FORK tail1
+    //     <a1>
+    //     JMP end
+    //   tail1:
+    //     FORK tail2
+    //     <a2>
+    //     JMP end
+    //   tail2:
+    //     ...
+    //     ...
+    //   tail{n -1}:
+    //     <an>
+    //   end:
     //
     // By the semantics of the FORK instruction (see above at definition and
-    // semantics), the forked thread has lower priority than the current
-    // thread.  This means that with the code we're generating here, the thread
-    // matching the alternative a0 is indeed the thread with the highest
-    // priority, followed by the thread for a1 and so on.
+    // semantics), a forked thread has lower priority than the thread that
+    // spawned it.  This means that with the code we're generating here, the
+    // thread matching the alternative a1 has indeed highest priority, followed
+    // by the thread for a2 and so on.
 
     if (alt_num == 0) {
       return;
     }
 
-    // Record the index of the first of the alt_num - 1 fork instructions in the
-    // beginning.
-    int forks_begin = code_.length();
-    // Add FORKs to alts[alt_num - 1], alts[alt_num - 2], ..., alts[1].
-    for (int i = alt_num - 1; i != 0; --i) {
-      // The FORK's address is patched once we know the address of the ith
-      // alternative.
-      code_.Add(RegExpInstruction::Fork(-1), zone_);
-    }
+    DeferredLabel end;
 
-    // List containing the index of the final JMP instruction after each
-    // alternative but the last one.
-    ZoneList<int> jmp_indices(alt_num - 1, zone_);
-
-    for (int i = 0; i != alt_num; ++i) {
-      if (i != 0) {
-        // If this is not the first alternative, we have to patch the
-        // corresponding FORK statement in the beginning.
-        code_[forks_begin + alt_num - 1 - i].payload.pc = code_.length();
-      }
+    for (int i = 0; i != alt_num - 1; ++i) {
+      DeferredLabel tail;
+      AddForkTo(tail, code_, zone_);
       gen_alt(i);
-      if (i != alt_num - 1) {
-        // If this is not the last alternative, we have to emit a JMP past the
-        // remaining alternatives.  We don't know this address yet, so we have
-        // to patch patch it once all alternatives are emitted.
-        jmp_indices.Add(code_.length(), zone_);
-        code_.Add(RegExpInstruction::Jmp(-1), zone_);
-      }
+      AddJmpTo(end, code_, zone_);
+      std::move(tail).DefineHere(code_);
     }
 
-    // All alternatives are emitted.  Now we can patch the JMP instruction
-    // after each but the last alternative.
-    int end_index = code_.length();
-    for (int jmp_index : jmp_indices) {
-      code_[jmp_index].payload.pc = end_index;
-    }
+    gen_alt(alt_num - 1);
+
+    std::move(end).DefineHere(code_);
   }
 
   void* VisitDisjunction(RegExpDisjunction* node, void*) override {
@@ -294,30 +390,118 @@ class CompileVisitor : private RegExpVisitor {
   }
 
   void* VisitQuantifier(RegExpQuantifier* node, void*) override {
-    // TODO(mbid,v8:10765): For now we support a quantifier of the form /x*/,
-    // i.e. greedy match of any number of /x/.  See also the comment in
-    // `CanBeHandledVisitor::VisitQuantifier`.
-    DCHECK_EQ(node->min(), 0);
-    DCHECK_EQ(node->max(), RegExpTree::kInfinity);
-    DCHECK(node->is_greedy());
+    // First repeat the body `min()` times.
+    for (int i = 0; i != node->min(); ++i) {
+      node->body()->Accept(this, nullptr);
+    }
 
-    // The repetition of /x/ is compiled into
-    //
-    //   a: FORK d
-    //   b: <x>
-    //   c: JMP a
-    //   d: ...
-    //
-    // Note that a FORKed thread has lower priority than the main thread, so
-    // this will indeed match greedily.
+    switch (node->quantifier_type()) {
+      case RegExpQuantifier::POSSESSIVE:
+        UNREACHABLE();
+      case RegExpQuantifier::GREEDY: {
+        if (node->max() == RegExpTree::kInfinity) {
+          // This is compiled into
+          //
+          //   begin:
+          //     FORK end
+          //     <body>
+          //     JMP begin
+          //   end:
+          //     ...
+          //
+          // This is greedy because a forked thread has lower priority than the
+          // thread that spawned it.
+          Label begin(code_);
+          DeferredLabel end;
 
-    int initial_fork_index = code_.length();
-    // The FORK's address is patched once we're done.
-    code_.Add(RegExpInstruction::Fork(-1), zone_);
-    node->body()->Accept(this, nullptr);
-    code_.Add(RegExpInstruction::Jmp(initial_fork_index), zone_);
-    int end_index = code_.length();
-    code_[initial_fork_index].payload.pc = end_index;
+          AddForkTo(end, code_, zone_);
+          node->body()->Accept(this, nullptr);
+          AddJmpTo(begin, code_, zone_);
+
+          std::move(end).DefineHere(code_);
+        } else {
+          DCHECK_NE(node->max(), RegExpTree::kInfinity);
+          // This is compiled into
+          //
+          //     FORK end
+          //     <body>
+          //     FORK end
+          //     <body>
+          //     ...          ; max - min times in total
+          //     ...
+          //     FORK end
+          //     <body>
+          //   end:
+          //     ...
+
+          DeferredLabel end;
+          for (int i = node->min(); i != node->max(); ++i) {
+            AddForkTo(end, code_, zone_);
+            node->body()->Accept(this, nullptr);
+          }
+          std::move(end).DefineHere(code_);
+        }
+        break;
+      }
+      case RegExpQuantifier::NON_GREEDY: {
+        if (node->max() == RegExpTree::kInfinity) {
+          // This is compiled into
+          //
+          //     FORK body
+          //     JMP end
+          //   body:
+          //     <body>
+          //     FORK body
+          //   end:
+          //     ...
+
+          Label body(code_.length() + 2);
+          DeferredLabel end;
+
+          AddForkTo(body, code_, zone_);
+          AddJmpTo(end, code_, zone_);
+
+          DCHECK_EQ(body.get_index(), code_.length());
+
+          node->body()->Accept(this, nullptr);
+          AddForkTo(body, code_, zone_);
+
+          std::move(end).DefineHere(code_);
+        } else {
+          DCHECK_NE(node->max(), RegExpTree::kInfinity);
+          // This is compiled into
+          //
+          //     FORK body0
+          //     JMP end
+          //   body0:
+          //     <body>
+          //     FORK body1
+          //     JMP end
+          //   body1:
+          //     <body>
+          //     ...
+          //     ...
+          //   body{max - min - 1}:
+          //     <body>
+          //   end:
+          //     ...
+
+          DeferredLabel end;
+          for (int i = node->min(); i != node->max(); ++i) {
+            Label body(code_.length() + 2);
+            AddForkTo(body, code_, zone_);
+            AddJmpTo(end, code_, zone_);
+
+            DCHECK_EQ(body.get_index(), code_.length());
+
+            node->body()->Accept(this, nullptr);
+          }
+          std::move(end).DefineHere(code_);
+        }
+        break;
+      }
+    }
+
     return nullptr;
   }
 
