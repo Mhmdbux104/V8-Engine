@@ -16,6 +16,23 @@
       "revId": "a9c996fbacd8affda4d5c0ca02fd45b1f6767eaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a20f3ce_1cf3fbd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-01T20:54:50Z",
+      "side": 1,
+      "message": "Oh yea Bill, I was also thinking if we should make the float checks used in our test (CheckFloatResult and CheckDoubleResult) stricter, specifically for a nan it should have top bit in payload set.\nAlso the use of JSMin for min and JSMax for max is incorrect (even for non-SIMD floating point instructions), for the same reason of top bit set. (Not needed for this PR.)",
+      "revId": "a9c996fbacd8affda4d5c0ca02fd45b1f6767eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
