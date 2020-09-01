@@ -5125,7 +5125,8 @@ TEST(InterpreterCollectSourcePositions) {
 
   Compiler::CollectSourcePositions(isolate, sfi);
 
-  ByteArray source_position_table = bytecode_array->SourcePositionTable();
+  ByteArray source_position_table =
+      bytecode_array->SynchronizedSourcePositionTable();
   CHECK(bytecode_array->HasSourcePositionTable());
   CHECK_GT(source_position_table.length(), 0);
 }
@@ -5155,14 +5156,15 @@ TEST(InterpreterCollectSourcePositions_StackOverflow) {
   isolate->stack_guard()->SetStackLimit(GetCurrentStackPosition());
   Compiler::CollectSourcePositions(isolate, sfi);
   // Stack overflowed so source position table can be returned but is empty.
-  ByteArray source_position_table = bytecode_array->SourcePositionTable();
+  ByteArray source_position_table =
+      bytecode_array->SynchronizedSourcePositionTable();
   CHECK(!bytecode_array->HasSourcePositionTable());
   CHECK_EQ(source_position_table.length(), 0);
 
   // Reset the stack limit and try again.
   isolate->stack_guard()->SetStackLimit(previous_limit);
   Compiler::CollectSourcePositions(isolate, sfi);
-  source_position_table = bytecode_array->SourcePositionTable();
+  source_position_table = bytecode_array->SynchronizedSourcePositionTable();
   CHECK(bytecode_array->HasSourcePositionTable());
   CHECK_GT(source_position_table.length(), 0);
 }
@@ -5295,7 +5297,8 @@ TEST(InterpreterCollectSourcePositions_GenerateStackTrace) {
   }
 
   CHECK(bytecode_array->HasSourcePositionTable());
-  ByteArray source_position_table = bytecode_array->SourcePositionTable();
+  ByteArray source_position_table =
+      bytecode_array->SynchronizedSourcePositionTable();
   CHECK_GT(source_position_table.length(), 0);
 }
 

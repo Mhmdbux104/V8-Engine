@@ -1653,8 +1653,9 @@ bool Compiler::CollectSourcePositions(Isolate* isolate,
   // table set on it as well.
   if (shared_info->HasDebugInfo() &&
       shared_info->GetDebugInfo().HasInstrumentedBytecodeArray()) {
-    ByteArray source_position_table =
-        job->compilation_info()->bytecode_array()->SourcePositionTable();
+    ByteArray source_position_table = job->compilation_info()
+                                          ->bytecode_array()
+                                          ->SynchronizedSourcePositionTable();
     shared_info->GetDebugBytecodeArray().set_source_position_table(
         source_position_table);
   }

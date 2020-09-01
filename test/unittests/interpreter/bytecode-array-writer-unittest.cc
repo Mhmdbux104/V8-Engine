@@ -148,7 +148,7 @@ TEST_F(BytecodeArrayWriterUnittest, SimpleExample) {
 
   PositionTableEntry expected_positions[] = {{0, 55, true}, {8, 70, true}};
   SourcePositionTableIterator source_iterator(
-      bytecode_array->SourcePositionTable());
+      bytecode_array->SynchronizedSourcePositionTable());
   for (size_t i = 0; i < arraysize(expected_positions); ++i) {
     const PositionTableEntry& expected = expected_positions[i];
     CHECK_EQ(source_iterator.code_offset(), expected.code_offset);
@@ -232,7 +232,7 @@ TEST_F(BytecodeArrayWriterUnittest, ComplexExample) {
   bytecode_array->set_source_position_table(
       *writer()->ToSourcePositionTable(isolate()));
   SourcePositionTableIterator source_iterator(
-      bytecode_array->SourcePositionTable());
+      bytecode_array->SynchronizedSourcePositionTable());
   for (size_t i = 0; i < arraysize(expected_positions); ++i) {
     const PositionTableEntry& expected = expected_positions[i];
     CHECK_EQ(source_iterator.code_offset(), expected.code_offset);
@@ -281,7 +281,7 @@ TEST_F(BytecodeArrayWriterUnittest, ElideNoneffectfulBytecodes) {
   bytecode_array->set_source_position_table(
       *writer()->ToSourcePositionTable(isolate()));
   SourcePositionTableIterator source_iterator(
-      bytecode_array->SourcePositionTable());
+      bytecode_array->SynchronizedSourcePositionTable());
   for (size_t i = 0; i < arraysize(expected_positions); ++i) {
     const PositionTableEntry& expected = expected_positions[i];
     CHECK_EQ(source_iterator.code_offset(), expected.code_offset);
@@ -349,7 +349,7 @@ TEST_F(BytecodeArrayWriterUnittest, DeadcodeElimination) {
   bytecode_array->set_source_position_table(
       *writer()->ToSourcePositionTable(isolate()));
   SourcePositionTableIterator source_iterator(
-      bytecode_array->SourcePositionTable());
+      bytecode_array->SynchronizedSourcePositionTable());
   for (size_t i = 0; i < arraysize(expected_positions); ++i) {
     const PositionTableEntry& expected = expected_positions[i];
     CHECK_EQ(source_iterator.code_offset(), expected.code_offset);

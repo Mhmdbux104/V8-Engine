@@ -3263,9 +3263,9 @@ void BytecodeArrayRef::SerializeForCompilation() {
   data()->AsBytecodeArray()->SerializeForCompilation(broker());
 }
 
-Handle<ByteArray> BytecodeArrayRef::source_positions() const {
+Handle<ByteArray> BytecodeArrayRef::SourcePositionTable() const {
   return broker()->CanonicalPersistentHandle(
-      object()->SourcePositionTableIfCollected());
+      object()->SynchronizedSourcePositionTable());
 }
 
 Address BytecodeArrayRef::handler_table_address() const {
