@@ -488,6 +488,19 @@ void LiftoffAssembler::CacheState::Split(const CacheState& source) {
   *this = source;
 }
 
+void LiftoffAssembler::CacheState::DefineSafepoint(Safepoint& safepoint) {
+  // The offset of the first stack slot from fp.
+  uint32_t first_slot_offset = StaticStackFrameSize() + kSystemPointerSize;
+  for (auto slot : stack_state) {
+    DCHECK(!slot.is_reg());
+
+    if (slot.type().is_reference_type()) {
+      auto index = (slot.offset() - first_slot_offset) / kSystemPointerSize;
+      safepoint.DefinePointerSlot(index);
+    }
+  }
+}
+
 namespace {
 
 constexpr AssemblerOptions DefaultLiftoffOptions() {

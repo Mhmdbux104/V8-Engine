@@ -120,10 +120,16 @@ compiler::CallDescriptor* GetLoweredCallDescriptor(
              : call_desc;
 }
 
-constexpr ValueType kSupportedTypesArr[] = {kWasmI32, kWasmI64, kWasmF32,
-                                            kWasmF64, kWasmS128};
+constexpr ValueType kSupportedTypesArr[] = {
+    kWasmI32,  kWasmI64,       kWasmF32,    kWasmF64,
+    kWasmS128, kWasmExternRef, kWasmFuncRef};
 constexpr Vector<const ValueType> kSupportedTypes =
     ArrayVector(kSupportedTypesArr);
+
+constexpr ValueType kSupportedTypesWithoutRefsArr[] = {
+    kWasmI32, kWasmI64, kWasmF32, kWasmF64, kWasmS128};
+constexpr Vector<const ValueType> kSupportedTypesWithoutRefs =
+    ArrayVector(kSupportedTypesWithoutRefsArr);
 
 constexpr Condition GetCompareCondition(WasmOpcode opcode) {
   switch (opcode) {
@@ -370,8 +376,8 @@ class LiftoffCompiler {
         Vector<const uint8_t>::cast(VectorOf(protected_instructions_)));
   }
 
-  uint32_t GetTotalFrameSlotCount() const {
-    return __ GetTotalFrameSlotCount();
+  uint32_t GetTotalFrameSlotCountForGC() const {
+    return __ GetTotalFrameSlotCountForGC();
   }
 
   void unsupported(FullDecoder* decoder, LiftoffBailoutReason reason,
@@ -534,7 +540,7 @@ class LiftoffCompiler {
 
   void TierUpFunction(FullDecoder* decoder) {
     __ CallRuntimeStub(WasmCode::kWasmTriggerTierUp);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
+    DefineSafepoint();
   }
 
   void TraceFunctionEntry(FullDecoder* decoder) {
@@ -543,7 +549,7 @@ class LiftoffCompiler {
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(decoder->position()), false);
     __ CallRuntimeStub(WasmCode::kWasmTraceEnter);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
+    DefineSafepoint();
   }
 
   void StartFunctionBody(FullDecoder* decoder, Control* block) {
@@ -727,11 +733,12 @@ class LiftoffCompiler {
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(ool->position), true);
     __ CallRuntimeStub(ool->stub);
+    // TODO(ahaas): Define a proper safepoint here.
+    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
     DCHECK_EQ(!debug_sidetable_builder_, !ool->debug_sidetable_entry_builder);
     if (V8_UNLIKELY(ool->debug_sidetable_entry_builder)) {
       ool->debug_sidetable_entry_builder->set_pc_offset(__ pc_offset());
     }
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
     DCHECK_EQ(ool->continuation.get()->is_bound(), is_stack_check);
     if (!ool->regs_to_save.is_empty()) __ PopRegisters(ool->regs_to_save);
     if (is_stack_check) {
@@ -755,7 +762,7 @@ class LiftoffCompiler {
     __ PatchPrepareStackFrame(pc_offset_stack_frame_construction_,
                               __ GetTotalFrameSize());
     __ FinishCode();
-    safepoint_table_builder_.Emit(&asm_, __ GetTotalFrameSlotCount());
+    safepoint_table_builder_.Emit(&asm_, __ GetTotalFrameSlotCountForGC());
     __ MaybeEmitOutOfLineConstantPool();
     // The previous calls may have also generated a bailout.
     DidAssemblerBailout(decoder);
@@ -812,8 +819,8 @@ class LiftoffCompiler {
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(decoder->position()), true);
     __ CallRuntimeStub(WasmCode::kWasmDebugBreak);
+    DefineSafepoint();
     RegisterDebugSideTableEntry(DebugSideTableBuilder::kAllowRegisters);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
   }
 
   void Block(FullDecoder* decoder, Control* block) {}
@@ -1645,7 +1652,7 @@ class LiftoffCompiler {
     source_position_table_builder_.AddPosition(
         __ pc_offset(), SourcePosition(decoder->position()), false);
     __ CallRuntimeStub(WasmCode::kWasmTraceExit);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
+    DefineSafepoint();
 
     __ DeallocateStackSlot(sizeof(int64_t));
   }
@@ -1766,8 +1773,10 @@ class LiftoffCompiler {
   void GlobalGet(FullDecoder* decoder, Value* result,
                  const GlobalIndexImmediate<validate>& imm) {
     const auto* global = &env_->module->globals[imm.index];
-    if (!CheckSupportedType(decoder, kSupportedTypes, global->type, "global"))
+    if (!CheckSupportedType(decoder, kSupportedTypesWithoutRefs, global->type,
+                            "global")) {
       return;
+    }
     LiftoffRegList pinned;
     uint32_t offset = 0;
     Register addr = GetGlobalBaseAndOffset(global, &pinned, &offset);
@@ -1781,7 +1790,8 @@ class LiftoffCompiler {
   void GlobalSet(FullDecoder* decoder, const Value& value,
                  const GlobalIndexImmediate<validate>& imm) {
     auto* global = &env_->module->globals[imm.index];
-    if (!CheckSupportedType(decoder, kSupportedTypes, global->type, "global"))
+    if (!CheckSupportedType(decoder, kSupportedTypesWithoutRefs, global->type,
+                            "global"))
       return;
     LiftoffRegList pinned;
     uint32_t offset = 0;
@@ -2122,7 +2132,7 @@ class LiftoffCompiler {
     source_position_table_builder_.AddPosition(__ pc_offset(),
                                                SourcePosition(position), false);
     __ CallRuntimeStub(WasmCode::kWasmTraceMemory);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
+    DefineSafepoint();
 
     __ DeallocateStackSlot(sizeof(MemoryTracingInfo));
   }
@@ -2277,6 +2287,12 @@ class LiftoffCompiler {
     __ PushRegister(kWasmI32, LiftoffRegister(mem_size));
   }
 
+  void DefineSafepoint() {
+    Safepoint safepoint = safepoint_table_builder_.DefineSafepoint(
+        &asm_, Safepoint::kNoLazyDeopt);
+    __ cache_state()->DefineSafepoint(safepoint);
+  }
+
   void MemoryGrow(FullDecoder* decoder, const Value& value, Value* result_val) {
     // Pop the input, then spill all cache registers to make the runtime call.
     LiftoffRegList pinned;
@@ -2298,8 +2314,8 @@ class LiftoffCompiler {
     if (input.gp() != param_reg) __ Move(param_reg, input.gp(), kWasmI32);
 
     __ CallRuntimeStub(WasmCode::kWasmMemoryGrow);
+    DefineSafepoint();
     RegisterDebugSideTableEntry(DebugSideTableBuilder::kDidSpill);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
 
     if (kReturnRegister0 != result.gp()) {
       __ Move(result.gp(), kReturnRegister0, kWasmI32);
@@ -3129,12 +3145,11 @@ class LiftoffCompiler {
     __ PrepareBuiltinCall(&sig, call_descriptor,
                           {index, expected_value, timeout});
     __ CallRuntimeStub(target);
-
+    DefineSafepoint();
     // Pop parameters from the value stack.
     __ cache_state()->stack_state.pop_back(3);
 
     RegisterDebugSideTableEntry(DebugSideTableBuilder::kDidSpill);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
 
     __ PushRegister(kWasmI32, LiftoffRegister(kReturnRegister0));
   }
@@ -3166,8 +3181,8 @@ class LiftoffCompiler {
          {descriptor.GetRegisterParameter(1), count, kWasmI32}});
 
     __ CallRuntimeStub(WasmCode::kWasmAtomicNotify);
+    DefineSafepoint();
     RegisterDebugSideTableEntry(DebugSideTableBuilder::kDidSpill);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
 
     __ PushRegister(kWasmI32, LiftoffRegister(kReturnRegister0));
   }
@@ -3437,12 +3452,12 @@ class LiftoffCompiler {
     __ PrepareBuiltinCall(&sig, call_descriptor,
                           {dst, src, size, table_index, segment_index});
     __ CallRuntimeStub(target);
+    DefineSafepoint();
 
     // Pop parameters from the value stack.
     __ cache_state()->stack_state.pop_back(3);
 
     RegisterDebugSideTableEntry(DebugSideTableBuilder::kDidSpill);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
   }
 
   void ElemDrop(FullDecoder* decoder, const ElemDropImmediate<validate>& imm) {
@@ -3507,12 +3522,12 @@ class LiftoffCompiler {
     __ PrepareBuiltinCall(&sig, call_descriptor,
                           {dst, src, size, table_dst_index, table_src_index});
     __ CallRuntimeStub(target);
+    DefineSafepoint();
 
     // Pop parameters from the value stack.
     __ cache_state()->stack_state.pop_back(3);
 
     RegisterDebugSideTableEntry(DebugSideTableBuilder::kDidSpill);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
   }
 
   void TableGrow(FullDecoder* decoder, const TableIndexImmediate<validate>& imm,
@@ -3700,8 +3715,8 @@ class LiftoffCompiler {
       }
     }
 
+    DefineSafepoint();
     RegisterDebugSideTableEntry(DebugSideTableBuilder::kDidSpill);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
 
     __ FinishCall(imm.sig, call_descriptor);
   }
@@ -3837,8 +3852,8 @@ class LiftoffCompiler {
       __ CallIndirect(imm.sig, call_descriptor, target);
     }
 
+    DefineSafepoint();
     RegisterDebugSideTableEntry(DebugSideTableBuilder::kDidSpill);
-    safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kNoLazyDeopt);
 
     __ FinishCall(imm.sig, call_descriptor);
   }
@@ -3960,7 +3975,8 @@ WasmCompilationResult ExecuteLiftoffCompilation(
   result.instr_buffer = instruction_buffer->ReleaseBuffer();
   result.source_positions = compiler->GetSourcePositionTable();
   result.protected_instructions_data = compiler->GetProtectedInstructionsData();
-  result.frame_slot_count = compiler->GetTotalFrameSlotCount();
+  result.frame_slot_count = compiler->GetTotalFrameSlotCountForGC() +
+                            WasmFrameConstants::kFixedSlotCountFromFp;
   result.tagged_parameter_slots = call_descriptor->GetTaggedParameterSlots();
   result.func_index = func_index;
   result.result_tier = ExecutionTier::kLiftoff;
