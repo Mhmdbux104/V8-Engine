@@ -56,6 +56,29 @@
       "revId": "24e17dee0a97be2f20bbac4436498087126633e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171becd3_76267234",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T10:51:48Z",
+      "side": 1,
+      "message": "why not do this directly on the timeline?\n\nI think this is only relevant to the timeline views no?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "24e17dee0a97be2f20bbac4436498087126633e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
