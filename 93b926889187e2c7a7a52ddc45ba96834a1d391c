@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "77739b6e_9c0212ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T10:48:50Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98b5e25e_10ea6b48",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -16,6 +39,138 @@
       "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b6dc508_8e4f6c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T10:48:50Z",
+      "side": 1,
+      "message": "This is really hard to review with the file rename.\nCould you please only do the minimal work necessary to merge the two processors and leave the rest untouched?",
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38d3e276_7b79941e",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T10:48:50Z",
+      "side": 1,
+      "message": "source positions have no time data associated, this should not be here",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a313ba1_0197dde1",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T10:48:50Z",
+      "side": 1,
+      "message": "future-cl: as discussed, this should be handled globally in the log processor for all events that have source positions.",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85263f64_9c36ff41",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T10:48:50Z",
+      "side": 1,
+      "message": "separate-CL: Why does the SourcePosition have a type? This should be independent of the actual log event",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565613a3_cd47fdfe",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T10:48:50Z",
+      "side": 1,
+      "message": "separate-CL: this should just be a SourcePosition object.",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d94e1073_836f1c09",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T10:48:50Z",
+      "side": 1,
+      "message": "Can you revert all the source position related changes, this is too hard to review with the rename at the same time",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 36
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
