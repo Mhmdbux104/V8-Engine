@@ -57,6 +57,18 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
  public:
   using TurboAssemblerBase::TurboAssemblerBase;
 
+#ifdef V8_MAP_PACKING
+  static constexpr size_t kMapPackingTempRegisters = 1;
+  static constexpr size_t kMapUnpackingTempRegisters = 1;
+  static constexpr size_t kMapLoadTempRegisters = 1;
+  static constexpr size_t kMapStoreTempRegisters = 1;
+#else
+  static constexpr size_t kMapPackingTempRegisters = 0;
+  static constexpr size_t kMapUnpackingTempRegisters = 0;
+  static constexpr size_t kMapLoadTempRegisters = 0;
+  static constexpr size_t kMapStoreTempRegisters = 0;
+#endif
+
   template <typename Dst, typename... Args>
   struct AvxHelper {
     Assembler* assm;
@@ -417,7 +429,13 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     j(less, dest);
   }
 
-  void LoadMap(Register destination, Register object);
+#ifdef V8_MAP_PACKING
+  void PackMapWord(Register r, const std::array<Register, kMapPackingTempRegisters>& temp);
+  void UnPackMapWord(Register r, const std::array<Register, kMapUnpackingTempRegisters>& temp);
+#endif
+
+  void LoadMapFromHeader(Register destination, Register object, const std::array<Register, kMapLoadTempRegisters>& temp);
+  void LoadMapFromHeader(Register destination, Operand field_operand, const std::array<Register, kMapLoadTempRegisters>& temp);
 
   void Move(Register dst, Smi source);
 
@@ -602,6 +620,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
                            SaveFPRegsMode fp_mode, Address wasm_target);
+  void CallMapRecordWriteStub(Register object, Register address,
+                              RememberedSetAction remembered_set_action,
+                              SaveFPRegsMode fp_mode);
   void CallEphemeronKeyBarrier(Register object, Register address,
                                SaveFPRegsMode fp_mode);
 
@@ -674,6 +695,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // location.
   void StoreTaggedField(Operand dst_field_operand, Immediate immediate);
   void StoreTaggedField(Operand dst_field_operand, Register value);
+  void StoreMapToHeader(Operand dst_field_operand, Immediate immediate);
+  void StoreMapToHeader(Operand dst_field_operand, Register value, const std::array<Register, kMapStoreTempRegisters>& temp);
 
   // The following macros work even when pointer compression is not enabled.
   void DecompressTaggedSigned(Register destination, Operand field_operand);
@@ -699,6 +722,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                            RememberedSetAction remembered_set_action,
                            SaveFPRegsMode fp_mode, Handle<Code> code_target,
                            Address wasm_target);
+
+  void CallMapRecordWriteStub(Register object, Register address,
+                              RememberedSetAction remembered_set_action,
+                              SaveFPRegsMode fp_mode, Handle<Code> code_target,
+                              Address wasm_target);
 };
 
 // MacroAssembler implements a collection of frequently used macros.
