@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18e45b27_705896c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-01T00:27:25Z",
+      "side": 1,
+      "message": "Hi Andreas, the JS tests are now generated properly in the spec. We have 2 issues in V8 for some floating point implementation, so those tests are disabled in the status file for now. Ptal, thanks!",
+      "revId": "bab5317288594bcf7403bfab436816670b0815ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
