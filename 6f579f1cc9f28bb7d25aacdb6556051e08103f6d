@@ -135,6 +135,30 @@
     },
     {
       "key": {
+        "uuid": "936e6969_43de8d0f",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-01T13:57:21Z",
+      "side": 1,
+      "message": "The padding is not the part of the StandardFrame because the \"frame users\" have an opportunity to reuse it differently. For example, InterpreterFrame header which extends the StandardFrame stores some other stuff in the padding slot. If we make the padding a part of StandardFrame we\u0027ll loose one word per each frame.\n\nThis Prologue() could have been implemented this way without referring to StandardFrame constants:\n  Push\u003cTurboAssembler::kSignLR\u003e(lr, fp);\n  mov(fp, sp);\n  Push(cp, kJSFunctionRegister, kJavaScriptCallArgCountRegister, padreg);",
+      "parentUuid": "095ecf3d_4375ce8b",
+      "range": {
+        "startLine": 2316,
+        "startChar": 18,
+        "endLine": 2316,
+        "endChar": 36
+      },
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd9172fb_66932b5f",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 11
@@ -249,6 +273,30 @@
       "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0fea316f_c7d7b2ba",
+        "filename": "src/execution/arm64/frame-constants-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-01T13:57:21Z",
+      "side": 1,
+      "message": "True.",
+      "parentUuid": "f2442c8e_e9636093",
+      "range": {
+        "startLine": 23,
+        "startChar": 43,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
