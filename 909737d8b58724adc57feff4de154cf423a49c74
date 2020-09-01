@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5aad594_a38d4a6b",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-01T18:56:53Z",
+      "side": 1,
+      "message": "Fyi Andreas, this is due to upstream being merged into bulk-memory-operations repo https://github.com/WebAssembly/bulk-memory-operations/commits/master/test/core/binary.wast",
+      "range": {
+        "startLine": 10,
+        "startChar": 45,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "909737d8b58724adc57feff4de154cf423a49c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
