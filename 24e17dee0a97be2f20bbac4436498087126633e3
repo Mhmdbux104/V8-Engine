@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "bf5be0cf_996e6e1f",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T12:11:25Z",
+      "side": 1,
+      "message": "Makes sense to me thanks :D",
+      "parentUuid": "cf1bb1af_0474d7ae",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "24e17dee0a97be2f20bbac4436498087126633e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "171becd3_76267234",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 3
@@ -79,6 +103,30 @@
       "revId": "24e17dee0a97be2f20bbac4436498087126633e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b349e040_bb05867b",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T12:11:25Z",
+      "side": 1,
+      "message": "Thanks, seems like a better approach to me as well 😊",
+      "parentUuid": "171becd3_76267234",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 65
+      },
+      "revId": "24e17dee0a97be2f20bbac4436498087126633e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
