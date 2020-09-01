@@ -252,9 +252,11 @@ class IcLogEvent extends Event {
     } else if (this.type.indexOf('Load') !== -1) {
       this.category = 'Load';
     }
-    let parts = fn_file.split(' ');
-    this.functionName = parts[0];
-    this.file = parts[1];
+    if ((/\s/.test(fn_file))) {
+      let parts = fn_file.split(' ');
+      this.functionName = parts[0];
+      this.file = parts[1];
+    }
     let position = line + ':' + column;
     this.filePosition = this.file + ':' + position;
     this.oldState = oldState;
