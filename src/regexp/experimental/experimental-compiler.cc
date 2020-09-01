@@ -93,18 +93,33 @@ class CanBeHandledVisitor final : private RegExpVisitor {
   }
 
   void* VisitQuantifier(RegExpQuantifier* node, void*) override {
-    // TODO(mbid, v8:10765): Theoretically we can support arbitrary min() and
-    // max(), but the size of the automaton grows linearly with finite max().
-    // We probably want a cut-off value here, or maybe we can "virtualize" the
-    // repetitions.
-    // Non-greedy quantifiers are easy to implement, but not supported atm.
-    // It's not clear to me how a possessive quantifier would be implemented,
-    // we should check whether re2 supports this.
-    result_ = result_ && node->min() == 0 &&
-              node->max() == RegExpTree::kInfinity && node->is_greedy();
-    if (!result_) {
+    // Finite but large values of `min()` and `max()` are bad for the
+    // breadth-first engine because finite (optional) repetititon is dealt with
+    // by duplicating the body of the quantifier.  Thus we only allow small
+    // numbers for `min()` and `max()`.
+    static constexpr int unroll_max = 16;
+
+    if (node->min() > unroll_max) {
+      result_ = false;
       return nullptr;
     }
+    if (node->max() != RegExpTree::kInfinity && node->max() > unroll_max) {
+      result_ = false;
+      return nullptr;
+    }
+
+    switch (node->quantifier_type()) {
+      case RegExpQuantifier::GREEDY:
+      case RegExpQuantifier::NON_GREEDY:
+        break;
+      case RegExpQuantifier::POSSESSIVE:
+        // TODO(mbid, v8:10765): It's not clear to me how this could be
+        // supported without backtracking.  Maybe we should check whether re2
+        // knows how to do this.
+        result_ = false;
+        return nullptr;
+    }
+
     node->body()->Accept(this, nullptr);
     return nullptr;
   }
@@ -294,30 +309,137 @@ class CompileVisitor : private RegExpVisitor {
   }
 
   void* VisitQuantifier(RegExpQuantifier* node, void*) override {
-    // TODO(mbid,v8:10765): For now we support a quantifier of the form /x*/,
-    // i.e. greedy match of any number of /x/.  See also the comment in
-    // `CanBeHandledVisitor::VisitQuantifier`.
-    DCHECK_EQ(node->min(), 0);
-    DCHECK_EQ(node->max(), RegExpTree::kInfinity);
-    DCHECK(node->is_greedy());
+    // First repeat the body `min()` times.
+    for (int i = 0; i != node->min(); ++i) {
+      node->body()->Accept(this, nullptr);
+    }
 
-    // The repetition of /x/ is compiled into
-    //
-    //   a: FORK d
-    //   b: <x>
-    //   c: JMP a
-    //   d: ...
-    //
-    // Note that a FORKed thread has lower priority than the main thread, so
-    // this will indeed match greedily.
+    switch (node->quantifier_type()) {
+      case RegExpQuantifier::POSSESSIVE:
+        UNREACHABLE();
+      case RegExpQuantifier::GREEDY: {
+        if (node->max() == RegExpTree::kInfinity) {
+          // This is compiled into
+          //
+          //   begin:
+          //     FORK end
+          //     <body>
+          //     JMP begin
+          //   end:
+          //     ...
+          //
+          // This is greedy because a forked thread has lower priority than the
+          // main thread.
+          int initial_fork_index = code_.length();
+          // The FORK's address is patched once we're done.
+          code_.Add(RegExpInstruction::Fork(-1), zone_);
+          node->body()->Accept(this, nullptr);
+          code_.Add(RegExpInstruction::Jmp(initial_fork_index), zone_);
+          int end_index = code_.length();
+          code_[initial_fork_index].payload.pc = end_index;
+        } else {
+          DCHECK_NE(node->max(), RegExpTree::kInfinity);
+          // This is compiled into
+          //
+          //     FORK end
+          //     <body>
+          //     FORK end
+          //     <body>
+          //     ...          ; max - min times in total
+          //     ...
+          //     FORK end
+          //     <body>
+          //   end:
+          //     ...
+          //
+          // The FORKs are patched once we're done and now the address of the
+          // end label.
+          ZoneList<int> fork_indices(node->max() - node->min(), zone_);
+          for (int i = node->min(); i != node->max(); ++i) {
+            fork_indices.Add(code_.length(), zone_);
+            code_.Add(RegExpInstruction::Fork(-1), zone_);
+            node->body()->Accept(this, nullptr);
+          }
+          int32_t end_index = code_.length();
+          for (int fork_index : fork_indices) {
+            RegExpInstruction& inst = code_[fork_index];
+            DCHECK_EQ(inst.opcode, RegExpInstruction::FORK);
+            inst.payload.pc = end_index;
+          }
+        }
+        break;
+      }
+      case RegExpQuantifier::NON_GREEDY: {
+        if (node->max() == RegExpTree::kInfinity) {
+          // This is compiled into
+          //
+          //   begin:
+          //     FORK body_label
+          //     JMP end
+          //   body_label:
+          //     <body>
+          //     FORK body_label
+          //   end:
+          //     ...
+          //
+          // We have to patch the end label because we don't know its address
+          // before compiling body_label, but the other addresses are known.
+          int begin_address = code_.length();
+          int jmp_to_end_address = begin_address + 1;
+          int body_address = begin_address + 2;
 
-    int initial_fork_index = code_.length();
-    // The FORK's address is patched once we're done.
-    code_.Add(RegExpInstruction::Fork(-1), zone_);
-    node->body()->Accept(this, nullptr);
-    code_.Add(RegExpInstruction::Jmp(initial_fork_index), zone_);
-    int end_index = code_.length();
-    code_[initial_fork_index].payload.pc = end_index;
+          code_.Add(RegExpInstruction::Fork(body_address), zone_);
+          code_.Add(RegExpInstruction::Jmp(-1), zone_);
+          node->body()->Accept(this, nullptr);
+          code_.Add(RegExpInstruction::Fork(body_address), zone_);
+
+          int end_index = code_.length();
+          RegExpInstruction& jmp_to_end = code_[jmp_to_end_address];
+          DCHECK_EQ(jmp_to_end.opcode, RegExpInstruction::JMP);
+          jmp_to_end.payload.pc = end_index;
+        } else {
+          DCHECK_NE(node->max(), RegExpTree::kInfinity);
+          // This is compiled into
+          //
+          //     FORK body0
+          //     JMP end
+          //   body0:
+          //     <body>
+          //     FORK body1
+          //     JMP end
+          //   body1:
+          //     ...
+          //     ...
+          //   body{max - min - 1}:
+          //     <body>
+          //   end:
+          //     ...
+          //
+          // We have to patch the JMP end instructions in the end.
+          ZoneList<int32_t> jmp_end_indices(node->max() - node->min() - 1,
+                                            zone_);
+
+          for (int i = node->min(); i != node->max(); ++i) {
+            int32_t next_body_index = code_.length() + 2;
+            code_.Add(RegExpInstruction::Fork(next_body_index), zone_);
+            jmp_end_indices.Add(code_.length(), zone_);
+            code_.Add(RegExpInstruction::Jmp(-1), zone_);
+
+            DCHECK_EQ(next_body_index, code_.length());
+            node->body()->Accept(this, nullptr);
+          }
+
+          int32_t end_index = code_.length();
+          for (int jmp_index : jmp_end_indices) {
+            RegExpInstruction& inst = code_[jmp_index];
+            DCHECK_EQ(inst.opcode, RegExpInstruction::JMP);
+            inst.payload.pc = end_index;
+          }
+        }
+        break;
+      }
+    }
+
     return nullptr;
   }
 
