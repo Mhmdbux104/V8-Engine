@@ -51,10 +51,10 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
                      GetRoot(isolate, receiver, key.index()), configuration) {}
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               const Key& key, Handle<JSReceiver> holder,
+                               const Key& key, Handle<Object> holder,
                                Configuration configuration)
-    : LookupIterator(isolate, receiver, key.name(), key.index(), holder,
-                     configuration) {}
+    : LookupIterator(isolate, receiver, key.name(), key.index(),
+                     GetRoot(isolate, holder, key.index()), configuration) {}
 
 // This private constructor is the central bottleneck that all the other
 // constructors use.

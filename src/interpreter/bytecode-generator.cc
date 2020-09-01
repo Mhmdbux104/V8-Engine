@@ -4724,8 +4724,9 @@ void BytecodeGenerator::VisitNamedSuperPropertyLoad(Property* property,
     builder()->StoreAccumulatorInRegister(receiver);
     VisitForAccumulatorValue(super_property->home_object());
     builder()->SetExpressionPosition(property);
-    builder()->LoadNamedPropertyFromSuper(
-        receiver, property->key()->AsLiteral()->AsRawPropertyName());
+    auto name = property->key()->AsLiteral()->AsRawPropertyName();
+    FeedbackSlot slot = GetCachedLoadICSlot(property->obj(), name);
+    builder()->LoadNamedPropertyFromSuper(receiver, name, feedback_index(slot));
     if (opt_receiver_out.is_valid()) {
       builder()->MoveRegister(receiver, opt_receiver_out);
     }
