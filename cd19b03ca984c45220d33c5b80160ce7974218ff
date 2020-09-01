@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "9ac73ff9_cab66a3d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-01T09:29:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76b05ea_a617481c",
+      "revId": "cd19b03ca984c45220d33c5b80160ce7974218ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94c9523b_7e56e403",
         "filename": "src/snapshot/serializer-deserializer.h",
         "patchSetId": 4
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "a868a040_6dbb568c",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-01T09:29:06Z",
+      "side": 1,
+      "message": "Done -- I had to remove the SINGLE_SPACE uses of this to make this DCHECK pass, which also led me to clean up ReadDataCase to remove its space template arg.",
+      "parentUuid": "94c9523b_7e56e403",
+      "revId": "cd19b03ca984c45220d33c5b80160ce7974218ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc8e7a9b_380f3fec",
         "filename": "src/snapshot/serializer-deserializer.h",
         "patchSetId": 4
@@ -67,6 +103,24 @@
       "revId": "cd19b03ca984c45220d33c5b80160ce7974218ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7cac17_b10e7897",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-01T09:29:06Z",
+      "side": 1,
+      "message": "Fair point, done.",
+      "parentUuid": "bc8e7a9b_380f3fec",
+      "revId": "cd19b03ca984c45220d33c5b80160ce7974218ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
