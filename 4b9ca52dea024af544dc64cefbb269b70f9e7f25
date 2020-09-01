@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "13367a36_d90895e7",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-01T16:17:29Z",
+      "side": 1,
+      "message": "Sorry you are right I got confused and thought the CallRuntime was the tail-call. My mistake, this is fine.",
+      "parentUuid": "3f4fe0ca_19b8f4d0",
+      "revId": "4b9ca52dea024af544dc64cefbb269b70f9e7f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80d740a3_4408fcb5",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 12
@@ -139,6 +157,29 @@
       "revId": "4b9ca52dea024af544dc64cefbb269b70f9e7f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e9471c6_f4175027",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-01T16:17:29Z",
+      "side": 1,
+      "message": "kJavaScriptCallArgCountRegister ?",
+      "range": {
+        "startLine": 1298,
+        "startChar": 10,
+        "endLine": 1298,
+        "endChar": 12
+      },
+      "revId": "4b9ca52dea024af544dc64cefbb269b70f9e7f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
