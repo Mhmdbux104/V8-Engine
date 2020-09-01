@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18d94e2b_d74493e0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-01T16:41:18Z",
+      "side": 0,
+      "message": "Embedded this method into its call sites. An alternative that I thought is to keep the method but move it to code-assembler (where LoadFromObject is)",
+      "range": {
+        "startLine": 1384,
+        "startChar": 0,
+        "endLine": 1391,
+        "endChar": 0
+      },
+      "revId": "4eb07830d84f64daab6f8d4d1e1832f6886cc86b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
