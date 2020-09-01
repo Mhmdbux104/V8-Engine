@@ -16,6 +16,75 @@
       "revId": "e6d401e89f908c72fe372a1ce2f595b573b489e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3687df8d_a3a33c0c",
+        "filename": "tools/system-analyzer/timeline/timeline-track-template.html",
+        "patchSetId": 26
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T15:46:31Z",
+      "side": 1,
+      "message": "Please display a drag cursor for both: \n\n cursor: col-resize;",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "e6d401e89f908c72fe372a1ce2f595b573b489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ea6d5a_eab99fd9",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 26
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T15:46:31Z",
+      "side": 1,
+      "message": "If you move your mouse slowly there are quite a few bugs.\nI think you have to distinguish the left / right clicking in a different way, and maybe only for mousedown.\n\nOn mouse move you probably need a slightly different strategy:\n\n  left \u003d min(left, mouseMovePos);\n  right \u003d max(right, mouseMovePos);\n\nAnd you get a lot of errors on the command line.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "e6d401e89f908c72fe372a1ce2f595b573b489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76245227_d41f5f1a",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 26
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T15:46:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this adds much in terms of clarity. \nDoes the following not work?\n\nthis.rightHandle.getBoundingClientRect().x ?\n\npositionOnTimeline uses the getBoundingClientRect, which is global.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 79
+      },
+      "revId": "e6d401e89f908c72fe372a1ce2f595b573b489e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
