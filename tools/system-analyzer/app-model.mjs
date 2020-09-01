@@ -13,6 +13,7 @@ class State {
   #chunks;
   #icTimeline;
   #mapTimeline;
+  #sourcePositionsTimeline;
   #minStartTime = Number.POSITIVE_INFINITY;
   #maxEndTime = Number.NEGATIVE_INFINITY;
   get minStartTime() {
@@ -42,6 +43,12 @@ class State {
   }
   get icTimeline() {
     return this.#icTimeline;
+  }
+  set sourcePositionsTimeline(timeline) {
+    this.#sourcePositionsTimeline = timeline;
+  }
+  get sourcePositionsTimeline() {
+    return this.#sourcePositionsTimeline;
   }
   set chunks(value) {
     //TODO(zcankara) split up between maps and ics, and every timeline track
