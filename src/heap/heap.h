@@ -1140,6 +1140,7 @@ class Heap {
   // Returns whether the object resides in new space.
   static inline bool InYoungGeneration(Object object);
   static inline bool InYoungGeneration(MaybeObject object);
+  static inline bool InYoungGeneration(HeapObjectReference object);
   static inline bool InYoungGeneration(HeapObject heap_object);
   static inline bool InFromPage(Object object);
   static inline bool InFromPage(MaybeObject object);
