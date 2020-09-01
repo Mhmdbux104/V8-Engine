@@ -50,6 +50,120 @@
       "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f126ba9_94599459",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T13:29:51Z",
+      "side": 1,
+      "message": "nit: consider referring to kJavaScriptCallX here as well.",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095ecf3d_4375ce8b",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T13:29:51Z",
+      "side": 1,
+      "message": "Please keep the connection to frame constants. I\u0027m curious, why isn\u0027t the padding slot part of kFixedFrameSizeFromFp? What happens to the slot containing padding? Please clarify how this works somewhere in a comment.",
+      "range": {
+        "startLine": 2316,
+        "startChar": 18,
+        "endLine": 2316,
+        "endChar": 36
+      },
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd9172fb_66932b5f",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2916,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T13:29:51Z",
+      "side": 1,
+      "message": "Claimed where, inside Prologue? Could we make that connection more explicit, e.g. by passing required_slots, or defining a constant and asserting it here?",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5111f99d_b57e2e5e",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T13:29:51Z",
+      "side": 1,
+      "message": "Where does the push happen?",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2442c8e_e9636093",
+        "filename": "src/execution/arm64/frame-constants-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T13:29:51Z",
+      "side": 1,
+      "message": "iiuc the frame size is given in bytes, should this be \u0027% 16 \u003d\u003d 8\u0027?",
+      "range": {
+        "startLine": 23,
+        "startChar": 43,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddfe499_0b6cdb86",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T13:29:51Z",
+      "side": 1,
+      "message": "Please tie this to something in frame-constants by defining e.g. kArgCSlotCount \u003d 1 and using that here.",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

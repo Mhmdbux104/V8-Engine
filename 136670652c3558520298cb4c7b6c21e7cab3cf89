@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "510f745e_a75f97fa",
+        "filename": "src/execution/arm/frame-constants-arm.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T13:29:51Z",
+      "side": 0,
+      "message": "For my understanding: is EntryFrameConstants::kCallerFPOffset related in any way to StandardFrameConstants::kFixedFrameSizeFromFp?\n\nIf not, it should not be defined in terms of it.\n\nMy understanding is that this constant is related to this spot: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/arm/builtins-arm.cc;l\u003d602;drc\u003dab4ae860605c567a448ea00db920671f9ccff4ff\n\nAnd afaict nothing here changed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 40,
+        "endChar": 68
+      },
+      "revId": "136670652c3558520298cb4c7b6c21e7cab3cf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
