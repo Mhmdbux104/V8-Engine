@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8ef0b002_10e10f4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-01T08:55:30Z",
+      "side": 1,
+      "message": "\u003e Leszek, can you confirm that not checking for interrupt requests is appropriate behavior for non-default Isolate implementations?\n\nYes this is fine.",
+      "parentUuid": "f2a36733_3671bf42",
+      "revId": "9b3d1a448f15bf9aa77e01e9db135c007febb3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d74c9541_d9d21d5e",
         "filename": "src/numbers/conversions.cc",
         "patchSetId": 1
