@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21833134_dad36755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-01T10:22:29Z",
+      "side": 1,
+      "message": "It would be nice to catch similar off-by-one errors somehow...\n\nCould you please add \n  // TODO(v8:9891): Remove this assert once all callers are ported to Torque.\n  // This assert ensures correctness of maybeFeedbackVector\u0027s type which can\n  // be easily broken for calls from CSA.\n  assert(IsUndefined(maybeFeedbackVector) || Is\u003cFeedbackVector\u003e(maybeFeedbackVector));\n\n1) before \"const feedbackVector \u003d Cast\u003cFeedbackVector\u003e(maybeFeedbackVector)\" to the following Torque macros: CollectCallFeedback, CollectInstanceOfFeedback, CollectConstructFeedback in ic-callable.tq,\n\n2) before try block in GetTemplateObject (internal.tq) and please change the parameter definition to \nmaybeFeedbackVector: Undefined|FeedbackVector to be consistent with other places.\n\nI hope the above asserts will help us to catch such cases.",
+      "revId": "2ca2072a8988c18348b03c885b292a8303d4c152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c61d1bc9_33c44813",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-01T10:22:29Z",
+      "side": 1,
+      "message": "The spread value should also be put before vector, otherwise ConstructWithSpread_WithFeedback builtin will pick wrong arguments for spread and vector.",
+      "revId": "2ca2072a8988c18348b03c885b292a8303d4c152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
