@@ -20,18 +20,20 @@ load(obj);
 // optimize as mono
 %OptimizeFunctionOnNextCall(load);
 load(obj);
+%PrepareFunctionForOptimization(load);
 assertOptimized(load);
 load(obj);
 
 // transition to poly - should retain optimized code
 obj.y = 2;
 load(obj);
-assertOptimized(load);
+%OptimizeFunctionOnNextCall(load);
 load(obj);
 
 // transition to more polymorphic
 obj.z = 3;
 load(obj);
+assertOptimized(load);
 obj.q =4;
 load(obj);
 

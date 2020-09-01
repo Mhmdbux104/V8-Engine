@@ -4722,8 +4722,8 @@ void FilterRelevantReceiverMaps(Isolate* isolate, MapHandles* maps) {
 }
 
 MaybeObjectHandle TryGetMinimorphicHandler(
-    std::vector<MapAndHandler> const& maps_and_handlers,
-    FeedbackSlotKind kind) {
+    Isolate* isolate, std::vector<MapAndHandler> const& maps_and_handlers,
+    FeedbackSlotKind kind, InlineCacheState state) {
   if (!FLAG_dynamic_map_checks || !IsLoadICKind(kind))
     return MaybeObjectHandle();
 
@@ -4746,7 +4746,11 @@ MaybeObjectHandle TryGetMinimorphicHandler(
       return MaybeObjectHandle();
     }
   }
-  return initial_handler;
+  if (initial_handler.is_null()) return initial_handler;
+  DCHECK(initial_handler.object().IsSmi());
+  if (state == MONOMORPHIC) return initial_handler;
+  return MaybeObjectHandle(LoadHandler::MarkPolymorphicBits(
+      isolate, initial_handler.object()->ToSmi()));
 }
 
 bool HasMigrationTargets(const MapHandles& maps) {
@@ -4797,7 +4801,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
 
   base::Optional<NameRef> name =
       static_name.has_value() ? static_name : GetNameFeedback(nexus);
-  MaybeObjectHandle handler = TryGetMinimorphicHandler(maps_and_handlers, kind);
+  MaybeObjectHandle handler = TryGetMinimorphicHandler(
+      isolate(), maps_and_handlers, kind, nexus.ic_state());
   if (!handler.is_null()) {
     Handle<Map> map;
     if (nexus.ic_state() == MONOMORPHIC) {
