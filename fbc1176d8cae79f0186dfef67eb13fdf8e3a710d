@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff33e1b_bf664d21",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T07:35:47Z",
+      "side": 1,
+      "message": "can\u0027t you use positionToTime here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d82baca_b265f8b9",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T07:35:47Z",
+      "side": 1,
+      "message": "If leftHandlePosX returns absolute values (like the e.clientX above) you can simplify the code in multiple places.\n\nAlso, here you don\u0027t care about the time difference (which is relative to timeline zooming) but about pixel difference (visually)?\n\nSo this should just be:\n\nMath.abs(this.leftHandlePosX - posX)",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 74
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e8b0b5_edee25d7",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T07:35:47Z",
+      "side": 1,
+      "message": "rightHandlePosX does not return an int.",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eab7575_ff51d60c",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T07:35:47Z",
+      "side": 1,
+      "message": "this should probably happen both, on setting the startTime and on setting the endTime.\n\nCreate a helper for it.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 33
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f932df3_5a2464ee",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T07:35:47Z",
+      "side": 1,
+      "message": "No string-based programming please!\nYou know what you\u0027re calling, \"handler\" is never a dynamic value.\n\nAs commented above, Just create a single updateSelection() helper that does everything based on the instance variables.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f05f51bc_569b5a59",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T07:35:47Z",
+      "side": 1,
+      "message": "make both of these helpers return ints.",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 59
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1be561_1d206566",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T07:35:47Z",
+      "side": 1,
+      "message": "Could you add one line comment explaining what this does?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
