@@ -8,8 +8,17 @@ defineCustomElement(
   (templateText) =>
     class SourcePanel extends V8CustomElement {
       #selectedSourcePositions;
+      #timeline;
       constructor() {
         super(templateText);
+      }
+      get timeline() {
+        return this.#timeline;
+      }
+      set timeline(value) {
+        console.assert(value !== undefined, "timeline undefined!");
+        this.#timeline = value;
+        this.selectedSourcePositions = this.#timeline.all;
       }
       get script() {
         return this.$('#script');
@@ -65,6 +74,7 @@ defineCustomElement(
           let line = sourcePosition.line;
           let col = sourcePosition.col;
           let script = sourcePosition.script;
+          if (!(line && col && script)) continue;
           this.highlightSourcePosition(line, col, script);
         }
       }
