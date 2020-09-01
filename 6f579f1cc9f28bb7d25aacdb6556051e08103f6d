@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "f1fb49dd_bda2872d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-01T13:55:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f126ba9_94599459",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "095ecf3d_4375ce8b",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 11
@@ -81,6 +99,30 @@
       "writtenOn": "2020-09-01T13:29:51Z",
       "side": 1,
       "message": "Please keep the connection to frame constants. I\u0027m curious, why isn\u0027t the padding slot part of kFixedFrameSizeFromFp? What happens to the slot containing padding? Please clarify how this works somewhere in a comment.",
+      "range": {
+        "startLine": 2316,
+        "startChar": 18,
+        "endLine": 2316,
+        "endChar": 36
+      },
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd4a0a1_0f7266d9",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-01T13:55:47Z",
+      "side": 1,
+      "message": "This was already discussed with Igor before. We though like this would be better.\nkFixedFrameSizeAboveFp did not change, but kFixedFrameSizeFromFp increased one (the argument count).\nBefore it used to be 2 (the context and the jsfunction). Note that after we push cp and kJSFunctionRegister, we no longer have pushed the entire fixed frame.\nThe padding is introduced after the argument count and it will be used as one of the register slots.",
+      "parentUuid": "095ecf3d_4375ce8b",
       "range": {
         "startLine": 2316,
         "startChar": 18,
@@ -110,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "610cc61c_81d97900",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2916,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-01T13:55:47Z",
+      "side": 1,
+      "message": "Inside prologue, we already reserve a slot due to alignment constraints.",
+      "parentUuid": "cd9172fb_66932b5f",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5111f99d_b57e2e5e",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 11
@@ -121,6 +181,24 @@
       "writtenOn": "2020-09-01T13:29:51Z",
       "side": 1,
       "message": "Where does the push happen?",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603681cd_daf77a91",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-01T13:55:47Z",
+      "side": 1,
+      "message": "The push happens inside prologue.",
+      "parentUuid": "5111f99d_b57e2e5e",
       "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -150,6 +228,30 @@
     },
     {
       "key": {
+        "uuid": "38330872_c382b7c5",
+        "filename": "src/execution/arm64/frame-constants-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-01T13:55:47Z",
+      "side": 1,
+      "message": "Already fixed!",
+      "parentUuid": "f2442c8e_e9636093",
+      "range": {
+        "startLine": 23,
+        "startChar": 43,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cddfe499_0b6cdb86",
         "filename": "src/execution/frames.cc",
         "patchSetId": 11
@@ -164,6 +266,24 @@
       "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255d0ba7_55423c51",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-01T13:55:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cddfe499_0b6cdb86",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
