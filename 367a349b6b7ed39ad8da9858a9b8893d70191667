@@ -39,6 +39,30 @@
       "revId": "367a349b6b7ed39ad8da9858a9b8893d70191667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93409291_7ca94f19",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-01T18:29:57Z",
+      "side": 1,
+      "message": "all the flags in fuzzer.py follow the same naming pattern, I feel bad changing just 1 flag :( I\u0027ll merge this in first to unblock numfuzz flakes. Thanks!",
+      "parentUuid": "0fb8e811_ee4246b3",
+      "range": {
+        "startLine": 713,
+        "startChar": 9,
+        "endLine": 713,
+        "endChar": 26
+      },
+      "revId": "367a349b6b7ed39ad8da9858a9b8893d70191667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
