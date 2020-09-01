@@ -25,10 +25,10 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
 }
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               Handle<Name> name, Handle<JSReceiver> holder,
+                               Handle<Name> name, Handle<Object> holder,
                                Configuration configuration)
-    : LookupIterator(isolate, receiver, name, kInvalidIndex, holder,
-                     configuration) {}
+    : LookupIterator(isolate, receiver, name, kInvalidIndex,
+                     GetRoot(isolate, holder, kInvalidIndex), configuration) {}
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
                                size_t index, Configuration configuration)
@@ -38,10 +38,10 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
 }
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               size_t index, Handle<JSReceiver> holder,
+                               size_t index, Handle<Object> holder,
                                Configuration configuration)
-    : LookupIterator(isolate, receiver, Handle<Name>(), index, holder,
-                     configuration) {
+    : LookupIterator(isolate, receiver, Handle<Name>(), index,
+                     GetRoot(isolate, holder, index), configuration) {
   DCHECK_NE(index, kInvalidIndex);
 }
 
@@ -51,10 +51,10 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
                      GetRoot(isolate, receiver, key.index()), configuration) {}
 
 LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                               const Key& key, Handle<JSReceiver> holder,
+                               const Key& key, Handle<Object> holder,
                                Configuration configuration)
-    : LookupIterator(isolate, receiver, key.name(), key.index(), holder,
-                     configuration) {}
+    : LookupIterator(isolate, receiver, key.name(), key.index(),
+                     GetRoot(isolate, holder, key.index()), configuration) {}
 
 // This private constructor is the central bottleneck that all the other
 // constructors use.
