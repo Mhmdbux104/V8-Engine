@@ -399,7 +399,11 @@ bool Heap::CanExpandOldGeneration(size_t size) {
 
 bool Heap::CanExpandOldGenerationBackground(size_t size) {
   if (force_oom_) return false;
-  return memory_allocator()->Size() + size <= MaxReserved();
+  // When the heap is tearing down, then GC requests from background threads
+  // are not served and the threads are allowed to expand the heap to avoid OOM.
+  // The always_allocate() predicate checks for that condition.
+  return always_allocate() ||
+         memory_allocator()->Size() + size <= MaxReserved();
 }
 
 bool Heap::HasBeenSetUp() const {
