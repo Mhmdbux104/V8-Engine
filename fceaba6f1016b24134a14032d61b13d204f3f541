@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "7087eec8_13f27016",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-01T10:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb09ea2_37dbb7a8",
+      "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1217abe5_331ef8a7",
         "filename": "src/snapshot/serializer-deserializer.h",
         "patchSetId": 1
@@ -93,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "0176ca88_ab326e00",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-01T10:10:54Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "1217abe5_331ef8a7",
+      "range": {
+        "startLine": 245,
+        "startChar": 40,
+        "endLine": 245,
+        "endChar": 55
+      },
+      "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c362d5ad_ac202fd6",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -107,6 +149,24 @@
       "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f19816_ab7ceb4c",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-01T10:10:54Z",
+      "side": 1,
+      "message": "Possibly, though I\u0027m actually hoping to remove the space arg from NextChunk entirely since it\u0027s now implied by NewObject anyway. I\u0027ll leave it as is for now, just to make this a behavioural no-op.",
+      "parentUuid": "c362d5ad_ac202fd6",
+      "revId": "fceaba6f1016b24134a14032d61b13d204f3f541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
