@@ -35,6 +35,11 @@
 
   # This test requires the reftypes flag to be disabled.
   'proposals/bulk-memory-operations/imports': [FAIL],
+
+  # SIMD test cases
+  # Float min/max are giving non-deterministic results for NaNs, see v8:10862.
+  'proposals/simd/simd_f32x4': [SKIP],
+  'proposals/simd/simd_f64x2': [SKIP],
 }],  # ALWAYS
 
 ['arch == mipsel or arch == mips64el or arch == mips or arch == mips64', {
