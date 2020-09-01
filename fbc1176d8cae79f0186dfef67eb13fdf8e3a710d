@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6abeb94d_c5bca13d",
+        "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T12:08:17Z",
+      "side": 1,
+      "message": "Right, that\u0027s what I meant, leftHandlePosX should return the absolute position using the getBoundingClientRect",
+      "parentUuid": "c83ffc94_b4d378a1",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 74
+      },
+      "revId": "fbc1176d8cae79f0186dfef67eb13fdf8e3a710d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2e8b0b5_edee25d7",
         "filename": "tools/system-analyzer/timeline/timeline-track.mjs",
         "patchSetId": 24
