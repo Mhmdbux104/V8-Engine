@@ -16,6 +16,46 @@
       "revId": "24e17dee0a97be2f20bbac4436498087126633e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfaa1897_9d1ccf54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-01T08:03:09Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "24e17dee0a97be2f20bbac4436498087126633e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf1bb1af_0474d7ae",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-01T08:03:09Z",
+      "side": 1,
+      "message": "nit: this performing a \"group by\" operation, I\u0027d called this groupByTypes()",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "24e17dee0a97be2f20bbac4436498087126633e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
