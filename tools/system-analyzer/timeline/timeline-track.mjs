@@ -52,7 +52,9 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
       this.#timeline = value;
       this.updateChunks();
       this.updateTimeline();
-      this.updateLegend();
+    }
+    set legend(uniqueTypes) {
+      this.renderLegend(uniqueTypes);
     }
 
     get data() {
@@ -83,18 +85,6 @@ defineCustomElement('./timeline/timeline-track', (templateText) =>
 
     set scrollLeft(offset) {
       this.timeline.scrollLeft = offset;
-    }
-    //TODO(zcankara) Carry to the Model, nothing UI related
-    updateLegend() {
-      const uniqueTypes = new Map();
-      for (const entry of this.data.all) {
-        if (!uniqueTypes.has(entry.type)) {
-          uniqueTypes.set(entry.type, [entry]);
-        } else {
-          uniqueTypes.get(entry.type).push(entry);
-        }
-      }
-      this.renderLegend(uniqueTypes);
     }
 
     renderLegend(uniqueTypes) {
