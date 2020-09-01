@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b59f9d8c_d6e2d40d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-01T13:35:36Z",
+      "side": 1,
+      "message": "Thanks, just two quick comments, will take a look at the impl tomorrow morning.",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
