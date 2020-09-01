@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3f4fe0ca_19b8f4d0",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-01T15:00:18Z",
+      "side": 1,
+      "message": "Thanks for the info Ross, but now I am a bit confused.\n\nWhy do we even have this piece of code?\n\n    __ movq(rcx, rax);\n\n    // Restore target function and new target.\n    __ Pop(rdx);\n    __ Pop(rdi);\n  }\n  static_assert(kJavaScriptCallCodeStartRegister \u003d\u003d rcx, \"ABI mismatch\");\n  __ JumpCodeObject(rcx);\n\nI thought the tail call was in the JumpCodeObject!\n\nIf the tail call is in the CallRuntime. Who tears down the frame? Since the CallRuntime is a simple call instruction.\n\nBtw, as far as I understand the paths to goto GenerateTailCallToReturnedCode from the InterpreterEntryTrampoline is through compile_lazy, optimized_code_slot_not_empty and maybe_has_optimized_code. These paths do not clobber rax. Only the path passing through push_stack_frame.",
+      "parentUuid": "cd419174_6dbfe499",
+      "revId": "4b9ca52dea024af544dc64cefbb269b70f9e7f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80d740a3_4408fcb5",
         "filename": "src/builtins/arm64/builtins-arm64.cc",
         "patchSetId": 12
