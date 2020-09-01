@@ -47,6 +47,7 @@ defineCustomElement(
 
       selectMap(map) {
         this.currentMap = map;
+        this.showMap();
         this.dispatchEvent(new FocusEvent(map));
       }
 
@@ -91,6 +92,7 @@ defineCustomElement(
         let mapNode = this.addSubtransitions(map);
         // Mark and show the selected map.
         mapNode.classList.add("selected");
+        this.dispatchEvent(new FocusEvent(map));
         if (this.selectedMap == map) {
           setTimeout(
             () =>
