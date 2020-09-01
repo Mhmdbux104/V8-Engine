@@ -242,6 +242,30 @@
     },
     {
       "key": {
+        "uuid": "e3f94d5b_adce9682",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T15:05:41Z",
+      "side": 1,
+      "message": "Right, so we should fix this in a separate CL and directly attach all events there.",
+      "parentUuid": "36c88d0c_9ea7962a",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "565613a3_cd47fdfe",
         "filename": "tools/system-analyzer/map-panel/map-details.mjs",
         "patchSetId": 6
@@ -286,6 +310,30 @@
       "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e513c58_419ed028",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T15:05:41Z",
+      "side": 1,
+      "message": "There is the SelectionEvent and there is the SourcePosition.\nThe v8.log file does not contain any SourcePosition event, so the name SourcePositionLogEvent is misleading.",
+      "parentUuid": "2e61f99e_005dac8e",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
