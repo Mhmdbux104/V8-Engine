@@ -134,6 +134,7 @@ class App {
       this.#state.icTimeline = icProcessor.processString(fileData.chunk);
       this.#view.icPanel.timeline = this.#state.icTimeline;
       this.#view.icTrack.data = this.#state.icTimeline;
+      this.#view.icTrack.legend = this.#state.icUniqueTypes;
     };
     reader.readAsText(fileData.file);
     this.#view.icPanel.initGroupKeySelect();
@@ -153,6 +154,7 @@ class App {
       this.#view.mapTrack.data = this.#state.mapTimeline;
       this.#state.chunks = this.#view.mapTrack.chunks;
       this.#view.mapPanel.timeline = this.#state.mapTimeline;
+      this.#view.mapTrack.legend = this.#state.mapUniqueTypes;
     } catch (error) {
       console.log(error);
     }

@@ -13,6 +13,8 @@ class State {
   #chunks;
   #icTimeline;
   #mapTimeline;
+  #icUniqueTypes;
+  #mapUniqueTypes;
   #minStartTime = Number.POSITIVE_INFINITY;
   #maxEndTime = Number.NEGATIVE_INFINITY;
   get minStartTime() {
@@ -25,6 +27,23 @@ class State {
     this.#minStartTime = Math.min(this.#minStartTime, timeline.startTime);
     this.#maxEndTime = Math.max(this.#maxEndTime, timeline.endTime);
   }
+  getUniqueTypes(timeline) {
+    const uniqueTypes = new Map();
+    for (const entry of timeline.all) {
+      if (!uniqueTypes.has(entry.type)) {
+        uniqueTypes.set(entry.type, [entry]);
+      } else {
+        uniqueTypes.get(entry.type).push(entry);
+      }
+    }
+    return uniqueTypes;
+  }
+  get mapUniqueTypes() {
+    return this.#mapUniqueTypes;
+  }
+  get icUniqueTypes() {
+    return this.#icUniqueTypes;
+  }
   get mapTimeline() {
     return this.#mapTimeline;
   }
@@ -33,12 +52,14 @@ class State {
     timeline.startTime = this.#minStartTime;
     timeline.endTime = this.#maxEndTime;
     this.#mapTimeline = timeline;
+    this.#mapUniqueTypes = this.getUniqueTypes(this.mapTimeline);
   }
   set icTimeline(timeline) {
     this.#updateTimeRange(timeline);
     timeline.startTime = this.#minStartTime;
     timeline.endTime = this.#maxEndTime;
     this.#icTimeline = timeline;
+    this.#icUniqueTypes = this.getUniqueTypes(this.icTimeline);
   }
   get icTimeline() {
     return this.#icTimeline;
