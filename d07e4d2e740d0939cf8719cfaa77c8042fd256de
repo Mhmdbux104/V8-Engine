@@ -16,6 +16,91 @@
       "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82e75003_215f951f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-01T16:41:00Z",
+      "side": 1,
+      "message": "Overall looks reasonable, a couple of comments.",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eac1fa3a_de0cdb41",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-01T16:41:00Z",
+      "side": 1,
+      "message": "How about we just continue to call this SourcePositionTable since there is no non-synchronized accessor?",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72aaf6e9_0cff526e",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-01T16:41:00Z",
+      "side": 1,
+      "message": "Do we need the non-synchronized accessors? Could we just use the synchronized ones and get rid of these?",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619d2c69_ae70447d",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-01T16:41:00Z",
+      "side": 1,
+      "message": "Move the comment to the header definition please",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a6d97d1_bb4fd636",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-01T16:41:00Z",
+      "side": 1,
+      "message": "Please move the warning inside the function body",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
