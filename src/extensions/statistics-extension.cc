@@ -139,7 +139,7 @@ void StatisticsExtension::GetCounters(
       }
     } else if (obj.IsBytecodeArray()) {
       source_position_table_total +=
-          BytecodeArray::cast(obj).SourcePositionTable().Size();
+          BytecodeArray::cast(obj).SynchronizedSourcePositionTable().Size();
     }
   }
 

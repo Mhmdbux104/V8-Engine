@@ -56,9 +56,9 @@ struct PositionTableEntryComparer {
 bool SourcePositionMatcher::Match(Handle<BytecodeArray> original_bytecode,
                                   Handle<BytecodeArray> optimized_bytecode) {
   SourcePositionTableIterator original(
-      original_bytecode->SourcePositionTable());
+      original_bytecode->SynchronizedSourcePositionTable());
   SourcePositionTableIterator optimized(
-      optimized_bytecode->SourcePositionTable());
+      optimized_bytecode->SynchronizedSourcePositionTable());
 
   int last_original_bytecode_offset = 0;
   int last_optimized_bytecode_offset = 0;

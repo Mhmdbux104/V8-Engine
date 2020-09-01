@@ -202,7 +202,7 @@ BreakIterator::BreakIterator(Handle<DebugInfo> debug_info)
     : debug_info_(debug_info),
       break_index_(-1),
       source_position_iterator_(
-          debug_info->DebugBytecodeArray().SourcePositionTable()) {
+          debug_info->DebugBytecodeArray().SynchronizedSourcePositionTable()) {
   position_ = debug_info->shared().StartPosition();
   statement_position_ = position_;
   // There is at least one break location.
