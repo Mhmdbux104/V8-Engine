@@ -454,6 +454,20 @@ class AddInfoVisitor : public TqObjectVisitor {
     }
   }
 
+  void VisitExternalString(const TqExternalString* object) override {
+    // Cast resource field to v8::String::ExternalStringResourceBase* would add
+    // more info.
+    properties_.push_back(std::make_unique<ObjectProperty>(
+        "resource_as_ExternalStringResourceBase*",
+        CheckTypeName<v8::String::ExternalStringResourceBase*>(
+            "v8::String::ExternalStringResourceBase*"),
+        CheckTypeName<v8::String::ExternalStringResourceBase*>(
+            "v8::String::ExternalStringResourceBase*"),
+        object->GetResourceAddress(), 1, i::kTaggedSize,
+        std::vector<std::unique_ptr<StructProperty>>(),
+        d::PropertyKind::kSingle));
+  }
+
   void VisitJSObject(const TqJSObject* object) override {
     // JSObject and its subclasses can be followed directly by an array of
     // property values. The start and end offsets of those values are described
