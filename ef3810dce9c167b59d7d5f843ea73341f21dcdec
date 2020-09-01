@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c65fae1e_13ed7a06",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T18:13:21Z",
+      "side": 1,
+      "message": "now that this i son the timeline you can remove it from the state object and access it in the track component directly.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 56
+      },
+      "revId": "ef3810dce9c167b59d7d5f843ea73341f21dcdec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f6ed091_fcc95a11",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-01T18:13:21Z",
+      "side": 1,
+      "message": "this is very bad performance.\n\nInitialize this lazily on accessing uniqueTypes.\n\nReset #uniqueTypes whenever you modify the timeline on  push.",
+      "revId": "ef3810dce9c167b59d7d5f843ea73341f21dcdec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
