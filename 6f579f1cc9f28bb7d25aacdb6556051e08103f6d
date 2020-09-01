@@ -218,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "865a2d27_c1827836",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2916,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-01T14:05:34Z",
+      "side": 1,
+      "message": "Arm64 doesn\u0027t allow to push odd number of values to the stack.\n\nWhat we could do here is to add \n  STATIC_ASSERT(\n      (InterpreterFrameConstants::kFixedFrameSize / kSystemPointerSize) % 2 \u003d\u003d\n      1);\nThis might express the connection. Jakob, WDYT?",
+      "parentUuid": "610cc61c_81d97900",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5111f99d_b57e2e5e",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 11
@@ -247,6 +265,24 @@
       "side": 1,
       "message": "The push happens inside prologue.",
       "parentUuid": "5111f99d_b57e2e5e",
+      "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfefb900_00d9e9cd",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-01T14:05:34Z",
+      "side": 1,
+      "message": "Maybe we can update the comment:\n  // ... when the prologue was pushed (see Prologue()).",
+      "parentUuid": "603681cd_daf77a91",
       "revId": "6f579f1cc9f28bb7d25aacdb6556051e08103f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
