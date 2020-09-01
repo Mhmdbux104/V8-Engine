@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "136e94af_cbcbd235",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T13:31:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77739b6e_9c0212ef",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98b5e25e_10ea6b48",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "6e4414fb_94a9e25b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T13:31:48Z",
+      "side": 1,
+      "message": "Originally icLogEvent and mapLogEvent were in their own processors, I think it is better to keep them in log directory at this stage or I can put them in a single file but I need to find a place for them since map-processor and ic-processor don\u0027t exist anymore 😕",
+      "parentUuid": "0b6dc508_8e4f6c87",
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38d3e276_7b79941e",
         "filename": "tools/system-analyzer/app-model.mjs",
         "patchSetId": 6
@@ -79,6 +121,30 @@
       "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4250414c_e24559f8",
+        "filename": "tools/system-analyzer/app-model.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T13:31:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38d3e276_7b79941e",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "ba8b1dfe_d14ac3d3",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T13:31:48Z",
+      "side": 1,
+      "message": "Added a TODO for future CL...",
+      "parentUuid": "8a313ba1_0197dde1",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85263f64_9c36ff41",
         "filename": "tools/system-analyzer/map-panel/map-details.mjs",
         "patchSetId": 6
@@ -116,6 +206,30 @@
       "writtenOn": "2020-09-01T10:48:50Z",
       "side": 1,
       "message": "separate-CL: Why does the SourcePosition have a type? This should be independent of the actual log event",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c88d0c_9ea7962a",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T13:31:48Z",
+      "side": 1,
+      "message": "Plan was to make it like deoptigate and we can use this information to color sourcePosition markers...\n\nAny recommendations for the minimal interface of SourcePosition object 😊 We also want to make highlighted position clickable so I feel like I need to attach the logEvent on the SourcePosition object.",
+      "parentUuid": "85263f64_9c36ff41",
       "range": {
         "startLine": 48,
         "startChar": 11,
@@ -151,6 +265,30 @@
     },
     {
       "key": {
+        "uuid": "2e61f99e_005dac8e",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T13:31:48Z",
+      "side": 1,
+      "message": "This SourcePosition object different than SourcePositionLogEvent right? We dispatch SourcePositionLogEvent from ic-panel. Isn\u0027t also proper to dispatch the same object here as well? 😕",
+      "parentUuid": "565613a3_cd47fdfe",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d94e1073_836f1c09",
         "filename": "tools/system-analyzer/processor.mjs",
         "patchSetId": 6
@@ -171,6 +309,30 @@
       "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de8af3db_1472b55c",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-01T13:31:48Z",
+      "side": 1,
+      "message": "Reverted the source position changes I introduced in this CL. :D",
+      "parentUuid": "d94e1073_836f1c09",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 36
+      },
+      "revId": "93b926889187e2c7a7a52ddc45ba96834a1d391c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
