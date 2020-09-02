@@ -9396,12 +9396,6 @@ class V8_EXPORT Isolate {
       "See http://crbug.com/v8/10096.")
   void SetAllowCodeGenerationFromStringsCallback(
       AllowCodeGenerationFromStringsCallback callback);
-  V8_DEPRECATE_SOON(
-      "Use Isolate::SetModifyCodeGenerationFromStringsCallback2 instead. "
-      "See http://crbug.com/1096017 and TC39 Dynamic Code Band Checks proposal "
-      "at https://github.com/tc39/proposal-dynamic-code-brand-checks.")
-  void SetModifyCodeGenerationFromStringsCallback(
-      ModifyCodeGenerationFromStringsCallback callback);
   void SetModifyCodeGenerationFromStringsCallback2(
       ModifyCodeGenerationFromStringsCallback2 callback);
 
