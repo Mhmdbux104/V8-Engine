@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "ae70d420_ea1c7f59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-02T14:25:23Z",
+      "side": 1,
+      "message": "Just some minor comments so far.\n\nBut I\u0027m not sure wether we need synchronization (acquire load, release store) at all. From the changes applied in this CL, it looks like using relaxed semantics would do the same thing. Remember: acquire-release semantics only make a difference when we rely on an ordering between the access of multiple memory locations. What I\u0027ve seen here is that we access only one, so there is no constraint on the ordering required.",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac1fa3a_de0cdb41",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
@@ -88,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "83d1ae05_d88d9493",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-02T14:25:23Z",
+      "side": 1,
+      "message": "I think this is still an open point we should discuss in general.",
+      "parentUuid": "940ae502_3ca7075f",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "619d2c69_ae70447d",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 3
@@ -116,6 +151,70 @@
       "writtenOn": "2020-09-01T16:41:00Z",
       "side": 1,
       "message": "Please move the warning inside the function body",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6113ebda_d370391f",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-02T14:25:23Z",
+      "side": 1,
+      "message": "Do we need this comment? I guess this is implied by the function being named Synchronized...?",
+      "parentUuid": "8a6d97d1_bb4fd636",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c976f1_448515a7",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-02T14:25:23Z",
+      "side": 1,
+      "message": "I think having synchronized_source_position_table() and SynchronizedSourcePositionTable() is somewhat confusing. Do we really need both? And if so, can we give more descriptive names of what they\u0027re doing?",
+      "range": {
+        "startLine": 736,
+        "startChar": 25,
+        "endLine": 736,
+        "endChar": 56
+      },
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b626b91_54db8c80",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-02T14:25:23Z",
+      "side": 1,
+      "message": "Is this safe without synchronization?",
+      "range": {
+        "startLine": 750,
+        "startChar": 6,
+        "endLine": 750,
+        "endChar": 28
+      },
       "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
