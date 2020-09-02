@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55605965_adaaf14e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-02T11:27:42Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "1e3c2bfaad413f468e958b9946b44413e6f8fc7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c011d925_cb8f1fd0",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-02T11:27:42Z",
+      "side": 1,
+      "message": "Please add a comment about the difference between these versions and the above ctors.\nI\u0027d suggest to postpone adding the first two variants until we have a use case for them.",
+      "revId": "1e3c2bfaad413f468e958b9946b44413e6f8fc7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
