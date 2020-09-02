@@ -230,20 +230,12 @@ WasmModule::WasmModule(std::unique_ptr<Zone> signature_zone)
                     this->signature_zone.get())) {}
 
 bool IsWasmCodegenAllowed(Isolate* isolate, Handle<Context> context) {
-  // TODO(wasm): Once wasm has its own CSP policy, we should introduce a
-  // separate callback that includes information about the module about to be
-  // compiled. For the time being, pass an empty string as placeholder for the
-  // sources.
   if (auto wasm_codegen_callback = isolate->allow_wasm_code_gen_callback()) {
     return wasm_codegen_callback(
         v8::Utils::ToLocal(context),
         v8::Utils::ToLocal(isolate->factory()->empty_string()));
   }
-  auto codegen_callback = isolate->allow_code_gen_callback();
-  return codegen_callback == nullptr ||
-         codegen_callback(
-             v8::Utils::ToLocal(context),
-             v8::Utils::ToLocal(isolate->factory()->empty_string()));
+  return true;
 }
 
 namespace {
