@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f6b11b8_38712bdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T11:04:03Z",
+      "side": 1,
+      "message": "Hi folks, ptal. Details below:\n\nPS6 still contains a bunch of things I\u0027ve extracted into other CLs but are not yet landed. I\u0027ll rebase once that has happened. The other CLs are:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2388113\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2388115\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2388116\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2388117\n\nOther relevant bits of this CL:\n\n- I added a distinction between CodeKindIsStoredInOptimizedCodeCache and CodeKindCompilationUsesOptimizationMarker. It\u0027s only relevant in the --nci-as-midtier testing config, where compilation of NCI code does use the OptimizationMarker, but generated code is not stored in the FV\u0027s optimized code cache. The reason for that is that the NCI code prologue (which handles tier-up) can\u0027t easily distinguish between cached NCI code (for which it should do nothing) and cached TF code (for which it should tier up).\n- The NCI code prologue itself is pretty basic - we insert it into the graph in bytecode-graph-builder and lower it in ECL. It checks the optimization marker and may tailcall to the IET.\n- That TailCall is interesting though and thus heavily commented. It\u0027s a bit of a hack to be honest, but due to everything involved in a TailCall (for example, it terminates a block), it was easier to create a new TailCall variant than to introduce a new opcode.\n- Only x64 is implemented so far, will do ports after initial reviews.\n- Planned related upcoming work: A dedicated builtin for tier-up, better optimization marker checks.",
+      "revId": "388ed81a1d1dcac04e769da3cfbef7f8173e4fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
