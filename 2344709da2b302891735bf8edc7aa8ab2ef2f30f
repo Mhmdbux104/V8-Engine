@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4659a8d0_df5ebd1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-02T14:12:59Z",
+      "side": 1,
+      "message": "us",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "2344709da2b302891735bf8edc7aa8ab2ef2f30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e121bc7_1b053f85",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-02T14:12:59Z",
+      "side": 1,
+      "message": "I just thought of this -- can this be defined in d8?",
+      "range": {
+        "startLine": 1607,
+        "startChar": 17,
+        "endLine": 1607,
+        "endChar": 38
+      },
+      "revId": "2344709da2b302891735bf8edc7aa8ab2ef2f30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
