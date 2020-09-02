@@ -197,6 +197,30 @@
       "revId": "4b9ca52dea024af544dc64cefbb269b70f9e7f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eab6608_006f3352",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-02T07:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9471c6_f4175027",
+      "range": {
+        "startLine": 1298,
+        "startChar": 10,
+        "endLine": 1298,
+        "endChar": 12
+      },
+      "revId": "4b9ca52dea024af544dc64cefbb269b70f9e7f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
