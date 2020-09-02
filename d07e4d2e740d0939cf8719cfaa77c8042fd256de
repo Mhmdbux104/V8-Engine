@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "4fdd8390_1f6f089b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-02T15:34:59Z",
+      "side": 1,
+      "message": "+1 to Santiago\u0027s comments. We need synchronized accesses here since the source position table could be set at any point by the mutator while the compiler is trying to read it - we need to ensure that all operations used to initialize the source position object are seen by the compiler if the compiler sees the source position table reference - thus we need at least acquire / release semantics.",
+      "parentUuid": "8fff9af0_be3f4bbc",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac1fa3a_de0cdb41",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
@@ -135,6 +153,24 @@
       "side": 1,
       "message": "I think this is still an open point we should discuss in general.",
       "parentUuid": "940ae502_3ca7075f",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93e3003a_d40a7c49",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-02T15:34:59Z",
+      "side": 1,
+      "message": "I\u0027m strongly in favour of making it synchronized by default unless we have performance reasons that we really need to make a non-synchronized accessor for certain constrained operations (which is not the case here).",
+      "parentUuid": "83d1ae05_d88d9493",
       "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
