@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "4569daef_48f7d76c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T12:50:00Z",
+      "side": 1,
+      "message": "Had a look at this with Mythri, and my current understanding is that there\u0027s indeed a bug in https://crrev.com/c/2345966 which caused some JSFunctions to not be cleared correctly.\n\nI have a slightly different proposal for a fix, see https://chromium-review.googlesource.com/c/v8/v8/+/2390145. Please check if that fixes the problem on your end.\n\nAlso, if possible repro instructions etc. would still be helpful. ",
+      "revId": "af9a9a12b4af47175f7c14fd6d5a8083cb71f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2da19469_b1dc2385",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 1
