@@ -50,6 +50,19 @@ describe('Differential fuzzing', () => {
     // Fake fuzzer being called with --input_dir flag.
     this.oldInputDir = program.input_dir;
     program.input_dir = helpers.BASE_DIR;
+
+    // Fake build directory from which two json configurations for flags are
+    // loaded.
+    const env = {
+      APP_DIR: 'test_data/differential_fuzz',
+      GENERATE: process.env.GENERATE,
+    };
+    sandbox.stub(process, 'env').value(env);
+
+    // Fake loading resources and instead load one fixed fake file for each.
+    sandbox.stub(sourceHelpers, 'loadResource').callsFake(() => {
+      return helpers.loadTestData('differential_fuzz/fake_resource.js');
+    });
   });
 
   afterEach(() => {
@@ -90,19 +103,6 @@ describe('Differential fuzzing', () => {
     const chooseOrigFlagsProb = 0.2;
     sandbox.stub(random, 'choose').callsFake((p) => p >= chooseOrigFlagsProb);
 
-    // Fake build directory from which two json configurations for flags are
-    // loaded.
-    const env = {
-      APP_DIR: 'test_data/differential_fuzz',
-      GENERATE: process.env.GENERATE,
-    };
-    sandbox.stub(process, 'env').value(env);
-
-    // Fake loading resources and instead load one fixed fake file for each.
-    sandbox.stub(sourceHelpers, 'loadResource').callsFake(() => {
-      return helpers.loadTestData('differential_fuzz/fake_resource.js');
-    });
-
     // Load input files.
     const files = [
       'differential_fuzz/input1.js',
@@ -113,11 +113,53 @@ describe('Differential fuzzing', () => {
     // Apply top-level fuzzing, with all probabilistic configs switched off.
     this.settings['DIFF_FUZZ_EXTRA_PRINT'] = 0.0;
     this.settings['DIFF_FUZZ_TRACK_CAUGHT'] = 0.0;
-    const mutator = new DifferentialScriptMutator(
-        this.settings, helpers.DB_DIR);
+    const mutator = new DifferentialScriptMutator(this.settings, undefined);
     const mutated = mutator.mutateMultiple(sources);
     helpers.assertExpectedResult(
         'differential_fuzz/combined_expected.js', mutated.code);
+
+    // Flags for v8_foozzie.py are calculated from v8_fuzz_experiments.json and
+    // v8_fuzz_flags.json in test_data/differential_fuzz.
+    const expectedFlags = [
+      '--first-config=ignition',
+      '--second-config=ignition_turbo',
+      '--second-d8=d8',
+      '--second-config-extra-flags=--foo1',
+      '--second-config-extra-flags=--foo2',
+      '--first-config-extra-flags=--flag1',
+      '--second-config-extra-flags=--flag1',
+      '--first-config-extra-flags=--flag2',
+      '--second-config-extra-flags=--flag2',
+      '--first-config-extra-flags=--flag3',
+      '--second-config-extra-flags=--flag3',
+      '--first-config-extra-flags=--flag4',
+      '--second-config-extra-flags=--flag4'
+    ];
+    assert.deepEqual(expectedFlags, mutated.flags);
+  });
+
+  it('suppress .caller', () => {
+    const env = {
+      APP_DIR: 'test_data/differential_fuzz',
+      GENERATE: process.env.GENERATE,
+    };
+    sandbox.stub(process, 'env').value(env);
+    // Don't choose any zeroed settings or IGNORE_DEFAULT_PROB in try-catch
+    // mutator. Choose using original flags with >= 2%.
+    const chooseOrigFlagsProb = 0.2;
+    sandbox.stub(random, 'choose').callsFake((p) => p >= chooseOrigFlagsProb);
+
+    // Load input files.
+    const files = ['differential_fuzz/post_process/input.js'];
+    const sources = files.map(helpers.loadTestData);
+
+    // Apply top-level fuzzing, with all probabilistic configs switched off.
+    this.settings['DIFF_FUZZ_EXTRA_PRINT'] = 0.0;
+    this.settings['DIFF_FUZZ_TRACK_CAUGHT'] = 0.0;
+    const mutator = new DifferentialScriptMutator(this.settings, undefined);
+    const mutated = mutator.mutateMultiple(sources);
+    helpers.assertExpectedResult(
+        'differential_fuzz/post_process/expected.js', mutated.code);
 
     // Flags for v8_foozzie.py are calculated from v8_fuzz_experiments.json and
     // v8_fuzz_flags.json in test_data/differential_fuzz.

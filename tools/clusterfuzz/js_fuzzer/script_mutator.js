@@ -206,6 +206,13 @@ class ScriptMutator {
     return combinedSource;
   }
 
+  chooseFlags(source, dependencies) {
+    return common.concatFlags(dependencies.concat([source]));
+  }
+
+  // Other operations on flags or sources for subclasses.
+  postProcess(source, flags) {}
+
   mutateMultiple(inputs) {
     // High level operation:
     // 1) Compute dependencies from inputs.
@@ -213,8 +220,9 @@ class ScriptMutator {
     // 3) Generate code with dependency code prepended.
     const dependencies = this.resolveDependencies(inputs);
     const combinedSource = this.mutateInputs(inputs);
+    const flags = this.chooseFlags(combinedSource, dependencies);
+    this.postProcess(combinedSource, flags);
     const code = sourceHelpers.generateCode(combinedSource, dependencies);
-    const flags = common.concatFlags(dependencies.concat([combinedSource]));
     return new Result(code, flags);
   }
 }

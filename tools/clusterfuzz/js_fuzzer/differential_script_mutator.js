@@ -94,26 +94,24 @@ class DifferentialScriptMutator extends ScriptMutator {
   }
 
   /**
-   * Performes the high-level mutation and afterwards adds flags for the
-   * v8_foozzie.py harness.
+   * Adds flags for the v8_foozzie.py harness.
    */
-  mutateMultiple(inputs) {
-    const result = super.mutateMultiple(inputs);
+  chooseFlags(source, dependencies) {
+    const sourceFlags = super.chooseFlags(source, dependencies);
     const originalFlags = [];
 
     // Keep original JS flags in some cases. Let the harness pass them to
     // baseline _and_ comparison run.
     if (random.choose(USE_ORIGINAL_FLAGS_PROB)) {
-      for (const flag of filterDifferentialFuzzFlags(result.flags)) {
+      for (const flag of filterDifferentialFuzzFlags(sourceFlags)) {
         originalFlags.push('--first-config-extra-flags=' + flag);
         originalFlags.push('--second-config-extra-flags=' + flag);
       }
     }
 
-    // Add flags for the differnetial-fuzzing settings.
+    // Add flags for the differential-fuzzing settings.
     const fuzzFlags = chooseRandomFlags(this.experiments, this.additionalFlags);
-    result.flags = fuzzFlags.concat(originalFlags);
-    return result;
+    return fuzzFlags.concat(originalFlags);;
   }
 
   /**
@@ -161,7 +159,27 @@ class DifferentialScriptMutator extends ScriptMutator {
 
     return dependencies;
   }
+
+  postProcess(source, flags) {
+    // Replace .caller when comparing with jitless configuration:
+    // https://crbug.com/1042556
+    if ('--second-config=jitless' in flags) {
+      babelTraverse(ast, {
+        MemberExpression(path) {
+          if (path.node.property.name == "caller") {
+            let replacement = common.randomVariable(path);
+            if (!replacement) {
+              replacement = babelTypes.tSUndefinedKeyword();
+            }
+            thisMutator.annotate(replacement, 'Replaced .caller');
+            thisMutator.replaceWithSkip(path, replacement);
+          }
+        },
+      });
+    }
+  }
 }
+
 
 module.exports = {
   DifferentialScriptMutator: DifferentialScriptMutator,
