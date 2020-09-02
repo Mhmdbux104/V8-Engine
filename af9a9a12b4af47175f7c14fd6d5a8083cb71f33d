@@ -16,6 +16,40 @@
       "revId": "af9a9a12b4af47175f7c14fd6d5a8083cb71f33d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "581f6116_4163c657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:19:26Z",
+      "side": 1,
+      "message": "As mentioned above please provide repro instructions.",
+      "revId": "af9a9a12b4af47175f7c14fd6d5a8083cb71f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2da19469_b1dc2385",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:19:26Z",
+      "side": 1,
+      "message": "This brace ends the method, not the namespace.",
+      "revId": "af9a9a12b4af47175f7c14fd6d5a8083cb71f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
