@@ -12,9 +12,17 @@ namespace internal {
 namespace wasm {
 
 struct WasmModule;
-V8_NOINLINE V8_EXPORT_PRIVATE bool IsSubtypeOfImpl(ValueType subtype,
-                                                   ValueType supertype,
-                                                   const WasmModule* module);
+
+V8_INLINE bool TriviallyIdentical(ValueType subtype, ValueType supertype,
+                                  const WasmModule* sub_module,
+                                  const WasmModule* super_module) {
+  return subtype == supertype &&
+         (sub_module == super_module || !subtype.has_index());
+}
+
+V8_NOINLINE V8_EXPORT_PRIVATE bool IsSubtypeOfImpl(
+    ValueType subtype, ValueType supertype, const WasmModule* sub_module,
+    const WasmModule* super_module);
 
 // The subtyping between value types is described by the following rules:
 // - All types are a supertype of bottom.
@@ -22,9 +30,17 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsSubtypeOfImpl(ValueType subtype,
 // - optref(ht1) <: optref(ht2) iff ht1 <: ht2.
 // - ref(ht1) <: ref/optref(ht2) iff ht1 <: ht2.
 V8_INLINE bool IsSubtypeOf(ValueType subtype, ValueType supertype,
+                           const WasmModule* sub_module,
+                           const WasmModule* super_module) {
+  return TriviallyIdentical(subtype, supertype, sub_module, super_module) ||
+         IsSubtypeOfImpl(subtype, supertype, sub_module, super_module);
+}
+
+V8_INLINE bool IsSubtypeOf(ValueType subtype, ValueType supertype,
                            const WasmModule* module) {
+  // If the types are trivially identical, exit early.
   if (V8_LIKELY(subtype == supertype)) return true;
-  return IsSubtypeOfImpl(subtype, supertype, module);
+  return IsSubtypeOfImpl(subtype, supertype, module, module);
 }
 
 ValueType CommonSubtype(ValueType a, ValueType b, const WasmModule* module);
