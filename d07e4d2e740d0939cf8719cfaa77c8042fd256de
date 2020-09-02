@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "940ae502_3ca7075f",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-02T09:20:03Z",
+      "side": 1,
+      "message": "Georg wanted to keep the synchronization as little as possible. I checked and there aren\u0027t that many non-synchronized uses and it seems like we can just make do with just the synchronized ones. Nico WDYT?\n\nFor the record, we are doing a similar thing for function_data where we just swapped to the synchronized version only.\n\nRoss FYI I saw the other comments which I will address when I submit a new patchset.",
+      "parentUuid": "72aaf6e9_0cff526e",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "619d2c69_ae70447d",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 3
