@@ -103,6 +103,24 @@
       "revId": "1330a1a247533f5a4e83f08e26b338ec57bb1396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbf78c10_2d0045a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1403119
+      },
+      "writtenOn": "2020-09-02T19:57:20Z",
+      "side": 1,
+      "message": "\u003e I think that should be fine: The return type is T, and we \u0026 with -m. If m is a power of two, then  -m is all 1s from the set bit to the left and all 0s to the right. If we truncate it to T, we might set the left 32 bits to 0 instead of 1, but since we compute x\u0026-m and then return the result as T, it doesn\u0027t matter what the left 32 bits are.\n\nmake sense, thanks.",
+      "parentUuid": "87f20cd4_905733a4",
+      "revId": "1330a1a247533f5a4e83f08e26b338ec57bb1396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
