@@ -69,6 +69,24 @@
       "revId": "806192265e16302f9d22a399b5aa4347cd740379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d6b7a2c_dee91771",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6c63c43_5696063c",
+      "revId": "806192265e16302f9d22a399b5aa4347cd740379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4d06e6ae_fb3f543b",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "I haven\u0027t thought it through, but yes, I would expect that this should be possible. Re2 doesn\u0027t do something to that effect, however.",
+      "parentUuid": "618490c4_68c9fc76",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22ce5090_bf077f19",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "eeeffddd_050dc1dd",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ce5090_bf077f19",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "394e6c61_786d595b",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -81,6 +117,24 @@
       "writtenOn": "2020-09-02T06:55:52Z",
       "side": 1,
       "message": "q: Why not make index an unsigned type in the first place?",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac4513f_d97ba2ef",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "I think the Google style guide recommends against declaring something unsigned just to signify that it has to be \u003e\u003d 0, I think because the compiler can assume that int doesn\u0027t overflow whereas unsigned int overflows are defined as wraparound. I\u0027m open to changing it though, I actually prefer more precise types.",
+      "parentUuid": "394e6c61_786d595b",
       "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "ed15a481_b3c919b1",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f17eae2_7f2200ec",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acd71099_7fae5d2e",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "eb1ed06a_977a9cbe",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd71099_7fae5d2e",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23b3f87a_3ef4221b",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -132,6 +222,24 @@
       "writtenOn": "2020-09-02T06:55:52Z",
       "side": 1,
       "message": "q: Could this just be a static function instead of a friend function? Using friend functions like this is not really a common pattern in V8.",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4787df35_25137703",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "I wanted Label and DeferredLabel to have mostly the same API. With a static member function you\u0027d have to say `Label::AddForkTo(label, ...)` or `DeferredLabel::AddForkTo(label, ...)` depending on whether label is deferred or not.\n\nWhat do you think of making those functions non-static members? `label.AddForkTo(code, zone)` reads to me like we\u0027re adding to label and forking to code, when it should be the other way round. But maybe that\u0027s just me?",
+      "parentUuid": "23b3f87a_3ef4221b",
       "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "d326d75b_3142b492",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "88dd612b_17f997b6",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34548c3a_620d7d39",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -166,6 +292,24 @@
       "writtenOn": "2020-09-02T06:55:52Z",
       "side": 1,
       "message": "Not sure these add much value vs. the extra reading effort, if code.length() doesn\u0027t satisfy these checks we\u0027re in serious trouble anyways :p",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa90473_52811d8b",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "Do you also mean the overflow check \n```DCHECK_LE(new_list_begin, std::numeric_limits\u003cint32_t\u003e::max());```\n? Do we limit the size of the regexps/bytecode we\u0027re generating somehow?",
+      "parentUuid": "34548c3a_620d7d39",
       "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "33920035_f84498f9",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb70f820_d60dc1f1",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c129d336_7361990d",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -203,6 +365,24 @@
       "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36880167_b74b472a",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c129d336_7361990d",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +409,30 @@
     },
     {
       "key": {
+        "uuid": "0574bf8a_0df7ce16",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d286fa_c0447802",
+      "range": {
+        "startLine": 265,
+        "startChar": 24,
+        "endLine": 265,
+        "endChar": 40
+      },
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "137eb864_88709747",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -240,6 +444,30 @@
       "writtenOn": "2020-09-02T06:55:52Z",
       "side": 1,
       "message": "What is the point of this move (same below).",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 16
+      },
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea32d108_0a500d60",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-02T21:28:50Z",
+      "side": 1,
+      "message": "DefineHere (now Bind) should be called exactly once and consumes the DeferredLabel, so I declared it as taking an rvalue `*this`. I figured it\u0027d be more explicit that you\u0027re not supposed to use the label afterwards.",
+      "parentUuid": "137eb864_88709747",
       "range": {
         "startLine": 324,
         "startChar": 6,
