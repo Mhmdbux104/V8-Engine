@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95d41d33_f51de284",
+        "filename": "test/mjsunit/tools/system-analyzer.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-02T20:40:29Z",
+      "side": 1,
+      "message": "I just realized that the files work automatically as modules if you rename them to .mjs\n\nsee https://source.chromium.org/chromium/chromium/src/+/master:v8/test/mjsunit/harmony/modules-import-7.mjs?q\u003dmodules-import",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "a0abbb36f3f1c0e1b9fcca5bdaa0bdaf5a2a362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
