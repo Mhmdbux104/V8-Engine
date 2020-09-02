@@ -71,6 +71,9 @@ void Serializer::OutputStatistics(const char* name) {
 }
 
 void Serializer::SerializeDeferredObjects() {
+  if (FLAG_trace_serializer) {
+    PrintF("Serializing deferred objects\n");
+  }
   while (!deferred_objects_.empty()) {
     HeapObject obj = deferred_objects_.back();
     deferred_objects_.pop_back();
@@ -295,9 +298,11 @@ Serializer::PendingObjectReference Serializer::RegisterObjectIsPending(
   auto forward_refs_entry_insertion =
       forward_refs_per_pending_object_.emplace(obj, std::vector<int>());
 
-  // Make sure the above emplace actually added the object, rather than
-  // overwriting an existing entry.
-  DCHECK(forward_refs_entry_insertion.second);
+  // If the above emplace didn't actually add the object, then the object must
+  // already have been registered pending by deferring.
+  DCHECK_IMPLIES(!forward_refs_entry_insertion.second,
+                 std::find(deferred_objects_.begin(), deferred_objects_.end(),
+                           obj) != deferred_objects_.end());
 
   // return the iterator into the map as the reference.
   return forward_refs_entry_insertion.first;
@@ -581,6 +586,25 @@ class UnlinkWeakNextScope {
 };
 
 void Serializer::ObjectSerializer::Serialize() {
+  RecursionScope recursion(serializer_);
+
+  // Defer objects as "pending" if they cannot be serialized now, or if we
+  // exceed a certain recursion depth. Some objects cannot be deferred
+  if ((recursion.ExceedsMaximum() && CanBeDeferred(object_)) ||
+      serializer_->MustBeDeferred(object_)) {
+    DCHECK(CanBeDeferred(object_));
+    if (FLAG_trace_serializer) {
+      PrintF(" Deferring heap object: ");
+      object_.ShortPrint();
+      PrintF("\n");
+    }
+    int forward_ref_id = serializer_->PutPendingForwardReference();
+    serializer_->forward_refs_per_pending_object_[object_].push_back(
+        forward_ref_id);
+    serializer_->QueueDeferredObject(object_);
+    return;
+  }
+
   if (FLAG_trace_serializer) {
     PrintF(" Encoding heap object: ");
     object_.ShortPrint();
@@ -669,43 +693,27 @@ void Serializer::ObjectSerializer::SerializeObject() {
   CHECK_EQ(0, bytes_processed_so_far_);
   bytes_processed_so_far_ = kTaggedSize;
 
-  RecursionScope recursion(serializer_);
-  // Objects that are immediately post processed during deserialization
-  // cannot be deferred, since post processing requires the object content.
-  if ((recursion.ExceedsMaximum() && CanBeDeferred(object_)) ||
-      serializer_->MustBeDeferred(object_)) {
-    serializer_->QueueDeferredObject(object_);
-    sink_->Put(kDeferred, "Deferring object content");
-    return;
-  }
-
   SerializeContent(map, size);
 }
 
 void Serializer::ObjectSerializer::SerializeDeferred() {
-  if (FLAG_trace_serializer) {
-    PrintF(" Encoding deferred heap object: ");
-    object_.ShortPrint();
-    PrintF("\n");
-  }
-
-  int size = object_.Size();
-  Map map = object_.map();
   SerializerReference back_reference =
       serializer_->reference_map()->LookupReference(
           reinterpret_cast<void*>(object_.ptr()));
-  DCHECK(back_reference.is_back_reference());
 
-  // Serialize the rest of the object.
-  CHECK_EQ(0, bytes_processed_so_far_);
-  bytes_processed_so_far_ = kTaggedSize;
+  if (back_reference.is_valid()) {
+    if (FLAG_trace_serializer) {
+      PrintF(" Deferred heap object ");
+      object_.ShortPrint();
+      PrintF(" was already serialized\n");
+    }
+    return;
+  }
 
-  serializer_->PutAlignmentPrefix(object_);
-  sink_->Put(NewObject::Encode(back_reference.space()), "deferred object");
-  serializer_->PutBackReference(object_, back_reference);
-  sink_->PutInt(size >> kTaggedSizeLog2, "deferred object size");
-
-  SerializeContent(map, size);
+  if (FLAG_trace_serializer) {
+    PrintF(" Encoding deferred heap object\n");
+  }
+  Serialize();
 }
 
 void Serializer::ObjectSerializer::SerializeContent(Map map, int size) {
