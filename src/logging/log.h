@@ -130,6 +130,7 @@ class Logger : public CodeEventListener {
   void SetCodeEventHandler(uint32_t options, JitCodeEventHandler event_handler);
 
   sampler::Sampler* sampler();
+  std::string file_name() const;
 
   V8_EXPORT_PRIVATE void StopProfilerThread();
 
