@@ -85,6 +85,18 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                         const Key& key, Handle<JSReceiver> holder,
                         Configuration configuration = DEFAULT);
 
+  static inline LookupIterator LookupWithReceiver(
+      Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
+      Handle<Object> holder, Configuration configuration = DEFAULT);
+
+  static inline LookupIterator LookupWithReceiver(
+      Isolate* isolate, Handle<Object> receiver, size_t index,
+      Handle<Object> holder, Configuration configuration = DEFAULT);
+
+  static inline LookupIterator LookupWithReceiver(
+      Isolate* isolate, Handle<Object> receiver, const Key& key,
+      Handle<Object> holder, Configuration configuration = DEFAULT);
+
   void Restart() {
     InterceptorState state = InterceptorState::kUninitialized;
     IsElement() ? RestartInternal<true>(state) : RestartInternal<false>(state);
@@ -262,6 +274,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
 
   static Handle<JSReceiver> GetRootForNonJSReceiver(
       Isolate* isolate, Handle<Object> receiver, size_t index = kInvalidIndex);
+
   static inline Handle<JSReceiver> GetRoot(Isolate* isolate,
                                            Handle<Object> receiver,
                                            size_t index = kInvalidIndex);
