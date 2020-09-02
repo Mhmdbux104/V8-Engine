@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "2fb11af0_c7a1843a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316851
+      },
+      "writtenOn": "2020-09-02T13:01:25Z",
+      "side": 1,
+      "message": "\u003e Also, if possible repro instructions etc. would still be helpful.\n\nI identified the problem while trying to upgrade V8 in Deno. The errors can be seen in this build log: https://github.com/denoland/deno/runs/1040156971#step:18:243\n\nI\u0027ve not been able to reduce to a test case that can be easily run by you.\nI\u0027ll try your alternative patch and report back if that solves the problem for us.\n\n\u003e This brace ends the method, not the namespace.\n\nSorry, that\u0027s clang-format\u0027s doing.",
+      "revId": "af9a9a12b4af47175f7c14fd6d5a8083cb71f33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2da19469_b1dc2385",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 1
