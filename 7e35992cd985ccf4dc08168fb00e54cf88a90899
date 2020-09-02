@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7a1c2f9_0ef3e0d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-02T11:30:05Z",
+      "side": 1,
+      "message": "Ok, this works locally on tsan, albeit very slow (13 mins!). Let\u0027s land this, but I\u0027m curious whether the runtime of this test is affecting other bots.",
+      "revId": "7e35992cd985ccf4dc08168fb00e54cf88a90899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
