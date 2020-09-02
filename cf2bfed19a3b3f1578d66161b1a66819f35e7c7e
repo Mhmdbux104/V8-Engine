@@ -33,6 +33,24 @@
       "revId": "cf2bfed19a3b3f1578d66161b1a66819f35e7c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e5c839_b0e10ea7",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-02T19:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b02ac132_de6ad219",
+      "revId": "cf2bfed19a3b3f1578d66161b1a66819f35e7c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
