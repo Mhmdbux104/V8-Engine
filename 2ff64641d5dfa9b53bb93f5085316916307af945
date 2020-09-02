@@ -16,6 +16,23 @@
       "revId": "2ff64641d5dfa9b53bb93f5085316916307af945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a04eb11_3a2ce90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-02T07:30:17Z",
+      "side": 1,
+      "message": "This seems reasonable, though always_allocate is a pretty big hammer -- do we want to also DCHECK that always_allocate() implies that the heap is in teardown state? Do we elsewhere prevent an out-of-control background thread from allocating an unbounded number of pages?",
+      "revId": "2ff64641d5dfa9b53bb93f5085316916307af945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
