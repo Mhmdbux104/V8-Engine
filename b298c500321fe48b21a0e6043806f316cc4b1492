@@ -16,6 +16,239 @@
       "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abe46fc7_93ccbdcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "Thanks, looking good!",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "618490c4_68c9fc76",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "q: Could this be solved by keeping the count in a register on the thread state?",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22ce5090_bf077f19",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "nit: kCamelCase for constants.",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "394e6c61_786d595b",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "q: Why not make index an unsigned type in the first place?",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f17eae2_7f2200ec",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "IMO we should explicitly call the ctor above instead of passing `code` to construct a label at the current position.",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd71099_7fae5d2e",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "nit: the getter naming convention is just \u0027index()\u0027.",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b3f87a_3ef4221b",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "q: Could this just be a static function instead of a friend function? Using friend functions like this is not really a common pattern in V8.",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88dd612b_17f997b6",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "Would DISALLOW_COPY_AND_ASSIGN or similar do the trick?",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34548c3a_620d7d39",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "Not sure these add much value vs. the extra reading effort, if code.length() doesn\u0027t satisfy these checks we\u0027re in serious trouble anyways :p",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb70f820_d60dc1f1",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "Please inline below.",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c129d336_7361990d",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "The common name for this in V8 would be Bind.",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d286fa_c0447802",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "Alternatively we could just initialize it here :)",
+      "range": {
+        "startLine": 265,
+        "startChar": 24,
+        "endLine": 265,
+        "endChar": 40
+      },
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "137eb864_88709747",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T06:55:52Z",
+      "side": 1,
+      "message": "What is the point of this move (same below).",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 16
+      },
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
