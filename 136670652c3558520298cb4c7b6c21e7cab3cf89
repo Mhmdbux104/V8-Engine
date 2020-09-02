@@ -94,6 +94,30 @@
       "revId": "136670652c3558520298cb4c7b6c21e7cab3cf89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "599a7f2a_a20a1137",
+        "filename": "src/execution/arm/frame-constants-arm.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-02T05:19:12Z",
+      "side": 0,
+      "message": "Agreed (outside the scope). I think 3*kSystemPointerSize is good in this case (+ a short comment), it\u0027s how we do it on other platforms. (Wow, referring to some unrelated constant when all that is meant was \u00273\u0027 is super-confusing.) Thanks :)",
+      "parentUuid": "141b5d64_23031e05",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 40,
+        "endChar": 68
+      },
+      "revId": "136670652c3558520298cb4c7b6c21e7cab3cf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
