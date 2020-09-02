@@ -147,6 +147,15 @@ CodeKind JSFunction::NextTier() const {
              : CodeKind::OPTIMIZED_FUNCTION;
 }
 
+bool JSFunction::CanDiscardCompiled() const {
+  // Essentially, what we are asking here is, has this function been compiled
+  // from JS code? Can currently tell only indirectly, by looking at available
+  // code kinds. If any JS code kind exists, we can discard. Note that the case
+  // in which code() already equals CompileLazy is not considered.
+  CodeKinds result = GetAvailableCodeKinds();
+  return (result & kJSFunctionCodeKindsMask) != 0;
+}
+
 bool JSFunction::HasOptimizationMarker() {
   return has_feedback_vector() && feedback_vector().has_optimization_marker();
 }
