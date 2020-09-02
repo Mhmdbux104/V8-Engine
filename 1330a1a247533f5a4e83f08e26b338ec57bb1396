@@ -67,6 +67,24 @@
       "revId": "1330a1a247533f5a4e83f08e26b338ec57bb1396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e402c78_bf5af9ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1403119
+      },
+      "writtenOn": "2020-09-02T19:41:59Z",
+      "side": 1,
+      "message": "I think I should do you said above: probably just let m has type T instead of cast to T. \nSince the line before return checks if m is power of two, if m is long but x is int, the cast will truncate m, which may result bug.",
+      "parentUuid": "97132757_8fed7c79",
+      "revId": "1330a1a247533f5a4e83f08e26b338ec57bb1396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
