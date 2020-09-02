@@ -651,8 +651,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
                                     p->name(), p->slot(), p->vector());
 
     } else {
-      exit_point->ReturnCallRuntime(Runtime::kGetProperty, p->context(),
-                                    p->receiver(), p->name());
+      exit_point->ReturnCallRuntime(Runtime::kGetProperty, p->context(), holder,
+                                    p->name(), p->receiver());
     }
   }
 
