@@ -50,6 +50,23 @@
       "revId": "1330a1a247533f5a4e83f08e26b338ec57bb1396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97132757_8fed7c79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2020-09-02T19:38:06Z",
+      "side": 1,
+      "message": "Sigh, msvc. I think you can move the `-` into the static_cast and then it should be happy too (`static_cast\u003cT\u003e(-m)`)",
+      "revId": "1330a1a247533f5a4e83f08e26b338ec57bb1396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
