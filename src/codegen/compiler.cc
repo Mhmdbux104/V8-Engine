@@ -2004,22 +2004,6 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
 }
 
 // Check whether embedder allows code generation in this context.
-// (via v8::Isolate::SetAllowCodeGenerationFromStringsCallback)
-bool CodeGenerationFromStringsAllowed(Isolate* isolate, Handle<Context> context,
-                                      Handle<String> source) {
-  DCHECK(context->allow_code_gen_from_strings().IsFalse(isolate));
-  DCHECK(isolate->allow_code_gen_callback());
-
-  // Callback set. Let it decide if code generation is allowed.
-  VMState<EXTERNAL> state(isolate);
-  RuntimeCallTimerScope timer(
-      isolate, RuntimeCallCounterId::kCodeGenerationFromStringsCallbacks);
-  AllowCodeGenerationFromStringsCallback callback =
-      isolate->allow_code_gen_callback();
-  return callback(v8::Utils::ToLocal(context), v8::Utils::ToLocal(source));
-}
-
-// Check whether embedder allows code generation in this context.
 // (via v8::Isolate::SetModifyCodeGenerationFromStringsCallback
 //  or v8::Isolate::SetModifyCodeGenerationFromStringsCallback2)
 bool ModifyCodeGenerationFromStrings(Isolate* isolate, Handle<Context> context,
@@ -2074,25 +2058,6 @@ std::pair<MaybeHandle<String>, bool> Compiler::ValidateDynamicCompilationSource(
   if (!context->allow_code_gen_from_strings().IsFalse(isolate) &&
       original_source->IsString()) {
     return {Handle<String>::cast(original_source), false};
-  }
-
-  // Check if the context allows code generation for this string.
-  // allow_code_gen_callback only allows proper strings.
-  // (I.e., let allow_code_gen_callback decide, if it has been set.)
-  if (isolate->allow_code_gen_callback()) {
-    // If we run into this condition, the embedder has marked some objects
-    // with Object::SetCodeKind, but has given us a callback that only accepts
-    // strings. That makes no sense.
-    DCHECK(!i::Object::IsCodeKind(isolate, original_source));
-
-    if (!original_source->IsString()) {
-      return {MaybeHandle<String>(), true};
-    }
-    Handle<String> string_source = Handle<String>::cast(original_source);
-    if (!CodeGenerationFromStringsAllowed(isolate, context, string_source)) {
-      return {MaybeHandle<String>(), false};
-    }
-    return {string_source, false};
   }
 
   // Check if the context wants to block or modify this source object.
