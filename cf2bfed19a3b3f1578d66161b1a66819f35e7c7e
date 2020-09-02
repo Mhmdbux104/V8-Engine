@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ea7ece0_f13a4e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-02T19:00:42Z",
+      "side": 1,
+      "message": "This is great, thanks!",
+      "revId": "cf2bfed19a3b3f1578d66161b1a66819f35e7c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b02ac132_de6ad219",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-02T19:00:42Z",
+      "side": 1,
+      "message": "Nit: could you please update this comment to reflect the new behavior where property names returned from this visitor can overwrite Torque-generated data?",
+      "revId": "cf2bfed19a3b3f1578d66161b1a66819f35e7c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
