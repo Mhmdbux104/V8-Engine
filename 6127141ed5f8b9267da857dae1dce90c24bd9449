@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "99ce0097_ff3a2220",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-02T14:34:06Z",
+      "side": 1,
+      "message": "Just to clarify, this does not enable it yet, right? You still bailout for reftype locals in StartFunctionBody, and there is still the issue with safepoints at breakpoints.",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "6127141ed5f8b9267da857dae1dce90c24bd9449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "033306c3_5e6a032f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -16,6 +39,57 @@
       "revId": "6127141ed5f8b9267da857dae1dce90c24bd9449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e80a84c_e9cdceda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-02T14:34:06Z",
+      "side": 1,
+      "message": "Thanks, just a few comments and questions.",
+      "revId": "6127141ed5f8b9267da857dae1dce90c24bd9449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b024ade2_11d26fa8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-02T14:34:06Z",
+      "side": 1,
+      "message": "nit: Let\u0027s try to keep the wasm memory operations next to each other by moving this one somewhere else.",
+      "revId": "6127141ed5f8b9267da857dae1dce90c24bd9449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "184a31cf_95f4b4e7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3980,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-02T14:34:06Z",
+      "side": 1,
+      "message": "Isn\u0027t the kFixedSlotCountFromFp already included in GetTotalFrameSlotCountForGC()?",
+      "revId": "6127141ed5f8b9267da857dae1dce90c24bd9449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
