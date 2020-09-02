@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "8fff9af0_be3f4bbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-02T15:31:00Z",
+      "side": 1,
+      "message": "I am not sure what do you mean by this. We have been seeing data races (e.g https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8870721664319762592/+/steps/Num_Fuzz_-_combined/0/logs/regress-1132/0, bug: https://bugs.chromium.org/p/v8/issues/detail?id\u003d10853) regarding setting and getting the source position table.",
+      "parentUuid": "ae70d420_ea1c7f59",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac1fa3a_de0cdb41",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
