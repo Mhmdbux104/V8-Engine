@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d9cb039_fe945750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2020-09-02T19:08:58Z",
+      "side": 1,
+      "message": "If we always cast `m` to T, maybe m should just have type T instead of intptr_t? Probably a question for ishell :)",
+      "revId": "1330a1a247533f5a4e83f08e26b338ec57bb1396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
