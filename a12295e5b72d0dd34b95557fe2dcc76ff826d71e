@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "670940dc_c014a22d",
+        "filename": "test/mjsunit/tools/system-analyzer.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-02T12:01:33Z",
+      "side": 1,
+      "message": "You can simplify this:\n\n  assertArrayEquals(timeline.selection, [event1, event2, event3]);\n\nand then you don\u0027t need the additional assertTimeRangeSelection helper anymore.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 65
+      },
+      "revId": "a12295e5b72d0dd34b95557fe2dcc76ff826d71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
