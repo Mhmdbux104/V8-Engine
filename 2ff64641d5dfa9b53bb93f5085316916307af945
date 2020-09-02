@@ -33,6 +33,24 @@
       "revId": "2ff64641d5dfa9b53bb93f5085316916307af945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87db84fb_9bd5a576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-02T10:01:16Z",
+      "side": 1,
+      "message": "Good point. I changed to checking the tear down state directly.",
+      "parentUuid": "9a04eb11_3a2ce90c",
+      "revId": "2ff64641d5dfa9b53bb93f5085316916307af945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
