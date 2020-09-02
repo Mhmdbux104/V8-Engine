@@ -191,6 +191,10 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   bool TryLookupCachedProperty();
   bool LookupCachedProperty();
 
+  static inline Handle<JSReceiver> GetRoot(Isolate* isolate,
+                                           Handle<Object> receiver,
+                                           size_t index = kInvalidIndex);
+
  private:
   static const size_t kInvalidIndex = std::numeric_limits<size_t>::max();
 
@@ -262,9 +266,6 @@ class V8_EXPORT_PRIVATE LookupIterator final {
 
   static Handle<JSReceiver> GetRootForNonJSReceiver(
       Isolate* isolate, Handle<Object> receiver, size_t index = kInvalidIndex);
-  static inline Handle<JSReceiver> GetRoot(Isolate* isolate,
-                                           Handle<Object> receiver,
-                                           size_t index = kInvalidIndex);
 
   State NotFound(JSReceiver const holder) const;
 
