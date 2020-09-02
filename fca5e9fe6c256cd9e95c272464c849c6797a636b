@@ -16,6 +16,46 @@
       "revId": "fca5e9fe6c256cd9e95c272464c849c6797a636b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c90f03d0_2e19b301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-02T12:18:23Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "fca5e9fe6c256cd9e95c272464c849c6797a636b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4707d268_e6d3ef05",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5382,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-02T12:18:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be TwoByte? Either way I would suggest calling the API method directly.",
+      "range": {
+        "startLine": 5382,
+        "startChar": 30,
+        "endLine": 5382,
+        "endChar": 47
+      },
+      "revId": "fca5e9fe6c256cd9e95c272464c849c6797a636b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
