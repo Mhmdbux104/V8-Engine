@@ -33,6 +33,24 @@
       "revId": "1e3c2bfaad413f468e958b9946b44413e6f8fc7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da6bbea_44186134",
+        "filename": "src/objects/lookup.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-02T11:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c011d925_cb8f1fd0",
+      "revId": "1e3c2bfaad413f468e958b9946b44413e6f8fc7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
