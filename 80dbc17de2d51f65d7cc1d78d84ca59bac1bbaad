@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef767838_41337eee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-02T08:31:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a74a46cd_1297a1a7",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "80dbc17de2d51f65d7cc1d78d84ca59bac1bbaad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d27a4f9_c014b98a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -56,6 +80,24 @@
       "revId": "80dbc17de2d51f65d7cc1d78d84ca59bac1bbaad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a3d887_1dc5cf16",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-02T08:31:32Z",
+      "side": 1,
+      "message": "Yeah, they should be since they should have the HeapObject bit set. Removed the asserts.",
+      "parentUuid": "f4ade542_ac0bde81",
+      "revId": "80dbc17de2d51f65d7cc1d78d84ca59bac1bbaad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
