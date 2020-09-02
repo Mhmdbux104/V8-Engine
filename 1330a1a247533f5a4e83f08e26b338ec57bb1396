@@ -33,6 +33,23 @@
       "revId": "1330a1a247533f5a4e83f08e26b338ec57bb1396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84a16f46_a5eb73e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2020-09-02T19:11:46Z",
+      "side": 1,
+      "message": "(...because direct owners are all out-of-timezone)",
+      "revId": "1330a1a247533f5a4e83f08e26b338ec57bb1396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
