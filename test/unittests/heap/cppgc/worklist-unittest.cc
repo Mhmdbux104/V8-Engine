@@ -2,7 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/heap/cppgc/worklist.h"
+#include "src/heap/base/worklist.h"
+
 #include "test/unittests/heap/cppgc/tests.h"
 
 namespace cppgc {
@@ -10,7 +11,7 @@ namespace internal {
 
 class SomeObject {};
 
-using TestWorklist = Worklist<SomeObject*, 64>;
+using TestWorklist = heap::base::Worklist<SomeObject*, 64>;
 
 TEST(CppgcWorkListTest, SegmentCreate) {
   TestWorklist::Segment segment;
