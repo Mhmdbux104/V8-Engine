@@ -58,11 +58,9 @@ void pthread_jit_write_protect_np(int write_protect_enabled);
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunguarded-availability-new"
 void SwitchMemoryPermissionsToWritable() {
-  printf("Setting rw- permissions\n");
   pthread_jit_write_protect_np(0);
 }
 void SwitchMemoryPermissionsToExecutable() {
-  printf("Setting r-x permissions\n");
   pthread_jit_write_protect_np(1);
 }
 #pragma clang diagnostic pop
