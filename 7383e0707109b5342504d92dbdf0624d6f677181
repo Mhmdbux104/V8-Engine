@@ -16,6 +16,23 @@
       "revId": "7383e0707109b5342504d92dbdf0624d6f677181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f0c7d5_27a1586b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-03T12:42:50Z",
+      "side": 1,
+      "message": "PS4 lgtm",
+      "revId": "7383e0707109b5342504d92dbdf0624d6f677181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
