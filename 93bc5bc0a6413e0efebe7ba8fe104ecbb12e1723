@@ -16,6 +16,213 @@
       "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3bd9342_92b27680",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:51:17Z",
+      "side": 1,
+      "message": "no need for a temporary if it\u0027s used only once",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 56
+      },
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e99eaf4a_39907e40",
+        "filename": "tools/system-analyzer/log/sourcePosition.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:51:17Z",
+      "side": 1,
+      "message": "what\u0027s the distinction between script and file?\nI would imagine that you only need script (since it has a url property already)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26a7d8ba_40c2464b",
+        "filename": "tools/system-analyzer/log/sourcePosition.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:51:17Z",
+      "side": 1,
+      "message": "what is entry?\n\nA source position can have multiple entries.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64631f68_8a7bcca8",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:51:17Z",
+      "side": 1,
+      "message": "make a helper for this since you have to check that you don\u0027t create multiple source position objects for the same actual source position.\n\nEvery tuple (script, line, col) can only have a single source position.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 47
+      },
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3108be7f_ca7177b1",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:51:17Z",
+      "side": 1,
+      "message": "please remove debug code.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef051ac7_0742fe78",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:51:17Z",
+      "side": 1,
+      "message": "confusing name \u003d\u003e script-dropdown",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e757593_e41a2d0c",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:51:17Z",
+      "side": 1,
+      "message": "let\u0027s remove the name \"file\" everywhere, we\u0027re only dealing with scripts.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2704e17b_2e1d03c4",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:51:17Z",
+      "side": 1,
+      "message": "Use the option.value attribute to directly store the script",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bbb9473_89430e32",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:51:17Z",
+      "side": 1,
+      "message": "not needed.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 7
+      },
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
