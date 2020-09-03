@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b283d7c9_aadb80ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-03T12:10:55Z",
+      "side": 1,
+      "message": "PTAL, it might also make sense to use DCHECK_LE to ensure that memory sampling makes sense.",
+      "revId": "01b5b185a84877c9b497e48fb00529f930a2858b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
