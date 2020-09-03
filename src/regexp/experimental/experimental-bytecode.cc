@@ -41,6 +41,12 @@ std::ostream& operator<<(std::ostream& os, const RegExpInstruction& inst) {
     case RegExpInstruction::ACCEPT:
       os << "ACCEPT";
       break;
+    case RegExpInstruction::CAPTURE:
+      os << "CAPTURE " << inst.payload.register_index;
+      break;
+    case RegExpInstruction::CLEAR_CAPTURE:
+      os << "CLEAR_CAPTURE " << inst.payload.register_index;
+      break;
   }
   return os;
 }

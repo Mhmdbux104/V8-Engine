@@ -878,43 +878,47 @@ RegExpGlobalCache::RegExpGlobalCache(Handle<JSRegExp> regexp,
       regexp_(regexp),
       subject_(subject),
       isolate_(isolate) {
-  bool interpreted = regexp->ShouldProduceBytecode();
+  DCHECK(IsGlobal(regexp->GetFlags()));
 
   switch (regexp_->TypeTag()) {
     case JSRegExp::NOT_COMPILED:
       UNREACHABLE();
-    case JSRegExp::EXPERIMENTAL:
-      // TODO(mbid,v8:10765): At the moment experimental regexps can't deal with
-      // captures; this should change in the future.
     case JSRegExp::ATOM: {
+      // ATOM regexps do not have a global loop, so we search for one match at
+      // a time.
       static const int kAtomRegistersPerMatch = 2;
       registers_per_match_ = kAtomRegistersPerMatch;
-      // There is no distinction between interpreted and native for atom
-      // regexps.
-      interpreted = false;
+      register_array_size_ = registers_per_match_;
       break;
     }
-    case JSRegExp::IRREGEXP:
+    case JSRegExp::IRREGEXP: {
       registers_per_match_ =
           RegExp::IrregexpPrepare(isolate_, regexp_, subject_);
       if (registers_per_match_ < 0) {
         num_matches_ = -1;  // Signal exception.
         return;
       }
+      if (regexp->ShouldProduceBytecode()) {
+        // Global loop in interpreted regexp is not implemented.  We choose the
+        // size of the offsets vector so that it can only store one match.
+        register_array_size_ = registers_per_match_;
+        max_matches_ = 1;
+      } else {
+        register_array_size_ = Max(registers_per_match_,
+                                   Isolate::kJSRegexpStaticOffsetsVectorSize);
+      }
       break;
+    }
+    case JSRegExp::EXPERIMENTAL: {
+      registers_per_match_ =
+          JSRegExp::RegistersForCaptureCount(regexp->CaptureCount());
+      register_array_size_ =
+          Max(registers_per_match_, Isolate::kJSRegexpStaticOffsetsVectorSize);
+      break;
+    }
   }
 
-  DCHECK(IsGlobal(regexp->GetFlags()));
-  if (!interpreted) {
-    register_array_size_ =
-        Max(registers_per_match_, Isolate::kJSRegexpStaticOffsetsVectorSize);
-    max_matches_ = register_array_size_ / registers_per_match_;
-  } else {
-    // Global loop in interpreted regexp is not implemented.  We choose
-    // the size of the offsets vector so that it can only store one match.
-    register_array_size_ = registers_per_match_;
-    max_matches_ = 1;
-  }
+  max_matches_ = register_array_size_ / registers_per_match_;
 
   if (register_array_size_ > Isolate::kJSRegexpStaticOffsetsVectorSize) {
     register_array_ = NewArray<int32_t>(register_array_size_);

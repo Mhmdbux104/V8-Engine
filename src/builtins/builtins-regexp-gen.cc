@@ -257,11 +257,13 @@ TNode<JSRegExpResult> RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo(
     TNode<FixedArray> data =
         CAST(LoadObjectField(regexp, JSRegExp::kDataOffset));
 
-    // We reach this point only if captures exist, implying that this is an
-    // IRREGEXP JSRegExp.
-    CSA_ASSERT(this,
-               SmiEqual(CAST(LoadFixedArrayElement(data, JSRegExp::kTagIndex)),
-                        SmiConstant(JSRegExp::IRREGEXP)));
+    // We reach this point only if captures exist, implying that this can't
+    // be an ATOM JSRegExp.
+    // TODO(mbid,v8:10765): We probably want to check for IRREGEXP or
+    // EXPERIMENTAL here, but how do compute OR in CSA?
+    CSA_ASSERT(this, SmiNotEqual(
+                         CAST(LoadFixedArrayElement(data, JSRegExp::kTagIndex)),
+                         SmiConstant(JSRegExp::ATOM)));
 
     // The names fixed array associates names at even indices with a capture
     // index at odd indices.

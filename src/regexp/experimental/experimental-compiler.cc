@@ -110,9 +110,7 @@ class CanBeHandledVisitor final : private RegExpVisitor {
   }
 
   void* VisitCapture(RegExpCapture* node, void*) override {
-    // TODO(mbid, v8:10765): This can be implemented with the NFA interpreter,
-    // but not with the lazy DFA.  See also re2.
-    result_ = false;
+    node->body()->Accept(this, nullptr);
     return nullptr;
   }
 
@@ -159,7 +157,9 @@ class CompileVisitor : private RegExpVisitor {
                                              Zone* zone) {
     CompileVisitor compiler(zone);
 
+    compiler.code_.Add(RegExpInstruction::Capture(0), zone);
     tree->Accept(&compiler, nullptr);
+    compiler.code_.Add(RegExpInstruction::Capture(1), zone);
     compiler.code_.Add(RegExpInstruction::Accept(), zone);
 
     return std::move(compiler.code_);
@@ -168,7 +168,8 @@ class CompileVisitor : private RegExpVisitor {
  private:
   // TODO(mbid,v8:10765): Use some upper bound for code_ capacity computed from
   // the `tree` size we're going to compile?
-  explicit CompileVisitor(Zone* zone) : zone_(zone), code_(0, zone) {}
+  explicit CompileVisitor(Zone* zone)
+      : zone_(zone), code_(0, zone), capture_indices_(0, zone) {}
 
   // Generate a disjunction of code fragments compiled by a function `alt_gen`.
   // `alt_gen` is called repeatedly with argument `int i = 0, 1, ..., alt_num -
@@ -303,27 +304,56 @@ class CompileVisitor : private RegExpVisitor {
 
     // The repetition of /x/ is compiled into
     //
-    //   a: FORK d
-    //   b: <x>
-    //   c: JMP a
-    //   d: ...
+    //     FORK end
+    //   body:
+    //     <x>
+    //     FORK end
+    //     <clear capture indices written to in x>
+    //     JMP body
+    //   end:
     //
     // Note that a FORKed thread has lower priority than the main thread, so
     // this will indeed match greedily.
 
     int initial_fork_index = code_.length();
-    // The FORK's address is patched once we're done.
     code_.Add(RegExpInstruction::Fork(-1), zone_);
+
+    int body_index = code_.length();
+
+    int before_capture_num = capture_indices_.length();
     node->body()->Accept(this, nullptr);
-    code_.Add(RegExpInstruction::Jmp(initial_fork_index), zone_);
+    int after_capture_num = capture_indices_.length();
+    Vector<int32_t> body_capture_indices(
+        capture_indices_.begin() + before_capture_num,
+        after_capture_num - before_capture_num);
+
+    int second_fork_index = code_.length();
+    code_.Add(RegExpInstruction::Fork(-1), zone_);
+    for (int index : body_capture_indices) {
+      // A capture pair [begin, end) is undefined if begin == -1, so it
+      // suffices to reset just the register containing begin.
+      int pair_start_register = RegExpCapture::StartRegister(index);
+      code_.Add(RegExpInstruction::ClearCapture(pair_start_register), zone_);
+    }
+    code_.Add(RegExpInstruction::Jmp(body_index), zone_);
+
     int end_index = code_.length();
+    DCHECK_EQ(code_[initial_fork_index].opcode, RegExpInstruction::FORK);
     code_[initial_fork_index].payload.pc = end_index;
+    DCHECK_EQ(code_[second_fork_index].opcode, RegExpInstruction::FORK);
+    code_[second_fork_index].payload.pc = end_index;
     return nullptr;
   }
 
   void* VisitCapture(RegExpCapture* node, void*) override {
-    // TODO(mbid,v8:10765): Support this case.
-    UNREACHABLE();
+    int index = node->index();
+    capture_indices_.Add(index, zone_);
+    int start_register = RegExpCapture::StartRegister(index);
+    int end_register = RegExpCapture::EndRegister(index);
+    code_.Add(RegExpInstruction::Capture(start_register), zone_);
+    node->body()->Accept(this, nullptr);
+    code_.Add(RegExpInstruction::Capture(end_register), zone_);
+    return nullptr;
   }
 
   void* VisitGroup(RegExpGroup* node, void*) override {
@@ -352,6 +382,7 @@ class CompileVisitor : private RegExpVisitor {
  private:
   Zone* zone_;
   ZoneList<RegExpInstruction> code_;
+  ZoneList<int32_t> capture_indices_;
 };
 
 }  // namespace

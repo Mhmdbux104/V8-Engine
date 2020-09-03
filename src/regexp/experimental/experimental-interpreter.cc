@@ -10,8 +10,6 @@
 namespace v8 {
 namespace internal {
 
-using MatchRange = ExperimentalRegExpInterpreter::MatchRange;
-
 namespace {
 
 template <class Character>
@@ -72,28 +70,45 @@ class NfaInterpreter {
         pc_last_input_index_(bytecode.size()),
         active_threads_(),
         blocked_threads_(),
-        best_match_(base::nullopt) {
+        best_match_registers_begin_(base::nullopt) {
     DCHECK(!bytecode_.empty());
     DCHECK_GE(input_index_, 0);
     DCHECK_LE(input_index_, input_.length());
 
     std::fill(pc_last_input_index_.begin(), pc_last_input_index_.end(), -1);
+
+    // TODO(mbid,v8:10765): This should already be calculated during
+    // compilation and saved with the bytecode.
+    int register_index_max = -1;
+    for (RegExpInstruction inst : bytecode) {
+      if (inst.opcode == RegExpInstruction::CAPTURE) {
+        register_index_max =
+            std::max(register_index_max, inst.payload.register_index);
+      }
+    }
+    register_count_per_match_ = register_index_max + 1;
   }
 
-  // Finds up to `max_match_num` matches and writes their boundaries to
-  // `matches_out`.  The search begins at the current input index.  Returns the
-  // number of matches found.
-  int FindMatches(MatchRange* matches_out, int max_match_num) {
-    int match_num;
-    for (match_num = 0; match_num != max_match_num; ++match_num) {
-      base::Optional<MatchRange> match = FindNextMatch();
+  // Finds matches and writes their concatenated capture registers to
+  // `output_registers`.  `output_registers[i]` has to be valid for all i <
+  // output_register_count.  The search continues until all remaining matches
+  // have been found or there is no space left in `output_registers`.  Returns
+  // the number of matches found.
+  int FindMatches(int32_t* output_registers, int output_register_count) {
+    int max_match_num = output_register_count / register_count_per_match_;
+
+    int match_num = 0;
+    for (; match_num != max_match_num; ++match_num) {
+      base::Optional<Vector<const int32_t>> match = FindNextMatch();
       if (!match.has_value()) {
         break;
       }
 
-      matches_out[match_num] = *match;
-      SetInputIndex(match->end);
+      DCHECK_EQ(match->length(), register_count_per_match_);
+      output_registers =
+          std::copy(match->begin(), match->end(), output_registers);
     }
+
     return match_num;
   }
 
@@ -104,8 +119,10 @@ class NfaInterpreter {
     // This thread's program counter, i.e. the index within `bytecode_` of the
     // next instruction to be executed.
     int32_t pc;
-    // The index in the input string where this thread started executing.
-    int32_t match_begin;
+    // The register arrays of all threads are saved concatenated in one big
+    // array `register_arrays_`.  `register_array_begin` is the index of this
+    // thread's 0th register in `register_arrays_`.
+    int32_t register_array_begin;
   };
 
   // Change the current input index for future calls to `FindNextMatch`.
@@ -116,8 +133,11 @@ class NfaInterpreter {
     input_index_ = new_input_index;
   }
 
-  // Find the next match, begin search at input_index_;
-  base::Optional<MatchRange> FindNextMatch() {
+  // Find the next match and return the corresponding capture registers.  The
+  // search starts at the current input_index_.  The returned Vector is only
+  // guaranteed to be valid until the next call to a non-const method (it's
+  // backed by `register_arrays_`).
+  base::Optional<Vector<int32_t>> FindNextMatch() {
     DCHECK(active_threads_.empty());
     // TODO(mbid,v8:10765): Can we get around resetting `pc_last_input_index_`
     // here? As long as
@@ -135,10 +155,13 @@ class NfaInterpreter {
 
     DCHECK(blocked_threads_.empty());
     DCHECK(active_threads_.empty());
-    DCHECK_EQ(best_match_, base::nullopt);
+    DCHECK_EQ(best_match_registers_begin_, base::nullopt);
+
+    register_arrays_.clear();
+    free_register_arrays_head_ = kFreeRegisterArraysNull;
 
     // All threads start at bytecode 0.
-    active_threads_.emplace_back(InterpreterThread{0, input_index_});
+    active_threads_.emplace_back(InterpreterThread{0, NewRegisterArray(-1)});
     // Run the initial thread, potentially forking new threads, until every
     // thread is blocked without further input.
     RunActiveThreads();
@@ -151,15 +174,17 @@ class NfaInterpreter {
     //   threads are blocked here, so the latter simply means that
     //   `blocked_threads_` is empty.
     while (input_index_ != input_.length() &&
-           !(best_match_.has_value() && blocked_threads_.empty())) {
+           !(best_match_registers_begin_.has_value() &&
+             blocked_threads_.empty())) {
       DCHECK(active_threads_.empty());
       uc16 input_char = input_[input_index_];
       ++input_index_;
 
       // If we haven't found a match yet, we add a thread with least priority
       // that attempts a match starting after `input_char`.
-      if (!best_match_.has_value()) {
-        active_threads_.emplace_back(InterpreterThread{0, input_index_});
+      if (!best_match_registers_begin_.has_value()) {
+        active_threads_.emplace_back(
+            InterpreterThread{0, NewRegisterArray(-1)});
       }
 
       // We unblock all blocked_threads_ by feeding them the input char.
@@ -170,12 +195,16 @@ class NfaInterpreter {
     }
 
     // Clean up the data structures we used.
-    base::Optional<MatchRange> result = best_match_;
-    best_match_ = base::nullopt;
     blocked_threads_.clear();
     active_threads_.clear();
-
-    return result;
+    if (best_match_registers_begin_.has_value()) {
+      Vector<int32_t> registers =
+          GetRegisterArray(*best_match_registers_begin_);
+      best_match_registers_begin_ = base::nullopt;
+      return registers;
+    } else {
+      return base::nullopt;
+    }
   }
 
   // Run an active thread `t` until it executes a CONSUME_RANGE or ACCEPT
@@ -196,9 +225,10 @@ class NfaInterpreter {
           return;
         }
         case RegExpInstruction::FORK: {
-          InterpreterThread fork = t;
-          fork.pc = inst.payload.pc;
+          Vector<int32_t> registers = GetRegisterArray(t);
+          InterpreterThread fork{inst.payload.pc, NewRegisterArray(registers)};
           active_threads_.emplace_back(fork);
+
           ++t.pc;
           break;
         }
@@ -206,9 +236,25 @@ class NfaInterpreter {
           t.pc = inst.payload.pc;
           break;
         case RegExpInstruction::ACCEPT:
-          best_match_ = MatchRange{t.match_begin, input_index_};
+          if (best_match_registers_begin_.has_value()) {
+            FreeRegisterArray(*best_match_registers_begin_);
+          }
+          best_match_registers_begin_ = t.register_array_begin;
+
+          for (InterpreterThread s : active_threads_) {
+            FreeRegisterArray(s.register_array_begin);
+          }
           active_threads_.clear();
           return;
+        case RegExpInstruction::CAPTURE:
+          GetRegisterArray(t)[inst.payload.register_index] = input_index_;
+          ++t.pc;
+          break;
+        case RegExpInstruction::CLEAR_CAPTURE:
+          Vector<int32_t> register_array = GetRegisterArray(t);
+          register_array[inst.payload.register_index] = -1;
+          ++t.pc;
+          break;
       }
     }
   }
@@ -244,9 +290,58 @@ class NfaInterpreter {
       if (input_char >= range.min && input_char <= range.max) {
         ++t.pc;
         active_threads_.emplace_back(t);
+      } else {
+        FreeRegisterArray(t.register_array_begin);
       }
     }
     blocked_threads_.clear();
+  }
+
+  // Managment of thread registers.
+  Vector<int32_t> GetRegisterArray(int register_array_begin) {
+    int32_t* begin = register_arrays_.begin() + register_array_begin;
+    return Vector<int32_t>(begin, register_count_per_match_);
+  }
+
+  Vector<int32_t> GetRegisterArray(InterpreterThread t) {
+    return GetRegisterArray(t.register_array_begin);
+  }
+
+  int32_t NewRegisterArrayUninitialized() {
+    if (free_register_arrays_head_ != kFreeRegisterArraysNull) {
+      int result = free_register_arrays_head_;
+      free_register_arrays_head_ = register_arrays_[free_register_arrays_head_];
+      return result;
+    }
+
+    size_t result = register_arrays_.size();
+    register_arrays_.resize_no_init(
+        static_cast<size_t>(result + register_count_per_match_));
+
+    // TODO(mbid,v8:10765): Should this be a CHECK_LE? Can this happen somehow,
+    // given our bounds on string/bytecode length?
+    DCHECK_LE(register_arrays_.size() - 1, std::numeric_limits<int32_t>::max());
+    return static_cast<int32_t>(result);
+  }
+
+  int32_t NewRegisterArray(int32_t fill_value) {
+    int32_t result = NewRegisterArrayUninitialized();
+    Vector<int32_t> array = GetRegisterArray(result);
+    std::fill(array.begin(), array.end(), fill_value);
+    return result;
+  }
+
+  int32_t NewRegisterArray(Vector<const int32_t> initial_values) {
+    DCHECK_EQ(initial_values.length(), register_count_per_match_);
+    int32_t index = NewRegisterArrayUninitialized();
+    Vector<int32_t> array = GetRegisterArray(index);
+    std::copy(initial_values.begin(), initial_values.end(), array.begin());
+    return index;
+  }
+
+  void FreeRegisterArray(int register_array_begin) {
+    register_arrays_[register_array_begin] = free_register_arrays_head_;
+    free_register_arrays_head_ = register_array_begin;
   }
 
   // It is redundant to have two threads t, t0 execute at the same PC value,
@@ -296,26 +391,41 @@ class NfaInterpreter {
   // `active_threads_`).
   base::SmallVector<InterpreterThread, 64> blocked_threads_;
 
+  // Number of registers used per thread.
+  int register_count_per_match_;
+
+  // The 2D-array containing the registers of all threads, implemented as usual
+  // as 1D-array.  The ith register of a thread with register_array_index == n
+  // is at register_arrays_[n * register_num + i].
+  base::SmallVector<int, 128> register_arrays_;
+
+  // We maintain a linked list through freed register arrays for reuse if
+  // possible.  The first free register array starts at index
+  // free_register_arrays_head_ within register_arrays_, the second one at
+  // index register_arrays_[free_register_arrays_head_] and so on.
+  static constexpr int kFreeRegisterArraysNull = -2;
+  int free_register_arrays_head_ = kFreeRegisterArraysNull;
+
   // The best match found so far during the current search.  If several threads
   // ACCEPTed, then this will be the match of the accepting thread with highest
   // priority.
-  base::Optional<MatchRange> best_match_;
+  base::Optional<int> best_match_registers_begin_;
 };
 
 }  // namespace
 
 int ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
     Vector<const RegExpInstruction> bytecode, Vector<const uint8_t> input,
-    int start_index, MatchRange* matches_out, int max_match_num) {
+    int start_index, int32_t* output_registers, int output_register_count) {
   NfaInterpreter<uint8_t> interpreter(bytecode, input, start_index);
-  return interpreter.FindMatches(matches_out, max_match_num);
+  return interpreter.FindMatches(output_registers, output_register_count);
 }
 
 int ExperimentalRegExpInterpreter::FindMatchesNfaTwoByte(
     Vector<const RegExpInstruction> bytecode, Vector<const uc16> input,
-    int start_index, MatchRange* matches_out, int max_match_num) {
+    int start_index, int32_t* output_registers, int output_register_count) {
   NfaInterpreter<uc16> interpreter(bytecode, input, start_index);
-  return interpreter.FindMatches(matches_out, max_match_num);
+  return interpreter.FindMatches(output_registers, output_register_count);
 }
 
 }  // namespace internal
