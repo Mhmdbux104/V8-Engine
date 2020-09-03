@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5d56607_8e99bef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-03T06:37:59Z",
+      "side": 1,
+      "message": "Interesting.. The reverted CL was part of a CL chain, where a predecessor contained changes required by this CL. Rebasing it prior to landing did not re-trigger CQ, which is why compile errors only happened on the waterfall.\n\nUpdated now with the required constexpr\u0027s in linkage.h",
+      "revId": "402c4be51efda8e6813358aa12315f0ea988a3fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
