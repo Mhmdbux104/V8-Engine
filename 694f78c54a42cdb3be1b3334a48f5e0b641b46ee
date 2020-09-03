@@ -16,6 +16,92 @@
       "revId": "694f78c54a42cdb3be1b3334a48f5e0b641b46ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc961872_fe93af68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-03T14:30:08Z",
+      "side": 1,
+      "message": "Looking good but I only had time for skimming. Will do a final pass hopefully later today.",
+      "revId": "694f78c54a42cdb3be1b3334a48f5e0b641b46ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c3b1209_c6345c1b",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-03T14:30:08Z",
+      "side": 1,
+      "message": "Would it make sense to move that one into FlushNotFullyConstructedObjects?",
+      "range": {
+        "startLine": 216,
+        "startChar": 60,
+        "endLine": 216,
+        "endChar": 67
+      },
+      "revId": "694f78c54a42cdb3be1b3334a48f5e0b641b46ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eddac23_1a604cfe",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-03T14:30:08Z",
+      "side": 1,
+      "message": "Here and elsewhere: Why do we need to manually Publish() now? (Full segments should be published nevertheless.)",
+      "range": {
+        "startLine": 314,
+        "startChar": 2,
+        "endLine": 314,
+        "endChar": 24
+      },
+      "revId": "694f78c54a42cdb3be1b3334a48f5e0b641b46ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93885237_7d930620",
+        "filename": "src/heap/cppgc/worklist.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-03T14:30:08Z",
+      "side": 1,
+      "message": "Since this is the version that should also be used by V8, should we move it to src/heap/base?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "694f78c54a42cdb3be1b3334a48f5e0b641b46ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
