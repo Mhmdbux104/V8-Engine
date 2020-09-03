@@ -16,6 +16,23 @@
       "revId": "eb31696cc0a5d5dd1d8d0b8bd7163ff0ea0d00af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ea11b19_0cde1823",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-03T08:59:53Z",
+      "side": 1,
+      "message": "I think this needs to be updated here, since you moved NEW_SPACE down.",
+      "revId": "eb31696cc0a5d5dd1d8d0b8bd7163ff0ea0d00af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
