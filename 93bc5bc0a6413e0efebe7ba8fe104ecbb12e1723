@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4643ab08_ae48ddde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-03T08:20:00Z",
+      "side": 1,
+      "message": "Still on progress but it would be amazing if you can give comment on the changes.\n- deciding on the minimal interface for source position event.\n- differentiating the highlighting and initialising processes while avoiding code duplication.",
+      "revId": "93bc5bc0a6413e0efebe7ba8fe104ecbb12e1723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
