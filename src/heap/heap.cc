@@ -5887,7 +5887,6 @@ void Heap::ClearRecordedSlotRange(Address start, Address end) {
 PagedSpace* PagedSpaceIterator::Next() {
   switch (counter_++) {
     case RO_SPACE:
-    case NEW_SPACE:
       UNREACHABLE();
     case OLD_SPACE:
       return heap_->old_space();
