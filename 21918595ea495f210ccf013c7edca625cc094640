@@ -80,6 +80,30 @@
       "revId": "21918595ea495f210ccf013c7edca625cc094640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3737505e_0cf7cd6c",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-03T08:39:03Z",
+      "side": 1,
+      "message": "Ah. Makes sense.",
+      "parentUuid": "97e208ac_099cb67d",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 326,
+        "endChar": 21
+      },
+      "revId": "21918595ea495f210ccf013c7edca625cc094640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
