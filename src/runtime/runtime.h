@@ -605,6 +605,7 @@ namespace internal {
   F(LoadGlobalIC_Slow, 3, 1)                 \
   F(LoadIC_Miss, 4, 1)                       \
   F(LoadNoFeedbackIC_Miss, 4, 1)             \
+  F(LoadWithReceiverIC_Miss, 5, 1)           \
   F(LoadPropertyWithInterceptor, 5, 1)       \
   F(StoreCallbackProperty, 5, 1)             \
   F(StoreGlobalIC_Miss, 4, 1)                \
@@ -755,9 +756,15 @@ class Runtime : public AllStatic {
                     Handle<Object> value, StoreOrigin store_origin,
                     Maybe<ShouldThrow> should_throw = Nothing<ShouldThrow>());
 
+<<<<<<< HEAD
   // When "receiver" is not passed, it defaults to "holder".
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
   GetObjectProperty(Isolate* isolate, Handle<Object> holder, Handle<Object> key,
+=======
+  // When receiver is not passed, it defaults to holder.
+  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
+  GetObjectProperty(Isolate* isolate, Handle<Object> object, Handle<Object> key,
+>>>>>>> f9aa4df9cc ([super property speed] Add an IC for super property loads)
                     Handle<Object> receiver = Handle<Object>(),
                     bool* is_found = nullptr);
 

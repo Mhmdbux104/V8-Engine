@@ -82,7 +82,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
                         const Key& key, Configuration configuration = DEFAULT);
   inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                        const Key& key, Handle<JSReceiver> holder,
+                        const Key& key, Handle<Object> holder,
                         Configuration configuration = DEFAULT);
 
   // Usable for cases where "holder" is not necessarily a JSReceiver (a separate
