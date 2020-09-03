@@ -8,8 +8,12 @@ defineCustomElement(
   (templateText) =>
     class SourcePanel extends V8CustomElement {
       #selectedSourcePositions;
+      #allSourcePositions;
+      #fileToScript;
       constructor() {
         super(templateText);
+        this.fileScript.addEventListener(
+          'change', e => this.updateScript(e));
       }
       get script() {
         return this.$('#script');
@@ -27,6 +31,40 @@ defineCustomElement(
       get selectedSourcePositions() {
         return this.#selectedSourcePositions;
       }
+      set data(value) {
+        this.#allSourcePositions = value;
+        console.log("data: ", this.#allSourcePositions);
+        this.groupByFile();
+        this.initFileScriptSelect();
+      }
+      get fileScript() {
+        return this.$("#file-script");
+      }
+      initFileScriptSelect() {
+        let select = this.fileScript;
+        select.options.length = 0;
+        this.#fileToScript.forEach((script, file) => {
+          let option = document.createElement("option");
+          option.text = file;
+          select.add(option);
+        });
+      }
+
+      groupByFile() {
+        this.#fileToScript = new Map();
+        for (const entry of this.#allSourcePositions) {
+          if (!this.#fileToScript.has(entry.file)) {
+            this.#fileToScript.set(entry.file, entry.script);
+          }
+        }
+      }
+
+      updateScript(e) {
+        let select = this.fileScript;
+        let key = select.options[select.selectedIndex].text;
+        this.script = this.#fileToScript.get(key);
+      }
+
       highlightSourcePosition(line, col, script) {
         //TODO(zcankara) change setting source to support multiple files
         this.script = script;
