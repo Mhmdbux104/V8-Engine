@@ -6758,17 +6758,17 @@ Local<v8::Symbol> v8::SymbolObject::ValueOf() const {
       i::Symbol::cast(js_primitive_wrapper->value()), isolate));
 }
 
-MaybeLocal<v8::Value> v8::Date::New(Local<Context> context, double time) {
+MaybeLocal<v8::Date> v8::Date::New(Local<Context> context, double time) {
   if (std::isnan(time)) {
     // Introduce only canonical NaN value into the VM, to avoid signaling NaNs.
     time = std::numeric_limits<double>::quiet_NaN();
   }
-  PREPARE_FOR_EXECUTION(context, Date, New, Value);
-  Local<Value> result;
-  has_pending_exception = !ToLocal<Value>(
+  PREPARE_FOR_EXECUTION(context, Date, New, Date);
+  Local<Date> result;
+  has_pending_exception = !ToLocal<Date>(
       i::JSDate::New(isolate->date_function(), isolate->date_function(), time),
       &result);
-  RETURN_ON_FAILED_EXECUTION(Value);
+  RETURN_ON_FAILED_EXECUTION(Date);
   RETURN_ESCAPED(result);
 }
 

@@ -5855,8 +5855,8 @@ class V8_EXPORT SharedArrayBuffer : public Object {
  */
 class V8_EXPORT Date : public Object {
  public:
-  static V8_WARN_UNUSED_RESULT MaybeLocal<Value> New(Local<Context> context,
-                                                     double time);
+  static V8_WARN_UNUSED_RESULT MaybeLocal<Date> New(Local<Context> context,
+                                                    double time);
 
   /**
    * A specialization of Value::NumberValue that is more efficient

@@ -1938,14 +1938,12 @@ THREADED_TEST(Date) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
   double PI = 3.1415926;
-  Local<Value> date = v8::Date::New(env.local(), PI).ToLocalChecked();
+  Local<v8::Date> date = v8::Date::New(env.local(), PI).ToLocalChecked();
   CHECK_EQ(3.0, date->NumberValue(env.local()).FromJust());
-  CHECK(date.As<v8::Date>()
-            ->Set(env.local(), v8_str("property"),
+  CHECK(date->Set(env.local(), v8_str("property"),
                   v8::Integer::New(env->GetIsolate(), 42))
             .FromJust());
-  CHECK_EQ(42, date.As<v8::Date>()
-                   ->Get(env.local(), v8_str("property"))
+  CHECK_EQ(42, date->Get(env.local(), v8_str("property"))
                    .ToLocalChecked()
                    ->Int32Value(env.local())
                    .FromJust());
@@ -14122,10 +14120,9 @@ THREADED_TEST(CallbackFunctionName) {
 THREADED_TEST(DateAccess) {
   LocalContext context;
   v8::HandleScope scope(context->GetIsolate());
-  v8::Local<v8::Value> date =
+  v8::Local<v8::Date> date =
       v8::Date::New(context.local(), 1224744689038.0).ToLocalChecked();
-  CHECK(date->IsDate());
-  CHECK_EQ(1224744689038.0, date.As<v8::Date>()->ValueOf());
+  CHECK_EQ(1224744689038.0, date->ValueOf());
 }
 
 void CheckIsSymbolAt(v8::Isolate* isolate, v8::Local<v8::Array> properties,
@@ -17089,7 +17086,7 @@ THREADED_TEST(QuietSignalingNaNs) {
 
     // Check that Date::New preserves non-NaNs in the date range and
     // quiets SNaNs.
-    v8::Local<v8::Value> date =
+    v8::Local<v8::Date> date =
         v8::Date::New(context.local(), test_value).ToLocalChecked();
     double expected_stored_date = DoubleToDateTime(test_value);
     double stored_date = date->NumberValue(context.local()).FromJust();
