@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "271a7844_5a971eae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-03T07:46:42Z",
+      "side": 1,
+      "message": "Thank you for the comments!",
+      "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "183e5566_e646cf05",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -36,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "39ef373b_e3754645",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-03T07:46:42Z",
+      "side": 1,
+      "message": "This GCScanSlotCount is still on the stack and is set to 0 because of the wasm call (it stays there until we leave the frame). But I agree, this 0 (indicating the number of slots to be scanned) should be definitely loaded again to that specific stack slot for this builtin call too to make it clear.\n\nAbout the context:\nYes, I thought about it. But I tried putting random value into rsi (it was expected before the other builtin call to contain the context) and the test, where we call the builtin to convert to a HeapNumber, passed. Therefore, I thought it is not needed.",
+      "parentUuid": "183e5566_e646cf05",
+      "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22465f37_5dcb30f1",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 2
@@ -47,6 +82,24 @@
       "writtenOn": "2020-09-03T05:36:39Z",
       "side": 1,
       "message": "Instead of gc();, You can add a %SimulateNewspaceFull(); call here. As the name suggests, it simulates that the newspace of the GC is full, so that the next allocation will trigger a GC. I think this should cause a problem at the moment, because it seems like you don\u0027t prepare for a GC when you allocate the return value. To use %SimulateNewspaceFull();, you have to add \"--allow-natives-syntax\" to the flags at the top.",
+      "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4361d121_fd51268d",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-03T07:46:42Z",
+      "side": 1,
+      "message": "The GC is triggered currently with the scan slot count \u003d 0 which is the correct number of slots that we need to scan, so that\u0027s why I don\u0027t have any problems. (I will load this GCScanSlotCount value again before calling the builtin as I mentioned in the comment above.)\nEven though, Should I use this %SimulateNewspaceFull()?",
+      "parentUuid": "22465f37_5dcb30f1",
       "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
