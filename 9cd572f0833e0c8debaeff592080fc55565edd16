@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "794c243c_deeb5c5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-03T10:08:59Z",
+      "side": 1,
+      "message": "Hmmm... I changed only test code but somehow I get all those errors. They seem to be related to debugging? Could it be some infra hiccup?",
+      "revId": "9cd572f0833e0c8debaeff592080fc55565edd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
