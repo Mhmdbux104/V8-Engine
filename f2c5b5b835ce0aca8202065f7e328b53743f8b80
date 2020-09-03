@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb22eac8_b04cd7df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-03T17:17:19Z",
+      "side": 1,
+      "message": "Nico PTAL at the diff between PS3 and PS7 since I made some synchronization changes after your LGTM",
+      "revId": "f2c5b5b835ce0aca8202065f7e328b53743f8b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
