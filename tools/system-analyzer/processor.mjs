@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import { MapLogEvent, Edge } from "./log/map.mjs";
+import { SourcePosition } from "./log/sourcePosition.mjs";
 import { IcLogEvent } from "./log/ic.mjs";
 import { Timeline } from './timeline.mjs';
 
@@ -14,6 +15,7 @@ class Processor extends LogReader {
   #profile = new Profile();
   #mapTimeline = new Timeline();
   #icTimeline = new Timeline();
+  #sourcePositions = [];
   #formatPCRegexp = /(.*):[0-9]+:[0-9]+$/;
   MAJOR_VERSION = 7;
   MINOR_VERSION = 6;
@@ -52,7 +54,7 @@ class Processor extends LogReader {
       'map': {
         parsers: [
           parseString, parseInt, parseString, parseString, parseInt, parseInt,
-          parseString, parseString, parseString
+          parseInt, parseString, parseString
         ],
         processor: this.processMap
       },
@@ -231,7 +233,14 @@ class Processor extends LogReader {
       type, fnName, time, line, column, key, old_state, new_state, map,
       slow_reason, script);
     //TODO(zcankara) Process sourcePosition
+    let sourcePosition =
+      new SourcePosition(fileName, line, column, script, entry);
+    this.#sourcePositions.push(sourcePosition);
     this.#icTimeline.push(entry);
+  }
+
+  get sourcePositions() {
+    return this.#sourcePositions;
   }
 
   functionName(pc) {
@@ -271,6 +280,11 @@ class Processor extends LogReader {
     to_.filePosition = this.formatPC(pc, line, column);
     let fileName = this.processFileName(to_.filePosition);
     to_.script = this.getScript(fileName);
+    if (fileName) {
+      let sourcePosition =
+        new SourcePosition(fileName, line, column, to_.script, to_);
+      this.#sourcePositions.push(sourcePosition);
+    }
     edge.finishSetup();
   }
 

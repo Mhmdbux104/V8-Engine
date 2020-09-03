@@ -13,4 +13,14 @@ class SourcePositionLogEvent extends Event {
   }
 }
 
-export { SourcePositionLogEvent };
+class SourcePosition {
+  constructor(file, line, col, script, entry) {
+    this.file = file;
+    this.line = line;
+    this.col = col;
+    this.script = script;
+    this.entry = entry;
+  }
+}
+
+export { SourcePositionLogEvent, SourcePosition };

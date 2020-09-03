@@ -137,6 +137,7 @@ class App {
       const processor = this.handleLoadTextProcessor(fileData.chunk);
       const mapTimeline = processor.mapTimeline;
       const icTimeline = processor.icTimeline;
+      const sourcePositions = processor.sourcePositions;
       //TODO(zcankara) Make sure only one instance of src event map ic id match
       // Load map log events timeline.
       this.#state.mapTimeline = mapTimeline;
@@ -150,6 +151,7 @@ class App {
       this.#view.icPanel.timeline = icTimeline;
       this.#view.icTrack.data = icTimeline;
       // TODO(zcankara) Load source position log events timeline.
+      this.#view.sourcePanel.data = sourcePositions;
     } catch (error) {
       console.log(error);
     }
