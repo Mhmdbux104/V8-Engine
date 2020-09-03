@@ -89,6 +89,41 @@
     },
     {
       "key": {
+        "uuid": "52b26339_ca354e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-03T11:21:47Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1d9403c_fee61f11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-03T11:21:47Z",
+      "side": 1,
+      "message": "Ah yes, agreed. Didn\u0027t realize the table is replaced entirely by the mutator.",
+      "parentUuid": "4fdd8390_1f6f089b",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac1fa3a_de0cdb41",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 3
