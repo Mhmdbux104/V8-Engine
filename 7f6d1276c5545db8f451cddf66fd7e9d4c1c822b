@@ -16,6 +16,23 @@
       "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "183e5566_e646cf05",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-03T04:58:09Z",
+      "side": 1,
+      "message": "I think you have to push a GCScanSlotCount on the stack here, as you call a builtin that allocates and therefore cause a GC.\n\nAlso, don\u0027t you have to set the context here for the builtin, similar as for the other builtin call?",
+      "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
