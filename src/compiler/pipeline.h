@@ -42,6 +42,26 @@ class NodeOriginTable;
 class Schedule;
 class SourcePositionTable;
 
+class JSWasmCallData {
+ public:
+  void set_need_conversion(size_t index, bool value) {
+    if (index >= need_conversion_.size()) need_conversion_.resize(index + 1);
+    need_conversion_[index] = value;
+  }
+  bool need_conversion(size_t index) const { return need_conversion_[index]; }
+
+ private:
+  std::vector<bool> need_conversion_;
+};
+class WasmPipelineData {
+ public:
+  JSWasmCallData& GetJSWasmCallData(uint32_t node_id) {
+    return nodes_map_[node_id];
+  }
+
+ private:
+  std::unordered_map<uint32_t, JSWasmCallData> nodes_map_;
+};
 class Pipeline : public AllStatic {
  public:
   // Returns a new compilation job for the given JavaScript function.

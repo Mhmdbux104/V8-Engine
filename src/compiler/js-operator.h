@@ -300,6 +300,31 @@ std::ostream& operator<<(std::ostream&, CallParameters const&);
 
 const CallParameters& CallParametersOf(const Operator* op);
 
+class WasmCallParameters final {
+ public:
+  explicit WasmCallParameters(const wasm::FunctionSig* sig) : sig_(sig) {}
+
+  bool operator==(WasmCallParameters const& that) const {
+    return this->sig_ == that.sig_;
+  }
+  bool operator!=(WasmCallParameters const& that) const {
+    return !(*this == that);
+  }
+
+  size_t arity() const { return 3 + sig_->parameter_count(); }
+  const wasm::FunctionSig* wasm_signature() const { return sig_; }
+
+ private:
+  friend size_t hash_value(WasmCallParameters const& p) {
+    return base::hash_combine(p.sig_);
+  }
+
+  const wasm::FunctionSig* sig_;
+};
+
+size_t hash_value(WasmCallParameters const&);
+std::ostream& operator<<(std::ostream&, WasmCallParameters const&);
+const WasmCallParameters& WasmCallParametersOf(const Operator* op);
 
 // Defines the arity and the ID for a runtime function call. This is used as a
 // parameter by JSCallRuntime operators.
@@ -1227,6 +1252,7 @@ class JSCallOrConstructNode : public JSNodeWrapperBase {
   explicit constexpr JSCallOrConstructNode(Node* node)
       : JSNodeWrapperBase(node) {
     CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSCall ||
+                     node->opcode() == IrOpcode::kJSWasmCall ||
                      node->opcode() == IrOpcode::kJSCallWithArrayLike ||
                      node->opcode() == IrOpcode::kJSCallWithSpread ||
                      node->opcode() == IrOpcode::kJSConstruct ||
@@ -1336,6 +1362,7 @@ class JSCallNodeBase final : public JSCallOrConstructNode {
 };
 
 using JSCallNode = JSCallNodeBase<IrOpcode::kJSCall>;
+using JSCallWasmNode = JSCallNodeBase<IrOpcode::kJSWasmCall>;
 using JSCallWithSpreadNode = JSCallNodeBase<IrOpcode::kJSCallWithSpread>;
 using JSCallWithArrayLikeNode = JSCallNodeBase<IrOpcode::kJSCallWithArrayLike>;
 

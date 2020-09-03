@@ -23,6 +23,7 @@ class RepresentationChanger;
 class RepresentationSelector;
 class SourcePositionTable;
 class TypeCache;
+class WasmPipelineData;
 
 class V8_EXPORT_PRIVATE SimplifiedLowering final {
  public:
@@ -30,7 +31,8 @@ class V8_EXPORT_PRIVATE SimplifiedLowering final {
                      SourcePositionTable* source_position,
                      NodeOriginTable* node_origins,
                      PoisoningMitigationLevel poisoning_level,
-                     TickCounter* tick_counter);
+                     TickCounter* tick_counter,
+                     WasmPipelineData* wasm_pipeline_data);
   ~SimplifiedLowering() = default;
 
   void LowerAllNodes();
@@ -72,6 +74,8 @@ class V8_EXPORT_PRIVATE SimplifiedLowering final {
   PoisoningMitigationLevel poisoning_level_;
 
   TickCounter* const tick_counter_;
+
+  WasmPipelineData* wasm_pipeline_data_;
 
   Node* Float64Round(Node* const node);
   Node* Float64Sign(Node* const node);

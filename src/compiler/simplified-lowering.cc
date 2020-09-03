@@ -22,12 +22,14 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/operation-typer.h"
 #include "src/compiler/operator-properties.h"
+#include "src/compiler/pipeline.h"
 #include "src/compiler/representation-change.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/objects.h"
 #include "src/utils/address-map.h"
+#include "src/wasm/value-type.h"
 
 namespace v8 {
 namespace internal {
@@ -287,7 +289,8 @@ class RepresentationSelector {
                          RepresentationChanger* changer,
                          SourcePositionTable* source_positions,
                          NodeOriginTable* node_origins,
-                         TickCounter* tick_counter)
+                         TickCounter* tick_counter,
+                         WasmPipelineData* wasm_pipeline_data)
       : jsgraph_(jsgraph),
         zone_(zone),
         might_need_revisit_(zone),
@@ -304,7 +307,8 @@ class RepresentationSelector {
         node_origins_(node_origins),
         type_cache_(TypeCache::Get()),
         op_typer_(broker, graph_zone()),
-        tick_counter_(tick_counter) {
+        tick_counter_(tick_counter),
+        wasm_pipeline_data_(wasm_pipeline_data) {
   }
 
   void ResetNodeInfoState() {
@@ -1133,6 +1137,12 @@ class RepresentationSelector {
     } else {
       SetOutput<T>(node, MachineRepresentation::kTagged);
     }
+  }
+
+  template <Phase T>
+  void VisitJSWasmCall(Node* node) {
+    DCHECK(FLAG_experimental_inline_js_wasm_calls);
+    VisitInputs<T>(node);
   }
 
   void MaskShiftOperand(Node* node, Type rhs_type) {
@@ -3737,7 +3747,13 @@ class RepresentationSelector {
       case IrOpcode::kJSToObject:
       case IrOpcode::kJSToString:
       case IrOpcode::kJSParseInt:
-        VisitInputs<T>(node);
+        if (node->opcode() == IrOpcode::kJSWasmCall) {
+          DCHECK(FLAG_experimental_inline_js_wasm_calls);
+          VisitJSWasmCall<T>(node);
+          // TODO(paolosev) Change output type.
+        } else {
+          VisitInputs<T>(node);
+        }
         // Assume the output is tagged.
         return SetOutput<T>(node, MachineRepresentation::kTagged);
       case IrOpcode::kDeadValue:
@@ -3828,6 +3844,8 @@ class RepresentationSelector {
   TypeCache const* type_cache_;
   OperationTyper op_typer_;  // helper for the feedback typer
   TickCounter* const tick_counter_;
+
+  WasmPipelineData* wasm_pipeline_data_;
 
   NodeInfo* GetInfo(Node* node) {
     DCHECK(node->id() < count_);
@@ -3998,7 +4016,8 @@ SimplifiedLowering::SimplifiedLowering(JSGraph* jsgraph, JSHeapBroker* broker,
                                        SourcePositionTable* source_positions,
                                        NodeOriginTable* node_origins,
                                        PoisoningMitigationLevel poisoning_level,
-                                       TickCounter* tick_counter)
+                                       TickCounter* tick_counter,
+                                       WasmPipelineData* wasm_pipeline_data)
     : jsgraph_(jsgraph),
       broker_(broker),
       zone_(zone),
@@ -4006,13 +4025,14 @@ SimplifiedLowering::SimplifiedLowering(JSGraph* jsgraph, JSHeapBroker* broker,
       source_positions_(source_positions),
       node_origins_(node_origins),
       poisoning_level_(poisoning_level),
-      tick_counter_(tick_counter) {}
+      tick_counter_(tick_counter),
+      wasm_pipeline_data_(wasm_pipeline_data) {}
 
 void SimplifiedLowering::LowerAllNodes() {
   RepresentationChanger changer(jsgraph(), broker_);
   RepresentationSelector selector(jsgraph(), broker_, zone_, &changer,
                                   source_positions_, node_origins_,
-                                  tick_counter_);
+                                  tick_counter_, wasm_pipeline_data_);
   selector.Run(this);
 }
 
@@ -4706,6 +4726,76 @@ Operator const* SimplifiedLowering::ToNumericOperator() {
   return to_numeric_operator_.get();
 }
 
+template <>
+void RepresentationSelector::VisitJSWasmCall<LOWER>(Node* node) {
+  DCHECK(FLAG_experimental_inline_js_wasm_calls);
+
+  const WasmCallParameters& p = WasmCallParametersOf(node->op());
+  const wasm::FunctionSig* sig = p.wasm_signature();
+
+  // The target of the call.
+  ProcessInput<LOWER>(node, 0, UseInfo::Any());
+  ProcessInput<LOWER>(node, 1, UseInfo::Any());
+
+  // Rest of the value inputs.
+  for (int i = 2; i < NodeProperties::FirstContextIndex(node) - 1; i++) {
+    Node* input = node->InputAt(i);
+    DCHECK_NOT_NULL(input);
+    NodeInfo* input_info = GetInfo(input);
+    MachineRepresentation input_rep = input_info->representation();
+
+    int param_index = i - 2;
+    wasm::ValueType value = sig->GetParam(param_index);
+
+    UseInfo use = UseInfo::AnyTagged();
+    bool need_type_conversion = true;
+
+    switch (value.kind()) {
+      case wasm::ValueType::kI32:
+        if (changer_->CanConvertTaggedIntoWord32Representation(
+                input_rep, TypeOf(input), UseInfo::TruncatingWord32())) {
+          use = UseInfo::TruncatingWord32();
+          need_type_conversion = false;
+        }
+        break;
+      case wasm::ValueType::kI64:
+        if (changer_->CanConvertTaggedIntoWord64Representation(
+                input_rep, TypeOf(input), UseInfo::Word64())) {
+          use = UseInfo::Word64();
+          need_type_conversion = false;
+        }
+        break;
+      case wasm::ValueType::kF32:
+        if (changer_->CanConvertTaggedIntoFloat32Representation(
+                input_rep, TypeOf(input), UseInfo::Float32())) {
+          use = UseInfo::Float32();
+          need_type_conversion = false;
+        }
+        break;
+      case wasm::ValueType::kF64:
+        if (changer_->CanConvertTaggedIntoFloat64Representation(
+                input_rep, TypeOf(input), UseInfo::Float64())) {
+          use = UseInfo::Float64();
+          need_type_conversion = false;
+        }
+        break;
+      default:
+        break;
+    }
+
+    ProcessInput<LOWER>(node, i, use);
+
+    wasm_pipeline_data_->GetJSWasmCallData(node->id())
+        .set_need_conversion(param_index, need_type_conversion);
+  }
+
+  // Effect and Control.
+  int first_effect_index = NodeProperties::FirstEffectIndex(node);
+  for (int i = NodeProperties::FirstContextIndex(node) - 1;
+       i < first_effect_index; i++) {
+    ProcessInput<LOWER>(node, i, UseInfo::Any());
+  }
+}
 #undef TRACE
 
 }  // namespace compiler

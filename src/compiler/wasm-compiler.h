@@ -27,6 +27,7 @@ namespace compiler {
 // Forward declarations for some compiler data structures.
 class CallDescriptor;
 class Graph;
+class JSWasmCallData;
 class MachineGraph;
 class Node;
 class NodeOriginTable;
@@ -662,6 +663,12 @@ class WasmGraphBuilder {
 };
 
 enum WasmCallKind { kWasmFunction, kWasmImportWrapper, kWasmCapiFunction };
+
+V8_EXPORT_PRIVATE void BuildInlinedJSToWasmWrapper(
+    Zone* zone, MachineGraph* mcgraph, const wasm::FunctionSig* signature,
+    compiler::SourcePositionTable* spt, StubCallMode stub_mode,
+    wasm::WasmFeatures features,
+    const compiler::JSWasmCallData* js_wasm_call_data);
 
 V8_EXPORT_PRIVATE CallDescriptor* GetWasmCallDescriptor(
     Zone* zone, const wasm::FunctionSig* signature,

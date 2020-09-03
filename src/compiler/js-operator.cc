@@ -99,6 +99,15 @@ const CallParameters& CallParametersOf(const Operator* op) {
   return OpParameter<CallParameters>(op);
 }
 
+std::ostream& operator<<(std::ostream& os, WasmCallParameters const& p) {
+  return os << p.arity() << ", " << p.wasm_signature();
+}
+
+const WasmCallParameters& WasmCallParametersOf(const Operator* op) {
+  DCHECK(op->opcode() == IrOpcode::kJSWasmCall);
+  return OpParameter<WasmCallParameters>(op);
+}
+
 std::ostream& operator<<(std::ostream& os,
                          CallForwardVarargsParameters const& p) {
   return os << p.arity() << ", " << p.start_index();

@@ -375,6 +375,8 @@ class PipelineData {
     return assembler_options_;
   }
 
+  WasmPipelineData& wasm_pipeline_data() { return wasm_pipeline_data_; }
+
   void ChooseSpecializationContext() {
     if (info()->function_context_specializing()) {
       DCHECK(info()->has_context());
@@ -635,6 +637,8 @@ class PipelineData {
 
   RuntimeCallStats* runtime_call_stats_ = nullptr;
   const ProfileDataFromFile* profile_data_ = nullptr;
+
+  WasmPipelineData wasm_pipeline_data_;
 
   DISALLOW_COPY_AND_ASSIGN(PipelineData);
 };
@@ -1679,10 +1683,10 @@ struct SimplifiedLoweringPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(SimplifiedLowering)
 
   void Run(PipelineData* data, Zone* temp_zone) {
-    SimplifiedLowering lowering(data->jsgraph(), data->broker(), temp_zone,
-                                data->source_positions(), data->node_origins(),
-                                data->info()->GetPoisoningMitigationLevel(),
-                                &data->info()->tick_counter());
+    SimplifiedLowering lowering(
+        data->jsgraph(), data->broker(), temp_zone, data->source_positions(),
+        data->node_origins(), data->info()->GetPoisoningMitigationLevel(),
+        &data->info()->tick_counter(), &data->wasm_pipeline_data());
     lowering.LowerAllNodes();
   }
 };
@@ -1720,7 +1724,8 @@ struct GenericLoweringPhase {
                                &data->info()->tick_counter(),
                                data->jsgraph()->Dead());
     JSGenericLowering generic_lowering(data->jsgraph(), &graph_reducer,
-                                       data->broker());
+                                       data->broker(),
+                                       &data->wasm_pipeline_data());
     AddReducer(data, &graph_reducer, &generic_lowering);
     graph_reducer.ReduceGraph();
   }
