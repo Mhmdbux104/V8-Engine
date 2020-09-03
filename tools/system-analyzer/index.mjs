@@ -150,6 +150,7 @@ class App {
       this.#view.icPanel.timeline = icTimeline;
       this.#view.icTrack.data = icTimeline;
       // TODO(zcankara) Load source position log events timeline.
+      this.#view.sourcePanel.data = processor.sourcePositions;
     } catch (error) {
       console.log(error);
     }

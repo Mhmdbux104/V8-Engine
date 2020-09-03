@@ -8,8 +8,12 @@ defineCustomElement(
   (templateText) =>
     class SourcePanel extends V8CustomElement {
       #selectedSourcePositions;
+      #allSourcePositions;
+      #nameToScript;
       constructor() {
         super(templateText);
+        this.scriptDropdown.addEventListener(
+          'change', e => this.updateScript(e));
       }
       get script() {
         return this.$('#script');
@@ -18,7 +22,7 @@ defineCustomElement(
         return this.$('.scriptNode');
       }
       set script(script) {
-        this.renderSourcePanel(script);
+        this.renderSourcePanel(script.source);
       }
       set selectedSourcePositions(sourcePositions) {
         this.#selectedSourcePositions = sourcePositions;
@@ -27,6 +31,37 @@ defineCustomElement(
       get selectedSourcePositions() {
         return this.#selectedSourcePositions;
       }
+      set data(value) {
+        this.#allSourcePositions = value;
+        this.#nameToScript = new Map();
+        for (const entry of this.#allSourcePositions) {
+          if (!this.#nameToScript.has(entry.script.name)) {
+            this.#nameToScript.set(entry.script.name, entry.script);
+          }
+        }
+        this.initScriptSelect();
+        this.updateScript();
+      }
+      get scriptDropdown() {
+        return this.$("#script-dropdown");
+      }
+      initScriptSelect() {
+        let select = this.scriptDropdown;
+        select.options.length = 0;
+        this.#nameToScript.forEach((script, name) => {
+          let option = document.createElement("option");
+          option.text = name;
+          option.script = script;
+          select.add(option);
+        });
+      }
+
+      updateScript(e) {
+        let select = this.scriptDropdown;
+        let script = select.options[select.selectedIndex].script;
+        this.script = script;
+      }
+
       highlightSourcePosition(line, col, script) {
         //TODO(zcankara) change setting source to support multiple files
         this.script = script;

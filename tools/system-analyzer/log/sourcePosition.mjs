@@ -4,13 +4,21 @@
 import { Event } from './log.mjs';
 
 class SourcePositionLogEvent extends Event {
-  constructor(type, time, file, line, col, script) {
+  constructor(type, time, line, col, script) {
     super(type, time);
-    this.file = file;
     this.line = line;
     this.col = col;
     this.script = script;
   }
 }
 
-export { SourcePositionLogEvent };
+class SourcePosition {
+  constructor(line, col, script, entries) {
+    this.line = line;
+    this.col = col;
+    this.script = script;
+    this.entries = entries;
+  }
+}
+
+export { SourcePositionLogEvent, SourcePosition };

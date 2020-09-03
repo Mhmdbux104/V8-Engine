@@ -130,9 +130,9 @@ defineCustomElement('ic-panel', (templateText) =>
     }
 
     createSourcePositionLogEvent(type, time, filePositionLine, script) {
-      const [file, line, col] = filePositionLine.split(':');
+      const [_, line, col] = filePositionLine.split(':');
       const filePosition = new SourcePositionLogEvent(type, time,
-        file, line, col, script);
+        line, col, script);
       return filePosition
     }
 
