@@ -19,13 +19,11 @@ void MarkingWorklists::ClearForTesting() {
 }
 
 void MarkingWorklists::FlushNotFullyConstructedObjects() {
-  if (!not_fully_constructed_worklist_.IsLocalViewEmpty(kMutatorThreadId)) {
-    not_fully_constructed_worklist_.FlushToGlobal(kMutatorThreadId);
-    previously_not_fully_constructed_worklist_.MergeGlobalPool(
+  if (!not_fully_constructed_worklist_.IsEmpty()) {
+    previously_not_fully_constructed_worklist_.Merge(
         &not_fully_constructed_worklist_);
   }
-  DCHECK(not_fully_constructed_worklist_.IsLocalViewEmpty(
-      MarkingWorklists::kMutatorThreadId));
+  DCHECK(not_fully_constructed_worklist_.IsEmpty());
 }
 
 }  // namespace internal
