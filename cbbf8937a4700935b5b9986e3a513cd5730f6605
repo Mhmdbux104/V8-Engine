@@ -16,6 +16,24 @@
       "revId": "cbbf8937a4700935b5b9986e3a513cd5730f6605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30816da_6771a9a7",
+        "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-03T13:27:22Z",
+      "side": 1,
+      "message": "Good point, thanks! Just did that for another test, but I\u0027m adding the support one architecture at a time - for now x64 works without complaints, arm64 is on the way. I\u0027ll leave s390x to folks that support it and know the internals properly.",
+      "parentUuid": "d282397b_8816f82f",
+      "revId": "cbbf8937a4700935b5b9986e3a513cd5730f6605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
