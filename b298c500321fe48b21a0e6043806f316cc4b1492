@@ -141,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "2046e69c_ceb05a30",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-03T06:57:35Z",
+      "side": 1,
+      "message": "Do you have a link? I\u0027d prefer the precise type as well, let\u0027s just go ahead and do that.",
+      "parentUuid": "0ac4513f_d97ba2ef",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f17eae2_7f2200ec",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -246,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "0fafb793_744458f1",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-03T06:57:35Z",
+      "side": 1,
+      "message": "I think the reason this is a bit awkward is that we don\u0027t have a wrapper for `code`. If that\u0027d exist, all of this would be more natural (like code.EmitForkTo(label)). \n\nAnyways it\u0027s not a huge deal.. I\u0027m also okay with the friend syntax for now.",
+      "parentUuid": "4787df35_25137703",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88dd612b_17f997b6",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -310,6 +346,24 @@
       "side": 1,
       "message": "Do you also mean the overflow check \n```DCHECK_LE(new_list_begin, std::numeric_limits\u003cint32_t\u003e::max());```\n? Do we limit the size of the regexps/bytecode we\u0027re generating somehow?",
       "parentUuid": "34548c3a_620d7d39",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39b27a3_09f067ab",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-03T06:57:35Z",
+      "side": 1,
+      "message": "No but at that point we\u0027d have a 16 GB bytecode array. If we want to handle that I think a check at the end of compilation is enough.",
+      "parentUuid": "dfa90473_52811d8b",
       "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -468,6 +522,30 @@
       "side": 1,
       "message": "DefineHere (now Bind) should be called exactly once and consumes the DeferredLabel, so I declared it as taking an rvalue `*this`. I figured it\u0027d be more explicit that you\u0027re not supposed to use the label afterwards.",
       "parentUuid": "137eb864_88709747",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 16
+      },
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad3d099_8d328ed1",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-03T06:57:35Z",
+      "side": 1,
+      "message": "I see. Wdyt about just merging Label/DeferredLabel (i.e. the deferred label would know its index after being bound)? Then the no-use-after-bind restriction would not be needed and we wouldn\u0027t need to distinguish between Label/DeferredLabel. That\u0027d be closer to how the rest of V8 works.",
+      "parentUuid": "ea32d108_0a500d60",
       "range": {
         "startLine": 324,
         "startChar": 6,
