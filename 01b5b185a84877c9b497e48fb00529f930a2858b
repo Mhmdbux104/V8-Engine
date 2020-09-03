@@ -16,6 +16,46 @@
       "revId": "01b5b185a84877c9b497e48fb00529f930a2858b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9815ab18_8ae2460f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-03T12:15:26Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "01b5b185a84877c9b497e48fb00529f930a2858b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1a68c2a_f06a5615",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8546,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-03T12:15:26Z",
+      "side": 1,
+      "message": "Could you please add a comment that the order of sampling is important in this function?",
+      "range": {
+        "startLine": 8546,
+        "startChar": 2,
+        "endLine": 8546,
+        "endChar": 77
+      },
+      "revId": "01b5b185a84877c9b497e48fb00529f930a2858b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
