@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ffcae802_ee3686aa",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-03T13:11:05Z",
+      "side": 1,
+      "message": "Search for \"On Unsigned Integers\" here: https://google.github.io/styleguide/cppguide.html\n\nIt says\n\u003e Do not use an unsigned type merely to assert that a variable is non-negative.\n\nI can change it, but then I think we should also change it for all other indices into bytecode, e.g. in the instruction payload of GOTO and JMP, IsPcProcessed etc.",
+      "parentUuid": "2046e69c_ceb05a30",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f17eae2_7f2200ec",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -282,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "4216f583_b6b72629",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-03T13:11:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fafb793_744458f1",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88dd612b_17f997b6",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -367,6 +403,24 @@
       "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d5930a_365f683c",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-03T13:11:05Z",
+      "side": 1,
+      "message": "Fair enough. I\u0027ve removed the overflow check now.",
+      "parentUuid": "a39b27a3_09f067ab",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -546,6 +600,30 @@
       "side": 1,
       "message": "I see. Wdyt about just merging Label/DeferredLabel (i.e. the deferred label would know its index after being bound)? Then the no-use-after-bind restriction would not be needed and we wouldn\u0027t need to distinguish between Label/DeferredLabel. That\u0027d be closer to how the rest of V8 works.",
       "parentUuid": "ea32d108_0a500d60",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 16
+      },
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263bce3f_fa2d5248",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-03T13:11:05Z",
+      "side": 1,
+      "message": "What would happen if you call Bind twice in this approach?",
+      "parentUuid": "1ad3d099_8d328ed1",
       "range": {
         "startLine": 324,
         "startChar": 6,
