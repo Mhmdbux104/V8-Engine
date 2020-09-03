@@ -16,6 +16,7 @@
 #include "src/flags/flags.h"
 #include "src/heap/allocation-stats.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/safepoint.h"
 #include "src/heap/spaces.h"
 
 namespace v8 {
@@ -542,6 +543,7 @@ class OldGenerationMemoryChunkIterator {
     kFinishedState
   };
   Heap* heap_;
+  SafepointScope safepoint_scope_;
   State state_;
   PageIterator old_iterator_;
   PageIterator code_iterator_;
