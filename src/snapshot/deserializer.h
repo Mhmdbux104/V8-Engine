@@ -144,7 +144,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
   // Returns the new value of {current}.
   template <typename TSlot, Bytecode bytecode>
   inline TSlot ReadDataCase(TSlot current, Address current_object_address,
-                            byte data, bool write_barrier_needed);
+                            byte data);
 
   // A helper function for ReadData for reading external references.
   inline Address ReadExternalReferenceCase();
