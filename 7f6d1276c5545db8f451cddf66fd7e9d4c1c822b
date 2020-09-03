@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "da93f0ff_a595f92e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-03T11:21:30Z",
+      "side": 1,
+      "message": "I added a comment explaining that we don\u0027t have to reload GCScanSlotCount.\n\nAnd another comment saying that the context is not needed.",
+      "parentUuid": "39ef373b_e3754645",
+      "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22465f37_5dcb30f1",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 2
@@ -103,6 +121,24 @@
       "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0d6f414_70d80448",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-03T11:21:30Z",
+      "side": 1,
+      "message": "In the last test for HeapNumber I use this %SimulateNewspaceFull()",
+      "parentUuid": "4361d121_fd51268d",
+      "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
