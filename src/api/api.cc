@@ -8543,19 +8543,22 @@ void Isolate::GetHeapStatistics(HeapStatistics* heap_statistics) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Heap* heap = isolate->heap();
 
-  heap_statistics->total_heap_size_ = heap->CommittedMemory();
-  heap_statistics->total_physical_size_ = heap->CommittedPhysicalMemory();
-  heap_statistics->total_available_size_ = heap->Available();
-  heap_statistics->used_heap_size_ = heap->SizeOfObjects();
-  heap_statistics->total_global_handles_size_ = heap->TotalGlobalHandlesSize();
   heap_statistics->used_global_handles_size_ = heap->UsedGlobalHandlesSize();
+  heap_statistics->total_global_handles_size_ = heap->TotalGlobalHandlesSize();
+
+  heap_statistics->used_heap_size_ = heap->SizeOfObjects();
+  heap_statistics->total_physical_size_ = heap->CommittedPhysicalMemory();
+  heap_statistics->total_heap_size_ = heap->CommittedMemory();
+
+  heap_statistics->total_available_size_ = heap->Available();
 
   if (!i::ReadOnlyHeap::IsReadOnlySpaceShared()) {
     i::ReadOnlySpace* ro_space = heap->read_only_space();
-    heap_statistics->total_heap_size_ += ro_space->CommittedMemory();
+    heap_statistics->used_heap_size_ += ro_space->Size();
+
     heap_statistics->total_physical_size_ +=
         ro_space->CommittedPhysicalMemory();
-    heap_statistics->used_heap_size_ += ro_space->Size();
+    heap_statistics->total_heap_size_ += ro_space->CommittedMemory();
   }
 
   heap_statistics->total_heap_size_executable_ =
