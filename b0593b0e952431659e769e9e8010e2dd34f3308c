@@ -22,6 +22,30 @@
       "revId": "b0593b0e952431659e769e9e8010e2dd34f3308c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9786e07d_cb56cb8d",
+        "filename": "test/cctest/wasm/test-run-wasm-simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-03T17:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a759be9f_d9cabd33",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 57
+      },
+      "revId": "b0593b0e952431659e769e9e8010e2dd34f3308c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
