@@ -16,6 +16,24 @@
 namespace heap {
 namespace base {
 
+namespace internal {
+class SegmentBase {
+ public:
+  static SegmentBase kSentinelSegment;
+
+  explicit SegmentBase(uint16_t capacity) : capacity_(capacity) {}
+
+  size_t Size() const { return index_; }
+  bool IsEmpty() const { return index_ == 0; }
+  bool IsFull() const { return index_ == capacity_; }
+  void Clear() { index_ = 0; }
+
+ protected:
+  const uint16_t capacity_;
+  uint16_t index_ = 0;
+};
+}  // namespace internal
+
 // A global marking worklist that is similar the existing Worklist
 // but does not reserve space and keep track of the local segments.
 // Eventually this will replace Worklist after all its current uses
@@ -174,18 +192,13 @@ void Worklist<EntryType, SegmentSize>::Merge(
 }
 
 template <typename EntryType, int SegmentSize>
-class Worklist<EntryType, SegmentSize>::Segment {
+class Worklist<EntryType, SegmentSize>::Segment : public internal::SegmentBase {
  public:
   static const size_t kSize = SegmentSize;
 
-  Segment() = default;
+  Segment() : internal::SegmentBase(kSize) {}
   bool Push(EntryType entry);
   bool Pop(EntryType* entry);
-
-  size_t Size() const { return index_; }
-  bool IsEmpty() const { return index_ == 0; }
-  bool IsFull() const { return index_ == kSize; }
-  void Clear() { index_ = 0; }
 
   template <typename Callback>
   void Update(Callback callback);
@@ -197,7 +210,6 @@ class Worklist<EntryType, SegmentSize>::Segment {
 
  private:
   Segment* next_ = nullptr;
-  size_t index_ = 0;
   EntryType entries_[kSize];
 };
 
@@ -270,29 +282,47 @@ class Worklist<EntryType, SegmentSize>::Local {
   void PublishPushSegment();
   void PublishPopSegment();
   bool StealPopSegment();
+
+  static constexpr internal::SegmentBase* kSentinelSegmentAddress =
+      &internal::SegmentBase::kSentinelSegment;
+
   Segment* NewSegment() const {
     // Bottleneck for filtering in crash dumps.
     return new Segment();
   }
+  void DeleteSegment(Segment* segment) const {
+    if (segment == kSentinelSegmentAddress) return;
+    delete segment;
+  }
+
+  inline Segment* push_segment() {
+    return static_cast<Segment*>(push_segment_);
+  }
+  inline const Segment* push_segment() const {
+    return static_cast<const Segment*>(push_segment_);
+  }
+
+  inline Segment* pop_segment() { return static_cast<Segment*>(pop_segment_); }
+  inline const Segment* pop_segment() const {
+    return static_cast<const Segment*>(pop_segment_);
+  }
 
   Worklist<EntryType, SegmentSize>* worklist_ = nullptr;
-  Segment* push_segment_ = nullptr;
-  Segment* pop_segment_ = nullptr;
+  internal::SegmentBase* push_segment_ = kSentinelSegmentAddress;
+  internal::SegmentBase* pop_segment_ = kSentinelSegmentAddress;
 };
 
 template <typename EntryType, int SegmentSize>
 Worklist<EntryType, SegmentSize>::Local::Local(
     Worklist<EntryType, SegmentSize>* worklist)
-    : worklist_(worklist),
-      push_segment_(NewSegment()),
-      pop_segment_(NewSegment()) {}
+    : worklist_(worklist) {}
 
 template <typename EntryType, int SegmentSize>
 Worklist<EntryType, SegmentSize>::Local::~Local() {
   CHECK_IMPLIES(push_segment_, push_segment_->IsEmpty());
   CHECK_IMPLIES(pop_segment_, pop_segment_->IsEmpty());
-  delete push_segment_;
-  delete pop_segment_;
+  DeleteSegment(push_segment());
+  DeleteSegment(pop_segment());
 }
 
 template <typename EntryType, int SegmentSize>
@@ -326,9 +356,9 @@ Worklist<EntryType, SegmentSize>::Local::operator=(
 
 template <typename EntryType, int SegmentSize>
 void Worklist<EntryType, SegmentSize>::Local::Push(EntryType entry) {
-  if (V8_UNLIKELY(!push_segment_->Push(entry))) {
+  if (V8_UNLIKELY(!push_segment()->Push(entry))) {
     PublishPushSegment();
-    bool success = push_segment_->Push(entry);
+    bool success = push_segment()->Push(entry);
     USE(success);
     DCHECK(success);
   }
@@ -336,13 +366,13 @@ void Worklist<EntryType, SegmentSize>::Local::Push(EntryType entry) {
 
 template <typename EntryType, int SegmentSize>
 bool Worklist<EntryType, SegmentSize>::Local::Pop(EntryType* entry) {
-  if (!pop_segment_->Pop(entry)) {
+  if (!pop_segment()->Pop(entry)) {
     if (!push_segment_->IsEmpty()) {
       std::swap(push_segment_, pop_segment_);
     } else if (!StealPopSegment()) {
       return false;
     }
-    bool success = pop_segment_->Pop(entry);
+    bool success = pop_segment()->Pop(entry);
     USE(success);
     DCHECK(success);
   }
@@ -366,12 +396,8 @@ bool Worklist<EntryType, SegmentSize>::Local::IsGlobalEmpty() const {
 
 template <typename EntryType, int SegmentSize>
 void Worklist<EntryType, SegmentSize>::Local::Publish() {
-  if (!push_segment_->IsEmpty()) {
-    PublishPushSegment();
-  }
-  if (!pop_segment_->IsEmpty()) {
-    PublishPopSegment();
-  }
+  PublishPushSegment();
+  PublishPopSegment();
 }
 
 template <typename EntryType, int SegmentSize>
@@ -383,13 +409,13 @@ void Worklist<EntryType, SegmentSize>::Local::Merge(
 
 template <typename EntryType, int SegmentSize>
 void Worklist<EntryType, SegmentSize>::Local::PublishPushSegment() {
-  worklist_->Push(push_segment_);
+  if (!push_segment_->IsEmpty()) worklist_->Push(push_segment());
   push_segment_ = NewSegment();
 }
 
 template <typename EntryType, int SegmentSize>
 void Worklist<EntryType, SegmentSize>::Local::PublishPopSegment() {
-  worklist_->Push(pop_segment_);
+  if (!pop_segment_->IsEmpty()) worklist_->Push(pop_segment());
   pop_segment_ = NewSegment();
 }
 
@@ -398,7 +424,7 @@ bool Worklist<EntryType, SegmentSize>::Local::StealPopSegment() {
   if (worklist_->IsEmpty()) return false;
   Segment* new_segment = nullptr;
   if (worklist_->Pop(&new_segment)) {
-    delete pop_segment_;
+    DeleteSegment(pop_segment());
     pop_segment_ = new_segment;
     return true;
   }
