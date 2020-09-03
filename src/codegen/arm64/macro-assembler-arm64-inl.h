@@ -1227,6 +1227,7 @@ void TurboAssembler::Peek(const CPURegister& dst, const Operand& offset) {
 
 template <TurboAssembler::StoreLRMode lr_mode>
 void TurboAssembler::PushCPURegList(CPURegList registers) {
+  // printf("PushCPURegList\n");
   DCHECK_IMPLIES((lr_mode == kDontStoreLR), !registers.IncludesAliasOf(lr));
 #ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
   if (lr_mode == kSignLR && registers.IncludesAliasOf(lr)) {
