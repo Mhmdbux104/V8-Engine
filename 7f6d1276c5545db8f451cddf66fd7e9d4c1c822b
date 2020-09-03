@@ -33,6 +33,23 @@
       "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22465f37_5dcb30f1",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-03T05:36:39Z",
+      "side": 1,
+      "message": "Instead of gc();, You can add a %SimulateNewspaceFull(); call here. As the name suggests, it simulates that the newspace of the GC is full, so that the next allocation will trigger a GC. I think this should cause a problem at the moment, because it seems like you don\u0027t prepare for a GC when you allocate the return value. To use %SimulateNewspaceFull();, you have to add \"--allow-natives-syntax\" to the flags at the top.",
+      "revId": "7f6d1276c5545db8f451cddf66fd7e9d4c1c822b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
