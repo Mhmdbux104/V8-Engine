@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88fc6b8f_f9770db6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-03T08:54:13Z",
+      "side": 1,
+      "message": "Jakob, PTAL snapshot\nDominik, PTAL heap",
+      "revId": "eb31696cc0a5d5dd1d8d0b8bd7163ff0ea0d00af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
