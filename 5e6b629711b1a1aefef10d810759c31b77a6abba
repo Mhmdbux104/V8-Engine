@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1783a08_7ce8299f",
+        "filename": "test/mjsunit/tools/system-analyzer.mjs",
+        "patchSetId": 12
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-03T08:52:02Z",
+      "side": 1,
+      "message": "now this is no longer needed, since you converted it to .mjs",
+      "revId": "5e6b629711b1a1aefef10d810759c31b77a6abba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
