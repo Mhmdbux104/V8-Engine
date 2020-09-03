@@ -16,16 +16,24 @@
 namespace cppgc {
 namespace internal {
 
+enum class WorklistLocalDirectionality { kBiDirectional, kPopOnly, kPushOnly };
+
 // A global marking worklist that is similar the existing Worklist
 // but does not reserve space and keep track of the local segments.
 // Eventually this will replace Worklist after all its current uses
 // are migrated.
 template <typename EntryType, int SegmentSize>
 class Worklist {
+  template <WorklistLocalDirectionality>
+  class LocalImpl;
+
  public:
   static const int kSegmentSize = SegmentSize;
+
   class Segment;
-  class Local;
+  using Local = LocalImpl<WorklistLocalDirectionality::kBiDirectional>;
+  using PushOnlyLocal = LocalImpl<WorklistLocalDirectionality::kPushOnly>;
+  using PopOnlyLocal = LocalImpl<WorklistLocalDirectionality::kPopOnly>;
 
   Worklist() = default;
   ~Worklist() { CHECK(IsEmpty()); }
@@ -238,33 +246,44 @@ void Worklist<EntryType, SegmentSize>::Segment::Iterate(
 
 // A thread-local view of the marking worklist.
 template <typename EntryType, int SegmentSize>
-class Worklist<EntryType, SegmentSize>::Local {
+template <WorklistLocalDirectionality local_directionality>
+class Worklist<EntryType, SegmentSize>::LocalImpl {
  public:
   using ItemType = EntryType;
 
-  Local() = default;
-  explicit Local(Worklist<EntryType, SegmentSize>* worklist);
-  ~Local();
+  LocalImpl() = default;
+  explicit LocalImpl(Worklist<EntryType, SegmentSize>* worklist);
+  ~LocalImpl();
 
-  Local(Local&&) V8_NOEXCEPT;
-  Local& operator=(Local&&) V8_NOEXCEPT;
+  LocalImpl(LocalImpl&&) V8_NOEXCEPT;
+  LocalImpl& operator=(LocalImpl&&) V8_NOEXCEPT;
 
   // Disable copying since having multiple copies of the same
   // local marking worklist is unsafe.
-  Local(const Local&) = delete;
-  Local& operator=(const Local& other) = delete;
+  LocalImpl(const LocalImpl&) = delete;
+  LocalImpl& operator=(const LocalImpl& other) = delete;
 
-  void Push(EntryType entry);
-  bool Pop(EntryType* entry);
+  template <WorklistLocalDirectionality ld = local_directionality>
+  std::enable_if_t<ld != WorklistLocalDirectionality::kPopOnly, void> Push(
+      EntryType entry);
+  template <WorklistLocalDirectionality ld = local_directionality>
+  std::enable_if_t<ld != WorklistLocalDirectionality::kPushOnly, bool> Pop(
+      EntryType* entry);
 
   bool IsLocalAndGlobalEmpty() const;
   bool IsLocalEmpty() const;
   bool IsGlobalEmpty() const;
 
   void Publish();
-  void Merge(Worklist<EntryType, SegmentSize>::Local* other);
+  void Merge(
+      Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>* other);
 
-  size_t PushSegmentSize() const { return push_segment_->Size(); }
+  template <WorklistLocalDirectionality ld = local_directionality>
+  std::enable_if_t<ld != WorklistLocalDirectionality::kPopOnly, size_t>
+  PushSegmentSize() const {
+    DCHECK(push_segment_);
+    return push_segment_->Size();
+  }
 
  private:
   void PublishPushSegment();
@@ -281,51 +300,87 @@ class Worklist<EntryType, SegmentSize>::Local {
 };
 
 template <typename EntryType, int SegmentSize>
-Worklist<EntryType, SegmentSize>::Local::Local(
+template <WorklistLocalDirectionality local_directionality>
+Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>::LocalImpl(
     Worklist<EntryType, SegmentSize>* worklist)
     : worklist_(worklist),
-      push_segment_(NewSegment()),
-      pop_segment_(NewSegment()) {}
-
-template <typename EntryType, int SegmentSize>
-Worklist<EntryType, SegmentSize>::Local::~Local() {
-  CHECK_IMPLIES(push_segment_, push_segment_->IsEmpty());
-  CHECK_IMPLIES(pop_segment_, pop_segment_->IsEmpty());
-  delete push_segment_;
-  delete pop_segment_;
+      push_segment_(
+          (local_directionality != WorklistLocalDirectionality::kPopOnly)
+              ? NewSegment()
+              : nullptr),
+      pop_segment_(
+          (local_directionality != WorklistLocalDirectionality::kPushOnly)
+              ? NewSegment()
+              : nullptr) {
+  DCHECK_IMPLIES(local_directionality == WorklistLocalDirectionality::kPopOnly,
+                 !push_segment_);
+  DCHECK_IMPLIES(local_directionality == WorklistLocalDirectionality::kPushOnly,
+                 !pop_segment_);
 }
 
 template <typename EntryType, int SegmentSize>
-Worklist<EntryType, SegmentSize>::Local::Local(
-    Worklist<EntryType, SegmentSize>::Local&& other) V8_NOEXCEPT {
+template <WorklistLocalDirectionality local_directionality>
+Worklist<EntryType,
+         SegmentSize>::LocalImpl<local_directionality>::~LocalImpl() {
+  if (local_directionality != WorklistLocalDirectionality::kPopOnly) {
+    CHECK_IMPLIES(push_segment_, push_segment_->IsEmpty());
+    delete push_segment_;
+  }
+  if (local_directionality != WorklistLocalDirectionality::kPushOnly) {
+    CHECK_IMPLIES(pop_segment_, pop_segment_->IsEmpty());
+    delete pop_segment_;
+  }
+}
+
+template <typename EntryType, int SegmentSize>
+template <WorklistLocalDirectionality local_directionality>
+Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>::LocalImpl(
+    Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>&& other)
+    V8_NOEXCEPT {
   worklist_ = other.worklist_;
-  push_segment_ = other.push_segment_;
-  pop_segment_ = other.pop_segment_;
   other.worklist_ = nullptr;
-  other.push_segment_ = nullptr;
-  other.pop_segment_ = nullptr;
+  if (local_directionality != WorklistLocalDirectionality::kPopOnly) {
+    push_segment_ = other.push_segment_;
+    other.push_segment_ = nullptr;
+  }
+  if (local_directionality != WorklistLocalDirectionality::kPushOnly) {
+    pop_segment_ = other.pop_segment_;
+    other.pop_segment_ = nullptr;
+  }
 }
 
 template <typename EntryType, int SegmentSize>
-typename Worklist<EntryType, SegmentSize>::Local&
-Worklist<EntryType, SegmentSize>::Local::operator=(
-    Worklist<EntryType, SegmentSize>::Local&& other) V8_NOEXCEPT {
+template <WorklistLocalDirectionality local_directionality>
+typename Worklist<EntryType,
+                  SegmentSize>::template LocalImpl<local_directionality>&
+Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>::operator=(
+    Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>&& other)
+    V8_NOEXCEPT {
   if (this != &other) {
     DCHECK_NULL(worklist_);
-    DCHECK_NULL(push_segment_);
-    DCHECK_NULL(pop_segment_);
     worklist_ = other.worklist_;
-    push_segment_ = other.push_segment_;
-    pop_segment_ = other.pop_segment_;
     other.worklist_ = nullptr;
-    other.push_segment_ = nullptr;
-    other.pop_segment_ = nullptr;
+    if (local_directionality != WorklistLocalDirectionality::kPopOnly) {
+      DCHECK_NULL(push_segment_);
+      push_segment_ = other.push_segment_;
+      other.push_segment_ = nullptr;
+    }
+    if (local_directionality != WorklistLocalDirectionality::kPushOnly) {
+      DCHECK_NULL(pop_segment_);
+      pop_segment_ = other.pop_segment_;
+      other.pop_segment_ = nullptr;
+    }
   }
   return *this;
 }
 
 template <typename EntryType, int SegmentSize>
-void Worklist<EntryType, SegmentSize>::Local::Push(EntryType entry) {
+template <WorklistLocalDirectionality local_directionality>
+template <WorklistLocalDirectionality ld>
+std::enable_if_t<ld != WorklistLocalDirectionality::kPopOnly, void>
+Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>::Push(
+    EntryType entry) {
+  DCHECK(push_segment_);
   if (V8_UNLIKELY(!push_segment_->Push(entry))) {
     PublishPushSegment();
     bool success = push_segment_->Push(entry);
@@ -335,9 +390,16 @@ void Worklist<EntryType, SegmentSize>::Local::Push(EntryType entry) {
 }
 
 template <typename EntryType, int SegmentSize>
-bool Worklist<EntryType, SegmentSize>::Local::Pop(EntryType* entry) {
+template <WorklistLocalDirectionality local_directionality>
+template <WorklistLocalDirectionality ld>
+std::enable_if_t<ld != WorklistLocalDirectionality::kPushOnly, bool>
+Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>::Pop(
+    EntryType* entry) {
+  DCHECK(pop_segment_);
   if (!pop_segment_->Pop(entry)) {
-    if (!push_segment_->IsEmpty()) {
+    if ((local_directionality == WorklistLocalDirectionality::kBiDirectional) &&
+        !push_segment_->IsEmpty()) {
+      DCHECK(push_segment_);
       std::swap(push_segment_, pop_segment_);
     } else if (!StealPopSegment()) {
       return false;
@@ -350,51 +412,87 @@ bool Worklist<EntryType, SegmentSize>::Local::Pop(EntryType* entry) {
 }
 
 template <typename EntryType, int SegmentSize>
-bool Worklist<EntryType, SegmentSize>::Local::IsLocalAndGlobalEmpty() const {
+template <WorklistLocalDirectionality local_directionality>
+bool Worklist<EntryType, SegmentSize>::LocalImpl<
+    local_directionality>::IsLocalAndGlobalEmpty() const {
   return IsLocalEmpty() && IsGlobalEmpty();
 }
 
 template <typename EntryType, int SegmentSize>
-bool Worklist<EntryType, SegmentSize>::Local::IsLocalEmpty() const {
-  return push_segment_->IsEmpty() && pop_segment_->IsEmpty();
+template <WorklistLocalDirectionality local_directionality>
+bool Worklist<EntryType, SegmentSize>::LocalImpl<
+    local_directionality>::IsLocalEmpty() const {
+  DCHECK_IMPLIES(local_directionality != WorklistLocalDirectionality::kPopOnly,
+                 push_segment_);
+  DCHECK_IMPLIES(local_directionality != WorklistLocalDirectionality::kPushOnly,
+                 pop_segment_);
+  return ((local_directionality != WorklistLocalDirectionality::kPopOnly)
+              ? push_segment_->IsEmpty()
+              : true) &&
+         ((local_directionality != WorklistLocalDirectionality::kPushOnly)
+              ? pop_segment_->IsEmpty()
+              : true);
 }
 
 template <typename EntryType, int SegmentSize>
-bool Worklist<EntryType, SegmentSize>::Local::IsGlobalEmpty() const {
+template <WorklistLocalDirectionality local_directionality>
+bool Worklist<EntryType, SegmentSize>::LocalImpl<
+    local_directionality>::IsGlobalEmpty() const {
   return worklist_->IsEmpty();
 }
 
 template <typename EntryType, int SegmentSize>
-void Worklist<EntryType, SegmentSize>::Local::Publish() {
-  if (!push_segment_->IsEmpty()) {
-    PublishPushSegment();
+template <WorklistLocalDirectionality local_directionality>
+void Worklist<EntryType,
+              SegmentSize>::LocalImpl<local_directionality>::Publish() {
+  if (local_directionality != WorklistLocalDirectionality::kPopOnly) {
+    DCHECK(push_segment_);
+    if (!push_segment_->IsEmpty()) {
+      PublishPushSegment();
+    }
   }
-  if (!pop_segment_->IsEmpty()) {
-    PublishPopSegment();
+  if (local_directionality != WorklistLocalDirectionality::kPushOnly) {
+    DCHECK(pop_segment_);
+    if (!pop_segment_->IsEmpty()) {
+      PublishPopSegment();
+    }
   }
 }
 
 template <typename EntryType, int SegmentSize>
-void Worklist<EntryType, SegmentSize>::Local::Merge(
-    Worklist<EntryType, SegmentSize>::Local* other) {
+template <WorklistLocalDirectionality local_directionality>
+void Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>::Merge(
+    Worklist<EntryType, SegmentSize>::LocalImpl<local_directionality>* other) {
   other->Publish();
   worklist_->Merge(other->worklist_);
 }
 
 template <typename EntryType, int SegmentSize>
-void Worklist<EntryType, SegmentSize>::Local::PublishPushSegment() {
+template <WorklistLocalDirectionality local_directionality>
+void Worklist<EntryType, SegmentSize>::LocalImpl<
+    local_directionality>::PublishPushSegment() {
+  if (local_directionality == WorklistLocalDirectionality::kPopOnly)
+    UNREACHABLE();
   worklist_->Push(push_segment_);
   push_segment_ = NewSegment();
 }
 
 template <typename EntryType, int SegmentSize>
-void Worklist<EntryType, SegmentSize>::Local::PublishPopSegment() {
+template <WorklistLocalDirectionality local_directionality>
+void Worklist<EntryType, SegmentSize>::LocalImpl<
+    local_directionality>::PublishPopSegment() {
+  if (local_directionality == WorklistLocalDirectionality::kPushOnly)
+    UNREACHABLE();
   worklist_->Push(pop_segment_);
   pop_segment_ = NewSegment();
 }
 
 template <typename EntryType, int SegmentSize>
-bool Worklist<EntryType, SegmentSize>::Local::StealPopSegment() {
+template <WorklistLocalDirectionality local_directionality>
+bool Worklist<EntryType,
+              SegmentSize>::LocalImpl<local_directionality>::StealPopSegment() {
+  if (local_directionality == WorklistLocalDirectionality::kPushOnly)
+    UNREACHABLE();
   if (worklist_->IsEmpty()) return false;
   Segment* new_segment = nullptr;
   if (worklist_->Pop(&new_segment)) {
