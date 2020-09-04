@@ -333,6 +333,26 @@ TEST(OldLargeObjectSpace) {
   CHECK(lo->AllocateRaw(lo_size).IsRetry());
 }
 
+// This test verfies that a GetCodeObjectRegistry gets created for a
+// CODE_LO_SPACE (and not only for a CODE_SPACE).
+//
+// If the CodeObjectRegistry does not get created it can result in a
+// segmentation fault in Heap::AllocateRaw which has the following
+// chain of function calls:
+// MemoryChunk::FromHeapObject(heap_object)
+//     ->GetCodeObjectRegistry()
+//     ->RegisterNewlyAllocatedCodeObject(heap_object.address());
+TEST(CodeLargeObjectSpace) {
+  CodeLargeObjectSpace* clo = CcTest::heap()->code_lo_space();
+  CHECK_NOT_NULL(clo);
+
+  AllocationResult allocation = clo->AllocateRaw(Page::kPageSize);
+  i::HeapObject heap_object;
+  CHECK(allocation.To(&heap_object));
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(heap_object);
+  CHECK(chunk->GetCodeObjectRegistry() != nullptr);
+}
+
 #ifndef DEBUG
 // The test verifies that committed size of a space is less then some threshold.
 // Debug builds pull in all sorts of additional instrumentation that increases

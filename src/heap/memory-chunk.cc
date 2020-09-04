@@ -147,7 +147,8 @@ MemoryChunk* MemoryChunk::Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
     }
   }
 
-  if (chunk->owner()->identity() == CODE_SPACE) {
+  if (chunk->owner()->identity() == CODE_SPACE ||
+      chunk->owner()->identity() == CODE_LO_SPACE) {
     chunk->code_object_registry_ = new CodeObjectRegistry();
   } else {
     chunk->code_object_registry_ = nullptr;
