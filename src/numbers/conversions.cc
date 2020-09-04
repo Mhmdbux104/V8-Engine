@@ -246,10 +246,11 @@ class StringToIntHelper {
   void set_state(State state) { state_ = state; }
 
  private:
+  bool CheckTermination();
   template <class Char>
   void DetectRadixInternal(Char current, int length);
   template <class Char>
-  void ParseInternal(Char start);
+  bool ParseChunkInternal(Char start);
 
   LocalIsolate* isolate_;
   Handle<String> subject_;
@@ -280,19 +281,44 @@ void StringToIntHelper<LocalIsolate>::ParseInt() {
   AllocateResult();
   HandleSpecialCases();
   if (state_ != State::kRunning) return;
-  {
-    DisallowHeapAllocation no_gc;
-    if (IsOneByte()) {
-      Vector<const uint8_t> vector = GetOneByteVector();
-      DCHECK_EQ(length_, vector.length());
-      ParseInternal(vector.begin());
-    } else {
-      Vector<const uc16> vector = GetTwoByteVector();
-      DCHECK_EQ(length_, vector.length());
-      ParseInternal(vector.begin());
+  do {
+    {
+      DisallowHeapAllocation no_gc;
+      if (IsOneByte()) {
+        Vector<const uint8_t> vector = GetOneByteVector();
+        DCHECK_EQ(length_, vector.length());
+        if (ParseChunkInternal(vector.begin())) {
+          break;
+        }
+      } else {
+        Vector<const uc16> vector = GetTwoByteVector();
+        DCHECK_EQ(length_, vector.length());
+        if (ParseChunkInternal(vector.begin())) {
+          break;
+        }
+      }
     }
-  }
+
+    // The flat vector handle is temporarily released after parsing 10kb
+    // in order to invoke interrupts which may in turn invoke GC.
+    if (CheckTermination()) {
+      set_state(State::kError);
+      break;
+    }
+  } while (true);
   DCHECK_NE(state_, State::kRunning);
+}
+
+template <typename LocalIsolate>
+bool StringToIntHelper<LocalIsolate>::CheckTermination() {
+  return false;
+}
+
+template <>
+bool StringToIntHelper<Isolate>::CheckTermination() {
+  StackLimitCheck interrupt_check(isolate());
+  return interrupt_check.InterruptRequested() &&
+         isolate()->stack_guard()->HandleInterrupts().IsException(isolate());
 }
 
 template <typename LocalIsolate>
@@ -377,9 +403,11 @@ void StringToIntHelper<LocalIsolate>::DetectRadixInternal(Char current,
 
 template <typename LocalIsolate>
 template <class Char>
-void StringToIntHelper<LocalIsolate>::ParseInternal(Char start) {
+bool StringToIntHelper<LocalIsolate>::ParseChunkInternal(Char start) {
+  const int kChunkSize = 10240;
   Char current = start + cursor_;
   Char end = start + length_;
+  Char break_pos = current + kChunkSize;
 
   // The following code causes accumulating rounding error for numbers greater
   // than ~2^56. It's explicitly allowed in the spec: "if R is not 2, 4, 8, 10,
@@ -433,13 +461,20 @@ void StringToIntHelper<LocalIsolate>::ParseInternal(Char start) {
 
     // Update the value and skip the part in the string.
     ResultMultiplyAdd(multiplier, part);
-  } while (!done);
 
-  if (!allow_trailing_junk_ && AdvanceToNonspace(&current, end)) {
-    return set_state(State::kJunk);
-  }
+    // Set final state
+    if (done) {
+      if (!allow_trailing_junk_ && AdvanceToNonspace(&current, end)) {
+        set_state(State::kJunk);
+      } else {
+        set_state(State::kDone);
+      }
+      return true;
+    }
+  } while (current < break_pos);
 
-  return set_state(State::kDone);
+  cursor_ = static_cast<int>(current - start);
+  return false;
 }
 
 class NumberParseIntHelper : public StringToIntHelper<Isolate> {
