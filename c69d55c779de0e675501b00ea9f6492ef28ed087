@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "328038d1_c0bd09d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450842
+      },
+      "writtenOn": "2020-09-04T03:43:15Z",
+      "side": 1,
+      "message": "This is another attempt at the fix started here:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2384166\n\nThank you for reverting the problematic commit discovered by ClusterFuzz. I should have caught that issue on my own but I realize now I was developing with `DCHECK` disabled, so that\u0027s my fault as a newcomer.\n\nI took another look at the implementation and found out that the fix needs to touch some more files, but it isn\u0027t too hairy overall.\n\nFirst I changed the parse function to run in chunks of about 10kb. It might parse a character or two more than 10kb because the break is checked in the outer multiply-add loop instead of the inner 32-bit accumulator loop. The flat string vector is released in between chunks so that we can run interrupts. My sense is that this release/reflatten pattern isn\u0027t too expensive since it already occurs in between radix detection and parsing. If there is some performance overhead it\u0027s overshadowed by the rest of the work anyway.\n\nThe next issue is what to do in the error case. Currently, if you give `StringToBigInt` data it can\u0027t parse it will return an empty handle. The empty handle is a signal that that a new `SyntaxError` needs to be thrown. With these changes now an empty handle might also mean that there\u0027s an exception pending. I just take a peek at `has_pending_exception()` in a few places to disambiguate the two cases and it\u0027s not a problem. This pattern isn\u0027t super common in the rest of the codebase, but it isn\u0027t rare either. I wanted to point that out because I\u0027m not sure if it\u0027s a best practice.\n\nFinally, now that `StringToBigInt` may return an arbitrary exception we need to handle that all the way down the call stack. Two functions `BigInt::CompareToString` and `BigInt::EqualToString` were updated to return maybes and the callers of those functions have been updated accordingly.",
+      "revId": "c69d55c779de0e675501b00ea9f6492ef28ed087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
