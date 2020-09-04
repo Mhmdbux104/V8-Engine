@@ -142,12 +142,12 @@ void TurboAssembler::PushCommonFrame(Register marker_reg) {
 }
 
 void TurboAssembler::PushStandardFrame(Register function_reg) {
-  int offset = -StandardFrameConstants::kContextOffset;
+  int offset = -StandardFrameConstants::kContextOffset + kPointerSize;
   if (function_reg.is_valid()) {
-    Push(ra, fp, cp, function_reg);
+    Push(ra, fp, cp, function_reg, kJavaScriptCallArgCountRegister);
     offset += kPointerSize;
   } else {
-    Push(ra, fp, cp);
+    Push(ra, fp, cp, kJavaScriptCallArgCountRegister);
   }
   Daddu(fp, sp, Operand(offset));
 }
