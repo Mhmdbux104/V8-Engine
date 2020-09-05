@@ -149,8 +149,9 @@ v8::StartupData CreateSnapshotDataBlob(v8::Isolate* isolate,
   timer.Start();
 
   v8::StartupData result = i::CreateSnapshotDataBlobInternal(
-      v8::SnapshotCreator::FunctionCodeHandling::kClear, embedded_source,
-      isolate);
+      i::FLAG_eager_compile ? v8::SnapshotCreator::FunctionCodeHandling::kKeep
+                            : v8::SnapshotCreator::FunctionCodeHandling::kClear,
+      embedded_source, isolate, i::FLAG_eager_compile);
 
   if (i::FLAG_profile_deserialization) {
     i::PrintF("Creating snapshot took %0.3f ms\n",
@@ -221,7 +222,7 @@ int main(int argc, char** argv) {
   std::string usage = "Usage: " + std::string(argv[0]) +
                       " [--startup-src=file]" + " [--startup-blob=file]" +
                       " [--embedded-src=file]" + " [--embedded-variant=label]" +
-                      " [--target-arch=arch]" +
+                      " [--eager-compile]" + " [--target-arch=arch]" +
                       " [--target-os=os] [extras]\n\n";
   int result = i::FlagList::SetFlagsFromCommandLine(
       &argc, argv, true, HelpOptions(HelpOptions::kExit, usage.c_str()));
@@ -249,8 +250,8 @@ int main(int argc, char** argv) {
 
     std::unique_ptr<char> embed_script(
         GetExtraCode(argc >= 2 ? argv[1] : nullptr, "embedding"));
-    std::unique_ptr<char> warmup_script(
-        GetExtraCode(argc >= 3 ? argv[2] : nullptr, "warm up"));
+    std::unique_ptr<char> warmup_script(GetExtraCode(
+        argc >= 3 && !i::FLAG_eager_compile ? argv[2] : nullptr, "warm up"));
 
     i::DisableEmbeddedBlobRefcounting();
     v8::StartupData blob;

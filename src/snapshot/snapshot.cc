@@ -627,7 +627,8 @@ void SnapshotImpl::CheckVersion(const v8::StartupData* data) {
 namespace {
 
 bool RunExtraCode(v8::Isolate* isolate, v8::Local<v8::Context> context,
-                  const char* utf8_source, const char* name) {
+                  const char* utf8_source, const char* name,
+                  bool eager_compile = false) {
   v8::Context::Scope context_scope(context);
   v8::TryCatch try_catch(isolate);
   v8::Local<v8::String> source_string;
@@ -639,8 +640,15 @@ bool RunExtraCode(v8::Isolate* isolate, v8::Local<v8::Context> context,
   v8::ScriptOrigin origin(resource_name);
   v8::ScriptCompiler::Source source(source_string, origin);
   v8::Local<v8::Script> script;
-  if (!v8::ScriptCompiler::Compile(context, &source).ToLocal(&script))
-    return false;
+  if (eager_compile) {
+    if (!v8::ScriptCompiler::Compile(context, &source,
+                                     v8::ScriptCompiler::kEagerCompile)
+             .ToLocal(&script))
+      return false;
+  } else {
+    if (!v8::ScriptCompiler::Compile(context, &source).ToLocal(&script))
+      return false;
+  }
   if (script->Run(context).IsEmpty()) return false;
   CHECK(!try_catch.HasCaught());
   return true;
@@ -650,7 +658,7 @@ bool RunExtraCode(v8::Isolate* isolate, v8::Local<v8::Context> context,
 
 v8::StartupData CreateSnapshotDataBlobInternal(
     v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
-    const char* embedded_source, v8::Isolate* isolate) {
+    const char* embedded_source, v8::Isolate* isolate, bool eager_compile) {
   // If no isolate is passed in, create it (and a new context) from scratch.
   if (isolate == nullptr) isolate = v8::Isolate::Allocate();
 
@@ -660,7 +668,8 @@ v8::StartupData CreateSnapshotDataBlobInternal(
     v8::HandleScope scope(isolate);
     v8::Local<v8::Context> context = v8::Context::New(isolate);
     if (embedded_source != nullptr &&
-        !RunExtraCode(isolate, context, embedded_source, "<embedded>")) {
+        !RunExtraCode(isolate, context, embedded_source, "<embedded>",
+                      eager_compile)) {
       return {};
     }
     snapshot_creator.SetDefaultContext(context);

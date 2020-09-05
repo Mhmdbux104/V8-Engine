@@ -30,7 +30,8 @@ extern void FreeCurrentEmbeddedBlob();
 
 extern v8::StartupData CreateSnapshotDataBlobInternal(
     v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
-    const char* embedded_source, v8::Isolate* isolate);
+    const char* embedded_source, v8::Isolate* isolate,
+    bool eager_compile = false);
 extern v8::StartupData WarmUpSnapshotDataBlobInternal(
     v8::StartupData cold_snapshot_blob, const char* warmup_source);
 
