@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f115a3b9_399bcc7a",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-06T16:39:39Z",
+      "side": 1,
+      "message": "nit: The name \"insertion_point\" is misleading here. In fact, I think you can rewrite this to use std::binary_search, which should make the code a bit simpler.",
+      "revId": "167df149bb337796920b50bb5108ac89607aa11f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
