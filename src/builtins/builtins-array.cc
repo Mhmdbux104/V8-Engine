@@ -3,22 +3,31 @@
 // found in the LICENSE file.
 
 #include "src/base/logging.h"
-#include "src/builtins/builtins-utils-inl.h"
+#include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-factory.h"
 #include "src/debug/debug.h"
 #include "src/execution/isolate.h"
-#include "src/execution/protectors-inl.h"
+#include "src/execution/protectors.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/logging/counters.h"
+#include "src/numbers/conversions.h"
 #include "src/objects/contexts.h"
-#include "src/objects/elements-inl.h"
+#include "src/objects/dictionary-inl.h"
+#include "src/objects/elements.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-function.h"
 #include "src/objects/lookup.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/prototype.h"
 #include "src/objects/smi.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

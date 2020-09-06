@@ -2,15 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include <stdint.h>
+#include "src/numbers/fixed-dtoa.h"
 
+#include <stdint.h>
 #include <cmath>
 
 #include "src/base/logging.h"
 #include "src/utils/utils.h"
-
 #include "src/numbers/double.h"
-#include "src/numbers/fixed-dtoa.h"
 
 namespace v8 {
 namespace internal {

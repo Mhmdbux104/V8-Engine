@@ -5,11 +5,15 @@
 #include "src/objects/map-updater.h"
 
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/handles/handles.h"
+#include "src/handles/maybe-handles-inl.h"
 #include "src/objects/field-type.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/layout-descriptor.h"
 #include "src/objects/objects.h"
 #include "src/objects/property-details.h"
+#include "src/objects/property.h"
 #include "src/objects/transitions.h"
 
 namespace v8 {

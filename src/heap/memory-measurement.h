@@ -69,7 +69,7 @@ class V8_EXPORT_PRIVATE NativeContextInferrer {
   // It should be initialized to the context that will be used for the object
   // if the inference is not successful. The function performs more work if the
   // context is the shared context.
-  V8_INLINE bool Infer(Isolate* isolate, Map map, HeapObject object,
+   bool Infer(Isolate* isolate, Map map, HeapObject object,
                        Address* native_context);
 
  private:
@@ -81,7 +81,7 @@ class V8_EXPORT_PRIVATE NativeContextInferrer {
 // Maintains mapping from native contexts to their sizes.
 class V8_EXPORT_PRIVATE NativeContextStats {
  public:
-  V8_INLINE void IncrementSize(Address context, Map map, HeapObject object,
+   void IncrementSize(Address context, Map map, HeapObject object,
                                size_t size);
 
   size_t Get(Address context) const {
@@ -93,7 +93,7 @@ class V8_EXPORT_PRIVATE NativeContextStats {
   void Merge(const NativeContextStats& other);
 
  private:
-  V8_INLINE bool HasExternalBytes(Map map);
+   bool HasExternalBytes(Map map);
   void IncrementExternalSize(Address context, Map map, HeapObject object);
   std::unordered_map<Address, size_t> size_by_context_;
 };

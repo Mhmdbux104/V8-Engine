@@ -6,7 +6,6 @@
 
 #include "include/v8-platform.h"
 #include "src/base/logging.h"
-
 #if defined(LEAK_SANITIZER)
 #include <sanitizer/lsan_interface.h>
 #endif

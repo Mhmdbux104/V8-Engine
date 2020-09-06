@@ -22,11 +22,9 @@
 #include <time.h>
 #include <ucontext.h>  // walkstack(), getcontext()
 #include <unistd.h>  // getpagesize(), usleep()
-
 #include <cmath>
 
 #undef MAP_TYPE
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform-posix.h"
 #include "src/base/platform/platform.h"

@@ -4,26 +4,65 @@
 
 #include "src/objects/elements.h"
 
+#include "src/common/globals.h"
 #include "src/common/message-template.h"
+#include "src/common/ptr-compr-inl.h"
 #include "src/execution/arguments.h"
 #include "src/execution/frames.h"
-#include "src/execution/isolate-inl.h"
-#include "src/execution/protectors-inl.h"
+#include "src/execution/isolate.h"
+#include "src/execution/protectors.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/factory.h"
-#include "src/heap/heap-inl.h"  // For MaxNumberToStringCacheSize.
-#include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/numbers/conversions.h"
-#include "src/objects/arguments-inl.h"
+#include "src/objects/arguments.h"
+#include "src/objects/dictionary-inl.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/js-array.h"
 #include "src/objects/keys.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/lookup.h"
+#include "src/objects/memset-tagged-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/slots-atomic-inl.h"
 #include "src/objects/slots.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/sanitizer/tsan.h"
 #include "src/utils/utils.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "torque-generated/exported-class-definitions-tq-inl.h"
 #include "torque-generated/exported-class-definitions-tq.h"
+
+namespace v8 {
+namespace internal {
+
+V8_WARN_UNUSED_RESULT ExceptionStatus
+ElementsAccessor::CollectElementIndices(Handle<JSObject> object,
+                                        KeyAccumulator* keys) {
+  return CollectElementIndices(
+      object, handle(object->elements(), keys->isolate()), keys);
+}
+
+MaybeHandle<FixedArray> ElementsAccessor::PrependElementIndices(
+    Handle<JSObject> object, Handle<FixedArray> keys, GetKeysConversion convert,
+    PropertyFilter filter) {
+  return PrependElementIndices(object,
+                               handle(object->elements(), object->GetIsolate()),
+                               keys, convert, filter);
+}
+
+bool ElementsAccessor::HasElement(JSObject holder, uint32_t index,
+                                         PropertyFilter filter) {
+  return HasElement(holder, index, holder.elements(), filter);
+}
+
+}  // namespace internal
+}  // namespace v8
+
 
 // Each concrete ElementsAccessor can handle exactly one ElementsKind,
 // several abstract ElementsAccessor classes are used to allow sharing

@@ -2,13 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/builtins/builtins-utils-inl.h"
+#include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
-#include "src/heap/heap-inl.h"  // For ToBoolean.
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
-#include "src/objects/frame-array-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/frame-array.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/shared-function-info.h"
 #include "src/objects/stack-frame-info.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

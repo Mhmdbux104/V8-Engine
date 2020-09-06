@@ -2,15 +2,27 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/execution/isolate-inl.h"
+#include "src/objects/osr-optimized-code-cache.h"
+
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/objects/code.h"
+#include "src/objects/fixed-array.h"
 #include "src/objects/maybe-object.h"
 #include "src/objects/shared-function-info.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 
-#include "src/objects/osr-optimized-code-cache.h"
+#include "src/objects/tagged-field-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+OBJECT_CONSTRUCTORS_IMPL_NONINLINE(OSROptimizedCodeCache, WeakFixedArray)
+CAST_ACCESSOR(OSROptimizedCodeCache)
+
 
 const int OSROptimizedCodeCache::kInitialLength;
 const int OSROptimizedCodeCache::kMaxLength;
@@ -221,3 +233,6 @@ bool OSROptimizedCodeCache::NeedsTrimming(int num_valid_entries,
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

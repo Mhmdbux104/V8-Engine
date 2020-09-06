@@ -6,7 +6,6 @@
 #define V8_COMPILER_BACKEND_INSTRUCTION_CODES_H_
 
 #include <iosfwd>
-
 #if V8_TARGET_ARCH_ARM
 #include "src/compiler/backend/arm/instruction-codes-arm.h"
 #elif V8_TARGET_ARCH_ARM64

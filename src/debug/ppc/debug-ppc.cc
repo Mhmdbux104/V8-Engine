@@ -5,7 +5,6 @@
 #if V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_PPC64
 
 #include "src/debug/debug.h"
-
 #include "src/codegen/macro-assembler.h"
 #include "src/debug/liveedit.h"
 #include "src/execution/frames-inl.h"

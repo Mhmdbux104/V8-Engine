@@ -14,7 +14,7 @@
 #include "src/objects/fixed-array.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/js-promise.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 
 namespace v8 {

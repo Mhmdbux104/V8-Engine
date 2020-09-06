@@ -4,7 +4,6 @@
 
 #include "src/debug/wasm/gdb-server/wasm-module-debug.h"
 
-#include "src/api/api-inl.h"
 #include "src/api/api.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/frames.h"

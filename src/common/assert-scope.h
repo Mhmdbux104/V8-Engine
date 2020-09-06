@@ -6,7 +6,6 @@
 #define V8_COMMON_ASSERT_SCOPE_H_
 
 #include <stdint.h>
-
 #include <memory>
 
 #include "src/base/macros.h"

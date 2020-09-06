@@ -41,7 +41,6 @@
 #include "src/inspector/protocol/Runtime.h"
 #include "src/inspector/v8-console.h"
 #include "src/inspector/v8-debugger.h"
-
 #include "include/v8.h"
 
 namespace v8_inspector {

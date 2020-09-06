@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/compiler/machine-operator.h"
+
 #include <type_traits>
 
 #include "src/compiler/opcodes.h"

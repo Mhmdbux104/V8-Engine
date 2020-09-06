@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include <stdint.h>
-#include "src/base/logging.h"
-#include "src/utils/utils.h"
-
 #include "src/numbers/fast-dtoa.h"
 
+#include <stdint.h>
+
+#include "src/base/logging.h"
+#include "src/utils/utils.h"
 #include "src/numbers/cached-powers.h"
 #include "src/numbers/diy-fp.h"
 #include "src/numbers/double.h"

@@ -3,22 +3,19 @@
 // found in the LICENSE file.
 
 #include "src/execution/arm64/simulator-arm64.h"
-
 #if defined(USE_SIMULATOR)
-
 #include <stdlib.h>
 #include <cmath>
 #include <cstdarg>
 #include <type_traits>
-
 #include "src/base/lazy-instance.h"
 #include "src/base/overflowing-math.h"
-#include "src/codegen/arm64/decoder-arm64-inl.h"
+#include "src/codegen/arm64/decoder-arm64.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/diagnostics/disasm.h"
 #include "src/heap/combined-heap.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/utils/ostreams.h"
 

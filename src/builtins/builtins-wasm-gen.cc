@@ -7,7 +7,8 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/codegen/interface-descriptors.h"
-#include "src/objects/objects-inl.h"
+#include "src/execution/frame-constants.h"
+#include "src/objects/objects.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-opcodes.h"
 

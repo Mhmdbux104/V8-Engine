@@ -28,7 +28,6 @@
 #include "src/objects/property-details.h"
 #include "src/objects/tagged-impl.h"
 #include "src/utils/utils.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -277,60 +276,60 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   constexpr Object() : TaggedImpl(kNullAddress) {}
   explicit constexpr Object(Address ptr) : TaggedImpl(ptr) {}
 
-  V8_INLINE bool IsTaggedIndex() const;
+   bool IsTaggedIndex() const;
 
 #define IS_TYPE_FUNCTION_DECL(Type) \
-  V8_INLINE bool Is##Type() const;  \
-  V8_INLINE bool Is##Type(const Isolate* isolate) const;
+   bool Is##Type() const;  \
+   bool Is##Type(const Isolate* isolate) const;
   OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DECL)
   HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DECL)
   IS_TYPE_FUNCTION_DECL(HashTableBase)
   IS_TYPE_FUNCTION_DECL(SmallOrderedHashTable)
 #undef IS_TYPE_FUNCTION_DECL
-  V8_INLINE bool IsNumber(ReadOnlyRoots roots) const;
+   bool IsNumber(ReadOnlyRoots roots) const;
 
 // Oddball checks are faster when they are raw pointer comparisons, so the
 // isolate/read-only roots overloads should be preferred where possible.
 #define IS_TYPE_FUNCTION_DECL(Type, Value)              \
-  V8_INLINE bool Is##Type(Isolate* isolate) const;      \
-  V8_INLINE bool Is##Type(LocalIsolate* isolate) const; \
-  V8_INLINE bool Is##Type(ReadOnlyRoots roots) const;   \
-  V8_INLINE bool Is##Type() const;
+   bool Is##Type(Isolate* isolate) const;      \
+   bool Is##Type(LocalIsolate* isolate) const; \
+   bool Is##Type(ReadOnlyRoots roots) const;   \
+   bool Is##Type() const;
   ODDBALL_LIST(IS_TYPE_FUNCTION_DECL)
   IS_TYPE_FUNCTION_DECL(NullOrUndefined, /* unused */)
 #undef IS_TYPE_FUNCTION_DECL
 
-  V8_INLINE bool IsZero() const;
-  V8_INLINE bool IsNoSharedNameSentinel() const;
-  V8_INLINE bool IsPrivateSymbol() const;
-  V8_INLINE bool IsPublicSymbol() const;
+   bool IsZero() const;
+   bool IsNoSharedNameSentinel() const;
+   bool IsPrivateSymbol() const;
+   bool IsPublicSymbol() const;
 
   enum class Conversion { kToNumber, kToNumeric };
 
 #define DECL_STRUCT_PREDICATE(NAME, Name, name) \
-  V8_INLINE bool Is##Name() const;              \
-  V8_INLINE bool Is##Name(const Isolate* isolate) const;
+   bool Is##Name() const;              \
+   bool Is##Name(const Isolate* isolate) const;
   STRUCT_LIST(DECL_STRUCT_PREDICATE)
 #undef DECL_STRUCT_PREDICATE
 
   // ES6, #sec-isarray.  NOT to be confused with %_IsArray.
-  V8_INLINE
+  
   V8_WARN_UNUSED_RESULT static Maybe<bool> IsArray(Handle<Object> object);
 
   // Extract the number.
-  inline double Number() const;
-  V8_INLINE bool IsNaN() const;
-  V8_INLINE bool IsMinusZero() const;
+  double Number() const;
+   bool IsNaN() const;
+   bool IsMinusZero() const;
   V8_EXPORT_PRIVATE bool ToInt32(int32_t* value);
-  inline bool ToUint32(uint32_t* value) const;
+  bool ToUint32(uint32_t* value) const;
 
-  inline Representation OptimalRepresentation(const Isolate* isolate) const;
+  Representation OptimalRepresentation(const Isolate* isolate) const;
 
-  inline ElementsKind OptimalElementsKind(const Isolate* isolate) const;
+  ElementsKind OptimalElementsKind(const Isolate* isolate) const;
 
-  inline bool FitsRepresentation(Representation representation);
+  bool FitsRepresentation(Representation representation);
 
-  inline bool FilterKey(PropertyFilter filter);
+  bool FilterKey(PropertyFilter filter);
 
   Handle<FieldType> OptimalType(Isolate* isolate,
                                 Representation representation);
@@ -343,7 +342,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
 
   // Returns true if the object is of the correct type to be used as a
   // implementation of a JSObject's elements.
-  inline bool HasValidElements();
+  bool HasValidElements();
 
   // ECMA-262 9.2.
   V8_EXPORT_PRIVATE bool BooleanValue(Isolate* isolate);
@@ -367,7 +366,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   // Passing a non-null method_name allows us to give a more informative
   // error message for those cases where ToObject is being called on
   // the receiver of a built-in method.
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<JSReceiver> ToObject(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> ToObject(
       Isolate* isolate, Handle<Object> object,
       const char* method_name = nullptr);
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> ToObjectImpl(
@@ -379,49 +378,49 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
       Isolate* isolate, Handle<Object> object);
 
   // ES6 section 7.1.14 ToPropertyKey
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Name> ToName(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Name> ToName(
       Isolate* isolate, Handle<Object> input);
 
   // ES6 section 7.1.1 ToPrimitive
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToPrimitive(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToPrimitive(
       Handle<Object> input, ToPrimitiveHint hint = ToPrimitiveHint::kDefault);
 
   // ES6 section 7.1.3 ToNumber
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToNumber(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToNumber(
       Isolate* isolate, Handle<Object> input);
 
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToNumeric(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToNumeric(
       Isolate* isolate, Handle<Object> input);
 
   // ES6 section 7.1.4 ToInteger
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToInteger(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToInteger(
       Isolate* isolate, Handle<Object> input);
 
   // ES6 section 7.1.5 ToInt32
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToInt32(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToInt32(
       Isolate* isolate, Handle<Object> input);
 
   // ES6 section 7.1.6 ToUint32
-  V8_WARN_UNUSED_RESULT inline static MaybeHandle<Object> ToUint32(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToUint32(
       Isolate* isolate, Handle<Object> input);
 
   // ES6 section 7.1.12 ToString
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<String> ToString(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<String> ToString(
       Isolate* isolate, Handle<Object> input);
 
   V8_EXPORT_PRIVATE static Handle<String> NoSideEffectsToString(
       Isolate* isolate, Handle<Object> input);
 
   // ES6 section 7.1.14 ToPropertyKey
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToPropertyKey(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToPropertyKey(
       Isolate* isolate, Handle<Object> value);
 
   // ES6 section 7.1.15 ToLength
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToLength(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToLength(
       Isolate* isolate, Handle<Object> input);
 
   // ES6 section 7.1.17 ToIndex
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToIndex(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ToIndex(
       Isolate* isolate, Handle<Object> input, MessageTemplate error_index);
 
   // ES6 section 7.3.9 GetMethod
@@ -445,15 +444,15 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
                                                        Handle<Object> rhs);
 
   // ES6 section 12.9 Relational Operators
-  V8_WARN_UNUSED_RESULT static inline Maybe<bool> GreaterThan(Isolate* isolate,
+  V8_WARN_UNUSED_RESULT static Maybe<bool> GreaterThan(Isolate* isolate,
                                                               Handle<Object> x,
                                                               Handle<Object> y);
-  V8_WARN_UNUSED_RESULT static inline Maybe<bool> GreaterThanOrEqual(
+  V8_WARN_UNUSED_RESULT static Maybe<bool> GreaterThanOrEqual(
       Isolate* isolate, Handle<Object> x, Handle<Object> y);
-  V8_WARN_UNUSED_RESULT static inline Maybe<bool> LessThan(Isolate* isolate,
+  V8_WARN_UNUSED_RESULT static Maybe<bool> LessThan(Isolate* isolate,
                                                            Handle<Object> x,
                                                            Handle<Object> y);
-  V8_WARN_UNUSED_RESULT static inline Maybe<bool> LessThanOrEqual(
+  V8_WARN_UNUSED_RESULT static Maybe<bool> LessThanOrEqual(
       Isolate* isolate, Handle<Object> x, Handle<Object> y);
 
   // ES6 section 7.3.19 OrdinaryHasInstance (C, O).
@@ -482,7 +481,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
               Handle<Object> value,
               StoreOrigin store_origin = StoreOrigin::kMaybeKeyed,
               Maybe<ShouldThrow> should_throw = Nothing<ShouldThrow>());
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> SetPropertyOrElement(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> SetPropertyOrElement(
       Isolate* isolate, Handle<Object> object, Handle<Name> name,
       Handle<Object> value,
       Maybe<ShouldThrow> should_throw = Nothing<ShouldThrow>(),
@@ -509,11 +508,11 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   V8_WARN_UNUSED_RESULT static Maybe<bool> AddDataProperty(
       LookupIterator* it, Handle<Object> value, PropertyAttributes attributes,
       Maybe<ShouldThrow> should_throw, StoreOrigin store_origin);
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetPropertyOrElement(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetPropertyOrElement(
       Isolate* isolate, Handle<Object> object, Handle<Name> name);
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetPropertyOrElement(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetPropertyOrElement(
       Handle<Object> receiver, Handle<Name> name, Handle<JSReceiver> holder);
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetProperty(
       Isolate* isolate, Handle<Object> object, Handle<Name> name);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetPropertyWithAccessor(
@@ -528,16 +527,16 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
       Handle<Object> receiver, Handle<JSReceiver> setter, Handle<Object> value,
       Maybe<ShouldThrow> should_throw);
 
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetElement(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetElement(
       Isolate* isolate, Handle<Object> object, uint32_t index);
 
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> SetElement(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> SetElement(
       Isolate* isolate, Handle<Object> object, uint32_t index,
       Handle<Object> value, ShouldThrow should_throw);
 
   // Returns the permanent hash code associated with this object. May return
   // undefined if not yet created.
-  inline Object GetHash();
+  Object GetHash();
 
   // Returns the permanent hash code associated with this object depending on
   // the actual object type. May create and store a hash code if needed and none
@@ -551,7 +550,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
 
   // A part of SameValue which handles Number vs. Number case.
   // Treats NaN == NaN and +0 != -0.
-  inline static bool SameNumberValue(double number1, double number2);
+  static bool SameNumberValue(double number1, double number2);
 
   // Checks whether this object has the same value as the given one.
   // +0 and -0 are treated equal. Everything else is the same as SameValue.
@@ -570,16 +569,16 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
 
   // Tries to convert an object to an array length. Returns true and sets the
   // output parameter if it succeeds.
-  inline bool ToArrayLength(uint32_t* index) const;
+  bool ToArrayLength(uint32_t* index) const;
 
   // Tries to convert an object to an array index. Returns true and sets the
   // output parameter if it succeeds. Equivalent to ToArrayLength, but does not
   // allow kMaxUInt32.
-  V8_WARN_UNUSED_RESULT inline bool ToArrayIndex(uint32_t* index) const;
+  V8_WARN_UNUSED_RESULT bool ToArrayIndex(uint32_t* index) const;
 
   // Tries to convert an object to an index (in the range 0..size_t::max).
   // Returns true and sets the output parameter if it succeeds.
-  inline bool ToIntegerIndex(size_t* index) const;
+  bool ToIntegerIndex(size_t* index) const;
 
   // Returns true if the result of iterating over the object is the same
   // (including observable effects) as simply accessing the properties between 0
@@ -593,7 +592,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   static void VerifyPointer(Isolate* isolate, Object p);
 #endif
 
-  inline void VerifyApiCallResultType();
+  void VerifyApiCallResultType();
 
   // Prints this object without details.
   V8_EXPORT_PRIVATE void ShortPrint(FILE* out = stdout) const;
@@ -687,7 +686,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   //
   // Despite its size, this needs to be inlined for performance
   // reasons.
-  static inline Object GetSimpleHash(Object object);
+  static Object GetSimpleHash(Object object);
 
   // Helper for SetProperty and SetSuperProperty.
   // Return value is only meaningful if [found] is set to true on return.
@@ -718,6 +717,17 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os, const Object& obj);
 
+uint32_t ObjectAddressForHashing(Address object);
+enum InstanceType : uint16_t;
+bool IsSpecialReceiverInstanceType(InstanceType instance_type);
+
+Handle<Object> MakeEntryPair(Isolate* isolate, size_t index,
+                             Handle<Object> value);
+Handle<Object> MakeEntryPair(Isolate* isolate, Handle<Object> key,
+                             Handle<Object> value);
+WriteBarrierMode GetWriteBarrierModeForObject(
+    HeapObject object, const DisallowHeapAllocation* promise);
+
 struct Brief {
   template <typename TObject>
   explicit Brief(TObject v) : value{v.ptr()} {}
@@ -744,10 +754,10 @@ class MapWord {
   // Normal state: the map word contains a map pointer.
 
   // Create a map word from a map pointer.
-  static inline MapWord FromMap(const Map map);
+  static MapWord FromMap(const Map map);
 
   // View this map word as a map pointer.
-  inline Map ToMap() const;
+  Map ToMap() const;
 
   // Scavenge collection: the map word of live objects in the from space
   // contains a forwarding address (a heap object pointer in the to space).
@@ -755,13 +765,13 @@ class MapWord {
   // True if this map word is a forwarding address for a scavenge
   // collection.  Only valid during a scavenge collection (specifically,
   // when all map words are heap object pointers, i.e. not during a full GC).
-  inline bool IsForwardingAddress() const;
+  bool IsForwardingAddress() const;
 
   // Create a map word from a forwarding address.
-  static inline MapWord FromForwardingAddress(HeapObject object);
+  static MapWord FromForwardingAddress(HeapObject object);
 
   // View this map word as a forwarding address.
-  inline HeapObject ToForwardingAddress();
+  HeapObject ToForwardingAddress();
 
   inline Address ptr() { return value_; }
 
@@ -814,8 +824,8 @@ enum class KeyCollectionMode {
 // iterating or updating after gc.
 class Relocatable {
  public:
-  explicit inline Relocatable(Isolate* isolate);
-  inline virtual ~Relocatable();
+  explicit Relocatable(Isolate* isolate);
+  virtual ~Relocatable();
   virtual void IterateInstance(RootVisitor* v) {}
   virtual void PostGarbageCollection() {}
 

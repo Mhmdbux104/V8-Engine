@@ -16,7 +16,7 @@
 #include "src/compiler/operator-properties.h"
 #include "src/logging/counters.h"
 #include "src/objects/js-generator.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

@@ -7,15 +7,15 @@
 #include "src/api/api.h"
 #include "src/base/logging.h"
 #include "src/codegen/optimized-compilation-info.h"
+#include "src/handles/handles-inl.h"
 #include "src/handles/maybe-handles.h"
-#include "src/objects/objects-inl.h"
-#include "src/roots/roots-inl.h"
+#include "src/objects/objects.h"
+#include "src/roots/roots.h"
 #include "src/utils/address-map.h"
 #include "src/utils/identity-map.h"
-
 #ifdef DEBUG
 // For GetIsolateFromWritableHeapObject.
-#include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #endif
 
 namespace v8 {

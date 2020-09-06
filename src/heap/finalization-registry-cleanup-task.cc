@@ -4,12 +4,14 @@
 
 #include "src/heap/finalization-registry-cleanup-task.h"
 
+#include "src/api/api.h"
 #include "src/execution/frames.h"
 #include "src/execution/interrupts-scope.h"
 #include "src/execution/stack-guard.h"
 #include "src/execution/v8threads.h"
-#include "src/heap/heap-inl.h"
-#include "src/objects/js-weak-refs-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap.h"
+#include "src/objects/js-weak-refs.h"
 #include "src/tracing/trace-event.h"
 
 namespace v8 {

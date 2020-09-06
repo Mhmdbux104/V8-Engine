@@ -10,7 +10,7 @@
 #include "src/init/v8.h"
 #include "src/logging/counters.h"
 #include "src/logging/metrics.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/utils/ostreams.h"
 #include "src/wasm/decoder.h"
 #include "src/wasm/function-body-decoder-impl.h"

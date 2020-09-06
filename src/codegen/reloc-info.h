@@ -201,7 +201,7 @@ class RelocInfo {
   // relative addresses have to be updated as well as absolute addresses
   // inside the code (internal references).
   // Do not forget to flush the icache afterwards!
-  V8_INLINE void apply(intptr_t delta);
+   void apply(intptr_t delta);
 
   // Is the pointer this relocation info refers to coded like a plain pointer
   // or is it strange in some way (e.g. relative or patched into a series of
@@ -233,30 +233,30 @@ class RelocInfo {
 
   // this relocation applies to;
   // can only be called if IsCodeTarget(rmode_) || IsRuntimeEntry(rmode_)
-  V8_INLINE Address target_address();
-  V8_INLINE HeapObject target_object();
+   Address target_address();
+   HeapObject target_object();
 
   // In GC operations, we don't have a host_ pointer. Retrieving a target
   // for COMPRESSED_EMBEDDED_OBJECT mode requires an isolate.
-  V8_INLINE HeapObject target_object_no_host(Isolate* isolate);
-  V8_INLINE Handle<HeapObject> target_object_handle(Assembler* origin);
+   HeapObject target_object_no_host(Isolate* isolate);
+   Handle<HeapObject> target_object_handle(Assembler* origin);
 
-  V8_INLINE void set_target_object(
+   void set_target_object(
       Heap* heap, HeapObject target,
       WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
-  V8_INLINE Address target_runtime_entry(Assembler* origin);
-  V8_INLINE void set_target_runtime_entry(
+   Address target_runtime_entry(Assembler* origin);
+   void set_target_runtime_entry(
       Address target,
       WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
-  V8_INLINE Address target_off_heap_target();
-  V8_INLINE void set_target_external_reference(
+   Address target_off_heap_target();
+   void set_target_external_reference(
       Address, ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   // Returns the address of the constant pool entry where the target address
   // is held.  This should only be called if IsInConstantPool returns true.
-  V8_INLINE Address constant_pool_entry_address();
+   Address constant_pool_entry_address();
 
   // Read the address of the word containing the target_address in an
   // instruction stream.  What this means exactly is architecture-independent.
@@ -264,7 +264,7 @@ class RelocInfo {
   // The serializer uses it to find out how many raw bytes of instruction to
   // output before the next target.  Architecture-independent code shouldn't
   // dereference the pointer it gets back from this.
-  V8_INLINE Address target_address_address();
+   Address target_address_address();
   bool HasTargetAddressAddress() const;
 
   // This indicates how much space a target takes up when deserializing a code
@@ -276,23 +276,23 @@ class RelocInfo {
   // should return the end of the instructions to be patched, allowing the
   // deserializer to deserialize the instructions as raw bytes and put them in
   // place, ready to be patched with the target.
-  V8_INLINE int target_address_size();
+   int target_address_size();
 
   // Read the reference in the instruction this relocation
   // applies to; can only be called if rmode_ is EXTERNAL_REFERENCE.
-  V8_INLINE Address target_external_reference();
+   Address target_external_reference();
 
   // Read the reference in the instruction this relocation
   // applies to; can only be called if rmode_ is INTERNAL_REFERENCE.
-  V8_INLINE Address target_internal_reference();
+   Address target_internal_reference();
 
   // Return the reference address this relocation applies to;
   // can only be called if rmode_ is INTERNAL_REFERENCE.
-  V8_INLINE Address target_internal_reference_address();
+   Address target_internal_reference_address();
 
   // Wipe out a relocation to a fixed value, used for making snapshots
   // reproducible.
-  V8_INLINE void WipeOut();
+   void WipeOut();
 
   template <typename ObjectVisitor>
   void Visit(ObjectVisitor* visitor) {
@@ -385,15 +385,15 @@ class RelocInfoWriter {
   static constexpr int kMaxSize = 1 + 4 + 1 + 1 + kSystemPointerSize;
 
  private:
-  inline uint32_t WriteLongPCJump(uint32_t pc_delta);
+  uint32_t WriteLongPCJump(uint32_t pc_delta);
 
-  inline void WriteShortTaggedPC(uint32_t pc_delta, int tag);
-  inline void WriteShortData(intptr_t data_delta);
+  void WriteShortTaggedPC(uint32_t pc_delta, int tag);
+  void WriteShortData(intptr_t data_delta);
 
-  inline void WriteMode(RelocInfo::Mode rmode);
-  inline void WriteModeAndPC(uint32_t pc_delta, RelocInfo::Mode rmode);
-  inline void WriteIntData(int data_delta);
-  inline void WriteData(intptr_t data_delta);
+  void WriteMode(RelocInfo::Mode rmode);
+  void WriteModeAndPC(uint32_t pc_delta, RelocInfo::Mode rmode);
+  void WriteIntData(int data_delta);
+  void WriteData(intptr_t data_delta);
 
   byte* pos_;
   byte* last_pc_;

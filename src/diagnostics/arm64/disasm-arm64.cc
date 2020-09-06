@@ -2,17 +2,16 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/diagnostics/arm64/disasm-arm64.h"
+
 #include <assert.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-
 #if V8_TARGET_ARCH_ARM64
-
 #include "src/base/platform/platform.h"
-#include "src/codegen/arm64/decoder-arm64-inl.h"
+#include "src/codegen/arm64/decoder-arm64.h"
 #include "src/codegen/arm64/utils-arm64.h"
-#include "src/diagnostics/arm64/disasm-arm64.h"
 #include "src/diagnostics/disasm.h"
 
 namespace v8 {

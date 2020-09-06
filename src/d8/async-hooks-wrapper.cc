@@ -3,8 +3,9 @@
 // found in the LICENSE file.
 
 #include "src/d8/async-hooks-wrapper.h"
+
 #include "src/d8/d8.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 
 namespace v8 {
 

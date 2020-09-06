@@ -5,19 +5,30 @@
 #include "src/wasm/module-instantiate.h"
 
 #include "src/asmjs/asm-js.h"
+#include "src/handles/handles-inl.h"
 #include "src/logging/counters.h"
 #include "src/logging/metrics.h"
-#include "src/numbers/conversions-inl.h"
+#include "src/numbers/conversions.h"
+#include "src/objects/bigint.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/lookup.h"
+#include "src/objects/map.h"
+#include "src/objects/oddball.h"
 #include "src/objects/property-descriptor.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/utils/utils.h"
 #include "src/wasm/module-compiler.h"
+#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-constants.h"
 #include "src/wasm/wasm-external-refs.h"
 #include "src/wasm/wasm-import-wrapper-cache.h"
 #include "src/wasm/wasm-module.h"
-#include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-subtyping.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 #define TRACE(...)                                      \
   do {                                                  \

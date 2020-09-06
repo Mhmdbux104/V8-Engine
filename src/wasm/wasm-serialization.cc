@@ -4,9 +4,9 @@
 
 #include "src/wasm/wasm-serialization.h"
 
+#include "src/codegen/assembler-arch.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/external-reference-table.h"
-#include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/runtime/runtime.h"
 #include "src/snapshot/code-serializer.h"
@@ -17,8 +17,8 @@
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-code-manager.h"
+#include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-module.h"
-#include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"
 

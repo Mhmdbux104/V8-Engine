@@ -4,43 +4,81 @@
 
 #include "src/ic/ic.h"
 
-#include "src/api/api-arguments-inl.h"
+#include "src/api/api-arguments.h"
 #include "src/api/api.h"
 #include "src/ast/ast.h"
 #include "src/base/bits.h"
 #include "src/base/logging.h"
 #include "src/builtins/accessors.h"
+#include "src/codegen/assembler-inl.h"
 #include "src/codegen/code-factory.h"
+#include "src/debug/debug.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-inl.h"
-#include "src/execution/protectors-inl.h"
+#include "src/execution/isolate.h"
+#include "src/execution/protectors.h"
 #include "src/execution/runtime-profiler.h"
 #include "src/handles/handles-inl.h"
+#include "src/handles/maybe-handles-inl.h"
 #include "src/ic/call-optimization.h"
-#include "src/ic/handler-configuration-inl.h"
-#include "src/ic/ic-inl.h"
+#include "src/ic/handler-configuration.h"
+#include "src/ic/ic.h"
 #include "src/ic/ic-stats.h"
 #include "src/ic/stub-cache.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/api-callbacks.h"
-#include "src/objects/data-handler-inl.h"
+#include "src/objects/data-handler.h"
 #include "src/objects/field-type.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/heap-number-inl.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/module-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-function.h"
+#include "src/objects/layout-descriptor.h"
+#include "src/objects/lookup.h"
+#include "src/objects/module.h"
+#include "src/objects/oddball.h"
+#include "src/objects/property-cell.h"
 #include "src/objects/prototype.h"
-#include "src/objects/struct-inl.h"
+#include "src/objects/struct.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/objects/tagged-index.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/runtime/runtime.h"
 #include "src/tracing/trace-event.h"
 #include "src/tracing/tracing-category-observer.h"
 #include "src/utils/ostreams.h"
 
+#include "torque-generated/class-definitions-tq-inl.h"
+
+
 namespace v8 {
 namespace internal {
+
+void IC::update_receiver_map(Handle<Object> receiver) {
+  if (receiver->IsSmi()) {
+    receiver_map_ = isolate_->factory()->heap_number_map();
+  } else {
+    receiver_map_ = handle(HeapObject::cast(*receiver).map(), isolate_);
+  }
+}
+
+bool IC::IsHandler(MaybeObject object) {
+  HeapObject heap_object;
+  return (object->IsSmi() && (object.ptr() != kNullAddress)) ||
+         (object->GetHeapObjectIfWeak(&heap_object) &&
+          (heap_object.IsMap() || heap_object.IsPropertyCell())) ||
+         (object->GetHeapObjectIfStrong(&heap_object) &&
+          (heap_object.IsDataHandler() || heap_object.IsCode()));
+}
+
+bool IC::vector_needs_update() {
+  if (state() == NO_FEEDBACK) return false;
+  return (!vector_set_ &&
+          (state() != MEGAMORPHIC ||
+           nexus()->GetFeedbackExtra().ToSmi().value() != ELEMENT));
+}
+
 
 char IC::TransitionMarkFromState(IC::State state) {
   switch (state) {
@@ -2965,3 +3003,4 @@ RUNTIME_FUNCTION(Runtime_HasElementWithInterceptor) {
 
 }  // namespace internal
 }  // namespace v8
+

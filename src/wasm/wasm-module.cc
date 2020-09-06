@@ -2,26 +2,32 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/wasm/wasm-module.h"
+
 #include <functional>
 #include <memory>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/debug/interface-types.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/simulator.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/init/v8.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/js-array.h"
 #include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/property-descriptor.h"
 #include "src/snapshot/snapshot.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-js.h"
-#include "src/wasm/wasm-module.h"
-#include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

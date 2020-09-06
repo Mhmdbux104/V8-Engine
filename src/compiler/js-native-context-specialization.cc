@@ -4,7 +4,7 @@
 
 #include "src/compiler/js-native-context-specialization.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/builtins/accessors.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/string-constants.h"
@@ -19,13 +19,14 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/property-access-builder.h"
 #include "src/compiler/type-cache.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/numbers/dtoa.h"
 #include "src/objects/feedback-vector.h"
-#include "src/objects/field-index-inl.h"
+#include "src/objects/field-index.h"
 #include "src/objects/heap-number.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/js-array.h"
+#include "src/objects/property-cell.h"
 #include "src/objects/templates.h"
 
 namespace v8 {

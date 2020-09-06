@@ -47,9 +47,9 @@ class SemiSpace : public Space {
         current_page_(nullptr),
         pages_used_(0) {}
 
-  inline bool Contains(HeapObject o) const;
-  inline bool Contains(Object o) const;
-  inline bool ContainsSlow(Address a) const;
+  bool Contains(HeapObject o) const;
+  bool Contains(Object o) const;
+  bool ContainsSlow(Address a) const;
 
   void SetUp(size_t initial_capacity, size_t maximum_capacity);
   void TearDown();
@@ -212,7 +212,7 @@ class SemiSpaceObjectIterator : public ObjectIterator {
   // Create an iterator over the allocated objects in the given to-space.
   explicit SemiSpaceObjectIterator(NewSpace* space);
 
-  inline HeapObject Next() override;
+  HeapObject Next() override;
 
  private:
   void Initialize(Address start, Address end);
@@ -240,9 +240,9 @@ class V8_EXPORT_PRIVATE NewSpace
 
   ~NewSpace() override { TearDown(); }
 
-  inline bool ContainsSlow(Address a) const;
-  inline bool Contains(Object o) const;
-  inline bool Contains(HeapObject o) const;
+  bool ContainsSlow(Address a) const;
+  bool Contains(Object o) const;
+  bool Contains(HeapObject o) const;
 
   // Tears down the space.  Heap memory was not allocated by the space, so it
   // is not deallocated here.
@@ -390,11 +390,11 @@ class V8_EXPORT_PRIVATE NewSpace
   // Set the age mark in the active semispace.
   void set_age_mark(Address mark) { to_space_.set_age_mark(mark); }
 
-  V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult
+  V8_WARN_UNUSED_RESULT  AllocationResult
   AllocateRaw(int size_in_bytes, AllocationAlignment alignment,
               AllocationOrigin origin = AllocationOrigin::kRuntime);
 
-  V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRawSynchronized(
+  V8_WARN_UNUSED_RESULT AllocationResult AllocateRawSynchronized(
       int size_in_bytes, AllocationAlignment alignment,
       AllocationOrigin origin = AllocationOrigin::kRuntime);
 
@@ -408,9 +408,9 @@ class V8_EXPORT_PRIVATE NewSpace
   // it in steps to guarantee that the observers are notified periodically.
   void UpdateInlineAllocationLimit(size_t size_in_bytes) override;
 
-  inline bool ToSpaceContainsSlow(Address a) const;
-  inline bool ToSpaceContains(Object o) const;
-  inline bool FromSpaceContains(Object o) const;
+  bool ToSpaceContainsSlow(Address a) const;
+  bool ToSpaceContains(Object o) const;
+  bool FromSpaceContains(Object o) const;
 
   // Try to switch the active semispace to a new, empty, page.
   // Returns false if this isn't possible or reasonable (i.e., there
@@ -475,11 +475,11 @@ class V8_EXPORT_PRIVATE NewSpace
   VirtualMemory reservation_;
 
   // Internal allocation methods.
-  V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult
+  V8_WARN_UNUSED_RESULT  AllocationResult
   AllocateFastAligned(int size_in_bytes, int* aligned_size_in_bytes,
                       AllocationAlignment alignment, AllocationOrigin origin);
 
-  V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult
+  V8_WARN_UNUSED_RESULT  AllocationResult
   AllocateFastUnaligned(int size_in_bytes, AllocationOrigin origin);
 
   V8_WARN_UNUSED_RESULT AllocationResult

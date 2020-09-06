@@ -19,15 +19,19 @@
 
 #include "src/objects/bigint.h"
 
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/factory.h"
-#include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/numbers/conversions.h"
 #include "src/numbers/double.h"
-#include "src/objects/heap-number-inl.h"
-#include "src/objects/instance-type-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/instance-type.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

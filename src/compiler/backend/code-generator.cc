@@ -6,7 +6,7 @@
 
 #include "src/base/iterator.h"
 #include "src/codegen/assembler-inl.h"
-#include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/macro-assembler.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/string-constants.h"
 #include "src/compiler/backend/code-generator-impl.h"
@@ -16,10 +16,17 @@
 #include "src/compiler/wasm-compiler.h"
 #include "src/diagnostics/eh-frame.h"
 #include "src/execution/frames.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
+#include "src/objects/oddball.h"
+#include "src/objects/pod-array-inl.h"
 #include "src/objects/smi.h"
+#include "src/roots/is-root-handle-inl.h"
 #include "src/utils/address-map.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

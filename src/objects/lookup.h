@@ -47,18 +47,18 @@ class V8_EXPORT_PRIVATE LookupIterator final {
 
   class Key {
    public:
-    inline Key(Isolate* isolate, double index);
+    Key(Isolate* isolate, double index);
     // {name} might be a string representation of an element index.
-    inline Key(Isolate* isolate, Handle<Name> name);
+    Key(Isolate* isolate, Handle<Name> name);
     // {valid_key} is a Name or Number.
-    inline Key(Isolate* isolate, Handle<Object> valid_key);
+    Key(Isolate* isolate, Handle<Object> valid_key);
     // {key} could be anything.
     Key(Isolate* isolate, Handle<Object> key, bool* success);
 
     bool is_element() { return index_ != LookupIterator::kInvalidIndex; }
     Handle<Name> name() const { return name_; }
     size_t index() const { return index_; }
-    inline Handle<Name> GetName(Isolate* isolate);
+    Handle<Name> GetName(Isolate* isolate);
 
    private:
     Handle<Name> name_;
@@ -66,28 +66,28 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   };
 
   // {name} is guaranteed to be a property name (and not e.g. "123").
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
+  LookupIterator(Isolate* isolate, Handle<Object> receiver,
                         Handle<Name> name,
                         Configuration configuration = DEFAULT);
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
+  LookupIterator(Isolate* isolate, Handle<Object> receiver,
                         Handle<Name> name, Handle<JSReceiver> holder,
                         Configuration configuration = DEFAULT);
 
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
+  LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
                         Configuration configuration = DEFAULT);
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
+  LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
                         Handle<JSReceiver> holder,
                         Configuration configuration = DEFAULT);
 
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
+  LookupIterator(Isolate* isolate, Handle<Object> receiver,
                         const Key& key, Configuration configuration = DEFAULT);
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
+  LookupIterator(Isolate* isolate, Handle<Object> receiver,
                         const Key& key, Handle<JSReceiver> holder,
                         Configuration configuration = DEFAULT);
 
   // Usable for cases where "holder" is not necessarily a JSReceiver (a separate
   // overloaded constructor is not possible).
-  static inline LookupIterator LookupWithReceiver(
+  static LookupIterator LookupWithReceiver(
       Isolate* isolate, Handle<Object> receiver, const Key& key,
       Handle<Object> holder, Configuration configuration = DEFAULT);
 
@@ -99,8 +99,8 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   Isolate* isolate() const { return isolate_; }
   State state() const { return state_; }
 
-  inline Handle<Name> name() const;
-  inline Handle<Name> GetName();
+  Handle<Name> name() const;
+  Handle<Name> GetName();
   size_t index() const { return index_; }
   uint32_t array_index() const {
     DCHECK_LE(index_, JSArray::kMaxArrayIndex);
@@ -113,7 +113,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   // Returns true if this LookupIterator has an index that counts as an
   // element for the given object (up to kMaxArrayIndex for JSArrays,
   // any integer for JSTypedArrays).
-  inline bool IsElement(JSReceiver object) const;
+  bool IsElement(JSReceiver object) const;
 
   bool IsFound() const { return state_ != NOT_FOUND; }
   void Next();
@@ -127,12 +127,12 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   Handle<Object> GetReceiver() const { return receiver_; }
 
   template <class T>
-  inline Handle<T> GetStoreTarget() const;
-  inline bool is_dictionary_holder() const;
-  inline Handle<Map> transition_map() const;
-  inline Handle<PropertyCell> transition_cell() const;
+  Handle<T> GetStoreTarget() const;
+  bool is_dictionary_holder() const;
+  Handle<Map> transition_map() const;
+  Handle<PropertyCell> transition_cell() const;
   template <class T>
-  inline Handle<T> GetHolder() const;
+  Handle<T> GetHolder() const;
 
   bool HolderIsReceiver() const;
   bool HolderIsReceiverOrHiddenPrototype() const;
@@ -145,13 +145,13 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   bool HasAccess() const;
 
   /* PROPERTY */
-  inline bool ExtendingNonExtensible(Handle<JSReceiver> receiver);
+  bool ExtendingNonExtensible(Handle<JSReceiver> receiver);
   void PrepareForDataProperty(Handle<Object> value);
   void PrepareTransitionToDataProperty(Handle<JSReceiver> receiver,
                                        Handle<Object> value,
                                        PropertyAttributes attributes,
                                        StoreOrigin store_origin);
-  inline bool IsCacheableTransition();
+  bool IsCacheableTransition();
   void ApplyTransitionToDataProperty(Handle<JSReceiver> receiver);
   void ReconfigureDataProperty(Handle<Object> value,
                                PropertyAttributes attributes);
@@ -183,13 +183,13 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   int GetAccessorIndex() const;
   Handle<PropertyCell> GetPropertyCell() const;
   Handle<Object> GetAccessors() const;
-  inline Handle<InterceptorInfo> GetInterceptor() const;
+  Handle<InterceptorInfo> GetInterceptor() const;
   Handle<InterceptorInfo> GetInterceptorForFailedAccessCheck() const;
   Handle<Object> GetDataValue(AllocationPolicy allocation_policy =
                                   AllocationPolicy::kAllocationAllowed) const;
   void WriteDataValue(Handle<Object> value, bool initializing_store);
-  inline void UpdateProtector();
-  static inline void UpdateProtector(Isolate* isolate, Handle<Object> receiver,
+  void UpdateProtector();
+  static void UpdateProtector(Isolate* isolate, Handle<Object> receiver,
                                      Handle<Name> name);
 
   // Lookup a 'cached' private property for an accessor.
@@ -200,7 +200,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
  private:
   static const size_t kInvalidIndex = std::numeric_limits<size_t>::max();
 
-  inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
+  LookupIterator(Isolate* isolate, Handle<Object> receiver,
                         Handle<Name> name, size_t index,
                         Handle<JSReceiver> holder, Configuration configuration);
 
@@ -220,7 +220,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
 
   Handle<Map> GetReceiverMap() const;
 
-  V8_WARN_UNUSED_RESULT inline JSReceiver NextHolder(Map map);
+  V8_WARN_UNUSED_RESULT JSReceiver NextHolder(Map map);
 
   bool is_js_array_element(bool is_element) const {
     return is_element && index_ <= JSArray::kMaxArrayIndex;
@@ -254,21 +254,21 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   template <bool is_element>
   bool SkipInterceptor(JSObject holder);
   template <bool is_element>
-  inline InterceptorInfo GetInterceptor(JSObject holder) const;
+  InterceptorInfo GetInterceptor(JSObject holder) const;
 
   bool check_interceptor() const {
     return (configuration_ & kInterceptor) != 0;
   }
-  inline InternalIndex descriptor_number() const;
-  inline InternalIndex dictionary_entry() const;
+  InternalIndex descriptor_number() const;
+  InternalIndex dictionary_entry() const;
 
-  static inline Configuration ComputeConfiguration(Isolate* isolate,
+  static Configuration ComputeConfiguration(Isolate* isolate,
                                                    Configuration configuration,
                                                    Handle<Name> name);
 
   static Handle<JSReceiver> GetRootForNonJSReceiver(
       Isolate* isolate, Handle<Object> receiver, size_t index = kInvalidIndex);
-  static inline Handle<JSReceiver> GetRoot(Isolate* isolate,
+  static Handle<JSReceiver> GetRoot(Isolate* isolate,
                                            Handle<Object> receiver,
                                            size_t index = kInvalidIndex);
 

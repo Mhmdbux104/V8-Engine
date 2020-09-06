@@ -27,18 +27,19 @@
 
 #include "src/diagnostics/perf-jit.h"
 
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 // Only compile the {PerfJitLogger} on Linux.
 #if V8_OS_LINUX
-
 #include <fcntl.h>
 #include <sys/mman.h>
 #include <unistd.h>
 #include <memory>
-
 #include "src/codegen/assembler.h"
 #include "src/codegen/source-position-table.h"
 #include "src/diagnostics/eh-frame.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/shared-function-info.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/utils/ostreams.h"

@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "include/cppgc/allocation.h"
-
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc/object-allocator.h"

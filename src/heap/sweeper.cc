@@ -4,14 +4,16 @@
 
 #include "src/heap/sweeper.h"
 
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
 #include "src/heap/code-object-registry.h"
-#include "src/heap/free-list-inl.h"
+#include "src/heap/free-list.h"
 #include "src/heap/gc-tracer.h"
-#include "src/heap/invalidated-slots-inl.h"
+#include "src/heap/invalidated-slots.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/remembered-set.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

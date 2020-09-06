@@ -6,7 +6,6 @@
 #define V8_LOGGING_LOG_UTILS_H_
 
 #include <stdio.h>
-
 #include <atomic>
 #include <cstdarg>
 #include <memory>

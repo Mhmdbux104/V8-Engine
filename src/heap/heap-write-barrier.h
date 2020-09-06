@@ -41,17 +41,18 @@ void GenerationalEphemeronKeyBarrier(EphemeronHashTable table, ObjectSlot slot,
                                      Object value);
 void GenerationalBarrierForCode(Code host, RelocInfo* rinfo, HeapObject object);
 
-inline bool IsReadOnlyHeapObject(HeapObject object);
+bool IsReadOnlyHeapObject(HeapObject object);
+bool ObjectInYoungGeneration(Object object);
 
 class V8_EXPORT_PRIVATE WriteBarrier {
  public:
-  static inline void Marking(HeapObject host, ObjectSlot, Object value);
-  static inline void Marking(HeapObject host, HeapObjectSlot, HeapObject value);
-  static inline void Marking(HeapObject host, MaybeObjectSlot,
+  static void Marking(HeapObject host, ObjectSlot, Object value);
+  static void Marking(HeapObject host, HeapObjectSlot, HeapObject value);
+  static void Marking(HeapObject host, MaybeObjectSlot,
                              MaybeObject value);
-  static inline void Marking(Code host, RelocInfo*, HeapObject value);
-  static inline void Marking(JSArrayBuffer host, ArrayBufferExtension*);
-  static inline void Marking(Map host, DescriptorArray,
+  static void Marking(Code host, RelocInfo*, HeapObject value);
+  static void Marking(JSArrayBuffer host, ArrayBufferExtension*);
+  static void Marking(Map host, DescriptorArray,
                              int number_of_own_descriptors);
   // It is invoked from generated code and has to take raw addresses.
   static int MarkingFromCode(Address raw_host, Address raw_slot);
@@ -67,7 +68,7 @@ class V8_EXPORT_PRIVATE WriteBarrier {
                           ArrayBufferExtension*);
   static void MarkingSlow(Heap* heap, Map host, DescriptorArray,
                           int number_of_own_descriptors);
-  static inline base::Optional<Heap*> GetHeapIfMarking(HeapObject object);
+  static base::Optional<Heap*> GetHeapIfMarking(HeapObject object);
 };
 
 }  // namespace internal

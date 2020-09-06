@@ -98,14 +98,12 @@
 /* Nb: this file might be included in a file compiled with -ansi.  So
    we can't use C++ style "//" comments nor the "asm" keyword (instead
    use "__asm__"). */
-
 /* Derive some tags indicating what the target platform is.  Note
    that in this file we're using the compiler's CPP symbols for
    identifying architectures, which are different to the ones we use
    within the rest of Valgrind.  Note, __powerpc__ is active for both
    32 and 64-bit PPC, whereas __powerpc64__ is only active for the
    latter (on Linux, that is).
-
    Misc note: how to find out what's predefined in gcc by default:
    gcc -Wp,-dM somefile.c
 */
@@ -118,8 +116,6 @@
 #undef PLAT_ppc64_linux
 #undef PLAT_arm_linux
 #undef PLAT_s390x_linux
-
-
 #if defined(__APPLE__) && defined(__i386__)
 #  define PLAT_x86_darwin 1
 #elif defined(__APPLE__) && defined(__x86_64__)
@@ -146,13 +142,10 @@
 #    define NVALGRIND 1
 #  endif
 #endif
-
-
 /* ------------------------------------------------------------------ */
 /* ARCHITECTURE SPECIFICS for SPECIAL INSTRUCTIONS.  There is nothing */
 /* in here of use to end-users -- skip to the next section.           */
 /* ------------------------------------------------------------------ */
-
 /*
  * VALGRIND_DO_CLIENT_REQUEST(): a statement that invokes a Valgrind client
  * request. Accepts both pointers and integers as arguments.
@@ -161,16 +154,13 @@
  * client request and whose value equals the client request result. Accepts
  * both pointers and integers as arguments.
  */
-
 #define VALGRIND_DO_CLIENT_REQUEST(_zzq_rlval, _zzq_default,            \
                                    _zzq_request, _zzq_arg1, _zzq_arg2,  \
                                    _zzq_arg3, _zzq_arg4, _zzq_arg5)     \
   { (_zzq_rlval) = VALGRIND_DO_CLIENT_REQUEST_EXPR((_zzq_default),      \
                         (_zzq_request), (_zzq_arg1), (_zzq_arg2),       \
                         (_zzq_arg3), (_zzq_arg4), (_zzq_arg5)); }
-
 #if defined(NVALGRIND)
-
 /* Define NVALGRIND to completely remove the Valgrind magic sequence
    from the compiled code (analogous to NDEBUG's effects on
    assert()) */
@@ -178,36 +168,29 @@
         _zzq_default, _zzq_request,                               \
         _zzq_arg1, _zzq_arg2, _zzq_arg3, _zzq_arg4, _zzq_arg5)    \
       (_zzq_default)
-
 #else  /* ! NVALGRIND */
-
 /* The following defines the magic code sequences which the JITter
    spots and handles magically.  Don't look too closely at them as
    they will rot your brain.
-
    The assembly code sequences for all architectures is in this one
    file.  This is because this file must be stand-alone, and we don't
    want to have multiple files.
-
    For VALGRIND_DO_CLIENT_REQUEST, we must ensure that the default
    value gets put in the return slot, so that everything works when
    this is executed not under Valgrind.  Args are passed in a memory
    block, and so there's no intrinsic limit to the number that could
    be passed, but it's currently five.
-
    The macro args are:
       _zzq_rlval    result lvalue
       _zzq_default  default value (result returned when running on real CPU)
       _zzq_request  request code
       _zzq_arg1..5  request params
-
    The other two macros are used to support function wrapping, and are
    a lot simpler.  VALGRIND_GET_NR_CONTEXT returns the value of the
    guest's NRADDR pseudo-register and whatever other information is
    needed to safely run the call original from the wrapper: on
    ppc64-linux, the R2 value at the divert point is also needed.  This
    information is abstracted into a user-visible type, OrigFn.
-
    VALGRIND_CALL_NOREDIR_* behaves the same as the following on the
    guest, but guarantees that the branch instruction will not be
    redirected: x86: call *%eax, amd64: call *%rax, ppc32/ppc64:
@@ -215,22 +198,17 @@
    complete inline asm, since it needs to be combined with more magic
    inline asm stuff to be useful.
 */
-
 /* ------------------------- x86-{linux,darwin} ---------------- */
-
 #if defined(PLAT_x86_linux)  ||  defined(PLAT_x86_darwin)  \
     ||  (defined(PLAT_x86_win32) && defined(__GNUC__))
-
 typedef
    struct {
       unsigned int nraddr; /* where's the code? */
    }
    OrigFn;
-
 #define __SPECIAL_INSTRUCTION_PREAMBLE                            \
                      "roll $3,  %%edi ; roll $13, %%edi\n\t"      \
                      "roll $29, %%edi ; roll $19, %%edi\n\t"
-
 #define VALGRIND_DO_CLIENT_REQUEST_EXPR(                          \
         _zzq_default, _zzq_request,                               \
         _zzq_arg1, _zzq_arg2, _zzq_arg3, _zzq_arg4, _zzq_arg5)    \
@@ -252,7 +230,6 @@ typedef
                     );                                            \
     _zzq_result;                                                  \
   })
-
 #define VALGRIND_GET_NR_CONTEXT(_zzq_rlval)                       \
   { volatile OrigFn* _zzq_orig = &(_zzq_rlval);                   \
     volatile unsigned int __addr;                                 \
@@ -265,29 +242,22 @@ typedef
                     );                                            \
     _zzq_orig->nraddr = __addr;                                   \
   }
-
 #define VALGRIND_CALL_NOREDIR_EAX                                 \
                      __SPECIAL_INSTRUCTION_PREAMBLE               \
                      /* call-noredir *%EAX */                     \
                      "xchgl %%edx,%%edx\n\t"
 #endif /* PLAT_x86_linux || PLAT_x86_darwin || (PLAT_x86_win32 && __GNUC__) */
-
 /* ------------------------- x86-Win32 ------------------------- */
-
 #if defined(PLAT_x86_win32) && !defined(__GNUC__)
-
 typedef
    struct {
       unsigned int nraddr; /* where's the code? */
    }
    OrigFn;
-
 #if defined(_MSC_VER)
-
 #define __SPECIAL_INSTRUCTION_PREAMBLE                            \
                      __asm rol edi, 3  __asm rol edi, 13          \
                      __asm rol edi, 29 __asm rol edi, 19
-
 #define VALGRIND_DO_CLIENT_REQUEST_EXPR(                          \
         _zzq_default, _zzq_request,                               \
         _zzq_arg1, _zzq_arg2, _zzq_arg3, _zzq_arg4, _zzq_arg5)    \
@@ -295,7 +265,6 @@ typedef
         (uintptr_t)(_zzq_request), (uintptr_t)(_zzq_arg1),        \
         (uintptr_t)(_zzq_arg2), (uintptr_t)(_zzq_arg3),           \
         (uintptr_t)(_zzq_arg4), (uintptr_t)(_zzq_arg5))
-
 static __inline uintptr_t
 valgrind_do_client_request_expr(uintptr_t _zzq_default, uintptr_t _zzq_request,
                                 uintptr_t _zzq_arg1, uintptr_t _zzq_arg2,
@@ -318,7 +287,6 @@ valgrind_do_client_request_expr(uintptr_t _zzq_default, uintptr_t _zzq_request,
     }
     return _zzq_result;
 }
-
 #define VALGRIND_GET_NR_CONTEXT(_zzq_rlval)                       \
   { volatile OrigFn* _zzq_orig = &(_zzq_rlval);                   \
     volatile unsigned int __addr;                                 \
@@ -329,29 +297,21 @@ valgrind_do_client_request_expr(uintptr_t _zzq_default, uintptr_t _zzq_request,
     }                                                             \
     _zzq_orig->nraddr = __addr;                                   \
   }
-
 #define VALGRIND_CALL_NOREDIR_EAX ERROR
-
 #else
 #error Unsupported compiler.
 #endif
-
 #endif /* PLAT_x86_win32 */
-
 /* ------------------------ amd64-{linux,darwin} --------------- */
-
 #if defined(PLAT_amd64_linux)  ||  defined(PLAT_amd64_darwin)
-
 typedef
    struct {
       uint64_t nraddr; /* where's the code? */
    }
    OrigFn;
-
 #define __SPECIAL_INSTRUCTION_PREAMBLE                            \
                      "rolq $3,  %%rdi ; rolq $13, %%rdi\n\t"      \
                      "rolq $61, %%rdi ; rolq $51, %%rdi\n\t"
-
 #define VALGRIND_DO_CLIENT_REQUEST_EXPR(                          \
         _zzq_default, _zzq_request,                               \
         _zzq_arg1, _zzq_arg2, _zzq_arg3, _zzq_arg4, _zzq_arg5)    \
@@ -373,7 +333,6 @@ typedef
                     );                                            \
     _zzq_result;                                                  \
     })
-
 #define VALGRIND_GET_NR_CONTEXT(_zzq_rlval)                       \
   { volatile OrigFn* _zzq_orig = &(_zzq_rlval);                   \
     volatile uint64_t __addr;                       \
@@ -386,27 +345,21 @@ typedef
                     );                                            \
     _zzq_orig->nraddr = __addr;                                   \
   }
-
 #define VALGRIND_CALL_NOREDIR_RAX                                 \
                      __SPECIAL_INSTRUCTION_PREAMBLE               \
                      /* call-noredir *%RAX */                     \
                      "xchgq %%rdx,%%rdx\n\t"
 #endif /* PLAT_amd64_linux || PLAT_amd64_darwin */
-
 /* ------------------------ ppc32-linux ------------------------ */
-
 #if defined(PLAT_ppc32_linux)
-
 typedef
    struct {
       unsigned int nraddr; /* where's the code? */
    }
    OrigFn;
-
 #define __SPECIAL_INSTRUCTION_PREAMBLE                            \
                      "rlwinm 0,0,3,0,0  ; rlwinm 0,0,13,0,0\n\t"  \
                      "rlwinm 0,0,29,0,0 ; rlwinm 0,0,19,0,0\n\t"
-
 #define VALGRIND_DO_CLIENT_REQUEST_EXPR(                          \
         _zzq_default, _zzq_request,                               \
         _zzq_arg1, _zzq_arg2, _zzq_arg3, _zzq_arg4, _zzq_arg5)    \
@@ -433,7 +386,6 @@ typedef
                      : "cc", "memory", "r3", "r4");               \
     _zzq_result;                                                  \
     })
-
 #define VALGRIND_GET_NR_CONTEXT(_zzq_rlval)                       \
   { volatile OrigFn* _zzq_orig = &(_zzq_rlval);                   \
     unsigned int __addr;                                          \
@@ -447,28 +399,22 @@ typedef
                     );                                            \
     _zzq_orig->nraddr = __addr;                                   \
   }
-
 #define VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11                   \
                      __SPECIAL_INSTRUCTION_PREAMBLE               \
                      /* branch-and-link-to-noredir *%R11 */       \
                      "or 3,3,3\n\t"
 #endif /* PLAT_ppc32_linux */
-
 /* ------------------------ ppc64-linux ------------------------ */
-
 #if defined(PLAT_ppc64_linux)
-
 typedef
    struct {
       uint64_t nraddr; /* where's the code? */
       uint64_t r2;  /* what tocptr do we need? */
    }
    OrigFn;
-
 #define __SPECIAL_INSTRUCTION_PREAMBLE                            \
                      "rotldi 0,0,3  ; rotldi 0,0,13\n\t"          \
                      "rotldi 0,0,61 ; rotldi 0,0,51\n\t"
-
 #define VALGRIND_DO_CLIENT_REQUEST_EXPR(                          \
         _zzq_default, _zzq_request,                               \
         _zzq_arg1, _zzq_arg2, _zzq_arg3, _zzq_arg4, _zzq_arg5)    \
@@ -492,7 +438,6 @@ typedef
                      : "cc", "memory");                           \
     _zzq_result;                                                  \
   })
-
 #define VALGRIND_GET_NR_CONTEXT(_zzq_rlval)                       \
   { volatile OrigFn* _zzq_orig = &(_zzq_rlval);                   \
     register uint64_t __addr __asm__("r3");         \
@@ -513,28 +458,21 @@ typedef
                     );                                            \
     _zzq_orig->r2 = __addr;                                       \
   }
-
 #define VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R11                   \
                      __SPECIAL_INSTRUCTION_PREAMBLE               \
                      /* branch-and-link-to-noredir *%R11 */       \
                      "or 3,3,3\n\t"
-
 #endif /* PLAT_ppc64_linux */
-
 /* ------------------------- arm-linux ------------------------- */
-
 #if defined(PLAT_arm_linux)
-
 typedef
    struct {
       unsigned int nraddr; /* where's the code? */
    }
    OrigFn;
-
 #define __SPECIAL_INSTRUCTION_PREAMBLE                            \
             "mov r12, r12, ror #3  ; mov r12, r12, ror #13 \n\t"  \
             "mov r12, r12, ror #29 ; mov r12, r12, ror #19 \n\t"
-
 #define VALGRIND_DO_CLIENT_REQUEST_EXPR(                          \
         _zzq_default, _zzq_request,                               \
         _zzq_arg1, _zzq_arg2, _zzq_arg3, _zzq_arg4, _zzq_arg5)    \
@@ -559,7 +497,6 @@ typedef
                      : "cc","memory", "r3", "r4");                \
     _zzq_result;                                                  \
   })
-
 #define VALGRIND_GET_NR_CONTEXT(_zzq_rlval)                       \
   { volatile OrigFn* _zzq_orig = &(_zzq_rlval);                   \
     unsigned int __addr;                                          \
@@ -573,24 +510,18 @@ typedef
                     );                                            \
     _zzq_orig->nraddr = __addr;                                   \
   }
-
 #define VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_R4                    \
                      __SPECIAL_INSTRUCTION_PREAMBLE               \
                      /* branch-and-link-to-noredir *%R4 */        \
                      "orr r12, r12, r12\n\t"
-
 #endif /* PLAT_arm_linux */
-
 /* ------------------------ s390x-linux ------------------------ */
-
 #if defined(PLAT_s390x_linux)
-
 typedef
   struct {
      uint64_t nraddr; /* where's the code? */
   }
   OrigFn;
-
 /* __SPECIAL_INSTRUCTION_PREAMBLE will be used to identify Valgrind specific
  * code. This detection is implemented in platform specific toIR.c
  * (e.g. VEX/priv/guest_s390_decoder.c).
@@ -600,11 +531,9 @@ typedef
                      "lr 1,1\n\t"                                \
                      "lr 2,2\n\t"                                \
                      "lr 3,3\n\t"
-
 #define __CLIENT_REQUEST_CODE "lr 2,2\n\t"
 #define __GET_NR_CONTEXT_CODE "lr 3,3\n\t"
 #define __CALL_NO_REDIR_CODE  "lr 4,4\n\t"
-
 #define VALGRIND_DO_CLIENT_REQUEST_EXPR(                         \
        _zzq_default, _zzq_request,                               \
        _zzq_arg1, _zzq_arg2, _zzq_arg3, _zzq_arg4, _zzq_arg5)    \
@@ -631,7 +560,6 @@ typedef
                    );                                            \
    _zzq_result;                                                  \
  })
-
 #define VALGRIND_GET_NR_CONTEXT(_zzq_rlval)                      \
  { volatile OrigFn* _zzq_orig = &(_zzq_rlval);                   \
    volatile uint64_t __addr;                       \
@@ -644,23 +572,16 @@ typedef
                    );                                            \
    _zzq_orig->nraddr = __addr;                                   \
  }
-
 #define VALGRIND_CALL_NOREDIR_R1                                 \
                     __SPECIAL_INSTRUCTION_PREAMBLE               \
                     __CALL_NO_REDIR_CODE
-
 #endif /* PLAT_s390x_linux */
-
 /* Insert assembly code for other platforms here... */
-
 #endif /* NVALGRIND */
-
-
 /* ------------------------------------------------------------------ */
 /* PLATFORM SPECIFICS for FUNCTION WRAPPING.  This is all very        */
 /* ugly.  It's the least-worst tradeoff I can think of.               */
 /* ------------------------------------------------------------------ */
-
 /* This section defines magic (a.k.a appalling-hack) macros for doing
    guaranteed-no-redirection macros, so as to get from function
    wrappers to the functions they are wrapping.  The whole point is to
@@ -668,82 +589,60 @@ typedef
    special no-redirect call pseudo-instruction that the JIT
    understands and handles specially.  This section is long and
    repetitious, and I can't see a way to make it shorter.
-
    The naming scheme is as follows:
-
       CALL_FN_{W,v}_{v,W,WW,WWW,WWWW,5W,6W,7W,etc}
-
    'W' stands for "word" and 'v' for "void".  Hence there are
    different macros for calling arity 0, 1, 2, 3, 4, etc, functions,
    and for each, the possibility of returning a word-typed result, or
    no result.
 */
-
 /* Use these to write the name of your wrapper.  NOTE: duplicates
    VG_WRAP_FUNCTION_Z{U,Z} in pub_tool_redir.h. */
-
 /* Use an extra level of macroisation so as to ensure the soname/fnname
    args are fully macro-expanded before pasting them together. */
 #define VG_CONCAT4(_aa,_bb,_cc,_dd) _aa##_bb##_cc##_dd
-
 #define I_WRAP_SONAME_FNNAME_ZU(soname,fnname)                    \
    VG_CONCAT4(_vgwZU_,soname,_,fnname)
-
 #define I_WRAP_SONAME_FNNAME_ZZ(soname,fnname)                    \
    VG_CONCAT4(_vgwZZ_,soname,_,fnname)
-
 /* Use this macro from within a wrapper function to collect the
    context (address and possibly other info) of the original function.
    Once you have that you can then use it in one of the CALL_FN_
    macros.  The type of the argument _lval is OrigFn. */
 #define VALGRIND_GET_ORIG_FN(_lval)  VALGRIND_GET_NR_CONTEXT(_lval)
-
 /* Derivatives of the main macros below, for calling functions
    returning void. */
-
 #define CALL_FN_v_v(fnptr)                                        \
    do { volatile unsigned long _junk;                             \
         CALL_FN_W_v(_junk,fnptr); } while (0)
-
 #define CALL_FN_v_W(fnptr, arg1)                                  \
    do { volatile unsigned long _junk;                             \
         CALL_FN_W_W(_junk,fnptr,arg1); } while (0)
-
 #define CALL_FN_v_WW(fnptr, arg1,arg2)                            \
    do { volatile unsigned long _junk;                             \
         CALL_FN_W_WW(_junk,fnptr,arg1,arg2); } while (0)
-
 #define CALL_FN_v_WWW(fnptr, arg1,arg2,arg3)                      \
    do { volatile unsigned long _junk;                             \
         CALL_FN_W_WWW(_junk,fnptr,arg1,arg2,arg3); } while (0)
-
 #define CALL_FN_v_WWWW(fnptr, arg1,arg2,arg3,arg4)                \
    do { volatile unsigned long _junk;                             \
         CALL_FN_W_WWWW(_junk,fnptr,arg1,arg2,arg3,arg4); } while (0)
-
 #define CALL_FN_v_5W(fnptr, arg1,arg2,arg3,arg4,arg5)             \
    do { volatile unsigned long _junk;                             \
         CALL_FN_W_5W(_junk,fnptr,arg1,arg2,arg3,arg4,arg5); } while (0)
-
 #define CALL_FN_v_6W(fnptr, arg1,arg2,arg3,arg4,arg5,arg6)        \
    do { volatile unsigned long _junk;                             \
         CALL_FN_W_6W(_junk,fnptr,arg1,arg2,arg3,arg4,arg5,arg6); } while (0)
-
 #define CALL_FN_v_7W(fnptr, arg1,arg2,arg3,arg4,arg5,arg6,arg7)   \
    do { volatile unsigned long _junk;                             \
         CALL_FN_W_7W(_junk,fnptr,arg1,arg2,arg3,arg4,arg5,arg6,arg7); } while (0)
-
 /* ------------------------- x86-{linux,darwin} ---------------- */
-
 #if defined(PLAT_x86_linux)  ||  defined(PLAT_x86_darwin)
-
 /* These regs are trashed by the hidden call.  No need to mention eax
    as gcc can already see that, plus causes gcc to bomb. */
 #define __CALLER_SAVED_REGS /*"eax"*/ "ecx", "edx"
-
 /* These CALL_FN_ macros assume that on x86-linux, sizeof(unsigned
    long) == 4. */
-
 #define CALL_FN_W_v(lval, orig)                                   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -759,7 +658,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_W(lval, orig, arg1)                             \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -779,7 +677,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WW(lval, orig, arg1,arg2)                       \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -801,7 +698,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWW(lval, orig, arg1,arg2,arg3)                 \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -825,7 +721,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWWW(lval, orig, arg1,arg2,arg3,arg4)           \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -850,7 +745,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_5W(lval, orig, arg1,arg2,arg3,arg4,arg5)        \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -878,7 +772,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_6W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6)   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -908,7 +801,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_7W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7)                            \
    do {                                                           \
@@ -941,7 +833,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_8W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8)                       \
    do {                                                           \
@@ -975,7 +866,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_9W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8,arg9)                  \
    do {                                                           \
@@ -1012,7 +902,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_10W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                   arg7,arg8,arg9,arg10)           \
    do {                                                           \
@@ -1051,7 +940,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_11W(lval, orig, arg1,arg2,arg3,arg4,arg5,       \
                                   arg6,arg7,arg8,arg9,arg10,      \
                                   arg11)                          \
@@ -1093,7 +981,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_12W(lval, orig, arg1,arg2,arg3,arg4,arg5,       \
                                   arg6,arg7,arg8,arg9,arg10,      \
                                   arg11,arg12)                    \
@@ -1136,46 +1023,35 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #endif /* PLAT_x86_linux || PLAT_x86_darwin */
-
 /* ------------------------ amd64-{linux,darwin} --------------- */
-
 #if defined(PLAT_amd64_linux)  ||  defined(PLAT_amd64_darwin)
-
 /* ARGREGS: rdi rsi rdx rcx r8 r9 (the rest on stack in R-to-L order) */
-
 /* These regs are trashed by the hidden call. */
 #define __CALLER_SAVED_REGS /*"rax",*/ "rcx", "rdx", "rsi",       \
                             "rdi", "r8", "r9", "r10", "r11"
-
 /* This is all pretty complex.  It's so as to make stack unwinding
    work reliably.  See bug 243270.  The basic problem is the sub and
    add of 128 of %rsp in all of the following macros.  If gcc believes
    the CFA is in %rsp, then unwinding may fail, because what's at the
    CFA is not what gcc "expected" when it constructs the CFIs for the
    places where the macros are instantiated.
-
    But we can't just add a CFI annotation to increase the CFA offset
    by 128, to match the sub of 128 from %rsp, because we don't know
    whether gcc has chosen %rsp as the CFA at that point, or whether it
    has chosen some other register (eg, %rbp).  In the latter case,
    adding a CFI annotation to change the CFA offset is simply wrong.
-
    So the solution is to get hold of the CFA using
    __builtin_dwarf_cfa(), put it in a known register, and add a
    CFI annotation to say what the register is.  We choose %rbp for
    this (perhaps perversely), because:
-
    (1) %rbp is already subject to unwinding.  If a new register was
        chosen then the unwinder would have to unwind it in all stack
        traces, which is expensive, and
-
    (2) %rbp is already subject to precise exception updates in the
        JIT.  If a new register was chosen, we'd have to have precise
        exceptions for it too, which reduces performance of the
        generated code.
-
    However .. one extra complication.  We can't just whack the result
    of __builtin_dwarf_cfa() into %rbp and then add %rbp to the
    list of trashed registers at the end of the inline assembly
@@ -1183,20 +1059,17 @@ typedef
    instead we need to stash %rbp in %r15 for the duration of the asm,
    and say that %r15 is trashed instead.  gcc seems happy to go with
    that.
-
    Oh .. and this all needs to be conditionalised so that it is
    unchanged from before this commit, when compiled with older gccs
    that don't support __builtin_dwarf_cfa.  Furthermore, since
    this header file is freestanding, it has to be independent of
    config.h, and so the following conditionalisation cannot depend on
    configure time checks.
-
    Although it's not clear from
    'defined(__GNUC__) && defined(__GCC_HAVE_DWARF2_CFI_ASM)',
    this expression excludes Darwin.
    .cfi directives in Darwin assembly appear to be completely
    different and I haven't investigated how they work.
-
    For even more entertainment value, note we have to use the
    completely undocumented __builtin_dwarf_cfa(), which appears to
    really compute the CFA, whereas __builtin_frame_address(0) claims
@@ -1219,11 +1092,8 @@ typedef
 #  define VALGRIND_CFI_PROLOGUE
 #  define VALGRIND_CFI_EPILOGUE
 #endif
-
-
 /* These CALL_FN_ macros assume that on amd64-linux, sizeof(unsigned
    long) == 8. */
-
 /* NB 9 Sept 07.  There is a nasty kludge here in all these CALL_FN_
    macros.  In order not to trash the stack redzone, we need to drop
    %rsp by 128 before the hidden call, and restore afterwards.  The
@@ -1231,20 +1101,17 @@ typedef
    to be unwindable during the hidden call - since then the behaviour
    of any routine using this macro does not match what the CFI data
    says.  Sigh.
-
    Why is this important?  Imagine that a wrapper has a stack
    allocated local, and passes to the hidden call, a pointer to it.
    Because gcc does not know about the hidden call, it may allocate
    that local in the redzone.  Unfortunately the hidden call may then
    trash it before it comes to use it.  So we must step clear of the
    redzone, for the duration of the hidden call, to make it safe.
-
    Probably the same problem afflicts the other redzone-style ABIs too
    (ppc64-linux); but for those, the stack is
    self describing (none of this CFI nonsense) so at least messing
    with the stack pointer doesn't give a danger of non-unwindable
    stack. */
-
 #define CALL_FN_W_v(lval, orig)                                   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1264,7 +1131,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_W(lval, orig, arg1)                             \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1286,7 +1152,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WW(lval, orig, arg1,arg2)                       \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1310,7 +1175,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWW(lval, orig, arg1,arg2,arg3)                 \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1336,7 +1200,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWWW(lval, orig, arg1,arg2,arg3,arg4)           \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1364,7 +1227,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_5W(lval, orig, arg1,arg2,arg3,arg4,arg5)        \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1394,7 +1256,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_6W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6)   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1426,7 +1287,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_7W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7)                            \
    do {                                                           \
@@ -1462,7 +1322,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_8W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8)                       \
    do {                                                           \
@@ -1500,7 +1359,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_9W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8,arg9)                  \
    do {                                                           \
@@ -1540,7 +1398,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_10W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                   arg7,arg8,arg9,arg10)           \
    do {                                                           \
@@ -1582,7 +1439,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_11W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                   arg7,arg8,arg9,arg10,arg11)     \
    do {                                                           \
@@ -1626,7 +1482,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_12W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                 arg7,arg8,arg9,arg10,arg11,arg12) \
    do {                                                           \
@@ -1672,20 +1527,14 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #endif /* PLAT_amd64_linux || PLAT_amd64_darwin */
-
 /* ------------------------ ppc32-linux ------------------------ */
-
 #if defined(PLAT_ppc32_linux)
-
 /* This is useful for finding out about the on-stack stuff:
-
    extern int f9  ( int,int,int,int,int,int,int,int,int );
    extern int f10 ( int,int,int,int,int,int,int,int,int,int );
    extern int f11 ( int,int,int,int,int,int,int,int,int,int,int );
    extern int f12 ( int,int,int,int,int,int,int,int,int,int,int,int );
-
    int g9 ( void ) {
       return f9(11,22,33,44,55,66,77,88,99);
    }
@@ -1699,19 +1548,15 @@ typedef
       return f12(11,22,33,44,55,66,77,88,99,110,121,132);
    }
 */
-
 /* ARGREGS: r3 r4 r5 r6 r7 r8 r9 r10 (the rest on stack somewhere) */
-
 /* These regs are trashed by the hidden call. */
 #define __CALLER_SAVED_REGS                                       \
    "lr", "ctr", "xer",                                            \
    "cr0", "cr1", "cr2", "cr3", "cr4", "cr5", "cr6", "cr7",        \
    "r0", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10",   \
    "r11", "r12", "r13"
-
 /* These CALL_FN_ macros assume that on ppc32-linux,
    sizeof(unsigned long) == 4. */
-
 #define CALL_FN_W_v(lval, orig)                                   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1729,7 +1574,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_W(lval, orig, arg1)                             \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1749,7 +1593,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WW(lval, orig, arg1,arg2)                       \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1771,7 +1614,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWW(lval, orig, arg1,arg2,arg3)                 \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1795,7 +1637,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWWW(lval, orig, arg1,arg2,arg3,arg4)           \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1821,7 +1662,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_5W(lval, orig, arg1,arg2,arg3,arg4,arg5)        \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1849,7 +1689,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_6W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6)   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -1879,7 +1718,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_7W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7)                            \
    do {                                                           \
@@ -1912,7 +1750,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_8W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8)                       \
    do {                                                           \
@@ -1947,7 +1784,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_9W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8,arg9)                  \
    do {                                                           \
@@ -1989,7 +1825,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_10W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                   arg7,arg8,arg9,arg10)           \
    do {                                                           \
@@ -2035,7 +1870,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_11W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                   arg7,arg8,arg9,arg10,arg11)     \
    do {                                                           \
@@ -2085,7 +1919,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_12W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                 arg7,arg8,arg9,arg10,arg11,arg12) \
    do {                                                           \
@@ -2139,25 +1972,18 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #endif /* PLAT_ppc32_linux */
-
 /* ------------------------ ppc64-linux ------------------------ */
-
 #if defined(PLAT_ppc64_linux)
-
 /* ARGREGS: r3 r4 r5 r6 r7 r8 r9 r10 (the rest on stack somewhere) */
-
 /* These regs are trashed by the hidden call. */
 #define __CALLER_SAVED_REGS                                       \
    "lr", "ctr", "xer",                                            \
    "cr0", "cr1", "cr2", "cr3", "cr4", "cr5", "cr6", "cr7",        \
    "r0", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10",   \
    "r11", "r12", "r13"
-
 /* These CALL_FN_ macros assume that on ppc64-linux, sizeof(unsigned
    long) == 8. */
-
 #define CALL_FN_W_v(lval, orig)                                   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2181,7 +2007,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_W(lval, orig, arg1)                             \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2207,7 +2032,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WW(lval, orig, arg1,arg2)                       \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2235,7 +2059,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWW(lval, orig, arg1,arg2,arg3)                 \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2265,7 +2088,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWWW(lval, orig, arg1,arg2,arg3,arg4)           \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2297,7 +2119,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_5W(lval, orig, arg1,arg2,arg3,arg4,arg5)        \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2331,7 +2152,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_6W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6)   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2367,7 +2187,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_7W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7)                            \
    do {                                                           \
@@ -2406,7 +2225,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_8W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8)                       \
    do {                                                           \
@@ -2447,7 +2265,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_9W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8,arg9)                  \
    do {                                                           \
@@ -2495,7 +2312,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_10W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                   arg7,arg8,arg9,arg10)           \
    do {                                                           \
@@ -2547,7 +2363,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_11W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                   arg7,arg8,arg9,arg10,arg11)     \
    do {                                                           \
@@ -2603,7 +2418,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_12W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                 arg7,arg8,arg9,arg10,arg11,arg12) \
    do {                                                           \
@@ -2663,19 +2477,13 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #endif /* PLAT_ppc64_linux */
-
 /* ------------------------- arm-linux ------------------------- */
-
 #if defined(PLAT_arm_linux)
-
 /* These regs are trashed by the hidden call. */
 #define __CALLER_SAVED_REGS "r0", "r1", "r2", "r3","r4","r14"
-
 /* These CALL_FN_ macros assume that on arm-linux, sizeof(unsigned
    long) == 4. */
-
 #define CALL_FN_W_v(lval, orig)                                   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2692,7 +2500,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_W(lval, orig, arg1)                             \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2711,7 +2518,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WW(lval, orig, arg1,arg2)                       \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2732,7 +2538,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWW(lval, orig, arg1,arg2,arg3)                 \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2755,7 +2560,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_WWWW(lval, orig, arg1,arg2,arg3,arg4)           \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2780,7 +2584,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_5W(lval, orig, arg1,arg2,arg3,arg4,arg5)        \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2809,7 +2612,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_6W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6)   \
    do {                                                           \
       volatile OrigFn        _orig = (orig);                      \
@@ -2840,7 +2642,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_7W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7)                            \
    do {                                                           \
@@ -2874,7 +2675,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_8W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8)                       \
    do {                                                           \
@@ -2910,7 +2710,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_9W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,   \
                                  arg7,arg8,arg9)                  \
    do {                                                           \
@@ -2948,7 +2747,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_10W(lval, orig, arg1,arg2,arg3,arg4,arg5,arg6,  \
                                   arg7,arg8,arg9,arg10)           \
    do {                                                           \
@@ -2989,7 +2787,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_11W(lval, orig, arg1,arg2,arg3,arg4,arg5,       \
                                   arg6,arg7,arg8,arg9,arg10,      \
                                   arg11)                          \
@@ -3033,7 +2830,6 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #define CALL_FN_W_12W(lval, orig, arg1,arg2,arg3,arg4,arg5,       \
                                   arg6,arg7,arg8,arg9,arg10,      \
                                   arg11,arg12)                    \
@@ -3079,13 +2875,9 @@ typedef
       );                                                          \
       lval = (__typeof__(lval)) _res;                             \
    } while (0)
-
 #endif /* PLAT_arm_linux */
-
 /* ------------------------- s390x-linux ------------------------- */
-
 #if defined(PLAT_s390x_linux)
-
 /* Similar workaround as amd64 (see above), but we use r11 as frame
    pointer and save the old r11 in r7. r11 might be used for
    argvec, therefore we copy argvec in r1 since r1 is clobbered
@@ -3108,18 +2900,12 @@ typedef
       "lgr 1,%1\n\t"
 #  define VALGRIND_CFI_EPILOGUE
 #endif
-
-
-
-
 /* These regs are trashed by the hidden call. Note that we overwrite
    r14 in s390_irgen_noredir (VEX/priv/guest_s390_irgen.c) to give the
    function a proper return address. All others are ABI defined call
    clobbers. */
 #define __CALLER_SAVED_REGS "0","1","2","3","4","5","14", \
                            "f0","f1","f2","f3","f4","f5","f6","f7"
-
-
 #define CALL_FN_W_v(lval, orig)                                  \
    do {                                                          \
       volatile OrigFn        _orig = (orig);                     \
@@ -3140,7 +2926,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 /* The call abi has the arguments in r2-r6 and stack */
 #define CALL_FN_W_W(lval, orig, arg1)                            \
    do {                                                          \
@@ -3164,7 +2949,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_WW(lval, orig, arg1, arg2)                     \
    do {                                                          \
       volatile OrigFn        _orig = (orig);                     \
@@ -3189,7 +2973,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_WWW(lval, orig, arg1, arg2, arg3)              \
    do {                                                          \
       volatile OrigFn        _orig = (orig);                     \
@@ -3216,7 +2999,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_WWWW(lval, orig, arg1, arg2, arg3, arg4)       \
    do {                                                          \
       volatile OrigFn        _orig = (orig);                     \
@@ -3245,7 +3027,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_5W(lval, orig, arg1, arg2, arg3, arg4, arg5)   \
    do {                                                          \
       volatile OrigFn        _orig = (orig);                     \
@@ -3276,7 +3057,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_6W(lval, orig, arg1, arg2, arg3, arg4, arg5,   \
                      arg6)                                       \
    do {                                                          \
@@ -3310,7 +3090,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_7W(lval, orig, arg1, arg2, arg3, arg4, arg5,   \
                      arg6, arg7)                                 \
    do {                                                          \
@@ -3346,7 +3125,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_8W(lval, orig, arg1, arg2, arg3, arg4, arg5,   \
                      arg6, arg7 ,arg8)                           \
    do {                                                          \
@@ -3384,7 +3162,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_9W(lval, orig, arg1, arg2, arg3, arg4, arg5,   \
                      arg6, arg7 ,arg8, arg9)                     \
    do {                                                          \
@@ -3424,7 +3201,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_10W(lval, orig, arg1, arg2, arg3, arg4, arg5,  \
                      arg6, arg7 ,arg8, arg9, arg10)              \
    do {                                                          \
@@ -3466,7 +3242,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_11W(lval, orig, arg1, arg2, arg3, arg4, arg5,  \
                      arg6, arg7 ,arg8, arg9, arg10, arg11)       \
    do {                                                          \
@@ -3510,7 +3285,6 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
 #define CALL_FN_W_12W(lval, orig, arg1, arg2, arg3, arg4, arg5,  \
                      arg6, arg7 ,arg8, arg9, arg10, arg11, arg12)\
    do {                                                          \
@@ -3556,31 +3330,23 @@ typedef
       );                                                         \
       lval = (__typeof__(lval)) _res;                            \
    } while (0)
-
-
 #endif /* PLAT_s390x_linux */
-
-
 /* ------------------------------------------------------------------ */
 /* ARCHITECTURE INDEPENDENT MACROS for CLIENT REQUESTS.               */
 /*                                                                    */
 /* ------------------------------------------------------------------ */
-
 /* Some request codes.  There are many more of these, but most are not
    exposed to end-user view.  These are the public ones, all of the
    form 0x1000 + small_number.
-
    Core ones are in the range 0x00000000--0x0000ffff.  The non-public
    ones start at 0x2000.
 */
-
 /* These macros are used by tools -- they must be public, but don't
    embed them into other programs. */
 #define VG_USERREQ_TOOL_BASE(a,b) \
    ((unsigned int)(((a)&0xff) << 24 | ((b)&0xff) << 16))
 #define VG_IS_TOOL_USERREQ(a, b, v) \
    (VG_USERREQ_TOOL_BASE(a,b) == ((v) & 0xffff0000))
-
 /* !! ABIWARNING !! ABIWARNING !! ABIWARNING !! ABIWARNING !!
    This enum comprises an ABI exported by Valgrind to programs
    which use client requests.  DO NOT CHANGE THE ORDER OF THESE
@@ -3588,7 +3354,6 @@ typedef
 typedef
    enum { VG_USERREQ__RUNNING_ON_VALGRIND  = 0x1001,
           VG_USERREQ__DISCARD_TRANSLATIONS = 0x1002,
-
           /* These allow any function to be called from the simulated
              CPU but run on the real CPU.  Nb: the first arg passed to
              the function is always the ThreadId of the running
@@ -3598,16 +3363,13 @@ typedef
           VG_USERREQ__CLIENT_CALL1 = 0x1102,
           VG_USERREQ__CLIENT_CALL2 = 0x1103,
           VG_USERREQ__CLIENT_CALL3 = 0x1104,
-
           /* Can be useful in regression testing suites -- eg. can
              send Valgrind's output to /dev/null and still count
              errors. */
           VG_USERREQ__COUNT_ERRORS = 0x1201,
-
           /* Allows a string (gdb monitor command) to be passed to the tool
              Used for interaction with vgdb/gdb */
           VG_USERREQ__GDB_MONITOR_COMMAND = 0x1202,
-
           /* These are useful and can be interpreted by any tool that
              tracks malloc() et al, by using vg_replace_malloc.c. */
           VG_USERREQ__MALLOCLIKE_BLOCK = 0x1301,
@@ -3622,7 +3384,6 @@ typedef
           VG_USERREQ__MOVE_MEMPOOL     = 0x1308,
           VG_USERREQ__MEMPOOL_CHANGE   = 0x1309,
           VG_USERREQ__MEMPOOL_EXISTS   = 0x130a,
-
           /* Allow printfs to valgrind log. */
           /* The first two pass the va_list argument by value, which
              assumes it is the same size as or smaller than a UWord,
@@ -3635,24 +3396,18 @@ typedef
           /* both :: char* fmt, va_list* vargs */
           VG_USERREQ__PRINTF_VALIST_BY_REF = 0x1403,
           VG_USERREQ__PRINTF_BACKTRACE_VALIST_BY_REF = 0x1404,
-
           /* Stack support. */
           VG_USERREQ__STACK_REGISTER   = 0x1501,
           VG_USERREQ__STACK_DEREGISTER = 0x1502,
           VG_USERREQ__STACK_CHANGE     = 0x1503,
-
           /* Wine support */
           VG_USERREQ__LOAD_PDB_DEBUGINFO = 0x1601,
-
           /* Querying of debug info. */
           VG_USERREQ__MAP_IP_TO_SRCLOC = 0x1701
    } Vg_ClientRequest;
-
 #if !defined(__GNUC__)
 #  define __extension__ /* */
 #endif
-
-
 /* Returns the number of Valgrinds this code is running under.  That
    is, 0 if running natively, 1 if running under Valgrind, 2 if
    running under Valgrind which is running under another Valgrind,
@@ -3661,8 +3416,6 @@ typedef
     (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* if not */,         \
                                     VG_USERREQ__RUNNING_ON_VALGRIND,  \
                                     0, 0, 0, 0, 0)                    \
-
-
 /* Discard translation of code in the range [_qzz_addr .. _qzz_addr +
    _qzz_len - 1].  Useful if you are debugging a JITter or some such,
    since it provides a way to make sure valgrind will retranslate the
@@ -3671,13 +3424,10 @@ typedef
     (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                  \
                                VG_USERREQ__DISCARD_TRANSLATIONS,  \
                                _qzz_addr, _qzz_len, 0, 0, 0)
-
-
 /* These requests are for getting Valgrind itself to print something.
    Possibly with a backtrace.  This is a really ugly hack.  The return value
    is the number of characters printed, excluding the "**<pid>** " part at the
    start and the backtrace (if present). */
-
 #if defined(__GNUC__) || defined(__INTEL_COMPILER)
 /* Modern GCC will optimize the static routine out if unused,
    and unused attribute will shut down warnings about it.  */
@@ -3717,7 +3467,6 @@ VALGRIND_PRINTF(const char *format, ...)
    return (int)_qzz_res;
 #endif /* NVALGRIND */
 }
-
 #if defined(__GNUC__) || defined(__INTEL_COMPILER)
 static int VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
    __attribute__((format(__printf__, 1, 2), __unused__));
@@ -3755,22 +3504,14 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
    return (int)_qzz_res;
 #endif /* NVALGRIND */
 }
-
-
 /* These requests allow control to move from the simulated CPU to the
    real CPU, calling an arbitrary function.
-
    Note that the current ThreadId is inserted as the first argument.
    So this call:
-
      VALGRIND_NON_SIMD_CALL2(f, arg1, arg2)
-
    requires f to have this signature:
-
      Word f(Word tid, Word arg1, Word arg2)
-
    where "Word" is a word-sized type.
-
    Note that these client requests are not entirely reliable.  For example,
    if you call a function with them that subsequently calls printf(),
    there's a high chance Valgrind will crash.  Generally, your prospects of
@@ -3785,27 +3526,22 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
                                     VG_USERREQ__CLIENT_CALL0,     \
                                     _qyy_fn,                      \
                                     0, 0, 0, 0)
-
 #define VALGRIND_NON_SIMD_CALL1(_qyy_fn, _qyy_arg1)                    \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* default return */,            \
                                     VG_USERREQ__CLIENT_CALL1,          \
                                     _qyy_fn,                           \
                                     _qyy_arg1, 0, 0, 0)
-
 #define VALGRIND_NON_SIMD_CALL2(_qyy_fn, _qyy_arg1, _qyy_arg2)         \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* default return */,            \
                                     VG_USERREQ__CLIENT_CALL2,          \
                                     _qyy_fn,                           \
                                     _qyy_arg1, _qyy_arg2, 0, 0)
-
 #define VALGRIND_NON_SIMD_CALL3(_qyy_fn, _qyy_arg1, _qyy_arg2, _qyy_arg3) \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0 /* default return */,             \
                                     VG_USERREQ__CLIENT_CALL3,           \
                                     _qyy_fn,                            \
                                     _qyy_arg1, _qyy_arg2,               \
                                     _qyy_arg3, 0)
-
-
 /* Counts the number of errors that have been recorded by a tool.  Nb:
    the tool must record the errors with VG_(maybe_record_error)() or
    VG_(unique_error)() for them to be counted. */
@@ -3814,13 +3550,11 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
                                0 /* default return */,            \
                                VG_USERREQ__COUNT_ERRORS,          \
                                0, 0, 0, 0, 0)
-
 /* Several Valgrind tools (Memcheck, Massif, Helgrind, DRD) rely on knowing
    when heap blocks are allocated in order to give accurate results.  This
    happens automatically for the standard allocator functions such as
    malloc(), calloc(), realloc(), memalign(), new, new[], free(), delete,
    delete[], etc.
-
    But if your program uses a custom allocator, this doesn't automatically
    happen, and Valgrind will not do as well.  For example, if you allocate
    superblocks with mmap() and then allocates chunks of the superblocks, all
@@ -3829,23 +3563,18 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
    that means you probably won't get heap block overrun detection (because
    there won't be redzones marked as unaddressable) and you definitely won't
    get any leak detection.
-
    The following client requests allow a custom allocator to be annotated so
    that it can be handled accurately by Valgrind.
-
    VALGRIND_MALLOCLIKE_BLOCK marks a region of memory as having been allocated
    by a malloc()-like function.  For Memcheck (an illustrative case), this
    does two things:
-
    - It records that the block has been allocated.  This means any addresses
      within the block mentioned in error messages will be
      identified as belonging to the block.  It also means that if the block
      isn't freed it will be detected by the leak checker.
-
    - It marks the block as being addressable and undefined (if 'is_zeroed' is
      not set), or addressable and defined (if 'is_zeroed' is set).  This
      controls how accesses to the block by the program are handled.
-
    'addr' is the start of the usable block (ie. after any
    redzone), 'sizeB' is its size.  'rzB' is the redzone size if the allocator
    can apply redzones -- these are blocks of padding at the start and end of
@@ -3853,7 +3582,6 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
    Valgrind will spot block overruns.  `is_zeroed' indicates if the memory is
    zeroed (or filled with another predictable value), as is the case for
    calloc().
-
    VALGRIND_MALLOCLIKE_BLOCK should be put immediately after the point where a
    heap block -- that will be used by the client program -- is allocated.
    It's best to put it at the outermost level of the allocator if possible;
@@ -3861,41 +3589,29 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
    internal_alloc(), and the client request is put inside internal_alloc(),
    stack traces relating to the heap block will contain entries for both
    my_alloc() and internal_alloc(), which is probably not what you want.
-
    For Memcheck users: if you use VALGRIND_MALLOCLIKE_BLOCK to carve out
    custom blocks from within a heap block, B, that has been allocated with
    malloc/calloc/new/etc, then block B will be *ignored* during leak-checking
    -- the custom blocks will take precedence.
-
    VALGRIND_FREELIKE_BLOCK is the partner to VALGRIND_MALLOCLIKE_BLOCK.  For
    Memcheck, it does two things:
-
    - It records that the block has been deallocated.  This assumes that the
      block was annotated as having been allocated via
      VALGRIND_MALLOCLIKE_BLOCK.  Otherwise, an error will be issued.
-
    - It marks the block as being unaddressable.
-
    VALGRIND_FREELIKE_BLOCK should be put immediately after the point where a
    heap block is deallocated.
-
    VALGRIND_RESIZEINPLACE_BLOCK informs a tool about reallocation. For
    Memcheck, it does four things:
-
    - It records that the size of a block has been changed.  This assumes that
      the block was annotated as having been allocated via
      VALGRIND_MALLOCLIKE_BLOCK.  Otherwise, an error will be issued.
-
    - If the block shrunk, it marks the freed memory as being unaddressable.
-
    - If the block grew, it marks the new area as undefined and defines a red
      zone past the end of the new block.
-
    - The V-bits of the overlap between the old and the new block are preserved.
-
    VALGRIND_RESIZEINPLACE_BLOCK should be put after allocation of the new block
    and before deallocation of the old block.
-
    In many cases, these three client requests will not be enough to get your
    allocator working well with Memcheck.  More specifically, if your allocator
    writes to freed blocks in any way then a VALGRIND_MAKE_MEM_UNDEFINED call
@@ -3905,7 +3621,6 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
    zeroes them before handing them back out (via VALGRIND_MALLOCLIKE_BLOCK).
    Alternatively, if your allocator reuses freed blocks for allocator-internal
    data structures, VALGRIND_MAKE_MEM_UNDEFINED calls will also be necessary.
-
    Really, what's happening is a blurring of the lines between the client
    program and the allocator... after VALGRIND_FREELIKE_BLOCK is called, the
    memory should be considered unaddressable to the client program, but the
@@ -3913,14 +3628,12 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
    to safely access it.  Extra client requests are necessary for Valgrind to
    understand the distinction between the allocator and the rest of the
    program.
-
    Ignored if addr == 0.
 */
 #define VALGRIND_MALLOCLIKE_BLOCK(addr, sizeB, rzB, is_zeroed)    \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__MALLOCLIKE_BLOCK,      \
                                addr, sizeB, rzB, is_zeroed, 0)
-
 /* See the comment for VALGRIND_MALLOCLIKE_BLOCK for details.
    Ignored if addr == 0.
 */
@@ -3928,7 +3641,6 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__RESIZEINPLACE_BLOCK,   \
                                addr, oldSizeB, newSizeB, rzB, 0)
-
 /* See the comment for VALGRIND_MALLOCLIKE_BLOCK for details.
    Ignored if addr == 0.
 */
@@ -3936,80 +3648,67 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__FREELIKE_BLOCK,        \
                                addr, rzB, 0, 0, 0)
-
 /* Create a memory pool. */
 #define VALGRIND_CREATE_MEMPOOL(pool, rzB, is_zeroed)             \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__CREATE_MEMPOOL,        \
                                pool, rzB, is_zeroed, 0, 0)
-
 /* Destroy a memory pool. */
 #define VALGRIND_DESTROY_MEMPOOL(pool)                            \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__DESTROY_MEMPOOL,       \
                                pool, 0, 0, 0, 0)
-
 /* Associate a piece of memory with a memory pool. */
 #define VALGRIND_MEMPOOL_ALLOC(pool, addr, size)                  \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__MEMPOOL_ALLOC,         \
                                pool, addr, size, 0, 0)
-
 /* Disassociate a piece of memory from a memory pool. */
 #define VALGRIND_MEMPOOL_FREE(pool, addr)                         \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__MEMPOOL_FREE,          \
                                pool, addr, 0, 0, 0)
-
 /* Disassociate any pieces outside a particular range. */
 #define VALGRIND_MEMPOOL_TRIM(pool, addr, size)                   \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__MEMPOOL_TRIM,          \
                                pool, addr, size, 0, 0)
-
 /* Resize and/or move a piece associated with a memory pool. */
 #define VALGRIND_MOVE_MEMPOOL(poolA, poolB)                       \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__MOVE_MEMPOOL,          \
                                poolA, poolB, 0, 0, 0)
-
 /* Resize and/or move a piece associated with a memory pool. */
 #define VALGRIND_MEMPOOL_CHANGE(pool, addrA, addrB, size)         \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__MEMPOOL_CHANGE,        \
                                pool, addrA, addrB, size, 0)
-
 /* Return 1 if a mempool exists, else 0. */
 #define VALGRIND_MEMPOOL_EXISTS(pool)                             \
     (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                  \
                                VG_USERREQ__MEMPOOL_EXISTS,        \
                                pool, 0, 0, 0, 0)
-
 /* Mark a piece of memory as being a stack. Returns a stack id. */
 #define VALGRIND_STACK_REGISTER(start, end)                       \
     (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                  \
                                VG_USERREQ__STACK_REGISTER,        \
                                start, end, 0, 0, 0)
-
 /* Unmark the piece of memory associated with a stack id as being a
    stack. */
 #define VALGRIND_STACK_DEREGISTER(id)                             \
     (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                  \
                                VG_USERREQ__STACK_DEREGISTER,      \
                                id, 0, 0, 0, 0)
-
 /* Change the start and end address of the stack id. */
 #define VALGRIND_STACK_CHANGE(id, start, end)                     \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__STACK_CHANGE,          \
                                id, start, end, 0, 0)
-
 /* Load PDB debug info for Wine PE image_map. */
 #define VALGRIND_LOAD_PDB_DEBUGINFO(fd, ptr, total_size, delta)   \
     VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                            \
                                VG_USERREQ__LOAD_PDB_DEBUGINFO,    \
                                fd, ptr, total_size, delta, 0)
-
 /* Map a code address to a source file name and line number.  buf64
    must point to a 64-byte buffer in the caller's address space.  The
    result will be dumped in there and is guaranteed to be zero
@@ -4018,8 +3717,6 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
     (unsigned)VALGRIND_DO_CLIENT_REQUEST_EXPR(0,                  \
                                VG_USERREQ__MAP_IP_TO_SRCLOC,      \
                                addr, buf64, 0, 0, 0)
-
-
 #undef PLAT_x86_darwin
 #undef PLAT_amd64_darwin
 #undef PLAT_x86_win32
@@ -4029,5 +3726,4 @@ VALGRIND_PRINTF_BACKTRACE(const char *format, ...)
 #undef PLAT_ppc64_linux
 #undef PLAT_arm_linux
 #undef PLAT_s390x_linux
-
 #endif   /* __VALGRIND_H */

@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/torque/declarations.h"
+
 #include "src/torque/declarable.h"
 #include "src/torque/global-context.h"
 #include "src/torque/server-data.h"

@@ -12,21 +12,56 @@
 #include <vector>
 
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
-#include "src/objects/elements-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/objects/elements.h"
 #include "src/objects/intl-objects.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-list-format-inl.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-list-format.h"
 #include "src/objects/managed.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/fieldpos.h"
 #include "unicode/fpositer.h"
 #include "unicode/listformatter.h"
 #include "unicode/ulistformatter.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSListFormat)
+
+// Base list format accessors.
+ACCESSORS(JSListFormat, icu_formatter, Managed<icu::ListFormatter>,
+          kIcuFormatterOffset)
+
+void JSListFormat::set_style(Style style) {
+  DCHECK_GE(StyleBits::kMax, style);
+  int hints = flags();
+  hints = StyleBits::update(hints, style);
+  set_flags(hints);
+}
+
+JSListFormat::Style JSListFormat::style() const {
+  return StyleBits::decode(flags());
+}
+
+void JSListFormat::set_type(Type type) {
+  DCHECK_GE(TypeBits::kMax, type);
+  int hints = flags();
+  hints = TypeBits::update(hints, type);
+  set_flags(hints);
+}
+
+JSListFormat::Type JSListFormat::type() const {
+  return TypeBits::decode(flags());
+}
+
 
 namespace {
 const char* kStandard = "standard";
@@ -338,3 +373,6 @@ const std::set<std::string>& JSListFormat::GetAvailableLocales() {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

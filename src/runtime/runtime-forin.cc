@@ -2,17 +2,21 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/handles/handles-inl.h"
+#include "src/objects/js-proxy.h"
+#include "src/objects/lookup.h"
+#include "src/objects/map.h"
+#include "src/objects/oddball.h"
 #include "src/runtime/runtime-utils.h"
-
 #include "src/execution/arguments-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/heap/factory.h"
-#include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
 #include "src/objects/elements.h"
 #include "src/objects/keys.h"
 #include "src/objects/module.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

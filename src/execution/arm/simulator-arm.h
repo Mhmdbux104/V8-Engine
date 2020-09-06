@@ -14,10 +14,8 @@
 
 // globals.h defines USE_SIMULATOR.
 #include "src/common/globals.h"
-
 #if defined(USE_SIMULATOR)
 // Running with a simulator.
-
 #include "src/base/hashmap.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/platform/mutex.h"

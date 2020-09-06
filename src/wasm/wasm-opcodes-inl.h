@@ -5,13 +5,14 @@
 #ifndef V8_WASM_WASM_OPCODES_INL_H_
 #define V8_WASM_WASM_OPCODES_INL_H_
 
+#include "src/wasm/wasm-opcodes.h"
+
 #include <array>
 
 #include "src/base/template-utils.h"
 #include "src/codegen/signature.h"
 #include "src/execution/messages.h"
 #include "src/runtime/runtime.h"
-#include "src/wasm/wasm-opcodes.h"
 
 namespace v8 {
 namespace internal {

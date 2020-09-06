@@ -630,15 +630,15 @@ class V8_EXPORT_PRIVATE Scanner {
   uc32 ScanUnlimitedLengthHexNumber(uc32 max_value, int beg_pos);
 
   // Scans a single JavaScript token.
-  V8_INLINE Token::Value ScanSingleToken();
-  V8_INLINE void Scan();
+   Token::Value ScanSingleToken();
+   void Scan();
   // Performance hack: pass through a pre-calculated "next()" value to avoid
   // having to re-calculate it in Scan. You'd think the compiler would be able
   // to hoist the next() calculation out of the inlined Scan method, but seems
   // that pointer aliasing analysis fails show that this is safe.
-  V8_INLINE void Scan(TokenDesc* next_desc);
+   void Scan(TokenDesc* next_desc);
 
-  V8_INLINE Token::Value SkipWhiteSpace();
+   Token::Value SkipWhiteSpace();
   Token::Value SkipSingleHTMLComment();
   Token::Value SkipSingleLineComment();
   Token::Value SkipSourceURLComment();
@@ -660,8 +660,8 @@ class V8_EXPORT_PRIVATE Scanner {
   bool ScanImplicitOctalDigits(int start_pos, NumberKind* kind);
 
   Token::Value ScanNumber(bool seen_period);
-  V8_INLINE Token::Value ScanIdentifierOrKeyword();
-  V8_INLINE Token::Value ScanIdentifierOrKeywordInner();
+   Token::Value ScanIdentifierOrKeyword();
+   Token::Value ScanIdentifierOrKeywordInner();
   Token::Value ScanIdentifierOrKeywordInnerSlow(bool escaped,
                                                 bool can_be_keyword);
 

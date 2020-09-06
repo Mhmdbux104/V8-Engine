@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/compiler/compiler-source-position-table.h"
+
 #include "src/compiler/graph.h"
 #include "src/compiler/node-aux-data.h"
 

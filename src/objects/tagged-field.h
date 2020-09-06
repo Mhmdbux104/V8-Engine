@@ -6,7 +6,6 @@
 #define V8_OBJECTS_TAGGED_FIELD_H_
 
 #include "src/common/globals.h"
-
 #include "src/objects/objects.h"
 #include "src/objects/tagged-value.h"
 

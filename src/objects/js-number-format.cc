@@ -12,9 +12,18 @@
 #include <string>
 
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/objects/bigint.h"
 #include "src/objects/intl-objects.h"
-#include "src/objects/js-number-format-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-number-format.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/strings/char-predicates-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/currunit.h"
 #include "unicode/decimfmt.h"
 #include "unicode/locid.h"
@@ -25,9 +34,19 @@
 #include "unicode/uloc.h"
 #include "unicode/unumberformatter.h"
 #include "unicode/uvernum.h"  // for U_ICU_VERSION_MAJOR_NUM
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSNumberFormat)
+
+ACCESSORS(JSNumberFormat, icu_number_formatter,
+          Managed<icu::number::LocalizedNumberFormatter>,
+          kIcuNumberFormatterOffset)
+
 
 namespace {
 
@@ -1507,3 +1526,6 @@ const std::set<std::string>& JSNumberFormat::GetAvailableLocales() {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

@@ -17,10 +17,18 @@
 
 #include "src/date/date.h"
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/factory.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/objects/intl-objects.h"
-#include "src/objects/js-date-time-format-inl.h"
-
+#include "src/objects/js-date-time-format.h"
+#include "src/objects/js-function.h"
+#include "src/objects/map.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/calendar.h"
 #include "unicode/dtitvfmt.h"
 #include "unicode/dtptngen.h"
@@ -28,9 +36,53 @@
 #include "unicode/gregocal.h"
 #include "unicode/smpdtfmt.h"
 #include "unicode/unistr.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSDateTimeFormat)
+
+ACCESSORS(JSDateTimeFormat, icu_locale, Managed<icu::Locale>, kIcuLocaleOffset)
+ACCESSORS(JSDateTimeFormat, icu_simple_date_format,
+          Managed<icu::SimpleDateFormat>, kIcuSimpleDateFormatOffset)
+ACCESSORS(JSDateTimeFormat, icu_date_interval_format,
+          Managed<icu::DateIntervalFormat>, kIcuDateIntervalFormatOffset)
+
+void JSDateTimeFormat::set_hour_cycle(HourCycle hour_cycle) {
+  int hints = flags();
+  hints = HourCycleBits::update(hints, hour_cycle);
+  set_flags(hints);
+}
+
+JSDateTimeFormat::HourCycle JSDateTimeFormat::hour_cycle() const {
+  return HourCycleBits::decode(flags());
+}
+
+void JSDateTimeFormat::set_date_style(
+    JSDateTimeFormat::DateTimeStyle date_style) {
+  int hints = flags();
+  hints = DateStyleBits::update(hints, date_style);
+  set_flags(hints);
+}
+
+JSDateTimeFormat::DateTimeStyle JSDateTimeFormat::date_style() const {
+  return DateStyleBits::decode(flags());
+}
+
+void JSDateTimeFormat::set_time_style(
+    JSDateTimeFormat::DateTimeStyle time_style) {
+  int hints = flags();
+  hints = TimeStyleBits::update(hints, time_style);
+  set_flags(hints);
+}
+
+JSDateTimeFormat::DateTimeStyle JSDateTimeFormat::time_style() const {
+  return TimeStyleBits::decode(flags());
+}
+
 
 namespace {
 
@@ -2184,3 +2236,6 @@ MaybeHandle<JSArray> JSDateTimeFormat::FormatRangeToParts(
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

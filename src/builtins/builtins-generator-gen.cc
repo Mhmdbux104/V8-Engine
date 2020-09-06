@@ -8,7 +8,7 @@
 #include "src/codegen/code-stub-assembler.h"
 #include "src/execution/isolate.h"
 #include "src/objects/js-generator.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

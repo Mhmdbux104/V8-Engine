@@ -7,13 +7,15 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-stub-assembler.h"
-#include "src/heap/factory-inl.h"
+#include "src/heap/factory.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/ic/keyed-store-generic.h"
+#include "src/objects/descriptor-array.h"
 #include "src/objects/js-generator.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/property-descriptor-object.h"
 #include "src/objects/property-details.h"
+#include "src/objects/prototype-info.h"
 #include "src/objects/shared-function-info.h"
 
 namespace v8 {

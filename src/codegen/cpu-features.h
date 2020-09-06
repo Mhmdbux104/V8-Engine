@@ -99,9 +99,9 @@ class V8_EXPORT_PRIVATE CpuFeatures : public AllStatic {
     return (supported_ & (1u << f)) != 0;
   }
 
-  static inline bool SupportsOptimizer();
+  static bool SupportsOptimizer();
 
-  static inline bool SupportsWasmSimd128();
+  static bool SupportsWasmSimd128();
 
   static inline unsigned icache_line_size() {
     DCHECK_NE(icache_line_size_, 0);

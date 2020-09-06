@@ -3,8 +3,13 @@
 // found in the LICENSE file.
 
 #include "src/codegen/source-position.h"
+
 #include "src/codegen/optimized-compilation-info.h"
-#include "src/objects/objects-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/objects.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/torque/type-oracle.h"
+
 #include "src/base/optional.h"
 #include "src/torque/type-visitor.h"
 #include "src/torque/types.h"

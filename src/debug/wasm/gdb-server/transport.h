@@ -7,24 +7,20 @@
 
 #include <sstream>
 #include <vector>
+
 #include "src/base/macros.h"
 #include "src/debug/wasm/gdb-server/gdb-remote-util.h"
-
 #if _WIN32
 #include <windows.h>
 #include <winsock2.h>
-
 typedef SOCKET SocketHandle;
-
 #define CloseSocket closesocket
 #define InvalidSocket INVALID_SOCKET
 #define SocketGetLastError() WSAGetLastError()
 static const int kErrInterrupt = WSAEINTR;
 typedef int ssize_t;
 typedef int socklen_t;
-
 #else  // _WIN32
-
 #include <arpa/inet.h>
 #include <netdb.h>
 #include <netinet/tcp.h>
@@ -32,14 +28,11 @@ typedef int socklen_t;
 #include <sys/socket.h>
 #include <unistd.h>
 #include <string>
-
 typedef int SocketHandle;
-
 #define CloseSocket close
 #define InvalidSocket (-1)
 #define SocketGetLastError() errno
 static const int kErrInterrupt = EINTR;
-
 #endif  // _WIN32
 
 namespace v8 {

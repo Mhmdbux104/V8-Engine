@@ -5,9 +5,14 @@
 #include "src/codegen/source-position-table.h"
 
 #include "src/base/export-template.h"
-#include "src/heap/local-factory-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/execution/isolate.h"
+#include "src/execution/local-isolate.h"
+#include "src/heap/local-factory.h"
 #include "src/objects/objects.h"
+#include "src/utils/memcopy.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

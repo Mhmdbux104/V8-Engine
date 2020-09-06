@@ -6,9 +6,12 @@
 
 #include "src/ast/ast-value-factory.h"
 #include "src/ast/scopes.h"
-#include "src/heap/local-factory-inl.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/local-factory.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/source-text-module.h"
 #include "src/parsing/pending-compilation-error-handler.h"
 
 namespace v8 {

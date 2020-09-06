@@ -7,7 +7,6 @@
 
 #include "src/objects/js-objects.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -19,19 +18,19 @@ class JSRegExpStringIterator
                                                    JSObject> {
  public:
   // [boolean]: The [[Done]] internal property.
-  DECL_BOOLEAN_ACCESSORS(done)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(done)
 
   // [boolean]: The [[Global]] internal property.
-  DECL_BOOLEAN_ACCESSORS(global)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(global)
 
   // [boolean]: The [[Unicode]] internal property.
-  DECL_BOOLEAN_ACCESSORS(unicode)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(unicode)
 
   DECL_PRINTER(JSRegExpStringIterator)
 
   DEFINE_TORQUE_GENERATED_JS_REG_EXP_STRING_ITERATOR_FLAGS()
 
-  TQ_OBJECT_CONSTRUCTORS(JSRegExpStringIterator)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSRegExpStringIterator)
 };
 
 }  // namespace internal

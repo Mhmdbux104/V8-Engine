@@ -4,6 +4,7 @@
 
 #include "src/profiler/cpu-profiler.h"
 
+#include <new>
 #include <unordered_map>
 #include <utility>
 
@@ -11,17 +12,71 @@
 #include "src/base/template-utils.h"
 #include "src/debug/debug.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
 #include "src/libsampler/sampler.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
-#include "src/profiler/cpu-profiler-inl.h"
+#include "src/profiler/circular-queue-inl.h"
+#include "src/profiler/cpu-profiler.h"
+#include "src/profiler/profile-generator.h"
 #include "src/profiler/profiler-stats.h"
 #include "src/utils/locked-queue-inl.h"
 #include "src/wasm/wasm-engine.h"
 
+
 namespace v8 {
 namespace internal {
+
+void CodeCreateEventRecord::UpdateCodeMap(CodeMap* code_map) {
+  code_map->AddCode(instruction_start, entry, instruction_size);
+}
+
+
+void CodeMoveEventRecord::UpdateCodeMap(CodeMap* code_map) {
+  code_map->MoveCode(from_instruction_start, to_instruction_start);
+}
+
+
+void CodeDisableOptEventRecord::UpdateCodeMap(CodeMap* code_map) {
+  CodeEntry* entry = code_map->FindEntry(instruction_start);
+  if (entry != nullptr) {
+    entry->set_bailout_reason(bailout_reason);
+  }
+}
+
+
+void CodeDeoptEventRecord::UpdateCodeMap(CodeMap* code_map) {
+  CodeEntry* entry = code_map->FindEntry(instruction_start);
+  if (entry == nullptr) return;
+  std::vector<CpuProfileDeoptFrame> frames_vector(
+      deopt_frames, deopt_frames + deopt_frame_count);
+  entry->set_deopt_info(deopt_reason, deopt_id, std::move(frames_vector));
+  delete[] deopt_frames;
+}
+
+
+void ReportBuiltinEventRecord::UpdateCodeMap(CodeMap* code_map) {
+  CodeEntry* entry = code_map->FindEntry(instruction_start);
+  if (!entry) {
+    // Code objects for builtins should already have been added to the map but
+    // some of them have been filtered out by CpuProfiler.
+    return;
+  }
+  entry->SetBuiltinId(builtin_id);
+}
+
+TickSample* SamplingEventsProcessor::StartTickSample() {
+  void* address = ticks_buffer_.StartEnqueue();
+  if (address == nullptr) return nullptr;
+  TickSampleEventRecord* evt =
+      new (address) TickSampleEventRecord(last_code_event_id_);
+  return &evt->sample;
+}
+
+void SamplingEventsProcessor::FinishTickSample() {
+  ticks_buffer_.FinishEnqueue();
+}
+
 
 static const int kProfilerStackSize = 64 * KB;
 
@@ -585,3 +640,4 @@ void CpuProfiler::StopProcessor() {
 }
 }  // namespace internal
 }  // namespace v8
+

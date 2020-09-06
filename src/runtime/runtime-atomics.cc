@@ -7,8 +7,8 @@
 #include "src/execution/arguments-inl.h"
 #include "src/heap/factory.h"
 #include "src/logging/counters.h"
-#include "src/numbers/conversions-inl.h"
-#include "src/objects/js-array-buffer-inl.h"
+#include "src/numbers/conversions.h"
+#include "src/objects/js-array-buffer.h"
 #include "src/runtime/runtime-utils.h"
 
 // Implement Atomic accesses to ArrayBuffers and SharedArrayBuffers.

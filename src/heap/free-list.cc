@@ -6,13 +6,38 @@
 
 #include "src/base/macros.h"
 #include "src/common/globals.h"
-#include "src/heap/free-list-inl.h"
+#include "src/heap/free-list.h"
 #include "src/heap/heap.h"
-#include "src/heap/memory-chunk-inl.h"
-#include "src/objects/free-space-inl.h"
+#include "src/heap/memory-chunk.h"
+#include "src/heap/spaces.h"
+#include "src/objects/free-space.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
+
 
 namespace v8 {
 namespace internal {
+
+bool FreeListCategory::is_linked(FreeList* owner) const {
+  return prev_ != nullptr || next_ != nullptr ||
+         owner->categories_[type_] == this;
+}
+
+void FreeListCategory::UpdateCountersAfterAllocation(size_t allocation_size) {
+  available_ -= allocation_size;
+}
+
+Page* FreeList::GetPageForCategoryType(FreeListCategoryType type) {
+  FreeListCategory* category_top = top(type);
+  if (category_top != nullptr) {
+    DCHECK(!category_top->top().is_null());
+    return Page::FromHeapObject(category_top->top());
+  } else {
+    return nullptr;
+  }
+}
+
 
 // -----------------------------------------------------------------------------
 // Free lists for old object spaces implementation
@@ -594,3 +619,4 @@ size_t FreeList::SumFreeLists() {
 
 }  // namespace internal
 }  // namespace v8
+

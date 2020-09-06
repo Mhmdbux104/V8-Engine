@@ -2,24 +2,34 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/objects/api-callbacks.h"
+#include "src/objects/dictionary-inl.h"
+#include "src/objects/field-type.h"
+#include "src/objects/js-function.h"
+#include "src/objects/layout-descriptor.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/oddball.h"
+#include "src/objects/prototype.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/runtime/runtime-utils.h"
-
+#include "torque-generated/class-definitions-tq-inl.h"
 #include <stdlib.h>
 #include <limits>
-
 #include "src/builtins/accessors.h"
 #include "src/common/message-template.h"
 #include "src/debug/debug.h"
 #include "src/execution/arguments-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/objects/elements.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/literal-objects-inl.h"
-#include "src/objects/lookup-inl.h"
+#include "src/objects/literal-objects.h"
+#include "src/objects/lookup.h"
 #include "src/objects/smi.h"
-#include "src/objects/struct-inl.h"
+#include "src/objects/struct.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {

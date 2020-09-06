@@ -10,11 +10,17 @@
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
 #include "src/common/assert-scope.h"
-#include "src/objects/objects-inl.h"
+#include "src/execution/isolate-utils.h"
+#include "src/objects/name.h"
+#include "src/objects/objects.h"
+#include "src/objects/string.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/strings/string-stream.h"
 #include "src/utils/utils.h"
 #include "src/utils/vector.h"
 #include "src/utils/version.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

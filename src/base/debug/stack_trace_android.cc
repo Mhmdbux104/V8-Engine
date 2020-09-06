@@ -6,14 +6,11 @@
 // Copyright 2016 the V8 project authors. All rights reserved.
 
 #include "src/base/debug/stack_trace.h"
-
 #include <signal.h>
 #include <stddef.h>
 #include <string.h>
 #include <unwind.h>
-
 #include <src/base/platform/platform.h>
-
 #include <iomanip>
 #include <ostream>
 

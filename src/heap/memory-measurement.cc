@@ -5,21 +5,70 @@
 #include "src/heap/memory-measurement.h"
 
 #include "include/v8.h"
-#include "src/api/api-inl.h"
 #include "src/api/api.h"
-#include "src/execution/isolate-inl.h"
+#include "src/api/convert-inl.h"
 #include "src/execution/isolate.h"
-#include "src/heap/factory-inl.h"
+#include "src/handles/global-handles.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/factory.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/marking-worklist.h"
 #include "src/logging/counters.h"
-#include "src/objects/js-promise-inl.h"
+#include "src/objects/contexts.h"
+#include "src/objects/instance-type.h"
+#include "src/objects/js-function.h"
 #include "src/objects/js-promise.h"
+#include "src/objects/map.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/tasks/task-utils.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
+
 
 namespace v8 {
 namespace internal {
+
+bool NativeContextInferrer::Infer(Isolate* isolate, Map map, HeapObject object,
+                                  Address* native_context) {
+  switch (map.visitor_id()) {
+    case kVisitContext:
+      *native_context = Context::cast(object).native_context().ptr();
+      return true;
+    case kVisitNativeContext:
+      *native_context = object.ptr();
+      return true;
+    case kVisitJSFunction:
+      return InferForJSFunction(JSFunction::cast(object), native_context);
+    case kVisitJSApiObject:
+    case kVisitJSArrayBuffer:
+    case kVisitJSObject:
+    case kVisitJSObjectFast:
+    case kVisitJSTypedArray:
+    case kVisitJSWeakCollection:
+      return InferForJSObject(isolate, map, JSObject::cast(object),
+                              native_context);
+    default:
+      return false;
+  }
+}
+
+ bool NativeContextStats::HasExternalBytes(Map map) {
+  InstanceType instance_type = map.instance_type();
+  return (instance_type == JS_ARRAY_BUFFER_TYPE ||
+          InstanceTypeChecker::IsExternalString(instance_type));
+}
+
+ void NativeContextStats::IncrementSize(Address context, Map map,
+                                                 HeapObject object,
+                                                 size_t size) {
+  size_by_context_[context] += size;
+  if (HasExternalBytes(map)) {
+    IncrementExternalSize(context, map, object);
+  }
+}
+
 
 namespace {
 class MemoryMeasurementResultBuilder {
@@ -390,3 +439,4 @@ void NativeContextStats::IncrementExternalSize(Address context, Map map,
 
 }  // namespace internal
 }  // namespace v8
+

@@ -5,7 +5,6 @@
 #include "src/base/debug/stack_trace.h"
 
 #include <string.h>
-
 #include <algorithm>
 #include <sstream>
 

@@ -4,7 +4,7 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/scopes.h"
 #include "src/builtins/builtins-constructor.h"
@@ -19,10 +19,10 @@
 #include "src/logging/local-logger.h"
 #include "src/logging/log.h"
 #include "src/objects/debug-objects.h"
-#include "src/objects/literal-objects-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/literal-objects.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
-#include "src/objects/template-objects-inl.h"
+#include "src/objects/template-objects.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/token.h"
 #include "src/utils/ostreams.h"

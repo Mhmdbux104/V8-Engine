@@ -10,7 +10,6 @@
 #include "src/objects/objects.h"
 #include "src/objects/struct.h"
 #include "torque-generated/field-offsets-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -32,19 +31,19 @@ class Zone;
 // https://tc39.github.io/ecma262/#sec-abstract-module-records
 class Module : public HeapObject {
  public:
-  NEVER_READ_ONLY_SPACE
-  DECL_CAST(Module)
+  NEVER_READ_ONLY_SPACE_NONINLINE
+  DECL_CAST_NONINLINE(Module)
   DECL_VERIFIER(Module)
   DECL_PRINTER(Module)
 
   // The complete export table, mapping an export name to its cell.
-  DECL_ACCESSORS(exports, ObjectHashTable)
+  DECL_ACCESSORS_NONINLINE(exports, ObjectHashTable)
 
   // Hash for this object (a random non-zero Smi).
-  DECL_INT_ACCESSORS(hash)
+  DECL_INT_ACCESSORS_NONINLINE(hash)
 
   // Status.
-  DECL_INT_ACCESSORS(status)
+  DECL_INT_ACCESSORS_NONINLINE(status)
   enum Status {
     // Order matters!
     kUninstantiated,
@@ -57,11 +56,11 @@ class Module : public HeapObject {
   };
 
   // The namespace object (or undefined).
-  DECL_ACCESSORS(module_namespace, HeapObject)
+  DECL_ACCESSORS_NONINLINE(module_namespace, HeapObject)
 
   // The exception in the case {status} is kErrored.
   Object GetException();
-  DECL_ACCESSORS(exception, Object)
+  DECL_ACCESSORS_NONINLINE(exception, Object)
 
   // Implementation of spec operation ModuleDeclarationInstantiation.
   // Returns false if an exception occurred during instantiation, true
@@ -131,7 +130,7 @@ class Module : public HeapObject {
   void PrintStatusTransition(Status new_status);
 #endif  // DEBUG
 
-  OBJECT_CONSTRUCTORS(Module, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(Module, HeapObject);
 };
 
 // When importing a module namespace (import * as foo from "bar"), a
@@ -166,7 +165,7 @@ class JSModuleNamespace
   static constexpr int kSize =
       kHeaderSize + (kTaggedSize * kInObjectFieldCount);
 
-  TQ_OBJECT_CONSTRUCTORS(JSModuleNamespace)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSModuleNamespace)
 };
 
 }  // namespace internal

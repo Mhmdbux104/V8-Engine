@@ -7,7 +7,6 @@
 
 #include "src/objects/struct.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -16,7 +15,7 @@ namespace internal {
 
 class TemplateInfo : public TorqueGeneratedTemplateInfo<TemplateInfo, Struct> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
 
   static const int kFastTemplateInstantiationsCacheSize = 1 * KB;
 
@@ -25,7 +24,7 @@ class TemplateInfo : public TorqueGeneratedTemplateInfo<TemplateInfo, Struct> {
   // instead of caching them.
   static const int kSlowTemplateInstantiationsCacheSize = 1 * MB;
 
-  TQ_OBJECT_CONSTRUCTORS(TemplateInfo)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(TemplateInfo)
 };
 
 // Contains data members that are rarely set on a FunctionTemplateInfo.
@@ -33,7 +32,7 @@ class FunctionTemplateRareData
     : public TorqueGeneratedFunctionTemplateRareData<FunctionTemplateRareData,
                                                      Struct> {
  public:
-  TQ_OBJECT_CONSTRUCTORS(FunctionTemplateRareData)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(FunctionTemplateRareData)
 };
 
 // See the api-exposed FunctionTemplate for more information.
@@ -42,8 +41,8 @@ class FunctionTemplateInfo
                                                  TemplateInfo> {
  public:
 #define DECL_RARE_ACCESSORS(Name, CamelName, Type)                           \
-  DECL_GETTER(Get##CamelName, Type)                                          \
-  static inline void Set##CamelName(                                         \
+  DECL_GETTER_NONINLINE(Get##CamelName, Type)                                          \
+  static void Set##CamelName(                                         \
       Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info, \
       Handle<Type> Name);
 
@@ -86,25 +85,25 @@ class FunctionTemplateInfo
 #undef DECL_RARE_ACCESSORS
 
   // Begin flag bits ---------------------
-  DECL_BOOLEAN_ACCESSORS(undetectable)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(undetectable)
 
   // If set, object instances created by this function
   // requires access check.
-  DECL_BOOLEAN_ACCESSORS(needs_access_check)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(needs_access_check)
 
-  DECL_BOOLEAN_ACCESSORS(read_only_prototype)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(read_only_prototype)
 
   // If set, do not create a prototype property for the associated
   // JSFunction. This bit implies that neither the prototype_template nor the
   // prototype_provoider_template are instantiated.
-  DECL_BOOLEAN_ACCESSORS(remove_prototype)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(remove_prototype)
 
   // If set, do not attach a serial number to this FunctionTemplate and thus do
   // not keep an instance boilerplate around.
-  DECL_BOOLEAN_ACCESSORS(do_not_cache)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(do_not_cache)
 
   // If not set an access may be performed on calling the associated JSFunction.
-  DECL_BOOLEAN_ACCESSORS(accept_any_receiver)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(accept_any_receiver)
   // End flag bits ---------------------
 
   // Dispatched behavior.
@@ -125,13 +124,13 @@ class FunctionTemplateInfo
   }
 
   // Returns parent function template or a null FunctionTemplateInfo.
-  inline FunctionTemplateInfo GetParent(Isolate* isolate);
+  FunctionTemplateInfo GetParent(Isolate* isolate);
   // Returns true if |object| is an instance of this function template.
-  inline bool IsTemplateFor(JSObject object);
+  bool IsTemplateFor(JSObject object);
   bool IsTemplateFor(Map map);
-  inline bool instantiated();
+  bool instantiated();
 
-  inline bool BreakAtEntry();
+  bool BreakAtEntry();
 
   // Helper function for cached accessors.
   static MaybeHandle<Name> TryGetCachedPropertyName(Isolate* isolate,
@@ -141,33 +140,33 @@ class FunctionTemplateInfo
   DEFINE_TORQUE_GENERATED_FUNCTION_TEMPLATE_INFO_FLAGS()
 
  private:
-  static inline FunctionTemplateRareData EnsureFunctionTemplateRareData(
+  static FunctionTemplateRareData EnsureFunctionTemplateRareData(
       Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info);
 
   static FunctionTemplateRareData AllocateFunctionTemplateRareData(
       Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info);
 
-  TQ_OBJECT_CONSTRUCTORS(FunctionTemplateInfo)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(FunctionTemplateInfo)
 };
 
 class ObjectTemplateInfo
     : public TorqueGeneratedObjectTemplateInfo<ObjectTemplateInfo,
                                                TemplateInfo> {
  public:
-  DECL_INT_ACCESSORS(embedder_field_count)
-  DECL_BOOLEAN_ACCESSORS(immutable_proto)
+  DECL_INT_ACCESSORS_NONINLINE(embedder_field_count)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(immutable_proto)
 
   // Dispatched behavior.
   DECL_PRINTER(ObjectTemplateInfo)
 
   // Starting from given object template's constructor walk up the inheritance
   // chain till a function template that has an instance template is found.
-  inline ObjectTemplateInfo GetParent(Isolate* isolate);
+  ObjectTemplateInfo GetParent(Isolate* isolate);
 
  private:
   DEFINE_TORQUE_GENERATED_OBJECT_TEMPLATE_INFO_FLAGS()
 
-  TQ_OBJECT_CONSTRUCTORS(ObjectTemplateInfo)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(ObjectTemplateInfo)
 };
 
 }  // namespace internal

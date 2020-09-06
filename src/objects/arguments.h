@@ -9,7 +9,6 @@
 #include "src/objects/js-objects.h"
 #include "src/objects/struct.h"
 #include "torque-generated/field-offsets-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -22,7 +21,7 @@ class JSArgumentsObject
  public:
   DECL_VERIFIER(JSArgumentsObject)
   DECL_PRINTER(JSArgumentsObject)
-  TQ_OBJECT_CONSTRUCTORS(JSArgumentsObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSArgumentsObject)
 };
 
 // JSSloppyArgumentsObject is just a JSArgumentsObject with specific initial
@@ -70,7 +69,7 @@ class AliasedArgumentsEntry
     : public TorqueGeneratedAliasedArgumentsEntry<AliasedArgumentsEntry,
                                                   Struct> {
  public:
-  TQ_OBJECT_CONSTRUCTORS(AliasedArgumentsEntry)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(AliasedArgumentsEntry)
 };
 
 }  // namespace internal

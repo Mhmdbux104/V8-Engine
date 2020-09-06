@@ -8,14 +8,19 @@
 
 #include "src/ast/ast.h"
 #include "src/base/v8-fallthrough.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
+#include "src/handles/handles-inl.h"
 #include "src/handles/maybe-handles.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/scope-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parser.h"
 #include "src/parsing/rewriter.h"
 #include "src/parsing/scanner-character-streams.h"
 #include "src/zone/zone-list-inl.h"  // crbug.com/v8/8816
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

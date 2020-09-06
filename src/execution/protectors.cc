@@ -4,8 +4,8 @@
 
 #include "src/execution/protectors.h"
 
-#include "src/execution/isolate-inl.h"
-#include "src/execution/protectors-inl.h"
+#include "src/execution/isolate.h"
+#include "src/execution/protectors.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/contexts.h"
 #include "src/objects/property-cell.h"
@@ -13,8 +13,20 @@
 #include "src/tracing/trace-event.h"
 #include "src/utils/utils.h"
 
+
 namespace v8 {
 namespace internal {
+
+#define DEFINE_PROTECTOR_ON_ISOLATE_CHECK(name, root_index, unused_cell) \
+  bool Protectors::Is##name##Intact(Isolate* isolate) {                  \
+    PropertyCell cell =                                                  \
+        PropertyCell::cast(isolate->root(RootIndex::k##root_index));     \
+    return cell.value().IsSmi() &&                                       \
+           Smi::ToInt(cell.value()) == kProtectorValid;                  \
+  }
+DECLARED_PROTECTORS_ON_ISOLATE(DEFINE_PROTECTOR_ON_ISOLATE_CHECK)
+#undef DEFINE_PROTECTORS_ON_ISOLATE_CHECK
+
 
 namespace {
 
@@ -63,3 +75,4 @@ DECLARED_PROTECTORS_ON_ISOLATE(INVALIDATE_PROTECTOR_ON_ISOLATE_DEFINITION)
 
 }  // namespace internal
 }  // namespace v8
+

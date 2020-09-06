@@ -7,11 +7,9 @@
 
 #include "src/common/globals.h"
 #include "src/objects/code.h"
-
 #if !defined(USE_SIMULATOR)
 #include "src/utils/utils.h"
 #endif
-
 #if V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_X64
 // No simulator for ia32 or x64.
 #elif V8_TARGET_ARCH_ARM64

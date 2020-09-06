@@ -8,7 +8,7 @@
 
 #include "src/base/optional.h"
 #include "src/codegen/assembler-inl.h"
-#include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/macro-assembler.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/utils/ostreams.h"

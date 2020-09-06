@@ -7,12 +7,9 @@
 
 // globals.h defines USE_SIMULATOR.
 #include "src/common/globals.h"
-
 #if defined(USE_SIMULATOR)
-
 #include <stdarg.h>
 #include <vector>
-
 #include "src/base/compiler-specific.h"
 #include "src/codegen/arm64/assembler-arm64.h"
 #include "src/codegen/arm64/decoder-arm64.h"

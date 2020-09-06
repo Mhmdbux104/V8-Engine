@@ -6,7 +6,7 @@
 
 #include "src/codegen/code-factory.h"
 #include "src/compiler/access-builder.h"
-#include "src/compiler/allocation-builder-inl.h"
+#include "src/compiler/allocation-builder.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-graph.h"
@@ -23,10 +23,12 @@
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/js-collection-iterator.h"
+#include "src/objects/js-function.h"
 #include "src/objects/js-generator.h"
 #include "src/objects/js-promise.h"
-#include "src/objects/js-regexp-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/objects.h"
+#include "src/objects/property-cell.h"
 #include "src/objects/template-objects.h"
 #include "torque-generated/exported-class-definitions-tq.h"
 

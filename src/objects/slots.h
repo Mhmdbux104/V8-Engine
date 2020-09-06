@@ -100,26 +100,26 @@ class FullObjectSlot : public SlotBase<FullObjectSlot, Address> {
   explicit FullObjectSlot(Address ptr) : SlotBase(ptr) {}
   explicit FullObjectSlot(const Address* ptr)
       : SlotBase(reinterpret_cast<Address>(ptr)) {}
-  inline explicit FullObjectSlot(Object* object);
+  explicit FullObjectSlot(Object* object);
   template <typename T>
   explicit FullObjectSlot(SlotBase<T, TData, kSlotDataAlignment> slot)
       : SlotBase(slot.address()) {}
 
   // Compares memory representation of a value stored in the slot with given
   // raw value.
-  inline bool contains_value(Address raw_value) const;
+  bool contains_value(Address raw_value) const;
 
-  inline Object operator*() const;
-  inline Object load(const Isolate* isolate) const;
-  inline void store(Object value) const;
+  Object operator*() const;
+  Object load(const Isolate* isolate) const;
+  void store(Object value) const;
 
-  inline Object Acquire_Load() const;
-  inline Object Relaxed_Load() const;
-  inline Object Relaxed_Load(const Isolate* isolate) const;
-  inline void Relaxed_Store(Object value) const;
-  inline void Release_Store(Object value) const;
-  inline Object Relaxed_CompareAndSwap(Object old, Object target) const;
-  inline Object Release_CompareAndSwap(Object old, Object target) const;
+  Object Acquire_Load() const;
+  Object Relaxed_Load() const;
+  Object Relaxed_Load(const Isolate* isolate) const;
+  void Relaxed_Store(Object value) const;
+  void Release_Store(Object value) const;
+  Object Relaxed_CompareAndSwap(Object old, Object target) const;
+  Object Release_CompareAndSwap(Object old, Object target) const;
 };
 
 // A FullMaybeObjectSlot instance describes a kSystemPointerSize-sized field
@@ -145,14 +145,14 @@ class FullMaybeObjectSlot
   explicit FullMaybeObjectSlot(SlotBase<T, TData, kSlotDataAlignment> slot)
       : SlotBase(slot.address()) {}
 
-  inline MaybeObject operator*() const;
-  inline MaybeObject load(const Isolate* isolate) const;
-  inline void store(MaybeObject value) const;
+  MaybeObject operator*() const;
+  MaybeObject load(const Isolate* isolate) const;
+  void store(MaybeObject value) const;
 
-  inline MaybeObject Relaxed_Load() const;
-  inline MaybeObject Relaxed_Load(const Isolate* isolate) const;
-  inline void Relaxed_Store(MaybeObject value) const;
-  inline void Release_CompareAndSwap(MaybeObject old, MaybeObject target) const;
+  MaybeObject Relaxed_Load() const;
+  MaybeObject Relaxed_Load(const Isolate* isolate) const;
+  void Relaxed_Store(MaybeObject value) const;
+  void Release_CompareAndSwap(MaybeObject old, MaybeObject target) const;
 };
 
 // A FullHeapObjectSlot instance describes a kSystemPointerSize-sized field
@@ -172,13 +172,13 @@ class FullHeapObjectSlot : public SlotBase<FullHeapObjectSlot, Address> {
   explicit FullHeapObjectSlot(SlotBase<T, TData, kSlotDataAlignment> slot)
       : SlotBase(slot.address()) {}
 
-  inline HeapObjectReference operator*() const;
-  inline HeapObjectReference load(const Isolate* isolate) const;
-  inline void store(HeapObjectReference value) const;
+  HeapObjectReference operator*() const;
+  HeapObjectReference load(const Isolate* isolate) const;
+  void store(HeapObjectReference value) const;
 
-  inline HeapObject ToHeapObject() const;
+  HeapObject ToHeapObject() const;
 
-  inline void StoreHeapObject(HeapObject value) const;
+  void StoreHeapObject(HeapObject value) const;
 };
 
 // TODO(ishell, v8:8875): When pointer compression is enabled the [u]intptr_t
@@ -266,11 +266,18 @@ class OffHeapFullObjectSlot : public FullObjectSlot {
   OffHeapFullObjectSlot() : FullObjectSlot() {}
   explicit OffHeapFullObjectSlot(const Address* ptr) : FullObjectSlot(ptr) {}
 
-  inline Object operator*() const = delete;
+  Object operator*() const = delete;
 
   using FullObjectSlot::Relaxed_Load;
-  inline Object Relaxed_Load() const = delete;
+  Object Relaxed_Load() const = delete;
 };
+
+void CopyTagged(Address dst, const Address src, size_t num_tagged);
+template <typename T>
+void MemsetTagged(SlotBase<T, Tagged_t> start, Object value,
+                         size_t counter);
+void MemsetTagged(Tagged_t* start, Object value, size_t counter);
+void MemsetPointer(FullObjectSlot start, Object value, size_t counter);
 
 }  // namespace internal
 }  // namespace v8

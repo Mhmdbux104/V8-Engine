@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/execution/isolate-utils-inl.h"
-#include "src/heap/heap-inl.h"
+#include "src/execution/isolate-utils.h"
+#include "src/heap/heap.h"
 #include "src/heap/third-party/heap-api.h"
 
 namespace v8 {

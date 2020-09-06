@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "src/base/platform/time.h"
-
 #if V8_OS_POSIX
 #include <fcntl.h>  // for O_RDONLY
 #include <sys/time.h>
@@ -14,10 +13,8 @@
 #include <mach/mach_time.h>
 #include <pthread.h>
 #endif
-
 #include <cstring>
 #include <ostream>
-
 #if V8_OS_WIN
 #include "src/base/lazy-instance.h"
 #include "src/base/win32-headers.h"
@@ -25,7 +22,6 @@
 #include "src/base/cpu.h"
 #include "src/base/logging.h"
 #include "src/base/platform/platform.h"
-
 #if V8_OS_STARBOARD
 #include "starboard/time.h"
 #endif

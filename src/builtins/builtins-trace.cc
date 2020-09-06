@@ -2,17 +2,21 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/api/api-inl.h"
-#include "src/builtins/builtins-utils-inl.h"
+#include "src/api/api.h"
+#include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
-#include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap.h"
 #include "src/json/json-stringifier.h"
 #include "src/logging/counters.h"
-#include "src/objects/objects-inl.h"
-
+#include "src/numbers/conversions.h"
+#include "src/objects/objects.h"
 #if defined(V8_USE_PERFETTO)
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #endif
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

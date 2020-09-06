@@ -2,10 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/objects/dictionary-inl.h"
+#include "src/objects/oddball.h"
 #include "src/runtime/runtime-utils.h"
-
 #include "src/execution/arguments-inl.h"
-#include "src/objects/js-weak-refs-inl.h"
+#include "src/objects/js-weak-refs.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

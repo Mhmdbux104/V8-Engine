@@ -7,7 +7,6 @@
 
 #include "src/codegen/register.h"
 #include "src/codegen/reglist.h"
-
 #if V8_TARGET_ARCH_IA32
 #include "src/codegen/ia32/register-ia32.h"
 #elif V8_TARGET_ARCH_X64
@@ -27,5 +26,4 @@
 #else
 #error Unknown architecture.
 #endif
-
 #endif  // V8_CODEGEN_REGISTER_ARCH_H_

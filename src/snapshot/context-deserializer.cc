@@ -4,8 +4,10 @@
 
 #include "src/snapshot/context-deserializer.h"
 
-#include "src/api/api-inl.h"
-#include "src/heap/heap-inl.h"
+#include "src/api/api.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/paged-spaces.h"
 #include "src/objects/slots.h"
 #include "src/snapshot/snapshot.h"
 

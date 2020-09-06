@@ -105,7 +105,7 @@ enum class NumberCacheMode { kIgnore, kSetOnly, kBoth };
 // Interface for handle based allocation.
 class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
  public:
-  inline ReadOnlyRoots read_only_roots();
+  ReadOnlyRoots read_only_roots();
 
   template <typename T>
   Handle<T> MakeHandle(T obj) {
@@ -205,9 +205,9 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                                    bool convert_encoding = false);
 
   // Internalized strings are created in the old generation (data space).
-  inline Handle<String> InternalizeString(Handle<String> string);
+  Handle<String> InternalizeString(Handle<String> string);
 
-  inline Handle<Name> InternalizeName(Handle<Name> name);
+  Handle<Name> InternalizeName(Handle<Name> name);
 
   // String creation functions.  Most of the string creation functions take
   // an AllocationType argument to optionally request that they be
@@ -293,7 +293,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<String> NewProperSubString(Handle<String> str, int begin, int end);
 
   // Create a new string object which holds a substring of a string.
-  inline Handle<String> NewSubString(Handle<String> str, int begin, int end);
+  Handle<String> NewSubString(Handle<String> str, int begin, int end);
 
   // Creates a new external String object.  There are two String encodings
   // in the system: one-byte and two-byte.  Unlike other String types, it does
@@ -494,7 +494,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       Handle<AllocationSite> allocation_site = Handle<AllocationSite>::null());
   // Calls NewJSObjectFromMap or NewSlowJSObjectFromMap depending on whether the
   // map is a dictionary map.
-  inline Handle<JSObject> NewFastOrSlowJSObjectFromMap(
+  Handle<JSObject> NewFastOrSlowJSObjectFromMap(
       Handle<Map> map,
       int number_of_slow_properties = NameDictionary::kInitialCapacity,
       AllocationType allocation = AllocationType::kYoung,
@@ -533,7 +533,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       Handle<FixedArrayBase> elements, ElementsKind elements_kind, int length,
       AllocationType allocation = AllocationType::kYoung);
 
-  inline Handle<JSArray> NewJSArrayWithElements(
+  Handle<JSArray> NewJSArrayWithElements(
       Handle<FixedArrayBase> elements,
       ElementsKind elements_kind = TERMINAL_FAST_ELEMENTS_KIND,
       AllocationType allocation = AllocationType::kYoung);
@@ -660,7 +660,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<Object> NewInvalidStringLengthError();
 
-  inline Handle<Object> NewURIError();
+  Handle<Object> NewURIError();
 
   Handle<JSObject> NewError(Handle<JSFunction> constructor,
                             MessageTemplate template_index,
@@ -698,7 +698,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     return SizeToString(value, check_cache);
   }
 
-#define ROOT_ACCESSOR(Type, name, CamelName) inline Handle<Type> name();
+#define ROOT_ACCESSOR(Type, name, CamelName) Handle<Type> name();
   ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
@@ -955,10 +955,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   // Attempt to find the number in a small cache.  If we finds it, return
   // the string representation of the number.  Otherwise return undefined.
-  V8_INLINE Handle<Object> NumberToStringCacheGet(Object number, int hash);
+   Handle<Object> NumberToStringCacheGet(Object number, int hash);
 
   // Update the cache with a new number-string pair.
-  V8_INLINE void NumberToStringCacheSet(Handle<Object> number, int hash,
+   void NumberToStringCacheSet(Handle<Object> number, int hash,
                                         Handle<String> js_string);
 
   // Creates a new JSArray with the given backing storage. Performs no

@@ -9,13 +9,18 @@
 #include "src/ast/ast.h"
 #include "src/common/globals.h"
 #include "src/compiler-dispatcher/compiler-dispatcher.h"
-#include "src/heap/heap-inl.h"
+#include "src/execution/local-isolate.h"
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/numbers/hash-seed-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/feedback-vector.h"
+#include "src/objects/objects.h"
 #include "src/objects/scope-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/zone/zone.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

@@ -6,14 +6,28 @@
 
 #include "src/common/message-template.h"
 #include "src/debug/debug.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/numbers/hash-seed-inl.h"
+#include "src/objects/descriptor-array.h"
 #include "src/objects/field-type.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/keys.h"
+#include "src/objects/lookup.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/property-descriptor.h"
+#include "src/objects/script.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/objects/transitions.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-hasher.h"
+#include "src/utils/utils-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/utils/memcopy.h"
 
 namespace v8 {
 namespace internal {

@@ -25,16 +25,16 @@ class FieldIndex final {
 
   FieldIndex() : bit_field_(0) {}
 
-  static inline FieldIndex ForPropertyIndex(
+  static FieldIndex ForPropertyIndex(
       Map map, int index,
       Representation representation = Representation::Tagged());
-  static inline FieldIndex ForInObjectOffset(int offset, Encoding encoding);
-  static inline FieldIndex ForDescriptor(Map map,
+  static FieldIndex ForInObjectOffset(int offset, Encoding encoding);
+  static FieldIndex ForDescriptor(Map map,
                                          InternalIndex descriptor_index);
-  static inline FieldIndex ForDescriptor(const Isolate* isolate, Map map,
+  static FieldIndex ForDescriptor(const Isolate* isolate, Map map,
                                          InternalIndex descriptor_index);
 
-  inline int GetLoadByFieldIndex() const;
+  int GetLoadByFieldIndex() const;
 
   bool is_inobject() const { return IsInObjectBits::decode(bit_field_); }
 

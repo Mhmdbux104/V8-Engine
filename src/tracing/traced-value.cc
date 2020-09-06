@@ -7,7 +7,6 @@
 #include "src/base/platform/platform.h"
 #include "src/numbers/conversions.h"
 #include "src/utils/vector.h"
-
 #ifdef V8_USE_PERFETTO
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #endif

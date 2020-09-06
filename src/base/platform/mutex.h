@@ -11,11 +11,9 @@
 #include "src/base/win32-headers.h"
 #endif
 #include "src/base/logging.h"
-
 #if V8_OS_POSIX
 #include <pthread.h>  // NOLINT
 #endif
-
 #if V8_OS_STARBOARD
 #include "starboard/common/mutex.h"
 #include "starboard/common/recursive_mutex.h"

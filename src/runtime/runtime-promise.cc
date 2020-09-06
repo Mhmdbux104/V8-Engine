@@ -2,16 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
+#include "src/api/to-cdata-inl.h"
 #include "src/debug/debug.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/microtask-queue.h"
+#include "src/handles/handles-inl.h"
 #include "src/logging/counters.h"
 #include "src/objects/elements.h"
-#include "src/objects/heap-object-inl.h"
-#include "src/objects/js-promise-inl.h"
-#include "src/objects/objects-inl.h"
-#include "src/objects/oddball-inl.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-promise.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/runtime/runtime-utils.h"
 
 namespace v8 {

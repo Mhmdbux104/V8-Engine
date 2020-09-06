@@ -5,6 +5,7 @@
 #include "src/utils/allocation.h"
 
 #include <stdlib.h>  // For free, malloc.
+
 #include "src/base/bits.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
@@ -15,7 +16,6 @@
 #include "src/sanitizer/lsan-page-allocator.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/vector.h"
-
 #if V8_LIBC_BIONIC
 #include <malloc.h>  // NOLINT
 #endif

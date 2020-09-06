@@ -6,7 +6,6 @@
 #define V8_BASE_PLATFORM_TIME_H_
 
 #include <stdint.h>
-
 #include <ctime>
 #include <iosfwd>
 #include <limits>

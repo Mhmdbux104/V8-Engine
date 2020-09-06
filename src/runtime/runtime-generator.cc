@@ -3,12 +3,19 @@
 // found in the LICENSE file.
 
 #include "src/execution/arguments-inl.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
-#include "src/objects/js-generator-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/runtime/runtime-utils.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

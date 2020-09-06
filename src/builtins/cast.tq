@@ -2,6 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+
+#include 'src/objects/api-callbacks.h'
+#include 'src/objects/feedback-vector.h'
+#include 'src/wasm/wasm-objects.h'
+
+#include 'src/objects/cell.h'
 extern macro IsBigInt(HeapObject): bool;
 extern macro IsConstructor(HeapObject): bool;
 extern macro IsCustomElementsReceiverInstanceType(int32): bool;

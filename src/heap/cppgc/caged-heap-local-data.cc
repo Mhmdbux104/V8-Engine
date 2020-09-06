@@ -3,10 +3,8 @@
 // found in the LICENSE file.
 
 #include "include/cppgc/internal/caged-heap-local-data.h"
-
 #include <algorithm>
 #include <type_traits>
-
 #include "include/cppgc/platform.h"
 #include "src/base/macros.h"
 

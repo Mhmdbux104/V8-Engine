@@ -6,7 +6,8 @@
 
 #include "src/base/utils/random-number-generator.h"
 #include "src/execution/isolate.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/new-spaces.h"
 #include "src/heap/spaces.h"
 
 namespace v8 {

@@ -6,51 +6,191 @@
 
 #include <unordered_map>
 
+#include "src/api/api.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-utils-inl.h"
+#include "src/execution/interrupts-scope.h"
 #include "src/execution/isolate-utils.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/code-object-registry.h"
+#include "src/heap/embedder-tracing.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/gc-tracer.h"
-#include "src/heap/incremental-marking-inl.h"
-#include "src/heap/invalidated-slots-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/heap/incremental-marking.h"
+#include "src/heap/invalidated-slots.h"
 #include "src/heap/item-parallel-job.h"
 #include "src/heap/large-spaces.h"
-#include "src/heap/local-allocator-inl.h"
+#include "src/heap/local-allocator.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/marking-barrier.h"
 #include "src/heap/marking-visitor-inl.h"
 #include "src/heap/marking-visitor.h"
-#include "src/heap/memory-measurement-inl.h"
+#include "src/heap/memory-allocator.h"
 #include "src/heap/memory-measurement.h"
 #include "src/heap/object-stats.h"
 #include "src/heap/objects-visiting-inl.h"
+#include "src/heap/page-iterator-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/safepoint.h"
-#include "src/heap/spaces-inl.h"
+#include "src/heap/spaces.h"
 #include "src/heap/sweeper.h"
 #include "src/heap/worklist.h"
 #include "src/ic/stub-cache.h"
 #include "src/init/v8.h"
-#include "src/objects/embedder-data-array-inl.h"
+#include "src/objects/dictionary-inl.h"
+#include "src/objects/embedder-data-array.h"
 #include "src/objects/foreign.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/js-objects-inl.h"
+#include "src/objects/heap-object-reference-inl.h"
+#include "src/objects/js-objects.h"
+#include "src/objects/js-weak-refs.h"
+#include "src/objects/layout-descriptor.h"
 #include "src/objects/maybe-object.h"
-#include "src/objects/slots-inl.h"
-#include "src/objects/transitions-inl.h"
+#include "src/objects/objects-body-descriptors-inl.h"
+#include "src/objects/oddball.h"
+#include "src/objects/slots.h"
+#include "src/objects/smi.h"
+#include "src/objects/string-table.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/objects/transitions.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/utils/utils-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
 
 namespace v8 {
 namespace internal {
+template <typename GCNotifyUpdatedSlotCallback>
+void WeakCell::Nullify(Isolate* isolate,
+                       GCNotifyUpdatedSlotCallback gc_notify_updated_slot) {
+  // Remove from the WeakCell from the "active_cells" list of its
+  // JSFinalizationRegistry and insert it into the "cleared_cells" list. This is
+  // only called for WeakCells which haven't been unregistered yet, so they will
+  // be in the active_cells list. (The caller must guard against calling this
+  // for unregistered WeakCells by checking that the target is not undefined.)
+  DCHECK(target().IsJSReceiver());
+  set_target(ReadOnlyRoots(isolate).undefined_value());
+
+  JSFinalizationRegistry fr =
+      JSFinalizationRegistry::cast(finalization_registry());
+  if (prev().IsWeakCell()) {
+    DCHECK_NE(fr.active_cells(), *this);
+    WeakCell prev_cell = WeakCell::cast(prev());
+    prev_cell.set_next(next());
+    gc_notify_updated_slot(prev_cell, prev_cell.RawField(WeakCell::kNextOffset),
+                           next());
+  } else {
+    DCHECK_EQ(fr.active_cells(), *this);
+    fr.set_active_cells(next());
+    gc_notify_updated_slot(
+        fr, fr.RawField(JSFinalizationRegistry::kActiveCellsOffset), next());
+  }
+  if (next().IsWeakCell()) {
+    WeakCell next_cell = WeakCell::cast(next());
+    next_cell.set_prev(prev());
+    gc_notify_updated_slot(next_cell, next_cell.RawField(WeakCell::kPrevOffset),
+                           prev());
+  }
+
+  set_prev(ReadOnlyRoots(isolate).undefined_value());
+  Object cleared_head = fr.cleared_cells();
+  if (cleared_head.IsWeakCell()) {
+    WeakCell cleared_head_cell = WeakCell::cast(cleared_head);
+    cleared_head_cell.set_prev(*this);
+    gc_notify_updated_slot(cleared_head_cell,
+                           cleared_head_cell.RawField(WeakCell::kPrevOffset),
+                           *this);
+  }
+  set_next(fr.cleared_cells());
+  gc_notify_updated_slot(*this, RawField(WeakCell::kNextOffset), next());
+  fr.set_cleared_cells(*this);
+  gc_notify_updated_slot(
+      fr, fr.RawField(JSFinalizationRegistry::kClearedCellsOffset), *this);
+}
+template <typename MatchCallback, typename GCNotifyUpdatedSlotCallback>
+bool JSFinalizationRegistry::RemoveUnregisterToken(
+    JSReceiver unregister_token, Isolate* isolate, MatchCallback match_callback,
+    GCNotifyUpdatedSlotCallback gc_notify_updated_slot) {
+  // This method is called from both FinalizationRegistry#unregister and for
+  // removing weakly-held dead unregister tokens. The latter is during GC so
+  // this function cannot GC.
+  DisallowHeapAllocation no_gc;
+  if (key_map().IsUndefined(isolate)) {
+    return false;
+  }
+
+  SimpleNumberDictionary key_map =
+      SimpleNumberDictionary::cast(this->key_map());
+  // If the token doesn't have a hash, it was not used as a key inside any hash
+  // tables.
+  Object hash = unregister_token.GetHash();
+  if (hash.IsUndefined(isolate)) {
+    return false;
+  }
+  uint32_t key = Smi::ToInt(hash);
+  InternalIndex entry = key_map.FindEntry(isolate, key);
+  if (entry.is_not_found()) {
+    return false;
+  }
+
+  Object value = key_map.ValueAt(entry);
+  bool was_present = false;
+  HeapObject undefined = ReadOnlyRoots(isolate).undefined_value();
+  HeapObject new_key_list_head = undefined;
+  HeapObject new_key_list_prev = undefined;
+  // Compute a new key list that doesn't have unregister_token. Because
+  // unregister tokens are held weakly, key_map is keyed using the tokens'
+  // identity hashes, and identity hashes may collide.
+  while (!value.IsUndefined(isolate)) {
+    WeakCell weak_cell = WeakCell::cast(value);
+    DCHECK(!ObjectInYoungGeneration(weak_cell));
+    value = weak_cell.key_list_next();
+    if (weak_cell.unregister_token() == unregister_token) {
+      // weak_cell has the same unregister token; remove it from the key list.
+      match_callback(weak_cell);
+      weak_cell.set_key_list_prev(undefined);
+      weak_cell.set_key_list_next(undefined);
+      was_present = true;
+    } else {
+      // weak_cell has a different unregister token with the same key (hash
+      // collision); fix up the list.
+      weak_cell.set_key_list_prev(new_key_list_prev);
+      gc_notify_updated_slot(weak_cell,
+                             weak_cell.RawField(WeakCell::kKeyListPrevOffset),
+                             new_key_list_prev);
+      weak_cell.set_key_list_next(undefined);
+      if (new_key_list_prev.IsUndefined(isolate)) {
+        new_key_list_head = weak_cell;
+      } else {
+        DCHECK(new_key_list_head.IsWeakCell());
+        WeakCell prev_cell = WeakCell::cast(new_key_list_prev);
+        prev_cell.set_key_list_next(weak_cell);
+        gc_notify_updated_slot(prev_cell,
+                               prev_cell.RawField(WeakCell::kKeyListNextOffset),
+                               weak_cell);
+      }
+      new_key_list_prev = weak_cell;
+    }
+  }
+  if (new_key_list_head.IsUndefined(isolate)) {
+    DCHECK(was_present);
+    key_map.ClearEntry(entry);
+    key_map.ElementRemoved();
+  } else {
+    key_map.ValueAtPut(entry, new_key_list_head);
+    gc_notify_updated_slot(key_map, key_map.RawFieldOfValueAt(entry),
+                           new_key_list_head);
+  }
+  return was_present;
+}
 
 const char* Marking::kWhiteBitPattern = "00";
 const char* Marking::kBlackBitPattern = "11";

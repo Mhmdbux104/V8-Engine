@@ -2,11 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/compiler/graph-reducer.h"
+
 #include <functional>
 #include <limits>
 
 #include "src/codegen/tick-counter.h"
-#include "src/compiler/graph-reducer.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/node.h"

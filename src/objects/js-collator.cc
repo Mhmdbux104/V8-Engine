@@ -9,9 +9,15 @@
 #include "src/objects/js-collator.h"
 
 #include "src/execution/isolate.h"
-#include "src/objects/js-collator-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/objects/js-collator.h"
 #include "src/objects/js-locale.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/coll.h"
 #include "unicode/locid.h"
 #include "unicode/strenum.h"
@@ -19,9 +25,17 @@
 #include "unicode/udata.h"
 #include "unicode/uloc.h"
 #include "unicode/utypes.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSCollator)
+
+ACCESSORS(JSCollator, icu_collator, Managed<icu::Collator>, kIcuCollatorOffset)
+
 
 namespace {
 
@@ -565,3 +579,6 @@ const std::set<std::string>& JSCollator::GetAvailableLocales() {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

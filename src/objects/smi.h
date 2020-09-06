@@ -7,7 +7,6 @@
 
 #include "src/common/globals.h"
 #include "src/objects/heap-object.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 

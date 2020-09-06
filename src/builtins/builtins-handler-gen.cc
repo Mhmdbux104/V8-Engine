@@ -8,7 +8,7 @@
 #include "src/codegen/code-stub-assembler.h"
 #include "src/ic/ic.h"
 #include "src/ic/keyed-store-generic.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "torque-generated/exported-macros-assembler-tq.h"
 
 namespace v8 {

@@ -7,8 +7,10 @@
 #include "src/base/utils/random-number-generator.h"
 #include "src/common/assert-scope.h"
 #include "src/execution/isolate.h"
-#include "src/objects/contexts-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/contexts.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/pod-array-inl.h"
 #include "src/objects/smi.h"
 
 namespace v8 {

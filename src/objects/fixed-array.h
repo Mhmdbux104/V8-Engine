@@ -10,7 +10,6 @@
 #include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "torque-generated/class-definitions-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -71,9 +70,9 @@ class FixedArrayBase
     : public TorqueGeneratedFixedArrayBase<FixedArrayBase, HeapObject> {
  public:
   // Get and set the length using acquire loads and release stores.
-  DECL_SYNCHRONIZED_INT_ACCESSORS(length)
+  DECL_SYNCHRONIZED_INT_ACCESSORS_NONINLINE(length)
 
-  inline Object unchecked_synchronized_length() const;
+  Object unchecked_synchronized_length() const;
 
   static int GetMaxLengthForNewSpaceAllocation(ElementsKind kind);
 
@@ -89,8 +88,8 @@ class FixedArrayBase
   STATIC_ASSERT(Smi::IsValid(kMaxSize));
 
  protected:
-  TQ_OBJECT_CONSTRUCTORS(FixedArrayBase)
-  inline FixedArrayBase(Address ptr,
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(FixedArrayBase)
+  FixedArrayBase(Address ptr,
                         HeapObject::AllowInlineSmiStorage allow_smi);
 };
 
@@ -99,10 +98,10 @@ class FixedArray
     : public TorqueGeneratedFixedArray<FixedArray, FixedArrayBase> {
  public:
   // Setter and getter for elements.
-  inline Object get(int index) const;
-  inline Object get(const Isolate* isolate, int index) const;
+  Object get(int index) const;
+  Object get(const Isolate* isolate, int index) const;
 
-  static inline Handle<Object> get(FixedArray array, int index,
+  static Handle<Object> get(FixedArray array, int index,
                                    Isolate* isolate);
 
   // Return a grown copy if the index is bigger than the array's length.
@@ -111,42 +110,42 @@ class FixedArray
       Handle<Object> value);
 
   // Synchronized setters and getters.
-  inline Object synchronized_get(int index) const;
-  inline Object synchronized_get(const Isolate* isolate, int index) const;
+  Object synchronized_get(int index) const;
+  Object synchronized_get(const Isolate* isolate, int index) const;
   // Currently only Smis are written with release semantics, hence we can avoid
   // a write barrier.
-  inline void synchronized_set(int index, Smi value);
+  void synchronized_set(int index, Smi value);
 
   // Setter that uses write barrier.
-  inline void set(int index, Object value);
-  inline bool is_the_hole(Isolate* isolate, int index);
+  void set(int index, Object value);
+  bool is_the_hole(Isolate* isolate, int index);
 
   // Setter that doesn't need write barrier.
-  inline void set(int index, Smi value);
+  void set(int index, Smi value);
   // Setter with explicit barrier mode.
-  inline void set(int index, Object value, WriteBarrierMode mode);
+  void set(int index, Object value, WriteBarrierMode mode);
 
   // Setters for frequently used oddballs located in old space.
-  inline void set_undefined(int index);
-  inline void set_undefined(Isolate* isolate, int index);
-  inline void set_null(int index);
-  inline void set_null(Isolate* isolate, int index);
-  inline void set_the_hole(int index);
-  inline void set_the_hole(Isolate* isolate, int index);
+  void set_undefined(int index);
+  void set_undefined(Isolate* isolate, int index);
+  void set_null(int index);
+  void set_null(Isolate* isolate, int index);
+  void set_the_hole(int index);
+  void set_the_hole(Isolate* isolate, int index);
 
-  inline ObjectSlot GetFirstElementAddress();
-  inline bool ContainsOnlySmisOrHoles();
+  ObjectSlot GetFirstElementAddress();
+  bool ContainsOnlySmisOrHoles();
 
   // Gives access to raw memory which stores the array's data.
-  inline ObjectSlot data_start();
+  ObjectSlot data_start();
 
-  inline void MoveElements(Isolate* isolate, int dst_index, int src_index,
+  void MoveElements(Isolate* isolate, int dst_index, int src_index,
                            int len, WriteBarrierMode mode);
 
-  inline void CopyElements(Isolate* isolate, int dst_index, FixedArray src,
+  void CopyElements(Isolate* isolate, int dst_index, FixedArray src,
                            int src_index, int len, WriteBarrierMode mode);
 
-  inline void FillWithHoles(int from, int to);
+  void FillWithHoles(int from, int to);
 
   // Shrink the array and insert filler objects. {new_length} must be > 0.
   V8_EXPORT_PRIVATE void Shrink(Isolate* isolate, int new_length);
@@ -172,7 +171,7 @@ class FixedArray
   }
 
   // Garbage collection support.
-  inline ObjectSlot RawFieldOfElementAt(int index);
+  ObjectSlot RawFieldOfElementAt(int index);
 
   // Maximally allowed length of a FixedArray.
   static const int kMaxLength = (kMaxSize - kHeaderSize) / kTaggedSize;
@@ -196,17 +195,17 @@ class FixedArray
  protected:
   // Set operation on FixedArray without using write barriers. Can
   // only be used for storing old space objects or smis.
-  static inline void NoWriteBarrierSet(FixedArray array, int index,
+  static void NoWriteBarrierSet(FixedArray array, int index,
                                        Object value);
 
  private:
   STATIC_ASSERT(kHeaderSize == Internals::kFixedArrayHeaderSize);
 
-  inline void set_undefined(ReadOnlyRoots ro_roots, int index);
-  inline void set_null(ReadOnlyRoots ro_roots, int index);
-  inline void set_the_hole(ReadOnlyRoots ro_roots, int index);
+  void set_undefined(ReadOnlyRoots ro_roots, int index);
+  void set_null(ReadOnlyRoots ro_roots, int index);
+  void set_the_hole(ReadOnlyRoots ro_roots, int index);
 
-  TQ_OBJECT_CONSTRUCTORS(FixedArray)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(FixedArray)
 };
 
 // FixedArray alias added only because of IsFixedArrayExact() predicate, which
@@ -219,27 +218,27 @@ class FixedDoubleArray
     : public TorqueGeneratedFixedDoubleArray<FixedDoubleArray, FixedArrayBase> {
  public:
   // Setter and getter for elements.
-  inline double get_scalar(int index);
-  inline uint64_t get_representation(int index);
-  static inline Handle<Object> get(FixedDoubleArray array, int index,
+  double get_scalar(int index);
+  uint64_t get_representation(int index);
+  static Handle<Object> get(FixedDoubleArray array, int index,
                                    Isolate* isolate);
-  inline void set(int index, double value);
-  inline void set_the_hole(Isolate* isolate, int index);
-  inline void set_the_hole(int index);
+  void set(int index, double value);
+  void set_the_hole(Isolate* isolate, int index);
+  void set_the_hole(int index);
 
   // Checking for the hole.
-  inline bool is_the_hole(Isolate* isolate, int index);
-  inline bool is_the_hole(int index);
+  bool is_the_hole(Isolate* isolate, int index);
+  bool is_the_hole(int index);
 
   // Garbage collection support.
   inline static int SizeFor(int length) {
     return kHeaderSize + length * kDoubleSize;
   }
 
-  inline void MoveElements(Isolate* isolate, int dst_index, int src_index,
+  void MoveElements(Isolate* isolate, int dst_index, int src_index,
                            int len, WriteBarrierMode mode);
 
-  inline void FillWithHoles(int from, int to);
+  void FillWithHoles(int from, int to);
 
   // Code Generation support.
   static int OffsetOfElementAt(int index) { return SizeFor(index); }
@@ -258,7 +257,7 @@ class FixedDoubleArray
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(FixedDoubleArray)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(FixedDoubleArray)
 };
 
 // WeakFixedArray describes fixed-sized arrays with element type
@@ -266,22 +265,22 @@ class FixedDoubleArray
 class WeakFixedArray
     : public TorqueGeneratedWeakFixedArray<WeakFixedArray, HeapObject> {
  public:
-  inline MaybeObject Get(int index) const;
-  inline MaybeObject Get(const Isolate* isolate, int index) const;
+  MaybeObject Get(int index) const;
+  MaybeObject Get(const Isolate* isolate, int index) const;
 
-  inline void Set(
+  void Set(
       int index, MaybeObject value,
       WriteBarrierMode mode = WriteBarrierMode::UPDATE_WRITE_BARRIER);
 
   // Get and set the length using acquire loads and release stores.
-  DECL_SYNCHRONIZED_INT_ACCESSORS(length)
+  DECL_SYNCHRONIZED_INT_ACCESSORS_NONINLINE(length)
 
   // Gives access to raw memory which stores the array's data.
-  inline MaybeObjectSlot data_start();
+  MaybeObjectSlot data_start();
 
-  inline MaybeObjectSlot RawFieldOfElementAt(int index);
+  MaybeObjectSlot RawFieldOfElementAt(int index);
 
-  inline void CopyElements(Isolate* isolate, int dst_index, WeakFixedArray src,
+  void CopyElements(Isolate* isolate, int dst_index, WeakFixedArray src,
                            int src_index, int len, WriteBarrierMode mode);
 
   DECL_PRINTER(WeakFixedArray)
@@ -307,7 +306,7 @@ class WeakFixedArray
 
   static const int kFirstIndex = 1;
 
-  TQ_OBJECT_CONSTRUCTORS(WeakFixedArray)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(WeakFixedArray)
 };
 
 // WeakArrayList is like a WeakFixedArray with static convenience methods for
@@ -318,7 +317,7 @@ class WeakFixedArray
 class WeakArrayList
     : public TorqueGeneratedWeakArrayList<WeakArrayList, HeapObject> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   DECL_PRINTER(WeakArrayList)
 
   V8_EXPORT_PRIVATE static Handle<WeakArrayList> AddToEnd(
@@ -342,13 +341,13 @@ class WeakArrayList
   // Compact weak references to the beginning of the array.
   V8_EXPORT_PRIVATE void Compact(Isolate* isolate);
 
-  inline MaybeObject Get(int index) const;
-  inline MaybeObject Get(const Isolate* isolate, int index) const;
+  MaybeObject Get(int index) const;
+  MaybeObject Get(const Isolate* isolate, int index) const;
 
   // Set the element at index to obj. The underlying array must be large enough.
   // If you need to grow the WeakArrayList, use the static AddToEnd() method
   // instead.
-  inline void Set(int index, MaybeObject value,
+  void Set(int index, MaybeObject value,
                   WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   static constexpr int SizeForCapacity(int capacity) {
@@ -360,15 +359,15 @@ class WeakArrayList
   }
 
   // Gives access to raw memory which stores the array's data.
-  inline MaybeObjectSlot data_start();
+  MaybeObjectSlot data_start();
 
-  inline void CopyElements(Isolate* isolate, int dst_index, WeakArrayList src,
+  void CopyElements(Isolate* isolate, int dst_index, WeakArrayList src,
                            int src_index, int len, WriteBarrierMode mode);
 
   V8_EXPORT_PRIVATE bool IsFull();
 
   // Get and set the capacity using acquire loads and release stores.
-  DECL_SYNCHRONIZED_INT_ACCESSORS(capacity)
+  DECL_SYNCHRONIZED_INT_ACCESSORS_NONINLINE(capacity)
 
   int AllocatedSize();
 
@@ -400,14 +399,14 @@ class WeakArrayList
     return kHeaderSize + index * kTaggedSize;
   }
 
-  TQ_OBJECT_CONSTRUCTORS(WeakArrayList)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(WeakArrayList)
 };
 
 class WeakArrayList::Iterator {
  public:
   explicit Iterator(WeakArrayList array) : index_(0), array_(array) {}
 
-  inline HeapObject Next();
+  HeapObject Next();
 
  private:
   int index_;
@@ -438,22 +437,22 @@ class ArrayList : public TorqueGeneratedArrayList<ArrayList, FixedArray> {
 
   // Returns the number of elements in the list, not the allocated size, which
   // is length(). Lower and upper case length() return different results!
-  inline int Length() const;
+  int Length() const;
 
   // Sets the Length() as used by Elements(). Does not change the underlying
   // storage capacity, i.e., length().
-  inline void SetLength(int length);
-  inline Object Get(int index) const;
-  inline Object Get(const Isolate* isolate, int index) const;
-  inline ObjectSlot Slot(int index);
+  void SetLength(int length);
+  Object Get(int index) const;
+  Object Get(const Isolate* isolate, int index) const;
+  ObjectSlot Slot(int index);
 
   // Set the element at index to obj. The underlying array must be large enough.
   // If you need to grow the ArrayList, use the static Add() methods instead.
-  inline void Set(int index, Object obj,
+  void Set(int index, Object obj,
                   WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   // Set the element at index to undefined. This does not change the Length().
-  inline void Clear(int index, Object undefined);
+  void Clear(int index, Object undefined);
 
   // Return a copy of the list of size Length() without the first entry. The
   // number returned by Length() is stored in the first entry.
@@ -467,13 +466,13 @@ class ArrayList : public TorqueGeneratedArrayList<ArrayList, FixedArray> {
   static const int kLengthIndex = 0;
   static const int kFirstIndex = 1;
   STATIC_ASSERT(kHeaderFields == kFirstIndex);
-  TQ_OBJECT_CONSTRUCTORS(ArrayList)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(ArrayList)
 };
 
 enum SearchMode { ALL_ENTRIES, VALID_ENTRIES };
 
 template <SearchMode search_mode, typename T>
-inline int Search(T* array, Name name, int valid_entries = 0,
+int Search(T* array, Name name, int valid_entries = 0,
                   int* out_insertion_index = nullptr,
                   bool concurrent_search = false);
 
@@ -481,29 +480,29 @@ inline int Search(T* array, Name name, int valid_entries = 0,
 // that is attached to code objects.
 class ByteArray : public TorqueGeneratedByteArray<ByteArray, FixedArrayBase> {
  public:
-  inline int Size();
+  int Size();
 
   // Setter and getter.
-  inline byte get(int index) const;
-  inline void set(int index, byte value);
+  byte get(int index) const;
+  void set(int index, byte value);
 
   // Copy in / copy out whole byte slices.
-  inline void copy_out(int index, byte* buffer, int length);
-  inline void copy_in(int index, const byte* buffer, int length);
+  void copy_out(int index, byte* buffer, int length);
+  void copy_in(int index, const byte* buffer, int length);
 
   // Treat contents as an int array.
-  inline int get_int(int index) const;
-  inline void set_int(int index, int value);
+  int get_int(int index) const;
+  void set_int(int index, int value);
 
-  inline uint32_t get_uint32(int index) const;
-  inline void set_uint32(int index, uint32_t value);
+  uint32_t get_uint32(int index) const;
+  void set_uint32(int index, uint32_t value);
 
-  inline uint32_t get_uint32_relaxed(int index) const;
-  inline void set_uint32_relaxed(int index, uint32_t value);
+  uint32_t get_uint32_relaxed(int index) const;
+  void set_uint32_relaxed(int index, uint32_t value);
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
-  inline void clear_padding();
+  void clear_padding();
 
   static int SizeFor(int length) {
     return OBJECT_POINTER_ALIGN(kHeaderSize + length);
@@ -519,17 +518,17 @@ class ByteArray : public TorqueGeneratedByteArray<ByteArray, FixedArrayBase> {
   }
 
   // Returns data start address.
-  inline byte* GetDataStartAddress();
+  byte* GetDataStartAddress();
   // Returns address of the past-the-end element.
-  inline byte* GetDataEndAddress();
+  byte* GetDataEndAddress();
 
-  inline int DataSize() const;
+  int DataSize() const;
 
   // Returns a pointer to the ByteArray object for a given data start address.
-  static inline ByteArray FromDataStartAddress(Address address);
+  static ByteArray FromDataStartAddress(Address address);
 
   // Dispatched behavior.
-  inline int ByteArraySize();
+  int ByteArraySize();
   DECL_PRINTER(ByteArray)
 
   // Layout description.
@@ -543,8 +542,8 @@ class ByteArray : public TorqueGeneratedByteArray<ByteArray, FixedArrayBase> {
   class BodyDescriptor;
 
  protected:
-  TQ_OBJECT_CONSTRUCTORS(ByteArray)
-  inline ByteArray(Address ptr, HeapObject::AllowInlineSmiStorage allow_smi);
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(ByteArray)
+  ByteArray(Address ptr, HeapObject::AllowInlineSmiStorage allow_smi);
 };
 
 // Wrapper class for ByteArray which can store arbitrary C++ classes, as long
@@ -578,27 +577,27 @@ class PodArray : public ByteArray {
 
   void set(int index, const T& value) { copy_in(index, &value, 1); }
 
-  inline int length() const;
-  DECL_CAST(PodArray<T>)
+  int length() const;
+  DECL_CAST_NONINLINE(PodArray<T>)
 
-  OBJECT_CONSTRUCTORS(PodArray<T>, ByteArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(PodArray<T>, ByteArray);
 };
 
 class TemplateList
     : public TorqueGeneratedTemplateList<TemplateList, FixedArray> {
  public:
   static Handle<TemplateList> New(Isolate* isolate, int size);
-  inline int length() const;
-  inline Object get(int index) const;
-  inline Object get(const Isolate* isolate, int index) const;
-  inline void set(int index, Object value);
+  int length() const;
+  Object get(int index) const;
+  Object get(const Isolate* isolate, int index) const;
+  void set(int index, Object value);
   static Handle<TemplateList> Add(Isolate* isolate, Handle<TemplateList> list,
                                   Handle<Object> value);
  private:
   static const int kLengthIndex = 0;
   static const int kFirstElementIndex = kLengthIndex + 1;
 
-  TQ_OBJECT_CONSTRUCTORS(TemplateList)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(TemplateList)
 };
 
 }  // namespace internal

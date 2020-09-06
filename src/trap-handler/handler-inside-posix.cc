@@ -26,16 +26,13 @@
 #include "src/trap-handler/handler-inside-posix.h"
 
 #include <signal.h>
-
 #if defined(V8_OS_LINUX) || defined(V8_OS_FREEBSD)
 #include <ucontext.h>
 #elif V8_OS_MACOSX
 #include <sys/ucontext.h>
 #endif
-
 #include <stddef.h>
 #include <stdlib.h>
-
 #include "src/trap-handler/trap-handler-internal.h"
 #include "src/trap-handler/trap-handler.h"
 

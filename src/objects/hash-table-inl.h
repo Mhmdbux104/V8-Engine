@@ -5,14 +5,17 @@
 #ifndef V8_OBJECTS_HASH_TABLE_INL_H_
 #define V8_OBJECTS_HASH_TABLE_INL_H_
 
-#include "src/execution/isolate-utils-inl.h"
-#include "src/heap/heap.h"
-#include "src/objects/fixed-array-inl.h"
 #include "src/objects/hash-table.h"
-#include "src/objects/heap-object-inl.h"
-#include "src/objects/objects-inl.h"
-#include "src/roots/roots-inl.h"
 
+#include "src/execution/isolate-utils.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/heap/heap.h"
+#include "src/objects/fixed-array.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/roots/roots.h"
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 

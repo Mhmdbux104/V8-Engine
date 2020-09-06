@@ -6,7 +6,6 @@
 #define V8_INTERPRETER_CONTROL_FLOW_BUILDERS_H_
 
 #include "src/interpreter/bytecode-array-builder.h"
-
 #include "src/ast/ast-source-ranges.h"
 #include "src/interpreter/block-coverage-builder.h"
 #include "src/interpreter/bytecode-generator.h"

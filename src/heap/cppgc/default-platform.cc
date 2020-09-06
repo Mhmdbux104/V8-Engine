@@ -3,10 +3,8 @@
 // found in the LICENSE file.
 
 #include "include/cppgc/default-platform.h"
-
 #include <chrono>  // NOLINT(build/c++11)
 #include <thread>  // NOLINT(build/c++11)
-
 #include "src/base/page-allocator.h"
 
 namespace cppgc {

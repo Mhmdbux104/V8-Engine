@@ -5,7 +5,6 @@
 #include "src/execution/isolate.h"
 
 #include <stdlib.h>
-
 #include <atomic>
 #include <fstream>  // NOLINT(readability/streams)
 #include <memory>
@@ -14,7 +13,9 @@
 #include <unordered_map>
 #include <utility>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
+#include "src/api/convert-inl.h"
+#include "src/api/to-cdata-inl.h"
 #include "src/ast/ast-value-factory.h"
 #include "src/ast/scopes.h"
 #include "src/base/hashmap.h"
@@ -23,6 +24,7 @@
 #include "src/base/utils/random-number-generator.h"
 #include "src/builtins/builtins-promise.h"
 #include "src/builtins/constants-table-builder.h"
+#include "src/codegen/assembler-arch.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/flush-instruction-cache.h"
@@ -36,17 +38,25 @@
 #include "src/diagnostics/basic-block-profiler.h"
 #include "src/diagnostics/compilation-statistics.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/messages.h"
 #include "src/execution/microtask-queue.h"
-#include "src/execution/protectors-inl.h"
+#include "src/execution/protectors.h"
 #include "src/execution/runtime-profiler.h"
 #include "src/execution/simulator.h"
 #include "src/execution/v8threads.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
+#include "src/handles/global-handles.h"
+#include "src/handles/maybe-handles-inl.h"
 #include "src/handles/persistent-handles.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/incremental-marking.h"
+#include "src/heap/mark-compact.h"
+#include "src/heap/memory-allocator.h"
+#include "src/heap/paged-spaces.h"
 #include "src/heap/read-only-heap.h"
+#include "src/heap/read-only-spaces.h"
 #include "src/ic/stub-cache.h"
 #include "src/init/bootstrapper.h"
 #include "src/init/setup-isolate.h"
@@ -58,18 +68,32 @@
 #include "src/logging/metrics.h"
 #include "src/numbers/hash-seed-inl.h"
 #include "src/objects/backing-store.h"
+#include "src/objects/cell.h"
+#include "src/objects/dictionary-inl.h"
 #include "src/objects/elements.h"
-#include "src/objects/frame-array-inl.h"
+#include "src/objects/frame-array.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-generator-inl.h"
-#include "src/objects/js-weak-refs-inl.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/promise-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/js-weak-refs.h"
+#include "src/objects/lookup-cache.h"
+#include "src/objects/lookup.h"
+#include "src/objects/managed.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/promise.h"
+#include "src/objects/property-cell.h"
 #include "src/objects/prototype.h"
+#include "src/objects/regexp-match-info.h"
+#include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
-#include "src/objects/stack-frame-info-inl.h"
+#include "src/objects/stack-frame-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/objects/visitors.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/profiler/tracing-cpu-profiler.h"
@@ -94,14 +118,132 @@
 #ifdef V8_INTL_SUPPORT
 #include "unicode/uobject.h"
 #endif  // V8_INTL_SUPPORT
-
 #if defined(V8_OS_WIN64)
 #include "src/diagnostics/unwinding-info-win64.h"
 #endif  // V8_OS_WIN64
-
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 #include "src/heap/conservative-stack-visitor.h"
 #endif
+
+#include "torque-generated/class-definitions-tq-inl.h"
+
+namespace v8 {
+namespace internal {
+
+IsolateAllocationMode Isolate::isolate_allocation_mode() {
+  return isolate_allocator_->mode();
+}
+
+void Isolate::set_context(Context context) {
+  DCHECK(context.is_null() || context.IsContext());
+  thread_local_top()->context_ = context;
+}
+
+Handle<NativeContext> Isolate::native_context() {
+  DCHECK(!context().is_null());
+  return handle(context().native_context(), this);
+}
+
+NativeContext Isolate::raw_native_context() {
+  DCHECK(!context().is_null());
+  return context().native_context();
+}
+
+Object Isolate::pending_exception() {
+  DCHECK(has_pending_exception());
+  DCHECK(!thread_local_top()->pending_exception_.IsException(this));
+  return thread_local_top()->pending_exception_;
+}
+
+void Isolate::set_pending_exception(Object exception_obj) {
+  DCHECK(!exception_obj.IsException(this));
+  thread_local_top()->pending_exception_ = exception_obj;
+}
+
+void Isolate::clear_pending_exception() {
+  DCHECK(!thread_local_top()->pending_exception_.IsException(this));
+  thread_local_top()->pending_exception_ = ReadOnlyRoots(this).the_hole_value();
+}
+
+bool Isolate::has_pending_exception() {
+  DCHECK(!thread_local_top()->pending_exception_.IsException(this));
+  return !thread_local_top()->pending_exception_.IsTheHole(this);
+}
+
+void Isolate::clear_pending_message() {
+  thread_local_top()->pending_message_obj_ =
+      ReadOnlyRoots(this).the_hole_value();
+}
+
+Object Isolate::scheduled_exception() {
+  DCHECK(has_scheduled_exception());
+  DCHECK(!thread_local_top()->scheduled_exception_.IsException(this));
+  return thread_local_top()->scheduled_exception_;
+}
+
+bool Isolate::has_scheduled_exception() {
+  DCHECK(!thread_local_top()->scheduled_exception_.IsException(this));
+  return thread_local_top()->scheduled_exception_ !=
+         ReadOnlyRoots(this).the_hole_value();
+}
+
+void Isolate::clear_scheduled_exception() {
+  DCHECK(!thread_local_top()->scheduled_exception_.IsException(this));
+  thread_local_top()->scheduled_exception_ =
+      ReadOnlyRoots(this).the_hole_value();
+}
+
+bool Isolate::is_catchable_by_javascript(Object exception) {
+  return exception != ReadOnlyRoots(heap()).termination_exception();
+}
+
+bool Isolate::is_catchable_by_wasm(Object exception) {
+  if (!is_catchable_by_javascript(exception)) return false;
+  if (!exception.IsJSObject()) return true;
+  // We don't allocate, but the LookupIterator interface expects a handle.
+  DisallowHeapAllocation no_gc;
+  HandleScope handle_scope(this);
+  LookupIterator it(this, handle(JSReceiver::cast(exception), this),
+                    factory()->wasm_uncatchable_symbol(),
+                    LookupIterator::OWN_SKIP_INTERCEPTOR);
+  return !JSReceiver::HasProperty(&it).FromJust();
+}
+
+void Isolate::FireBeforeCallEnteredCallback() {
+  for (auto& callback : before_call_entered_callbacks_) {
+    callback(reinterpret_cast<v8::Isolate*>(this));
+  }
+}
+
+Handle<JSGlobalObject> Isolate::global_object() {
+  return handle(context().global_object(), this);
+}
+
+Handle<JSGlobalProxy> Isolate::global_proxy() {
+  return handle(context().global_proxy(), this);
+}
+
+Isolate::ExceptionScope::ExceptionScope(Isolate* isolate)
+    : isolate_(isolate),
+      pending_exception_(isolate_->pending_exception(), isolate_) {}
+
+Isolate::ExceptionScope::~ExceptionScope() {
+  isolate_->set_pending_exception(*pending_exception_);
+}
+
+#define NATIVE_CONTEXT_FIELD_ACCESSOR(index, type, name)    \
+  Handle<type> Isolate::name() {                            \
+    return Handle<type>(raw_native_context().name(), this); \
+  }                                                         \
+  bool Isolate::is_##name(type value) {                     \
+    return raw_native_context().is_##name(value);           \
+  }
+NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSOR)
+#undef NATIVE_CONTEXT_FIELD_ACCESSOR
+
+}  // namespace internal
+}  // namespace v8
+
 
 extern "C" const uint8_t* v8_Default_embedded_blob_code_;
 extern "C" uint32_t v8_Default_embedded_blob_code_size_;

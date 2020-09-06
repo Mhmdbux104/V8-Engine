@@ -6,6 +6,7 @@
 #define V8_TORQUE_LS_MESSAGE_PIPE_H_
 
 #include <memory>
+
 #include "src/torque/ls/json.h"
 
 namespace v8 {

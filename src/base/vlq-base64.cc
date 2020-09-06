@@ -2,11 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/base/vlq-base64.h"
+
 #include <climits>
 #include <limits>
 
 #include "src/base/logging.h"
-#include "src/base/vlq-base64.h"
 
 namespace v8 {
 namespace base {

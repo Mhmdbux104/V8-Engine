@@ -6,7 +6,6 @@
 #define V8_UTILS_DETACHABLE_VECTOR_H_
 
 #include <stddef.h>
-
 #include <algorithm>
 
 #include "src/base/logging.h"

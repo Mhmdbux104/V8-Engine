@@ -255,7 +255,7 @@ class Logger : public CodeEventListener {
 
   static void DefaultEventLoggerSentinel(const char* name, int event) {}
 
-  V8_INLINE static void CallEventLogger(Isolate* isolate, const char* name,
+   static void CallEventLogger(Isolate* isolate, const char* name,
                                         StartEnd se, bool expose_to_api);
 
   V8_EXPORT_PRIVATE bool is_logging();
@@ -276,7 +276,7 @@ class Logger : public CodeEventListener {
   void LogAllMaps();
 
   // Converts tag to a corresponding NATIVE_... if the script is native.
-  V8_INLINE static CodeEventListener::LogEventsAndTags ToNativeByScript(
+   static CodeEventListener::LogEventsAndTags ToNativeByScript(
       CodeEventListener::LogEventsAndTags, Script);
 
   // Used for logging stubs found in the snapshot.

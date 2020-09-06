@@ -26,11 +26,8 @@
 #include <sys/stat.h>   // open
 #include <sys/types.h>  // mmap & munmap
 #include <unistd.h>     // sysconf
-
 #include <cmath>
-
 #undef MAP_TYPE
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform-posix-time.h"
 #include "src/base/platform/platform-posix.h"

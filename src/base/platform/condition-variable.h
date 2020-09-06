@@ -8,7 +8,6 @@
 #include "src/base/base-export.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/platform/mutex.h"
-
 #if V8_OS_STARBOARD
 #include "starboard/common/condition_variable.h"
 #endif

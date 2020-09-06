@@ -8,7 +8,6 @@
 #include "src/heap/heap.h"
 #include "src/heap/list.h"
 #include "src/heap/slot-set.h"
-
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 #include "src/heap/object-start-bitmap.h"
 #endif

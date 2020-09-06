@@ -8,17 +8,46 @@
 
 #include "src/objects/js-plural-rules.h"
 
-#include "src/execution/isolate-inl.h"
+#include "src/api/api.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-number-format.h"
-#include "src/objects/js-plural-rules-inl.h"
+#include "src/objects/js-plural-rules.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/locid.h"
 #include "unicode/numberformatter.h"
 #include "unicode/plurrule.h"
 #include "unicode/unumberformatter.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSPluralRules)
+
+ACCESSORS(JSPluralRules, icu_plural_rules, Managed<icu::PluralRules>,
+          kIcuPluralRulesOffset)
+ACCESSORS(JSPluralRules, icu_number_formatter,
+          Managed<icu::number::LocalizedNumberFormatter>,
+          kIcuNumberFormatterOffset)
+
+void JSPluralRules::set_type(Type type) {
+  DCHECK_LE(type, TypeBit::kMax);
+  int hints = flags();
+  hints = TypeBit::update(hints, type);
+  set_flags(hints);
+}
+
+JSPluralRules::Type JSPluralRules::type() const {
+  return TypeBit::decode(flags());
+}
+
 
 namespace {
 
@@ -330,3 +359,6 @@ const std::set<std::string>& JSPluralRules::GetAvailableLocales() {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

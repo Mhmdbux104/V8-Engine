@@ -6,6 +6,10 @@
 #define V8_CODEGEN_TNODE_H_
 
 #include "src/codegen/machine-type.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/scope-info.h"
+
+#include "src/objects/feedback-cell.h"
 
 namespace v8 {
 namespace internal {

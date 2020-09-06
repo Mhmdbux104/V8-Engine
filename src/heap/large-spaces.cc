@@ -12,14 +12,18 @@
 #include "src/heap/list.h"
 #include "src/heap/marking.h"
 #include "src/heap/memory-allocator.h"
-#include "src/heap/memory-chunk-inl.h"
+#include "src/heap/memory-chunk.h"
+#include "src/heap/page-iterator-inl.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/slot-set.h"
-#include "src/heap/spaces-inl.h"
+#include "src/heap/spaces.h"
 #include "src/logging/log.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/sanitizer/msan.h"
 #include "src/utils/ostreams.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

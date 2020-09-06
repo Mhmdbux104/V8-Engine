@@ -10,7 +10,7 @@
 #include <type_traits>
 
 #include "src/objects/objects.h"
-#include "src/objects/string-inl.h"
+#include "src/objects/string.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/utils/utils-inl.h"
 

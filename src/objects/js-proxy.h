@@ -7,7 +7,6 @@
 
 #include "src/objects/js-objects.h"
 #include "torque-generated/builtin-definitions-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -23,7 +22,7 @@ class JSProxy : public TorqueGeneratedJSProxy<JSProxy, JSReceiver> {
 
   static MaybeHandle<NativeContext> GetFunctionRealm(Handle<JSProxy> proxy);
 
-  V8_INLINE bool IsRevoked() const;
+   bool IsRevoked() const;
   static void Revoke(Handle<JSProxy> proxy);
 
   // ES6 9.5.1
@@ -118,7 +117,7 @@ class JSProxy : public TorqueGeneratedJSProxy<JSProxy, JSReceiver> {
                                       PropertyDescriptor* desc,
                                       Maybe<ShouldThrow> should_throw);
 
-  TQ_OBJECT_CONSTRUCTORS(JSProxy)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSProxy)
 };
 
 // JSProxyRevocableResult is just a JSObject with a specific initial map.

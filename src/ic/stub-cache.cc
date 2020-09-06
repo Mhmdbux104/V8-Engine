@@ -6,10 +6,12 @@
 
 #include "src/ast/ast.h"
 #include "src/base/bits.h"
-#include "src/heap/heap-inl.h"  // For InYoungGeneration().
-#include "src/ic/ic-inl.h"
+#include "src/heap/heap.h"
+#include "src/ic/ic.h"
 #include "src/logging/counters.h"
-#include "src/objects/tagged-value-inl.h"
+#include "src/objects/tagged-value.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

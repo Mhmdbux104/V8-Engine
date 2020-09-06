@@ -2,20 +2,23 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/builtins/builtins-utils-inl.h"
+#include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
-#include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
 #include "src/numbers/conversions.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/intl-objects.h"
 #endif
+#include "src/objects/oddball.h"
 #include "src/regexp/regexp-utils.h"
 #include "src/strings/string-builder-inl.h"
 #include "src/strings/string-case.h"
-#include "src/strings/unicode-inl.h"
 #include "src/strings/unicode.h"
+
+#include "src/utils/memcopy.h"
 
 namespace v8 {
 namespace internal {

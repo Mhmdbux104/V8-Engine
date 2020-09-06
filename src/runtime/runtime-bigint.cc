@@ -3,9 +3,12 @@
 // found in the LICENSE file.
 
 #include "src/execution/arguments-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/logging/counters.h"
 #include "src/objects/bigint.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/runtime/runtime-utils.h"
 
 namespace v8 {

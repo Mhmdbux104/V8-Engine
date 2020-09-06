@@ -7,14 +7,16 @@
 #include <algorithm>
 #include <map>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/base/compiler-specific.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/embedder-tracing.h"
-#include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/init/v8.h"
 #include "src/logging/counters.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/slots.h"
 #include "src/objects/visitors.h"
 #include "src/sanitizer/asan.h"

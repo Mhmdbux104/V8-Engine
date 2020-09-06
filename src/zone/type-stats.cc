@@ -5,13 +5,14 @@
 #ifdef V8_ENABLE_PRECISE_ZONE_STATS
 
 #if defined(__clang__) || defined(__GLIBCXX__)
+#include "src/zone/type-stats.h"
+
 #include <cxxabi.h>
+
 #endif  // __GLIBCXX__
 #include <cinttypes>
 #include <cstdio>
-
 #include "src/utils/utils.h"
-#include "src/zone/type-stats.h"
 
 namespace v8 {
 namespace internal {

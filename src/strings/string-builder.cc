@@ -2,11 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/objects/tagged-field-inl.h"
 #include "src/strings/string-builder-inl.h"
+#include "src/execution/isolate.h"
+#include "src/objects/fixed-array.h"
+#include "src/objects/js-array.h"
 
-#include "src/execution/isolate-inl.h"
-#include "src/objects/fixed-array-inl.h"
-#include "src/objects/js-array-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

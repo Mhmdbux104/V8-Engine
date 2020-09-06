@@ -6,12 +6,20 @@
 
 #include "src/codegen/compiler.h"
 #include "src/diagnostics/code-tracer.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/heap/heap.h"
 #include "src/ic/ic.h"
 #include "src/init/bootstrapper.h"
-#include "src/objects/feedback-cell-inl.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/is-compiled-scope-inl.h"
+#include "src/objects/oddball.h"
+#include "src/objects/prototype.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/strings/string-builder-inl.h"
+#include "src/wasm/wasm-objects.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 
+#include "src/wasm/wasm-module.h"
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 

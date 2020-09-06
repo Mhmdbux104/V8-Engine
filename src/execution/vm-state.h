@@ -18,8 +18,8 @@ namespace internal {
 template <StateTag Tag>
 class VMState {
  public:
-  explicit inline VMState(Isolate* isolate);
-  inline ~VMState();
+  explicit VMState(Isolate* isolate);
+  ~VMState();
 
  private:
   Isolate* isolate_;
@@ -28,8 +28,8 @@ class VMState {
 
 class ExternalCallbackScope {
  public:
-  inline ExternalCallbackScope(Isolate* isolate, Address callback);
-  inline ~ExternalCallbackScope();
+  ExternalCallbackScope(Isolate* isolate, Address callback);
+  ~ExternalCallbackScope();
   Address callback() { return callback_; }
   Address* callback_entrypoint_address() {
     if (callback_ == kNullAddress) return nullptr;
@@ -40,7 +40,7 @@ class ExternalCallbackScope {
 #endif
   }
   ExternalCallbackScope* previous() { return previous_scope_; }
-  inline Address scope_address();
+  Address scope_address();
 
  private:
   Isolate* isolate_;

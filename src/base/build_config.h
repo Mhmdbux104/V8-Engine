@@ -6,7 +6,6 @@
 #define V8_BASE_BUILD_CONFIG_H_
 
 #include "include/v8config.h"
-
 // Processor architecture detection.  For more info on what's defined, see:
 //   http://msdn.microsoft.com/en-us/library/b0084kay.aspx
 //   http://www.agner.org/optimize/calling_conventions.pdf
@@ -49,7 +48,6 @@
 #else
 #error "Host architecture was not detected as supported by v8"
 #endif
-
 #if defined(__ARM_ARCH_7A__) || \
     defined(__ARM_ARCH_7R__) || \
     defined(__ARM_ARCH_7__)
@@ -61,7 +59,6 @@
 #define CAN_USE_VFP3_INSTRUCTIONS 1
 # endif
 #endif
-
 #if defined(__ARM_ARCH_8A__)
 #define CAN_USE_ARMV7_INSTRUCTIONS 1
 #define CAN_USE_SUDIV 1
@@ -70,8 +67,6 @@
 #define CAN_USE_VFP3_INSTRUCTIONS 1
 #endif
 #endif
-
-
 // Target architecture detection. This may be set externally. If not, detect
 // in the same way as the host architecture, that is, target the native
 // environment as presented by the compiler.
@@ -98,7 +93,6 @@
 #error Target architecture was not detected as supported by v8
 #endif
 #endif
-
 // Determine architecture pointer size.
 #if V8_TARGET_ARCH_IA32
 #define V8_TARGET_ARCH_32_BIT 1
@@ -131,7 +125,6 @@
 #else
 #error Unknown target architecture pointer size
 #endif
-
 // Check for supported combinations of host and target architectures.
 #if V8_TARGET_ARCH_IA32 && !V8_HOST_ARCH_IA32
 #error Target architecture ia32 is only supported on ia32 host
@@ -156,7 +149,6 @@
 #if (V8_TARGET_ARCH_MIPS64 && !(V8_HOST_ARCH_X64 || V8_HOST_ARCH_MIPS64))
 #error Target architecture mips64 is only supported on mips64 and x64 host
 #endif
-
 // Determine architecture endianness.
 #if V8_TARGET_ARCH_IA32
 #define V8_TARGET_LITTLE_ENDIAN 1
@@ -193,7 +185,6 @@
 #else
 #error Unknown target architecture endianness
 #endif
-
 #if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
 #define V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK true
 #else
@@ -201,7 +192,6 @@
 #endif
 constexpr int kReturnAddressStackSlotCount =
     V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK ? 1 : 0;
-
 // Number of bits to represent the page size for paged spaces.
 #if defined(V8_TARGET_ARCH_PPC) || defined(V8_TARGET_ARCH_PPC64)
 // PPC has large (64KB) physical pages.
@@ -209,5 +199,4 @@ const int kPageSizeBits = 19;
 #else
 const int kPageSizeBits = 18;
 #endif
-
 #endif  // V8_BASE_BUILD_CONFIG_H_

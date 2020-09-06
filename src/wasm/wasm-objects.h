@@ -17,7 +17,6 @@
 #include "src/wasm/struct-types.h"
 #include "src/wasm/value-type.h"
 #include "torque-generated/class-definitions-tq.h"
-
 // Has to be the last include (doesn't have include guards)
 #include "src/objects/object-macros.h"
 
@@ -57,8 +56,8 @@ template <class CppType>
 class Managed;
 
 #define DECL_OPTIONAL_ACCESSORS(name, type) \
-  DECL_GETTER(has_##name, bool)             \
-  DECL_ACCESSORS(name, type)
+  DECL_GETTER_NONINLINE(has_##name, bool)             \
+  DECL_ACCESSORS_NONINLINE(name, type)
 
 // A helper for an entry in an indirect function table (IFT).
 // The underlying storage in the instance is used by generated code to
@@ -69,10 +68,10 @@ class Managed;
 // - target = entrypoint to Wasm code or import wrapper code
 class V8_EXPORT_PRIVATE IndirectFunctionTableEntry {
  public:
-  inline IndirectFunctionTableEntry(Handle<WasmInstanceObject>, int table_index,
+  IndirectFunctionTableEntry(Handle<WasmInstanceObject>, int table_index,
                                     int entry_index);
 
-  inline IndirectFunctionTableEntry(Handle<WasmIndirectFunctionTable> table,
+  IndirectFunctionTableEntry(Handle<WasmIndirectFunctionTable> table,
                                     int entry_index);
 
   void clear();
@@ -102,7 +101,7 @@ class V8_EXPORT_PRIVATE IndirectFunctionTableEntry {
 //      - target = entrypoint for the function
 class ImportedFunctionEntry {
  public:
-  inline ImportedFunctionEntry(Handle<WasmInstanceObject>, int index);
+  ImportedFunctionEntry(Handle<WasmInstanceObject>, int index);
 
   // Initialize this entry as a Wasm to JS call. This accepts the isolate as a
   // parameter, since it must allocate a tuple.
@@ -126,15 +125,15 @@ enum InternalizeString : bool { kInternalize = true, kNoInternalize = false };
 // Representation of a WebAssembly.Module JavaScript-level object.
 class WasmModuleObject : public JSObject {
  public:
-  DECL_CAST(WasmModuleObject)
+  DECL_CAST_NONINLINE(WasmModuleObject)
 
-  DECL_ACCESSORS(managed_native_module, Managed<wasm::NativeModule>)
-  DECL_ACCESSORS(export_wrappers, FixedArray)
-  DECL_ACCESSORS(script, Script)
-  inline wasm::NativeModule* native_module() const;
-  inline const std::shared_ptr<wasm::NativeModule>& shared_native_module()
+  DECL_ACCESSORS_NONINLINE(managed_native_module, Managed<wasm::NativeModule>)
+  DECL_ACCESSORS_NONINLINE(export_wrappers, FixedArray)
+  DECL_ACCESSORS_NONINLINE(script, Script)
+  wasm::NativeModule* native_module() const;
+  const std::shared_ptr<wasm::NativeModule>& shared_native_module()
       const;
-  inline const wasm::WasmModule* module() const;
+  const wasm::WasmModule* module() const;
 
   // Dispatched behavior.
   DECL_PRINTER(WasmModuleObject)
@@ -153,7 +152,7 @@ class WasmModuleObject : public JSObject {
       Handle<Script> script, Handle<FixedArray> export_wrappers);
 
   // Check whether this module was generated from asm.js source.
-  inline bool is_asm_js();
+  bool is_asm_js();
 
   // Get the module name, if set. Returns an empty handle otherwise.
   static MaybeHandle<String> GetModuleNameOrNull(Isolate*,
@@ -188,22 +187,22 @@ class WasmModuleObject : public JSObject {
       Isolate*, Vector<const uint8_t> wire_byte, wasm::WireBytesRef,
       InternalizeString);
 
-  OBJECT_CONSTRUCTORS(WasmModuleObject, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmModuleObject, JSObject);
 };
 
 // Representation of a WebAssembly.Table JavaScript-level object.
 class V8_EXPORT_PRIVATE WasmTableObject : public JSObject {
  public:
-  DECL_CAST(WasmTableObject)
+  DECL_CAST_NONINLINE(WasmTableObject)
 
   // The entries array is at least as big as {current_length()}, but might be
   // bigger to make future growth more efficient.
-  DECL_ACCESSORS(entries, FixedArray)
-  DECL_INT_ACCESSORS(current_length)
+  DECL_ACCESSORS_NONINLINE(entries, FixedArray)
+  DECL_INT_ACCESSORS_NONINLINE(current_length)
   // TODO(titzer): introduce DECL_I64_ACCESSORS macro
-  DECL_ACCESSORS(maximum_length, Object)
-  DECL_ACCESSORS(dispatch_tables, FixedArray)
-  DECL_INT_ACCESSORS(raw_type)
+  DECL_ACCESSORS_NONINLINE(maximum_length, Object)
+  DECL_ACCESSORS_NONINLINE(dispatch_tables, FixedArray)
+  DECL_INT_ACCESSORS_NONINLINE(raw_type)
 
   // Dispatched behavior.
   DECL_PRINTER(WasmTableObject)
@@ -212,7 +211,7 @@ class V8_EXPORT_PRIVATE WasmTableObject : public JSObject {
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
                                 TORQUE_GENERATED_WASM_TABLE_OBJECT_FIELDS)
 
-  inline wasm::ValueType type();
+  wasm::ValueType type();
 
   static int Grow(Isolate* isolate, Handle<WasmTableObject> table,
                   uint32_t count, Handle<Object> init_value);
@@ -274,16 +273,16 @@ class V8_EXPORT_PRIVATE WasmTableObject : public JSObject {
       bool* is_valid, bool* is_null, MaybeHandle<WasmInstanceObject>* instance,
       int* function_index, MaybeHandle<WasmJSFunction>* maybe_js_function);
 
-  OBJECT_CONSTRUCTORS(WasmTableObject, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmTableObject, JSObject);
 };
 
 // Representation of a WebAssembly.Memory JavaScript-level object.
 class WasmMemoryObject : public JSObject {
  public:
-  DECL_CAST(WasmMemoryObject)
+  DECL_CAST_NONINLINE(WasmMemoryObject)
 
-  DECL_ACCESSORS(array_buffer, JSArrayBuffer)
-  DECL_INT_ACCESSORS(maximum_pages)
+  DECL_ACCESSORS_NONINLINE(array_buffer, JSArrayBuffer)
+  DECL_INT_ACCESSORS_NONINLINE(maximum_pages)
   DECL_OPTIONAL_ACCESSORS(instances, WeakArrayList)
 
   // Dispatched behavior.
@@ -297,7 +296,7 @@ class WasmMemoryObject : public JSObject {
   V8_EXPORT_PRIVATE static void AddInstance(Isolate* isolate,
                                             Handle<WasmMemoryObject> memory,
                                             Handle<WasmInstanceObject> object);
-  inline bool has_maximum_pages();
+  bool has_maximum_pages();
 
   V8_EXPORT_PRIVATE static Handle<WasmMemoryObject> New(
       Isolate* isolate, MaybeHandle<JSArrayBuffer> buffer, uint32_t maximum);
@@ -312,22 +311,22 @@ class WasmMemoryObject : public JSObject {
   V8_EXPORT_PRIVATE static int32_t Grow(Isolate*, Handle<WasmMemoryObject>,
                                         uint32_t pages);
 
-  OBJECT_CONSTRUCTORS(WasmMemoryObject, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmMemoryObject, JSObject);
 };
 
 // Representation of a WebAssembly.Global JavaScript-level object.
 class WasmGlobalObject : public JSObject {
  public:
-  DECL_CAST(WasmGlobalObject)
+  DECL_CAST_NONINLINE(WasmGlobalObject)
 
-  DECL_ACCESSORS(untagged_buffer, JSArrayBuffer)
-  DECL_ACCESSORS(tagged_buffer, FixedArray)
-  DECL_INT32_ACCESSORS(offset)
-  DECL_INT_ACCESSORS(raw_type)
-  DECL_PRIMITIVE_ACCESSORS(type, wasm::ValueType)
+  DECL_ACCESSORS_NONINLINE(untagged_buffer, JSArrayBuffer)
+  DECL_ACCESSORS_NONINLINE(tagged_buffer, FixedArray)
+  DECL_INT32_ACCESSORS_NONINLINE(offset)
+  DECL_INT_ACCESSORS_NONINLINE(raw_type)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(type, wasm::ValueType)
   // TODO(7748): Once we improve the encoding of mutability/type, turn this back
   // into a boolean accessor.
-  DECL_INT_ACCESSORS(is_mutable)
+  DECL_INT_ACCESSORS_NONINLINE(is_mutable)
 
   // Dispatched behavior.
   DECL_PRINTER(WasmGlobalObject)
@@ -341,72 +340,72 @@ class WasmGlobalObject : public JSObject {
       MaybeHandle<FixedArray> maybe_tagged_buffer, wasm::ValueType type,
       int32_t offset, bool is_mutable);
 
-  inline int type_size() const;
+  int type_size() const;
 
-  inline int32_t GetI32();
-  inline int64_t GetI64();
-  inline float GetF32();
-  inline double GetF64();
-  inline Handle<Object> GetRef();
+  int32_t GetI32();
+  int64_t GetI64();
+  float GetF32();
+  double GetF64();
+  Handle<Object> GetRef();
 
-  inline void SetI32(int32_t value);
-  inline void SetI64(int64_t value);
-  inline void SetF32(float value);
-  inline void SetF64(double value);
-  inline void SetExternRef(Handle<Object> value);
-  inline bool SetFuncRef(Isolate* isolate, Handle<Object> value);
+  void SetI32(int32_t value);
+  void SetI64(int64_t value);
+  void SetF32(float value);
+  void SetF64(double value);
+  void SetExternRef(Handle<Object> value);
+  bool SetFuncRef(Isolate* isolate, Handle<Object> value);
 
  private:
   // This function returns the address of the global's data in the
   // JSArrayBuffer. This buffer may be allocated on-heap, in which case it may
   // not have a fixed address.
-  inline Address address() const;
+  Address address() const;
 
-  OBJECT_CONSTRUCTORS(WasmGlobalObject, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmGlobalObject, JSObject);
 };
 
 // Representation of a WebAssembly.Instance JavaScript-level object.
 class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
  public:
-  DECL_CAST(WasmInstanceObject)
+  DECL_CAST_NONINLINE(WasmInstanceObject)
 
-  DECL_ACCESSORS(module_object, WasmModuleObject)
-  DECL_ACCESSORS(exports_object, JSObject)
-  DECL_ACCESSORS(native_context, Context)
+  DECL_ACCESSORS_NONINLINE(module_object, WasmModuleObject)
+  DECL_ACCESSORS_NONINLINE(exports_object, JSObject)
+  DECL_ACCESSORS_NONINLINE(native_context, Context)
   DECL_OPTIONAL_ACCESSORS(memory_object, WasmMemoryObject)
   DECL_OPTIONAL_ACCESSORS(untagged_globals_buffer, JSArrayBuffer)
   DECL_OPTIONAL_ACCESSORS(tagged_globals_buffer, FixedArray)
   DECL_OPTIONAL_ACCESSORS(imported_mutable_globals_buffers, FixedArray)
   DECL_OPTIONAL_ACCESSORS(tables, FixedArray)
   DECL_OPTIONAL_ACCESSORS(indirect_function_tables, FixedArray)
-  DECL_ACCESSORS(imported_function_refs, FixedArray)
+  DECL_ACCESSORS_NONINLINE(imported_function_refs, FixedArray)
   DECL_OPTIONAL_ACCESSORS(indirect_function_table_refs, FixedArray)
   DECL_OPTIONAL_ACCESSORS(managed_native_allocations, Foreign)
   DECL_OPTIONAL_ACCESSORS(exceptions_table, FixedArray)
   DECL_OPTIONAL_ACCESSORS(wasm_external_functions, FixedArray)
-  DECL_ACCESSORS(managed_object_maps, FixedArray)
-  DECL_PRIMITIVE_ACCESSORS(memory_start, byte*)
-  DECL_PRIMITIVE_ACCESSORS(memory_size, size_t)
-  DECL_PRIMITIVE_ACCESSORS(memory_mask, size_t)
-  DECL_PRIMITIVE_ACCESSORS(isolate_root, Address)
-  DECL_PRIMITIVE_ACCESSORS(stack_limit_address, Address)
-  DECL_PRIMITIVE_ACCESSORS(real_stack_limit_address, Address)
-  DECL_PRIMITIVE_ACCESSORS(imported_function_targets, Address*)
-  DECL_PRIMITIVE_ACCESSORS(globals_start, byte*)
-  DECL_PRIMITIVE_ACCESSORS(imported_mutable_globals, Address*)
-  DECL_PRIMITIVE_ACCESSORS(indirect_function_table_size, uint32_t)
-  DECL_PRIMITIVE_ACCESSORS(indirect_function_table_sig_ids, uint32_t*)
-  DECL_PRIMITIVE_ACCESSORS(indirect_function_table_targets, Address*)
-  DECL_PRIMITIVE_ACCESSORS(jump_table_start, Address)
-  DECL_PRIMITIVE_ACCESSORS(data_segment_starts, Address*)
-  DECL_PRIMITIVE_ACCESSORS(data_segment_sizes, uint32_t*)
-  DECL_PRIMITIVE_ACCESSORS(dropped_elem_segments, byte*)
-  DECL_PRIMITIVE_ACCESSORS(hook_on_function_call_address, Address)
-  DECL_PRIMITIVE_ACCESSORS(num_liftoff_function_calls_array, uint32_t*)
+  DECL_ACCESSORS_NONINLINE(managed_object_maps, FixedArray)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(memory_start, byte*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(memory_size, size_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(memory_mask, size_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(isolate_root, Address)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(stack_limit_address, Address)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(real_stack_limit_address, Address)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(imported_function_targets, Address*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(globals_start, byte*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(imported_mutable_globals, Address*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(indirect_function_table_size, uint32_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(indirect_function_table_sig_ids, uint32_t*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(indirect_function_table_targets, Address*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(jump_table_start, Address)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(data_segment_starts, Address*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(data_segment_sizes, uint32_t*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(dropped_elem_segments, byte*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(hook_on_function_call_address, Address)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(num_liftoff_function_calls_array, uint32_t*)
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic. Depending on the V8 build mode there could be no padding.
-  V8_INLINE void clear_padding();
+   void clear_padding();
 
   // Dispatched behavior.
   DECL_PRINTER(WasmInstanceObject)
@@ -573,7 +572,7 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
                                                 Handle<WasmInstanceObject>,
                                                 uint32_t table_index);
 
-  OBJECT_CONSTRUCTORS(WasmInstanceObject, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmInstanceObject, JSObject);
 
  private:
   // Get the name in the given instance by index and kind.
@@ -590,10 +589,10 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
 // Representation of WebAssembly.Exception JavaScript-level object.
 class WasmExceptionObject : public JSObject {
  public:
-  DECL_CAST(WasmExceptionObject)
+  DECL_CAST_NONINLINE(WasmExceptionObject)
 
-  DECL_ACCESSORS(serialized_signature, PodArray<wasm::ValueType>)
-  DECL_ACCESSORS(exception_tag, HeapObject)
+  DECL_ACCESSORS_NONINLINE(serialized_signature, PodArray<wasm::ValueType>)
+  DECL_ACCESSORS_NONINLINE(exception_tag, HeapObject)
 
   // Dispatched behavior.
   DECL_PRINTER(WasmExceptionObject)
@@ -610,7 +609,7 @@ class WasmExceptionObject : public JSObject {
                                          const wasm::FunctionSig* sig,
                                          Handle<HeapObject> exception_tag);
 
-  OBJECT_CONSTRUCTORS(WasmExceptionObject, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmExceptionObject, JSObject);
 };
 
 // A Wasm exception that has been thrown out of Wasm code.
@@ -630,8 +629,8 @@ class V8_EXPORT_PRIVATE WasmExceptionPackage : public JSReceiver {
   // Determines the size of the array holding all encoded exception values.
   static uint32_t GetEncodedSize(const wasm::WasmException* exception);
 
-  DECL_CAST(WasmExceptionPackage)
-  OBJECT_CONSTRUCTORS(WasmExceptionPackage, JSReceiver);
+  DECL_CAST_NONINLINE(WasmExceptionPackage)
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmExceptionPackage, JSReceiver);
 };
 
 // A Wasm function that is wrapped and exported to JavaScript.
@@ -651,8 +650,8 @@ class WasmExportedFunction : public JSFunction {
 
   V8_EXPORT_PRIVATE const wasm::FunctionSig* sig();
 
-  DECL_CAST(WasmExportedFunction)
-  OBJECT_CONSTRUCTORS(WasmExportedFunction, JSFunction);
+  DECL_CAST_NONINLINE(WasmExportedFunction)
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmExportedFunction, JSFunction);
 };
 
 // A Wasm function that was created by wrapping a JavaScript callable.
@@ -671,8 +670,8 @@ class WasmJSFunction : public JSFunction {
   const wasm::FunctionSig* GetSignature(Zone* zone);
   bool MatchesSignature(const wasm::FunctionSig* sig);
 
-  DECL_CAST(WasmJSFunction)
-  OBJECT_CONSTRUCTORS(WasmJSFunction, JSFunction);
+  DECL_CAST_NONINLINE(WasmJSFunction)
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmJSFunction, JSFunction);
 };
 
 // An external function exposed to Wasm via the C/C++ API.
@@ -690,8 +689,8 @@ class WasmCapiFunction : public JSFunction {
   // serialized signature stored within this C-API function object.
   bool IsSignatureEqual(const wasm::FunctionSig* sig) const;
 
-  DECL_CAST(WasmCapiFunction)
-  OBJECT_CONSTRUCTORS(WasmCapiFunction, JSFunction);
+  DECL_CAST_NONINLINE(WasmCapiFunction)
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmCapiFunction, JSFunction);
 };
 
 // Any external function that can be imported/exported in modules. This abstract
@@ -703,24 +702,24 @@ class WasmExternalFunction : public JSFunction {
  public:
   static bool IsWasmExternalFunction(Object object);
 
-  DECL_CAST(WasmExternalFunction)
-  OBJECT_CONSTRUCTORS(WasmExternalFunction, JSFunction);
+  DECL_CAST_NONINLINE(WasmExternalFunction)
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmExternalFunction, JSFunction);
 };
 
 class WasmIndirectFunctionTable : public Struct {
  public:
-  DECL_PRIMITIVE_ACCESSORS(size, uint32_t)
-  DECL_PRIMITIVE_ACCESSORS(sig_ids, uint32_t*)
-  DECL_PRIMITIVE_ACCESSORS(targets, Address*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(size, uint32_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(sig_ids, uint32_t*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(targets, Address*)
   DECL_OPTIONAL_ACCESSORS(managed_native_allocations, Foreign)
-  DECL_ACCESSORS(refs, FixedArray)
+  DECL_ACCESSORS_NONINLINE(refs, FixedArray)
 
   V8_EXPORT_PRIVATE static Handle<WasmIndirectFunctionTable> New(
       Isolate* isolate, uint32_t size);
   static void Resize(Isolate* isolate, Handle<WasmIndirectFunctionTable> table,
                      uint32_t new_size);
 
-  DECL_CAST(WasmIndirectFunctionTable)
+  DECL_CAST_NONINLINE(WasmIndirectFunctionTable)
 
   DECL_PRINTER(WasmIndirectFunctionTable)
   DECL_VERIFIER(WasmIndirectFunctionTable)
@@ -732,17 +731,17 @@ class WasmIndirectFunctionTable : public Struct {
   STATIC_ASSERT(kStartOfStrongFieldsOffset == kManagedNativeAllocationsOffset);
   using BodyDescriptor = FlexibleBodyDescriptor<kStartOfStrongFieldsOffset>;
 
-  OBJECT_CONSTRUCTORS(WasmIndirectFunctionTable, Struct);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmIndirectFunctionTable, Struct);
 };
 
 class WasmCapiFunctionData : public Struct {
  public:
-  DECL_PRIMITIVE_ACCESSORS(call_target, Address)
-  DECL_ACCESSORS(embedder_data, Foreign)
-  DECL_ACCESSORS(wrapper_code, Code)
-  DECL_ACCESSORS(serialized_signature, PodArray<wasm::ValueType>)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(call_target, Address)
+  DECL_ACCESSORS_NONINLINE(embedder_data, Foreign)
+  DECL_ACCESSORS_NONINLINE(wrapper_code, Code)
+  DECL_ACCESSORS_NONINLINE(serialized_signature, PodArray<wasm::ValueType>)
 
-  DECL_CAST(WasmCapiFunctionData)
+  DECL_CAST_NONINLINE(WasmCapiFunctionData)
 
   DECL_PRINTER(WasmCapiFunctionData)
   DECL_VERIFIER(WasmCapiFunctionData)
@@ -753,7 +752,7 @@ class WasmCapiFunctionData : public Struct {
   STATIC_ASSERT(kStartOfStrongFieldsOffset == kEmbedderDataOffset);
   using BodyDescriptor = FlexibleBodyDescriptor<kStartOfStrongFieldsOffset>;
 
-  OBJECT_CONSTRUCTORS(WasmCapiFunctionData, Struct);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmCapiFunctionData, Struct);
 };
 
 // Information for a WasmExportedFunction which is referenced as the function
@@ -761,16 +760,16 @@ class WasmCapiFunctionData : public Struct {
 // see the {SharedFunctionInfo::HasWasmExportedFunctionData} predicate.
 class WasmExportedFunctionData : public Struct {
  public:
-  DECL_ACCESSORS(wrapper_code, Code)
-  DECL_ACCESSORS(instance, WasmInstanceObject)
-  DECL_INT_ACCESSORS(jump_table_offset)
-  DECL_INT_ACCESSORS(function_index)
-  DECL_ACCESSORS(c_wrapper_code, Object)
-  DECL_ACCESSORS(wasm_call_target, Object)
-  DECL_INT_ACCESSORS(packed_args_size)
-  DECL_ACCESSORS(signature, Foreign)
+  DECL_ACCESSORS_NONINLINE(wrapper_code, Code)
+  DECL_ACCESSORS_NONINLINE(instance, WasmInstanceObject)
+  DECL_INT_ACCESSORS_NONINLINE(jump_table_offset)
+  DECL_INT_ACCESSORS_NONINLINE(function_index)
+  DECL_ACCESSORS_NONINLINE(c_wrapper_code, Object)
+  DECL_ACCESSORS_NONINLINE(wasm_call_target, Object)
+  DECL_INT_ACCESSORS_NONINLINE(packed_args_size)
+  DECL_ACCESSORS_NONINLINE(signature, Foreign)
 
-  DECL_CAST(WasmExportedFunctionData)
+  DECL_CAST_NONINLINE(WasmExportedFunctionData)
 
   // Dispatched behavior.
   DECL_PRINTER(WasmExportedFunctionData)
@@ -781,7 +780,7 @@ class WasmExportedFunctionData : public Struct {
       HeapObject::kHeaderSize,
       TORQUE_GENERATED_WASM_EXPORTED_FUNCTION_DATA_FIELDS)
 
-  OBJECT_CONSTRUCTORS(WasmExportedFunctionData, Struct);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmExportedFunctionData, Struct);
 };
 
 // Information for a WasmJSFunction which is referenced as the function data of
@@ -789,13 +788,13 @@ class WasmExportedFunctionData : public Struct {
 // {SharedFunctionInfo::HasWasmJSFunctionData} predicate.
 class WasmJSFunctionData : public Struct {
  public:
-  DECL_INT_ACCESSORS(serialized_return_count)
-  DECL_INT_ACCESSORS(serialized_parameter_count)
-  DECL_ACCESSORS(serialized_signature, PodArray<wasm::ValueType>)
-  DECL_ACCESSORS(callable, JSReceiver)
-  DECL_ACCESSORS(wrapper_code, Code)
+  DECL_INT_ACCESSORS_NONINLINE(serialized_return_count)
+  DECL_INT_ACCESSORS_NONINLINE(serialized_parameter_count)
+  DECL_ACCESSORS_NONINLINE(serialized_signature, PodArray<wasm::ValueType>)
+  DECL_ACCESSORS_NONINLINE(callable, JSReceiver)
+  DECL_ACCESSORS_NONINLINE(wrapper_code, Code)
 
-  DECL_CAST(WasmJSFunctionData)
+  DECL_CAST_NONINLINE(WasmJSFunctionData)
 
   // Dispatched behavior.
   DECL_PRINTER(WasmJSFunctionData)
@@ -805,7 +804,7 @@ class WasmJSFunctionData : public Struct {
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 TORQUE_GENERATED_WASM_JS_FUNCTION_DATA_FIELDS)
 
-  OBJECT_CONSTRUCTORS(WasmJSFunctionData, Struct);
+  OBJECT_CONSTRUCTORS_NONINLINE(WasmJSFunctionData, Struct);
 };
 
 class WasmScript : public AllStatic {
@@ -873,7 +872,7 @@ class WasmExceptionTag
 
   DECL_PRINTER(WasmExceptionTag)
 
-  TQ_OBJECT_CONSTRUCTORS(WasmExceptionTag)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(WasmExceptionTag)
 };
 
 // Data annotated to the asm.js Module function. Used for later instantiation of
@@ -884,62 +883,62 @@ class AsmWasmData : public Struct {
       Isolate* isolate, std::shared_ptr<wasm::NativeModule> native_module,
       Handle<FixedArray> export_wrappers, Handle<HeapNumber> uses_bitset);
 
-  DECL_ACCESSORS(managed_native_module, Managed<wasm::NativeModule>)
-  DECL_ACCESSORS(export_wrappers, FixedArray)
-  DECL_ACCESSORS(uses_bitset, HeapNumber)
+  DECL_ACCESSORS_NONINLINE(managed_native_module, Managed<wasm::NativeModule>)
+  DECL_ACCESSORS_NONINLINE(export_wrappers, FixedArray)
+  DECL_ACCESSORS_NONINLINE(uses_bitset, HeapNumber)
 
-  DECL_CAST(AsmWasmData)
+  DECL_CAST_NONINLINE(AsmWasmData)
   DECL_PRINTER(AsmWasmData)
   DECL_VERIFIER(AsmWasmData)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(Struct::kHeaderSize,
                                 TORQUE_GENERATED_ASM_WASM_DATA_FIELDS)
 
-  OBJECT_CONSTRUCTORS(AsmWasmData, Struct);
+  OBJECT_CONSTRUCTORS_NONINLINE(AsmWasmData, Struct);
 };
 
 class WasmTypeInfo : public TorqueGeneratedWasmTypeInfo<WasmTypeInfo, Foreign> {
  public:
-  inline void clear_foreign_address(Isolate* isolate);
+  void clear_foreign_address(Isolate* isolate);
 
-  DECL_CAST(WasmTypeInfo)
+  DECL_CAST_NONINLINE(WasmTypeInfo)
   DECL_PRINTER(WasmTypeInfo)
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(WasmTypeInfo)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(WasmTypeInfo)
 };
 
 class WasmStruct : public TorqueGeneratedWasmStruct<WasmStruct, HeapObject> {
  public:
-  static inline wasm::StructType* type(Map map);
-  inline wasm::StructType* type() const;
-  static inline wasm::StructType* GcSafeType(Map map);
+  static wasm::StructType* type(Map map);
+  wasm::StructType* type() const;
+  static wasm::StructType* GcSafeType(Map map);
 
-  inline ObjectSlot RawField(int raw_offset);
+  ObjectSlot RawField(int raw_offset);
 
-  DECL_CAST(WasmStruct)
+  DECL_CAST_NONINLINE(WasmStruct)
   DECL_PRINTER(WasmStruct)
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(WasmStruct)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(WasmStruct)
 };
 
 class WasmArray : public TorqueGeneratedWasmArray<WasmArray, HeapObject> {
  public:
-  static inline wasm::ArrayType* type(Map map);
-  inline wasm::ArrayType* type() const;
-  static inline wasm::ArrayType* GcSafeType(Map map);
+  static wasm::ArrayType* type(Map map);
+  wasm::ArrayType* type() const;
+  static wasm::ArrayType* GcSafeType(Map map);
 
-  static inline int SizeFor(Map map, int length);
+  static int SizeFor(Map map, int length);
 
-  DECL_CAST(WasmArray)
+  DECL_CAST_NONINLINE(WasmArray)
   DECL_PRINTER(WasmArray)
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(WasmArray)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(WasmArray)
 };
 
 #undef DECL_OPTIONAL_ACCESSORS

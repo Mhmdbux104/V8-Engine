@@ -10,7 +10,6 @@
 #include "src/objects/js-regexp.h"
 #include "src/objects/shared-function-info.h"
 #include "src/roots/roots.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -27,14 +26,14 @@ class CompilationCacheShape : public BaseShape<HashTableKey*> {
     return key->Hash();
   }
 
-  static inline uint32_t RegExpHash(String string, Smi flags);
+  static uint32_t RegExpHash(String string, Smi flags);
 
-  static inline uint32_t StringSharedHash(String source,
+  static uint32_t StringSharedHash(String source,
                                           SharedFunctionInfo shared,
                                           LanguageMode language_mode,
                                           int position);
 
-  static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
+  static uint32_t HashForObject(ReadOnlyRoots roots, Object object);
 
   static const int kPrefixSize = 0;
   static const int kEntrySize = 3;
@@ -44,7 +43,7 @@ class CompilationCacheShape : public BaseShape<HashTableKey*> {
 class InfoCellPair {
  public:
   InfoCellPair() = default;
-  inline InfoCellPair(Isolate* isolate, SharedFunctionInfo shared,
+  InfoCellPair(Isolate* isolate, SharedFunctionInfo shared,
                       FeedbackCell feedback_cell);
 
   FeedbackCell feedback_cell() const {
@@ -93,7 +92,7 @@ EXTERN_DECLARE_HASH_TABLE(CompilationCacheTable, CompilationCacheShape)
 class CompilationCacheTable
     : public HashTable<CompilationCacheTable, CompilationCacheShape> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   static MaybeHandle<SharedFunctionInfo> LookupScript(
       Handle<CompilationCacheTable> table, Handle<String> src,
       Handle<Context> native_context, LanguageMode language_mode);
@@ -124,10 +123,10 @@ class CompilationCacheTable
   void Age();
   static const int kHashGenerations = 10;
 
-  DECL_CAST(CompilationCacheTable)
+  DECL_CAST_NONINLINE(CompilationCacheTable)
 
  private:
-  OBJECT_CONSTRUCTORS(CompilationCacheTable,
+  OBJECT_CONSTRUCTORS_NONINLINE(CompilationCacheTable,
                       HashTable<CompilationCacheTable, CompilationCacheShape>);
 };
 

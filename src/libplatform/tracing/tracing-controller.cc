@@ -7,11 +7,9 @@
 #include <string.h>
 
 #include "include/libplatform/v8-tracing.h"
-
 #include "src/base/atomicops.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/time.h"
-
 #ifdef V8_USE_PERFETTO
 #include "perfetto/ext/trace_processor/export_json.h"
 #include "perfetto/trace_processor/trace_processor.h"
@@ -23,18 +21,15 @@
 #include "src/base/platform/semaphore.h"
 #include "src/libplatform/tracing/trace-event-listener.h"
 #endif  // V8_USE_PERFETTO
-
 #ifdef V8_USE_PERFETTO
 class JsonOutputWriter : public perfetto::trace_processor::json::OutputWriter {
  public:
   explicit JsonOutputWriter(std::ostream* stream) : stream_(stream) {}
-
   perfetto::trace_processor::util::Status AppendString(
       const std::string& string) override {
     *stream_ << string;
     return perfetto::trace_processor::util::OkStatus();
   }
-
  private:
   std::ostream* stream_;
 };

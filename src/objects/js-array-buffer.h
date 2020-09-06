@@ -8,7 +8,6 @@
 #include "src/objects/backing-store.h"
 #include "src/objects/js-objects.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -31,26 +30,26 @@ class JSArrayBuffer
 #endif
 
   // [byte_length]: length in bytes
-  DECL_PRIMITIVE_ACCESSORS(byte_length, size_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(byte_length, size_t)
 
   // [backing_store]: backing memory for this array
-  DECL_GETTER(backing_store, void*)
-  inline void set_backing_store(Isolate* isolate, void* value);
+  DECL_GETTER_NONINLINE(backing_store, void*)
+  void set_backing_store(Isolate* isolate, void* value);
 
   // [extension]: extension object used for GC
-  DECL_PRIMITIVE_ACCESSORS(extension, ArrayBufferExtension*)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(extension, ArrayBufferExtension*)
 
   // For non-wasm, allocation_length and allocation_base are byte_length and
   // backing_store, respectively.
-  inline size_t allocation_length() const;
-  inline void* allocation_base() const;
+  size_t allocation_length() const;
+  void* allocation_base() const;
 
   // [bit_field]: boolean flags
-  DECL_PRIMITIVE_ACCESSORS(bit_field, uint32_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(bit_field, uint32_t)
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic. Depending on the V8 build mode there could be no padding.
-  V8_INLINE void clear_padding();
+   void clear_padding();
 
   // Bit positions for [bit_field].
   DEFINE_TORQUE_GENERATED_JS_ARRAY_BUFFER_FLAGS()
@@ -58,19 +57,19 @@ class JSArrayBuffer
   // [is_external]: true indicates that the embedder is in charge of freeing the
   // backing_store, while is_external == false means that v8 will free the
   // memory block once all ArrayBuffers referencing it are collected by the GC.
-  DECL_BOOLEAN_ACCESSORS(is_external)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_external)
 
   // [is_detachable]: false => this buffer cannot be detached.
-  DECL_BOOLEAN_ACCESSORS(is_detachable)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_detachable)
 
   // [was_detached]: true => the buffer was previously detached.
-  DECL_BOOLEAN_ACCESSORS(was_detached)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(was_detached)
 
   // [is_asmjs_memory]: true => this buffer was once used as asm.js memory.
-  DECL_BOOLEAN_ACCESSORS(is_asmjs_memory)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_asmjs_memory)
 
   // [is_shared]: tells whether this is an ArrayBuffer or a SharedArrayBuffer.
-  DECL_BOOLEAN_ACCESSORS(is_shared)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_shared)
 
   // Initializes the fields of the ArrayBuffer. The provided backing_store can
   // be nullptr. If it is not nullptr, then the function registers it with
@@ -118,8 +117,8 @@ class JSArrayBuffer
   // the backing store reference is stored in the backing store field and upon
   // deserialization it is converted back to actual external (off-heap) pointer
   // value.
-  inline uint32_t GetBackingStoreRefForDeserialization() const;
-  inline void SetBackingStoreRefForSerialization(uint32_t ref);
+  uint32_t GetBackingStoreRefForDeserialization() const;
+  void SetBackingStoreRefForSerialization(uint32_t ref);
 
   // Dispatched behavior.
   DECL_PRINTER(JSArrayBuffer)
@@ -134,16 +133,16 @@ class JSArrayBuffer
   class BodyDescriptor;
 
  private:
-  inline ArrayBufferExtension** extension_location() const;
+  ArrayBufferExtension** extension_location() const;
 
 #if V8_COMPRESS_POINTERS
   static const int kUninitializedTagMask = 1;
 
-  inline uint32_t* extension_lo() const;
-  inline uint32_t* extension_hi() const;
+  uint32_t* extension_lo() const;
+  uint32_t* extension_hi() const;
 #endif
 
-  TQ_OBJECT_CONSTRUCTORS(JSArrayBuffer)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSArrayBuffer)
 };
 
 // Each JSArrayBuffer (with a backing store) has a corresponding native-heap
@@ -221,21 +220,21 @@ class JSArrayBufferView
     : public TorqueGeneratedJSArrayBufferView<JSArrayBufferView, JSObject> {
  public:
   // [byte_offset]: offset of typed array in bytes.
-  DECL_PRIMITIVE_ACCESSORS(byte_offset, size_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(byte_offset, size_t)
 
   // [byte_length]: length of typed array in bytes.
-  DECL_PRIMITIVE_ACCESSORS(byte_length, size_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(byte_length, size_t)
 
   DECL_VERIFIER(JSArrayBufferView)
 
-  inline bool WasDetached() const;
+  bool WasDetached() const;
 
   static constexpr int kEndOfTaggedFieldsOffset = kByteOffsetOffset;
 
   STATIC_ASSERT(IsAligned(kByteOffsetOffset, kUIntptrSize));
   STATIC_ASSERT(IsAligned(kByteLengthOffset, kUIntptrSize));
 
-  TQ_OBJECT_CONSTRUCTORS(JSArrayBufferView)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSArrayBufferView)
 };
 
 class JSTypedArray
@@ -246,7 +245,7 @@ class JSTypedArray
   static constexpr size_t kMaxLength = v8::TypedArray::kMaxLength;
 
   // [length]: length of typed array in elements.
-  DECL_PRIMITIVE_ACCESSORS(length, size_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(length, size_t)
 
   // ES6 9.4.5.3
   V8_WARN_UNUSED_RESULT static Maybe<bool> DefineOwnProperty(
@@ -259,14 +258,14 @@ class JSTypedArray
   V8_EXPORT_PRIVATE Handle<JSArrayBuffer> GetBuffer();
 
   // Use with care: returns raw pointer into heap.
-  inline void* DataPtr();
+  void* DataPtr();
 
-  inline void SetOffHeapDataPtr(Isolate* isolate, void* base, Address offset);
-  inline void SetOnHeapDataPtr(Isolate* isolate, HeapObject base,
+  void SetOffHeapDataPtr(Isolate* isolate, void* base, Address offset);
+  void SetOnHeapDataPtr(Isolate* isolate, HeapObject base,
                                Address offset);
 
   // Whether the buffer's backing store is on-heap or off-heap.
-  inline bool is_on_heap() const;
+  bool is_on_heap() const;
 
   // Note: this is a pointer compression specific optimization.
   // Normally, on-heap typed arrays contain HeapObject value in |base_pointer|
@@ -277,7 +276,7 @@ class JSTypedArray
   // is a simple addition of a (potentially sign-extended) |base_pointer| loaded
   // as Tagged_t value and an |external_pointer| value.
   // For full-pointer mode the compensation value is zero.
-  static inline Address ExternalPointerCompensationForOnHeapArray(
+  static Address ExternalPointerCompensationForOnHeapArray(
       const Isolate* isolate);
 
   //
@@ -289,14 +288,14 @@ class JSTypedArray
   // array object and upon deserialization it is converted back to actual
   // external (off-heap) pointer value.
   // The backing store reference is stored in the external_pointer field.
-  inline uint32_t GetExternalBackingStoreRefForDeserialization() const;
-  inline void SetExternalBackingStoreRefForSerialization(uint32_t ref);
+  uint32_t GetExternalBackingStoreRefForDeserialization() const;
+  void SetExternalBackingStoreRefForSerialization(uint32_t ref);
 
   // Subtracts external pointer compensation from the external pointer value.
-  inline void RemoveExternalPointerCompensationForSerialization(
+  void RemoveExternalPointerCompensationForSerialization(
       Isolate* isolate);
 
-  static inline MaybeHandle<JSTypedArray> Validate(Isolate* isolate,
+  static MaybeHandle<JSTypedArray> Validate(Isolate* isolate,
                                                    Handle<Object> receiver,
                                                    const char* method_name);
 
@@ -323,18 +322,18 @@ class JSTypedArray
   friend class Deserializer;
 
   // [external_pointer]: TODO(v8:4153)
-  DECL_GETTER(external_pointer, Address)
-  inline void set_external_pointer(Isolate* isolate, Address value);
+  DECL_GETTER_NONINLINE(external_pointer, Address)
+  void set_external_pointer(Isolate* isolate, Address value);
 
-  TQ_OBJECT_CONSTRUCTORS(JSTypedArray)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSTypedArray)
 };
 
 class JSDataView
     : public TorqueGeneratedJSDataView<JSDataView, JSArrayBufferView> {
  public:
   // [data_pointer]: pointer to the actual data.
-  DECL_GETTER(data_pointer, void*)
-  inline void set_data_pointer(Isolate* isolate, void* value);
+  DECL_GETTER_NONINLINE(data_pointer, void*)
+  void set_data_pointer(Isolate* isolate, void* value);
 
   // Dispatched behavior.
   DECL_PRINTER(JSDataView)
@@ -348,7 +347,7 @@ class JSDataView
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(JSDataView)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSDataView)
 };
 
 }  // namespace internal

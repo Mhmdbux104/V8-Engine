@@ -7,7 +7,6 @@
 
 #include "src/objects/heap-object.h"
 #include "torque-generated/class-definitions-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -22,7 +21,7 @@ class PrimitiveHeapObject
                                                 HeapObject> {
  public:
   STATIC_ASSERT(kHeaderSize == HeapObject::kHeaderSize);
-  TQ_OBJECT_CONSTRUCTORS(PrimitiveHeapObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PrimitiveHeapObject)
 };
 
 }  // namespace internal

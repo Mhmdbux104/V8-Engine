@@ -10,12 +10,18 @@
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/v8threads.h"
-#include "src/execution/vm-state-inl.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/js-array-inl.h"
+#include "src/execution/vm-state.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/js-array.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/runtime/runtime-utils.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/wasm/wasm-objects.h"
 
 namespace v8 {
 namespace internal {

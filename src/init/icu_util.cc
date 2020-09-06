@@ -3,24 +3,18 @@
 // found in the LICENSE file.
 
 #include "src/init/icu_util.h"
-
 #if defined(_WIN32)
 #include "src/base/win32-headers.h"
 #endif
-
 #if defined(V8_INTL_SUPPORT)
 #include <stdio.h>
 #include <stdlib.h>
-
 #include "unicode/putil.h"
 #include "unicode/udata.h"
-
 #include "src/base/build_config.h"
 #include "src/base/file-utils.h"
-
 #define ICU_UTIL_DATA_FILE 0
 #define ICU_UTIL_DATA_STATIC 1
-
 #endif
 
 namespace v8 {

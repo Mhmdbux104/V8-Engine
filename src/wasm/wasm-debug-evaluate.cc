@@ -7,14 +7,18 @@
 #include <algorithm>
 #include <limits>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/codegen/machine-type.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/execution/frames-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/oddball.h"
 #include "src/wasm/value-type.h"
 #include "src/wasm/wasm-arguments.h"
+#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-constants.h"
 #include "src/wasm/wasm-debug.h"
+#include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"

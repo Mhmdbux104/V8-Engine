@@ -8,10 +8,12 @@
 #include "src/codegen/compiler.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/init/v8.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/objects.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/tracing/trace-event.h"
 

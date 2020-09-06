@@ -6,8 +6,15 @@
 
 #include <memory>
 
+#include "src/objects/name.h"
+#include "src/objects/string-table.h"
+#include "src/objects/string.h"
+#include "src/strings/string-hasher-inl.h"
+#include "src/strings/string-hasher.h"
 #include "src/utils/allocation.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

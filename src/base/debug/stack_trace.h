@@ -9,17 +9,14 @@
 #define V8_BASE_DEBUG_STACK_TRACE_H_
 
 #include <stddef.h>
-
 #include <iosfwd>
 #include <string>
 
 #include "src/base/base-export.h"
 #include "src/base/build_config.h"
-
 #if V8_OS_POSIX
 #include <unistd.h>
 #endif
-
 #if V8_OS_WIN
 struct _EXCEPTION_POINTERS;
 struct _CONTEXT;

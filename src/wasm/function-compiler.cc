@@ -5,15 +5,18 @@
 #include "src/wasm/function-compiler.h"
 
 #include "src/codegen/compiler.h"
-#include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/macro-assembler.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/diagnostics/code-tracer.h"
+#include "src/handles/handles-inl.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/utils/ostreams.h"
 #include "src/wasm/baseline/liftoff-compiler.h"
 #include "src/wasm/wasm-code-manager.h"
+
+#include "src/wasm/wasm-engine.h"
 
 namespace v8 {
 namespace internal {

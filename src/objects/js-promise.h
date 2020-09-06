@@ -8,7 +8,6 @@
 #include "src/objects/js-objects.h"
 #include "src/objects/promise.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -28,17 +27,17 @@ namespace internal {
 class JSPromise : public TorqueGeneratedJSPromise<JSPromise, JSObject> {
  public:
   // [result]: Checks that the promise is settled and returns the result.
-  inline Object result() const;
+  Object result() const;
 
   // [reactions]: Checks that the promise is pending and returns the reactions.
-  inline Object reactions() const;
+  Object reactions() const;
 
   // [has_handler]: Whether this promise has a reject handler or not.
-  DECL_BOOLEAN_ACCESSORS(has_handler)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(has_handler)
 
   // [handled_hint]: Whether this promise will be handled by a catch
   // block in an async function.
-  DECL_BOOLEAN_ACCESSORS(handled_hint)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(handled_hint)
 
   int async_task_id() const;
   void set_async_task_id(int id);
@@ -78,7 +77,7 @@ class JSPromise : public TorqueGeneratedJSPromise<JSPromise, JSObject> {
                                                 Handle<Object> argument,
                                                 PromiseReaction::Type type);
 
-  TQ_OBJECT_CONSTRUCTORS(JSPromise)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSPromise)
 };
 
 }  // namespace internal

@@ -6,6 +6,7 @@
 #define V8_TORQUE_LS_GLOBALS_H_
 
 #include <fstream>
+
 #include "src/torque/contextual.h"
 
 namespace v8 {

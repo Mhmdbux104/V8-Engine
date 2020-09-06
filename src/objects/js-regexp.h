@@ -7,7 +7,6 @@
 
 #include "src/objects/js-array.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -62,7 +61,7 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   STATIC_ASSERT(static_cast<int>(kDotAll) == v8::RegExp::kDotAll);
   STATIC_ASSERT(kFlagCount == v8::RegExp::kFlagCount);
 
-  DECL_ACCESSORS(last_index, Object)
+  DECL_ACCESSORS_NONINLINE(last_index, Object)
 
   // If the backtrack limit is set to this marker value, no limit is applied.
   static constexpr uint32_t kNoBacktrackLimit = 0;
@@ -88,23 +87,23 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   void TierUpTick();
   void MarkTierUpForNextExec();
 
-  inline Type TypeTag() const;
+  Type TypeTag() const;
 
   // Maximum number of captures allowed.
   static constexpr int kMaxCaptures = 1 << 16;
 
   // Number of captures (without the match itself).
-  inline int CaptureCount() const;
+  int CaptureCount() const;
   // Each capture (including the match itself) needs two registers.
   static int RegistersForCaptureCount(int count) { return (count + 1) * 2; }
 
-  inline int MaxRegisterCount() const;
-  inline Flags GetFlags();
-  inline String Pattern();
-  inline Object CaptureNameMap();
-  inline Object DataAt(int index) const;
+  int MaxRegisterCount() const;
+  Flags GetFlags();
+  String Pattern();
+  Object CaptureNameMap();
+  Object DataAt(int index) const;
   // Set implementation data after the object has been prepared.
-  inline void SetDataAt(int index, Object value);
+  void SetDataAt(int index, Object value);
 
   static constexpr int code_index(bool is_latin1) {
     return is_latin1 ? kIrregexpLatin1CodeIndex : kIrregexpUC16CodeIndex;
@@ -121,8 +120,8 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   V8_EXPORT_PRIVATE Object Bytecode(bool is_latin1) const;
 
   bool ShouldProduceBytecode();
-  inline bool HasCompiledCode() const;
-  inline void DiscardCompiledCodeForSerialization();
+  bool HasCompiledCode() const;
+  void DiscardCompiledCodeForSerialization();
 
   uint32_t BacktrackLimit() const;
 
@@ -217,7 +216,7 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // tier-up to the compiler immediately, instead of using the interpreter.
   static constexpr int kTierUpForSubjectLengthValue = 1000;
 
-  TQ_OBJECT_CONSTRUCTORS(JSRegExp)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSRegExp)
 };
 
 DEFINE_OPERATORS_FOR_FLAGS(JSRegExp::Flags)
@@ -230,7 +229,7 @@ DEFINE_OPERATORS_FOR_FLAGS(JSRegExp::Flags)
 // After creation the result must be treated as a JSArray in all regards.
 class JSRegExpResult : public JSArray {
  public:
-  DECL_CAST(JSRegExpResult)
+  DECL_CAST_NONINLINE(JSRegExpResult)
 
   // TODO(joshualitt): We would like to add printers and verifiers to
   // JSRegExpResult, and maybe JSRegExpResultIndices, but both have the same
@@ -255,7 +254,7 @@ class JSRegExpResult : public JSArray {
   static const int kRegExpLastIndex = 6;
   static const int kInObjectPropertyCount = 7;
 
-  OBJECT_CONSTRUCTORS(JSRegExpResult, JSArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(JSRegExpResult, JSArray);
 };
 
 // JSRegExpResultIndices is just a JSArray with a specific initial map.
@@ -266,7 +265,7 @@ class JSRegExpResult : public JSArray {
 // After creation the result must be treated as a JSArray in all regards.
 class JSRegExpResultIndices : public JSArray {
  public:
-  DECL_CAST(JSRegExpResultIndices)
+  DECL_CAST_NONINLINE(JSRegExpResultIndices)
 
   // Layout description.
   DEFINE_FIELD_OFFSET_CONSTANTS(
@@ -283,7 +282,7 @@ class JSRegExpResultIndices : public JSArray {
   // Descriptor index of groups.
   static const int kGroupsDescriptorIndex = 1;
 
-  OBJECT_CONSTRUCTORS(JSRegExpResultIndices, JSArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(JSRegExpResultIndices, JSArray);
 };
 
 }  // namespace internal

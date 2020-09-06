@@ -13,7 +13,9 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
-#include "src/heap/factory-inl.h"
+#include "src/heap/factory.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

@@ -7,7 +7,6 @@
 
 #include <limits.h>
 #include <stdint.h>
-
 #include <array>
 
 #include "include/v8-internal.h"

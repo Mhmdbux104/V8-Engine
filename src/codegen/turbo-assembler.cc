@@ -8,7 +8,10 @@
 #include "src/builtins/constants-table-builder.h"
 #include "src/codegen/external-reference-encoder.h"
 #include "src/execution/isolate-data.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
+#include "src/roots/is-root-handle-inl.h"
+
+#include "src/handles/handles-inl.h"
 
 namespace v8 {
 namespace internal {

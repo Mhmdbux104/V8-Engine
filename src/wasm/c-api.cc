@@ -19,19 +19,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "src/wasm/c-api.h"
+
 #include <cstring>
 #include <iostream>
 
-#include "src/wasm/c-api.h"
-
 #include "third_party/wasm-api/wasm.h"
-
 #include "include/libplatform/libplatform.h"
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/compiler/wasm-compiler.h"
-#include "src/objects/js-collection-inl.h"
+#include "src/objects/js-collection.h"
 #include "src/objects/managed.h"
-#include "src/objects/stack-frame-info-inl.h"
+#include "src/objects/stack-frame-info.h"
 #include "src/wasm/leb-helper.h"
 #include "src/wasm/module-instantiate.h"
 #include "src/wasm/wasm-arguments.h"
@@ -39,7 +38,6 @@
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"
 #include "src/wasm/wasm-serialization.h"
-
 #ifdef WASM_API_DEBUG
 #error "WASM_API_DEBUG is unsupported"
 #endif

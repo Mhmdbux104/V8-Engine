@@ -27,9 +27,7 @@
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
-
 #if V8_TARGET_ARCH_ARM
-
 #include "src/base/bits.h"
 #include "src/base/platform/platform.h"
 #include "src/codegen/arm/assembler-arm.h"

@@ -6,7 +6,6 @@
 #include <limits>
 
 #include "src/base/build_config.h"
-
 #if !defined(UNDEFINED_SANITIZER) || !defined(V8_TARGET_ARCH_32_BIT)
 #error "This file is only needed for 32-bit UBSan builds."
 #endif

@@ -15,7 +15,6 @@
 #include "src/codegen/arm64/assembler-arm64.h"
 #include "src/codegen/bailout-reason.h"
 #include "src/common/globals.h"
-
 // Simulator specific helpers.
 #if USE_SIMULATOR
 #if DEBUG
@@ -70,7 +69,7 @@ namespace internal {
 // Static helper functions
 
 // Generate a MemOperand for loading a field from an object.
-inline MemOperand FieldMemOperand(Register object, int offset);
+MemOperand FieldMemOperand(Register object, int offset);
 
 // ----------------------------------------------------------------------------
 // MacroAssembler
@@ -172,7 +171,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   }
   void LeaveFrame(StackFrame::Type type);
 
-  inline void InitializeRootRegister();
+  void InitializeRootRegister();
 
   void Mov(const Register& rd, const Operand& operand,
            DiscardMoveMode discard_mode = kDontDiscardForSameWReg);
@@ -490,11 +489,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   }
 
   // This is required for compatibility in architecture independent code.
-  inline void jmp(Label* L);
+  void jmp(Label* L);
 
   void B(Label* label, BranchType type, Register reg = NoReg, int bit = -1);
-  inline void B(Label* label);
-  inline void B(Condition cond, Label* label);
+  void B(Label* label);
+  void B(Condition cond, Label* label);
   void B(Label* label, Condition cond);
 
   void Tbnz(const Register& rt, unsigned bit_pos, Label* label);
@@ -543,10 +542,10 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     autib1716();
   }
 
-  inline void Dmb(BarrierDomain domain, BarrierType type);
-  inline void Dsb(BarrierDomain domain, BarrierType type);
-  inline void Isb();
-  inline void Csdb();
+  void Dmb(BarrierDomain domain, BarrierType type);
+  void Dsb(BarrierDomain domain, BarrierType type);
+  void Isb();
+  void Csdb();
 
   // Removes current frame and its arguments from the stack preserving
   // the arguments and a return address pushed to the stack for the next call.
@@ -557,9 +556,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                           Register caller_args_count, Register scratch0,
                           Register scratch1);
 
-  inline void SmiUntag(Register dst, Register src);
-  inline void SmiUntag(Register dst, const MemOperand& src);
-  inline void SmiUntag(Register smi);
+  void SmiUntag(Register dst, Register src);
+  void SmiUntag(Register dst, const MemOperand& src);
+  void SmiUntag(Register smi);
 
   // Calls Abort(msg) if the condition cond is not satisfied.
   // Use --debug_code to enable.
@@ -575,7 +574,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // Like Assert(), but always enabled.
   void Check(Condition cond, AbortReason reason);
 
-  inline void Debug(const char* message, uint32_t code, Instr params = BREAK);
+  void Debug(const char* message, uint32_t code, Instr params = BREAK);
 
   void Trap() override;
   void DebugBreak() override;
@@ -611,39 +610,39 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                         const CPURegister& arg3 = NoCPUReg);
 
   // Remaining instructions are simple pass-through calls to the assembler.
-  inline void Asr(const Register& rd, const Register& rn, unsigned shift);
-  inline void Asr(const Register& rd, const Register& rn, const Register& rm);
+  void Asr(const Register& rd, const Register& rn, unsigned shift);
+  void Asr(const Register& rd, const Register& rn, const Register& rm);
 
   // Try to move an immediate into the destination register in a single
   // instruction. Returns true for success, and updates the contents of dst.
   // Returns false, otherwise.
   bool TryOneInstrMoveImmediate(const Register& dst, int64_t imm);
 
-  inline void Bind(Label* label,
+  void Bind(Label* label,
                    BranchTargetIdentifier id = BranchTargetIdentifier::kNone);
 
   // Control-flow integrity:
 
   // Define a function entrypoint.
-  inline void CodeEntry();
+  void CodeEntry();
   // Define an exception handler.
-  inline void ExceptionHandler();
+  void ExceptionHandler();
   // Define an exception handler and bind a label.
-  inline void BindExceptionHandler(Label* label);
+  void BindExceptionHandler(Label* label);
 
   // Control-flow integrity:
 
   // Define a jump (BR) target.
-  inline void JumpTarget();
+  void JumpTarget();
   // Define a jump (BR) target and bind a label.
-  inline void BindJumpTarget(Label* label);
+  void BindJumpTarget(Label* label);
   // Define a call (BLR) target. The target also allows tail calls (via BR)
   // when the target is x16 or x17.
-  inline void CallTarget();
+  void CallTarget();
   // Define a jump/call target.
-  inline void JumpOrCallTarget();
+  void JumpOrCallTarget();
   // Define a jump/call target and bind a label.
-  inline void BindJumpOrCallTarget(Label* label);
+  void BindJumpOrCallTarget(Label* label);
 
   static unsigned CountClearHalfWords(uint64_t imm, unsigned reg_size);
 
@@ -654,7 +653,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   static CPURegList DefaultFPTmpList();
 
   // Move macros.
-  inline void Mvn(const Register& rd, uint64_t imm);
+  void Mvn(const Register& rd, uint64_t imm);
   void Mvn(const Register& rd, const Operand& operand);
   static bool IsImmMovn(uint64_t imm, unsigned reg_size);
   static bool IsImmMovz(uint64_t imm, unsigned reg_size);
@@ -663,29 +662,29 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                     const Operand& operand, LogicalOp op);
   void AddSubMacro(const Register& rd, const Register& rn,
                    const Operand& operand, FlagsUpdate S, AddSubOp op);
-  inline void Orr(const Register& rd, const Register& rn,
+  void Orr(const Register& rd, const Register& rn,
                   const Operand& operand);
   void Orr(const VRegister& vd, const int imm8, const int left_shift = 0) {
     DCHECK(allow_macro_instructions());
     orr(vd, imm8, left_shift);
   }
-  inline void Orn(const Register& rd, const Register& rn,
+  void Orn(const Register& rd, const Register& rn,
                   const Operand& operand);
-  inline void Eor(const Register& rd, const Register& rn,
+  void Eor(const Register& rd, const Register& rn,
                   const Operand& operand);
-  inline void Eon(const Register& rd, const Register& rn,
+  void Eon(const Register& rd, const Register& rn,
                   const Operand& operand);
-  inline void And(const Register& rd, const Register& rn,
+  void And(const Register& rd, const Register& rn,
                   const Operand& operand);
-  inline void Ands(const Register& rd, const Register& rn,
+  void Ands(const Register& rd, const Register& rn,
                    const Operand& operand);
-  inline void Tst(const Register& rn, const Operand& operand);
-  inline void Bic(const Register& rd, const Register& rn,
+  void Tst(const Register& rn, const Operand& operand);
+  void Bic(const Register& rd, const Register& rn,
                   const Operand& operand);
-  inline void Blr(const Register& xn);
-  inline void Cmp(const Register& rn, const Operand& operand);
-  inline void CmpTagged(const Register& rn, const Operand& operand);
-  inline void Subs(const Register& rd, const Register& rn,
+  void Blr(const Register& xn);
+  void Cmp(const Register& rn, const Operand& operand);
+  void CmpTagged(const Register& rn, const Operand& operand);
+  void Subs(const Register& rd, const Register& rn,
                    const Operand& operand);
   void Csel(const Register& rd, const Register& rn, const Operand& operand,
             Condition cond);
@@ -730,7 +729,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void SlotAddress(Register dst, Register slot_offset);
 
   // Load a literal from the inline constant pool.
-  inline void Ldr(const CPURegister& rt, const Operand& imm);
+  void Ldr(const CPURegister& rt, const Operand& imm);
 
   // Claim or drop stack space.
   //
@@ -742,10 +741,10 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   //
   // Note that unit_size must be specified in bytes. For variants which take a
   // Register count, the unit size must be a power of two.
-  inline void Claim(int64_t count, uint64_t unit_size = kXRegSize);
-  inline void Claim(const Register& count, uint64_t unit_size = kXRegSize);
-  inline void Drop(int64_t count, uint64_t unit_size = kXRegSize);
-  inline void Drop(const Register& count, uint64_t unit_size = kXRegSize);
+  void Claim(int64_t count, uint64_t unit_size = kXRegSize);
+  void Claim(const Register& count, uint64_t unit_size = kXRegSize);
+  void Drop(int64_t count, uint64_t unit_size = kXRegSize);
+  void Drop(const Register& count, uint64_t unit_size = kXRegSize);
 
   // Drop 'count' arguments from the stack, rounded up to a multiple of two,
   // without actually accessing memory.
@@ -753,24 +752,24 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // An optional mode argument is passed, which can indicate we need to
   // explicitly add the receiver to the count.
   enum ArgumentsCountMode { kCountIncludesReceiver, kCountExcludesReceiver };
-  inline void DropArguments(const Register& count,
+  void DropArguments(const Register& count,
                             ArgumentsCountMode mode = kCountIncludesReceiver);
-  inline void DropArguments(int64_t count,
+  void DropArguments(int64_t count,
                             ArgumentsCountMode mode = kCountIncludesReceiver);
 
   // Drop 'count' slots from stack, rounded up to a multiple of two, without
   // actually accessing memory.
-  inline void DropSlots(int64_t count);
+  void DropSlots(int64_t count);
 
   // Push a single argument, with padding, to the stack.
-  inline void PushArgument(const Register& arg);
+  void PushArgument(const Register& arg);
 
   // Add and sub macros.
-  inline void Add(const Register& rd, const Register& rn,
+  void Add(const Register& rd, const Register& rn,
                   const Operand& operand);
-  inline void Adds(const Register& rd, const Register& rn,
+  void Adds(const Register& rd, const Register& rn,
                    const Operand& operand);
-  inline void Sub(const Register& rd, const Register& rn,
+  void Sub(const Register& rd, const Register& rn,
                   const Operand& operand);
 
   // Abort execution if argument is not a positive or zero integer, enabled via
@@ -778,7 +777,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void AssertPositiveOrZero(Register value);
 
 #define DECLARE_FUNCTION(FN, REGTYPE, REG, OP) \
-  inline void FN(const REGTYPE REG, const MemOperand& addr);
+  void FN(const REGTYPE REG, const MemOperand& addr);
   LS_MACRO_LIST(DECLARE_FUNCTION)
 #undef DECLARE_FUNCTION
 
@@ -829,8 +828,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Push(const Register& src0, const VRegister& src1);
 
   // This is a convenience method for pushing a single Handle<Object>.
-  inline void Push(Handle<HeapObject> object);
-  inline void Push(Smi smi);
+  void Push(Handle<HeapObject> object);
+  void Push(Smi smi);
 
   // Aliases of Push and Pop, required for V8 compatibility.
   inline void push(Register src) { Push(src); }
@@ -904,44 +903,44 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   // Compare a register with an operand, and branch to label depending on the
   // condition. May corrupt the status flags.
-  inline void CompareAndBranch(const Register& lhs, const Operand& rhs,
+  void CompareAndBranch(const Register& lhs, const Operand& rhs,
                                Condition cond, Label* label);
-  inline void CompareTaggedAndBranch(const Register& lhs, const Operand& rhs,
+  void CompareTaggedAndBranch(const Register& lhs, const Operand& rhs,
                                      Condition cond, Label* label);
 
   // Test the bits of register defined by bit_pattern, and branch if ANY of
   // those bits are set. May corrupt the status flags.
-  inline void TestAndBranchIfAnySet(const Register& reg,
+  void TestAndBranchIfAnySet(const Register& reg,
                                     const uint64_t bit_pattern, Label* label);
 
   // Test the bits of register defined by bit_pattern, and branch if ALL of
   // those bits are clear (ie. not set.) May corrupt the status flags.
-  inline void TestAndBranchIfAllClear(const Register& reg,
+  void TestAndBranchIfAllClear(const Register& reg,
                                       const uint64_t bit_pattern, Label* label);
 
-  inline void Brk(int code);
+  void Brk(int code);
 
-  inline void JumpIfSmi(Register value, Label* smi_label,
+  void JumpIfSmi(Register value, Label* smi_label,
                         Label* not_smi_label = nullptr);
 
-  inline void JumpIfEqual(Register x, int32_t y, Label* dest);
-  inline void JumpIfLessThan(Register x, int32_t y, Label* dest);
+  void JumpIfEqual(Register x, int32_t y, Label* dest);
+  void JumpIfLessThan(Register x, int32_t y, Label* dest);
 
-  inline void Fmov(VRegister fd, VRegister fn);
-  inline void Fmov(VRegister fd, Register rn);
+  void Fmov(VRegister fd, VRegister fn);
+  void Fmov(VRegister fd, Register rn);
   // Provide explicit double and float interfaces for FP immediate moves, rather
   // than relying on implicit C++ casts. This allows signalling NaNs to be
   // preserved when the immediate matches the format of fd. Most systems convert
   // signalling NaNs to quiet NaNs when converting between float and double.
-  inline void Fmov(VRegister fd, double imm);
-  inline void Fmov(VRegister fd, float imm);
+  void Fmov(VRegister fd, double imm);
+  void Fmov(VRegister fd, float imm);
   // Provide a template to allow other types to be converted automatically.
   template <typename T>
   void Fmov(VRegister fd, T imm) {
     DCHECK(allow_macro_instructions());
     Fmov(fd, static_cast<double>(imm));
   }
-  inline void Fmov(Register rd, VRegister fn);
+  void Fmov(Register rd, VRegister fn);
 
   void Movi(const VRegister& vd, uint64_t imm, Shift shift = LSL,
             int shift_amount = 0);
@@ -1001,9 +1000,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                          DoubleRegister double_input, StubCallMode stub_mode,
                          LinkRegisterStatus lr_status);
 
-  inline void Mul(const Register& rd, const Register& rn, const Register& rm);
+  void Mul(const Register& rd, const Register& rn, const Register& rm);
 
-  inline void Fcvtzs(const Register& rd, const VRegister& fn);
+  void Fcvtzs(const Register& rd, const VRegister& fn);
   void Fcvtzs(const VRegister& vd, const VRegister& vn, int fbits = 0) {
     DCHECK(allow_macro_instructions());
     fcvtzs(vd, vn, fbits);
@@ -1015,54 +1014,54 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     fjcvtzs(rd, vn);
   }
 
-  inline void Fcvtzu(const Register& rd, const VRegister& fn);
+  void Fcvtzu(const Register& rd, const VRegister& fn);
   void Fcvtzu(const VRegister& vd, const VRegister& vn, int fbits = 0) {
     DCHECK(allow_macro_instructions());
     fcvtzu(vd, vn, fbits);
   }
 
-  inline void Madd(const Register& rd, const Register& rn, const Register& rm,
+  void Madd(const Register& rd, const Register& rn, const Register& rm,
                    const Register& ra);
-  inline void Mneg(const Register& rd, const Register& rn, const Register& rm);
-  inline void Sdiv(const Register& rd, const Register& rn, const Register& rm);
-  inline void Udiv(const Register& rd, const Register& rn, const Register& rm);
-  inline void Msub(const Register& rd, const Register& rn, const Register& rm,
+  void Mneg(const Register& rd, const Register& rn, const Register& rm);
+  void Sdiv(const Register& rd, const Register& rn, const Register& rm);
+  void Udiv(const Register& rd, const Register& rn, const Register& rm);
+  void Msub(const Register& rd, const Register& rn, const Register& rm,
                    const Register& ra);
 
-  inline void Lsl(const Register& rd, const Register& rn, unsigned shift);
-  inline void Lsl(const Register& rd, const Register& rn, const Register& rm);
-  inline void Umull(const Register& rd, const Register& rn, const Register& rm);
-  inline void Smull(const Register& rd, const Register& rn, const Register& rm);
+  void Lsl(const Register& rd, const Register& rn, unsigned shift);
+  void Lsl(const Register& rd, const Register& rn, const Register& rm);
+  void Umull(const Register& rd, const Register& rn, const Register& rm);
+  void Smull(const Register& rd, const Register& rn, const Register& rm);
 
-  inline void Sxtb(const Register& rd, const Register& rn);
-  inline void Sxth(const Register& rd, const Register& rn);
-  inline void Sxtw(const Register& rd, const Register& rn);
-  inline void Ubfiz(const Register& rd, const Register& rn, unsigned lsb,
+  void Sxtb(const Register& rd, const Register& rn);
+  void Sxth(const Register& rd, const Register& rn);
+  void Sxtw(const Register& rd, const Register& rn);
+  void Ubfiz(const Register& rd, const Register& rn, unsigned lsb,
                     unsigned width);
-  inline void Ubfx(const Register& rd, const Register& rn, unsigned lsb,
+  void Ubfx(const Register& rd, const Register& rn, unsigned lsb,
                    unsigned width);
-  inline void Lsr(const Register& rd, const Register& rn, unsigned shift);
-  inline void Lsr(const Register& rd, const Register& rn, const Register& rm);
-  inline void Ror(const Register& rd, const Register& rs, unsigned shift);
-  inline void Ror(const Register& rd, const Register& rn, const Register& rm);
-  inline void Cmn(const Register& rn, const Operand& operand);
-  inline void Fadd(const VRegister& fd, const VRegister& fn,
+  void Lsr(const Register& rd, const Register& rn, unsigned shift);
+  void Lsr(const Register& rd, const Register& rn, const Register& rm);
+  void Ror(const Register& rd, const Register& rs, unsigned shift);
+  void Ror(const Register& rd, const Register& rn, const Register& rm);
+  void Cmn(const Register& rn, const Operand& operand);
+  void Fadd(const VRegister& fd, const VRegister& fn,
                    const VRegister& fm);
-  inline void Fcmp(const VRegister& fn, const VRegister& fm);
-  inline void Fcmp(const VRegister& fn, double value);
-  inline void Fabs(const VRegister& fd, const VRegister& fn);
-  inline void Fmul(const VRegister& fd, const VRegister& fn,
+  void Fcmp(const VRegister& fn, const VRegister& fm);
+  void Fcmp(const VRegister& fn, double value);
+  void Fabs(const VRegister& fd, const VRegister& fn);
+  void Fmul(const VRegister& fd, const VRegister& fn,
                    const VRegister& fm);
-  inline void Fsub(const VRegister& fd, const VRegister& fn,
+  void Fsub(const VRegister& fd, const VRegister& fn,
                    const VRegister& fm);
-  inline void Fdiv(const VRegister& fd, const VRegister& fn,
+  void Fdiv(const VRegister& fd, const VRegister& fn,
                    const VRegister& fm);
-  inline void Fmax(const VRegister& fd, const VRegister& fn,
+  void Fmax(const VRegister& fd, const VRegister& fn,
                    const VRegister& fm);
-  inline void Fmin(const VRegister& fd, const VRegister& fn,
+  void Fmin(const VRegister& fd, const VRegister& fn,
                    const VRegister& fm);
-  inline void Rbit(const Register& rd, const Register& rn);
-  inline void Rev(const Register& rd, const Register& rn);
+  void Rbit(const Register& rd, const Register& rn);
+  void Rev(const Register& rd, const Register& rn);
 
   enum AdrHint {
     // The target must be within the immediate range of adr.
@@ -1074,16 +1073,16 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Adr(const Register& rd, Label* label, AdrHint = kAdrNear);
 
   // Add/sub with carry macros.
-  inline void Adc(const Register& rd, const Register& rn,
+  void Adc(const Register& rd, const Register& rn,
                   const Operand& operand);
 
   // Conditional macros.
-  inline void Ccmp(const Register& rn, const Operand& operand, StatusFlags nzcv,
+  void Ccmp(const Register& rn, const Operand& operand, StatusFlags nzcv,
                    Condition cond);
-  inline void CcmpTagged(const Register& rn, const Operand& operand,
+  void CcmpTagged(const Register& rn, const Operand& operand,
                          StatusFlags nzcv, Condition cond);
 
-  inline void Clz(const Register& rd, const Register& rn);
+  void Clz(const Register& rd, const Register& rn);
 
   // Poke 'src' onto the stack. The offset is in bytes. The stack pointer must
   // be 16 byte aligned.
@@ -1106,19 +1105,19 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // stack pointer must be 16 byte aligned.
   void PokePair(const CPURegister& src1, const CPURegister& src2, int offset);
 
-  inline void Sbfx(const Register& rd, const Register& rn, unsigned lsb,
+  void Sbfx(const Register& rd, const Register& rn, unsigned lsb,
                    unsigned width);
 
-  inline void Bfi(const Register& rd, const Register& rn, unsigned lsb,
+  void Bfi(const Register& rd, const Register& rn, unsigned lsb,
                   unsigned width);
 
-  inline void Scvtf(const VRegister& fd, const Register& rn,
+  void Scvtf(const VRegister& fd, const Register& rn,
                     unsigned fbits = 0);
   void Scvtf(const VRegister& vd, const VRegister& vn, int fbits = 0) {
     DCHECK(allow_macro_instructions());
     scvtf(vd, vn, fbits);
   }
-  inline void Ucvtf(const VRegister& fd, const Register& rn,
+  void Ucvtf(const VRegister& fd, const Register& rn,
                     unsigned fbits = 0);
   void Ucvtf(const VRegister& vd, const VRegister& vn, int fbits = 0) {
     DCHECK(allow_macro_instructions());
@@ -1129,15 +1128,15 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void CanonicalizeNaN(const VRegister& dst, const VRegister& src);
   void CanonicalizeNaN(const VRegister& reg) { CanonicalizeNaN(reg, reg); }
 
-  inline void CmovX(const Register& rd, const Register& rn, Condition cond);
-  inline void Cset(const Register& rd, Condition cond);
-  inline void Csetm(const Register& rd, Condition cond);
-  inline void Fccmp(const VRegister& fn, const VRegister& fm, StatusFlags nzcv,
+  void CmovX(const Register& rd, const Register& rn, Condition cond);
+  void Cset(const Register& rd, Condition cond);
+  void Csetm(const Register& rd, Condition cond);
+  void Fccmp(const VRegister& fn, const VRegister& fm, StatusFlags nzcv,
                     Condition cond);
-  inline void Csinc(const Register& rd, const Register& rn, const Register& rm,
+  void Csinc(const Register& rd, const Register& rn, const Register& rm,
                     Condition cond);
 
-  inline void Fcvt(const VRegister& fd, const VRegister& fn);
+  void Fcvt(const VRegister& fd, const VRegister& fn);
 
   int ActivationFrameAlignment();
 
@@ -1151,12 +1150,12 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     ins(vd, vd_index, rn);
   }
 
-  inline void Bl(Label* label);
-  inline void Br(const Register& xn);
+  void Bl(Label* label);
+  void Br(const Register& xn);
 
-  inline void Uxtb(const Register& rd, const Register& rn);
-  inline void Uxth(const Register& rd, const Register& rn);
-  inline void Uxtw(const Register& rd, const Register& rn);
+  void Uxtb(const Register& rd, const Register& rn);
+  void Uxth(const Register& rd, const Register& rn);
+  void Uxtw(const Register& rd, const Register& rn);
 
   void Dup(const VRegister& vd, const VRegister& vn, int index) {
     DCHECK(allow_macro_instructions());
@@ -1168,7 +1167,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   }
 
 #define DECLARE_FUNCTION(FN, REGTYPE, REG, REG2, OP) \
-  inline void FN(const REGTYPE REG, const REGTYPE REG2, const MemOperand& addr);
+  void FN(const REGTYPE REG, const REGTYPE REG2, const MemOperand& addr);
   LSPAIR_MACRO_LIST(DECLARE_FUNCTION)
 #undef DECLARE_FUNCTION
 
@@ -1254,14 +1253,14 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
 // Load-acquire/store-release macros.
 #define DECLARE_FUNCTION(FN, OP) \
-  inline void FN(const Register& rt, const Register& rn);
+  void FN(const Register& rt, const Register& rn);
   LDA_STL_MACRO_LIST(DECLARE_FUNCTION)
 #undef DECLARE_FUNCTION
 
   // Load an object from the root table.
   void LoadRoot(Register destination, RootIndex index) override;
 
-  inline void Ret(const Register& xn = lr);
+  void Ret(const Register& xn = lr);
 
   // Perform a conversion from a double to a signed int64. If the input fits in
   // range of the 64-bit result, execution branches to done. Otherwise,
@@ -1273,8 +1272,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void TryConvertDoubleToInt64(Register result, DoubleRegister input,
                                Label* done);
 
-  inline void Mrs(const Register& rt, SystemRegister sysreg);
-  inline void Msr(SystemRegister sysreg, const Register& rt);
+  void Mrs(const Register& rt, SystemRegister sysreg);
+  void Msr(SystemRegister sysreg, const Register& rt);
 
   // Prologue claims an extra slot due to arm64's alignement constraints.
   static constexpr int kExtraSlotClaimedByPrologue = 1;
@@ -1294,8 +1293,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     cmeq(vd, vn, imm);
   }
 
-  inline void Neg(const Register& rd, const Operand& operand);
-  inline void Negs(const Register& rd, const Operand& operand);
+  void Neg(const Register& rd, const Operand& operand);
+  void Negs(const Register& rd, const Operand& operand);
 
   // Compute rd = abs(rm).
   // This function clobbers the condition flags. On output the overflow flag is
@@ -1307,16 +1306,16 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
            Label* is_not_representable = nullptr,
            Label* is_representable = nullptr);
 
-  inline void Cls(const Register& rd, const Register& rn);
-  inline void Cneg(const Register& rd, const Register& rn, Condition cond);
-  inline void Rev16(const Register& rd, const Register& rn);
-  inline void Rev32(const Register& rd, const Register& rn);
-  inline void Fcvtns(const Register& rd, const VRegister& fn);
-  inline void Fcvtnu(const Register& rd, const VRegister& fn);
-  inline void Fcvtms(const Register& rd, const VRegister& fn);
-  inline void Fcvtmu(const Register& rd, const VRegister& fn);
-  inline void Fcvtas(const Register& rd, const VRegister& fn);
-  inline void Fcvtau(const Register& rd, const VRegister& fn);
+  void Cls(const Register& rd, const Register& rn);
+  void Cneg(const Register& rd, const Register& rn, Condition cond);
+  void Rev16(const Register& rd, const Register& rn);
+  void Rev32(const Register& rd, const Register& rn);
+  void Fcvtns(const Register& rd, const VRegister& fn);
+  void Fcvtnu(const Register& rd, const VRegister& fn);
+  void Fcvtms(const Register& rd, const VRegister& fn);
+  void Fcvtmu(const Register& rd, const VRegister& fn);
+  void Fcvtas(const Register& rd, const VRegister& fn);
+  void Fcvtau(const Register& rd, const VRegister& fn);
 
   // Compute the start of the generated instruction stream from the current PC.
   // This is an alternative to embedding the {CodeObject} handle as a reference.
@@ -1437,23 +1436,23 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
 
   // Instruction set functions ------------------------------------------------
   // Logical macros.
-  inline void Bics(const Register& rd, const Register& rn,
+  void Bics(const Register& rd, const Register& rn,
                    const Operand& operand);
 
-  inline void Adcs(const Register& rd, const Register& rn,
+  void Adcs(const Register& rd, const Register& rn,
                    const Operand& operand);
-  inline void Sbc(const Register& rd, const Register& rn,
+  void Sbc(const Register& rd, const Register& rn,
                   const Operand& operand);
-  inline void Sbcs(const Register& rd, const Register& rn,
+  void Sbcs(const Register& rd, const Register& rn,
                    const Operand& operand);
-  inline void Ngc(const Register& rd, const Operand& operand);
-  inline void Ngcs(const Register& rd, const Operand& operand);
+  void Ngc(const Register& rd, const Operand& operand);
+  void Ngcs(const Register& rd, const Operand& operand);
 
-  inline void Ccmn(const Register& rn, const Operand& operand, StatusFlags nzcv,
+  void Ccmn(const Register& rn, const Operand& operand, StatusFlags nzcv,
                    Condition cond);
 
 #define DECLARE_FUNCTION(FN, OP) \
-  inline void FN(const Register& rs, const Register& rt, const Register& rn);
+  void FN(const Register& rs, const Register& rt, const Register& rn);
   STLX_MACRO_LIST(DECLARE_FUNCTION)
 #undef DECLARE_FUNCTION
 
@@ -1462,18 +1461,18 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
                 (reg_bit_clear == (reg_bit_set ^ 1)) &&
                 (always == (never ^ 1)));
 
-  inline void Bfxil(const Register& rd, const Register& rn, unsigned lsb,
+  void Bfxil(const Register& rd, const Register& rn, unsigned lsb,
                     unsigned width);
-  inline void Cinc(const Register& rd, const Register& rn, Condition cond);
-  inline void Cinv(const Register& rd, const Register& rn, Condition cond);
-  inline void CzeroX(const Register& rd, Condition cond);
-  inline void Csinv(const Register& rd, const Register& rn, const Register& rm,
+  void Cinc(const Register& rd, const Register& rn, Condition cond);
+  void Cinv(const Register& rd, const Register& rn, Condition cond);
+  void CzeroX(const Register& rd, Condition cond);
+  void Csinv(const Register& rd, const Register& rn, const Register& rm,
                     Condition cond);
-  inline void Csneg(const Register& rd, const Register& rn, const Register& rm,
+  void Csneg(const Register& rd, const Register& rn, const Register& rm,
                     Condition cond);
-  inline void Extr(const Register& rd, const Register& rn, const Register& rm,
+  void Extr(const Register& rd, const Register& rn, const Register& rm,
                    unsigned lsb);
-  inline void Fcsel(const VRegister& fd, const VRegister& fn,
+  void Fcsel(const VRegister& fd, const VRegister& fn,
                     const VRegister& fm, Condition cond);
   void Fcvtl(const VRegister& vd, const VRegister& vn) {
     DCHECK(allow_macro_instructions());
@@ -1499,42 +1498,42 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
     DCHECK(allow_macro_instructions());
     fcvtxn2(vd, vn);
   }
-  inline void Fmadd(const VRegister& fd, const VRegister& fn,
+  void Fmadd(const VRegister& fd, const VRegister& fn,
                     const VRegister& fm, const VRegister& fa);
-  inline void Fmaxnm(const VRegister& fd, const VRegister& fn,
+  void Fmaxnm(const VRegister& fd, const VRegister& fn,
                      const VRegister& fm);
-  inline void Fminnm(const VRegister& fd, const VRegister& fn,
+  void Fminnm(const VRegister& fd, const VRegister& fn,
                      const VRegister& fm);
-  inline void Fmsub(const VRegister& fd, const VRegister& fn,
+  void Fmsub(const VRegister& fd, const VRegister& fn,
                     const VRegister& fm, const VRegister& fa);
-  inline void Fnmadd(const VRegister& fd, const VRegister& fn,
+  void Fnmadd(const VRegister& fd, const VRegister& fn,
                      const VRegister& fm, const VRegister& fa);
-  inline void Fnmsub(const VRegister& fd, const VRegister& fn,
+  void Fnmsub(const VRegister& fd, const VRegister& fn,
                      const VRegister& fm, const VRegister& fa);
-  inline void Hint(SystemHint code);
-  inline void Hlt(int code);
-  inline void Ldnp(const CPURegister& rt, const CPURegister& rt2,
+  void Hint(SystemHint code);
+  void Hlt(int code);
+  void Ldnp(const CPURegister& rt, const CPURegister& rt2,
                    const MemOperand& src);
-  inline void Movk(const Register& rd, uint64_t imm, int shift = -1);
+  void Movk(const Register& rd, uint64_t imm, int shift = -1);
   inline void Nop() { nop(); }
   void Mvni(const VRegister& vd, const int imm8, Shift shift = LSL,
             const int shift_amount = 0) {
     DCHECK(allow_macro_instructions());
     mvni(vd, imm8, shift, shift_amount);
   }
-  inline void Rev(const Register& rd, const Register& rn);
-  inline void Sbfiz(const Register& rd, const Register& rn, unsigned lsb,
+  void Rev(const Register& rd, const Register& rn);
+  void Sbfiz(const Register& rd, const Register& rn, unsigned lsb,
                     unsigned width);
-  inline void Smaddl(const Register& rd, const Register& rn, const Register& rm,
+  void Smaddl(const Register& rd, const Register& rn, const Register& rm,
                      const Register& ra);
-  inline void Smsubl(const Register& rd, const Register& rn, const Register& rm,
+  void Smsubl(const Register& rd, const Register& rn, const Register& rm,
                      const Register& ra);
-  inline void Smulh(const Register& rd, const Register& rn, const Register& rm);
-  inline void Stnp(const CPURegister& rt, const CPURegister& rt2,
+  void Smulh(const Register& rd, const Register& rn, const Register& rm);
+  void Stnp(const CPURegister& rt, const CPURegister& rt2,
                    const MemOperand& dst);
-  inline void Umaddl(const Register& rd, const Register& rn, const Register& rm,
+  void Umaddl(const Register& rd, const Register& rn, const Register& rm,
                      const Register& ra);
-  inline void Umsubl(const Register& rd, const Register& rn, const Register& rm,
+  void Umsubl(const Register& rd, const Register& rn, const Register& rm,
                      const Register& ra);
 
   void Cmle(const VRegister& vd, const VRegister& vn, int imm) {
@@ -1781,10 +1780,10 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
 
   // ---- SMI and Number Utilities ----
 
-  inline void SmiTag(Register dst, Register src);
-  inline void SmiTag(Register smi);
+  void SmiTag(Register dst, Register src);
+  void SmiTag(Register smi);
 
-  inline void JumpIfNotSmi(Register value, Label* not_smi_label);
+  void JumpIfNotSmi(Register value, Label* not_smi_label);
 
   // Abort execution if argument is a smi, enabled via --debug-code.
   void AssertNotSmi(Register object,

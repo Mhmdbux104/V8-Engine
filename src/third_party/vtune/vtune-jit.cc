@@ -58,7 +58,6 @@
 
 #include <stdlib.h>
 #include <string.h>
-
 #include <list>
 #include <memory>
 #include <string>

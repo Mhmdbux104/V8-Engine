@@ -5,9 +5,10 @@
 #include "src/builtins/constants-table-builder.h"
 
 #include "src/execution/isolate.h"
-#include "src/heap/heap-inl.h"
-#include "src/objects/oddball-inl.h"
-#include "src/roots/roots-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap.h"
+#include "src/objects/oddball.h"
+#include "src/roots/roots.h"
 
 namespace v8 {
 namespace internal {

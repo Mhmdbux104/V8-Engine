@@ -8,11 +8,16 @@
 
 #include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles-inl.h"
 #include "src/logging/counters.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/wasm/wasm-constants.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-limits.h"
-#include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-objects.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 #define TRACE_BS(...)                                  \
   do {                                                 \

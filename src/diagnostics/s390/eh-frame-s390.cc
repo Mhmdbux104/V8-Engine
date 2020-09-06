@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/codegen/s390/assembler-s390-inl.h"
+#include "src/codegen/s390/assembler-s390.h"
 #include "src/diagnostics/eh-frame.h"
 
 namespace v8 {

@@ -11,6 +11,8 @@
 #include "src/compiler/osr.h"
 #include "src/compiler/pipeline.h"
 
+#include "src/objects/js-function.h"
+
 namespace v8 {
 namespace internal {
 namespace compiler {

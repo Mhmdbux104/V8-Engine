@@ -5,17 +5,20 @@
 #include "src/regexp/regexp-macro-assembler.h"
 
 #include "src/codegen/assembler.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/pointer-authentication.h"
 #include "src/execution/simulator.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/regexp/regexp-stack.h"
 #include "src/regexp/special-case.h"
-#include "src/strings/unicode-inl.h"
-
+#include "src/strings/unicode.h"
 #ifdef V8_INTL_SUPPORT
 #include "unicode/uchar.h"
 #include "unicode/unistr.h"
 #endif  // V8_INTL_SUPPORT
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

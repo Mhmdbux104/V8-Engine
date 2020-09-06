@@ -26,9 +26,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-
 #if V8_TARGET_ARCH_S390
-
 #include "src/base/platform/platform.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/codegen/register-configuration.h"

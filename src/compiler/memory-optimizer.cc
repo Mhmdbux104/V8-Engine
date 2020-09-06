@@ -12,7 +12,7 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/node.h"
-#include "src/roots/roots-inl.h"
+#include "src/roots/roots.h"
 
 namespace v8 {
 namespace internal {

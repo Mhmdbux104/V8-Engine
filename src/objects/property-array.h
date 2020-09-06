@@ -7,7 +7,6 @@
 
 #include "src/objects/heap-object.h"
 #include "torque-generated/field-offsets-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -17,31 +16,31 @@ namespace internal {
 class PropertyArray : public HeapObject {
  public:
   // [length]: length of the array.
-  inline int length() const;
+  int length() const;
 
   // Get the length using acquire loads.
-  inline int synchronized_length() const;
+  int synchronized_length() const;
 
   // This is only used on a newly allocated PropertyArray which
   // doesn't have an existing hash.
-  inline void initialize_length(int length);
+  void initialize_length(int length);
 
-  inline void SetHash(int hash);
-  inline int Hash() const;
+  void SetHash(int hash);
+  int Hash() const;
 
-  inline Object get(int index) const;
-  inline Object get(const Isolate* isolate, int index) const;
+  Object get(int index) const;
+  Object get(const Isolate* isolate, int index) const;
 
-  inline void set(int index, Object value);
+  void set(int index, Object value);
   // Setter with explicit barrier mode.
-  inline void set(int index, Object value, WriteBarrierMode mode);
+  void set(int index, Object value, WriteBarrierMode mode);
 
   // Signature must be in sync with FixedArray::CopyElements().
-  inline void CopyElements(Isolate* isolate, int dst_index, PropertyArray src,
+  void CopyElements(Isolate* isolate, int dst_index, PropertyArray src,
                            int src_index, int len, WriteBarrierMode mode);
 
   // Gives access to raw memory which stores the array's data.
-  inline ObjectSlot data_start();
+  ObjectSlot data_start();
 
   // Garbage collection support.
   static constexpr int SizeFor(int length) {
@@ -49,7 +48,7 @@ class PropertyArray : public HeapObject {
   }
   static constexpr int OffsetOfElementAt(int index) { return SizeFor(index); }
 
-  DECL_CAST(PropertyArray)
+  DECL_CAST_NONINLINE(PropertyArray)
   DECL_PRINTER(PropertyArray)
   DECL_VERIFIER(PropertyArray)
 
@@ -68,11 +67,11 @@ class PropertyArray : public HeapObject {
   static const int kNoHashSentinel = 0;
 
  private:
-  DECL_INT_ACCESSORS(length_and_hash)
+  DECL_INT_ACCESSORS_NONINLINE(length_and_hash)
 
-  DECL_SYNCHRONIZED_INT_ACCESSORS(length_and_hash)
+  DECL_SYNCHRONIZED_INT_ACCESSORS_NONINLINE(length_and_hash)
 
-  OBJECT_CONSTRUCTORS(PropertyArray, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(PropertyArray, HeapObject);
 };
 
 }  // namespace internal

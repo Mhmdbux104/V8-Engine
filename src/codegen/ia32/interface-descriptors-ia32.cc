@@ -5,7 +5,6 @@
 #if V8_TARGET_ARCH_IA32
 
 #include "src/codegen/interface-descriptors.h"
-
 #include "src/execution/frames.h"
 
 namespace v8 {

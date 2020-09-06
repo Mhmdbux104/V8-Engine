@@ -11,10 +11,14 @@
 #include "src/execution/isolate.h"
 #include "src/flags/flags.h"
 #include "src/heap/gc-tracer.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/large-spaces.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/new-spaces.h"
+#include "src/heap/paged-spaces.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/logging/log.h"
+#include "src/objects/memset-tagged-inl.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {

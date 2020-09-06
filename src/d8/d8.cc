@@ -2,11 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/d8/d8.h"
+
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
-
 #include <algorithm>
 #include <fstream>
 #include <iomanip>
@@ -16,16 +17,14 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
-
 #ifdef ENABLE_VTUNE_JIT_INTERFACE
 #include "src/third_party/vtune/v8-vtune.h"
 #endif
-
 #include "include/libplatform/libplatform.h"
 #include "include/libplatform/v8-tracing.h"
 #include "include/v8-inspector.h"
 #include "include/v8-profiler.h"
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/base/cpu.h"
 #include "src/base/logging.h"
 #include "src/base/platform/platform.h"
@@ -33,18 +32,17 @@
 #include "src/base/sys-info.h"
 #include "src/d8/d8-console.h"
 #include "src/d8/d8-platforms.h"
-#include "src/d8/d8.h"
 #include "src/debug/debug-interface.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/diagnostics/basic-block-profiler.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
 #include "src/flags/flags.h"
+#include "src/handles/handles-inl.h"
 #include "src/handles/maybe-handles.h"
 #include "src/init/v8.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/counters.h"
 #include "src/objects/managed.h"
-#include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parsing.h"
@@ -57,33 +55,26 @@
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-engine.h"
-
 #ifdef V8_FUZZILLI
 #include "src/d8/cov.h"
 #endif  // V8_FUZZILLI
-
 #ifdef V8_USE_PERFETTO
 #include "perfetto/tracing.h"
 #endif  // V8_USE_PERFETTO
-
 #ifdef V8_INTL_SUPPORT
 #include "unicode/locid.h"
 #endif  // V8_INTL_SUPPORT
-
 #ifdef V8_OS_LINUX
 #include <sys/mman.h>  // For MultiMappedAllocator.
 #endif
-
 #if !defined(_WIN32) && !defined(_WIN64)
 #include <unistd.h>  // NOLINT
 #else
 #include <windows.h>  // NOLINT
 #endif                // !defined(_WIN32) && !defined(_WIN64)
-
 #ifndef DCHECK
 #define DCHECK(condition) assert(condition)
 #endif
-
 #ifndef CHECK
 #define CHECK(condition) assert(condition)
 #endif

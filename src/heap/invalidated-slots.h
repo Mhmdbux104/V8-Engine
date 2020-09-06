@@ -35,7 +35,7 @@ class V8_EXPORT_PRIVATE InvalidatedSlotsFilter {
 
   explicit InvalidatedSlotsFilter(MemoryChunk* chunk,
                                   InvalidatedSlots* invalidated_slots);
-  inline bool IsValid(Address slot);
+  bool IsValid(Address slot);
 
  private:
   InvalidatedSlots::const_iterator iterator_;
@@ -50,7 +50,7 @@ class V8_EXPORT_PRIVATE InvalidatedSlotsFilter {
 #endif
 
  private:
-  inline void NextInvalidatedObject();
+  void NextInvalidatedObject();
 };
 
 class V8_EXPORT_PRIVATE InvalidatedSlotsCleanup {
@@ -61,7 +61,7 @@ class V8_EXPORT_PRIVATE InvalidatedSlotsCleanup {
   explicit InvalidatedSlotsCleanup(MemoryChunk* chunk,
                                    InvalidatedSlots* invalidated_slots);
 
-  inline void Free(Address free_start, Address free_end);
+  void Free(Address free_start, Address free_end);
 
  private:
   InvalidatedSlots::iterator iterator_;
@@ -72,7 +72,7 @@ class V8_EXPORT_PRIVATE InvalidatedSlotsCleanup {
   Address sentinel_;
   Address invalidated_start_;
 
-  inline void NextInvalidatedObject();
+  void NextInvalidatedObject();
 #ifdef DEBUG
   Address last_free_;
 #endif

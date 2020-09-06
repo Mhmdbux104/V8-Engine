@@ -15,22 +15,19 @@
 #include <sys/types.h>
 #include <sys/ucontext.h>
 #include <sys/user.h>
-
 #include <sys/fcntl.h>  // open
 #include <sys/mman.h>   // mmap & munmap
 #include <sys/stat.h>   // open
 #include <sys/sysctl.h>
 #include <unistd.h>     // getpagesize
+
 // If you don't have execinfo.h then you need devel/libexecinfo from ports.
 #include <errno.h>
 #include <limits.h>
 #include <stdarg.h>
 #include <strings.h>    // index
-
 #include <cmath>
-
 #undef MAP_TYPE
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform-posix-time.h"
 #include "src/base/platform/platform-posix.h"

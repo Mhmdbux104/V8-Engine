@@ -19,7 +19,6 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/source-text-module.h"
 #include "src/utils/detachable-vector.h"
-
 #include "src/objects/templates.h"
 
 namespace v8 {
@@ -47,17 +46,17 @@ class Consts {
 };
 
 template <typename T>
-inline T ToCData(v8::internal::Object obj);
+T ToCData(v8::internal::Object obj);
 
 template <>
-inline v8::internal::Address ToCData(v8::internal::Object obj);
+v8::internal::Address ToCData(v8::internal::Object obj);
 
 template <typename T>
-inline v8::internal::Handle<v8::internal::Object> FromCData(
+v8::internal::Handle<v8::internal::Object> FromCData(
     v8::internal::Isolate* isolate, T obj);
 
 template <>
-inline v8::internal::Handle<v8::internal::Object> FromCData(
+v8::internal::Handle<v8::internal::Object> FromCData(
     v8::internal::Isolate* isolate, v8::internal::Address obj);
 
 class ApiFunction {
@@ -146,107 +145,107 @@ class Utils {
   static void ReportOOMFailure(v8::internal::Isolate* isolate,
                                const char* location, bool is_heap_oom);
 
-  static inline Local<debug::AccessorPair> ToLocal(
+  static Local<debug::AccessorPair> ToLocal(
       v8::internal::Handle<v8::internal::AccessorPair> obj);
-  static inline Local<Context> ToLocal(
+  static Local<Context> ToLocal(
       v8::internal::Handle<v8::internal::Context> obj);
-  static inline Local<Value> ToLocal(
+  static Local<Value> ToLocal(
       v8::internal::Handle<v8::internal::Object> obj);
-  static inline Local<Module> ToLocal(
+  static Local<Module> ToLocal(
       v8::internal::Handle<v8::internal::Module> obj);
-  static inline Local<Name> ToLocal(
+  static Local<Name> ToLocal(
       v8::internal::Handle<v8::internal::Name> obj);
-  static inline Local<String> ToLocal(
+  static Local<String> ToLocal(
       v8::internal::Handle<v8::internal::String> obj);
-  static inline Local<Symbol> ToLocal(
+  static Local<Symbol> ToLocal(
       v8::internal::Handle<v8::internal::Symbol> obj);
-  static inline Local<RegExp> ToLocal(
+  static Local<RegExp> ToLocal(
       v8::internal::Handle<v8::internal::JSRegExp> obj);
-  static inline Local<Object> ToLocal(
+  static Local<Object> ToLocal(
       v8::internal::Handle<v8::internal::JSReceiver> obj);
-  static inline Local<Object> ToLocal(
+  static Local<Object> ToLocal(
       v8::internal::Handle<v8::internal::JSObject> obj);
-  static inline Local<Function> ToLocal(
+  static Local<Function> ToLocal(
       v8::internal::Handle<v8::internal::JSFunction> obj);
-  static inline Local<Array> ToLocal(
+  static Local<Array> ToLocal(
       v8::internal::Handle<v8::internal::JSArray> obj);
-  static inline Local<Map> ToLocal(
+  static Local<Map> ToLocal(
       v8::internal::Handle<v8::internal::JSMap> obj);
-  static inline Local<Set> ToLocal(
+  static Local<Set> ToLocal(
       v8::internal::Handle<v8::internal::JSSet> obj);
-  static inline Local<Proxy> ToLocal(
+  static Local<Proxy> ToLocal(
       v8::internal::Handle<v8::internal::JSProxy> obj);
-  static inline Local<ArrayBuffer> ToLocal(
+  static Local<ArrayBuffer> ToLocal(
       v8::internal::Handle<v8::internal::JSArrayBuffer> obj);
-  static inline Local<ArrayBufferView> ToLocal(
+  static Local<ArrayBufferView> ToLocal(
       v8::internal::Handle<v8::internal::JSArrayBufferView> obj);
-  static inline Local<DataView> ToLocal(
+  static Local<DataView> ToLocal(
       v8::internal::Handle<v8::internal::JSDataView> obj);
-  static inline Local<TypedArray> ToLocal(
+  static Local<TypedArray> ToLocal(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<Uint8Array> ToLocalUint8Array(
+  static Local<Uint8Array> ToLocalUint8Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<Uint8ClampedArray> ToLocalUint8ClampedArray(
+  static Local<Uint8ClampedArray> ToLocalUint8ClampedArray(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<Int8Array> ToLocalInt8Array(
+  static Local<Int8Array> ToLocalInt8Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<Uint16Array> ToLocalUint16Array(
+  static Local<Uint16Array> ToLocalUint16Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<Int16Array> ToLocalInt16Array(
+  static Local<Int16Array> ToLocalInt16Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<Uint32Array> ToLocalUint32Array(
+  static Local<Uint32Array> ToLocalUint32Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<Int32Array> ToLocalInt32Array(
+  static Local<Int32Array> ToLocalInt32Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<Float32Array> ToLocalFloat32Array(
+  static Local<Float32Array> ToLocalFloat32Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<Float64Array> ToLocalFloat64Array(
+  static Local<Float64Array> ToLocalFloat64Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<BigInt64Array> ToLocalBigInt64Array(
+  static Local<BigInt64Array> ToLocalBigInt64Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
-  static inline Local<BigUint64Array> ToLocalBigUint64Array(
+  static Local<BigUint64Array> ToLocalBigUint64Array(
       v8::internal::Handle<v8::internal::JSTypedArray> obj);
 
-  static inline Local<SharedArrayBuffer> ToLocalShared(
+  static Local<SharedArrayBuffer> ToLocalShared(
       v8::internal::Handle<v8::internal::JSArrayBuffer> obj);
 
-  static inline Local<Message> MessageToLocal(
+  static Local<Message> MessageToLocal(
       v8::internal::Handle<v8::internal::Object> obj);
-  static inline Local<Promise> PromiseToLocal(
+  static Local<Promise> PromiseToLocal(
       v8::internal::Handle<v8::internal::JSObject> obj);
-  static inline Local<StackTrace> StackTraceToLocal(
+  static Local<StackTrace> StackTraceToLocal(
       v8::internal::Handle<v8::internal::FixedArray> obj);
-  static inline Local<StackFrame> StackFrameToLocal(
+  static Local<StackFrame> StackFrameToLocal(
       v8::internal::Handle<v8::internal::StackTraceFrame> obj);
-  static inline Local<Number> NumberToLocal(
+  static Local<Number> NumberToLocal(
       v8::internal::Handle<v8::internal::Object> obj);
-  static inline Local<Integer> IntegerToLocal(
+  static Local<Integer> IntegerToLocal(
       v8::internal::Handle<v8::internal::Object> obj);
-  static inline Local<Uint32> Uint32ToLocal(
+  static Local<Uint32> Uint32ToLocal(
       v8::internal::Handle<v8::internal::Object> obj);
-  static inline Local<BigInt> ToLocal(
+  static Local<BigInt> ToLocal(
       v8::internal::Handle<v8::internal::BigInt> obj);
-  static inline Local<FunctionTemplate> ToLocal(
+  static Local<FunctionTemplate> ToLocal(
       v8::internal::Handle<v8::internal::FunctionTemplateInfo> obj);
-  static inline Local<ObjectTemplate> ToLocal(
+  static Local<ObjectTemplate> ToLocal(
       v8::internal::Handle<v8::internal::ObjectTemplateInfo> obj);
-  static inline Local<Signature> SignatureToLocal(
+  static Local<Signature> SignatureToLocal(
       v8::internal::Handle<v8::internal::FunctionTemplateInfo> obj);
-  static inline Local<AccessorSignature> AccessorSignatureToLocal(
+  static Local<AccessorSignature> AccessorSignatureToLocal(
       v8::internal::Handle<v8::internal::FunctionTemplateInfo> obj);
-  static inline Local<External> ExternalToLocal(
+  static Local<External> ExternalToLocal(
       v8::internal::Handle<v8::internal::JSObject> obj);
-  static inline Local<Function> CallableToLocal(
+  static Local<Function> CallableToLocal(
       v8::internal::Handle<v8::internal::JSReceiver> obj);
-  static inline Local<Primitive> ToLocalPrimitive(
+  static Local<Primitive> ToLocalPrimitive(
       v8::internal::Handle<v8::internal::Object> obj);
-  static inline Local<PrimitiveArray> ToLocal(
+  static Local<PrimitiveArray> ToLocal(
       v8::internal::Handle<v8::internal::FixedArray> obj);
-  static inline Local<ScriptOrModule> ScriptOrModuleToLocal(
+  static Local<ScriptOrModule> ScriptOrModuleToLocal(
       v8::internal::Handle<v8::internal::Script> obj);
 
 #define DECLARE_OPEN_HANDLE(From, To)                              \
-  static inline v8::internal::Handle<v8::internal::To> OpenHandle( \
+  static v8::internal::Handle<v8::internal::To> OpenHandle( \
       const From* that, bool allow_empty_handle = false);
 
   OPEN_HANDLE_LIST(DECLARE_OPEN_HANDLE)
@@ -254,7 +253,7 @@ class Utils {
 #undef DECLARE_OPEN_HANDLE
 
   template <class From, class To>
-  static inline Local<To> Convert(v8::internal::Handle<From> obj);
+  static Local<To> Convert(v8::internal::Handle<From> obj);
 
   template <class T, class M>
   static inline v8::internal::Handle<v8::internal::Object> OpenPersistent(
@@ -361,8 +360,8 @@ class HandleScopeImplementer {
 
   // Returns the last entered context or an empty handle if no
   // contexts have been entered.
-  inline Handle<Context> LastEnteredContext();
-  inline Handle<Context> LastEnteredOrMicrotaskContext();
+  Handle<Context> LastEnteredContext();
+  Handle<Context> LastEnteredOrMicrotaskContext();
 
   inline void SaveContext(Context context);
   inline Context RestoreContext();

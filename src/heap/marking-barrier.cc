@@ -4,20 +4,56 @@
 
 #include "src/heap/marking-barrier.h"
 
-#include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
-#include "src/heap/incremental-marking-inl.h"
 #include "src/heap/incremental-marking.h"
+#include "src/heap/large-spaces.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
-#include "src/heap/marking-barrier-inl.h"
+#include "src/heap/marking-barrier.h"
 #include "src/heap/marking-worklist-inl.h"
 #include "src/heap/marking-worklist.h"
+#include "src/heap/new-spaces.h"
+#include "src/heap/page-iterator-inl.h"
+#include "src/heap/paged-spaces.h"
 #include "src/heap/safepoint.h"
+#include "src/objects/descriptor-array.h"
 #include "src/objects/js-array-buffer.h"
+
+#include "src/objects/tagged-field-inl.h"
+
 
 namespace v8 {
 namespace internal {
+
+bool MarkingBarrier::MarkValue(HeapObject host, HeapObject value) {
+  DCHECK(is_activated_);
+  DCHECK(!marking_state_.IsImpossible(value));
+  // Host may have an impossible markbit pattern if manual allocation folding
+  // is performed and host happens to be the last word of an allocated region.
+  // In that case host has only one markbit and the second markbit belongs to
+  // another object. We can detect that case by checking if value is a one word
+  // filler map.
+  DCHECK(!marking_state_.IsImpossible(host) ||
+         value == ReadOnlyRoots(heap_->isolate()).one_pointer_filler_map());
+  if (!V8_CONCURRENT_MARKING_BOOL && marking_state_.IsBlack(host)) {
+    // The value will be marked and the slot will be recorded when the marker
+    // visits the host object.
+    return false;
+  }
+  if (WhiteToGreyAndPush(value) && is_main_thread_barrier_) {
+    incremental_marking_->RestartIfNotMarking();
+  }
+  return true;
+}
+
+bool MarkingBarrier::WhiteToGreyAndPush(HeapObject obj) {
+  if (marking_state_.WhiteToGrey(obj)) {
+    worklist_.Push(obj);
+    return true;
+  }
+  return false;
+}
+
 
 MarkingBarrier::MarkingBarrier(Heap* heap)
     : heap_(heap),
@@ -217,3 +253,4 @@ void MarkingBarrier::Activate(bool is_compacting) {
 
 }  // namespace internal
 }  // namespace v8
+

@@ -82,7 +82,7 @@ class Protectors : public AllStatic {
     typed_array_species_protector)
 
 #define DECLARE_PROTECTOR_ON_ISOLATE(name, unused_root_index, unused_cell) \
-  V8_EXPORT_PRIVATE static inline bool Is##name##Intact(Isolate* isolate); \
+  V8_EXPORT_PRIVATE static bool Is##name##Intact(Isolate* isolate); \
   V8_EXPORT_PRIVATE static void Invalidate##name(Isolate* isolate);
   DECLARED_PROTECTORS_ON_ISOLATE(DECLARE_PROTECTOR_ON_ISOLATE)
 #undef DECLARE_PROTECTOR_ON_ISOLATE

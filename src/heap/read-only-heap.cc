@@ -10,19 +10,43 @@
 #include "src/base/lazy-instance.h"
 #include "src/base/platform/mutex.h"
 #include "src/common/ptr-compr-inl.h"
+#include "src/execution/isolate-utils.h"
+#include "src/execution/isolate.h"
 #include "src/heap/basic-memory-chunk.h"
-#include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-spaces.h"
+#include "src/heap/spaces.h"
 #include "src/heap/third-party/heap-api.h"
-#include "src/objects/heap-object-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
+#include "src/roots/roots.h"
 #include "src/snapshot/read-only-deserializer.h"
 #include "src/utils/allocation.h"
 
+
 namespace v8 {
 namespace internal {
+
+// static
+ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots(HeapObject object) {
+#ifdef V8_COMPRESS_POINTERS
+  const Isolate* isolate = GetIsolateForPtrCompr(object);
+  return ReadOnlyRoots(const_cast<Isolate*>(isolate));
+#else
+#ifdef V8_SHARED_RO_HEAP
+  // This fails if we are creating heap objects and the roots haven't yet been
+  // copied into the read-only heap.
+  auto* shared_ro_heap = SoleReadOnlyHeap::shared_ro_heap_;
+  if (shared_ro_heap != nullptr && shared_ro_heap->init_complete_) {
+    return ReadOnlyRoots(shared_ro_heap->read_only_roots_);
+  }
+#endif  // V8_SHARED_RO_HEAP
+  return ReadOnlyRoots(GetHeapFromWritableObject(object));
+#endif  // V8_COMPRESS_POINTERS
+}
+
 
 namespace {
 // Mutex used to ensure that ReadOnlyArtifacts creation is only done once.
@@ -294,3 +318,4 @@ HeapObject ReadOnlyHeapObjectIterator::Next() {
 
 }  // namespace internal
 }  // namespace v8
+

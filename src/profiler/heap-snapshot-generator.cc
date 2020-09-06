@@ -6,40 +6,108 @@
 
 #include <utility>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/debug/debug.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/combined-heap.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/safepoint.h"
 #include "src/numbers/conversions.h"
-#include "src/objects/allocation-site-inl.h"
+#include "src/objects/allocation-site.h"
 #include "src/objects/api-callbacks.h"
-#include "src/objects/cell-inl.h"
-#include "src/objects/feedback-cell-inl.h"
+#include "src/objects/cell.h"
+#include "src/objects/dictionary-inl.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/feedback-vector.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-collection-inl.h"
-#include "src/objects/js-generator-inl.h"
-#include "src/objects/js-promise-inl.h"
-#include "src/objects/js-regexp-inl.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-collection.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/js-promise.h"
+#include "src/objects/js-regexp.h"
 #include "src/objects/layout-descriptor.h"
-#include "src/objects/literal-objects-inl.h"
+#include "src/objects/literal-objects.h"
 #include "src/objects/objects-body-descriptors.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/property-cell.h"
 #include "src/objects/prototype.h"
-#include "src/objects/slots-inl.h"
-#include "src/objects/struct-inl.h"
-#include "src/objects/transitions-inl.h"
+#include "src/objects/scope-info.h"
+#include "src/objects/slots.h"
+#include "src/objects/struct.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/objects/transitions.h"
 #include "src/objects/visitors.h"
 #include "src/profiler/allocation-tracker.h"
 #include "src/profiler/heap-profiler.h"
-#include "src/profiler/heap-snapshot-generator-inl.h"
+#include "src/profiler/heap-snapshot-generator.h"
+#include "src/strings/string-hasher-inl.h"
+#include "src/utils/memcopy.h"
 #include "src/utils/vector.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
+
 
 namespace v8 {
 namespace internal {
+
+HeapEntry* HeapGraphEdge::from() const {
+  return &snapshot()->entries()[from_index()];
+}
+
+Isolate* HeapGraphEdge::isolate() const { return to_entry_->isolate(); }
+
+HeapSnapshot* HeapGraphEdge::snapshot() const {
+  return to_entry_->snapshot();
+}
+
+int HeapEntry::set_children_index(int index) {
+  // Note: children_count_ and children_end_index_ are parts of a union.
+  int next_index = index + children_count_;
+  children_end_index_ = index;
+  return next_index;
+}
+
+void HeapEntry::add_child(HeapGraphEdge* edge) {
+  snapshot_->children()[children_end_index_++] = edge;
+}
+
+HeapGraphEdge* HeapEntry::child(int i) { return children_begin()[i]; }
+
+std::vector<HeapGraphEdge*>::iterator HeapEntry::children_begin() const {
+  return index_ == 0 ? snapshot_->children().begin()
+                     : snapshot_->entries()[index_ - 1].children_end();
+}
+
+std::vector<HeapGraphEdge*>::iterator HeapEntry::children_end() const {
+  DCHECK_GE(children_end_index_, 0);
+  return snapshot_->children().begin() + children_end_index_;
+}
+
+int HeapEntry::children_count() const {
+  return static_cast<int>(children_end() - children_begin());
+}
+
+Isolate* HeapEntry::isolate() const { return snapshot_->profiler()->isolate(); }
+
+uint32_t HeapSnapshotJSONSerializer::StringHash(const void* string) {
+  const char* s = reinterpret_cast<const char*>(string);
+  int len = static_cast<int>(strlen(s));
+  return StringHasher::HashSequentialString(s, len,
+                                            v8::internal::kZeroHashSeed);
+}
+
+int HeapSnapshotJSONSerializer::to_node_index(const HeapEntry* e) {
+  return to_node_index(e->index());
+}
+
+int HeapSnapshotJSONSerializer::to_node_index(int entry_index) {
+  return entry_index * kNodeFieldsCount;
+}
+
 
 HeapGraphEdge::HeapGraphEdge(Type type, const char* name, HeapEntry* from,
                              HeapEntry* to)
@@ -2717,3 +2785,4 @@ void HeapSnapshotJSONSerializer::SerializeLocations() {
 
 }  // namespace internal
 }  // namespace v8
+

@@ -4,14 +4,20 @@
 
 #include "src/debug/debug-scope-iterator.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
+#include "src/api/convert-inl.h"
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
-#include "src/objects/js-generator-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-debug.h"
-#include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-objects.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 

@@ -17,7 +17,6 @@
 #include "src/objects/name.h"
 #include "src/objects/type-hints.h"
 #include "src/zone/zone-containers.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -158,19 +157,19 @@ class FeedbackMetadata;
 // FeedbackCell of the closure.
 class ClosureFeedbackCellArray : public FixedArray {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
 
-  DECL_CAST(ClosureFeedbackCellArray)
+  DECL_CAST_NONINLINE(ClosureFeedbackCellArray)
 
   V8_EXPORT_PRIVATE static Handle<ClosureFeedbackCellArray> New(
       Isolate* isolate, Handle<SharedFunctionInfo> shared);
-  inline Handle<FeedbackCell> GetFeedbackCell(int index);
+  Handle<FeedbackCell> GetFeedbackCell(int index);
 
   DECL_VERIFIER(ClosureFeedbackCellArray)
   DECL_PRINTER(ClosureFeedbackCellArray)
 
  private:
-  OBJECT_CONSTRUCTORS(ClosureFeedbackCellArray, FixedArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(ClosureFeedbackCellArray, FixedArray);
 };
 
 // A FeedbackVector has a fixed header with:
@@ -182,49 +181,49 @@ class ClosureFeedbackCellArray : public FixedArray {
 // metadata.
 class FeedbackVector : public HeapObject {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
 
-  DECL_CAST(FeedbackVector)
+  DECL_CAST_NONINLINE(FeedbackVector)
 
-  inline bool is_empty() const;
+  bool is_empty() const;
 
-  inline FeedbackMetadata metadata() const;
+  FeedbackMetadata metadata() const;
 
   // [shared_function_info]: The shared function info for the function with this
   // feedback vector.
-  DECL_ACCESSORS(shared_function_info, SharedFunctionInfo)
+  DECL_ACCESSORS_NONINLINE(shared_function_info, SharedFunctionInfo)
 
   // [optimized_code_weak_or_smi]: weak reference to optimized code or a Smi
   // marker defining optimization behaviour.
-  DECL_ACCESSORS(optimized_code_weak_or_smi, MaybeObject)
+  DECL_ACCESSORS_NONINLINE(optimized_code_weak_or_smi, MaybeObject)
 
   // [feedback_cell_array]: The FixedArray to hold the feedback cells for any
   // closures created by this function.
-  DECL_ACCESSORS(closure_feedback_cell_array, ClosureFeedbackCellArray)
+  DECL_ACCESSORS_NONINLINE(closure_feedback_cell_array, ClosureFeedbackCellArray)
 
   // [length]: The length of the feedback vector (not including the header, i.e.
   // the number of feedback slots).
-  DECL_INT32_ACCESSORS(length)
+  DECL_INT32_ACCESSORS_NONINLINE(length)
 
   // [invocation_count]: The number of times this function has been invoked.
-  DECL_INT32_ACCESSORS(invocation_count)
+  DECL_INT32_ACCESSORS_NONINLINE(invocation_count)
 
   // [profiler_ticks]: The number of times this function has been seen by the
   // runtime profiler.
-  DECL_INT32_ACCESSORS(profiler_ticks)
+  DECL_INT32_ACCESSORS_NONINLINE(profiler_ticks)
 
   // Increment profiler ticks, saturating at the maximal value.
   void SaturatingIncrementProfilerTicks();
 
   // Initialize the padding if necessary.
-  inline void clear_padding();
+  void clear_padding();
 
-  inline void clear_invocation_count();
+  void clear_invocation_count();
 
-  inline Code optimized_code() const;
-  inline OptimizationMarker optimization_marker() const;
-  inline bool has_optimized_code() const;
-  inline bool has_optimization_marker() const;
+  Code optimized_code() const;
+  OptimizationMarker optimization_marker() const;
+  bool has_optimized_code() const;
+  bool has_optimization_marker() const;
   void ClearOptimizedCode();
   void EvictOptimizedCodeMarkedForDeoptimization(SharedFunctionInfo shared,
                                                  const char* reason);
@@ -239,26 +238,26 @@ class FeedbackVector : public HeapObject {
   static int GetIndex(FeedbackSlot slot) { return slot.ToInt(); }
 
   // Conversion from an integer index to the underlying array to a slot.
-  static inline FeedbackSlot ToSlot(intptr_t index);
-  inline MaybeObject Get(FeedbackSlot slot) const;
-  inline MaybeObject Get(const Isolate* isolate, FeedbackSlot slot) const;
-  inline MaybeObject get(int index) const;
-  inline MaybeObject get(const Isolate* isolate, int index) const;
-  inline void Set(FeedbackSlot slot, MaybeObject value,
+  static FeedbackSlot ToSlot(intptr_t index);
+  MaybeObject Get(FeedbackSlot slot) const;
+  MaybeObject Get(const Isolate* isolate, FeedbackSlot slot) const;
+  MaybeObject get(int index) const;
+  MaybeObject get(const Isolate* isolate, int index) const;
+  void Set(FeedbackSlot slot, MaybeObject value,
                   WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void set(int index, MaybeObject value,
+  void set(int index, MaybeObject value,
                   WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void Set(FeedbackSlot slot, Object value,
+  void Set(FeedbackSlot slot, Object value,
                   WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void set(int index, Object value,
+  void set(int index, Object value,
                   WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   // Returns the feedback cell at |index| that is used to create the
   // closure.
-  inline Handle<FeedbackCell> GetClosureFeedbackCell(int index) const;
+  Handle<FeedbackCell> GetClosureFeedbackCell(int index) const;
 
   // Gives access to raw memory which stores the array's data.
-  inline MaybeObjectSlot slots_start();
+  MaybeObjectSlot slots_start();
 
   // Returns slot kind for given slot.
   V8_EXPORT_PRIVATE FeedbackSlotKind GetKind(FeedbackSlot slot) const;
@@ -311,17 +310,17 @@ class FeedbackVector : public HeapObject {
   bool ClearSlots(Isolate* isolate);
 
   // The object that indicates an uninitialized cache.
-  static inline Handle<Symbol> UninitializedSentinel(Isolate* isolate);
+  static Handle<Symbol> UninitializedSentinel(Isolate* isolate);
 
   // The object that indicates a generic state.
-  static inline Handle<Symbol> GenericSentinel(Isolate* isolate);
+  static Handle<Symbol> GenericSentinel(Isolate* isolate);
 
   // The object that indicates a megamorphic state.
-  static inline Handle<Symbol> MegamorphicSentinel(Isolate* isolate);
+  static Handle<Symbol> MegamorphicSentinel(Isolate* isolate);
 
   // A raw version of the uninitialized sentinel that's safe to read during
   // garbage collection (e.g., for patching the cache).
-  static inline Symbol RawUninitializedSentinel(Isolate* isolate);
+  static Symbol RawUninitializedSentinel(Isolate* isolate);
 
   // Layout description.
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
@@ -344,7 +343,7 @@ class FeedbackVector : public HeapObject {
   static void AddToVectorsForProfilingTools(Isolate* isolate,
                                             Handle<FeedbackVector> vector);
 
-  OBJECT_CONSTRUCTORS(FeedbackVector, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(FeedbackVector, HeapObject);
 };
 
 class V8_EXPORT_PRIVATE FeedbackVectorSpec {
@@ -498,26 +497,26 @@ class SharedFeedbackSlot {
 // the number of slots is static once an instance is created.
 class FeedbackMetadata : public HeapObject {
  public:
-  DECL_CAST(FeedbackMetadata)
+  DECL_CAST_NONINLINE(FeedbackMetadata)
 
   // The number of slots that this metadata contains. Stored as an int32.
-  DECL_INT32_ACCESSORS(slot_count)
+  DECL_INT32_ACCESSORS_NONINLINE(slot_count)
 
   // The number of feedback cells required for create closures. Stored as an
   // int32.
   // TODO(mythria): Consider using 16 bits for this and slot_count so that we
   // can save 4 bytes.
-  DECL_INT32_ACCESSORS(closure_feedback_cell_count)
+  DECL_INT32_ACCESSORS_NONINLINE(closure_feedback_cell_count)
 
   // Get slot_count using an acquire load.
-  inline int32_t synchronized_slot_count() const;
+  int32_t synchronized_slot_count() const;
 
   // Returns number of feedback vector elements used by given slot kind.
-  static inline int GetSlotSize(FeedbackSlotKind kind);
+  static int GetSlotSize(FeedbackSlotKind kind);
 
   bool SpecDiffersFrom(const FeedbackVectorSpec* other_spec) const;
 
-  inline bool is_empty() const;
+  bool is_empty() const;
 
   // Returns slot kind for given slot.
   V8_EXPORT_PRIVATE FeedbackSlotKind GetKind(FeedbackSlot slot) const;
@@ -550,15 +549,15 @@ class FeedbackMetadata : public HeapObject {
   friend class AccessorAssembler;
 
   // Raw accessors to the encoded slot data.
-  inline int32_t get(int index) const;
-  inline void set(int index, int32_t value);
+  int32_t get(int index) const;
+  void set(int index, int32_t value);
 
   // The number of int32 data fields needed to store {slot_count} slots.
   // Does not include any extra padding for pointer size alignment.
   static int length(int slot_count) {
     return VectorICComputer::word_count(slot_count);
   }
-  inline int length() const;
+  int length() const;
 
   static const int kFeedbackSlotKindBits = 5;
   STATIC_ASSERT(static_cast<int>(FeedbackSlotKind::kKindsNumber) <
@@ -570,7 +569,7 @@ class FeedbackMetadata : public HeapObject {
       base::BitSetComputer<FeedbackSlotKind, kFeedbackSlotKindBits,
                            kInt32Size * kBitsPerByte, uint32_t>;
 
-  OBJECT_CONSTRUCTORS(FeedbackMetadata, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(FeedbackMetadata, HeapObject);
 };
 
 // Verify that an empty hash field looks like a tagged object, but can't
@@ -593,9 +592,9 @@ class FeedbackMetadataIterator {
         next_slot_(FeedbackSlot(0)),
         slot_kind_(FeedbackSlotKind::kInvalid) {}
 
-  inline bool HasNext() const;
+  bool HasNext() const;
 
-  inline FeedbackSlot Next();
+  FeedbackSlot Next();
 
   // Returns slot kind of the last slot returned by Next().
   FeedbackSlotKind kind() const {
@@ -605,7 +604,7 @@ class FeedbackMetadataIterator {
   }
 
   // Returns entry size of the last slot returned by Next().
-  inline int entry_size() const;
+  int entry_size() const;
 
  private:
   FeedbackMetadata metadata() const {
@@ -687,10 +686,10 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   bool ConfigureMegamorphic();
   bool ConfigureMegamorphic(IcCheckType property_type);
 
-  inline MaybeObject GetFeedback() const;
-  inline MaybeObject GetFeedbackExtra() const;
+  MaybeObject GetFeedback() const;
+  MaybeObject GetFeedbackExtra() const;
 
-  inline Isolate* GetIsolate() const;
+  Isolate* GetIsolate() const;
 
   void ConfigureMonomorphic(Handle<Name> name, Handle<Map> receiver_map,
                             const MaybeObjectHandle& handler);
@@ -761,13 +760,13 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   std::vector<int> GetSourcePositions() const;
   std::vector<Handle<String>> GetTypesForSourcePositions(uint32_t pos) const;
 
-  inline void SetFeedback(Object feedback,
+  void SetFeedback(Object feedback,
                           WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void SetFeedback(MaybeObject feedback,
+  void SetFeedback(MaybeObject feedback,
                           WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void SetFeedbackExtra(Object feedback_extra,
+  void SetFeedbackExtra(Object feedback_extra,
                                WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void SetFeedbackExtra(MaybeObject feedback_extra,
+  void SetFeedbackExtra(MaybeObject feedback_extra,
                                WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   // Create an array. The caller must install it in a feedback vector slot.
@@ -806,9 +805,9 @@ class V8_EXPORT_PRIVATE FeedbackIterator final {
   State state_;
 };
 
-inline BinaryOperationHint BinaryOperationHintFromFeedback(int type_feedback);
-inline CompareOperationHint CompareOperationHintFromFeedback(int type_feedback);
-inline ForInHint ForInHintFromFeedback(int type_feedback);
+BinaryOperationHint BinaryOperationHintFromFeedback(int type_feedback);
+CompareOperationHint CompareOperationHintFromFeedback(int type_feedback);
+ForInHint ForInHintFromFeedback(int type_feedback);
 
 }  // namespace internal
 }  // namespace v8

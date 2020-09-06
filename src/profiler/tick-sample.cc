@@ -8,16 +8,47 @@
 
 #include "include/v8-profiler.h"
 #include "src/execution/frames-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/simulator.h"
-#include "src/execution/vm-state-inl.h"
-#include "src/heap/heap-inl.h"  // For Heap::code_range.
+#include "src/execution/vm-state.h"
+#include "src/heap/heap.h"
+#include "src/heap/memory-allocator.h"
 #include "src/logging/counters.h"
+#include "src/logging/log.h"
+#include "src/objects/map.h"
 #include "src/profiler/profiler-stats.h"
 #include "src/sanitizer/asan.h"
 #include "src/sanitizer/msan.h"
 
+#include "src/tracing/trace-event.h"
+
 namespace v8 {
 namespace internal {
+// VMState class implementation. A simple stack of VM states held by the logger
+// and partially threaded through the call stack. States are pushed by VMState
+// construction and popped by destruction.
+inline const char* StateToString(StateTag state) {
+  switch (state) {
+    case JS:
+      return "JS";
+    case GC:
+      return "GC";
+    case PARSER:
+      return "PARSER";
+    case BYTECODE_COMPILER:
+      return "BYTECODE_COMPILER";
+    case COMPILER:
+      return "COMPILER";
+    case OTHER:
+      return "OTHER";
+    case EXTERNAL:
+      return "EXTERNAL";
+    case ATOMICS_WAIT:
+      return "ATOMICS_WAIT";
+    case IDLE:
+      return "IDLE";
+  }
+}
 namespace {
 
 bool IsSamePage(i::Address ptr1, i::Address ptr2) {

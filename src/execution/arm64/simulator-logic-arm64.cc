@@ -3,9 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/execution/arm64/simulator-arm64.h"
-
 #if defined(USE_SIMULATOR)
-
 #include <cmath>
 
 namespace v8 {

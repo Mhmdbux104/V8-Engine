@@ -272,8 +272,8 @@ class PropertyDetails {
   }
 
   // Conversion for storing details as Object.
-  explicit inline PropertyDetails(Smi smi);
-  inline Smi AsSmi() const;
+  explicit PropertyDetails(Smi smi);
+  Smi AsSmi() const;
 
   static uint8_t EncodeRepresentation(Representation representation) {
     return representation.kind();
@@ -306,7 +306,7 @@ class PropertyDetails {
 
   int field_index() const { return FieldIndexField::decode(value_); }
 
-  inline int field_width_in_words() const;
+  int field_width_in_words() const;
 
   static bool IsValidIndex(int index) {
     return DictionaryStorageField::is_valid(index);

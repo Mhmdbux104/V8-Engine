@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+
+#include 'src/objects/prototype-info.h'
 namespace runtime {
 extern transitioning runtime
 ObjectIsExtensible(implicit context: Context)(JSAny): JSAny;

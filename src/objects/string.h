@@ -13,7 +13,6 @@
 #include "src/objects/name.h"
 #include "src/objects/smi.h"
 #include "src/strings/unicode-decoder.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -38,23 +37,23 @@ enum RobustnessFlag { ROBUST_STRING_TRAVERSAL, FAST_STRING_TRAVERSAL };
 // concrete performance benefit at that particular point in the code.
 class StringShape {
  public:
-  inline explicit StringShape(const String s);
-  inline explicit StringShape(Map s);
-  inline explicit StringShape(InstanceType t);
-  inline bool IsSequential();
-  inline bool IsExternal();
-  inline bool IsCons();
-  inline bool IsSliced();
-  inline bool IsThin();
-  inline bool IsIndirect();
-  inline bool IsExternalOneByte();
-  inline bool IsExternalTwoByte();
-  inline bool IsSequentialOneByte();
-  inline bool IsSequentialTwoByte();
-  inline bool IsInternalized();
-  inline StringRepresentationTag representation_tag();
-  inline uint32_t encoding_tag();
-  inline uint32_t full_representation_tag();
+  explicit StringShape(const String s);
+  explicit StringShape(Map s);
+  explicit StringShape(InstanceType t);
+  bool IsSequential();
+  bool IsExternal();
+  bool IsCons();
+  bool IsSliced();
+  bool IsThin();
+  bool IsIndirect();
+  bool IsExternalOneByte();
+  bool IsExternalTwoByte();
+  bool IsSequentialOneByte();
+  bool IsSequentialTwoByte();
+  bool IsInternalized();
+  StringRepresentationTag representation_tag();
+  uint32_t encoding_tag();
+  uint32_t full_representation_tag();
 #ifdef DEBUG
   inline uint32_t type() { return type_; }
   inline void invalidate() { valid_ = false; }
@@ -66,9 +65,9 @@ class StringShape {
   // Run different behavior for each concrete string class type, as defined by
   // the dispatcher.
   template <typename TDispatcher, typename TResult, typename... TArgs>
-  inline TResult DispatchToSpecificTypeWithoutCast(TArgs&&... args);
+  TResult DispatchToSpecificTypeWithoutCast(TArgs&&... args);
   template <typename TDispatcher, typename TResult, typename... TArgs>
-  inline TResult DispatchToSpecificType(String str, TArgs&&... args);
+  TResult DispatchToSpecificType(String str, TArgs&&... args);
 
  private:
   uint32_t type_;
@@ -154,12 +153,12 @@ class String : public TorqueGeneratedString<String, Name> {
   void MakeThin(Isolate* isolate, String canonical);
 
   template <typename Char>
-  V8_INLINE Vector<const Char> GetCharVector(
+   Vector<const Char> GetCharVector(
       const DisallowHeapAllocation& no_gc);
 
   // Get chars from sequential or external strings.
   template <typename Char>
-  inline const Char* GetChars(const DisallowHeapAllocation& no_gc);
+  const Char* GetChars(const DisallowHeapAllocation& no_gc);
 
   // Returns the address of the character at an offset into this string.
   // Requires: this->IsFlat()
@@ -168,26 +167,26 @@ class String : public TorqueGeneratedString<String, Name> {
 
   // Get and set the length of the string using acquire loads and release
   // stores.
-  DECL_SYNCHRONIZED_INT_ACCESSORS(length)
+  DECL_SYNCHRONIZED_INT_ACCESSORS_NONINLINE(length)
 
   // Returns whether this string has only one-byte chars, i.e. all of them can
   // be one-byte encoded.  This might be the case even if the string is
   // two-byte.  Such strings may appear when the embedder prefers
   // two-byte external representations even for one-byte data.
-  DECL_GETTER(IsOneByteRepresentation, bool)
-  DECL_GETTER(IsTwoByteRepresentation, bool)
+  DECL_GETTER_NONINLINE(IsOneByteRepresentation, bool)
+  DECL_GETTER_NONINLINE(IsTwoByteRepresentation, bool)
 
   // Cons and slices have an encoding flag that may not represent the actual
   // encoding of the underlying string.  This is taken into account here.
   // This function is static because that helps it get inlined.
   // Requires: string.IsFlat()
-  static inline bool IsOneByteRepresentationUnderneath(String string);
+  static bool IsOneByteRepresentationUnderneath(String string);
 
   // Get and set individual two byte chars in the string.
-  inline void Set(int index, uint16_t value);
+  void Set(int index, uint16_t value);
   // Get individual two byte char in the string.  Repeated calls
   // to this method are not efficient unless the string is flat.
-  V8_INLINE uint16_t Get(int index);
+   uint16_t Get(int index);
 
   // ES6 section 7.1.3.1 ToNumber Applied to the String Type
   static Handle<Object> ToNumber(Isolate* isolate, Handle<String> subject);
@@ -205,10 +204,10 @@ class String : public TorqueGeneratedString<String, Name> {
   // Degenerate cons strings are handled specially by the garbage
   // collector (see IsShortcutCandidate).
 
-  static inline Handle<String> Flatten(
+  static Handle<String> Flatten(
       Isolate* isolate, Handle<String> string,
       AllocationType allocation = AllocationType::kYoung);
-  static inline Handle<String> Flatten(
+  static Handle<String> Flatten(
       LocalIsolate* isolate, Handle<String> string,
       AllocationType allocation = AllocationType::kYoung);
 
@@ -222,7 +221,7 @@ class String : public TorqueGeneratedString<String, Name> {
 
   // Returns the parent of a sliced string or first part of a flat cons string.
   // Requires: StringShape(this).IsIndirect() && this->IsFlat()
-  inline String GetUnderlying();
+  String GetUnderlying();
 
   // String relational comparison, implemented according to ES6 section 7.2.11
   // Abstract Relational Comparison (step 5): The comparison of Strings uses a
@@ -283,8 +282,8 @@ class String : public TorqueGeneratedString<String, Name> {
       int start_index = 0);
 
   // String equality operations.
-  inline bool Equals(String other);
-  inline static bool Equals(Isolate* isolate, Handle<String> one,
+  bool Equals(String other);
+  static bool Equals(Isolate* isolate, Handle<String> one,
                             Handle<String> two);
 
   // Dispatches to Is{One,Two}ByteEqualTo.
@@ -323,7 +322,7 @@ class String : public TorqueGeneratedString<String, Name> {
 
   // Conversion.
   // "array index": an index allowed by the ES spec for JSArrays.
-  inline bool AsArrayIndex(uint32_t* index);
+  bool AsArrayIndex(uint32_t* index);
 
   // This is used for calculating array indices but differs from an
   // Array Index in the regard that this does not support the full
@@ -337,10 +336,10 @@ class String : public TorqueGeneratedString<String, Name> {
   // if 0 <= val <= INT_MAX, returns val
   static int32_t ToArrayIndex(Address addr);
 
-  uint32_t inline ToValidIndex(Object number);
+  uint32_t ToValidIndex(Object number);
   // "integer index": the string is the decimal representation of an
   // integer in the range of a size_t. Useful for TypedArray accesses.
-  inline bool AsIntegerIndex(size_t* index);
+  bool AsIntegerIndex(size_t* index);
 
   // Trimming.
   enum TrimMode { kTrim, kTrimStart, kTrimEnd };
@@ -372,7 +371,7 @@ class String : public TorqueGeneratedString<String, Name> {
   DECL_PRINTER(String)
   DECL_VERIFIER(String)
 
-  inline bool IsFlat();
+  bool IsFlat();
 
   // Max char codes.
   static const int32_t kMaxOneByteCharCode = unibrow::Latin1::kMaxChar;
@@ -470,7 +469,7 @@ class String : public TorqueGeneratedString<String, Name> {
   }
 
   template <class Visitor>
-  static inline ConsString VisitFlat(Visitor* visitor, String string,
+  static ConsString VisitFlat(Visitor* visitor, String string,
                                      int offset = 0);
 
   template <typename LocalIsolate>
@@ -500,7 +499,7 @@ class String : public TorqueGeneratedString<String, Name> {
   // Compute and set the hash code.
   V8_EXPORT_PRIVATE uint32_t ComputeAndSetHash();
 
-  TQ_OBJECT_CONSTRUCTORS(String)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(String)
 };
 
 // clang-format off
@@ -510,11 +509,43 @@ void String::WriteToFlat(String source, uint16_t* sink, int from, int to);
 
 class SubStringRange {
  public:
-  inline SubStringRange(String string, const DisallowHeapAllocation& no_gc,
+  SubStringRange(String string, const DisallowHeapAllocation& no_gc,
                         int first = 0, int length = -1);
-  class iterator;
-  inline iterator begin();
-  inline iterator end();
+  class iterator final {
+   public:
+    using iterator_category = std::forward_iterator_tag;
+    using difference_type = int;
+    using value_type = uc16;
+    using pointer = uc16*;
+    using reference = uc16&;
+
+    iterator(const iterator& other) = default;
+
+    uc16 operator*() { return content_.Get(offset_); }
+    bool operator==(const iterator& other) const {
+      return content_.UsesSameString(other.content_) &&
+             offset_ == other.offset_;
+    }
+    bool operator!=(const iterator& other) const {
+      return !content_.UsesSameString(other.content_) ||
+             offset_ != other.offset_;
+    }
+    iterator& operator++() {
+      ++offset_;
+      return *this;
+    }
+    iterator operator++(int);
+
+   private:
+    friend class String;
+    friend class SubStringRange;
+    iterator(String from, int offset, const DisallowHeapAllocation& no_gc)
+        : content_(from.GetFlatContent(no_gc)), offset_(offset) {}
+    String::FlatContent content_;
+    int offset_;
+  };
+  iterator begin();
+  iterator end();
 
  private:
   String string_;
@@ -532,7 +563,7 @@ class SeqString : public TorqueGeneratedSeqString<SeqString, String> {
   V8_WARN_UNUSED_RESULT static Handle<String> Truncate(Handle<SeqString> string,
                                                        int new_length);
 
-  TQ_OBJECT_CONSTRUCTORS(SeqString)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(SeqString)
 };
 
 class InternalizedString
@@ -540,7 +571,7 @@ class InternalizedString
  public:
   // TODO(neis): Possibly move some stuff from String here.
 
-  TQ_OBJECT_CONSTRUCTORS(InternalizedString)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(InternalizedString)
 };
 
 // The OneByteString class captures sequential one-byte string objects.
@@ -552,13 +583,13 @@ class SeqOneByteString
   using Char = uint8_t;
 
   // Dispatched behavior.
-  inline uint8_t Get(int index);
-  inline void SeqOneByteStringSet(int index, uint16_t value);
+  uint8_t Get(int index);
+  void SeqOneByteStringSet(int index, uint16_t value);
 
   // Get the address of the characters in this string.
-  inline Address GetCharsAddress();
+  Address GetCharsAddress();
 
-  inline uint8_t* GetChars(const DisallowHeapAllocation& no_gc);
+  uint8_t* GetChars(const DisallowHeapAllocation& no_gc);
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -567,7 +598,7 @@ class SeqOneByteString
   // Garbage collection support.  This method is called by the
   // garbage collector to compute the actual size of an OneByteString
   // instance.
-  inline int SeqOneByteStringSize(InstanceType instance_type);
+  int SeqOneByteStringSize(InstanceType instance_type);
 
   // Maximal memory usage for a single sequential one-byte string.
   static const int kMaxCharsSize = kMaxLength;
@@ -578,7 +609,7 @@ class SeqOneByteString
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(SeqOneByteString)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(SeqOneByteString)
 };
 
 // The TwoByteString class captures sequential unicode string objects.
@@ -590,13 +621,13 @@ class SeqTwoByteString
   using Char = uint16_t;
 
   // Dispatched behavior.
-  inline uint16_t Get(int index);
-  inline void SeqTwoByteStringSet(int index, uint16_t value);
+  uint16_t Get(int index);
+  void SeqTwoByteStringSet(int index, uint16_t value);
 
   // Get the address of the characters in this string.
-  inline Address GetCharsAddress();
+  Address GetCharsAddress();
 
-  inline uc16* GetChars(const DisallowHeapAllocation& no_gc);
+  uc16* GetChars(const DisallowHeapAllocation& no_gc);
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -605,7 +636,7 @@ class SeqTwoByteString
   // Garbage collection support.  This method is called by the
   // garbage collector to compute the actual size of a TwoByteString
   // instance.
-  inline int SeqTwoByteStringSize(InstanceType instance_type);
+  int SeqTwoByteStringSize(InstanceType instance_type);
 
   // Maximal memory usage for a single sequential two-byte string.
   static const int kMaxCharsSize = kMaxLength * 2;
@@ -617,7 +648,7 @@ class SeqTwoByteString
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(SeqTwoByteString)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(SeqTwoByteString)
 };
 
 // The ConsString class describes string values built by using the
@@ -632,11 +663,11 @@ class ConsString : public TorqueGeneratedConsString<ConsString, String> {
  public:
   // Doesn't check that the result is a string, even in debug mode.  This is
   // useful during GC where the mark bits confuse the checks.
-  inline Object unchecked_first();
+  Object unchecked_first();
 
   // Doesn't check that the result is a string, even in debug mode.  This is
   // useful during GC where the mark bits confuse the checks.
-  inline Object unchecked_second();
+  Object unchecked_second();
 
   // Dispatched behavior.
   V8_EXPORT_PRIVATE uint16_t Get(int index);
@@ -648,7 +679,7 @@ class ConsString : public TorqueGeneratedConsString<ConsString, String> {
 
   DECL_VERIFIER(ConsString)
 
-  TQ_OBJECT_CONSTRUCTORS(ConsString)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(ConsString)
 };
 
 // The ThinString class describes string objects that are just references
@@ -660,7 +691,7 @@ class ConsString : public TorqueGeneratedConsString<ConsString, String> {
 // ThinStrings can be thought of as "one-part cons strings".
 class ThinString : public TorqueGeneratedThinString<ThinString, String> {
  public:
-  DECL_GETTER(unchecked_actual, HeapObject)
+  DECL_GETTER_NONINLINE(unchecked_actual, HeapObject)
 
   V8_EXPORT_PRIVATE uint16_t Get(int index);
 
@@ -668,7 +699,7 @@ class ThinString : public TorqueGeneratedThinString<ThinString, String> {
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(ThinString)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(ThinString)
 };
 
 // The Sliced String class describes strings that are substrings of another
@@ -685,7 +716,7 @@ class ThinString : public TorqueGeneratedThinString<ThinString, String> {
 //  - truncating sliced string to enable otherwise unneeded parent to be GC'ed.
 class SlicedString : public TorqueGeneratedSlicedString<SlicedString, String> {
  public:
-  inline void set_parent(String parent,
+  void set_parent(String parent,
                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   // Dispatched behavior.
   V8_EXPORT_PRIVATE uint16_t Get(int index);
@@ -697,7 +728,7 @@ class SlicedString : public TorqueGeneratedSlicedString<SlicedString, String> {
 
   DECL_VERIFIER(SlicedString)
 
-  TQ_OBJECT_CONSTRUCTORS(SlicedString)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(SlicedString)
 };
 
 // The ExternalString class describes string values that are backed by
@@ -711,7 +742,7 @@ class SlicedString : public TorqueGeneratedSlicedString<SlicedString, String> {
 // API.  Therefore, ExternalStrings should not be used internally.
 class ExternalString : public String {
  public:
-  DECL_CAST(ExternalString)
+  DECL_CAST_NONINLINE(ExternalString)
   DECL_VERIFIER(ExternalString)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(String::kHeaderSize,
@@ -722,23 +753,23 @@ class ExternalString : public String {
       kResourceOffset + FIELD_SIZE(kResourceOffset);
 
   // Return whether the external string data pointer is not cached.
-  inline bool is_uncached() const;
+  bool is_uncached() const;
   // Size in bytes of the external payload.
   int ExternalPayloadSize() const;
 
   // Used in the serializer/deserializer.
-  DECL_GETTER(resource_as_address, Address)
-  inline void set_address_as_resource(Isolate* isolate, Address address);
-  inline uint32_t resource_as_uint32();
-  inline void set_uint32_as_resource(Isolate* isolate, uint32_t value);
+  DECL_GETTER_NONINLINE(resource_as_address, Address)
+  void set_address_as_resource(Isolate* isolate, Address address);
+  uint32_t resource_as_uint32();
+  void set_uint32_as_resource(Isolate* isolate, uint32_t value);
 
   // Disposes string's resource object if it has not already been disposed.
-  inline void DisposeResource(Isolate* isolate);
+  void DisposeResource(Isolate* isolate);
 
   STATIC_ASSERT(kResourceOffset == Internals::kStringResourceOffset);
   static const int kSizeOfAllExternalStrings = kHeaderSize;
 
-  OBJECT_CONSTRUCTORS(ExternalString, String);
+  OBJECT_CONSTRUCTORS_NONINLINE(ExternalString, String);
 };
 
 // The ExternalOneByteString class is an external string backed by an
@@ -750,26 +781,26 @@ class ExternalOneByteString : public ExternalString {
   using Resource = v8::String::ExternalOneByteStringResource;
 
   // The underlying resource.
-  DECL_GETTER(resource, const Resource*)
+  DECL_GETTER_NONINLINE(resource, const Resource*)
 
   // It is assumed that the previous resource is null. If it is not null, then
   // it is the responsability of the caller the handle the previous resource.
-  inline void SetResource(Isolate* isolate, const Resource* buffer);
+  void SetResource(Isolate* isolate, const Resource* buffer);
   // Used only during serialization.
-  inline void set_resource(Isolate* isolate, const Resource* buffer);
+  void set_resource(Isolate* isolate, const Resource* buffer);
 
   // Update the pointer cache to the external character array.
   // The cached pointer is always valid, as the external character array does =
   // not move during lifetime.  Deserialization is the only exception, after
   // which the pointer cache has to be refreshed.
-  inline void update_data_cache(Isolate* isolate);
+  void update_data_cache(Isolate* isolate);
 
-  inline const uint8_t* GetChars();
+  const uint8_t* GetChars();
 
   // Dispatched behavior.
-  inline uint8_t Get(int index);
+  uint8_t Get(int index);
 
-  DECL_CAST(ExternalOneByteString)
+  DECL_CAST_NONINLINE(ExternalOneByteString)
 
   class BodyDescriptor;
 
@@ -779,7 +810,7 @@ class ExternalOneByteString : public ExternalString {
 
   STATIC_ASSERT(kSize == kSizeOfAllExternalStrings);
 
-  OBJECT_CONSTRUCTORS(ExternalOneByteString, ExternalString);
+  OBJECT_CONSTRUCTORS_NONINLINE(ExternalOneByteString, ExternalString);
 };
 
 // The ExternalTwoByteString class is an external string backed by a UTF-16
@@ -791,29 +822,29 @@ class ExternalTwoByteString : public ExternalString {
   using Resource = v8::String::ExternalStringResource;
 
   // The underlying string resource.
-  DECL_GETTER(resource, const Resource*)
+  DECL_GETTER_NONINLINE(resource, const Resource*)
 
   // It is assumed that the previous resource is null. If it is not null, then
   // it is the responsability of the caller the handle the previous resource.
-  inline void SetResource(Isolate* isolate, const Resource* buffer);
+  void SetResource(Isolate* isolate, const Resource* buffer);
   // Used only during serialization.
-  inline void set_resource(Isolate* isolate, const Resource* buffer);
+  void set_resource(Isolate* isolate, const Resource* buffer);
 
   // Update the pointer cache to the external character array.
   // The cached pointer is always valid, as the external character array does =
   // not move during lifetime.  Deserialization is the only exception, after
   // which the pointer cache has to be refreshed.
-  inline void update_data_cache(Isolate* isolate);
+  void update_data_cache(Isolate* isolate);
 
-  inline const uint16_t* GetChars();
+  const uint16_t* GetChars();
 
   // Dispatched behavior.
-  inline uint16_t Get(int index);
+  uint16_t Get(int index);
 
   // For regexp code.
-  inline const uint16_t* ExternalTwoByteStringGetData(unsigned start);
+  const uint16_t* ExternalTwoByteStringGetData(unsigned start);
 
-  DECL_CAST(ExternalTwoByteString)
+  DECL_CAST_NONINLINE(ExternalTwoByteString)
 
   class BodyDescriptor;
 
@@ -823,7 +854,7 @@ class ExternalTwoByteString : public ExternalString {
 
   STATIC_ASSERT(kSize == kSizeOfAllExternalStrings);
 
-  OBJECT_CONSTRUCTORS(ExternalTwoByteString, ExternalString);
+  OBJECT_CONSTRUCTORS_NONINLINE(ExternalTwoByteString, ExternalString);
 };
 
 // A flat string reader provides random access to the contents of a
@@ -834,9 +865,9 @@ class V8_EXPORT_PRIVATE FlatStringReader : public Relocatable {
   FlatStringReader(Isolate* isolate, Handle<String> str);
   FlatStringReader(Isolate* isolate, Vector<const char> input);
   void PostGarbageCollection() override;
-  inline uc32 Get(int index);
+  uc32 Get(int index);
   template <typename Char>
-  inline Char Get(int index);
+  Char Get(int index);
   int length() { return length_; }
 
  private:
@@ -851,7 +882,7 @@ class V8_EXPORT_PRIVATE FlatStringReader : public Relocatable {
 // traversal of the entire string
 class ConsStringIterator {
  public:
-  inline ConsStringIterator() = default;
+  ConsStringIterator() = default;
   inline explicit ConsStringIterator(ConsString cons_string, int offset = 0) {
     Reset(cons_string, offset);
   }
@@ -874,12 +905,12 @@ class ConsStringIterator {
   static const int kDepthMask = kStackSize - 1;
   static_assert(base::bits::IsPowerOfTwo(kStackSize),
                 "kStackSize must be power of two");
-  static inline int OffsetForDepth(int depth);
+  static int OffsetForDepth(int depth);
 
-  inline void PushLeft(ConsString string);
-  inline void PushRight(ConsString string);
-  inline void AdjustMaximumDepth();
-  inline void Pop();
+  void PushLeft(ConsString string);
+  void PushRight(ConsString string);
+  void AdjustMaximumDepth();
+  void Pop();
   inline bool StackBlown() { return maximum_depth_ - depth_ == kStackSize; }
   V8_EXPORT_PRIVATE void Initialize(ConsString cons_string, int offset);
   V8_EXPORT_PRIVATE String Continue(int* offset_out);
@@ -898,12 +929,12 @@ class ConsStringIterator {
 
 class StringCharacterStream {
  public:
-  inline explicit StringCharacterStream(String string, int offset = 0);
-  inline uint16_t GetNext();
-  inline bool HasMore();
-  inline void Reset(String string, int offset = 0);
-  inline void VisitOneByteString(const uint8_t* chars, int length);
-  inline void VisitTwoByteString(const uint16_t* chars, int length);
+  explicit StringCharacterStream(String string, int offset = 0);
+  uint16_t GetNext();
+  bool HasMore();
+  void Reset(String string, int offset = 0);
+  void VisitOneByteString(const uint8_t* chars, int length);
+  void VisitTwoByteString(const uint16_t* chars, int length);
 
  private:
   ConsStringIterator iter_;

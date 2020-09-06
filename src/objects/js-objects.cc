@@ -4,32 +4,66 @@
 
 #include "src/objects/js-objects.h"
 
-#include "src/api/api-arguments-inl.h"
+#include <cmath>
+
+#include "src/api/api-arguments.h"
+#include "src/base/atomic-utils.h"
+#include "src/base/atomicops.h"
+#include "src/base/platform/platform.h"
 #include "src/date/date.h"
 #include "src/execution/arguments.h"
 #include "src/execution/frames.h"
+#include "src/execution/isolate-data.h"
+#include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
+#include "src/handles/maybe-handles-inl.h"
 #include "src/handles/maybe-handles.h"
-#include "src/heap/factory-inl.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/code-object-registry.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/factory.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/heap/heap.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/heap/heap.h"
+#include "src/heap/large-spaces.h"
+#include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/new-spaces.h"
+#include "src/heap/paged-spaces.h"
+#include "src/heap/read-only-spaces.h"
+#include "src/heap/spaces.h"
+#include "src/heap/third-party/heap-api.h"
 #include "src/init/bootstrapper.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
-#include "src/objects/allocation-site-inl.h"
+#include "src/numbers/conversions.h"
+#include "src/objects/allocation-site.h"
 #include "src/objects/api-callbacks.h"
-#include "src/objects/arguments-inl.h"
+#include "src/objects/arguments.h"
+#include "src/objects/cell.h"
+#include "src/objects/code.h"
+#include "src/objects/compressed-slots.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/dictionary-inl.h"
 #include "src/objects/dictionary.h"
 #include "src/objects/elements.h"
+#include "src/objects/embedder-data-slot.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/feedback-vector.h"
+#include "src/objects/field-index.h"
 #include "src/objects/field-type.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/hash-table-inl.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/js-array-buffer.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/js-array.h"
+#include "src/objects/keys.h"
 #include "src/objects/layout-descriptor.h"
+#include "src/objects/literal-objects.h"
 #include "src/objects/lookup.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/map.h"
+#include "src/objects/objects.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-break-iterator.h"
 #include "src/objects/js-collator.h"
@@ -39,7 +73,7 @@
 #include "src/objects/js-date-time-format.h"
 #include "src/objects/js-display-names.h"
 #endif  // V8_INTL_SUPPORT
-#include "src/objects/js-generator-inl.h"
+#include "src/objects/js-generator.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-list-format.h"
 #include "src/objects/js-locale.h"
@@ -47,7 +81,7 @@
 #include "src/objects/js-plural-rules.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-promise.h"
-#include "src/objects/js-regexp-inl.h"
+#include "src/objects/js-regexp.h"
 #include "src/objects/js-regexp-string-iterator.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-relative-time-format.h"
@@ -56,25 +90,1103 @@
 #include "src/objects/js-segments.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-weak-refs.h"
-#include "src/objects/map-inl.h"
+#include "src/objects/map.h"
 #include "src/objects/module.h"
 #include "src/objects/oddball.h"
+#include "src/objects/property-array.h"
 #include "src/objects/property-cell.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/property.h"
 #include "src/objects/prototype-info.h"
 #include "src/objects/prototype.h"
+#include "src/objects/scope-info.h"
+#include "src/objects/script.h"
 #include "src/objects/shared-function-info.h"
+#include "src/objects/slots.h"
+#include "src/objects/smi.h"
+#include "src/objects/struct.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/objects/transitions.h"
+#include "src/profiler/heap-profiler.h"
+#include "src/sanitizer/msan.h"
 #include "src/strings/string-builder-inl.h"
+#include "src/strings/string-hasher.h"
 #include "src/strings/string-stream.h"
 #include "src/utils/ostreams.h"
 #include "src/wasm/wasm-objects.h"
+#include "src/zone/zone-list-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "torque-generated/exported-class-definitions-tq-inl.h"
 #include "torque-generated/exported-class-definitions-tq.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
+
 
 namespace v8 {
 namespace internal {
+
+OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSReceiver, HeapObject)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSObject)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSCustomElementsObject)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSSpecialObject)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSAsyncFromSyncIterator)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSDate)
+OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSGlobalObject, JSSpecialObject)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSGlobalProxy)
+JSIteratorResult::JSIteratorResult(Address ptr) : JSObject(ptr) {}
+OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSMessageObject, JSObject)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSPrimitiveWrapper)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSStringIterator)
+
+NEVER_READ_ONLY_SPACE_IMPL(JSReceiver)
+
+CAST_ACCESSOR(JSGlobalObject)
+CAST_ACCESSOR(JSIteratorResult)
+CAST_ACCESSOR(JSMessageObject)
+CAST_ACCESSOR(JSReceiver)
+
+MaybeHandle<Object> JSReceiver::GetProperty(Isolate* isolate,
+                                            Handle<JSReceiver> receiver,
+                                            Handle<Name> name) {
+  LookupIterator it(isolate, receiver, name, receiver);
+  if (!it.IsFound()) return it.factory()->undefined_value();
+  return Object::GetProperty(&it);
+}
+
+MaybeHandle<Object> JSReceiver::GetElement(Isolate* isolate,
+                                           Handle<JSReceiver> receiver,
+                                           uint32_t index) {
+  LookupIterator it(isolate, receiver, index, receiver);
+  if (!it.IsFound()) return it.factory()->undefined_value();
+  return Object::GetProperty(&it);
+}
+
+Handle<Object> JSReceiver::GetDataProperty(Handle<JSReceiver> object,
+                                           Handle<Name> name) {
+  LookupIterator it(object->GetIsolate(), object, name, object,
+                    LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
+  if (!it.IsFound()) return it.factory()->undefined_value();
+  return GetDataProperty(&it);
+}
+
+MaybeHandle<HeapObject> JSReceiver::GetPrototype(Isolate* isolate,
+                                                 Handle<JSReceiver> receiver) {
+  // We don't expect access checks to be needed on JSProxy objects.
+  DCHECK(!receiver->IsAccessCheckNeeded() || receiver->IsJSObject());
+  PrototypeIterator iter(isolate, receiver, kStartAtReceiver,
+                         PrototypeIterator::END_AT_NON_HIDDEN);
+  do {
+    if (!iter.AdvanceFollowingProxies()) return MaybeHandle<HeapObject>();
+  } while (!iter.IsAtEnd());
+  return PrototypeIterator::GetCurrent(iter);
+}
+
+MaybeHandle<Object> JSReceiver::GetProperty(Isolate* isolate,
+                                            Handle<JSReceiver> receiver,
+                                            const char* name) {
+  Handle<String> str = isolate->factory()->InternalizeUtf8String(name);
+  return GetProperty(isolate, receiver, str);
+}
+
+// static
+V8_WARN_UNUSED_RESULT MaybeHandle<FixedArray> JSReceiver::OwnPropertyKeys(
+    Handle<JSReceiver> object) {
+  return KeyAccumulator::GetKeys(object, KeyCollectionMode::kOwnOnly,
+                                 ALL_PROPERTIES,
+                                 GetKeysConversion::kConvertToString);
+}
+
+bool JSObject::PrototypeHasNoElements(Isolate* isolate, JSObject object) {
+  DisallowHeapAllocation no_gc;
+  HeapObject prototype = HeapObject::cast(object.map().prototype());
+  ReadOnlyRoots roots(isolate);
+  HeapObject null = roots.null_value();
+  FixedArrayBase empty_fixed_array = roots.empty_fixed_array();
+  FixedArrayBase empty_slow_element_dictionary =
+      roots.empty_slow_element_dictionary();
+  while (prototype != null) {
+    Map map = prototype.map();
+    if (map.IsCustomElementsReceiverMap()) return false;
+    FixedArrayBase elements = JSObject::cast(prototype).elements();
+    if (elements != empty_fixed_array &&
+        elements != empty_slow_element_dictionary) {
+      return false;
+    }
+    prototype = HeapObject::cast(map.prototype());
+  }
+  return true;
+}
+
+ACCESSORS(JSReceiver, raw_properties_or_hash, Object, kPropertiesOrHashOffset)
+
+void JSObject::EnsureCanContainHeapObjectElements(Handle<JSObject> object) {
+  JSObject::ValidateElements(*object);
+  ElementsKind elements_kind = object->map().elements_kind();
+  if (!IsObjectElementsKind(elements_kind)) {
+    if (IsHoleyElementsKind(elements_kind)) {
+      TransitionElementsKind(object, HOLEY_ELEMENTS);
+    } else {
+      TransitionElementsKind(object, PACKED_ELEMENTS);
+    }
+  }
+}
+
+template <typename TSlot>
+void JSObject::EnsureCanContainElements(Handle<JSObject> object, TSlot objects,
+                                        uint32_t count,
+                                        EnsureElementsMode mode) {
+  static_assert(std::is_same<TSlot, FullObjectSlot>::value ||
+                    std::is_same<TSlot, ObjectSlot>::value,
+                "Only ObjectSlot and FullObjectSlot are expected here");
+  ElementsKind current_kind = object->GetElementsKind();
+  ElementsKind target_kind = current_kind;
+  {
+    DisallowHeapAllocation no_allocation;
+    DCHECK(mode != ALLOW_COPIED_DOUBLE_ELEMENTS);
+    bool is_holey = IsHoleyElementsKind(current_kind);
+    if (current_kind == HOLEY_ELEMENTS) return;
+    Object the_hole = object->GetReadOnlyRoots().the_hole_value();
+    for (uint32_t i = 0; i < count; ++i, ++objects) {
+      Object current = *objects;
+      if (current == the_hole) {
+        is_holey = true;
+        target_kind = GetHoleyElementsKind(target_kind);
+      } else if (!current.IsSmi()) {
+        if (mode == ALLOW_CONVERTED_DOUBLE_ELEMENTS && current.IsNumber()) {
+          if (IsSmiElementsKind(target_kind)) {
+            if (is_holey) {
+              target_kind = HOLEY_DOUBLE_ELEMENTS;
+            } else {
+              target_kind = PACKED_DOUBLE_ELEMENTS;
+            }
+          }
+        } else if (is_holey) {
+          target_kind = HOLEY_ELEMENTS;
+          break;
+        } else {
+          target_kind = PACKED_ELEMENTS;
+        }
+      }
+    }
+  }
+  if (target_kind != current_kind) {
+    TransitionElementsKind(object, target_kind);
+  }
+}
+
+void JSObject::EnsureCanContainElements(Handle<JSObject> object,
+                                        Handle<FixedArrayBase> elements,
+                                        uint32_t length,
+                                        EnsureElementsMode mode) {
+  ReadOnlyRoots roots = object->GetReadOnlyRoots();
+  if (elements->map() != roots.fixed_double_array_map()) {
+    DCHECK(elements->map() == roots.fixed_array_map() ||
+           elements->map() == roots.fixed_cow_array_map());
+    if (mode == ALLOW_COPIED_DOUBLE_ELEMENTS) {
+      mode = DONT_ALLOW_DOUBLE_ELEMENTS;
+    }
+    ObjectSlot objects =
+        Handle<FixedArray>::cast(elements)->GetFirstElementAddress();
+    EnsureCanContainElements(object, objects, length, mode);
+    return;
+  }
+
+  DCHECK(mode == ALLOW_COPIED_DOUBLE_ELEMENTS);
+  if (object->GetElementsKind() == HOLEY_SMI_ELEMENTS) {
+    TransitionElementsKind(object, HOLEY_DOUBLE_ELEMENTS);
+  } else if (object->GetElementsKind() == PACKED_SMI_ELEMENTS) {
+    Handle<FixedDoubleArray> double_array =
+        Handle<FixedDoubleArray>::cast(elements);
+    for (uint32_t i = 0; i < length; ++i) {
+      if (double_array->is_the_hole(i)) {
+        TransitionElementsKind(object, HOLEY_DOUBLE_ELEMENTS);
+        return;
+      }
+    }
+    TransitionElementsKind(object, PACKED_DOUBLE_ELEMENTS);
+  }
+}
+
+void JSObject::SetMapAndElements(Handle<JSObject> object, Handle<Map> new_map,
+                                 Handle<FixedArrayBase> value) {
+  Isolate* isolate = object->GetIsolate();
+  JSObject::MigrateToMap(isolate, object, new_map);
+  DCHECK((object->map().has_fast_smi_or_object_elements() ||
+          (*value == ReadOnlyRoots(isolate).empty_fixed_array()) ||
+          object->map().has_fast_string_wrapper_elements()) ==
+         (value->map() == ReadOnlyRoots(isolate).fixed_array_map() ||
+          value->map() == ReadOnlyRoots(isolate).fixed_cow_array_map()));
+  DCHECK((*value == ReadOnlyRoots(isolate).empty_fixed_array()) ||
+         (object->map().has_fast_double_elements() ==
+          value->IsFixedDoubleArray()));
+  object->set_elements(*value);
+}
+
+void JSObject::initialize_elements() {
+  FixedArrayBase elements = map().GetInitialElements();
+  set_elements(elements, SKIP_WRITE_BARRIER);
+}
+
+DEF_GETTER(JSObject, GetIndexedInterceptor, InterceptorInfo) {
+  return map(isolate).GetIndexedInterceptor(isolate);
+}
+
+DEF_GETTER(JSObject, GetNamedInterceptor, InterceptorInfo) {
+  return map(isolate).GetNamedInterceptor(isolate);
+}
+
+// static
+int JSObject::GetHeaderSize(Map map) {
+  // Check for the most common kind of JavaScript object before
+  // falling into the generic switch. This speeds up the internal
+  // field operations considerably on average.
+  InstanceType instance_type = map.instance_type();
+  return instance_type == JS_OBJECT_TYPE
+             ? JSObject::kHeaderSize
+             : GetHeaderSize(instance_type, map.has_prototype_slot());
+}
+
+// static
+int JSObject::GetEmbedderFieldsStartOffset(Map map) {
+  // Embedder fields are located after the object header.
+  return GetHeaderSize(map);
+}
+
+int JSObject::GetEmbedderFieldsStartOffset() {
+  return GetEmbedderFieldsStartOffset(map());
+}
+
+// static
+int JSObject::GetEmbedderFieldCount(Map map) {
+  int instance_size = map.instance_size();
+  if (instance_size == kVariableSizeSentinel) return 0;
+  // Embedder fields are located after the object header, whereas in-object
+  // properties are located at the end of the object. We don't have to round up
+  // the header size here because division by kEmbedderDataSlotSizeInTaggedSlots
+  // will swallow potential padding in case of (kTaggedSize !=
+  // kSystemPointerSize) anyway.
+  return (((instance_size - GetEmbedderFieldsStartOffset(map)) >>
+           kTaggedSizeLog2) -
+          map.GetInObjectProperties()) /
+         kEmbedderDataSlotSizeInTaggedSlots;
+}
+
+int JSObject::GetEmbedderFieldCount() const {
+  return GetEmbedderFieldCount(map());
+}
+
+int JSObject::GetEmbedderFieldOffset(int index) {
+  DCHECK_LT(static_cast<unsigned>(index),
+            static_cast<unsigned>(GetEmbedderFieldCount()));
+  return GetEmbedderFieldsStartOffset() + (kEmbedderDataSlotSize * index);
+}
+
+Object JSObject::GetEmbedderField(int index) {
+  return EmbedderDataSlot(*this, index).load_tagged();
+}
+
+void JSObject::SetEmbedderField(int index, Object value) {
+  EmbedderDataSlot::store_tagged(*this, index, value);
+}
+
+void JSObject::SetEmbedderField(int index, Smi value) {
+  EmbedderDataSlot(*this, index).store_smi(value);
+}
+
+bool JSObject::IsUnboxedDoubleField(FieldIndex index) const {
+  const Isolate* isolate = GetIsolateForPtrCompr(*this);
+  return IsUnboxedDoubleField(isolate, index);
+}
+
+bool JSObject::IsUnboxedDoubleField(const Isolate* isolate,
+                                    FieldIndex index) const {
+  if (!FLAG_unbox_double_fields) return false;
+  return map(isolate).IsUnboxedDoubleField(isolate, index);
+}
+
+// Access fast-case object properties at index. The use of these routines
+// is needed to correctly distinguish between properties stored in-object and
+// properties stored in the properties array.
+Object JSObject::RawFastPropertyAt(FieldIndex index) const {
+  const Isolate* isolate = GetIsolateForPtrCompr(*this);
+  return RawFastPropertyAt(isolate, index);
+}
+
+Object JSObject::RawFastPropertyAt(const Isolate* isolate,
+                                   FieldIndex index) const {
+  DCHECK(!IsUnboxedDoubleField(isolate, index));
+  if (index.is_inobject()) {
+    return TaggedField<Object>::load(isolate, *this, index.offset());
+  } else {
+    return property_array(isolate).get(isolate, index.outobject_array_index());
+  }
+}
+
+double JSObject::RawFastDoublePropertyAt(FieldIndex index) const {
+  DCHECK(IsUnboxedDoubleField(index));
+  return ReadField<double>(index.offset());
+}
+
+uint64_t JSObject::RawFastDoublePropertyAsBitsAt(FieldIndex index) const {
+  DCHECK(IsUnboxedDoubleField(index));
+  return ReadField<uint64_t>(index.offset());
+}
+
+void JSObject::RawFastInobjectPropertyAtPut(FieldIndex index, Object value,
+                                            WriteBarrierMode mode) {
+  DCHECK(index.is_inobject());
+  int offset = index.offset();
+  WRITE_FIELD(*this, offset, value);
+  CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);
+}
+
+void JSObject::RawFastPropertyAtPut(FieldIndex index, Object value,
+                                    WriteBarrierMode mode) {
+  if (index.is_inobject()) {
+    RawFastInobjectPropertyAtPut(index, value, mode);
+  } else {
+    DCHECK_EQ(UPDATE_WRITE_BARRIER, mode);
+    property_array().set(index.outobject_array_index(), value);
+  }
+}
+
+void JSObject::RawFastDoublePropertyAsBitsAtPut(FieldIndex index,
+                                                uint64_t bits) {
+  // Double unboxing is enabled only on 64-bit platforms without pointer
+  // compression.
+  DCHECK_EQ(kDoubleSize, kTaggedSize);
+  Address field_addr = FIELD_ADDR(*this, index.offset());
+  base::Relaxed_Store(reinterpret_cast<base::AtomicWord*>(field_addr),
+                      static_cast<base::AtomicWord>(bits));
+}
+
+void JSObject::FastPropertyAtPut(FieldIndex index, Object value) {
+  if (IsUnboxedDoubleField(index)) {
+    DCHECK(value.IsHeapNumber());
+    // Ensure that all bits of the double value are preserved.
+    RawFastDoublePropertyAsBitsAtPut(index,
+                                     HeapNumber::cast(value).value_as_bits());
+  } else {
+    RawFastPropertyAtPut(index, value);
+  }
+}
+
+void JSObject::WriteToField(InternalIndex descriptor, PropertyDetails details,
+                            Object value) {
+  DCHECK_EQ(kField, details.location());
+  DCHECK_EQ(kData, details.kind());
+  DisallowHeapAllocation no_gc;
+  FieldIndex index = FieldIndex::ForDescriptor(map(), descriptor);
+  if (details.representation().IsDouble()) {
+    // Manipulating the signaling NaN used for the hole and uninitialized
+    // double field sentinel in C++, e.g. with bit_cast or value()/set_value(),
+    // will change its value on ia32 (the x87 stack is used to return values
+    // and stores to the stack silently clear the signalling bit).
+    uint64_t bits;
+    if (value.IsSmi()) {
+      bits = bit_cast<uint64_t>(static_cast<double>(Smi::ToInt(value)));
+    } else if (value.IsUninitialized()) {
+      bits = kHoleNanInt64;
+    } else {
+      DCHECK(value.IsHeapNumber());
+      bits = HeapNumber::cast(value).value_as_bits();
+    }
+    if (IsUnboxedDoubleField(index)) {
+      RawFastDoublePropertyAsBitsAtPut(index, bits);
+    } else {
+      auto box = HeapNumber::cast(RawFastPropertyAt(index));
+      box.set_value_as_bits(bits);
+    }
+  } else {
+    RawFastPropertyAtPut(index, value);
+  }
+}
+
+int JSObject::GetInObjectPropertyOffset(int index) {
+  return map().GetInObjectPropertyOffset(index);
+}
+
+Object JSObject::InObjectPropertyAt(int index) {
+  int offset = GetInObjectPropertyOffset(index);
+  return TaggedField<Object>::load(*this, offset);
+}
+
+Object JSObject::InObjectPropertyAtPut(int index, Object value,
+                                       WriteBarrierMode mode) {
+  // Adjust for the number of properties stored in the object.
+  int offset = GetInObjectPropertyOffset(index);
+  WRITE_FIELD(*this, offset, value);
+  CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);
+  return value;
+}
+
+void JSObject::InitializeBody(Map map, int start_offset,
+                              Object pre_allocated_value, Object filler_value) {
+  DCHECK_IMPLIES(filler_value.IsHeapObject(),
+                 !ObjectInYoungGeneration(filler_value));
+  DCHECK_IMPLIES(pre_allocated_value.IsHeapObject(),
+                 !ObjectInYoungGeneration(pre_allocated_value));
+  int size = map.instance_size();
+  int offset = start_offset;
+  if (filler_value != pre_allocated_value) {
+    int end_of_pre_allocated_offset =
+        size - (map.UnusedPropertyFields() * kTaggedSize);
+    DCHECK_LE(kHeaderSize, end_of_pre_allocated_offset);
+    while (offset < end_of_pre_allocated_offset) {
+      WRITE_FIELD(*this, offset, pre_allocated_value);
+      offset += kTaggedSize;
+    }
+  }
+  while (offset < size) {
+    WRITE_FIELD(*this, offset, filler_value);
+    offset += kTaggedSize;
+  }
+}
+
+ACCESSORS(JSGlobalObject, native_context, NativeContext, kNativeContextOffset)
+ACCESSORS(JSGlobalObject, global_proxy, JSGlobalProxy, kGlobalProxyOffset)
+
+DEF_GETTER(JSGlobalObject, native_context_unchecked, Object) {
+  return TaggedField<Object, kNativeContextOffset>::load(isolate, *this);
+}
+
+bool JSMessageObject::DidEnsureSourcePositionsAvailable() const {
+  return shared_info().IsUndefined();
+}
+
+int JSMessageObject::GetStartPosition() const {
+  DCHECK(DidEnsureSourcePositionsAvailable());
+  return start_position();
+}
+
+int JSMessageObject::GetEndPosition() const {
+  DCHECK(DidEnsureSourcePositionsAvailable());
+  return end_position();
+}
+
+MessageTemplate JSMessageObject::type() const {
+  return MessageTemplateFromInt(raw_type());
+}
+
+void JSMessageObject::set_type(MessageTemplate value) {
+  set_raw_type(static_cast<int>(value));
+}
+
+ACCESSORS(JSMessageObject, argument, Object, kArgumentsOffset)
+ACCESSORS(JSMessageObject, script, Script, kScriptOffset)
+ACCESSORS(JSMessageObject, stack_frames, Object, kStackFramesOffset)
+ACCESSORS(JSMessageObject, shared_info, HeapObject, kSharedInfoOffset)
+ACCESSORS(JSMessageObject, bytecode_offset, Smi, kBytecodeOffsetOffset)
+SMI_ACCESSORS(JSMessageObject, start_position, kStartPositionOffset)
+SMI_ACCESSORS(JSMessageObject, end_position, kEndPositionOffset)
+SMI_ACCESSORS(JSMessageObject, error_level, kErrorLevelOffset)
+SMI_ACCESSORS(JSMessageObject, raw_type, kMessageTypeOffset)
+
+DEF_GETTER(JSObject, GetElementsKind, ElementsKind) {
+  ElementsKind kind = map(isolate).elements_kind();
+#if VERIFY_HEAP && DEBUG
+  FixedArrayBase fixed_array = FixedArrayBase::unchecked_cast(
+      TaggedField<HeapObject, kElementsOffset>::load(isolate, *this));
+
+  // If a GC was caused while constructing this object, the elements
+  // pointer may point to a one pointer filler map.
+  if (ElementsAreSafeToExamine(isolate)) {
+    Map map = fixed_array.map(isolate);
+    if (IsSmiOrObjectElementsKind(kind)) {
+      DCHECK(map == GetReadOnlyRoots(isolate).fixed_array_map() ||
+             map == GetReadOnlyRoots(isolate).fixed_cow_array_map());
+    } else if (IsDoubleElementsKind(kind)) {
+      DCHECK(fixed_array.IsFixedDoubleArray(isolate) ||
+             fixed_array == GetReadOnlyRoots(isolate).empty_fixed_array());
+    } else if (kind == DICTIONARY_ELEMENTS) {
+      DCHECK(fixed_array.IsFixedArray(isolate));
+      DCHECK(fixed_array.IsNumberDictionary(isolate));
+    } else {
+      DCHECK(kind > DICTIONARY_ELEMENTS ||
+             IsAnyNonextensibleElementsKind(kind));
+    }
+    DCHECK(!IsSloppyArgumentsElementsKind(kind) ||
+           elements(isolate).IsSloppyArgumentsElements());
+  }
+#endif
+  return kind;
+}
+
+DEF_GETTER(JSObject, GetElementsAccessor, ElementsAccessor*) {
+  return ElementsAccessor::ForKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasObjectElements, bool) {
+  return IsObjectElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasSmiElements, bool) {
+  return IsSmiElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasSmiOrObjectElements, bool) {
+  return IsSmiOrObjectElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasDoubleElements, bool) {
+  return IsDoubleElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasHoleyElements, bool) {
+  return IsHoleyElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasFastElements, bool) {
+  return IsFastElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasFastPackedElements, bool) {
+  return IsFastPackedElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasDictionaryElements, bool) {
+  return IsDictionaryElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasPackedElements, bool) {
+  return GetElementsKind(isolate) == PACKED_ELEMENTS;
+}
+
+DEF_GETTER(JSObject, HasAnyNonextensibleElements, bool) {
+  return IsAnyNonextensibleElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasSealedElements, bool) {
+  return IsSealedElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasNonextensibleElements, bool) {
+  return IsNonextensibleElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasFastArgumentsElements, bool) {
+  return IsFastArgumentsElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasSlowArgumentsElements, bool) {
+  return IsSlowArgumentsElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasSloppyArgumentsElements, bool) {
+  return IsSloppyArgumentsElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasStringWrapperElements, bool) {
+  return IsStringWrapperElementsKind(GetElementsKind(isolate));
+}
+
+DEF_GETTER(JSObject, HasFastStringWrapperElements, bool) {
+  return GetElementsKind(isolate) == FAST_STRING_WRAPPER_ELEMENTS;
+}
+
+DEF_GETTER(JSObject, HasSlowStringWrapperElements, bool) {
+  return GetElementsKind(isolate) == SLOW_STRING_WRAPPER_ELEMENTS;
+}
+
+DEF_GETTER(JSObject, HasTypedArrayElements, bool) {
+  DCHECK(!elements(isolate).is_null());
+  return map(isolate).has_typed_array_elements();
+}
+
+#define FIXED_TYPED_ELEMENTS_CHECK(Type, type, TYPE, ctype) \
+  DEF_GETTER(JSObject, HasFixed##Type##Elements, bool) {    \
+    return map(isolate).elements_kind() == TYPE##_ELEMENTS; \
+  }
+
+TYPED_ARRAYS(FIXED_TYPED_ELEMENTS_CHECK)
+
+#undef FIXED_TYPED_ELEMENTS_CHECK
+
+DEF_GETTER(JSObject, HasNamedInterceptor, bool) {
+  return map(isolate).has_named_interceptor();
+}
+
+DEF_GETTER(JSObject, HasIndexedInterceptor, bool) {
+  return map(isolate).has_indexed_interceptor();
+}
+
+DEF_GETTER(JSGlobalObject, global_dictionary, GlobalDictionary) {
+  DCHECK(!HasFastProperties(isolate));
+  DCHECK(IsJSGlobalObject(isolate));
+  return GlobalDictionary::cast(raw_properties_or_hash(isolate));
+}
+
+void JSGlobalObject::set_global_dictionary(GlobalDictionary dictionary) {
+  DCHECK(IsJSGlobalObject());
+  set_raw_properties_or_hash(dictionary);
+}
+
+DEF_GETTER(JSObject, element_dictionary, NumberDictionary) {
+  DCHECK(HasDictionaryElements(isolate) ||
+         HasSlowStringWrapperElements(isolate));
+  return NumberDictionary::cast(elements(isolate));
+}
+
+void JSReceiver::initialize_properties(Isolate* isolate) {
+  ReadOnlyRoots roots(isolate);
+  DCHECK(!ObjectInYoungGeneration(roots.empty_fixed_array()));
+  DCHECK(!ObjectInYoungGeneration(roots.empty_property_dictionary()));
+  if (map(isolate).is_dictionary_map()) {
+    WRITE_FIELD(*this, kPropertiesOrHashOffset,
+                roots.empty_property_dictionary());
+  } else {
+    WRITE_FIELD(*this, kPropertiesOrHashOffset, roots.empty_fixed_array());
+  }
+}
+
+DEF_GETTER(JSReceiver, HasFastProperties, bool) {
+  DCHECK(raw_properties_or_hash(isolate).IsSmi() ||
+         ((raw_properties_or_hash(isolate).IsGlobalDictionary(isolate) ||
+           raw_properties_or_hash(isolate).IsNameDictionary(isolate)) ==
+          map(isolate).is_dictionary_map()));
+  return !map(isolate).is_dictionary_map();
+}
+
+DEF_GETTER(JSReceiver, property_dictionary, NameDictionary) {
+  DCHECK(!IsJSGlobalObject(isolate));
+  DCHECK(!HasFastProperties(isolate));
+  // Can't use ReadOnlyRoots(isolate) as this isolate could be produced by
+  // i::GetIsolateForPtrCompr(HeapObject).
+  Object prop = raw_properties_or_hash(isolate);
+  if (prop.IsSmi()) {
+    return GetReadOnlyRoots(isolate).empty_property_dictionary();
+  }
+  return NameDictionary::cast(prop);
+}
+
+// TODO(gsathya): Pass isolate directly to this function and access
+// the heap from this.
+DEF_GETTER(JSReceiver, property_array, PropertyArray) {
+  DCHECK(HasFastProperties(isolate));
+  // Can't use ReadOnlyRoots(isolate) as this isolate could be produced by
+  // i::GetIsolateForPtrCompr(HeapObject).
+  Object prop = raw_properties_or_hash(isolate);
+  if (prop.IsSmi() || prop == GetReadOnlyRoots(isolate).empty_fixed_array()) {
+    return GetReadOnlyRoots(isolate).empty_property_array();
+  }
+  return PropertyArray::cast(prop);
+}
+
+Maybe<bool> JSReceiver::HasProperty(Handle<JSReceiver> object,
+                                    Handle<Name> name) {
+  Isolate* isolate = object->GetIsolate();
+  LookupIterator::Key key(isolate, name);
+  LookupIterator it(isolate, object, key, object);
+  return HasProperty(&it);
+}
+
+Maybe<bool> JSReceiver::HasOwnProperty(Handle<JSReceiver> object,
+                                       uint32_t index) {
+  if (object->IsJSModuleNamespace()) return Just(false);
+
+  if (object->IsJSObject()) {  // Shortcut.
+    LookupIterator it(object->GetIsolate(), object, index, object,
+                      LookupIterator::OWN);
+    return HasProperty(&it);
+  }
+
+  Maybe<PropertyAttributes> attributes =
+      JSReceiver::GetOwnPropertyAttributes(object, index);
+  MAYBE_RETURN(attributes, Nothing<bool>());
+  return Just(attributes.FromJust() != ABSENT);
+}
+
+Maybe<PropertyAttributes> JSReceiver::GetPropertyAttributes(
+    Handle<JSReceiver> object, Handle<Name> name) {
+  Isolate* isolate = object->GetIsolate();
+  LookupIterator::Key key(isolate, name);
+  LookupIterator it(isolate, object, key, object);
+  return GetPropertyAttributes(&it);
+}
+
+Maybe<PropertyAttributes> JSReceiver::GetOwnPropertyAttributes(
+    Handle<JSReceiver> object, Handle<Name> name) {
+  Isolate* isolate = object->GetIsolate();
+  LookupIterator::Key key(isolate, name);
+  LookupIterator it(isolate, object, key, object, LookupIterator::OWN);
+  return GetPropertyAttributes(&it);
+}
+
+Maybe<PropertyAttributes> JSReceiver::GetOwnPropertyAttributes(
+    Handle<JSReceiver> object, uint32_t index) {
+  LookupIterator it(object->GetIsolate(), object, index, object,
+                    LookupIterator::OWN);
+  return GetPropertyAttributes(&it);
+}
+
+Maybe<bool> JSReceiver::HasElement(Handle<JSReceiver> object, uint32_t index) {
+  LookupIterator it(object->GetIsolate(), object, index, object);
+  return HasProperty(&it);
+}
+
+Maybe<PropertyAttributes> JSReceiver::GetElementAttributes(
+    Handle<JSReceiver> object, uint32_t index) {
+  Isolate* isolate = object->GetIsolate();
+  LookupIterator it(isolate, object, index, object);
+  return GetPropertyAttributes(&it);
+}
+
+Maybe<PropertyAttributes> JSReceiver::GetOwnElementAttributes(
+    Handle<JSReceiver> object, uint32_t index) {
+  Isolate* isolate = object->GetIsolate();
+  LookupIterator it(isolate, object, index, object, LookupIterator::OWN);
+  return GetPropertyAttributes(&it);
+}
+
+bool JSGlobalObject::IsDetached() {
+  return global_proxy().IsDetachedFrom(*this);
+}
+
+bool JSGlobalProxy::IsDetachedFrom(JSGlobalObject global) const {
+  const PrototypeIterator iter(this->GetIsolate(), *this);
+  return iter.GetCurrent() != global;
+}
+
+int JSGlobalProxy::SizeWithEmbedderFields(int embedder_field_count) {
+  DCHECK_GE(embedder_field_count, 0);
+  return kHeaderSize + embedder_field_count * kEmbedderDataSlotSize;
+}
+
+ACCESSORS(JSIteratorResult, value, Object, kValueOffset)
+ACCESSORS(JSIteratorResult, done, Object, kDoneOffset)
+
+// If the fast-case backing storage takes up much more memory than a dictionary
+// backing storage would, the object should have slow elements.
+// static
+bool ShouldConvertToSlowElements(uint32_t used_elements,
+                                               uint32_t new_capacity) {
+  uint32_t size_threshold = NumberDictionary::kPreferFastElementsSizeFactor *
+                            NumberDictionary::ComputeCapacity(used_elements) *
+                            NumberDictionary::kEntrySize;
+  return size_threshold <= new_capacity;
+}
+
+bool ShouldConvertToSlowElements(JSObject object,
+                                               uint32_t capacity,
+                                               uint32_t index,
+                                               uint32_t* new_capacity) {
+  STATIC_ASSERT(JSObject::kMaxUncheckedOldFastElementsLength <=
+                JSObject::kMaxUncheckedFastElementsLength);
+  if (index < capacity) {
+    *new_capacity = capacity;
+    return false;
+  }
+  if (index - capacity >= JSObject::kMaxGap) return true;
+  *new_capacity = JSObject::NewElementsCapacity(index + 1);
+  DCHECK_LT(index, *new_capacity);
+  // TODO(ulan): Check if it works with young large objects.
+  if (*new_capacity <= JSObject::kMaxUncheckedOldFastElementsLength ||
+      (*new_capacity <= JSObject::kMaxUncheckedFastElementsLength &&
+       ObjectInYoungGeneration(object))) {
+    return false;
+  }
+  return ShouldConvertToSlowElements(object.GetFastElementsUsage(),
+                                     *new_capacity);
+}
+
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(AllocationMemento)
+OBJECT_CONSTRUCTORS_IMPL_NONINLINE(AllocationSite, Struct)
+
+NEVER_READ_ONLY_SPACE_IMPL(AllocationSite)
+
+CAST_ACCESSOR(AllocationSite)
+
+ACCESSORS(AllocationSite, transition_info_or_boilerplate, Object,
+          kTransitionInfoOrBoilerplateOffset)
+ACCESSORS(AllocationSite, nested_site, Object, kNestedSiteOffset)
+INT32_ACCESSORS(AllocationSite, pretenure_data, kPretenureDataOffset)
+INT32_ACCESSORS(AllocationSite, pretenure_create_count,
+                kPretenureCreateCountOffset)
+ACCESSORS(AllocationSite, dependent_code, DependentCode, kDependentCodeOffset)
+ACCESSORS_CHECKED(AllocationSite, weak_next, Object, kWeakNextOffset,
+                  HasWeakNext())
+ACCESSORS(AllocationMemento, allocation_site, Object, kAllocationSiteOffset)
+
+JSObject AllocationSite::boilerplate() const {
+  DCHECK(PointsToLiteral());
+  return JSObject::cast(transition_info_or_boilerplate());
+}
+
+void AllocationSite::set_boilerplate(JSObject object, WriteBarrierMode mode) {
+  set_transition_info_or_boilerplate(object, mode);
+}
+
+int AllocationSite::transition_info() const {
+  DCHECK(!PointsToLiteral());
+  return Smi::cast(transition_info_or_boilerplate()).value();
+}
+
+void AllocationSite::set_transition_info(int value) {
+  DCHECK(!PointsToLiteral());
+  set_transition_info_or_boilerplate(Smi::FromInt(value), SKIP_WRITE_BARRIER);
+}
+
+bool AllocationSite::HasWeakNext() const {
+  return map() == GetReadOnlyRoots().allocation_site_map();
+}
+
+void AllocationSite::Initialize() {
+  set_transition_info_or_boilerplate(Smi::zero());
+  SetElementsKind(GetInitialFastElementsKind());
+  set_nested_site(Smi::zero());
+  set_pretenure_data(0);
+  set_pretenure_create_count(0);
+  set_dependent_code(
+      DependentCode::cast(GetReadOnlyRoots().empty_weak_fixed_array()),
+      SKIP_WRITE_BARRIER);
+}
+
+bool AllocationSite::IsZombie() const {
+  return pretenure_decision() == kZombie;
+}
+
+bool AllocationSite::IsMaybeTenure() const {
+  return pretenure_decision() == kMaybeTenure;
+}
+
+bool AllocationSite::PretenuringDecisionMade() const {
+  return pretenure_decision() != kUndecided;
+}
+
+void AllocationSite::MarkZombie() {
+  DCHECK(!IsZombie());
+  Initialize();
+  set_pretenure_decision(kZombie);
+}
+
+ElementsKind AllocationSite::GetElementsKind() const {
+  return ElementsKindBits::decode(transition_info());
+}
+
+void AllocationSite::SetElementsKind(ElementsKind kind) {
+  set_transition_info(ElementsKindBits::update(transition_info(), kind));
+}
+
+bool AllocationSite::CanInlineCall() const {
+  return DoNotInlineBit::decode(transition_info()) == 0;
+}
+
+void AllocationSite::SetDoNotInlineCall() {
+  set_transition_info(DoNotInlineBit::update(transition_info(), true));
+}
+
+bool AllocationSite::PointsToLiteral() const {
+  Object raw_value = transition_info_or_boilerplate();
+  DCHECK_EQ(!raw_value.IsSmi(),
+            raw_value.IsJSArray() || raw_value.IsJSObject());
+  return !raw_value.IsSmi();
+}
+
+// Heuristic: We only need to create allocation site info if the boilerplate
+// elements kind is the initial elements kind.
+bool AllocationSite::ShouldTrack(ElementsKind boilerplate_elements_kind) {
+  return IsSmiElementsKind(boilerplate_elements_kind);
+}
+
+bool AllocationSite::CanTrack(InstanceType type) {
+  if (FLAG_allocation_site_pretenuring) {
+    // TurboFan doesn't care at all about String pretenuring feedback,
+    // so don't bother even trying to track that.
+    return type == JS_ARRAY_TYPE || type == JS_OBJECT_TYPE;
+  }
+  return type == JS_ARRAY_TYPE;
+}
+
+AllocationSite::PretenureDecision AllocationSite::pretenure_decision() const {
+  return PretenureDecisionBits::decode(pretenure_data());
+}
+
+void AllocationSite::set_pretenure_decision(PretenureDecision decision) {
+  int32_t value = pretenure_data();
+  set_pretenure_data(PretenureDecisionBits::update(value, decision));
+}
+
+bool AllocationSite::deopt_dependent_code() const {
+  return DeoptDependentCodeBit::decode(pretenure_data());
+}
+
+void AllocationSite::set_deopt_dependent_code(bool deopt) {
+  int32_t value = pretenure_data();
+  set_pretenure_data(DeoptDependentCodeBit::update(value, deopt));
+}
+
+int AllocationSite::memento_found_count() const {
+  return MementoFoundCountBits::decode(pretenure_data());
+}
+
+void AllocationSite::set_memento_found_count(int count) {
+  int32_t value = pretenure_data();
+  // Verify that we can count more mementos than we can possibly find in one
+  // new space collection.
+  DCHECK((GetHeap()->MaxSemiSpaceSize() /
+          (Heap::kMinObjectSizeInTaggedWords * kTaggedSize +
+           AllocationMemento::kSize)) < MementoFoundCountBits::kMax);
+  DCHECK_LT(count, MementoFoundCountBits::kMax);
+  set_pretenure_data(MementoFoundCountBits::update(value, count));
+}
+
+int AllocationSite::memento_create_count() const {
+  return pretenure_create_count();
+}
+
+void AllocationSite::set_memento_create_count(int count) {
+  set_pretenure_create_count(count);
+}
+
+bool AllocationSite::IncrementMementoFoundCount(int increment) {
+  if (IsZombie()) return false;
+
+  int value = memento_found_count();
+  set_memento_found_count(value + increment);
+  return memento_found_count() >= kPretenureMinimumCreated;
+}
+
+void AllocationSite::IncrementMementoCreateCount() {
+  DCHECK(FLAG_allocation_site_pretenuring);
+  int value = memento_create_count();
+  set_memento_create_count(value + 1);
+}
+
+bool AllocationMemento::IsValid() const {
+  return allocation_site().IsAllocationSite() &&
+         !AllocationSite::cast(allocation_site()).IsZombie();
+}
+
+AllocationSite AllocationMemento::GetAllocationSite() const {
+  DCHECK(IsValid());
+  return AllocationSite::cast(allocation_site());
+}
+
+Address AllocationMemento::GetAllocationSiteUnchecked() const {
+  return allocation_site().ptr();
+}
+
+template <AllocationSiteUpdateMode update_or_check>
+bool AllocationSite::DigestTransitionFeedback(Handle<AllocationSite> site,
+                                              ElementsKind to_kind) {
+  Isolate* isolate = site->GetIsolate();
+  bool result = false;
+
+  if (site->PointsToLiteral() && site->boilerplate().IsJSArray()) {
+    Handle<JSArray> boilerplate(JSArray::cast(site->boilerplate()), isolate);
+    ElementsKind kind = boilerplate->GetElementsKind();
+    // if kind is holey ensure that to_kind is as well.
+    if (IsHoleyElementsKind(kind)) {
+      to_kind = GetHoleyElementsKind(to_kind);
+    }
+    if (IsMoreGeneralElementsKindTransition(kind, to_kind)) {
+      // If the array is huge, it's not likely to be defined in a local
+      // function, so we shouldn't make new instances of it very often.
+      uint32_t length = 0;
+      CHECK(boilerplate->length().ToArrayLength(&length));
+      if (length <= kMaximumArrayBytesToPretransition) {
+        if (update_or_check == AllocationSiteUpdateMode::kCheckOnly) {
+          return true;
+        }
+        if (FLAG_trace_track_allocation_sites) {
+          bool is_nested = site->IsNested();
+          PrintF("AllocationSite: JSArray %p boilerplate %supdated %s->%s\n",
+                 reinterpret_cast<void*>(site->ptr()),
+                 is_nested ? "(nested)" : " ", ElementsKindToString(kind),
+                 ElementsKindToString(to_kind));
+        }
+        JSObject::TransitionElementsKind(boilerplate, to_kind);
+        site->dependent_code().DeoptimizeDependentCodeGroup(
+            DependentCode::kAllocationSiteTransitionChangedGroup);
+        result = true;
+      }
+    }
+  } else {
+    // The AllocationSite is for a constructed Array.
+    ElementsKind kind = site->GetElementsKind();
+    // if kind is holey ensure that to_kind is as well.
+    if (IsHoleyElementsKind(kind)) {
+      to_kind = GetHoleyElementsKind(to_kind);
+    }
+    if (IsMoreGeneralElementsKindTransition(kind, to_kind)) {
+      if (update_or_check == AllocationSiteUpdateMode::kCheckOnly) return true;
+      if (FLAG_trace_track_allocation_sites) {
+        PrintF("AllocationSite: JSArray %p site updated %s->%s\n",
+               reinterpret_cast<void*>(site->ptr()), ElementsKindToString(kind),
+               ElementsKindToString(to_kind));
+      }
+      site->SetElementsKind(to_kind);
+      site->dependent_code().DeoptimizeDependentCodeGroup(
+          DependentCode::kAllocationSiteTransitionChangedGroup);
+      result = true;
+    }
+  }
+  return result;
+}
+
+template <Heap::FindMementoMode mode>
+AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
+  Address object_address = object.address();
+  Address memento_address = object_address + object.SizeFromMap(map);
+  Address last_memento_word_address = memento_address + kTaggedSize;
+  // If the memento would be on another page, bail out immediately.
+  if (!Page::OnSamePage(object_address, last_memento_word_address)) {
+    return AllocationMemento();
+  }
+  HeapObject candidate = HeapObject::FromAddress(memento_address);
+  ObjectSlot candidate_map_slot = candidate.map_slot();
+  // This fast check may peek at an uninitialized word. However, the slow check
+  // below (memento_address == top) ensures that this is safe. Mark the word as
+  // initialized to silence MemorySanitizer warnings.
+  MSAN_MEMORY_IS_INITIALIZED(candidate_map_slot.address(), kTaggedSize);
+  if (!candidate_map_slot.contains_value(
+          ReadOnlyRoots(this).allocation_memento_map().ptr())) {
+    return AllocationMemento();
+  }
+
+  // Bail out if the memento is below the age mark, which can happen when
+  // mementos survived because a page got moved within new space.
+  Page* object_page = Page::FromAddress(object_address);
+  if (object_page->IsFlagSet(Page::NEW_SPACE_BELOW_AGE_MARK)) {
+    Address age_mark =
+        reinterpret_cast<SemiSpace*>(object_page->owner())->age_mark();
+    if (!object_page->Contains(age_mark)) {
+      return AllocationMemento();
+    }
+    // Do an exact check in the case where the age mark is on the same page.
+    if (object_address < age_mark) {
+      return AllocationMemento();
+    }
+  }
+
+  AllocationMemento memento_candidate = AllocationMemento::cast(candidate);
+
+  // Depending on what the memento is used for, we might need to perform
+  // additional checks.
+  Address top;
+  switch (mode) {
+    case Heap::kForGC:
+      return memento_candidate;
+    case Heap::kForRuntime:
+      if (memento_candidate.is_null()) return AllocationMemento();
+      // Either the object is the last object in the new space, or there is
+      // another object of at least word size (the header map word) following
+      // it, so suffices to compare ptr and top here.
+      top = NewSpaceTop();
+      DCHECK(memento_address == top ||
+             memento_address + HeapObject::kHeaderSize <= top ||
+             !Page::OnSamePage(memento_address, top - 1));
+      if ((memento_address != top) && memento_candidate.IsValid()) {
+        return memento_candidate;
+      }
+      return AllocationMemento();
+    default:
+      UNREACHABLE();
+  }
+  UNREACHABLE();
+}
 
 // static
 Maybe<bool> JSReceiver::HasProperty(LookupIterator* it) {
@@ -5138,3 +6250,9 @@ Handle<String> JSMessageObject::GetSourceLine() const {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+
+
+#include "src/objects/object-macros-undef.h"
+

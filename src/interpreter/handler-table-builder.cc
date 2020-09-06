@@ -5,9 +5,10 @@
 #include "src/interpreter/handler-table-builder.h"
 
 #include "src/execution/isolate.h"
+#include "src/execution/local-isolate.h"
 #include "src/heap/factory.h"
 #include "src/interpreter/bytecode-register.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

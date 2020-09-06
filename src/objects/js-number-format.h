@@ -18,7 +18,6 @@
 #include "src/objects/intl-objects.h"
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -72,10 +71,10 @@ class JSNumberFormat
 
   DECL_PRINTER(JSNumberFormat)
 
-  DECL_ACCESSORS(icu_number_formatter,
+  DECL_ACCESSORS_NONINLINE(icu_number_formatter,
                  Managed<icu::number::LocalizedNumberFormatter>)
 
-  TQ_OBJECT_CONSTRUCTORS(JSNumberFormat)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSNumberFormat)
 };
 
 struct NumberFormatSpan {

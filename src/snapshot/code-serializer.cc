@@ -8,17 +8,24 @@
 #include "src/codegen/macro-assembler.h"
 #include "src/common/globals.h"
 #include "src/debug/debug.h"
-#include "src/heap/heap-inl.h"
-#include "src/heap/local-factory-inl.h"
+#include "src/execution/local-isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/local-factory.h"
+#include "src/heap/read-only-spaces.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/slots.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/objects/visitors.h"
 #include "src/snapshot/object-deserializer.h"
 #include "src/snapshot/snapshot-utils.h"
 #include "src/snapshot/snapshot.h"
 #include "src/utils/version.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

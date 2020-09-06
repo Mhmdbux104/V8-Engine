@@ -2,13 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/numbers/dtoa.h"
+
 #include <cmath>
 
 #include "src/base/logging.h"
 #include "src/utils/utils.h"
-
-#include "src/numbers/dtoa.h"
-
 #include "src/numbers/bignum-dtoa.h"
 #include "src/numbers/double.h"
 #include "src/numbers/fast-dtoa.h"

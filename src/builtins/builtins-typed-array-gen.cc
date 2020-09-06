@@ -10,7 +10,7 @@
 #include "src/builtins/growable-fixed-array-gen.h"
 #include "src/execution/protectors.h"
 #include "src/handles/handles-inl.h"
-#include "src/heap/factory-inl.h"
+#include "src/heap/factory.h"
 
 namespace v8 {
 namespace internal {

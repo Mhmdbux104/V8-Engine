@@ -7,11 +7,16 @@
 #include "src/snapshot/snapshot.h"
 
 #include "src/base/platform/platform.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/logging/counters.h"
 #include "src/objects/code-kind.h"
-#include "src/objects/js-regexp-inl.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/snapshot/context-deserializer.h"
 #include "src/snapshot/context-serializer.h"
 #include "src/snapshot/read-only-deserializer.h"
@@ -21,10 +26,11 @@
 #include "src/snapshot/startup-serializer.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/version.h"
-
 #ifdef V8_SNAPSHOT_COMPRESSION
 #include "src/snapshot/snapshot-compression.h"
 #endif
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

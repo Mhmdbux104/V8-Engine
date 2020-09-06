@@ -12,9 +12,8 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/lookup.h"
-
-#include "src/execution/isolate-inl.h"
-#include "src/objects/field-index-inl.h"
+#include "src/execution/isolate.h"
+#include "src/objects/field-index.h"
 
 namespace v8 {
 namespace internal {

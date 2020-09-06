@@ -12,7 +12,8 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/node.h"
 #include "src/compiler/simplified-operator.h"
-#include "src/roots/roots-inl.h"
+#include "src/roots/is-root-handle-inl.h"
+#include "src/roots/roots.h"
 
 namespace v8 {
 namespace internal {

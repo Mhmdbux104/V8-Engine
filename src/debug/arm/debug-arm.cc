@@ -5,12 +5,11 @@
 #if V8_TARGET_ARCH_ARM
 
 #include "src/debug/debug.h"
-
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/debug/liveedit.h"
 #include "src/execution/frames-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

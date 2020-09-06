@@ -206,10 +206,10 @@ class AllocationResult {
   AllocationResult() : object_(Smi::FromInt(NEW_SPACE)) {}
 
   inline bool IsRetry() { return object_.IsSmi(); }
-  inline HeapObject ToObjectChecked();
-  inline HeapObject ToObject();
-  inline Address ToAddress();
-  inline AllocationSpace RetrySpace();
+  HeapObject ToObjectChecked();
+  HeapObject ToObject();
+  Address ToAddress();
+  AllocationSpace RetrySpace();
 
   template <typename T>
   bool To(T* obj) {
@@ -479,7 +479,7 @@ class Heap {
 
   // Copy block of memory from src to dst. Size of block should be aligned
   // by pointer size.
-  static inline void CopyBlock(Address dst, Address src, int byte_size);
+  static void CopyBlock(Address dst, Address src, int byte_size);
 
   // Executes generational and/or marking write barrier for a [start, end) range
   // of non-weak slots inside |object|.
@@ -492,7 +492,7 @@ class Heap {
   V8_EXPORT_PRIVATE static void GenerationalBarrierSlow(HeapObject object,
                                                         Address slot,
                                                         HeapObject value);
-  V8_EXPORT_PRIVATE inline void RecordEphemeronKeyWrite(
+  V8_EXPORT_PRIVATE void RecordEphemeronKeyWrite(
       EphemeronHashTable table, Address key_slot);
   V8_EXPORT_PRIVATE static void EphemeronKeyWriteBarrierFromCode(
       Address raw_object, Address address, Isolate* isolate);
@@ -508,10 +508,10 @@ class Heap {
 
   void NotifyOldGenerationExpansion(AllocationSpace space, MemoryChunk* chunk);
 
-  inline Address* NewSpaceAllocationTopAddress();
-  inline Address* NewSpaceAllocationLimitAddress();
-  inline Address* OldSpaceAllocationTopAddress();
-  inline Address* OldSpaceAllocationLimitAddress();
+  Address* NewSpaceAllocationTopAddress();
+  Address* NewSpaceAllocationLimitAddress();
+  Address* OldSpaceAllocationTopAddress();
+  Address* OldSpaceAllocationLimitAddress();
 
   // Move len non-weak tagged elements from src_slot to dst_slot of dst_object.
   // The source and destination memory ranges can overlap.
@@ -547,7 +547,7 @@ class Heap {
   // This method supports the deserialization allocator.  All allocations
   // are word-aligned.  The method should never fail to allocate since the
   // total space requirements of the deserializer are known at build time.
-  inline Address DeserializerAllocate(AllocationType type, int size_in_bytes);
+  Address DeserializerAllocate(AllocationType type, int size_in_bytes);
 
   // Trim the given array from the left. Note that this relocates the object
   // start and hence is only valid if there is only a single reference to it.
@@ -560,7 +560,7 @@ class Heap {
   void RightTrimWeakFixedArray(WeakFixedArray obj, int elements_to_trim);
 
   // Converts the given boolean condition to JavaScript boolean value.
-  inline Oddball ToBoolean(bool condition);
+  Oddball ToBoolean(bool condition);
 
   // Notify the heap that a context has been disposed.
   V8_EXPORT_PRIVATE int NotifyContextDisposed(bool dependant_context);
@@ -664,7 +664,7 @@ class Heap {
   // If an object has an AllocationMemento trailing it, return it, otherwise
   // return a null AllocationMemento.
   template <FindMementoMode mode>
-  inline AllocationMemento FindAllocationMemento(Map map, HeapObject object);
+  AllocationMemento FindAllocationMemento(Map map, HeapObject object);
 
   // Returns false if not able to reserve.
   bool ReserveSpace(Reservation* reservations, std::vector<Address>* maps);
@@ -715,13 +715,13 @@ class Heap {
 
   // An object should be promoted if the object has survived a
   // scavenge operation.
-  inline bool ShouldBePromoted(Address old_address);
+  bool ShouldBePromoted(Address old_address);
 
   void IncrementDeferredCount(v8::Isolate::UseCounterFeature feature);
 
-  inline int NextScriptId();
-  inline int NextDebuggingId();
-  inline int GetNextTemplateSerialNumber();
+  int NextScriptId();
+  int NextDebuggingId();
+  int GetNextTemplateSerialNumber();
 
   void SetSerializedObjects(FixedArray objects);
   void SetSerializedGlobalProxySizes(FixedArray sizes);
@@ -733,9 +733,9 @@ class Heap {
 
   int64_t external_memory_hard_limit() { return max_old_generation_size() / 2; }
 
-  V8_INLINE int64_t external_memory();
+   int64_t external_memory();
   V8_EXPORT_PRIVATE int64_t external_memory_limit();
-  V8_INLINE int64_t update_external_memory(int64_t delta);
+   int64_t update_external_memory(int64_t delta);
 
   V8_EXPORT_PRIVATE size_t YoungArrayBufferBytes();
   V8_EXPORT_PRIVATE size_t OldArrayBufferBytes();
@@ -751,12 +751,12 @@ class Heap {
   // by runtime. Allocations of target space for object evacuation do not
   // trigger the event. In order to track ALL allocations one must turn off
   // FLAG_inline_new.
-  inline void OnAllocationEvent(HeapObject object, int size_in_bytes);
+  void OnAllocationEvent(HeapObject object, int size_in_bytes);
 
   // This event is triggered after object is moved to a new place.
   void OnMoveEvent(HeapObject target, HeapObject source, int size_in_bytes);
 
-  inline bool CanAllocateInReadOnlySpace();
+  bool CanAllocateInReadOnlySpace();
   bool deserialization_complete() const { return deserialization_complete_; }
 
   bool HasLowAllocationRate();
@@ -819,7 +819,7 @@ class Heap {
   // Getters for spaces. =======================================================
   // ===========================================================================
 
-  inline Address NewSpaceTop();
+  Address NewSpaceTop();
 
   NewSpace* new_space() { return new_space_; }
   OldSpace* old_space() { return old_space_; }
@@ -830,8 +830,8 @@ class Heap {
   NewLargeObjectSpace* new_lo_space() { return new_lo_space_; }
   ReadOnlySpace* read_only_space() { return read_only_space_; }
 
-  inline PagedSpace* paged_space(int idx);
-  inline Space* space(int idx);
+  PagedSpace* paged_space(int idx);
+  Space* space(int idx);
 
   // ===========================================================================
   // Getters to other components. ==============================================
@@ -844,7 +844,7 @@ class Heap {
     return memory_allocator_.get();
   }
 
-  inline Isolate* isolate();
+  Isolate* isolate();
 
   MarkCompactCollector* mark_compact_collector() {
     return mark_compact_collector_.get();
@@ -865,18 +865,18 @@ class Heap {
   // ===========================================================================
 
   // Shortcut to the roots table stored in the Isolate.
-  V8_INLINE RootsTable& roots_table();
+   RootsTable& roots_table();
 
 // Heap root getters.
-#define ROOT_ACCESSOR(type, name, CamelName) inline type name();
+#define ROOT_ACCESSOR(type, name, CamelName) type name();
   MUTABLE_ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
-  V8_INLINE void SetRootMaterializedObjects(FixedArray objects);
-  V8_INLINE void SetRootScriptList(Object value);
-  V8_INLINE void SetRootNoScriptSharedFunctionInfos(Object value);
-  V8_INLINE void SetMessageListeners(TemplateList value);
-  V8_INLINE void SetPendingOptimizeForTestBytecode(Object bytecode);
+   void SetRootMaterializedObjects(FixedArray objects);
+   void SetRootScriptList(Object value);
+   void SetRootNoScriptSharedFunctionInfos(Object value);
+   void SetMessageListeners(TemplateList value);
+   void SetPendingOptimizeForTestBytecode(Object bytecode);
 
   StrongRootsEntry* RegisterStrongRoots(FullObjectSlot start,
                                         FullObjectSlot end);
@@ -908,7 +908,7 @@ class Heap {
   // the cleanup task is aborted if needed.
   void RemoveDirtyFinalizationRegistriesOnContext(NativeContext context);
 
-  inline bool HasDirtyJSFinalizationRegistries();
+  bool HasDirtyJSFinalizationRegistries();
 
   void PostFinalizationRegistryCleanupTaskIfNeeded();
 
@@ -1134,7 +1134,7 @@ class Heap {
   // ===========================================================================
 
   // Registers an external string.
-  inline void RegisterExternalString(String string);
+  void RegisterExternalString(String string);
 
   // Called when a string's resource is changed. The size of the payload is sent
   // as argument of the method.
@@ -1143,7 +1143,7 @@ class Heap {
 
   // Finalizes an external string by deleting the associated external
   // data and clearing the resource pointer.
-  inline void FinalizeExternalString(String string);
+  void FinalizeExternalString(String string);
 
   static String UpdateYoungReferenceInExternalStringTableEntry(
       Heap* heap, FullObjectSlot pointer);
@@ -1153,18 +1153,18 @@ class Heap {
   // ===========================================================================
 
   // Returns whether the object resides in new space.
-  static inline bool InYoungGeneration(Object object);
-  static inline bool InYoungGeneration(MaybeObject object);
-  static inline bool InYoungGeneration(HeapObject heap_object);
-  static inline bool InFromPage(Object object);
-  static inline bool InFromPage(MaybeObject object);
-  static inline bool InFromPage(HeapObject heap_object);
-  static inline bool InToPage(Object object);
-  static inline bool InToPage(MaybeObject object);
-  static inline bool InToPage(HeapObject heap_object);
+  static bool InYoungGeneration(Object object);
+  static bool InYoungGeneration(MaybeObject object);
+  static bool InYoungGeneration(HeapObject heap_object);
+  static bool InFromPage(Object object);
+  static bool InFromPage(MaybeObject object);
+  static bool InFromPage(HeapObject heap_object);
+  static bool InToPage(Object object);
+  static bool InToPage(MaybeObject object);
+  static bool InToPage(HeapObject heap_object);
 
   // Returns whether the object resides in old space.
-  inline bool InOldSpace(Object object);
+  bool InOldSpace(Object object);
 
   // Checks whether an address/object is in the non-read-only heap (including
   // auxiliary area and unused area). Use IsValidHeapObject if checking both
@@ -1179,7 +1179,7 @@ class Heap {
   // with off-heap Addresses.
   V8_EXPORT_PRIVATE bool InSpaceSlow(Address addr, AllocationSpace space) const;
 
-  static inline Heap* FromWritableHeapObject(HeapObject obj);
+  static Heap* FromWritableHeapObject(HeapObject obj);
 
   // ===========================================================================
   // Object statistics tracking. ===============================================
@@ -1314,9 +1314,9 @@ class Heap {
     survived_since_last_expansion_ += survived;
   }
 
-  inline void UpdateNewSpaceAllocationCounter();
+  void UpdateNewSpaceAllocationCounter();
 
-  inline size_t NewSpaceAllocationCounter();
+  size_t NewSpaceAllocationCounter();
 
   // This should be used only for testing.
   void set_new_space_allocation_counter(size_t new_value) {
@@ -1413,7 +1413,7 @@ class Heap {
 
   // Updates the AllocationSite of a given {object}. The entry (including the
   // count) is cached on the local pretenuring feedback.
-  inline void UpdateAllocationSite(
+  void UpdateAllocationSite(
       Map map, HeapObject object, PretenuringFeedbackMap* pretenuring_feedback);
 
   // Merges local pretenuring feedback into the global one. Note that this
@@ -1520,7 +1520,7 @@ class Heap {
       GarbageCollectionReason gc_reason);
 
   // Calculates the nof entries for the full sized number to string cache.
-  inline int MaxNumberToStringCacheSize() const;
+  int MaxNumberToStringCacheSize() const;
 
   static Isolate* GetIsolateFromWritableObject(HeapObject object);
 
@@ -1536,7 +1536,7 @@ class Heap {
     explicit ExternalStringTable(Heap* heap) : heap_(heap) {}
 
     // Registers an external string.
-    inline void AddString(String string);
+    void AddString(String string);
     bool Contains(String string);
 
     void IterateAll(RootVisitor* v);
@@ -1645,7 +1645,7 @@ class Heap {
     return 0;
   }
 
-#define ROOT_ACCESSOR(type, name, CamelName) inline void set_##name(type value);
+#define ROOT_ACCESSOR(type, name, CamelName) void set_##name(type value);
   ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
@@ -1679,7 +1679,7 @@ class Heap {
       GarbageCollector collector,
       const GCCallbackFlags gc_callback_flags = kNoGCCallbackFlags);
 
-  inline void UpdateOldSpaceLimits();
+  void UpdateOldSpaceLimits();
 
   bool CreateInitialMaps();
   void CreateInternalAccessorInfoObjects();
@@ -1709,7 +1709,7 @@ class Heap {
 
   // Range write barrier implementation.
   template <int kModeMask, typename TSlot>
-  V8_INLINE void WriteBarrierForRangeImpl(MemoryChunk* source_page,
+   void WriteBarrierForRangeImpl(MemoryChunk* source_page,
                                           HeapObject object, TSlot start_slot,
                                           TSlot end_slot);
 
@@ -1749,8 +1749,8 @@ class Heap {
                                 double deadline_in_ms);
 
   int NextAllocationTimeout(int current_timeout = 0);
-  inline void UpdateAllocationsHash(HeapObject object);
-  inline void UpdateAllocationsHash(uint32_t value);
+  void UpdateAllocationsHash(HeapObject object);
+  void UpdateAllocationsHash(uint32_t value);
   void PrintAllocationsHash();
 
   void PrintMaxMarkingLimitReached();
@@ -1860,10 +1860,10 @@ class Heap {
   void CheckIneffectiveMarkCompact(size_t old_generation_size,
                                    double mutator_utilization);
 
-  inline void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
+  void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                  size_t amount);
 
-  inline void DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
+  void DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                  size_t amount);
 
   // ===========================================================================
@@ -1946,7 +1946,7 @@ class Heap {
   // hardware and OS allow.  This is the single choke-point for allocations
   // performed by the runtime and should not be bypassed (to extend this to
   // inlined allocations, use the Heap::DisableInlineAllocation() support).
-  V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRaw(
+  V8_WARN_UNUSED_RESULT AllocationResult AllocateRaw(
       int size_in_bytes, AllocationType allocation,
       AllocationOrigin origin = AllocationOrigin::kRuntime,
       AllocationAlignment alignment = kWordAligned);
@@ -1955,7 +1955,7 @@ class Heap {
   // otherwise it falls back to a slower path indicated by the mode.
   enum AllocationRetryMode { kLightRetry, kRetryOrFail };
   template <AllocationRetryMode mode>
-  V8_WARN_UNUSED_RESULT inline HeapObject AllocateRawWith(
+  V8_WARN_UNUSED_RESULT HeapObject AllocateRawWith(
       int size, AllocationType allocation,
       AllocationOrigin origin = AllocationOrigin::kRuntime,
       AllocationAlignment alignment = kWordAligned);
@@ -2392,7 +2392,7 @@ class HeapStats {
 // Use AlwaysAllocateScopeForTesting in tests.
 class AlwaysAllocateScope {
  public:
-  inline ~AlwaysAllocateScope();
+  ~AlwaysAllocateScope();
 
  private:
   friend class AlwaysAllocateScopeForTesting;
@@ -2402,13 +2402,13 @@ class AlwaysAllocateScope {
   friend class Heap;
   friend class Isolate;
 
-  explicit inline AlwaysAllocateScope(Heap* heap);
+  explicit AlwaysAllocateScope(Heap* heap);
   Heap* heap_;
 };
 
 class AlwaysAllocateScopeForTesting {
  public:
-  explicit inline AlwaysAllocateScopeForTesting(Heap* heap);
+  explicit AlwaysAllocateScopeForTesting(Heap* heap);
 
  private:
   AlwaysAllocateScope scope_;
@@ -2417,8 +2417,8 @@ class AlwaysAllocateScopeForTesting {
 // The CodeSpaceMemoryModificationScope can only be used by the main thread.
 class CodeSpaceMemoryModificationScope {
  public:
-  explicit inline CodeSpaceMemoryModificationScope(Heap* heap);
-  inline ~CodeSpaceMemoryModificationScope();
+  explicit CodeSpaceMemoryModificationScope(Heap* heap);
+  ~CodeSpaceMemoryModificationScope();
 
  private:
   Heap* heap_;
@@ -2429,8 +2429,8 @@ class CodeSpaceMemoryModificationScope {
 // already active.
 class CodePageCollectionMemoryModificationScope {
  public:
-  explicit inline CodePageCollectionMemoryModificationScope(Heap* heap);
-  inline ~CodePageCollectionMemoryModificationScope();
+  explicit CodePageCollectionMemoryModificationScope(Heap* heap);
+  ~CodePageCollectionMemoryModificationScope();
 
  private:
   Heap* heap_;
@@ -2441,9 +2441,9 @@ class CodePageCollectionMemoryModificationScope {
 // was registered to be executable. It can be used by concurrent threads.
 class CodePageMemoryModificationScope {
  public:
-  explicit inline CodePageMemoryModificationScope(BasicMemoryChunk* chunk);
-  explicit inline CodePageMemoryModificationScope(Code object);
-  inline ~CodePageMemoryModificationScope();
+  explicit CodePageMemoryModificationScope(BasicMemoryChunk* chunk);
+  explicit CodePageMemoryModificationScope(Code object);
+  ~CodePageMemoryModificationScope();
 
  private:
   BasicMemoryChunk* chunk_;
@@ -2476,10 +2476,10 @@ class VerifyPointersVisitor : public ObjectVisitor, public RootVisitor {
                          OffHeapObjectSlot end) override;
 
  protected:
-  V8_INLINE void VerifyHeapObjectImpl(HeapObject heap_object);
+   void VerifyHeapObjectImpl(HeapObject heap_object);
 
   template <typename TSlot>
-  V8_INLINE void VerifyPointersImpl(TSlot start, TSlot end);
+   void VerifyPointersImpl(TSlot start, TSlot end);
 
   virtual void VerifyPointers(HeapObject host, MaybeObjectSlot start,
                               MaybeObjectSlot end);

@@ -9,7 +9,10 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/pipeline.h"
 #include "src/compiler/scheduler.h"
-#include "src/heap/factory-inl.h"
+#include "src/heap/factory.h"
+#include "src/utils/memcopy.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

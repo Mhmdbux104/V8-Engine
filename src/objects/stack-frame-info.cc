@@ -4,11 +4,43 @@
 
 #include "src/objects/stack-frame-info.h"
 
-#include "src/objects/stack-frame-info-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/objects/frame-array.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/stack-frame-info.h"
+#include "src/objects/struct.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/strings/string-builder-inl.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(StackFrameInfo)
+
+NEVER_READ_ONLY_SPACE_IMPL(StackFrameInfo)
+
+SMI_ACCESSORS_CHECKED(StackFrameInfo, function_offset,
+                      kPromiseCombinatorIndexOffset, is_wasm())
+BOOL_ACCESSORS(StackFrameInfo, flag, is_eval, IsEvalBit::kShift)
+BOOL_ACCESSORS(StackFrameInfo, flag, is_constructor, IsConstructorBit::kShift)
+BOOL_ACCESSORS(StackFrameInfo, flag, is_wasm, IsWasmBit::kShift)
+BOOL_ACCESSORS(StackFrameInfo, flag, is_asmjs_wasm, IsAsmJsWasmBit::kShift)
+BOOL_ACCESSORS(StackFrameInfo, flag, is_user_java_script,
+               IsUserJavaScriptBit::kShift)
+BOOL_ACCESSORS(StackFrameInfo, flag, is_toplevel, IsToplevelBit::kShift)
+BOOL_ACCESSORS(StackFrameInfo, flag, is_async, IsAsyncBit::kShift)
+BOOL_ACCESSORS(StackFrameInfo, flag, is_promise_all, IsPromiseAllBit::kShift)
+BOOL_ACCESSORS(StackFrameInfo, flag, is_promise_any, IsPromiseAnyBit::kShift)
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(StackTraceFrame)
+NEVER_READ_ONLY_SPACE_IMPL(StackTraceFrame)
+
 
 // static
 int StackTraceFrame::GetLineNumber(Handle<StackTraceFrame> frame) {
@@ -481,3 +513,6 @@ MaybeHandle<String> SerializeStackTraceFrame(Isolate* isolate,
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

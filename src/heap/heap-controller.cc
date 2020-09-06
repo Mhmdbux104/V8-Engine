@@ -4,7 +4,7 @@
 
 #include "src/heap/heap-controller.h"
 
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/heap/spaces.h"
 
 namespace v8 {

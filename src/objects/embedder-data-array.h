@@ -9,7 +9,6 @@
 #include "src/handles/maybe-handles.h"
 #include "src/objects/heap-object.h"
 #include "torque-generated/class-definitions-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -39,10 +38,10 @@ class EmbedderDataArray
   static constexpr int OffsetOfElementAt(int index) { return SizeFor(index); }
 
   // Address of the first slot.
-  V8_INLINE Address slots_start();
+   Address slots_start();
 
   // Address of the one past last slot.
-  V8_INLINE Address slots_end();
+   Address slots_end();
 
   // Dispatched behavior.
   DECL_PRINTER(EmbedderDataArray)
@@ -57,7 +56,7 @@ class EmbedderDataArray
  private:
   STATIC_ASSERT(kHeaderSize == Internals::kFixedArrayHeaderSize);
 
-  TQ_OBJECT_CONSTRUCTORS(EmbedderDataArray)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(EmbedderDataArray)
 };
 
 }  // namespace internal

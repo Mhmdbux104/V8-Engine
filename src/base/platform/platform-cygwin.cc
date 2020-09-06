@@ -13,11 +13,9 @@
 #include <sys/mman.h>   // mmap & munmap
 #include <sys/time.h>
 #include <unistd.h>     // sysconf
-
 #include <cmath>
 
 #undef MAP_TYPE
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform-posix.h"
 #include "src/base/platform/platform.h"

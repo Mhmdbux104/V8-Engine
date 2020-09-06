@@ -59,7 +59,7 @@ struct CodeEntryAndLineNumber;
 class CodeEntry {
  public:
   // CodeEntry doesn't own name strings, just references them.
-  inline CodeEntry(CodeEventListener::LogEventsAndTags tag, const char* name,
+  CodeEntry(CodeEventListener::LogEventsAndTags tag, const char* name,
                    const char* resource_name = CodeEntry::kEmptyResourceName,
                    int line_number = v8::CpuProfileNode::kNoLineNumberInfo,
                    int column_number = v8::CpuProfileNode::kNoColumnNumberInfo,
@@ -263,7 +263,7 @@ class ProfileTree;
 
 class V8_EXPORT_PRIVATE ProfileNode {
  public:
-  inline ProfileNode(ProfileTree* tree, CodeEntry* entry, ProfileNode* parent,
+  ProfileNode(ProfileTree* tree, CodeEntry* entry, ProfileNode* parent,
                      int line_number = 0);
 
   ProfileNode* FindChild(

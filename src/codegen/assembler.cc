@@ -34,14 +34,16 @@
 
 #include "src/codegen/assembler.h"
 
+#include "src/codegen/assembler-arch.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/string-constants.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/diagnostics/disassembler.h"
 #include "src/execution/isolate.h"
-#include "src/heap/heap-inl.h"  // For MemoryAllocator. TODO(jkummerow): Drop.
+#include "src/heap/heap.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/snapshot/snapshot.h"
+#include "src/strings/string-stream.h"
 #include "src/utils/ostreams.h"
 #include "src/utils/vector.h"
 

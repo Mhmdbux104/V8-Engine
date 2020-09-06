@@ -2,9 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/builtins/builtins-utils-inl.h"
+#include "src/builtins/builtins-utils.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/logging/counters.h"
-#include "src/objects/js-weak-refs-inl.h"
+#include "src/objects/js-weak-refs.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

@@ -7,7 +7,6 @@
 
 #include "src/objects/struct.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -33,7 +32,7 @@ class PropertyDescriptorObject
                               HasWritableBit::kMask | HasValueBit::kMask |
                               HasGetBit::kMask | HasSetBit::kMask;
 
-  TQ_OBJECT_CONSTRUCTORS(PropertyDescriptorObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PropertyDescriptorObject)
 };
 
 }  // namespace internal

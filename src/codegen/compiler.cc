@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <memory>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/asmjs/asm-js.h"
 #include "src/ast/prettyprinter.h"
 #include "src/ast/scopes.h"
@@ -28,22 +28,27 @@
 #include "src/debug/liveedit.h"
 #include "src/diagnostics/code-tracer.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-inl.h"
 #include "src/execution/isolate.h"
 #include "src/execution/runtime-profiler.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
+#include "src/handles/handles-inl.h"
+#include "src/handles/maybe-handles-inl.h"
 #include "src/handles/maybe-handles.h"
-#include "src/heap/heap-inl.h"
-#include "src/heap/local-factory-inl.h"
-#include "src/heap/local-heap-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/local-factory.h"
+#include "src/heap/local-heap.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/interpreter.h"
-#include "src/logging/log-inl.h"
-#include "src/objects/feedback-cell-inl.h"
+#include "src/logging/log.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/is-compiled-scope-inl.h"
+#include "src/objects/js-function.h"
 #include "src/objects/map.h"
 #include "src/objects/object-list-macros.h"
+#include "src/objects/scope-info.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/string.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parser.h"
 #include "src/parsing/parsing.h"
@@ -51,7 +56,10 @@
 #include "src/parsing/scanner-character-streams.h"
 #include "src/snapshot/code-serializer.h"
 #include "src/utils/ostreams.h"
+#include "src/wasm/wasm-objects.h"
 #include "src/zone/zone-list-inl.h"  // crbug.com/v8/8816
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

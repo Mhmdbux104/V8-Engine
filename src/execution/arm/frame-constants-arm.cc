@@ -6,7 +6,7 @@
 
 #include "src/execution/arm/frame-constants-arm.h"
 
-#include "src/codegen/arm/assembler-arm-inl.h"
+#include "src/codegen/arm/assembler-arm.h"
 #include "src/execution/frame-constants.h"
 #include "src/execution/frames.h"
 

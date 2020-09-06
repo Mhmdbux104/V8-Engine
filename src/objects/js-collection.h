@@ -7,7 +7,6 @@
 
 #include "src/objects/js-collection-iterator.h"
 #include "src/objects/objects.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -22,7 +21,7 @@ class JSCollection
  public:
   static const int kAddFunctionDescriptorIndex = 3;
 
-  TQ_OBJECT_CONSTRUCTORS(JSCollection)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSCollection)
 };
 
 // The JSSet describes EcmaScript Harmony sets
@@ -36,7 +35,7 @@ class JSSet : public TorqueGeneratedJSSet<JSSet, JSCollection> {
   DECL_PRINTER(JSSet)
   DECL_VERIFIER(JSSet)
 
-  TQ_OBJECT_CONSTRUCTORS(JSSet)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSSet)
 };
 
 class JSSetIterator
@@ -46,9 +45,9 @@ class JSSetIterator
   DECL_PRINTER(JSSetIterator)
   DECL_VERIFIER(JSSetIterator)
 
-  DECL_CAST(JSSetIterator)
+  DECL_CAST_NONINLINE(JSSetIterator)
 
-  OBJECT_CONSTRUCTORS(JSSetIterator,
+  OBJECT_CONSTRUCTORS_NONINLINE(JSSetIterator,
                       OrderedHashTableIterator<JSSetIterator, OrderedHashSet>);
 };
 
@@ -63,7 +62,7 @@ class JSMap : public TorqueGeneratedJSMap<JSMap, JSCollection> {
   DECL_PRINTER(JSMap)
   DECL_VERIFIER(JSMap)
 
-  TQ_OBJECT_CONSTRUCTORS(JSMap)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSMap)
 };
 
 class JSMapIterator
@@ -73,13 +72,13 @@ class JSMapIterator
   DECL_PRINTER(JSMapIterator)
   DECL_VERIFIER(JSMapIterator)
 
-  DECL_CAST(JSMapIterator)
+  DECL_CAST_NONINLINE(JSMapIterator)
 
   // Returns the current value of the iterator. This should only be called when
   // |HasMore| returns true.
-  inline Object CurrentValue();
+  Object CurrentValue();
 
-  OBJECT_CONSTRUCTORS(JSMapIterator,
+  OBJECT_CONSTRUCTORS_NONINLINE(JSMapIterator,
                       OrderedHashTableIterator<JSMapIterator, OrderedHashMap>);
 };
 
@@ -106,7 +105,7 @@ class JSWeakCollection
 
   static const int kHeaderSizeOfAllWeakCollections = kHeaderSize;
 
-  TQ_OBJECT_CONSTRUCTORS(JSWeakCollection)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSWeakCollection)
 };
 
 // The JSWeakMap describes EcmaScript Harmony weak maps
@@ -117,7 +116,7 @@ class JSWeakMap : public TorqueGeneratedJSWeakMap<JSWeakMap, JSWeakCollection> {
   DECL_VERIFIER(JSWeakMap)
 
   STATIC_ASSERT(kHeaderSize == kHeaderSizeOfAllWeakCollections);
-  TQ_OBJECT_CONSTRUCTORS(JSWeakMap)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSWeakMap)
 };
 
 // The JSWeakSet describes EcmaScript Harmony weak sets
@@ -128,7 +127,7 @@ class JSWeakSet : public TorqueGeneratedJSWeakSet<JSWeakSet, JSWeakCollection> {
   DECL_VERIFIER(JSWeakSet)
 
   STATIC_ASSERT(kHeaderSize == kHeaderSizeOfAllWeakCollections);
-  TQ_OBJECT_CONSTRUCTORS(JSWeakSet)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSWeakSet)
 };
 
 }  // namespace internal

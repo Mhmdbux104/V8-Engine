@@ -6,7 +6,6 @@
 // Copyright 2016 the V8 project authors. All rights reserved.
 
 #include "src/base/debug/stack_trace.h"
-
 #include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
@@ -18,17 +17,14 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
-
 #include <map>
 #include <memory>
 #include <ostream>
 #include <string>
 #include <vector>
-
 #if V8_LIBC_GLIBC || V8_LIBC_BSD || V8_LIBC_UCLIBC || V8_OS_SOLARIS
 #define HAVE_EXECINFO_H 1
 #endif
-
 #if HAVE_EXECINFO_H
 #include <cxxabi.h>
 #include <execinfo.h>
@@ -36,7 +32,6 @@
 #if V8_OS_MACOSX
 #include <AvailabilityMacros.h>
 #endif
-
 #include "src/base/build_config.h"
 #include "src/base/free_deleter.h"
 #include "src/base/logging.h"

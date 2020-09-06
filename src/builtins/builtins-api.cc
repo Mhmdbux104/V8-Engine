@@ -2,16 +2,25 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/api/api-arguments-inl.h"
+#include "src/api/api-arguments.h"
 #include "src/api/api-natives.h"
-#include "src/builtins/builtins-utils-inl.h"
+#include "src/api/convert-inl.h"
+#include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
+#include "src/handles/handles-inl.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/api-callbacks.h"
+#include "src/objects/js-function.h"
+#include "src/objects/map.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/prototype.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/objects/templates.h"
 #include "src/objects/visitors.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

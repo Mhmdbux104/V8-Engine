@@ -6,10 +6,13 @@
 
 #include <vector>
 
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-search.h"
-#include "src/strings/unicode-inl.h"
+#include "src/strings/unicode.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/utils/memcopy.h"
 
 namespace v8 {
 namespace internal {

@@ -13,7 +13,9 @@
 #include "src/execution/frames.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/feedback-vector.h"
+#include "src/objects/objects.h"
 #include "src/zone/zone.h"
 
 namespace v8 {

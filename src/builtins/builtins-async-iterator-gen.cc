@@ -10,6 +10,8 @@
 #include "src/codegen/code-stub-assembler.h"
 #include "src/execution/frames-inl.h"
 
+#include "src/objects/js-promise.h"
+
 namespace v8 {
 namespace internal {
 

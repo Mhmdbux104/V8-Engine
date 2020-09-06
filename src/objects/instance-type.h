@@ -7,11 +7,9 @@
 
 #include "src/objects/elements-kind.h"
 #include "src/objects/objects-definitions.h"
-
+#include "torque-generated/instance-types-tq.h"
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
-
-#include "torque-generated/instance-types-tq.h"
 
 namespace v8 {
 namespace internal {
@@ -231,7 +229,7 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
 
 namespace InstanceTypeChecker {
 #define IS_TYPE_FUNCTION_DECL(Type, ...) \
-  V8_INLINE bool Is##Type(InstanceType instance_type);
+   bool Is##Type(InstanceType instance_type);
 
 INSTANCE_TYPE_CHECKERS(IS_TYPE_FUNCTION_DECL)
 
@@ -241,6 +239,8 @@ TYPED_ARRAYS(TYPED_ARRAY_IS_TYPE_FUNCTION_DECL)
 #undef TYPED_ARRAY_IS_TYPE_FUNCTION_DECL
 
 #undef IS_TYPE_FUNCTION_DECL
+
+V8_INLINE bool IsHeapObject(InstanceType instance_type) { return true; }
 }  // namespace InstanceTypeChecker
 
 // This list must contain only maps that are shared by all objects of their

@@ -9,7 +9,6 @@
 // src/trap-handler.
 
 #include "src/trap-handler/trap-handler.h"
-
 #include <atomic>
 
 namespace v8 {

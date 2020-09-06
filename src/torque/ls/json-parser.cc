@@ -5,6 +5,7 @@
 #include "src/torque/ls/json-parser.h"
 
 #include <cctype>
+
 #include "src/torque/earley-parser.h"
 
 namespace v8 {

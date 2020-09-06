@@ -3,10 +3,8 @@
 // found in the LICENSE file.
 
 #include "include/cppgc/internal/persistent-node.h"
-
 #include <algorithm>
 #include <numeric>
-
 #include "include/cppgc/persistent.h"
 
 namespace cppgc {

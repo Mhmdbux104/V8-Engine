@@ -38,12 +38,12 @@ class MarkingBarrier {
   void Write(Map host, DescriptorArray, int number_of_own_descriptors);
 
   // Returns true if the slot needs to be recorded.
-  inline bool MarkValue(HeapObject host, HeapObject value);
+  bool MarkValue(HeapObject host, HeapObject value);
 
  private:
   using MarkingState = MarkCompactCollector::MarkingState;
 
-  inline bool WhiteToGreyAndPush(HeapObject value);
+  bool WhiteToGreyAndPush(HeapObject value);
 
   void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target);
 

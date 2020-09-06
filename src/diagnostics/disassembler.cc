@@ -19,7 +19,7 @@
 #include "src/diagnostics/disasm.h"
 #include "src/execution/isolate-data.h"
 #include "src/ic/ic.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/strings/string-stream.h"
 #include "src/utils/vector.h"

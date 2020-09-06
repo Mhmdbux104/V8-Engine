@@ -21,7 +21,6 @@
 #include "testing/gtest/include/gtest/gtest_prod.h"
 #include "torque-generated/bit-fields-tq.h"
 #include "torque-generated/field-offsets-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -59,19 +58,19 @@ class WasmJSFunctionData;
 class PreparseData
     : public TorqueGeneratedPreparseData<PreparseData, HeapObject> {
  public:
-  inline int inner_start_offset() const;
-  inline ObjectSlot inner_data_start() const;
+  int inner_start_offset() const;
+  ObjectSlot inner_data_start() const;
 
-  inline byte get(int index) const;
-  inline void set(int index, byte value);
-  inline void copy_in(int index, const byte* buffer, int length);
+  byte get(int index) const;
+  void set(int index, byte value);
+  void copy_in(int index, const byte* buffer, int length);
 
-  inline PreparseData get_child(int index) const;
-  inline void set_child(int index, PreparseData value,
+  PreparseData get_child(int index) const;
+  void set_child(int index, PreparseData value,
                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   // Clear uninitialized padding space.
-  inline void clear_padding();
+  void clear_padding();
 
   DECL_PRINTER(PreparseData)
   DECL_VERIFIER(PreparseData)
@@ -88,10 +87,10 @@ class PreparseData
     return InnerOffset(data_length) + children_length * kTaggedSize;
   }
 
-  TQ_OBJECT_CONSTRUCTORS(PreparseData)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PreparseData)
 
  private:
-  inline Object get_child_raw(int index) const;
+  Object get_child_raw(int index) const;
 };
 
 // Abstract class representing extra data for an uncompiled function, which is
@@ -100,10 +99,10 @@ class UncompiledData
     : public TorqueGeneratedUncompiledData<UncompiledData, HeapObject> {
  public:
   template <typename LocalIsolate>
-  inline void Init(LocalIsolate* isolate, String inferred_name,
+  void Init(LocalIsolate* isolate, String inferred_name,
                    int start_position, int end_position);
 
-  inline void InitAfterBytecodeFlush(
+  void InitAfterBytecodeFlush(
       String inferred_name, int start_position, int end_position,
       std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
           gc_notify_updated_slot);
@@ -112,7 +111,7 @@ class UncompiledData
       FixedBodyDescriptor<kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset,
                           kHeaderSize>;
 
-  TQ_OBJECT_CONSTRUCTORS(UncompiledData)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(UncompiledData)
 };
 
 // Class representing data for an uncompiled function that does not have any
@@ -127,7 +126,7 @@ class UncompiledDataWithoutPreparseData
   // No extra fields compared to UncompiledData.
   using BodyDescriptor = UncompiledData::BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(UncompiledDataWithoutPreparseData)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(UncompiledDataWithoutPreparseData)
 };
 
 // Class representing data for an uncompiled function that has pre-parsed scope
@@ -139,7 +138,7 @@ class UncompiledDataWithPreparseData
   DECL_PRINTER(UncompiledDataWithPreparseData)
 
   template <typename LocalIsolate>
-  inline void Init(LocalIsolate* isolate, String inferred_name,
+  void Init(LocalIsolate* isolate, String inferred_name,
                    int start_position, int end_position,
                    PreparseData scope_data);
 
@@ -148,29 +147,29 @@ class UncompiledDataWithPreparseData
       FixedBodyDescriptor<kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset,
                           kSize>>;
 
-  TQ_OBJECT_CONSTRUCTORS(UncompiledDataWithPreparseData)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(UncompiledDataWithPreparseData)
 };
 
 class InterpreterData : public Struct {
  public:
-  DECL_ACCESSORS(bytecode_array, BytecodeArray)
-  DECL_ACCESSORS(interpreter_trampoline, Code)
+  DECL_ACCESSORS_NONINLINE(bytecode_array, BytecodeArray)
+  DECL_ACCESSORS_NONINLINE(interpreter_trampoline, Code)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(Struct::kHeaderSize,
                                 TORQUE_GENERATED_INTERPRETER_DATA_FIELDS)
 
-  DECL_CAST(InterpreterData)
+  DECL_CAST_NONINLINE(InterpreterData)
   DECL_PRINTER(InterpreterData)
   DECL_VERIFIER(InterpreterData)
 
-  OBJECT_CONSTRUCTORS(InterpreterData, Struct);
+  OBJECT_CONSTRUCTORS_NONINLINE(InterpreterData, Struct);
 };
 
 // SharedFunctionInfo describes the JSFunction information that can be
 // shared by multiple instances of the function.
 class SharedFunctionInfo : public HeapObject {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   DEFINE_TORQUE_GENERATED_SHARED_FUNCTION_INFO_FLAGS()
   DEFINE_TORQUE_GENERATED_SHARED_FUNCTION_INFO_FLAGS2()
 
@@ -185,19 +184,19 @@ class SharedFunctionInfo : public HeapObject {
       Smi::zero();
 
   // [name]: Returns shared name if it exists or an empty string otherwise.
-  inline String Name() const;
-  inline void SetName(String name);
+  String Name() const;
+  void SetName(String name);
 
   // Get the code object which represents the execution of this function.
   V8_EXPORT_PRIVATE Code GetCode() const;
 
   // Get the abstract code associated with the function, which will either be
   // a Code object or a BytecodeArray.
-  inline AbstractCode abstract_code();
+  AbstractCode abstract_code();
 
   // Tells whether or not this shared function info has an attached
   // BytecodeArray.
-  inline bool IsInterpreted() const;
+  bool IsInterpreted() const;
 
   // Set up the link between shared function info and the script. The shared
   // function info is added to the list on the script.
@@ -216,14 +215,14 @@ class SharedFunctionInfo : public HeapObject {
   static const int kNotFound = -1;
 
   // [scope_info]: Scope info.
-  DECL_ACCESSORS(scope_info, ScopeInfo)
+  DECL_ACCESSORS_NONINLINE(scope_info, ScopeInfo)
 
   // Set scope_info without moving the existing name onto the ScopeInfo.
-  inline void set_raw_scope_info(ScopeInfo scope_info,
+  void set_raw_scope_info(ScopeInfo scope_info,
                                  WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
-  inline bool is_script() const;
-  inline bool needs_script_context() const;
+  bool is_script() const;
+  bool needs_script_context() const;
 
   // End position of this function in the script source.
   V8_EXPORT_PRIVATE int EndPosition() const;
@@ -237,58 +236,58 @@ class SharedFunctionInfo : public HeapObject {
 
   // [outer scope info | feedback metadata] Shared storage for outer scope info
   // (on uncompiled functions) and feedback metadata (on compiled functions).
-  DECL_ACCESSORS(raw_outer_scope_info_or_feedback_metadata, HeapObject)
+  DECL_ACCESSORS_NONINLINE(raw_outer_scope_info_or_feedback_metadata, HeapObject)
 
   // Get the outer scope info whether this function is compiled or not.
-  inline bool HasOuterScopeInfo() const;
-  inline ScopeInfo GetOuterScopeInfo() const;
+  bool HasOuterScopeInfo() const;
+  ScopeInfo GetOuterScopeInfo() const;
 
   // [feedback metadata] Metadata template for feedback vectors of instances of
   // this function.
-  inline bool HasFeedbackMetadata() const;
-  DECL_ACCESSORS(feedback_metadata, FeedbackMetadata)
+  bool HasFeedbackMetadata() const;
+  DECL_ACCESSORS_NONINLINE(feedback_metadata, FeedbackMetadata)
 
   // Returns if this function has been compiled yet. Note: with bytecode
   // flushing, any GC after this call is made could cause the function
   // to become uncompiled. If you need to ensure the function remains compiled
   // for some period of time, use IsCompiledScope instead.
-  inline bool is_compiled() const;
+  bool is_compiled() const;
 
   // Returns an IsCompiledScope which reports whether the function is compiled,
   // and if compiled, will avoid the function becoming uncompiled while it is
   // held.
   template <typename LocalIsolate>
-  inline IsCompiledScope is_compiled_scope(LocalIsolate* isolate) const;
+  IsCompiledScope is_compiled_scope(LocalIsolate* isolate) const;
 
   // [length]: The function length - usually the number of declared parameters.
   // Use up to 2^16-2 parameters (16 bits of values, where one is reserved for
   // kDontAdaptArgumentsSentinel). The value is only reliable when the function
   // has been compiled.
-  inline uint16_t length() const;
-  inline void set_length(int value);
+  uint16_t length() const;
+  void set_length(int value);
 
   // [internal formal parameter count]: The declared number of parameters.
   // For subclass constructors, also includes new.target.
   // The size of function's frame is internal_formal_parameter_count + 1.
-  DECL_UINT16_ACCESSORS(internal_formal_parameter_count)
+  DECL_UINT16_ACCESSORS_NONINLINE(internal_formal_parameter_count)
 
   // Set the formal parameter count so the function code will be
   // called without using argument adaptor frames.
-  inline void DontAdaptArguments();
+  void DontAdaptArguments();
 
   // [expected_nof_properties]: Expected number of properties for the
   // function. The value is only reliable when the function has been compiled.
-  DECL_UINT8_ACCESSORS(expected_nof_properties)
+  DECL_UINT8_ACCESSORS_NONINLINE(expected_nof_properties)
 
   // [function_literal_id] - uniquely identifies the FunctionLiteral this
   // SharedFunctionInfo represents within its script, or -1 if this
   // SharedFunctionInfo object doesn't correspond to a parsed FunctionLiteral.
-  DECL_INT32_ACCESSORS(function_literal_id)
+  DECL_INT32_ACCESSORS_NONINLINE(function_literal_id)
 
 #if V8_SFI_HAS_UNIQUE_ID
   // [unique_id] - For --trace-maps purposes, an identifier that's persistent
   // even if the GC moves this SharedFunctionInfo.
-  DECL_INT_ACCESSORS(unique_id)
+  DECL_INT_ACCESSORS_NONINLINE(unique_id)
 #endif
 
   // [function data]: This field holds some additional data for function.
@@ -304,55 +303,55 @@ class SharedFunctionInfo : public HeapObject {
   //  - a UncompiledDataWithPreparseData for lazy compilation
   //    [HasUncompiledDataWithPreparseData()]
   //  - a WasmExportedFunctionData for Wasm [HasWasmExportedFunctionData()]
-  DECL_ACCESSORS(function_data, Object)
+  DECL_ACCESSORS_NONINLINE(function_data, Object)
 
-  inline bool IsApiFunction() const;
-  inline bool is_class_constructor() const;
-  inline FunctionTemplateInfo get_api_func_data() const;
-  inline void set_api_func_data(FunctionTemplateInfo data);
-  inline bool HasBytecodeArray() const;
-  inline BytecodeArray GetBytecodeArray() const;
-  inline void set_bytecode_array(BytecodeArray bytecode);
-  inline Code InterpreterTrampoline() const;
-  inline bool HasInterpreterData() const;
-  inline InterpreterData interpreter_data() const;
-  inline void set_interpreter_data(InterpreterData interpreter_data);
-  inline BytecodeArray GetDebugBytecodeArray() const;
-  inline void SetDebugBytecodeArray(BytecodeArray bytecode);
-  inline bool HasAsmWasmData() const;
-  inline AsmWasmData asm_wasm_data() const;
-  inline void set_asm_wasm_data(AsmWasmData data);
+  bool IsApiFunction() const;
+  bool is_class_constructor() const;
+  FunctionTemplateInfo get_api_func_data() const;
+  void set_api_func_data(FunctionTemplateInfo data);
+  bool HasBytecodeArray() const;
+  BytecodeArray GetBytecodeArray() const;
+  void set_bytecode_array(BytecodeArray bytecode);
+  Code InterpreterTrampoline() const;
+  bool HasInterpreterData() const;
+  InterpreterData interpreter_data() const;
+  void set_interpreter_data(InterpreterData interpreter_data);
+  BytecodeArray GetDebugBytecodeArray() const;
+  void SetDebugBytecodeArray(BytecodeArray bytecode);
+  bool HasAsmWasmData() const;
+  AsmWasmData asm_wasm_data() const;
+  void set_asm_wasm_data(AsmWasmData data);
 
   // builtin_id corresponds to the auto-generated Builtins::Name id.
-  inline bool HasBuiltinId() const;
-  inline int builtin_id() const;
-  inline void set_builtin_id(int builtin_id);
-  inline bool HasUncompiledData() const;
-  inline UncompiledData uncompiled_data() const;
-  inline void set_uncompiled_data(UncompiledData data);
-  inline bool HasUncompiledDataWithPreparseData() const;
-  inline UncompiledDataWithPreparseData uncompiled_data_with_preparse_data()
+  bool HasBuiltinId() const;
+  int builtin_id() const;
+  void set_builtin_id(int builtin_id);
+  bool HasUncompiledData() const;
+  UncompiledData uncompiled_data() const;
+  void set_uncompiled_data(UncompiledData data);
+  bool HasUncompiledDataWithPreparseData() const;
+  UncompiledDataWithPreparseData uncompiled_data_with_preparse_data()
       const;
-  inline void set_uncompiled_data_with_preparse_data(
+  void set_uncompiled_data_with_preparse_data(
       UncompiledDataWithPreparseData data);
-  inline bool HasUncompiledDataWithoutPreparseData() const;
-  inline bool HasWasmExportedFunctionData() const;
+  bool HasUncompiledDataWithoutPreparseData() const;
+  bool HasWasmExportedFunctionData() const;
   WasmExportedFunctionData wasm_exported_function_data() const;
-  inline bool HasWasmJSFunctionData() const;
+  bool HasWasmJSFunctionData() const;
   WasmJSFunctionData wasm_js_function_data() const;
-  inline bool HasWasmCapiFunctionData() const;
+  bool HasWasmCapiFunctionData() const;
   WasmCapiFunctionData wasm_capi_function_data() const;
 
   // Clear out pre-parsed scope data from UncompiledDataWithPreparseData,
   // turning it into UncompiledDataWithoutPreparseData.
-  inline void ClearPreparseData();
+  void ClearPreparseData();
 
   // The inferred_name is inferred from variable or property assignment of this
   // function. It is used to facilitate debugging and profiling of JavaScript
   // code written in OO style, where almost all functions are anonymous but are
   // assigned to object properties.
-  inline bool HasInferredName();
-  inline String inferred_name();
+  bool HasInferredName();
+  String inferred_name();
 
   // Break infos are contained in DebugInfo, this is a convenience method
   // to simplify access.
@@ -373,91 +372,91 @@ class SharedFunctionInfo : public HeapObject {
   // [script_or_debug_info]: One of:
   //  - Script from which the function originates.
   //  - a DebugInfo which holds the actual script [HasDebugInfo()].
-  DECL_ACCESSORS(script_or_debug_info, HeapObject)
+  DECL_ACCESSORS_NONINLINE(script_or_debug_info, HeapObject)
 
-  inline HeapObject script() const;
-  inline void set_script(HeapObject script);
+  HeapObject script() const;
+  void set_script(HeapObject script);
 
   // True if the underlying script was parsed and compiled in REPL mode.
-  inline bool is_repl_mode() const;
+  bool is_repl_mode() const;
 
   // The function is subject to debugging if a debug info is attached.
-  inline bool HasDebugInfo() const;
-  inline DebugInfo GetDebugInfo() const;
-  inline void SetDebugInfo(DebugInfo debug_info);
+  bool HasDebugInfo() const;
+  DebugInfo GetDebugInfo() const;
+  void SetDebugInfo(DebugInfo debug_info);
 
   // The offset of the 'function' token in the script source relative to the
   // start position. Can return kFunctionTokenOutOfRange if offset doesn't
   // fit in 16 bits.
-  DECL_UINT16_ACCESSORS(raw_function_token_offset)
+  DECL_UINT16_ACCESSORS_NONINLINE(raw_function_token_offset)
 
   // The position of the 'function' token in the script source. Can return
   // kNoSourcePosition if raw_function_token_offset() returns
   // kFunctionTokenOutOfRange.
-  inline int function_token_position() const;
+  int function_token_position() const;
 
   // Returns true if the function has shared name.
-  inline bool HasSharedName() const;
+  bool HasSharedName() const;
 
   // [flags] Bit field containing various flags about the function.
-  DECL_INT32_ACCESSORS(flags)
-  DECL_UINT8_ACCESSORS(flags2)
+  DECL_INT32_ACCESSORS_NONINLINE(flags)
+  DECL_UINT8_ACCESSORS_NONINLINE(flags2)
 
   // True if the outer class scope contains a private brand for
   // private instance methdos.
-  DECL_BOOLEAN_ACCESSORS(class_scope_has_private_brand)
-  DECL_BOOLEAN_ACCESSORS(has_static_private_methods_or_accessors)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(class_scope_has_private_brand)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(has_static_private_methods_or_accessors)
 
   // True if a Code object associated with this SFI has been inserted into the
   // compilation cache. Note that the cache entry may be removed by aging,
   // hence the 'may'.
-  DECL_BOOLEAN_ACCESSORS(may_have_cached_code)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(may_have_cached_code)
 
   // Returns the cached Code object for this SFI if it exists, an empty handle
   // otherwise.
   MaybeHandle<Code> TryGetCachedCode(Isolate* isolate);
 
   // Is this function a top-level function (scripts, evals).
-  DECL_BOOLEAN_ACCESSORS(is_toplevel)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_toplevel)
 
   // Indicates if this function can be lazy compiled.
-  DECL_BOOLEAN_ACCESSORS(allows_lazy_compilation)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(allows_lazy_compilation)
 
   // Indicates the language mode.
-  inline LanguageMode language_mode() const;
-  inline void set_language_mode(LanguageMode language_mode);
+  LanguageMode language_mode() const;
+  void set_language_mode(LanguageMode language_mode);
 
   // How the function appears in source text.
-  DECL_PRIMITIVE_ACCESSORS(syntax_kind, FunctionSyntaxKind)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(syntax_kind, FunctionSyntaxKind)
 
   // Indicates whether the source is implicitly wrapped in a function.
-  inline bool is_wrapped() const;
+  bool is_wrapped() const;
 
   // True if the function has any duplicated parameter names.
-  DECL_BOOLEAN_ACCESSORS(has_duplicate_parameters)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(has_duplicate_parameters)
 
   // Indicates whether the function is a native function.
   // These needs special treatment in .call and .apply since
   // null passed as the receiver should not be translated to the
   // global object.
-  DECL_BOOLEAN_ACCESSORS(native)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(native)
 
   // Indicates that asm->wasm conversion failed and should not be re-attempted.
-  DECL_BOOLEAN_ACCESSORS(is_asm_wasm_broken)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_asm_wasm_broken)
 
   // Indicates that the function was created by the Function function.
   // Though it's anonymous, toString should treat it as if it had the name
   // "anonymous".  We don't set the name itself so that the system does not
   // see a binding for it.
-  DECL_BOOLEAN_ACCESSORS(name_should_print_as_anonymous)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(name_should_print_as_anonymous)
 
   // Indicates that the function represented by the shared function info was
   // classed as an immediately invoked function execution (IIFE) function and
   // is only executed once.
-  DECL_BOOLEAN_ACCESSORS(is_oneshot_iife)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_oneshot_iife)
 
   // Whether or not the number of expected properties may change.
-  DECL_BOOLEAN_ACCESSORS(are_properties_final)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(are_properties_final)
 
   // Indicates that the function represented by the shared function info
   // cannot observe the actual parameters passed at a call site, which
@@ -468,35 +467,35 @@ class SharedFunctionInfo : public HeapObject {
   // to this function even in the presence of arguments mismatch.
   // See http://bit.ly/v8-faster-calls-with-arguments-mismatch for more
   // information on this.
-  DECL_BOOLEAN_ACCESSORS(is_safe_to_skip_arguments_adaptor)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_safe_to_skip_arguments_adaptor)
 
   // Indicates that the function has been reported for binary code coverage.
-  DECL_BOOLEAN_ACCESSORS(has_reported_binary_coverage)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(has_reported_binary_coverage)
 
   // Indicates that the private name lookups inside the function skips the
   // closest outer class scope.
-  DECL_BOOLEAN_ACCESSORS(private_name_lookup_skips_outer_class)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(private_name_lookup_skips_outer_class)
 
-  inline FunctionKind kind() const;
+  FunctionKind kind() const;
 
   // Defines the index in a native context of closure's map instantiated using
   // this shared function info.
-  DECL_INT_ACCESSORS(function_map_index)
+  DECL_INT_ACCESSORS_NONINLINE(function_map_index)
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
-  inline void clear_padding();
+  void clear_padding();
 
   // Recalculates the |map_index| value after modifications of this shared info.
-  inline void UpdateFunctionMapIndex();
+  void UpdateFunctionMapIndex();
 
   // Indicates whether optimizations have been disabled for this shared function
   // info. If we cannot optimize the function we disable optimization to avoid
   // spending time attempting to optimize it again.
-  inline bool optimization_disabled() const;
+  bool optimization_disabled() const;
 
   // The reason why optimization was disabled.
-  inline BailoutReason disable_optimization_reason() const;
+  BailoutReason disable_optimization_reason() const;
 
   // Disable (further) attempted optimization of all functions sharing this
   // shared function info.
@@ -506,7 +505,7 @@ class SharedFunctionInfo : public HeapObject {
   // initializer. This flag is set when creating the
   // SharedFunctionInfo as a reminder to emit the initializer call
   // when generating code later.
-  DECL_BOOLEAN_ACCESSORS(requires_instance_members_initializer)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(requires_instance_members_initializer)
 
   // [source code]: Source code for the function.
   bool HasSourceCode() const;
@@ -518,14 +517,14 @@ class SharedFunctionInfo : public HeapObject {
   // - internal break points
   // - coverage and type profile
   // - error stack trace
-  inline bool IsSubjectToDebugging() const;
+  bool IsSubjectToDebugging() const;
 
   // Whether this function is defined in user-provided JavaScript code.
-  inline bool IsUserJavaScript() const;
+  bool IsUserJavaScript() const;
 
   // True if one can flush compiled code from this function, in such a way that
   // it can later be re-compiled.
-  inline bool CanDiscardCompiled() const;
+  bool CanDiscardCompiled() const;
 
   // Flush compiled data from this function, setting it back to CompileLazy and
   // clearing any compiled metadata.
@@ -543,7 +542,7 @@ class SharedFunctionInfo : public HeapObject {
   // Returns true if the function has old bytecode that could be flushed. This
   // function shouldn't access any flags as it is used by concurrent marker.
   // Hence it takes the mode as an argument.
-  inline bool ShouldFlushBytecode(BytecodeFlushMode mode);
+  bool ShouldFlushBytecode(BytecodeFlushMode mode);
 
   enum Inlineability {
     kIsInlineable,
@@ -565,7 +564,7 @@ class SharedFunctionInfo : public HeapObject {
   // Returns `false` if formal parameters include rest parameters, optional
   // parameters, or destructuring parameters.
   // TODO(caitp): make this a flag set during parsing
-  inline bool has_simple_parameters();
+  bool has_simple_parameters();
 
   // Initialize a SharedFunctionInfo from a parsed function literal.
   template <typename LocalIsolate>
@@ -591,14 +590,14 @@ class SharedFunctionInfo : public HeapObject {
   // Hash based on function literal id and script id.
   V8_EXPORT_PRIVATE uint32_t Hash();
 
-  inline bool construct_as_builtin() const;
+  bool construct_as_builtin() const;
 
   // Determines and sets the ConstructAsBuiltinBit in |flags|, based on the
   // |function_data|. Must be called when creating the SFI after other fields
   // are initialized. The ConstructAsBuiltinBit determines whether
   // JSBuiltinsConstructStub or JSConstructStubGeneric should be called to
   // construct this function.
-  inline void CalculateConstructAsBuiltin();
+  void CalculateConstructAsBuiltin();
 
   // Dispatched behavior.
   DECL_PRINTER(SharedFunctionInfo)
@@ -627,7 +626,7 @@ class SharedFunctionInfo : public HeapObject {
     DISALLOW_COPY_AND_ASSIGN(ScriptIterator);
   };
 
-  DECL_CAST(SharedFunctionInfo)
+  DECL_CAST_NONINLINE(SharedFunctionInfo)
 
   // Constants.
   static const int kMaximumFunctionTokenOffset = kMaxUInt16 - 1;
@@ -652,7 +651,7 @@ class SharedFunctionInfo : public HeapObject {
   // Indicates that this function uses a super property (or an eval that may
   // use a super property).
   // This is needed to set up the [[HomeObject]] on the function instance.
-  inline bool needs_home_object() const;
+  bool needs_home_object() const;
 
  private:
 #ifdef VERIFY_HEAP
@@ -661,11 +660,11 @@ class SharedFunctionInfo : public HeapObject {
 
   // [name_or_scope_info]: Function name string, kNoSharedNameSentinel or
   // ScopeInfo.
-  DECL_ACCESSORS(name_or_scope_info, Object)
+  DECL_ACCESSORS_NONINLINE(name_or_scope_info, Object)
 
   // [outer scope info] The outer scope info, needed to lazily parse this
   // function.
-  DECL_ACCESSORS(outer_scope_info, HeapObject)
+  DECL_ACCESSORS_NONINLINE(outer_scope_info, HeapObject)
 
   // [is_oneshot_iife_or_properties_are_final]: This bit is used to track
   // two mutually exclusive cases. Either this SharedFunctionInfo is
@@ -673,20 +672,20 @@ class SharedFunctionInfo : public HeapObject {
   // are mutually exclusive because the properties final bit is only used by
   // class constructors to handle lazily parsed properties and class
   // constructors can never be oneshot iifes.
-  DECL_BOOLEAN_ACCESSORS(is_oneshot_iife_or_properties_are_final)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_oneshot_iife_or_properties_are_final)
 
-  inline void set_kind(FunctionKind kind);
+  void set_kind(FunctionKind kind);
 
-  inline void set_needs_home_object(bool value);
+  void set_needs_home_object(bool value);
 
-  inline uint16_t get_property_estimate_from_literal(FunctionLiteral* literal);
+  uint16_t get_property_estimate_from_literal(FunctionLiteral* literal);
 
   template <typename Impl>
   friend class FactoryBase;
   friend class V8HeapExplorer;
   FRIEND_TEST(PreParserTest, LazyFunctionLength);
 
-  OBJECT_CONSTRUCTORS(SharedFunctionInfo, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(SharedFunctionInfo, HeapObject);
 };
 
 // Printing support.
@@ -702,8 +701,8 @@ struct SourceCodeOf {
 // the scope is retained.
 class IsCompiledScope {
  public:
-  inline IsCompiledScope(const SharedFunctionInfo shared, Isolate* isolate);
-  inline IsCompiledScope(const SharedFunctionInfo shared,
+  IsCompiledScope(const SharedFunctionInfo shared, Isolate* isolate);
+  IsCompiledScope(const SharedFunctionInfo shared,
                          LocalIsolate* isolate);
   inline IsCompiledScope() : retain_bytecode_(), is_compiled_(false) {}
 

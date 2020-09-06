@@ -12,7 +12,7 @@
 #include "src/codegen/code-stub-assembler.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/execution/protectors.h"
-#include "src/heap/factory-inl.h"
+#include "src/heap/factory.h"
 #include "src/logging/counters.h"
 #include "src/objects/js-regexp-string-iterator.h"
 #include "src/objects/js-regexp.h"

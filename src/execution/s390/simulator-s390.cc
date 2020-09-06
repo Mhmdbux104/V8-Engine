@@ -6,11 +6,9 @@
 
 // Only build the simulator if not compiling for real s390 hardware.
 #if defined(USE_SIMULATOR)
-
 #include <stdarg.h>
 #include <stdlib.h>
 #include <cmath>
-
 #include "src/base/bits.h"
 #include "src/base/once.h"
 #include "src/codegen/assembler.h"
@@ -19,8 +17,8 @@
 #include "src/codegen/s390/constants-s390.h"
 #include "src/diagnostics/disasm.h"
 #include "src/heap/combined-heap.h"
-#include "src/heap/heap-inl.h"  // For CodeSpaceMemoryModificationScope.
-#include "src/objects/objects-inl.h"
+#include "src/heap/heap.h"
+#include "src/objects/objects.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/utils/ostreams.h"
 

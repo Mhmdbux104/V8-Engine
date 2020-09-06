@@ -3,13 +3,10 @@
 // found in the LICENSE file.
 
 #include "src/execution/arm/simulator-arm.h"
-
 #if defined(USE_SIMULATOR)
-
 #include <stdarg.h>
 #include <stdlib.h>
 #include <cmath>
-
 #include "src/base/bits.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/memory.h"
@@ -19,8 +16,8 @@
 #include "src/codegen/macro-assembler.h"
 #include "src/diagnostics/disasm.h"
 #include "src/heap/combined-heap.h"
-#include "src/heap/heap-inl.h"  // For CodeSpaceMemoryModificationScope.
-#include "src/objects/objects-inl.h"
+#include "src/heap/heap.h"
+#include "src/objects/objects.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"

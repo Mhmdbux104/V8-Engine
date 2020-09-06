@@ -57,7 +57,7 @@ class CodeCreateEventRecord : public CodeEventRecord {
   CodeEntry* entry;
   unsigned instruction_size;
 
-  V8_INLINE void UpdateCodeMap(CodeMap* code_map);
+   void UpdateCodeMap(CodeMap* code_map);
 };
 
 
@@ -66,7 +66,7 @@ class CodeMoveEventRecord : public CodeEventRecord {
   Address from_instruction_start;
   Address to_instruction_start;
 
-  V8_INLINE void UpdateCodeMap(CodeMap* code_map);
+   void UpdateCodeMap(CodeMap* code_map);
 };
 
 
@@ -75,7 +75,7 @@ class CodeDisableOptEventRecord : public CodeEventRecord {
   Address instruction_start;
   const char* bailout_reason;
 
-  V8_INLINE void UpdateCodeMap(CodeMap* code_map);
+   void UpdateCodeMap(CodeMap* code_map);
 };
 
 
@@ -89,7 +89,7 @@ class CodeDeoptEventRecord : public CodeEventRecord {
   CpuProfileDeoptFrame* deopt_frames;
   int deopt_frame_count;
 
-  V8_INLINE void UpdateCodeMap(CodeMap* code_map);
+   void UpdateCodeMap(CodeMap* code_map);
 };
 
 
@@ -98,7 +98,7 @@ class ReportBuiltinEventRecord : public CodeEventRecord {
   Address instruction_start;
   Builtins::Name builtin_id;
 
-  V8_INLINE void UpdateCodeMap(CodeMap* code_map);
+   void UpdateCodeMap(CodeMap* code_map);
 };
 
 // Signals that a native context's address has changed.
@@ -223,8 +223,8 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
   // next record of the buffer.
   // These methods are not thread-safe and should only ever be called by one
   // producer (from CpuSampler::SampleStack()). For testing, use AddSample.
-  inline TickSample* StartTickSample();
-  inline void FinishTickSample();
+  TickSample* StartTickSample();
+  void FinishTickSample();
 
   sampler::Sampler* sampler() { return sampler_.get(); }
   base::TimeDelta period() const { return period_; }

@@ -7,7 +7,8 @@
 #include "src/base/functional.h"
 #include "src/base/logging.h"
 #include "src/heap/heap.h"
-#include "src/roots/roots-inl.h"
+#include "src/objects/name.h"
+#include "src/roots/roots.h"
 
 namespace v8 {
 namespace internal {

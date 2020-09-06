@@ -27,7 +27,7 @@ class CompressedObjectSlot : public SlotBase<CompressedObjectSlot, Tagged_t> {
   explicit CompressedObjectSlot(Address ptr) : SlotBase(ptr) {}
   explicit CompressedObjectSlot(Address* ptr)
       : SlotBase(reinterpret_cast<Address>(ptr)) {}
-  inline explicit CompressedObjectSlot(Object* object);
+  explicit CompressedObjectSlot(Object* object);
   explicit CompressedObjectSlot(Object const* const* ptr)
       : SlotBase(reinterpret_cast<Address>(ptr)) {}
   template <typename T>
@@ -36,20 +36,20 @@ class CompressedObjectSlot : public SlotBase<CompressedObjectSlot, Tagged_t> {
 
   // Compares memory representation of a value stored in the slot with given
   // raw value without decompression.
-  inline bool contains_value(Address raw_value) const;
+  bool contains_value(Address raw_value) const;
 
   // TODO(leszeks): Consider deprecating the operator* load, and always pass the
   // Isolate.
-  inline Object operator*() const;
-  inline Object load(const Isolate* isolate) const;
-  inline void store(Object value) const;
+  Object operator*() const;
+  Object load(const Isolate* isolate) const;
+  void store(Object value) const;
 
-  inline Object Acquire_Load() const;
-  inline Object Relaxed_Load() const;
-  inline Object Relaxed_Load(const Isolate* isolate) const;
-  inline void Relaxed_Store(Object value) const;
-  inline void Release_Store(Object value) const;
-  inline Object Release_CompareAndSwap(Object old, Object target) const;
+  Object Acquire_Load() const;
+  Object Relaxed_Load() const;
+  Object Relaxed_Load(const Isolate* isolate) const;
+  void Relaxed_Store(Object value) const;
+  void Release_Store(Object value) const;
+  Object Release_CompareAndSwap(Object old, Object target) const;
 };
 
 // A CompressedMaybeObjectSlot instance describes a kTaggedSize-sized field
@@ -76,14 +76,14 @@ class CompressedMaybeObjectSlot
       SlotBase<T, TData, kSlotDataAlignment> slot)
       : SlotBase(slot.address()) {}
 
-  inline MaybeObject operator*() const;
-  inline MaybeObject load(const Isolate* isolate) const;
-  inline void store(MaybeObject value) const;
+  MaybeObject operator*() const;
+  MaybeObject load(const Isolate* isolate) const;
+  void store(MaybeObject value) const;
 
-  inline MaybeObject Relaxed_Load() const;
-  inline MaybeObject Relaxed_Load(const Isolate* isolate) const;
-  inline void Relaxed_Store(MaybeObject value) const;
-  inline void Release_CompareAndSwap(MaybeObject old, MaybeObject target) const;
+  MaybeObject Relaxed_Load() const;
+  MaybeObject Relaxed_Load(const Isolate* isolate) const;
+  void Relaxed_Store(MaybeObject value) const;
+  void Release_CompareAndSwap(MaybeObject old, MaybeObject target) const;
 };
 
 // A CompressedHeapObjectSlot instance describes a kTaggedSize-sized field
@@ -104,13 +104,13 @@ class CompressedHeapObjectSlot
   explicit CompressedHeapObjectSlot(SlotBase<T, TData, kSlotDataAlignment> slot)
       : SlotBase(slot.address()) {}
 
-  inline HeapObjectReference operator*() const;
-  inline HeapObjectReference load(const Isolate* isolate) const;
-  inline void store(HeapObjectReference value) const;
+  HeapObjectReference operator*() const;
+  HeapObjectReference load(const Isolate* isolate) const;
+  void store(HeapObjectReference value) const;
 
-  inline HeapObject ToHeapObject() const;
+  HeapObject ToHeapObject() const;
 
-  inline void StoreHeapObject(HeapObject value) const;
+  void StoreHeapObject(HeapObject value) const;
 };
 
 // An OffHeapCompressedObjectSlot instance describes a kTaggedSize-sized field
@@ -131,12 +131,12 @@ class OffHeapCompressedObjectSlot
   explicit OffHeapCompressedObjectSlot(const uint32_t* ptr)
       : SlotBase(reinterpret_cast<Address>(ptr)) {}
 
-  inline Object load(const Isolate* isolate) const;
-  inline void store(Object value) const;
+  Object load(const Isolate* isolate) const;
+  void store(Object value) const;
 
-  inline Object Relaxed_Load(const Isolate* isolate) const;
-  inline void Relaxed_Store(Object value) const;
-  inline void Release_CompareAndSwap(Object old, Object target) const;
+  Object Relaxed_Load(const Isolate* isolate) const;
+  void Relaxed_Store(Object value) const;
+  void Release_CompareAndSwap(Object old, Object target) const;
 };
 
 }  // namespace internal

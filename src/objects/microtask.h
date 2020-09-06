@@ -7,7 +7,6 @@
 
 #include "src/objects/objects.h"
 #include "src/objects/struct.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -19,7 +18,7 @@ namespace internal {
 // interface.
 class Microtask : public TorqueGeneratedMicrotask<Microtask, Struct> {
  public:
-  TQ_OBJECT_CONSTRUCTORS(Microtask)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(Microtask)
 };
 
 // A CallbackTask is a special Microtask that allows us to schedule
@@ -31,7 +30,7 @@ class CallbackTask
   // Dispatched behavior.
   DECL_PRINTER(CallbackTask)
 
-  TQ_OBJECT_CONSTRUCTORS(CallbackTask)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(CallbackTask)
 };
 
 // A CallableTask is a special (internal) Microtask that allows us to
@@ -45,7 +44,7 @@ class CallableTask
   DECL_VERIFIER(CallableTask)
   void BriefPrintDetails(std::ostream& os);
 
-  TQ_OBJECT_CONSTRUCTORS(CallableTask)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(CallableTask)
 };
 
 }  // namespace internal

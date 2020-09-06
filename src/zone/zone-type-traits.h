@@ -6,7 +6,6 @@
 #define V8_ZONE_ZONE_TYPE_TRAITS_H_
 
 #include "src/common/globals.h"
-
 #ifdef V8_COMPRESS_ZONES
 #include "src/zone/compressed-zone-ptr.h"
 #endif

@@ -4,21 +4,28 @@
 
 #include "src/objects/keys.h"
 
-#include "src/api/api-arguments-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/api/api-arguments.h"
+#include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/factory.h"
 #include "src/objects/api-callbacks.h"
-#include "src/objects/elements-inl.h"
-#include "src/objects/field-index-inl.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/elements.h"
+#include "src/objects/field-index.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/objects-inl.h"
-#include "src/objects/ordered-hash-table-inl.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/ordered-hash-table.h"
 #include "src/objects/property-descriptor.h"
+#include "src/objects/prototype-info.h"
 #include "src/objects/prototype.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/utils/identity-map.h"
 #include "src/zone/zone-hashmap.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

@@ -12,7 +12,6 @@
 #include "src/objects/field-index.h"
 #include "src/objects/objects.h"
 #include "src/utils/utils.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -26,7 +25,7 @@ class JSProxy;
 // TODO(ishell): move to load-handler.h
 class LoadHandler final : public DataHandler {
  public:
-  DECL_CAST(LoadHandler)
+  DECL_CAST_NONINLINE(LoadHandler)
 
   DECL_PRINTER(LoadHandler)
   DECL_VERIFIER(LoadHandler)
@@ -103,48 +102,48 @@ class LoadHandler final : public DataHandler {
       unsigned, kSmiValueSize - LookupOnReceiverBits::kLastUsedBit - 1>;
 
   // Decodes kind from Smi-handler.
-  static inline Kind GetHandlerKind(Smi smi_handler);
+  static Kind GetHandlerKind(Smi smi_handler);
 
   // Creates a Smi-handler for loading a property from a slow object.
-  static inline Handle<Smi> LoadNormal(Isolate* isolate);
+  static Handle<Smi> LoadNormal(Isolate* isolate);
 
   // Creates a Smi-handler for loading a property from a global object.
-  static inline Handle<Smi> LoadGlobal(Isolate* isolate);
+  static Handle<Smi> LoadGlobal(Isolate* isolate);
 
   // Creates a Smi-handler for loading a property from an object with an
   // interceptor.
-  static inline Handle<Smi> LoadInterceptor(Isolate* isolate);
+  static Handle<Smi> LoadInterceptor(Isolate* isolate);
 
   // Creates a Smi-handler for loading a property from a object.
-  static inline Handle<Smi> LoadSlow(Isolate* isolate);
+  static Handle<Smi> LoadSlow(Isolate* isolate);
 
   // Creates a Smi-handler for loading a field from fast object.
-  static inline Handle<Smi> LoadField(Isolate* isolate, FieldIndex field_index,
+  static Handle<Smi> LoadField(Isolate* isolate, FieldIndex field_index,
                                       ElementsKind kind);
 
   // Creates a Smi-handler for loading a cached constant from fast
   // prototype object.
-  static inline Handle<Smi> LoadConstantFromPrototype(Isolate* isolate,
+  static Handle<Smi> LoadConstantFromPrototype(Isolate* isolate,
                                                       ElementsKind kind);
 
   // Creates a Smi-handler for calling a getter on a fast object.
-  static inline Handle<Smi> LoadAccessor(Isolate* isolate, int descriptor);
+  static Handle<Smi> LoadAccessor(Isolate* isolate, int descriptor);
 
   // Creates a Smi-handler for calling a getter on a proxy.
-  static inline Handle<Smi> LoadProxy(Isolate* isolate);
+  static Handle<Smi> LoadProxy(Isolate* isolate);
 
   // Creates a Smi-handler for loading a native data property from fast object.
-  static inline Handle<Smi> LoadNativeDataProperty(Isolate* isolate,
+  static Handle<Smi> LoadNativeDataProperty(Isolate* isolate,
                                                    int descriptor);
 
   // Creates a Smi-handler for calling a native getter on a fast object.
-  static inline Handle<Smi> LoadApiGetter(Isolate* isolate,
+  static Handle<Smi> LoadApiGetter(Isolate* isolate,
                                           bool holder_is_receiver);
 
   // Creates a Smi-handler for loading a Module export.
   // |index| is the index to the "value" slot in the Module's "exports"
   // dictionary.
-  static inline Handle<Smi> LoadModuleExport(Isolate* isolate, int index);
+  static Handle<Smi> LoadModuleExport(Isolate* isolate, int index);
 
   // Creates a data handler that represents a load of a non-existent property.
   // {holder} is the object from which the property is loaded. If no holder is
@@ -165,23 +164,23 @@ class LoadHandler final : public DataHandler {
 
   // Creates a Smi-handler for loading a non-existent property. Works only as
   // a part of prototype chain check.
-  static inline Handle<Smi> LoadNonExistent(Isolate* isolate);
+  static Handle<Smi> LoadNonExistent(Isolate* isolate);
 
   // Creates a Smi-handler for loading an element.
-  static inline Handle<Smi> LoadElement(Isolate* isolate,
+  static Handle<Smi> LoadElement(Isolate* isolate,
                                         ElementsKind elements_kind,
                                         bool convert_hole_to_undefined,
                                         bool is_js_array,
                                         KeyedAccessLoadMode load_mode);
 
   // Creates a Smi-handler for loading from a String.
-  static inline Handle<Smi> LoadIndexedString(Isolate* isolate,
+  static Handle<Smi> LoadIndexedString(Isolate* isolate,
                                               KeyedAccessLoadMode load_mode);
 
   // Decodes the KeyedAccessLoadMode from a {handler}.
   static KeyedAccessLoadMode GetKeyedAccessLoadMode(MaybeObject handler);
 
-  OBJECT_CONSTRUCTORS(LoadHandler, DataHandler);
+  OBJECT_CONSTRUCTORS_NONINLINE(LoadHandler, DataHandler);
 };
 
 // A set of bit fields representing Smi handlers for stores and a HeapObject
@@ -189,7 +188,7 @@ class LoadHandler final : public DataHandler {
 // TODO(ishell): move to store-handler.h
 class StoreHandler final : public DataHandler {
  public:
-  DECL_CAST(StoreHandler)
+  DECL_CAST_NONINLINE(StoreHandler)
 
   DECL_PRINTER(StoreHandler)
   DECL_VERIFIER(StoreHandler)
@@ -253,7 +252,7 @@ class StoreHandler final : public DataHandler {
   STATIC_ASSERT(FieldIndexBits::kLastUsedBit < kSmiValueSize);
 
   // Creates a Smi-handler for storing a field to fast object.
-  static inline Handle<Smi> StoreField(Isolate* isolate, int descriptor,
+  static Handle<Smi> StoreField(Isolate* isolate, int descriptor,
                                        FieldIndex field_index,
                                        PropertyConstness constness,
                                        Representation representation);
@@ -262,14 +261,14 @@ class StoreHandler final : public DataHandler {
                                            Handle<Map> transition_map);
 
   // Creates a Smi-handler for storing a native data property on a fast object.
-  static inline Handle<Smi> StoreNativeDataProperty(Isolate* isolate,
+  static Handle<Smi> StoreNativeDataProperty(Isolate* isolate,
                                                     int descriptor);
 
   // Creates a Smi-handler for calling a setter on a fast object.
-  static inline Handle<Smi> StoreAccessor(Isolate* isolate, int descriptor);
+  static Handle<Smi> StoreAccessor(Isolate* isolate, int descriptor);
 
   // Creates a Smi-handler for calling a native setter on a fast object.
-  static inline Handle<Smi> StoreApiSetter(Isolate* isolate,
+  static Handle<Smi> StoreApiSetter(Isolate* isolate,
                                            bool holder_is_receiver);
 
   static Handle<Object> StoreThroughPrototype(
@@ -292,30 +291,30 @@ class StoreHandler final : public DataHandler {
   static MaybeObjectHandle StoreGlobal(Handle<PropertyCell> cell);
 
   // Creates a Smi-handler for storing a property to a global proxy object.
-  static inline Handle<Smi> StoreGlobalProxy(Isolate* isolate);
+  static Handle<Smi> StoreGlobalProxy(Isolate* isolate);
 
   // Creates a Smi-handler for storing a property to a slow object.
-  static inline Handle<Smi> StoreNormal(Isolate* isolate);
+  static Handle<Smi> StoreNormal(Isolate* isolate);
 
   // Creates a Smi-handler for storing a property to an interceptor.
-  static inline Handle<Smi> StoreInterceptor(Isolate* isolate);
+  static Handle<Smi> StoreInterceptor(Isolate* isolate);
 
   // Creates a Smi-handler for storing a property.
-  static inline Handle<Smi> StoreSlow(
+  static Handle<Smi> StoreSlow(
       Isolate* isolate, KeyedAccessStoreMode store_mode = STANDARD_STORE);
 
   // Creates a Smi-handler for storing a property on a proxy.
-  static inline Handle<Smi> StoreProxy(Isolate* isolate);
+  static Handle<Smi> StoreProxy(Isolate* isolate);
 
   // Decodes the KeyedAccessStoreMode from a {handler}.
   static KeyedAccessStoreMode GetKeyedAccessStoreMode(MaybeObject handler);
 
  private:
-  static inline Handle<Smi> StoreField(Isolate* isolate, Kind kind,
+  static Handle<Smi> StoreField(Isolate* isolate, Kind kind,
                                        int descriptor, FieldIndex field_index,
                                        Representation representation);
 
-  OBJECT_CONSTRUCTORS(StoreHandler, DataHandler);
+  OBJECT_CONSTRUCTORS_NONINLINE(StoreHandler, DataHandler);
 };
 
 }  // namespace internal

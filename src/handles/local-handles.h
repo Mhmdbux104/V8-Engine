@@ -43,14 +43,14 @@ class LocalHandles {
 
 class LocalHandleScope {
  public:
-  explicit inline LocalHandleScope(LocalIsolate* local_isolate);
-  explicit inline LocalHandleScope(LocalHeap* local_heap);
-  inline ~LocalHandleScope();
+  explicit LocalHandleScope(LocalIsolate* local_isolate);
+  explicit LocalHandleScope(LocalHeap* local_heap);
+  ~LocalHandleScope();
 
   template <typename T>
   Handle<T> CloseAndEscape(Handle<T> handle_value);
 
-  V8_INLINE static Address* GetHandle(LocalHeap* local_heap, Address value);
+   static Address* GetHandle(LocalHeap* local_heap, Address value);
 
  private:
   // Prevent heap allocation or illegal handle scopes.
@@ -58,7 +58,7 @@ class LocalHandleScope {
   void operator delete(void* size_t) = delete;
 
   // Close the handle scope resetting limits to a previous state.
-  static inline void CloseScope(LocalHeap* local_heap, Address* prev_next,
+  static void CloseScope(LocalHeap* local_heap, Address* prev_next,
                                 Address* prev_limit);
 
   LocalHeap* local_heap_;

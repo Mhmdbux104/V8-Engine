@@ -3,13 +3,18 @@
 // found in the LICENSE file.
 
 #include "src/snapshot/context-serializer.h"
-#include "src/snapshot/startup-serializer.h"
 
-#include "src/api/api-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/feedback-vector.h"
+#include "src/objects/js-function.h"
+#include "src/objects/oddball.h"
+#include "src/snapshot/startup-serializer.h"
+#include "src/api/api.h"
 #include "src/execution/microtask-queue.h"
 #include "src/heap/combined-heap.h"
 #include "src/numbers/math-random.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/slots.h"
 
 namespace v8 {

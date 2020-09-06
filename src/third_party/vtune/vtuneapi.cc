@@ -2,14 +2,11 @@
 #ifdef _MSC_VER  // for msvc
 #include <cstdlib>
 #endif
-
 std::map<std::string, std::shared_ptr<VTuneDomain>> VTuneDomain::domains_;
 std::map<std::string, __itt_string_handle*> VTuneDomain::string_handlers_;
-
 std::shared_ptr<VTuneDomain> VTuneDomain::createDomain(
     const char* domain_name) {
   auto domain = getDomain(domain_name);
-
   if (domain == nullptr) {
 #ifdef _MSC_VER  // for msvc
     wchar_t buffer[255];
@@ -25,31 +22,24 @@ std::shared_ptr<VTuneDomain> VTuneDomain::createDomain(
       domains_.insert(std::make_pair(key, value));
     }
   }
-
   return domain;
 }
-
 void VTuneDomain::destroyDomain(const char* domain_name) {
   auto it = domains_.find(domain_name);
   if (it != domains_.end()) {
     domains_.erase(it);
   }
 }
-
 std::shared_ptr<VTuneDomain> VTuneDomain::getDomain(const char* domain_name) {
   std::shared_ptr<VTuneDomain> result(nullptr);
-
   auto it = domains_.find(domain_name);
   if (it != domains_.end()) {
     result = it->second;
   }
-
   return result;
 }
-
 __itt_string_handle* VTuneDomain::getString(const char* str) {
   __itt_string_handle* result = NULL;
-
   auto it = string_handlers_.find(str);
   if (it != string_handlers_.end()) {
     result = it->second;

@@ -6,7 +6,6 @@
 #define V8_INSPECTOR_V8_CONSOLE_H_
 
 #include "src/base/macros.h"
-
 #include "include/v8.h"
 #include "src/debug/interface-types.h"
 

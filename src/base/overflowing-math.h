@@ -6,7 +6,6 @@
 #define V8_BASE_OVERFLOWING_MATH_H_
 
 #include <stdint.h>
-
 #include <cmath>
 #include <type_traits>
 

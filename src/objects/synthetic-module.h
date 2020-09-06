@@ -6,7 +6,6 @@
 #define V8_OBJECTS_SYNTHETIC_MODULE_H_
 
 #include "src/objects/module.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -20,7 +19,7 @@ namespace internal {
 class SyntheticModule
     : public TorqueGeneratedSyntheticModule<SyntheticModule, Module> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   DECL_VERIFIER(SyntheticModule)
   DECL_PRINTER(SyntheticModule)
 
@@ -61,7 +60,7 @@ class SyntheticModule
   static V8_WARN_UNUSED_RESULT MaybeHandle<Object> Evaluate(
       Isolate* isolate, Handle<SyntheticModule> module);
 
-  TQ_OBJECT_CONSTRUCTORS(SyntheticModule)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(SyntheticModule)
 };
 
 }  // namespace internal

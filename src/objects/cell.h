@@ -7,7 +7,6 @@
 
 #include "src/objects/heap-object.h"
 #include "torque-generated/class-definitions-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -16,13 +15,13 @@ namespace internal {
 
 class Cell : public TorqueGeneratedCell<Cell, HeapObject> {
  public:
-  static inline Cell FromValueAddress(Address value);
+  static Cell FromValueAddress(Address value);
 
   inline Address ValueAddress() { return address() + kValueOffset; }
 
   using BodyDescriptor = FixedBodyDescriptor<kValueOffset, kSize, kSize>;
 
-  TQ_OBJECT_CONSTRUCTORS(Cell)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(Cell)
 };
 
 }  // namespace internal

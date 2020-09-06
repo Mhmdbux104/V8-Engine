@@ -4,12 +4,21 @@
 
 #include "src/execution/execution.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
+#include "src/api/to-cdata-inl.h"
 #include "src/compiler/wasm-compiler.h"  // Only for static asserts.
+#include "src/debug/debug.h"
 #include "src/execution/frames.h"
-#include "src/execution/isolate-inl.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/isolate.h"
+#include "src/execution/simulator.h"
+#include "src/execution/vm-state.h"
+#include "src/handles/handles-inl.h"
 #include "src/logging/counters.h"
+#include "src/objects/lookup.h"
+#include "src/objects/oddball.h"
+#include "src/objects/scope-info.h"
+
+#include "src/objects/js-function.h"
 
 namespace v8 {
 namespace internal {

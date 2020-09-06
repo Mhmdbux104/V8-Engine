@@ -16,18 +16,33 @@
 #include "src/api/api.h"
 #include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/objects/intl-objects.h"
-#include "src/objects/js-locale-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-locale.h"
+#include "src/objects/map.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/char16ptr.h"
 #include "unicode/localebuilder.h"
 #include "unicode/locid.h"
 #include "unicode/uloc.h"
 #include "unicode/unistr.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSLocale)
+
+ACCESSORS(JSLocale, icu_locale, Managed<icu::Locale>, kIcuLocaleOffset)
+
 
 namespace {
 
@@ -478,3 +493,6 @@ Handle<String> JSLocale::ToString(Isolate* isolate, Handle<JSLocale> locale) {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

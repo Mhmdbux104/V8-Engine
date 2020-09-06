@@ -12,7 +12,6 @@
 #include "src/base/macros.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/string-16.h"
-
 #include "include/v8.h"
 
 namespace v8_inspector {

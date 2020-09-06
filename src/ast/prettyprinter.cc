@@ -10,9 +10,12 @@
 #include "src/ast/scopes.h"
 #include "src/base/platform/platform.h"
 #include "src/common/globals.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/strings/string-builder-inl.h"
 #include "src/utils/vector.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

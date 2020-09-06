@@ -6,16 +6,24 @@
 
 #include "src/codegen/assembler-inl.h"
 #include "src/common/globals.h"
-#include "src/heap/heap-inl.h"  // For Space::identity().
-#include "src/heap/memory-chunk-inl.h"
+#include "src/heap/base-space.h"
+#include "src/heap/heap.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
+#include "src/heap/third-party/heap-api.h"
 #include "src/interpreter/interpreter.h"
 #include "src/objects/code.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/js-array.h"
 #include "src/objects/map.h"
-#include "src/objects/slots-inl.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/oddball.h"
+#include "src/objects/slots.h"
 #include "src/objects/smi.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

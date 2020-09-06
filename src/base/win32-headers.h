@@ -34,7 +34,6 @@
 #endif
 
 #include <windows.h>
-
 #include <mmsystem.h>  // For timeGetTime().
 #include <signal.h>  // For raise().
 #include <time.h>  // For LocalOffset() implementation.
@@ -51,7 +50,6 @@
 #endif  // !defined(__MINGW32__) || defined(__MINGW64_VERSION_MAJOR)
 #include <limits.h>  // For INT_MAX and al.
 #include <tlhelp32.h>  // For Module32First and al.
-
 // These additional WIN32 includes have to be right here as the #undef's below
 // makes it impossible to have them elsewhere.
 #include <winsock2.h>
@@ -61,7 +59,6 @@
 #endif  // __MINGW32__
 #include <process.h>  // For _beginthreadex().
 #include <stdlib.h>
-
 #undef VOID
 #undef DELETE
 #undef IN
@@ -80,5 +77,4 @@
 #undef RotateLeft32
 #undef RotateRight64
 #undef RotateLeft64
-
 #endif  // V8_BASE_WIN32_HEADERS_H_

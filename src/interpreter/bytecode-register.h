@@ -6,7 +6,6 @@
 #define V8_INTERPRETER_BYTECODE_REGISTER_H_
 
 #include "src/interpreter/bytecodes.h"
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
 #include "src/common/globals.h"

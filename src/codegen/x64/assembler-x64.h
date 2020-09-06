@@ -430,28 +430,28 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // These functions convert between absolute Addresses of Code objects and
   // the relative displacements stored in the code.
   // The isolate argument is unused (and may be nullptr) when skipping flushing.
-  static inline Address target_address_at(Address pc, Address constant_pool);
-  static inline void set_target_address_at(
+  static Address target_address_at(Address pc, Address constant_pool);
+  static void set_target_address_at(
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   // This sets the branch destination (which is in the instruction on x64).
   // This is for calls and branches within generated code.
-  inline static void deserialization_set_special_target_at(
+  static void deserialization_set_special_target_at(
       Address instruction_payload, Code code, Address target);
 
   // Get the size of the special target encoded at 'instruction_payload'.
-  inline static int deserialization_special_target_size(
+  static int deserialization_special_target_size(
       Address instruction_payload);
 
   // This sets the internal reference at the pc.
-  inline static void deserialization_set_target_internal_reference_at(
+  static void deserialization_set_target_internal_reference_at(
       Address pc, Address target,
       RelocInfo::Mode mode = RelocInfo::INTERNAL_REFERENCE);
 
-  inline Handle<Code> code_target_object_handle_at(Address pc);
-  inline Handle<HeapObject> compressed_embedded_object_handle_at(Address pc);
-  inline Address runtime_entry_at(Address pc);
+  Handle<Code> code_target_object_handle_at(Address pc);
+  Handle<HeapObject> compressed_embedded_object_handle_at(Address pc);
+  Address runtime_entry_at(Address pc);
 
   // Number of bytes taken up by the branch target in the code.
   static constexpr int kSpecialTargetSize = 4;  // 32-bit displacement.
@@ -1870,104 +1870,104 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void GrowBuffer();
 
   void emit(byte x) { *pc_++ = x; }
-  inline void emitl(uint32_t x);
-  inline void emitq(uint64_t x);
-  inline void emitw(uint16_t x);
-  inline void emit_runtime_entry(Address entry, RelocInfo::Mode rmode);
-  inline void emit(Immediate x);
-  inline void emit(Immediate64 x);
+  void emitl(uint32_t x);
+  void emitq(uint64_t x);
+  void emitw(uint16_t x);
+  void emit_runtime_entry(Address entry, RelocInfo::Mode rmode);
+  void emit(Immediate x);
+  void emit(Immediate64 x);
 
   // Emits a REX prefix that encodes a 64-bit operand size and
   // the top bit of both register codes.
   // High bit of reg goes to REX.R, high bit of rm_reg goes to REX.B.
   // REX.W is set.
-  inline void emit_rex_64(XMMRegister reg, Register rm_reg);
-  inline void emit_rex_64(Register reg, XMMRegister rm_reg);
-  inline void emit_rex_64(Register reg, Register rm_reg);
-  inline void emit_rex_64(XMMRegister reg, XMMRegister rm_reg);
+  void emit_rex_64(XMMRegister reg, Register rm_reg);
+  void emit_rex_64(Register reg, XMMRegister rm_reg);
+  void emit_rex_64(Register reg, Register rm_reg);
+  void emit_rex_64(XMMRegister reg, XMMRegister rm_reg);
 
   // Emits a REX prefix that encodes a 64-bit operand size and
   // the top bit of the destination, index, and base register codes.
   // The high bit of reg is used for REX.R, the high bit of op's base
   // register is used for REX.B, and the high bit of op's index register
   // is used for REX.X.  REX.W is set.
-  inline void emit_rex_64(Register reg, Operand op);
-  inline void emit_rex_64(XMMRegister reg, Operand op);
+  void emit_rex_64(Register reg, Operand op);
+  void emit_rex_64(XMMRegister reg, Operand op);
 
   // Emits a REX prefix that encodes a 64-bit operand size and
   // the top bit of the register code.
   // The high bit of register is used for REX.B.
   // REX.W is set and REX.R and REX.X are clear.
-  inline void emit_rex_64(Register rm_reg);
+  void emit_rex_64(Register rm_reg);
 
   // Emits a REX prefix that encodes a 64-bit operand size and
   // the top bit of the index and base register codes.
   // The high bit of op's base register is used for REX.B, and the high
   // bit of op's index register is used for REX.X.
   // REX.W is set and REX.R clear.
-  inline void emit_rex_64(Operand op);
+  void emit_rex_64(Operand op);
 
   // Emit a REX prefix that only sets REX.W to choose a 64-bit operand size.
   void emit_rex_64() { emit(0x48); }
 
   // High bit of reg goes to REX.R, high bit of rm_reg goes to REX.B.
   // REX.W is clear.
-  inline void emit_rex_32(Register reg, Register rm_reg);
+  void emit_rex_32(Register reg, Register rm_reg);
 
   // The high bit of reg is used for REX.R, the high bit of op's base
   // register is used for REX.B, and the high bit of op's index register
   // is used for REX.X.  REX.W is cleared.
-  inline void emit_rex_32(Register reg, Operand op);
+  void emit_rex_32(Register reg, Operand op);
 
   // High bit of rm_reg goes to REX.B.
   // REX.W, REX.R and REX.X are clear.
-  inline void emit_rex_32(Register rm_reg);
+  void emit_rex_32(Register rm_reg);
 
   // High bit of base goes to REX.B and high bit of index to REX.X.
   // REX.W and REX.R are clear.
-  inline void emit_rex_32(Operand op);
+  void emit_rex_32(Operand op);
 
   // High bit of reg goes to REX.R, high bit of rm_reg goes to REX.B.
   // REX.W is cleared.  If no REX bits are set, no byte is emitted.
-  inline void emit_optional_rex_32(Register reg, Register rm_reg);
+  void emit_optional_rex_32(Register reg, Register rm_reg);
 
   // The high bit of reg is used for REX.R, the high bit of op's base
   // register is used for REX.B, and the high bit of op's index register
   // is used for REX.X.  REX.W is cleared.  If no REX bits are set, nothing
   // is emitted.
-  inline void emit_optional_rex_32(Register reg, Operand op);
+  void emit_optional_rex_32(Register reg, Operand op);
 
   // As for emit_optional_rex_32(Register, Register), except that
   // the registers are XMM registers.
-  inline void emit_optional_rex_32(XMMRegister reg, XMMRegister base);
+  void emit_optional_rex_32(XMMRegister reg, XMMRegister base);
 
   // As for emit_optional_rex_32(Register, Register), except that
   // one of the registers is an XMM registers.
-  inline void emit_optional_rex_32(XMMRegister reg, Register base);
+  void emit_optional_rex_32(XMMRegister reg, Register base);
 
   // As for emit_optional_rex_32(Register, Register), except that
   // one of the registers is an XMM registers.
-  inline void emit_optional_rex_32(Register reg, XMMRegister base);
+  void emit_optional_rex_32(Register reg, XMMRegister base);
 
   // As for emit_optional_rex_32(Register, Operand), except that
   // the register is an XMM register.
-  inline void emit_optional_rex_32(XMMRegister reg, Operand op);
+  void emit_optional_rex_32(XMMRegister reg, Operand op);
 
   // Optionally do as emit_rex_32(Register) if the register number has
   // the high bit set.
-  inline void emit_optional_rex_32(Register rm_reg);
-  inline void emit_optional_rex_32(XMMRegister rm_reg);
+  void emit_optional_rex_32(Register rm_reg);
+  void emit_optional_rex_32(XMMRegister rm_reg);
 
   // Optionally do as emit_rex_32(Operand) if the operand register
   // numbers have a high bit set.
-  inline void emit_optional_rex_32(Operand op);
+  void emit_optional_rex_32(Operand op);
 
   // Calls emit_rex_32(Register) for all non-byte registers.
-  inline void emit_optional_rex_8(Register reg);
+  void emit_optional_rex_8(Register reg);
 
   // Calls emit_rex_32(Register, Operand) for all non-byte registers, and
   // emit_optional_rex_32(Register, Operand) for byte registers.
-  inline void emit_optional_rex_8(Register reg, Operand op);
+  void emit_optional_rex_8(Register reg, Operand op);
 
   void emit_rex(int size) {
     if (size == kInt64Size) {
@@ -1999,23 +1999,23 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Emit vex prefix
   void emit_vex2_byte0() { emit(0xc5); }
-  inline void emit_vex2_byte1(XMMRegister reg, XMMRegister v, VectorLength l,
+  void emit_vex2_byte1(XMMRegister reg, XMMRegister v, VectorLength l,
                               SIMDPrefix pp);
   void emit_vex3_byte0() { emit(0xc4); }
-  inline void emit_vex3_byte1(XMMRegister reg, XMMRegister rm, LeadingOpcode m);
-  inline void emit_vex3_byte1(XMMRegister reg, Operand rm, LeadingOpcode m);
-  inline void emit_vex3_byte2(VexW w, XMMRegister v, VectorLength l,
+  void emit_vex3_byte1(XMMRegister reg, XMMRegister rm, LeadingOpcode m);
+  void emit_vex3_byte1(XMMRegister reg, Operand rm, LeadingOpcode m);
+  void emit_vex3_byte2(VexW w, XMMRegister v, VectorLength l,
                               SIMDPrefix pp);
-  inline void emit_vex_prefix(XMMRegister reg, XMMRegister v, XMMRegister rm,
+  void emit_vex_prefix(XMMRegister reg, XMMRegister v, XMMRegister rm,
                               VectorLength l, SIMDPrefix pp, LeadingOpcode m,
                               VexW w);
-  inline void emit_vex_prefix(Register reg, Register v, Register rm,
+  void emit_vex_prefix(Register reg, Register v, Register rm,
                               VectorLength l, SIMDPrefix pp, LeadingOpcode m,
                               VexW w);
-  inline void emit_vex_prefix(XMMRegister reg, XMMRegister v, Operand rm,
+  void emit_vex_prefix(XMMRegister reg, XMMRegister v, Operand rm,
                               VectorLength l, SIMDPrefix pp, LeadingOpcode m,
                               VexW w);
-  inline void emit_vex_prefix(Register reg, Register v, Operand rm,
+  void emit_vex_prefix(Register reg, Register v, Operand rm,
                               VectorLength l, SIMDPrefix pp, LeadingOpcode m,
                               VexW w);
 
@@ -2045,7 +2045,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   }
 
   // Emit the code-object-relative offset of the label's position
-  inline void emit_code_relative_offset(Label* label);
+  void emit_code_relative_offset(Label* label);
 
   // The first argument is the reg field, the second argument is the r/m field.
   void emit_sse_operand(XMMRegister dst, XMMRegister src);

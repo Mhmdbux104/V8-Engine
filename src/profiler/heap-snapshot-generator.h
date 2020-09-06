@@ -74,13 +74,13 @@ class HeapGraphEdge {
            type() == kInternal || type() == kShortcut || type() == kWeak);
     return name_;
   }
-  V8_INLINE HeapEntry* from() const;
+   HeapEntry* from() const;
   HeapEntry* to() const { return to_entry_; }
 
-  V8_INLINE Isolate* isolate() const;
+   Isolate* isolate() const;
 
  private:
-  V8_INLINE HeapSnapshot* snapshot() const;
+   HeapSnapshot* snapshot() const;
   int from_index() const { return FromIndexField::decode(bit_field_); }
 
   using TypeField = base::BitField<Type, 0, 3>;
@@ -127,11 +127,11 @@ class HeapEntry {
   size_t self_size() const { return self_size_; }
   unsigned trace_node_id() const { return trace_node_id_; }
   int index() const { return index_; }
-  V8_INLINE int children_count() const;
-  V8_INLINE int set_children_index(int index);
-  V8_INLINE void add_child(HeapGraphEdge* edge);
-  V8_INLINE HeapGraphEdge* child(int i);
-  V8_INLINE Isolate* isolate() const;
+   int children_count() const;
+   int set_children_index(int index);
+   void add_child(HeapGraphEdge* edge);
+   HeapGraphEdge* child(int i);
+   Isolate* isolate() const;
 
   void SetIndexedReference(
       HeapGraphEdge::Type type, int index, HeapEntry* entry);
@@ -149,8 +149,8 @@ class HeapEntry {
                                int max_depth, int indent);
 
  private:
-  V8_INLINE std::vector<HeapGraphEdge*>::iterator children_begin() const;
-  V8_INLINE std::vector<HeapGraphEdge*>::iterator children_end() const;
+   std::vector<HeapGraphEdge*>::iterator children_begin() const;
+   std::vector<HeapGraphEdge*>::iterator children_end() const;
   const char* TypeAsString();
 
   unsigned type_: 4;
@@ -539,11 +539,11 @@ class HeapSnapshotJSONSerializer {
                   reinterpret_cast<char*>(key2)) == 0;
   }
 
-  V8_INLINE static uint32_t StringHash(const void* string);
+   static uint32_t StringHash(const void* string);
 
   int GetStringId(const char* s);
-  V8_INLINE int to_node_index(const HeapEntry* e);
-  V8_INLINE int to_node_index(int entry_index);
+   int to_node_index(const HeapEntry* e);
+   int to_node_index(int entry_index);
   void SerializeEdge(HeapGraphEdge* edge, bool first_edge);
   void SerializeEdges();
   void SerializeImpl();

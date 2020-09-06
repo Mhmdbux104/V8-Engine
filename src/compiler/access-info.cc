@@ -2,24 +2,33 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include <ostream>
-
 #include "src/compiler/access-info.h"
+
+#include <ostream>
 
 #include "src/builtins/accessors.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/compilation-dependency.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
+#include "src/handles/handles-inl.h"
 #include "src/ic/call-optimization.h"
+#include "src/ic/handler-configuration.h"
 #include "src/logging/counters.h"
-#include "src/objects/cell-inl.h"
-#include "src/objects/field-index-inl.h"
+#include "src/objects/cell.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/field-index.h"
 #include "src/objects/field-type.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/objects-inl.h"
-#include "src/objects/struct-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/prototype-info.h"
+#include "src/objects/struct.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/objects/templates.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/transitions.h"
 
 namespace v8 {
 namespace internal {

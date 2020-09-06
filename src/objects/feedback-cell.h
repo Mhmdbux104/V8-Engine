@@ -6,7 +6,6 @@
 #define V8_OBJECTS_FEEDBACK_CELL_H_
 
 #include "src/objects/struct.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -26,18 +25,18 @@ class FeedbackCell : public TorqueGeneratedFeedbackCell<FeedbackCell, Struct> {
   static const int kUnalignedSize = kSize;
   static const int kAlignedSize = RoundUp<kObjectAlignment>(int{kSize});
 
-  inline void clear_padding();
-  inline void reset_feedback_vector(
+  void clear_padding();
+  void reset_feedback_vector(
       base::Optional<std::function<void(HeapObject object, ObjectSlot slot,
                                         HeapObject target)>>
           gc_notify_updated_slot = base::nullopt);
-  inline void SetInitialInterruptBudget();
-  inline void SetInterruptBudget();
+  void SetInitialInterruptBudget();
+  void SetInterruptBudget();
 
   using BodyDescriptor =
       FixedBodyDescriptor<kValueOffset, kInterruptBudgetOffset, kAlignedSize>;
 
-  TQ_OBJECT_CONSTRUCTORS(FeedbackCell)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(FeedbackCell)
 };
 
 }  // namespace internal

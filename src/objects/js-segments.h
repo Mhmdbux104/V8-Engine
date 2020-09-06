@@ -15,7 +15,6 @@
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
 #include "unicode/uversion.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -46,13 +45,13 @@ class JSSegments : public TorqueGeneratedJSSegments<JSSegments, JSObject> {
   Handle<String> GranularityAsString(Isolate* isolate) const;
 
   // SegmentIterator accessors.
-  DECL_ACCESSORS(icu_break_iterator, Managed<icu::BreakIterator>)
-  DECL_ACCESSORS(unicode_string, Managed<icu::UnicodeString>)
+  DECL_ACCESSORS_NONINLINE(icu_break_iterator, Managed<icu::BreakIterator>)
+  DECL_ACCESSORS_NONINLINE(unicode_string, Managed<icu::UnicodeString>)
 
   DECL_PRINTER(JSSegments)
 
-  inline void set_granularity(JSSegmenter::Granularity granularity);
-  inline JSSegmenter::Granularity granularity() const;
+  void set_granularity(JSSegmenter::Granularity granularity);
+  JSSegmenter::Granularity granularity() const;
 
   // Bit positions in |flags|.
   DEFINE_TORQUE_GENERATED_JS_SEGMENT_ITERATOR_FLAGS()
@@ -61,7 +60,7 @@ class JSSegments : public TorqueGeneratedJSSegments<JSSegments, JSObject> {
   STATIC_ASSERT(JSSegmenter::Granularity::WORD <= GranularityBits::kMax);
   STATIC_ASSERT(JSSegmenter::Granularity::SENTENCE <= GranularityBits::kMax);
 
-  TQ_OBJECT_CONSTRUCTORS(JSSegments)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSSegments)
 };
 
 }  // namespace internal

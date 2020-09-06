@@ -4,20 +4,42 @@
 
 #include "src/json/json-stringifier.h"
 
+#include "src/common/external-pointer.h"
+#include "src/common/globals.h"
 #include "src/common/message-template.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory.h"
 #include "src/numbers/conversions.h"
-#include "src/objects/heap-number-inl.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/js-array.h"
+#include "src/objects/keys.h"
 #include "src/objects/lookup.h"
-#include "src/objects/objects-inl.h"
-#include "src/objects/oddball-inl.h"
+#include "src/objects/name.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/objects/smi.h"
+#include "src/objects/string.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/strings/string-builder-inl.h"
 #include "src/utils/utils.h"
 
+#include "torque-generated/class-definitions-tq-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 namespace v8 {
 namespace internal {
+template <typename Char>
+Char FlatStringReader::Get(int index) {
+  DCHECK_EQ(is_one_byte_, sizeof(Char) == 1);
+  DCHECK(0 <= index && index <= length_);
+  if (sizeof(Char) == 1) {
+    return static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
+  } else {
+    return static_cast<Char>(static_cast<const uc16*>(start_)[index]);
+  }
+}
 
 class JsonStringifier {
  public:

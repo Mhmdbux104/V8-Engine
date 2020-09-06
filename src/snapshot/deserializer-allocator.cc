@@ -4,7 +4,10 @@
 
 #include "src/snapshot/deserializer-allocator.h"
 
-#include "src/heap/heap-inl.h"  // crbug.com/v8/8499
+#include "src/heap/code-object-registry.h"
+#include "src/heap/heap.h"
+#include "src/heap/large-spaces.h"
+#include "src/heap/local-heap.h"
 #include "src/heap/memory-chunk.h"
 #include "src/roots/roots.h"
 

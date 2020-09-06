@@ -11,8 +11,7 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/handles/handles-inl.h"
 #include "src/init/bootstrapper.h"
-#include "src/objects/map-inl.h"
-
+#include "src/objects/map.h"
 #ifdef DEBUG
 #define TRACE(...)                                    \
   do {                                                \

@@ -6,7 +6,6 @@
 #define V8_OBJECTS_HEAP_NUMBER_H_
 
 #include "src/objects/primitive-heap-object.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -18,11 +17,11 @@ namespace internal {
 class HeapNumber
     : public TorqueGeneratedHeapNumber<HeapNumber, PrimitiveHeapObject> {
  public:
-  inline uint64_t value_as_bits() const;
-  inline void set_value_as_bits(uint64_t bits);
+  uint64_t value_as_bits() const;
+  void set_value_as_bits(uint64_t bits);
 
-  inline int get_exponent();
-  inline int get_sign();
+  int get_exponent();
+  int get_sign();
 
   // Layout description.
   // IEEE doubles are two 32 bit words.  The first is just mantissa, the second
@@ -54,7 +53,7 @@ class HeapNumber
   DECL_PRINTER(HeapNumber)
   V8_EXPORT_PRIVATE void HeapNumberShortPrint(std::ostream& os);
 
-  TQ_OBJECT_CONSTRUCTORS(HeapNumber)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(HeapNumber)
 };
 
 }  // namespace internal

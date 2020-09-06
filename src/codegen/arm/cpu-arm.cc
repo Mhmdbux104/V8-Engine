@@ -6,6 +6,7 @@
 #ifdef __arm__
 #ifdef __QNXNTO__
 #include <sys/mman.h>  // for cache flushing.
+
 #undef MAP_TYPE        // NOLINT
 #elif V8_OS_FREEBSD
 #include <machine/sysarch.h>  // for cache flushing
@@ -14,9 +15,7 @@
 #include <sys/syscall.h>  // for cache flushing.
 #endif
 #endif
-
 #if V8_TARGET_ARCH_ARM
-
 #include "src/codegen/cpu-features.h"
 
 namespace v8 {

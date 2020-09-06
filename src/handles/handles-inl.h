@@ -5,10 +5,13 @@
 #ifndef V8_HANDLES_HANDLES_INL_H_
 #define V8_HANDLES_HANDLES_INL_H_
 
+#include "src/handles/handles.h"
+
 #include "src/execution/isolate.h"
 #include "src/execution/local-isolate.h"
-#include "src/handles/handles.h"
-#include "src/handles/local-handles-inl.h"
+#include "src/handles/local-handles.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/scope-info.h"
 #include "src/sanitizer/msan.h"
 
 namespace v8 {

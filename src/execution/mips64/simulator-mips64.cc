@@ -6,12 +6,10 @@
 
 // Only build the simulator if not compiling for real MIPS hardware.
 #if defined(USE_SIMULATOR)
-
 #include <limits.h>
 #include <stdarg.h>
 #include <stdlib.h>
 #include <cmath>
-
 #include "src/base/bits.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"

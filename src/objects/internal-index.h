@@ -6,7 +6,6 @@
 #define V8_OBJECTS_INTERNAL_INDEX_H_
 
 #include <stdint.h>
-
 #include <limits>
 
 #include "src/base/logging.h"

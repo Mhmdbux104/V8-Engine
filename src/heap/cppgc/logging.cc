@@ -4,7 +4,6 @@
 
 #include "include/cppgc/internal/logging.h"
 #include "include/cppgc/source-location.h"
-
 #include "src/base/logging.h"
 
 namespace cppgc {

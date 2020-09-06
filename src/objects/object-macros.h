@@ -15,10 +15,32 @@
 // time. See comments in src/base/atomicops.h for the memory ordering sematics.
 
 #include "src/base/memory.h"
-
 // TODO(v8:10749): When we've had a chance to collect performance impact,
 // either move towards using _NONINLINE versions everywhere, or revert back to
 // inline use and remove _NONINLINE macros.
+#define DECL_PRIMITIVE_ACCESSORS_NONINLINE(name, type) \
+  type name() const;                                   \
+  void set_##name(type value);
+#define DECL_SYNCHRONIZED_PRIMITIVE_ACCESSORS_NONINLINE(name, type) \
+  type synchronized_##name() const;                \
+  void synchronized_set_##name(type value);
+#define DECL_BOOLEAN_ACCESSORS_NONINLINE(name) \
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(name, bool)
+#define DECL_INT_ACCESSORS_NONINLINE(name) \
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(name, int)
+#define DECL_INT16_ACCESSORS_NONINLINE(name) \
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(name, int16_t)
+#define DECL_INT32_ACCESSORS_NONINLINE(name) \
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(name, int32_t)
+#define DECL_UINT8_ACCESSORS_NONINLINE(name) \
+  uint8_t name() const; void set_##name(int value);
+#define DECL_UINT16_ACCESSORS_NONINLINE(name) \
+  uint16_t name() const; void set_##name(int value);
+#define DECL_SYNCHRONIZED_INT_ACCESSORS_NONINLINE(name) \
+  DECL_SYNCHRONIZED_PRIMITIVE_ACCESSORS_NONINLINE(name, int)
+#define NEVER_READ_ONLY_SPACE_NONINLINE \
+  Heap* GetHeap() const;                \
+  Isolate* GetIsolate() const;
 #define OBJECT_CONSTRUCTORS_NONINLINE(Type, ...)   \
  public:                                           \
   constexpr Type() : __VA_ARGS__() {}              \
@@ -28,7 +50,6 @@
   friend class TaggedField;                        \
                                                    \
   V8_EXPORT_PRIVATE explicit Type(Address ptr)
-
 // Since this changes visibility, it should always be last in a class
 // definition.
 #define OBJECT_CONSTRUCTORS(Type, ...)             \
@@ -40,10 +61,8 @@
   friend class TaggedField;                        \
                                                    \
   explicit inline Type(Address ptr)
-
 #define OBJECT_CONSTRUCTORS_IMPL_NONINLINE(Type, Super) \
   Type::Type(Address ptr) : Super(ptr) { SLOW_DCHECK(Is##Type()); }
-
 #define OBJECT_CONSTRUCTORS_IMPL(Type, Super) \
   inline Type::Type(Address ptr) : Super(ptr) { SLOW_DCHECK(Is##Type()); }
 // In these cases, we don't have our own instance type to check, so check the
@@ -51,11 +70,9 @@
 // set of maps.
 #define OBJECT_CONSTRUCTORS_IMPL_CHECK_SUPER(Type, Super) \
   inline Type::Type(Address ptr) : Super(ptr) { SLOW_DCHECK(Is##Super()); }
-
 #define NEVER_READ_ONLY_SPACE   \
   inline Heap* GetHeap() const; \
   inline Isolate* GetIsolate() const;
-
 // TODO(leszeks): Add checks in the factory that we never allocate these
 // objects in RO space.
 #define NEVER_READ_ONLY_SPACE_IMPL(Type)                                   \
@@ -63,87 +80,67 @@
   Isolate* Type::GetIsolate() const {                                      \
     return GetIsolateFromWritableObject(*this);                            \
   }
-
 #define DECL_PRIMITIVE_ACCESSORS(name, type) \
   inline type name() const;                  \
   inline void set_##name(type value);
-
 #define DECL_SYNCHRONIZED_PRIMITIVE_ACCESSORS(name, type) \
   inline type synchronized_##name() const;                \
   inline void synchronized_set_##name(type value);
-
 #define DECL_BOOLEAN_ACCESSORS(name) DECL_PRIMITIVE_ACCESSORS(name, bool)
-
 #define DECL_INT_ACCESSORS(name) DECL_PRIMITIVE_ACCESSORS(name, int)
-
 #define DECL_SYNCHRONIZED_INT_ACCESSORS(name) \
   DECL_SYNCHRONIZED_PRIMITIVE_ACCESSORS(name, int)
-
 #define DECL_INT32_ACCESSORS(name) DECL_PRIMITIVE_ACCESSORS(name, int32_t)
-
 #define DECL_UINT16_ACCESSORS(name) \
   inline uint16_t name() const;     \
   inline void set_##name(int value);
-
 #define DECL_INT16_ACCESSORS(name) \
   inline int16_t name() const;     \
   inline void set_##name(int16_t value);
-
 #define DECL_UINT8_ACCESSORS(name) \
   inline uint8_t name() const;     \
   inline void set_##name(int value);
-
 // TODO(ishell): eventually isolate-less getters should not be used anymore.
 // For full pointer-mode the C++ compiler should optimize away unused isolate
 // parameter.
 #define DECL_GETTER(name, type) \
   inline type name() const;     \
   inline type name(const Isolate* isolate) const;
-
 #define DECL_GETTER_NONINLINE(name, type) \
   V8_EXPORT_PRIVATE type name() const;    \
   V8_EXPORT_PRIVATE type name(const Isolate* isolate) const;
-
 #define DEF_GETTER(holder, name, type)                     \
   type holder::name() const {                              \
     const Isolate* isolate = GetIsolateForPtrCompr(*this); \
     return holder::name(isolate);                          \
   }                                                        \
   type holder::name(const Isolate* isolate) const
-
 #define DECL_ACCESSORS(name, type)   \
   DECL_GETTER(name, type)            \
   inline void set_##name(type value, \
                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-
 #define DECL_ACCESSORS_NONINLINE(name, type) \
   DECL_GETTER_NONINLINE(name, type)          \
   V8_EXPORT_PRIVATE void set_##name(         \
       type value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-
 #define DECL_CAST_NONINLINE(Type)                    \
   V8_EXPORT_PRIVATE static Type cast(Object object); \
   inline static Type unchecked_cast(Object object) { \
     return bit_cast<Type>(object);                   \
   }
-
 #define DECL_CAST(Type)                                 \
   V8_INLINE static Type cast(Object object);            \
   V8_INLINE static Type unchecked_cast(Object object) { \
     return bit_cast<Type>(object);                      \
   }
-
 #define CAST_ACCESSOR(Type) \
   Type Type::cast(Object object) { return Type(object.ptr()); }
-
 #define INT_ACCESSORS(holder, name, offset)                   \
   int holder::name() const { return ReadField<int>(offset); } \
   void holder::set_##name(int value) { WriteField<int>(offset, value); }
-
 #define INT32_ACCESSORS(holder, name, offset)                         \
   int32_t holder::name() const { return ReadField<int32_t>(offset); } \
   void holder::set_##name(int32_t value) { WriteField<int32_t>(offset, value); }
-
 #define RELAXED_INT32_ACCESSORS(holder, name, offset) \
   int32_t holder::name() const {                      \
     return RELAXED_READ_INT32_FIELD(*this, offset);   \
@@ -151,7 +148,6 @@
   void holder::set_##name(int32_t value) {            \
     RELAXED_WRITE_INT32_FIELD(*this, offset, value);  \
   }
-
 #define UINT16_ACCESSORS(holder, name, offset)                          \
   uint16_t holder::name() const { return ReadField<uint16_t>(offset); } \
   void holder::set_##name(int value) {                                  \
@@ -159,7 +155,6 @@
     DCHECK_LE(value, static_cast<uint16_t>(-1));                        \
     WriteField<uint16_t>(offset, value);                                \
   }
-
 #define UINT8_ACCESSORS(holder, name, offset)                         \
   uint8_t holder::name() const { return ReadField<uint8_t>(offset); } \
   void holder::set_##name(int value) {                                \
@@ -167,7 +162,6 @@
     DCHECK_LE(value, static_cast<uint8_t>(-1));                       \
     WriteField<uint8_t>(offset, value);                               \
   }
-
 #define ACCESSORS_CHECKED2(holder, name, type, offset, get_condition, \
                            set_condition)                             \
   DEF_GETTER(holder, name, type) {                                    \
@@ -180,13 +174,10 @@
     TaggedField<type, offset>::store(*this, value);                   \
     CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);            \
   }
-
 #define ACCESSORS_CHECKED(holder, name, type, offset, condition) \
   ACCESSORS_CHECKED2(holder, name, type, offset, condition, condition)
-
 #define ACCESSORS(holder, name, type, offset) \
   ACCESSORS_CHECKED(holder, name, type, offset, true)
-
 #define SYNCHRONIZED_ACCESSORS_CHECKED2(holder, name, type, offset,       \
                                         get_condition, set_condition)     \
   DEF_GETTER(holder, name, type) {                                        \
@@ -199,14 +190,11 @@
     TaggedField<type, offset>::Release_Store(*this, value);               \
     CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);                \
   }
-
 #define SYNCHRONIZED_ACCESSORS_CHECKED(holder, name, type, offset, condition) \
   SYNCHRONIZED_ACCESSORS_CHECKED2(holder, name, type, offset, condition,      \
                                   condition)
-
 #define SYNCHRONIZED_ACCESSORS(holder, name, type, offset) \
   SYNCHRONIZED_ACCESSORS_CHECKED(holder, name, type, offset, true)
-
 #define WEAK_ACCESSORS_CHECKED2(holder, name, offset, get_condition,  \
                                 set_condition)                        \
   DEF_GETTER(holder, name, MaybeObject) {                             \
@@ -220,13 +208,10 @@
     TaggedField<MaybeObject, offset>::store(*this, value);            \
     CONDITIONAL_WEAK_WRITE_BARRIER(*this, offset, value, mode);       \
   }
-
 #define WEAK_ACCESSORS_CHECKED(holder, name, offset, condition) \
   WEAK_ACCESSORS_CHECKED2(holder, name, offset, condition, condition)
-
 #define WEAK_ACCESSORS(holder, name, offset) \
   WEAK_ACCESSORS_CHECKED(holder, name, offset, true)
-
 #define SYNCHRONIZED_WEAK_ACCESSORS_CHECKED2(holder, name, offset,         \
                                              get_condition, set_condition) \
   DEF_GETTER(holder, name, MaybeObject) {                                  \
@@ -240,14 +225,11 @@
     TaggedField<MaybeObject, offset>::Release_Store(*this, value);         \
     CONDITIONAL_WEAK_WRITE_BARRIER(*this, offset, value, mode);            \
   }
-
 #define SYNCHRONIZED_WEAK_ACCESSORS_CHECKED(holder, name, offset, condition) \
   SYNCHRONIZED_WEAK_ACCESSORS_CHECKED2(holder, name, offset, condition,      \
                                        condition)
-
 #define SYNCHRONIZED_WEAK_ACCESSORS(holder, name, offset) \
   SYNCHRONIZED_WEAK_ACCESSORS_CHECKED(holder, name, offset, true)
-
 // Getter that returns a Smi as an int and writes an int as a Smi.
 #define SMI_ACCESSORS_CHECKED(holder, name, offset, condition)   \
   int holder::name() const {                                     \
@@ -259,10 +241,8 @@
     DCHECK(condition);                                           \
     TaggedField<Smi, offset>::store(*this, Smi::FromInt(value)); \
   }
-
 #define SMI_ACCESSORS(holder, name, offset) \
   SMI_ACCESSORS_CHECKED(holder, name, offset, true)
-
 #define SYNCHRONIZED_SMI_ACCESSORS(holder, name, offset)                 \
   int holder::synchronized_##name() const {                              \
     Smi value = TaggedField<Smi, offset>::Acquire_Load(*this);           \
@@ -271,7 +251,6 @@
   void holder::synchronized_set_##name(int value) {                      \
     TaggedField<Smi, offset>::Release_Store(*this, Smi::FromInt(value)); \
   }
-
 #define RELAXED_SMI_ACCESSORS(holder, name, offset)                      \
   int holder::relaxed_read_##name() const {                              \
     Smi value = TaggedField<Smi, offset>::Relaxed_Load(*this);           \
@@ -280,16 +259,13 @@
   void holder::relaxed_write_##name(int value) {                         \
     TaggedField<Smi, offset>::Relaxed_Store(*this, Smi::FromInt(value)); \
   }
-
 #define BOOL_GETTER(holder, field, name, offset) \
   bool holder::name() const { return BooleanBit::get(field(), offset); }
-
 #define BOOL_ACCESSORS(holder, field, name, offset)                      \
   bool holder::name() const { return BooleanBit::get(field(), offset); } \
   void holder::set_##name(bool value) {                                  \
     set_##field(BooleanBit::set(field(), offset, value));                \
   }
-
 #define BIT_FIELD_ACCESSORS(holder, field, name, BitField)      \
   typename BitField::FieldType holder::name() const {           \
     return BitField::decode(field());                           \
@@ -297,17 +273,14 @@
   void holder::set_##name(typename BitField::FieldType value) { \
     set_##field(BitField::update(field(), value));              \
   }
-
-#define INSTANCE_TYPE_CHECKER(type, forinstancetype)    \
-  V8_INLINE bool Is##type(InstanceType instance_type) { \
-    return instance_type == forinstancetype;            \
+#define INSTANCE_TYPE_CHECKER(type, forinstancetype) \
+  bool Is##type(InstanceType instance_type) {        \
+    return instance_type == forinstancetype;         \
   }
-
 #define TYPE_CHECKER(type, ...)                                         \
   DEF_GETTER(HeapObject, Is##type, bool) {                              \
     return InstanceTypeChecker::Is##type(map(isolate).instance_type()); \
   }
-
 #define RELAXED_INT16_ACCESSORS(holder, name, offset) \
   int16_t holder::name() const {                      \
     return RELAXED_READ_INT16_FIELD(*this, offset);   \
@@ -315,30 +288,21 @@
   void holder::set_##name(int16_t value) {            \
     RELAXED_WRITE_INT16_FIELD(*this, offset, value);  \
   }
-
 #define FIELD_ADDR(p, offset) ((p).ptr() + offset - kHeapObjectTag)
-
 #define ACQUIRE_READ_FIELD(p, offset) \
   TaggedField<Object>::Acquire_Load(p, offset)
-
 #define RELAXED_READ_FIELD(p, offset) \
   TaggedField<Object>::Relaxed_Load(p, offset)
-
 #define RELAXED_READ_WEAK_FIELD(p, offset) \
   TaggedField<MaybeObject>::Relaxed_Load(p, offset)
-
 #define WRITE_FIELD(p, offset, value) \
   TaggedField<Object>::store(p, offset, value)
-
 #define RELEASE_WRITE_FIELD(p, offset, value) \
   TaggedField<Object>::Release_Store(p, offset, value)
-
 #define RELAXED_WRITE_FIELD(p, offset, value) \
   TaggedField<Object>::Relaxed_Store(p, offset, value)
-
 #define RELAXED_WRITE_WEAK_FIELD(p, offset, value) \
   TaggedField<MaybeObject>::Relaxed_Store(p, offset, value)
-
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define WRITE_BARRIER(object, offset, value)
 #else
@@ -349,7 +313,6 @@
     GenerationalBarrier(object, (object).RawField(offset), value);   \
   } while (false)
 #endif
-
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define WEAK_WRITE_BARRIER(object, offset, value)
 #else
@@ -360,7 +323,6 @@
     GenerationalBarrier(object, (object).RawMaybeWeakField(offset), value);   \
   } while (false)
 #endif
-
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define EPHEMERON_KEY_WRITE_BARRIER(object, offset, value)
 #elif V8_ENABLE_UNCONDITIONAL_WRITE_BARRIERS
@@ -375,7 +337,6 @@
     GenerationalEphemeronKeyBarrier(table, (object).RawField(offset), value); \
   } while (false)
 #endif
-
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define CONDITIONAL_WRITE_BARRIER(object, offset, value, mode)
 #elif V8_ENABLE_UNCONDITIONAL_WRITE_BARRIERS
@@ -394,7 +355,6 @@
     }                                                                    \
   } while (false)
 #endif
-
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define CONDITIONAL_WEAK_WRITE_BARRIER(object, offset, value, mode)
 #elif V8_ENABLE_UNCONDITIONAL_WRITE_BARRIERS
@@ -414,7 +374,6 @@
     }                                                                         \
   } while (false)
 #endif
-
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define CONDITIONAL_EPHEMERON_KEY_WRITE_BARRIER(object, offset, value, mode)
 #else
@@ -432,64 +391,51 @@
     }                                                                        \
   } while (false)
 #endif
-
 #define ACQUIRE_READ_INT32_FIELD(p, offset) \
   static_cast<int32_t>(base::Acquire_Load(  \
       reinterpret_cast<const base::Atomic32*>(FIELD_ADDR(p, offset))))
-
 #define RELAXED_WRITE_INT8_FIELD(p, offset, value)                             \
   base::Relaxed_Store(reinterpret_cast<base::Atomic8*>(FIELD_ADDR(p, offset)), \
                       static_cast<base::Atomic8>(value));
 #define RELAXED_READ_INT8_FIELD(p, offset) \
   static_cast<int8_t>(base::Relaxed_Load(  \
       reinterpret_cast<const base::Atomic8*>(FIELD_ADDR(p, offset))))
-
 #define RELAXED_READ_INT16_FIELD(p, offset) \
   static_cast<int16_t>(base::Relaxed_Load(  \
       reinterpret_cast<const base::Atomic16*>(FIELD_ADDR(p, offset))))
-
 #define RELAXED_WRITE_INT16_FIELD(p, offset, value)             \
   base::Relaxed_Store(                                          \
       reinterpret_cast<base::Atomic16*>(FIELD_ADDR(p, offset)), \
       static_cast<base::Atomic16>(value));
-
 #define RELAXED_READ_UINT32_FIELD(p, offset) \
   static_cast<uint32_t>(base::Relaxed_Load(  \
       reinterpret_cast<const base::Atomic32*>(FIELD_ADDR(p, offset))))
-
 #define RELAXED_WRITE_UINT32_FIELD(p, offset, value)            \
   base::Relaxed_Store(                                          \
       reinterpret_cast<base::Atomic32*>(FIELD_ADDR(p, offset)), \
       static_cast<base::Atomic32>(value));
-
 #define RELAXED_READ_INT32_FIELD(p, offset) \
   static_cast<int32_t>(base::Relaxed_Load(  \
       reinterpret_cast<const base::Atomic32*>(FIELD_ADDR(p, offset))))
-
 #define RELEASE_WRITE_INT32_FIELD(p, offset, value)             \
   base::Release_Store(                                          \
       reinterpret_cast<base::Atomic32*>(FIELD_ADDR(p, offset)), \
       static_cast<base::Atomic32>(value))
-
 #define RELAXED_WRITE_INT32_FIELD(p, offset, value)             \
   base::Relaxed_Store(                                          \
       reinterpret_cast<base::Atomic32*>(FIELD_ADDR(p, offset)), \
       static_cast<base::Atomic32>(value));
-
 #define RELAXED_READ_BYTE_FIELD(p, offset) \
   static_cast<byte>(base::Relaxed_Load(    \
       reinterpret_cast<const base::Atomic8*>(FIELD_ADDR(p, offset))))
-
 #define RELAXED_WRITE_BYTE_FIELD(p, offset, value)                             \
   base::Relaxed_Store(reinterpret_cast<base::Atomic8*>(FIELD_ADDR(p, offset)), \
                       static_cast<base::Atomic8>(value));
-
 #ifdef OBJECT_PRINT
 #define DECL_PRINTER(Name) void Name##Print(std::ostream& os);  // NOLINT
 #else
 #define DECL_PRINTER(Name)
 #endif
-
 #ifdef VERIFY_HEAP
 #define DECL_VERIFIER(Name) void Name##Verify(Isolate* isolate);
 #define EXPORT_DECL_VERIFIER(Name) \

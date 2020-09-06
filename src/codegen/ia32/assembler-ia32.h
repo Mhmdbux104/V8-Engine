@@ -272,8 +272,8 @@ class V8_EXPORT_PRIVATE Operand {
     len_ = 1;
   }
 
-  inline void set_sib(ScaleFactor scale, Register index, Register base);
-  inline void set_disp8(int8_t disp);
+  void set_sib(ScaleFactor scale, Register index, Register base);
+  void set_disp8(int8_t disp);
   inline void set_dispr(int32_t disp, RelocInfo::Mode rmode) {
     DCHECK(len_ == 1 || len_ == 2);
     Address p = reinterpret_cast<Address>(&buf_[len_]);
@@ -393,22 +393,22 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Read/Modify the code target in the branch/call instruction at pc.
   // The isolate argument is unused (and may be nullptr) when skipping flushing.
-  inline static Address target_address_at(Address pc, Address constant_pool);
-  inline static void set_target_address_at(
+  static Address target_address_at(Address pc, Address constant_pool);
+  static void set_target_address_at(
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   // This sets the branch destination (which is in the instruction on x86).
   // This is for calls and branches within generated code.
-  inline static void deserialization_set_special_target_at(
+  static void deserialization_set_special_target_at(
       Address instruction_payload, Code code, Address target);
 
   // Get the size of the special target encoded at 'instruction_payload'.
-  inline static int deserialization_special_target_size(
+  static int deserialization_special_target_size(
       Address instruction_payload);
 
   // This sets the internal reference at the pc.
-  inline static void deserialization_set_target_internal_reference_at(
+  static void deserialization_set_target_internal_reference_at(
       Address pc, Address target,
       RelocInfo::Mode mode = RelocInfo::INTERNAL_REFERENCE);
 
@@ -1752,17 +1752,17 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // code emission
   void GrowBuffer();
-  inline void emit(uint32_t x);
-  inline void emit(Handle<HeapObject> handle);
-  inline void emit(uint32_t x, RelocInfo::Mode rmode);
-  inline void emit(Handle<Code> code, RelocInfo::Mode rmode);
-  inline void emit(const Immediate& x);
-  inline void emit_b(Immediate x);
-  inline void emit_w(const Immediate& x);
-  inline void emit_q(uint64_t x);
+  void emit(uint32_t x);
+  void emit(Handle<HeapObject> handle);
+  void emit(uint32_t x, RelocInfo::Mode rmode);
+  void emit(Handle<Code> code, RelocInfo::Mode rmode);
+  void emit(const Immediate& x);
+  void emit_b(Immediate x);
+  void emit_w(const Immediate& x);
+  void emit_q(uint64_t x);
 
   // Emit the code-object-relative offset of the label's position
-  inline void emit_code_relative_offset(Label* label);
+  void emit_code_relative_offset(Label* label);
 
   // instruction generation
   void emit_arith_b(int op1, int op2, Register dst, int imm8);
@@ -1786,9 +1786,9 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   enum VectorLength { kL128 = 0x0, kL256 = 0x4, kLIG = kL128, kLZ = kL128 };
   enum VexW { kW0 = 0x0, kW1 = 0x80, kWIG = kW0 };
   enum LeadingOpcode { k0F = 0x1, k0F38 = 0x2, k0F3A = 0x3 };
-  inline void emit_vex_prefix(XMMRegister v, VectorLength l, SIMDPrefix pp,
+  void emit_vex_prefix(XMMRegister v, VectorLength l, SIMDPrefix pp,
                               LeadingOpcode m, VexW w);
-  inline void emit_vex_prefix(Register v, VectorLength l, SIMDPrefix pp,
+  void emit_vex_prefix(Register v, VectorLength l, SIMDPrefix pp,
                               LeadingOpcode m, VexW w);
 
   // labels
@@ -1796,10 +1796,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void bind_to(Label* L, int pos);
 
   // displacements
-  inline Displacement disp_at(Label* L);
-  inline void disp_at_put(Label* L, Displacement disp);
-  inline void emit_disp(Label* L, Displacement::Type type);
-  inline void emit_near_disp(Label* L);
+  Displacement disp_at(Label* L);
+  void disp_at_put(Label* L, Displacement disp);
+  void emit_disp(Label* L, Displacement::Type type);
+  void emit_near_disp(Label* L);
 
   void sse2_instr(XMMRegister dst, Operand src, byte prefix, byte escape,
                   byte opcode);

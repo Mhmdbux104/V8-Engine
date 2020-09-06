@@ -5,8 +5,15 @@
 #include "src/extensions/statistics-extension.h"
 
 #include "src/execution/isolate.h"
-#include "src/heap/heap-inl.h"  // crbug.com/v8/8499
+#include "src/heap/heap.h"
+#include "src/heap/large-spaces.h"
+#include "src/heap/memory-allocator.h"
+#include "src/heap/new-spaces.h"
+#include "src/heap/paged-spaces.h"
 #include "src/logging/counters.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

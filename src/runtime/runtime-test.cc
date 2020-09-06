@@ -2,12 +2,21 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/large-spaces.h"
+#include "src/heap/new-spaces.h"
+#include "src/numbers/conversions.h"
+#include "src/numbers/double.h"
+#include "src/objects/is-compiled-scope-inl.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/runtime/runtime-utils.h"
-
+#include "torque-generated/class-definitions-tq-inl.h"
 #include <memory>
 #include <sstream>
-
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/base/platform/mutex.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compiler.h"
@@ -17,16 +26,16 @@
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-inl.h"
-#include "src/execution/protectors-inl.h"
+#include "src/execution/isolate.h"
+#include "src/execution/protectors.h"
 #include "src/execution/runtime-profiler.h"
-#include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
-#include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/ic/stub-cache.h"
 #include "src/logging/counters.h"
-#include "src/objects/heap-object-inl.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-regexp-inl.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-regexp.h"
 #include "src/objects/smi.h"
 #include "src/snapshot/snapshot.h"
 #include "src/trap-handler/trap-handler.h"
@@ -36,7 +45,7 @@
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-module.h"
-#include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-serialization.h"
 
 namespace v8 {

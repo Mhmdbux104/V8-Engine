@@ -17,7 +17,6 @@
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
 #include "unicode/uversion.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -44,7 +43,7 @@ class JSSegmenter : public TorqueGeneratedJSSegmenter<JSSegmenter, JSObject> {
   Handle<String> GranularityAsString(Isolate* isolate) const;
 
   // Segmenter accessors.
-  DECL_ACCESSORS(icu_break_iterator, Managed<icu::BreakIterator>)
+  DECL_ACCESSORS_NONINLINE(icu_break_iterator, Managed<icu::BreakIterator>)
 
   // Granularity: identifying the segmenter used.
   //
@@ -54,8 +53,8 @@ class JSSegmenter : public TorqueGeneratedJSSegmenter<JSSegmenter, JSObject> {
     WORD,      // for word-breaks
     SENTENCE   // for sentence-breaks
   };
-  inline void set_granularity(Granularity granularity);
-  inline Granularity granularity() const;
+  void set_granularity(Granularity granularity);
+  Granularity granularity() const;
 
   Handle<String> static GetGranularityString(Isolate* isolate,
                                              Granularity granularity);
@@ -69,7 +68,7 @@ class JSSegmenter : public TorqueGeneratedJSSegmenter<JSSegmenter, JSObject> {
 
   DECL_PRINTER(JSSegmenter)
 
-  TQ_OBJECT_CONSTRUCTORS(JSSegmenter)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSSegmenter)
 };
 
 }  // namespace internal

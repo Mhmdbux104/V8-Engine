@@ -4,17 +4,52 @@
 
 #include "src/objects/source-text-module.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/ast/modules.h"
 #include "src/builtins/accessors.h"
-#include "src/objects/js-generator-inl.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/objects/cell.h"
+#include "src/objects/hash-table-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/scope-info.h"
 #include "src/objects/shared-function-info.h"
+#include "src/objects/string.h"
+#include "src/objects/synthetic-module.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/utils/ostreams.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
 
 namespace v8 {
 namespace internal {
+struct ModuleHandleEqual {
+  V8_INLINE bool operator()(Handle<Module> lhs, Handle<Module> rhs) const {
+    return *lhs == *rhs;
+  }
+};
+struct ModuleHandleHash {
+  V8_INLINE size_t operator()(Handle<Module> module) const {
+    return module->hash();
+  }
+};
+class UnorderedModuleSet
+    : public std::unordered_set<Handle<Module>, ModuleHandleHash,
+                                ModuleHandleEqual,
+                                ZoneAllocator<Handle<Module>>> {
+ public:
+  explicit UnorderedModuleSet(Zone* zone)
+      : std::unordered_set<Handle<Module>, ModuleHandleHash, ModuleHandleEqual,
+                           ZoneAllocator<Handle<Module>>>(
+            2 /* bucket count */, ModuleHandleHash(), ModuleHandleEqual(),
+            ZoneAllocator<Handle<Module>>(zone)) {}
+};
 
 struct StringHandleHash {
   V8_INLINE size_t operator()(Handle<String> string) const {

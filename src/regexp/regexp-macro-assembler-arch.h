@@ -6,7 +6,6 @@
 #define V8_REGEXP_REGEXP_MACRO_ASSEMBLER_ARCH_H_
 
 #include "src/regexp/regexp-macro-assembler.h"
-
 #if V8_TARGET_ARCH_IA32
 #include "src/regexp/ia32/regexp-macro-assembler-ia32.h"
 #elif V8_TARGET_ARCH_X64
@@ -26,5 +25,4 @@
 #else
 #error Unsupported target architecture.
 #endif
-
 #endif  // V8_REGEXP_REGEXP_MACRO_ASSEMBLER_ARCH_H_

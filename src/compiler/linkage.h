@@ -17,7 +17,6 @@
 #include "src/compiler/operator.h"
 #include "src/runtime/runtime.h"
 #include "src/zone/zone.h"
-
 #if !defined(__clang__) && defined(_M_ARM64)
 // _M_ARM64 is an MSVC-specific macro that clang-cl emulates.
 #define NO_INLINE_FOR_ARM64_MSVC __declspec(noinline)

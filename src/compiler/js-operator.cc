@@ -11,7 +11,9 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/operator.h"
 #include "src/handles/handles-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/literal-objects.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/template-objects.h"
 
 namespace v8 {

@@ -5,6 +5,7 @@
 #include "src/debug/wasm/gdb-server/target.h"
 
 #include <inttypes.h>
+
 #include "src/base/platform/time.h"
 #include "src/debug/wasm/gdb-server/gdb-remote-util.h"
 #include "src/debug/wasm/gdb-server/gdb-server.h"
