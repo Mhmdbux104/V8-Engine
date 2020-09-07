@@ -33,6 +33,29 @@
       "revId": "93e3178f2b1fcfc4d157e3478af266356489eb25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49d60227_f11b3680",
+        "filename": "tools/tickprocessor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T09:54:13Z",
+      "side": 1,
+      "message": "also check tickprocessor-driver.js (needs to be converted to mjs) and the various *tickprocessor shell scripts that need to use --module as well.",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "93e3178f2b1fcfc4d157e3478af266356489eb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
