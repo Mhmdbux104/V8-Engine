@@ -16,6 +16,46 @@
       "revId": "13a54defa37fb6ec9fc1e38120796bd09c98d915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf7f548_448c17c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-07T08:48:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "13a54defa37fb6ec9fc1e38120796bd09c98d915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e0b79da_e5d7edb0",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-07T08:48:20Z",
+      "side": 1,
+      "message": "nit: Maybe TearDown() and TearDownReturnLogfile()? (no strong opinion but think it\u0027s nice if TearDown() is fully tearing down things.)",
+      "range": {
+        "startLine": 2108,
+        "startChar": 14,
+        "endLine": 2108,
+        "endChar": 22
+      },
+      "revId": "13a54defa37fb6ec9fc1e38120796bd09c98d915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
