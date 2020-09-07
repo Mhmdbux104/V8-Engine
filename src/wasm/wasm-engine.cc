@@ -117,8 +117,6 @@ class WasmGCForegroundTask : public CancelableTask {
 
   void RunInternal() final {
     WasmEngine* engine = isolate_->wasm_engine();
-    // The stack can contain live frames, for instance when this is invoked
-    // during a pause or a breakpoint.
     engine->ReportLiveCodeFromStackForGC(isolate_);
   }
 
