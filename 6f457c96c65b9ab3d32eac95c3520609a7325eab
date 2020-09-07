@@ -50,6 +50,24 @@
       "revId": "6f457c96c65b9ab3d32eac95c3520609a7325eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc5f5109_3ad797d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-09-07T09:41:27Z",
+      "side": 1,
+      "message": "Thanks for your reply.\n\nI knew the V8_REVERSE_JSARGS needs to be ported to mips platform, and we are also working on it now, but recently we are kind of busy on some other works, so we decided temporarily disable it on mips.\n\nAnd the ported CL by this CL caused build failure on mips platform, so I think it should be fixed firstly.\n\nAnyway, we will port V8_REVERSE_JSARGS feature to mips as soon as possible.",
+      "parentUuid": "36b714bc_e6f4b47b",
+      "revId": "6f457c96c65b9ab3d32eac95c3520609a7325eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
