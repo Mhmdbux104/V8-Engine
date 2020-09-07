@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11d8b8b9_05d77a28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-07T08:34:38Z",
+      "side": 1,
+      "message": "Hmm, actually it would be enabled. I bailout on reftype locals, but not on reftype parameters or return values. I added a flag now so that externref on Liftoff has to be enabled explicitly.",
+      "parentUuid": "99ce0097_ff3a2220",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "6127141ed5f8b9267da857dae1dce90c24bd9449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "033306c3_5e6a032f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -76,6 +100,24 @@
     },
     {
       "key": {
+        "uuid": "c4c89e94_327171ad",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-07T08:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b024ade2_11d26fa8",
+      "revId": "6127141ed5f8b9267da857dae1dce90c24bd9449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "184a31cf_95f4b4e7",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 3
@@ -90,6 +132,24 @@
       "revId": "6127141ed5f8b9267da857dae1dce90c24bd9449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88761fd_543e54f5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3980,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-07T08:34:38Z",
+      "side": 1,
+      "message": "I added the wrong constant, which by chance had the same value. Thanks for spotting this.",
+      "parentUuid": "184a31cf_95f4b4e7",
+      "revId": "6127141ed5f8b9267da857dae1dce90c24bd9449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
