@@ -54,9 +54,9 @@ defineCustomElement(
         // remove token
         if (!(/\s/.test(filePositionLine))) return;
         filePositionLine = filePositionLine.split(' ');
-        let [file, line, col] = filePositionLine[1].split(':');
+        let [_, line, col] = filePositionLine[1].split(':');
         let filePosition = new SourcePositionLogEvent(type, time,
-          file, line, col, script);
+          line, col, script);
         return filePosition
       }
     }

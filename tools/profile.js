@@ -27,6 +27,19 @@
 
 
 /**
+ * Creates a script object for source code positions
+ * and calculating function execution times.
+ *
+ * @constructor
+ */
+function Script(scriptId, name, source) {
+  this.scriptId = scriptId;
+  this.name = name;
+  this.source = source;
+};
+
+
+/**
  * Creates a profile object for processing profiling-related events
  * and calculating function execution times.
  *
@@ -229,12 +242,8 @@ Profile.prototype.addSourcePositions = function (
  * Adds script source code.
  */
 Profile.prototype.addScriptSource = function (scriptId, url, source) {
-  this.scripts_[scriptId] = {
-    scriptId: scriptId,
-    name: url,
-    source: source
-  };
-  this.urlToScript_.set(url, source);
+  this.scripts_[scriptId] = new Script(scriptId, url, source);
+  this.urlToScript_.set(url, this.scripts_[scriptId]);
 };
 
 
@@ -1034,11 +1043,7 @@ JsonProfile.prototype.addSourcePositions = function (
 };
 
 JsonProfile.prototype.addScriptSource = function (scriptId, url, source) {
-  this.scripts_[scriptId] = {
-    scriptId: scriptId,
-    name: url,
-    source: source
-  };
+  this.scripts_[scriptId] = new Script(scriptId, url, source);
 };
 
 

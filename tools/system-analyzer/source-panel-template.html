@@ -2,9 +2,11 @@
 Use of this source code is governed by a BSD-style license that can be
 found in the LICENSE file. -->
 
+<head>
+  <link href="./index.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
 <style>
-  @import "./index.css";
-
   pre.scriptNode {
     white-space: pre-wrap;
   }
@@ -28,6 +30,10 @@ found in the LICENSE file. -->
 </style>
 <div class="panel">
   <h2>Source Panel</h2>
+  <p>
+    File-Script:
+    <select id="script-dropdown"></select>
+  </p>
   <div id="script">
     <pre class="scripNode"></pre>
   </div>
