@@ -67,6 +67,23 @@
       "revId": "916a479d806a66b2fb4c22db67dc281f0746d3e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1222b68a_23689012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-07T09:14:56Z",
+      "side": 1,
+      "message": "This isn\u0027t the right way of fixing this, we do still need to recurse through the target in one case or another. I guess the solution would be to not print the target if we _know_ that the issue is in the value.\n\nThe call printer as-is is pretty messy, and we keep hitting edge cases like this. I\u0027m not sure this particular issue is fixable without a serious refactoring of the entire call printer.\n\n+sathya who has also worked on this semi-recently.",
+      "revId": "916a479d806a66b2fb4c22db67dc281f0746d3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

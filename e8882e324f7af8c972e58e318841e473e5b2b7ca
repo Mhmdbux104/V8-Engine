@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6ddaf0d_d6f3547d",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-07T09:14:56Z",
+      "side": 0,
+      "message": "We still need this in case to recurse into the target in case the failure is somewhere _in_ the target, e.g.\n\n  { [ \u003carbitrary expression, exception here somewhere\u003e ]: b } \u003d c",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 25
+      },
+      "revId": "e8882e324f7af8c972e58e318841e473e5b2b7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
