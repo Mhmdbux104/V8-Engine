@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd3df05_d8027bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-07T09:39:08Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64f3493d_6da07c79",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-07T09:39:08Z",
+      "side": 1,
+      "message": "nit: I think this should be called start_output_arity. It\u0027s very much not the actual parameter count ...",
+      "range": {
+        "startLine": 1163,
+        "startChar": 6,
+        "endLine": 1163,
+        "endChar": 28
+      },
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7690397a_05c97fa3",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-07T09:39:08Z",
+      "side": 1,
+      "message": "This is ambiguous and I read it wrong the first time. How about optimization_marker_is_neither_none_nor_queued?",
+      "range": {
+        "startLine": 3714,
+        "startChar": 11,
+        "endLine": 3714,
+        "endChar": 52
+      },
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b191b6b4_6632c8c8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-07T09:39:08Z",
+      "side": 1,
+      "message": "Why does this method always return nullptr instead of just having a void return type? There is also plenty of precedent for not using the return value in TryWireInStateEffect.",
+      "range": {
+        "startLine": 3755,
+        "startChar": 2,
+        "endLine": 3755,
+        "endChar": 17
+      },
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
