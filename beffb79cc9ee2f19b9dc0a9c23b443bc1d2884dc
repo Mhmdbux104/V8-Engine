@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c84ec50_e6fe5557",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-07T08:35:20Z",
+      "side": 1,
+      "message": "Hi,\n\nI added a flag now, and handling to initialize externref locals. The externref locals were needed to add the new test file.",
+      "revId": "beffb79cc9ee2f19b9dc0a9c23b443bc1d2884dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
