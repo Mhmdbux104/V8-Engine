@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "55ef39d7_bdc5cd00",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-07T07:49:23Z",
+      "side": 1,
+      "message": "Would it make sense to move FlushNotFullyConstructedObjects to MarkingState? I don\u0027t see a reason it has to be on MarkingWorklists.",
+      "parentUuid": "4fbecfad_c41360b8",
+      "range": {
+        "startLine": 216,
+        "startChar": 60,
+        "endLine": 216,
+        "endChar": 67
+      },
+      "revId": "694f78c54a42cdb3be1b3334a48f5e0b641b46ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2eddac23_1a604cfe",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 1
@@ -130,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "688754e0_39fd38cc",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-07T07:49:23Z",
+      "side": 1,
+      "message": "Thanks, let\u0027s keep it.",
+      "parentUuid": "54ea44ce_6fbec42a",
+      "range": {
+        "startLine": 314,
+        "startChar": 2,
+        "endLine": 314,
+        "endChar": 24
+      },
+      "revId": "694f78c54a42cdb3be1b3334a48f5e0b641b46ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93885237_7d930620",
         "filename": "src/heap/cppgc/worklist.h",
         "patchSetId": 1
@@ -174,6 +222,30 @@
       "revId": "694f78c54a42cdb3be1b3334a48f5e0b641b46ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "008e81cc_8431c0ed",
+        "filename": "src/heap/cppgc/worklist.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-07T07:49:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0060dda5_93cd467a",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "694f78c54a42cdb3be1b3334a48f5e0b641b46ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
