@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49257a81_ec600faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-07T14:21:20Z",
+      "side": 1,
+      "message": "Georg PTAL\n\nCCing a bunch of folks that might be interested in this flag being turned on ",
+      "revId": "1c2fc0da3e2573e90b08aa576dbc8a42695af8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
