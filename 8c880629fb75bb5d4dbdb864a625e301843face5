@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae64a72e_24bc49fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-07T17:02:45Z",
+      "side": 1,
+      "message": "PTAL.\n\nThanks,\nMythri",
+      "revId": "8c880629fb75bb5d4dbdb864a625e301843face5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49143f62_5ade68a5",
+        "filename": "test/mjsunit/regress/regress-1112155.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-07T17:02:45Z",
+      "side": 1,
+      "message": "I added test case here, since they are very related. Happy to move this to a different file too.",
+      "revId": "8c880629fb75bb5d4dbdb864a625e301843face5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
