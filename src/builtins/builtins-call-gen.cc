@@ -179,8 +179,8 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
     TNode<JSObject> js_object = CAST(arguments_list);
     // Try to extract the elements from a JSArray object.
     var_elements = LoadElements(js_object);
-    var_length =
-        LoadAndUntagToWord32ObjectField(js_object, JSArray::kLengthOffset);
+    var_length = LoadAndUntagToWord32ObjectFieldWithoutCast(
+        js_object, JSArray::kLengthOffset);
 
     // Holey arrays and double backing stores need special treatment.
     STATIC_ASSERT(PACKED_SMI_ELEMENTS == 0);
