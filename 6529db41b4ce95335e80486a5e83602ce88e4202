@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec33219e_6bbb979e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-07T14:02:44Z",
+      "side": 1,
+      "message": "Jakob, PTAL.\nUlan, FYI.",
+      "revId": "6529db41b4ce95335e80486a5e83602ce88e4202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
