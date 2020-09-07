@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ed8c848_7a03701c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T08:19:47Z",
+      "side": 1,
+      "message": "looks good, but let\u0027s add more checks about calling conventions.\n\nI was also thinking about adding something like\n  CSA_ASSERT(this, IsJSAny(CodeStubArguments(this, argc, Descriptor::kViaStackParameters).GetReceiver()));\n\nto all builtins with DEFINE_JS_PARAMETERS calling conventions that we call from TurboFan with NCI. But it seems too complicated because we have to teach CodeStubArguments about the existence stack arguments below the JS arguments just for this check (note, that these arguments should not be reversed). \n\nJakob, Victor, WDYT?",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d86059_5a1cb700",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T08:19:47Z",
+      "side": 1,
+      "message": "Let\u0027s also add this kind of checks to establish connection between calling conventions and the reordering code:\n  // If this fails, we might need to update the parameter reordering code\n  // to ensure that the additional arguments passed via stack are pushed\n  // between top of stack and JS arguments.\n  DCHECK_EQ(callable.descriptor().GetStackParameterCount(),\n            kMaybeFeedbackVector);\n\nFor those builtins with DEFINE_JS_PARAMETERS calling conventions that do not require reordering please add\n  // If this fails, we might need to update the parameter reordering code\n  // to ensure that the additional arguments passed via stack are pushed\n  // between top of stack and JS arguments.\n  DCHECK_EQ(callable.descriptor().GetStackParameterCount(), 0);",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de40433_d8284766",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T08:19:47Z",
+      "side": 1,
+      "message": "Ditto.\n  // If this fails, we might need to update the parameter reordering code\n  // to ensure that the additional arguments passed via stack are pushed\n  // between top of stack and JS arguments.\n  DCHECK_EQ(callable.descriptor().GetStackParameterCount(),\n            kMaybeFeedbackVector);",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a04bd9e9_31e14a63",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T08:19:47Z",
+      "side": 1,
+      "message": "// If this fails, we might need to update the parameter reordering code\n  // to ensure that the additional arguments passed via stack are pushed\n  // between top of stack and JS arguments.\n  DCHECK_EQ(callable.descriptor().GetStackParameterCount(),\n            kTheSpread + kMaybeFeedbackVector);",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf245f2_2b7cc0e4",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T08:19:47Z",
+      "side": 1,
+      "message": "Ditto.\n  // If this fails, we might need to update the parameter reordering code\n  // to ensure that the additional arguments passed via stack are pushed\n  // between top of stack and JS arguments.\n  DCHECK_EQ(callable.descriptor().GetStackParameterCount(),\n            kMaybeFeedbackVector);",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
