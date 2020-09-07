@@ -16,6 +16,23 @@
       "revId": "9cead423a11d83dad66e87f0cea4378ecbc416d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5af5371b_47634f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-07T14:45:49Z",
+      "side": 1,
+      "message": "Cool, that\u0027s better than my approach. LGTM.",
+      "revId": "9cead423a11d83dad66e87f0cea4378ecbc416d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
