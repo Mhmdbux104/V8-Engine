@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4bb22265_e0798d67",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-07T10:49:01Z",
+      "side": 1,
+      "message": "Here\u0027s what I had discussed with Ulan (quoting from concurrency chat):\n\n4) I will probably set up macros such that the acquire/release accessors are called release_set_foo and acquire_get_foo instead of synchronized_set_foo/set_synchronized_foo and synchronized_foo. An alternative is to keep the bare names set_foo and foo and pass the memory order as a template argument, I will consider that as well. That way higher-level methods that wrap these accessors can take the same template argument.",
+      "parentUuid": "0bfcc487_d5a66b3a",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72aaf6e9_0cff526e",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 3
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "Made them all synchronized. If we see performance impact then we can re-assess.",
       "parentUuid": "93e3003a_d40a7c49",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a06fd233_bd1fec2e",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-07T10:49:01Z",
+      "side": 1,
+      "message": "Here\u0027s what I had discussed with Ulan (quoting from the concurrency chat):\n\n3) Regarding my question of replacing normal accessors when introducing acquire/release ones, the conclusion is to keep using the old ones in places where they can be used. And to set up a TSAN bot that runs with concurrent marking disabled  (such that normal accessors are not relaxed) in order to catch data races of new runtime code with the compiler.",
+      "parentUuid": "6d8a11d0_8952c9cd",
       "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
