@@ -302,6 +302,24 @@
     },
     {
       "key": {
+        "uuid": "1e6fc53e_d9671c97",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-07T11:39:43Z",
+      "side": 1,
+      "message": "I agree with the performance aspect. The main advantage is a different one: new code accessing the object in question might break assumptions that the compiler made. If that new code uses the plain accessors (the likely scenario, if they exist), then TSAN might complain in the configuration I mentioned. If the code is using synchronized accessors, however, then there\u0027s no race by definition even though there might be a bug.",
+      "parentUuid": "11e503c0_4006eac2",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "619d2c69_ae70447d",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 3
