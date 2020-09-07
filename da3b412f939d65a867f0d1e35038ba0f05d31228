@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "517f3f2c_b024ffb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-07T10:07:19Z",
+      "side": 1,
+      "message": "Re-enable reverse jsargs! 😊\nptal",
+      "revId": "da3b412f939d65a867f0d1e35038ba0f05d31228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
