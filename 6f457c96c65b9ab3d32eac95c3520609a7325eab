@@ -33,6 +33,23 @@
       "revId": "6f457c96c65b9ab3d32eac95c3520609a7325eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36b714bc_e6f4b47b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-07T09:07:35Z",
+      "side": 1,
+      "message": "Hi Zhao,\n\nThanks for porting this feature to MIPS. Although this is somehow an independent change, the main point of adding the argument count to the standard frame is to support the removal of the adaptor frame. This is only possible if we support V8_REVERSE_JSARGS in MIPS (PCP port example: https://crrev.com/c/2385918).\n\nMore info on the bug tracker https://crbug.com/v8/10201 and the design doc (http://doc/15SQV4xOhD3K0omGJKM-Nn8QEaskH7Ir1VYJb9_5SjuM).\n\nDo you know if there is any plan of porting this in MIPS?\n\nCheers,",
+      "revId": "6f457c96c65b9ab3d32eac95c3520609a7325eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
