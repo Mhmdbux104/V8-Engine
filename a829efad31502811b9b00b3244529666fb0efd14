@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6ad2aad_1d52a5a6",
+        "filename": "tools/profile.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "nit: scriptId \u003d\u003e id",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0528f27_5e27c00b",
+        "filename": "tools/profile.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "nit: Use ``const script` temp variable.",
+      "range": {
+        "startLine": 246,
+        "startChar": 29,
+        "endLine": 246,
+        "endChar": 52
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "107dd55d_98e617bf",
+        "filename": "tools/system-analyzer/log/sourcePosition.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "can we rearrange params from most important to least?\n\nscript, line, col ?\nand entries could have an array as default initializer",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3aea5fe_76ceae50",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "nice!",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b730ee84_85f2fa62",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "Do you plan to get rid of SourcePositionLogEvent in a separate CL?\nOtherwise, I\u0027m fine with doing it in this one.",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe03732_53649b5a",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "Do you plan to get rid of SourcePositionLogEvent in a separate CL?\nOtherwise, I\u0027m fine with doing it in this one.",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2625cb3e_75cec84c",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "do this in getSourcePosition and add a test for it.",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 5
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e90e1cad_0591ce9e",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "this is O(n*n) if you do that for every source position you add.\nUse the information at hand to speed things up:\n\n- look up the script with the url/file.\n- use script.getSourcePosition(line, col) and do the work there\n\nThis way we can easily change the implementation to be more efficient later. We probably need a different way of storing the SourcePosition on the script. Maybe \n\n  Map(line \u003d\u003e Map(col \u003d\u003e [SourcePosition, ...]))\n\nwould work more efficiently.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 57
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bed9ff7_33cdc8dc",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "code duplication.",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 7
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a1f214_783a4441",
+        "filename": "tools/system-analyzer/source-panel-template.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "as above, I prefer not to depend on this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 115
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e4a8338_b7de0cce",
+        "filename": "tools/system-analyzer/source-panel-template.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "Rename to \"Scripts:\" and use https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label for semantic annotation.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b97299_5b937787",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "This is only needed for populating the dropdown, make this a temporary there (or make a helper function that returns the value).",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1243eb5d_3bde7a46",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "consistent naming: initializeScriptDropdown();",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7525124c_5403eeeb",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "- as written above, only create a temporary for this, and \n- sort the keys (filenames) alphabetically.",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd91e9f0_c29e9107",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "we don\u0027t need font-awesome for this I think.\nCan\u0027t you just use pure CSS you create a background color?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 48
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e7c69f_f0f51ead",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "I think this logic (1 \u003d\u003e show and focus, \u003e1 \u003d\u003e just select) should be done directly in the app.",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c592ce6_798b609e",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-07T08:25:55Z",
+      "side": 1,
+      "message": "remove debug code.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
