@@ -1176,7 +1176,7 @@ TNode<JSArray> CollectionsBuiltinsAssembler::SetOrSetIteratorToList(
   BIND(&if_set);
   {
     // {iterable} is a JSSet.
-    var_table = CAST(LoadObjectField(iterable, JSSet::kTableOffset));
+    var_table = LoadObjectField<OrderedHashSet>(iterable, JSSet::kTableOffset);
     Goto(&copy);
   }
 
@@ -1511,7 +1511,7 @@ std::pair<TNode<TableType>, TNode<IntPtrT>>
 CollectionsBuiltinsAssembler::TransitionAndUpdate(
     const TNode<IteratorType> iterator) {
   return Transition<TableType>(
-      CAST(LoadObjectField(iterator, IteratorType::kTableOffset)),
+      LoadObjectField<TableType>(iterator, IteratorType::kTableOffset),
       LoadAndUntagObjectField(iterator, IteratorType::kIndexOffset),
       [this, iterator](const TNode<TableType> table,
                        const TNode<IntPtrT> index) {
@@ -1679,9 +1679,9 @@ TF_BUILTIN(MapPrototypeSet, CollectionsBuiltinsAssembler) {
     STATIC_ASSERT(OrderedHashMap::kLoadFactor == 2);
     const TNode<WordT> capacity = WordShl(number_of_buckets.value(), 1);
     const TNode<IntPtrT> number_of_elements = SmiUntag(
-        CAST(LoadObjectField(table, OrderedHashMap::NumberOfElementsOffset())));
-    const TNode<IntPtrT> number_of_deleted = SmiUntag(CAST(LoadObjectField(
-        table, OrderedHashMap::NumberOfDeletedElementsOffset())));
+        LoadObjectField<Smi>(table, OrderedHashMap::NumberOfElementsOffset()));
+    const TNode<IntPtrT> number_of_deleted = SmiUntag(LoadObjectField<Smi>(
+        table, OrderedHashMap::NumberOfDeletedElementsOffset()));
     occupancy = IntPtrAdd(number_of_elements, number_of_deleted);
     GotoIf(IntPtrLessThan(occupancy.value(), capacity), &store_new_entry);
 
@@ -1692,10 +1692,10 @@ TF_BUILTIN(MapPrototypeSet, CollectionsBuiltinsAssembler) {
         LoadObjectField<OrderedHashMap>(CAST(receiver), JSMap::kTableOffset);
     number_of_buckets = SmiUntag(CAST(UnsafeLoadFixedArrayElement(
         table_var.value(), OrderedHashMap::NumberOfBucketsIndex())));
-    const TNode<IntPtrT> new_number_of_elements = SmiUntag(CAST(LoadObjectField(
-        table_var.value(), OrderedHashMap::NumberOfElementsOffset())));
-    const TNode<IntPtrT> new_number_of_deleted = SmiUntag(CAST(LoadObjectField(
-        table_var.value(), OrderedHashMap::NumberOfDeletedElementsOffset())));
+    const TNode<IntPtrT> new_number_of_elements = SmiUntag(LoadObjectField<Smi>(
+        table_var.value(), OrderedHashMap::NumberOfElementsOffset()));
+    const TNode<IntPtrT> new_number_of_deleted = SmiUntag(LoadObjectField<Smi>(
+        table_var.value(), OrderedHashMap::NumberOfDeletedElementsOffset()));
     occupancy = IntPtrAdd(new_number_of_elements, new_number_of_deleted);
     Goto(&store_new_entry);
   }
@@ -1739,7 +1739,7 @@ void CollectionsBuiltinsAssembler::StoreOrderedHashMapNewEntry(
 
   // Bump the elements count.
   const TNode<Smi> number_of_elements =
-      CAST(LoadObjectField(table, OrderedHashMap::NumberOfElementsOffset()));
+      LoadObjectField<Smi>(table, OrderedHashMap::NumberOfElementsOffset());
   StoreObjectFieldNoWriteBarrier(table,
                                  OrderedHashMap::NumberOfElementsOffset(),
                                  SmiAdd(number_of_elements, SmiConstant(1)));
@@ -1777,13 +1777,13 @@ TF_BUILTIN(MapPrototypeDelete, CollectionsBuiltinsAssembler) {
 
   // Decrement the number of elements, increment the number of deleted elements.
   const TNode<Smi> number_of_elements = SmiSub(
-      CAST(LoadObjectField(table, OrderedHashMap::NumberOfElementsOffset())),
+      LoadObjectField<Smi>(table, OrderedHashMap::NumberOfElementsOffset()),
       SmiConstant(1));
   StoreObjectFieldNoWriteBarrier(
       table, OrderedHashMap::NumberOfElementsOffset(), number_of_elements);
   const TNode<Smi> number_of_deleted =
-      SmiAdd(CAST(LoadObjectField(
-                 table, OrderedHashMap::NumberOfDeletedElementsOffset())),
+      SmiAdd(LoadObjectField<Smi>(
+                 table, OrderedHashMap::NumberOfDeletedElementsOffset()),
              SmiConstant(1));
   StoreObjectFieldNoWriteBarrier(
       table, OrderedHashMap::NumberOfDeletedElementsOffset(),
@@ -1851,9 +1851,9 @@ TF_BUILTIN(SetPrototypeAdd, CollectionsBuiltinsAssembler) {
     STATIC_ASSERT(OrderedHashSet::kLoadFactor == 2);
     const TNode<WordT> capacity = WordShl(number_of_buckets.value(), 1);
     const TNode<IntPtrT> number_of_elements = SmiUntag(
-        CAST(LoadObjectField(table, OrderedHashSet::NumberOfElementsOffset())));
-    const TNode<IntPtrT> number_of_deleted = SmiUntag(CAST(LoadObjectField(
-        table, OrderedHashSet::NumberOfDeletedElementsOffset())));
+        LoadObjectField<Smi>(table, OrderedHashSet::NumberOfElementsOffset()));
+    const TNode<IntPtrT> number_of_deleted = SmiUntag(LoadObjectField<Smi>(
+        table, OrderedHashSet::NumberOfDeletedElementsOffset()));
     occupancy = IntPtrAdd(number_of_elements, number_of_deleted);
     GotoIf(IntPtrLessThan(occupancy.value(), capacity), &store_new_entry);
 
@@ -1864,10 +1864,10 @@ TF_BUILTIN(SetPrototypeAdd, CollectionsBuiltinsAssembler) {
         LoadObjectField<OrderedHashSet>(CAST(receiver), JSMap::kTableOffset);
     number_of_buckets = SmiUntag(CAST(UnsafeLoadFixedArrayElement(
         table_var.value(), OrderedHashSet::NumberOfBucketsIndex())));
-    const TNode<IntPtrT> new_number_of_elements = SmiUntag(CAST(LoadObjectField(
-        table_var.value(), OrderedHashSet::NumberOfElementsOffset())));
-    const TNode<IntPtrT> new_number_of_deleted = SmiUntag(CAST(LoadObjectField(
-        table_var.value(), OrderedHashSet::NumberOfDeletedElementsOffset())));
+    const TNode<IntPtrT> new_number_of_elements = SmiUntag(LoadObjectField<Smi>(
+        table_var.value(), OrderedHashSet::NumberOfElementsOffset()));
+    const TNode<IntPtrT> new_number_of_deleted = SmiUntag(LoadObjectField<Smi>(
+        table_var.value(), OrderedHashSet::NumberOfDeletedElementsOffset()));
     occupancy = IntPtrAdd(new_number_of_elements, new_number_of_deleted);
     Goto(&store_new_entry);
   }
@@ -1907,7 +1907,7 @@ void CollectionsBuiltinsAssembler::StoreOrderedHashSetNewEntry(
 
   // Bump the elements count.
   const TNode<Smi> number_of_elements =
-      CAST(LoadObjectField(table, OrderedHashSet::NumberOfElementsOffset()));
+      LoadObjectField<Smi>(table, OrderedHashSet::NumberOfElementsOffset());
   StoreObjectFieldNoWriteBarrier(table,
                                  OrderedHashSet::NumberOfElementsOffset(),
                                  SmiAdd(number_of_elements, SmiConstant(1)));
@@ -1941,13 +1941,13 @@ TF_BUILTIN(SetPrototypeDelete, CollectionsBuiltinsAssembler) {
 
   // Decrement the number of elements, increment the number of deleted elements.
   const TNode<Smi> number_of_elements = SmiSub(
-      CAST(LoadObjectField(table, OrderedHashSet::NumberOfElementsOffset())),
+      LoadObjectField<Smi>(table, OrderedHashSet::NumberOfElementsOffset()),
       SmiConstant(1));
   StoreObjectFieldNoWriteBarrier(
       table, OrderedHashSet::NumberOfElementsOffset(), number_of_elements);
   const TNode<Smi> number_of_deleted =
-      SmiAdd(CAST(LoadObjectField(
-                 table, OrderedHashSet::NumberOfDeletedElementsOffset())),
+      SmiAdd(LoadObjectField<Smi>(
+                 table, OrderedHashSet::NumberOfDeletedElementsOffset()),
              SmiConstant(1));
   StoreObjectFieldNoWriteBarrier(
       table, OrderedHashSet::NumberOfDeletedElementsOffset(),
@@ -2005,8 +2005,9 @@ TF_BUILTIN(MapPrototypeForEach, CollectionsBuiltinsAssembler) {
   GotoIfNot(IsCallable(CAST(callback)), &callback_not_callable);
 
   TVARIABLE(IntPtrT, var_index, IntPtrConstant(0));
-  TVARIABLE(OrderedHashMap, var_table,
-            CAST(LoadObjectField(CAST(receiver), JSMap::kTableOffset)));
+  TVARIABLE(
+      OrderedHashMap, var_table,
+      LoadObjectField<OrderedHashMap>(CAST(receiver), JSMap::kTableOffset));
   Label loop(this, {&var_index, &var_table}), done_loop(this);
   Goto(&loop);
   BIND(&loop);
@@ -2242,8 +2243,9 @@ TF_BUILTIN(SetPrototypeForEach, CollectionsBuiltinsAssembler) {
   GotoIfNot(IsCallable(CAST(callback)), &callback_not_callable);
 
   TVARIABLE(IntPtrT, var_index, IntPtrConstant(0));
-  TVARIABLE(OrderedHashSet, var_table,
-            CAST(LoadObjectField(CAST(receiver), JSSet::kTableOffset)));
+  TVARIABLE(
+      OrderedHashSet, var_table,
+      LoadObjectField<OrderedHashSet>(CAST(receiver), JSSet::kTableOffset));
   Label loop(this, {&var_index, &var_table}), done_loop(this);
   Goto(&loop);
   BIND(&loop);
@@ -2623,7 +2625,8 @@ TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadNumberOfDeleted(
 
 TNode<EphemeronHashTable> WeakCollectionsBuiltinsAssembler::LoadTable(
     TNode<JSWeakCollection> collection) {
-  return CAST(LoadObjectField(collection, JSWeakCollection::kTableOffset));
+  return LoadObjectField<EphemeronHashTable>(collection,
+                                             JSWeakCollection::kTableOffset);
 }
 
 TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::LoadTableCapacity(

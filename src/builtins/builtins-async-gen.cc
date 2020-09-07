@@ -65,8 +65,8 @@ TNode<Object> AsyncBuiltinsAssembler::AwaitOld(
   const TNode<JSFunction> promise_fun =
       CAST(LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX));
   CSA_ASSERT(this, IsFunctionWithPrototypeSlotMap(LoadMap(promise_fun)));
-  const TNode<Map> promise_map = CAST(
-      LoadObjectField(promise_fun, JSFunction::kPrototypeOrInitialMapOffset));
+  const TNode<Map> promise_map = LoadObjectField<Map>(
+      promise_fun, JSFunction::kPrototypeOrInitialMapOffset);
   // Assert that the JSPromise map has an instance size is
   // JSPromise::kSizeWithEmbedderFields.
   CSA_ASSERT(this,

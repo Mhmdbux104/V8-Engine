@@ -227,8 +227,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         LoadObjectField(microtask, PromiseReactionJobTask::kArgumentOffset);
     const TNode<Object> job_handler =
         LoadObjectField(microtask, PromiseReactionJobTask::kHandlerOffset);
-    const TNode<HeapObject> promise_or_capability = CAST(LoadObjectField(
-        microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset));
+    const TNode<HeapObject> promise_or_capability = LoadObjectField<HeapObject>(
+        microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset);
 
     TNode<Object> preserved_embedder_data = LoadObjectField(
         microtask,
@@ -280,8 +280,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         LoadObjectField(microtask, PromiseReactionJobTask::kArgumentOffset);
     const TNode<Object> job_handler =
         LoadObjectField(microtask, PromiseReactionJobTask::kHandlerOffset);
-    const TNode<HeapObject> promise_or_capability = CAST(LoadObjectField(
-        microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset));
+    const TNode<HeapObject> promise_or_capability = LoadObjectField<HeapObject>(
+        microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset);
 
     TNode<Object> preserved_embedder_data = LoadObjectField(
         microtask,
@@ -476,8 +476,8 @@ void MicrotaskQueueBuiltinsAssembler::RunPromiseHook(
     TNode<HeapObject> promise = Select<HeapObject>(
         IsPromiseCapability(promise_or_capability),
         [=] {
-          return CAST(LoadObjectField(promise_or_capability,
-                                      PromiseCapability::kPromiseOffset));
+          return LoadObjectField<HeapObject>(promise_or_capability,
+                                             PromiseCapability::kPromiseOffset);
         },
 
         [=] { return promise_or_capability; });

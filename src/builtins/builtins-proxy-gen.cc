@@ -99,7 +99,7 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
 
   // 1. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   TNode<HeapObject> handler =
-      CAST(LoadObjectField(proxy, JSProxy::kHandlerOffset));
+      LoadObjectField<HeapObject>(proxy, JSProxy::kHandlerOffset);
 
   // 2. If handler is null, throw a TypeError exception.
   CSA_ASSERT(this, IsNullOrJSReceiver(handler));
@@ -154,7 +154,7 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
 
   // 1. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   TNode<HeapObject> handler =
-      CAST(LoadObjectField(proxy, JSProxy::kHandlerOffset));
+      LoadObjectField<HeapObject>(proxy, JSProxy::kHandlerOffset);
 
   // 2. If handler is null, throw a TypeError exception.
   CSA_ASSERT(this, IsNullOrJSReceiver(handler));

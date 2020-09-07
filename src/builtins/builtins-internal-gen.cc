@@ -34,7 +34,7 @@ TF_BUILTIN(CopyFastSmiOrObjectElements, CodeStubAssembler) {
 
   // Load the {object}s elements.
   TNode<FixedArrayBase> source =
-      CAST(LoadObjectField(js_object, JSObject::kElementsOffset));
+      LoadObjectField<FixedArrayBase>(js_object, JSObject::kElementsOffset);
   TNode<FixedArrayBase> target =
       CloneFixedArray(source, ExtractFixedArrayFlag::kFixedArrays);
   StoreObjectField(js_object, JSObject::kElementsOffset, target);
@@ -85,8 +85,8 @@ TF_BUILTIN(DebugBreakTrampoline, CodeStubAssembler) {
   TNode<JSFunction> function = CAST(Parameter(Descriptor::kJSTarget));
 
   // Check break-at-entry flag on the debug info.
-  TNode<SharedFunctionInfo> shared =
-      CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
+  TNode<SharedFunctionInfo> shared = LoadObjectField<SharedFunctionInfo>(
+      function, JSFunction::kSharedFunctionInfoOffset);
   TNode<Object> maybe_heap_object_or_smi =
       LoadObjectField(shared, SharedFunctionInfo::kScriptOrDebugInfoOffset);
   TNode<HeapObject> maybe_debug_info =
@@ -97,7 +97,7 @@ TF_BUILTIN(DebugBreakTrampoline, CodeStubAssembler) {
   {
     TNode<DebugInfo> debug_info = CAST(maybe_debug_info);
     TNode<Smi> flags =
-        CAST(LoadObjectField(debug_info, DebugInfo::kFlagsOffset));
+        LoadObjectField<Smi>(debug_info, DebugInfo::kFlagsOffset);
     GotoIfNot(SmiToInt32(SmiAnd(flags, SmiConstant(DebugInfo::kBreakAtEntry))),
               &tailcall_to_shared);
 
@@ -739,7 +739,7 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
   // instead of the callee, due to the way that [[Construct]] is defined for
   // ordinary functions).
   TNode<Context> context =
-      CAST(LoadObjectField(target, JSFunction::kContextOffset));
+      LoadObjectField<Context>(target, JSFunction::kContextOffset);
 
   // Update arguments count for CEntry to contain the number of arguments
   // including the receiver and the extra arguments.
@@ -1058,7 +1058,7 @@ TF_BUILTIN(InstantiateAsmJs, CodeStubAssembler) {
   BIND(&tailcall_to_function);
   // On failure, tail call back to regular JavaScript by re-calling the given
   // function which has been reset to the compile lazy builtin.
-  TNode<Code> code = CAST(LoadObjectField(function, JSFunction::kCodeOffset));
+  TNode<Code> code = LoadObjectField<Code>(function, JSFunction::kCodeOffset);
   TailCallJSCode(code, context, function, new_target, arg_count);
 }
 

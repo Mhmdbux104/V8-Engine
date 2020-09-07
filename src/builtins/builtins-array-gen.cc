@@ -1793,8 +1793,8 @@ TF_BUILTIN(ArrayConstructorImpl, ArrayBuiltinsAssembler) {
       CAST(Parameter(Descriptor::kAllocationSite));
 
   // Initial map for the builtin Array functions should be Map.
-  CSA_ASSERT(this, IsMap(CAST(LoadObjectField(
-                       target, JSFunction::kPrototypeOrInitialMapOffset))));
+  CSA_ASSERT(this, IsMap(LoadObjectField<HeapObject>(
+                       target, JSFunction::kPrototypeOrInitialMapOffset)));
 
   // We should either have undefined or a valid AllocationSite
   CSA_ASSERT(this, Word32Or(IsUndefined(maybe_allocation_site),
@@ -1802,7 +1802,7 @@ TF_BUILTIN(ArrayConstructorImpl, ArrayBuiltinsAssembler) {
 
   // "Enter" the context of the Array function.
   TNode<Context> context =
-      CAST(LoadObjectField(target, JSFunction::kContextOffset));
+      LoadObjectField<Context>(target, JSFunction::kContextOffset);
 
   Label runtime(this, Label::kDeferred);
   GotoIf(TaggedNotEqual(target, new_target), &runtime);
@@ -1897,7 +1897,7 @@ void ArrayBuiltinsAssembler::GenerateArraySingleArgumentConstructor(
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   TNode<HeapObject> function = CAST(Parameter(Descriptor::kFunction));
   TNode<NativeContext> native_context =
-      CAST(LoadObjectField(function, JSFunction::kContextOffset));
+      LoadObjectField<NativeContext>(function, JSFunction::kContextOffset);
   TNode<Map> array_map = LoadJSArrayElementsMap(kind, native_context);
 
   AllocationSiteMode allocation_site_mode = DONT_TRACK_ALLOCATION_SITE;

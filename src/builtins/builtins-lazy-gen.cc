@@ -92,7 +92,8 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     // runtime to clear it.
     Label found_deoptimized_code(this);
     TNode<CodeDataContainer> code_data_container =
-        CAST(LoadObjectField(optimized_code, Code::kCodeDataContainerOffset));
+        LoadObjectField<CodeDataContainer>(optimized_code,
+                                           Code::kCodeDataContainerOffset);
 
     TNode<Int32T> code_kind_specific_flags = LoadObjectField<Int32T>(
         code_data_container, CodeDataContainer::kKindSpecificFlagsOffset);
@@ -123,8 +124,8 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   // Check the code object for the SFI. If SFI's code entry points to
   // CompileLazy, then we need to lazy compile regardless of the function or
   // feedback vector marker.
-  TNode<SharedFunctionInfo> shared =
-      CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
+  TNode<SharedFunctionInfo> shared = LoadObjectField<SharedFunctionInfo>(
+      function, JSFunction::kSharedFunctionInfoOffset);
   TNode<Code> sfi_code = GetSharedFunctionInfoCode(shared, &compile_function);
 
   TNode<HeapObject> feedback_cell_value = LoadFeedbackCellValue(function);
