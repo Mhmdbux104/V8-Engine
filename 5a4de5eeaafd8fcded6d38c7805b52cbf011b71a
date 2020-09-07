@@ -51,6 +51,24 @@
       "revId": "5a4de5eeaafd8fcded6d38c7805b52cbf011b71a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f0c36_47758abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-07T10:12:57Z",
+      "side": 1,
+      "message": "Thanks! I wanted to get approval from Andreas because he made a passing comment about not expecting wasm frames during foreground code GC, and we did not follow up on that. I\u0027ll add him to the other CL now.",
+      "parentUuid": "82d0d921_d4c37cf2",
+      "revId": "5a4de5eeaafd8fcded6d38c7805b52cbf011b71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
