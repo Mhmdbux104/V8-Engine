@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8432eb72_153eab43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-07T09:45:11Z",
+      "side": 1,
+      "message": "I think these checks are enough for now. Hopefully we will soon remove all the else branches of V8_REVERSE_JSARGS code. And the order in the interface descriptor will be straightforward, that is, the first arguments declared are the first arguments above the return address.",
+      "parentUuid": "4ed8c848_7a03701c",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d86059_5a1cb700",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3089540d_850b625a",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-07T09:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d86059_5a1cb700",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2d0be3c8_77bf2cad",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-07T09:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de40433_d8284766",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a04bd9e9_31e14a63",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 10
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "e6e55b76_9ab51379",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-07T09:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04bd9e9_31e14a63",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faf245f2_2b7cc0e4",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 10
@@ -84,6 +156,24 @@
       "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8d63eb_a7807e0a",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-07T09:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf245f2_2b7cc0e4",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
