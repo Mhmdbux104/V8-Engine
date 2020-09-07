@@ -101,7 +101,7 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   assertEquals(36, x);
 })();
 
-(function testGenericWrapper4Param() {
+(function testGenericWrapper4ParamNew() {
   print(arguments.callee.name);
   let builder = new WasmModuleBuilder();
   let sig_index = builder.addType(kSig_v_iiii);
@@ -127,6 +127,17 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   let instance = builder.instantiate({ mod: { func: import_func } });
   assertEquals(undefined, instance.exports.main(9, param2, param3, 0));
   assertEquals(60, x);
+  // Now we test if the evaluation order of the parameters is correct.
+  x = 12;
+  param3 = {
+    valueOf: () => {
+      Object.defineProperty(param2, 'valueOf', {
+        value: () => 30
+      })
+    }
+  };
+  assertEquals(undefined, instance.exports.main(9, param2, param3, 0));
+  assertEquals(48, x);
 })();
 
 let kSig_v_iiiiiiii = makeSig([kWasmI32, kWasmI32, kWasmI32, kWasmI32,
