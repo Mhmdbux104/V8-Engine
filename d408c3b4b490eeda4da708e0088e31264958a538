@@ -16,6 +16,103 @@
       "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5a01269_892197d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T14:10:45Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "683f9e1e_09ebec50",
+        "filename": "src/codegen/interface-descriptors.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T14:10:45Z",
+      "side": 1,
+      "message": "Might be useful (it should properly handle no_reg case too):\n  DCHECK(!AreAliased(ReceiverRegister(), LookupStartObjectRegister(),\n                     NameRegister(), SlotRegister(), VectorRegister()));",
+      "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116ab986_c06c3373",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T14:10:45Z",
+      "side": 1,
+      "message": "We could have inherited from LoadWithVectorDescriptor to make it clear...",
+      "range": {
+        "startLine": 824,
+        "startChar": 51,
+        "endLine": 824,
+        "endChar": 65
+      },
+      "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dbe1434_c8960f61",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T14:10:45Z",
+      "side": 1,
+      "message": "... and thus this would no longer be necessary.",
+      "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f7265a_15f6e01e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4730,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-07T14:10:45Z",
+      "side": 1,
+      "message": "This should work, but I\u0027m not sure it\u0027s worth merging feedback for normal property loads with feedback for super property loads because the lookup start objects for these operations normally don\u0027t overlap (we usually just do o.name for normal objects rather than home_object.__proto__.name). By doing such a merge we might unnecessarily pollute both IC\u0027s feedback. \n\nMaybe add a TODO with the above concerns to consider adding/using GetCachedLoadSuperICSlot here.",
+      "range": {
+        "startLine": 4730,
+        "startChar": 24,
+        "endLine": 4730,
+        "endChar": 43
+      },
+      "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
