@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51a6d894_391298e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-07T07:09:41Z",
+      "side": 1,
+      "message": "The gcmole failures are due to gcmole knowing about DisallowHeapAllocation but not yet about DisallowGarbageCollection. You\u0027ll have to add that in gcmole.cc.\n\nNot sure why some other test times out.",
+      "revId": "247dcc8f0fe91459c651198d1ddda1c4f846aaef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
