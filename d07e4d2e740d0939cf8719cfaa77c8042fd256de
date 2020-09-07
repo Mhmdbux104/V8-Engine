@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "103506b9_cb1b5516",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-07T13:19:12Z",
+      "side": 1,
+      "message": "We are not talking about set_source_position_table, we are talking about SourcePositionTable which had a rename comment in line 734 here (https://chromium-review.googlesource.com/c/v8/v8/+/2362693/1/src/objects/code-inl.h)",
+      "parentUuid": "4bb22265_e0798d67",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72aaf6e9_0cff526e",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 3
@@ -314,6 +332,24 @@
       "side": 1,
       "message": "I agree with the performance aspect. The main advantage is a different one: new code accessing the object in question might break assumptions that the compiler made. If that new code uses the plain accessors (the likely scenario, if they exist), then TSAN might complain in the configuration I mentioned. If the code is using synchronized accessors, however, then there\u0027s no race by definition even though there might be a bug.",
       "parentUuid": "11e503c0_4006eac2",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d665dfbd_ee33c69c",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-07T13:19:12Z",
+      "side": 1,
+      "message": "If TSAN does not complain because we have this variable synchronized, would we have an issue then? What could be the assumptions that the compiler made that we might be breaking?",
+      "parentUuid": "1e6fc53e_d9671c97",
       "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
