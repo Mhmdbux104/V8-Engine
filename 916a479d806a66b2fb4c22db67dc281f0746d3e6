@@ -50,6 +50,23 @@
       "revId": "916a479d806a66b2fb4c22db67dc281f0746d3e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5938662d_0a2b3f89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-07T08:57:50Z",
+      "side": 1,
+      "message": "Actually, looks like Leszek has modified this code somewhat recently, can you take this? :) ",
+      "revId": "916a479d806a66b2fb4c22db67dc281f0746d3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
