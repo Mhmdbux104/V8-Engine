@@ -284,6 +284,24 @@
     },
     {
       "key": {
+        "uuid": "11e503c0_4006eac2",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-07T11:11:57Z",
+      "side": 1,
+      "message": "I\u0027m still strongly in favor of only having the syncrhonized accessors if we don\u0027t know of performance issues that could arise from not using them. Keeping the non-sychronized accessors creates a cognitive load for developers as to which they should choose, and races could easily be missed if the TSAN bot doesn\u0027t exercise the codepath.\n\nI agree there will be some fields that need non-synchronized accessors for performance reasons, but I think this should be an exception. I don\u0027t think this should be the case for source position accesssors since they should never be accessing these on a fast-path.",
+      "parentUuid": "a06fd233_bd1fec2e",
+      "revId": "d07e4d2e740d0939cf8719cfaa77c8042fd256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "619d2c69_ae70447d",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 3
