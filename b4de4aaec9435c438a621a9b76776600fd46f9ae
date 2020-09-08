@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cf0da8ad_2d91ad83",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T13:36:04Z",
+      "side": 1,
+      "message": "Ack.. The only thing I\u0027m slightly worried about is diverging logic from the \u0027main\u0027 kNewObject deserialization impl. Perhaps DCHECK(!Heap::InYoungGeneration(heap_object)); and assert !next_reference_is_weak_ to match https://chromium-review.googlesource.com/c/v8/v8/+/2395557/5/src/snapshot/deserializer.cc#298, or extract into a helper that is called from both spots?\n\nIf it can\u0027t be done nicely, I\u0027m also okay with the current way.",
+      "parentUuid": "aa16a959_fc341e97",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "333adec0_98950ab5",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 5
@@ -69,6 +87,24 @@
       "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00b33cc4_cbf46a64",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T13:36:04Z",
+      "side": 1,
+      "message": "Still confused, is this DCHECK impl / the comment still correct with your latest changes?",
+      "parentUuid": "8c41a263_478c2674",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -116,6 +152,30 @@
       "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7268de10_53ad82e5",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T13:36:04Z",
+      "side": 1,
+      "message": "The current solution lgtm.",
+      "parentUuid": "c46e946e_813ae992",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 603,
+        "endChar": 24
+      },
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
