@@ -16,6 +16,120 @@
       "revId": "5d797b02148f2dfa1276393823191a812a4faf9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6c5c22d_91d79dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-08T10:46:47Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "5d797b02148f2dfa1276393823191a812a4faf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5db3e50_415fefc9",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2793,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-08T10:46:47Z",
+      "side": 1,
+      "message": "I guess the same applies here:\n  // The lookup start object for super IC cannot be a Smi.\n\nPlease also explain why. Is it because Smi value will be wrapped into JSPrimitiveWrapper when we try to set it as a prototype of a home object?",
+      "revId": "5d797b02148f2dfa1276393823191a812a4faf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7403d864_2e498940",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2795,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-08T10:46:47Z",
+      "side": 1,
+      "message": "Please move this check before LoadReceiverMap() to \"fail\" earlier.",
+      "revId": "5d797b02148f2dfa1276393823191a812a4faf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0738cffa_9b963e98",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2823,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-08T10:46:47Z",
+      "side": 1,
+      "message": "Please add a comment here and to LoadIC_Noninlined declaration that it suits both LoadIC and LoadSuperIC use cases because it gets the lookup start object explicitly.",
+      "range": {
+        "startLine": 2823,
+        "startChar": 4,
+        "endLine": 2823,
+        "endChar": 21
+      },
+      "revId": "5d797b02148f2dfa1276393823191a812a4faf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a2c39e7_24a047bc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2893,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-08T10:46:47Z",
+      "side": 1,
+      "message": "Ditto. Please also explain why.",
+      "revId": "5d797b02148f2dfa1276393823191a812a4faf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc52d1e_3c4b52d7",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2420,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-08T10:46:47Z",
+      "side": 1,
+      "message": "We definitely don\u0027t expect anything else than FeedbackSlotKind::kLoadProperty here. And the above check can be written as\n  DCHECK(IsLoadICKind(vector-\u003eGetKind(vector_slot)));",
+      "range": {
+        "startLine": 2420,
+        "startChar": 42,
+        "endLine": 2420,
+        "endChar": 46
+      },
+      "revId": "5d797b02148f2dfa1276393823191a812a4faf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
