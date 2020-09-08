@@ -37,16 +37,47 @@ Test(/\w\d/, "?a??a3!!!", ["a3"], 0);
 // surrogate characters that make up 💩.  The leading surrogate is 0xD83D.
 Test(/[💩]/, "f💩", [String.fromCodePoint(0xD83D)], 0);
 
-// Greedy quantifier for 0 or more matches.
+// Greedy and non-greedy quantifiers.
 Test(/x*/, "asdfxk", [""], 0);
 Test(/xx*a/, "xxa", ["xxa"], 0);
-Test(/asdf*/, "aasdfffk", ["asdfff"], 0);
+Test(/x*[xa]/, "xxaa", ["xxa"], 0);
+Test(/x*?[xa]/, "xxaa", ["x"], 0);
+Test(/x*?a/, "xxaa", ["xxa"], 0);
+Test(/x+a/, "axxa", ["xxa"], 0);
+Test(/x+?[ax]/, "axxa", ["xx"], 0);
+Test(/xx?[xa]/, "xxaa", ["xxa"], 0);
+Test(/xx??[xa]/, "xxaa", ["xx"], 0);
+Test(/xx??a/, "xxaa", ["xxa"], 0);
+Test(/x{4}/, "xxxxxxxxx", ["xxxx"], 0);
+Test(/x{4,}/, "xxxxxxxxx", ["xxxxxxxxx"], 0);
+Test(/x{4,}?/, "xxxxxxxxx", ["xxxx"], 0);
+Test(/x{2,4}/, "xxxxxxxxx", ["xxxx"], 0);
+Test(/x{2,4}?/, "xxxxxxxxx", ["xx"], 0);
 
 // Non-capturing groups and nested operators.
 Test(/(?:)/, "asdf", [""], 0);
 Test(/(?:asdf)/, "123asdfxyz", ["asdf"], 0);
 Test(/(?:asdf)|123/, "xyz123asdf", ["123"], 0);
 Test(/asdf(?:[0-9]|(?:xy|x)*)*/, "kkkasdf5xyx8xyyky", ["asdf5xyx8xy"], 0);
+
+// Capturing groups.
+Test(/()/, "asdf", ["", ""], 0);
+Test(/(123)/, "asdf123xyz", ["123", "123"], 0);
+Test(/asdf(123)xyz/, "asdf123xyz", ["asdf123xyz", "123"], 0);
+Test(/(123|xyz)/, "123", ["123", "123"], 0);
+Test(/(123|xyz)/, "xyz", ["xyz", "xyz"], 0);
+Test(/(123)|(xyz)/, "123", ["123", "123", undefined], 0);
+Test(/(123)|(xyz)/, "xyz", ["xyz", undefined, "xyz"], 0);
+Test(/(?:(123)|(xyz))*/, "xyz123", ["xyz123", "123", undefined], 0);
+Test(/((123)|(xyz)*)*/, "xyz123xyz", ["xyz123xyz", "xyz", undefined, "xyz"], 0);
+
+// Assertions.
+// TODO(mbid,v8:10765): Once supported, we should also check ^ and $ with the
+// multiline flag.
+Test(/asdf\b/, "asdf---", ["asdf"], 0);
+Test(/asd[fg]\B/, "asdf asdgg", ["asdg"], 0);
+Test(/^asd[fg]/, "asdf asdgg", ["asdf"], 0);
+Test(/asd[fg]$/, "asdf asdg", ["asdg"], 0);
 
 // The global flag.
 Test(/asdf/g, "fjasdfkkasdf", ["asdf"], 6);
