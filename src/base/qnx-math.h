@@ -13,7 +13,5 @@
 #undef isnan
 #undef isnormal
 #undef signbit
-
 using std::lrint;
-
 #endif  // V8_BASE_QNX_MATH_H_

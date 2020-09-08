@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "include/cppgc/platform.h"
-
 #include "src/base/platform/platform.h"
 #include "src/heap/cppgc/gc-info-table.h"
 

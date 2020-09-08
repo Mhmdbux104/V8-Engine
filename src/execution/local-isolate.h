@@ -47,9 +47,9 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
 
   LocalHeap* heap() { return &heap_; }
 
-  inline Address isolate_root() const;
-  inline ReadOnlyHeap* read_only_heap();
-  inline Object root(RootIndex index);
+  Address isolate_root() const;
+  ReadOnlyHeap* read_only_heap();
+  Object root(RootIndex index);
 
   StringTable* string_table() { return isolate_->string_table(); }
 

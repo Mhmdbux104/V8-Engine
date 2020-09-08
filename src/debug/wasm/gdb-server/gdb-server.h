@@ -7,6 +7,7 @@
 
 #include <map>
 #include <memory>
+
 #include "src/debug/wasm/gdb-server/gdb-server-thread.h"
 #include "src/debug/wasm/gdb-server/wasm-module-debug.h"
 

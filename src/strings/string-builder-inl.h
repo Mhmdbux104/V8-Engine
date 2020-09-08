@@ -9,9 +9,10 @@
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
+#include "src/numbers/conversions.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/objects.h"
-#include "src/objects/string-inl.h"
+#include "src/objects/string.h"
 #include "src/utils/utils.h"
 
 namespace v8 {

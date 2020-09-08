@@ -19,12 +19,12 @@ static_assert(static_cast<int32_t>(kExternalPointerSalt) >= 0,
 
 // Convert external pointer value into encoded form suitable for being stored
 // on V8 heap.
-V8_INLINE ExternalPointer_t EncodeExternalPointer(Isolate* isolate,
+ ExternalPointer_t EncodeExternalPointer(Isolate* isolate,
                                                   Address external_pointer);
 
 // Convert external pointer from on-V8-heap representation to an actual external
 // pointer value.
-V8_INLINE Address DecodeExternalPointer(const Isolate* isolate,
+ Address DecodeExternalPointer(const Isolate* isolate,
                                         ExternalPointer_t encoded_pointer);
 
 }  // namespace internal

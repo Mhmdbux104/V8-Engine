@@ -11,7 +11,6 @@
 #include "src/inspector/protocol/Protocol.h"
 #include "src/inspector/protocol/Runtime.h"
 #include "src/inspector/string-16.h"
-
 #include "include/v8-inspector.h"
 #include "include/v8.h"
 

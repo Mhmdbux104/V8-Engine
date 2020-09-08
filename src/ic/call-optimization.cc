@@ -3,7 +3,15 @@
 // found in the LICENSE file.
 
 #include "src/ic/call-optimization.h"
-#include "src/objects/objects-inl.h"
+
+#include "src/handles/handles-inl.h"
+#include "src/objects/api-callbacks.h"
+#include "src/objects/js-function.h"
+#include "src/objects/map.h"
+#include "src/objects/objects.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

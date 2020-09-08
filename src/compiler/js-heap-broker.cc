@@ -3,15 +3,15 @@
 // found in the LICENSE file.
 
 #include "src/compiler/js-heap-broker.h"
+
+#include "src/api/to-cdata-inl.h"
 #include "src/common/globals.h"
 #include "src/compiler/heap-refs.h"
-
 #ifdef ENABLE_SLOW_DCHECKS
 #include <algorithm>
 #endif
-
 #include "include/v8-fast-api-calls.h"
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/ast/modules.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/optimized-compilation-info.h"
@@ -19,23 +19,38 @@
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/graph-reducer.h"
 #include "src/compiler/per-isolate-compiler-cache.h"
-#include "src/execution/protectors-inl.h"
+#include "src/execution/protectors.h"
+#include "src/handles/handles-inl.h"
+#include "src/handles/maybe-handles-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/ic/handler-configuration.h"
 #include "src/init/bootstrapper.h"
-#include "src/objects/allocation-site-inl.h"
+#include "src/objects/allocation-site.h"
 #include "src/objects/api-callbacks.h"
-#include "src/objects/cell-inl.h"
-#include "src/objects/heap-number-inl.h"
-#include "src/objects/instance-type-inl.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-regexp-inl.h"
-#include "src/objects/literal-objects-inl.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/objects-inl.h"
-#include "src/objects/template-objects-inl.h"
+#include "src/objects/cell.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/field-type.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/instance-type.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/literal-objects.h"
+#include "src/objects/lookup.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/property-cell.h"
+#include "src/objects/prototype-info.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/objects/template-objects.h"
 #include "src/objects/templates.h"
 #include "src/utils/boxed-float.h"
 #include "src/utils/utils.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

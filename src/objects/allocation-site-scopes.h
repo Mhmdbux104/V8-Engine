@@ -31,7 +31,7 @@ class AllocationSiteContext {
     *(current_.location()) = site.ptr();
   }
 
-  inline void InitializeTraversal(Handle<AllocationSite> site);
+  void InitializeTraversal(Handle<AllocationSite> site);
 
  private:
   Isolate* isolate_;
@@ -49,12 +49,12 @@ class AllocationSiteUsageContext : public AllocationSiteContext {
         top_site_(site),
         activated_(activated) {}
 
-  inline Handle<AllocationSite> EnterNewScope();
+  Handle<AllocationSite> EnterNewScope();
 
-  inline void ExitScope(Handle<AllocationSite> scope_site,
+  void ExitScope(Handle<AllocationSite> scope_site,
                         Handle<JSObject> object);
 
-  inline bool ShouldCreateMemento(Handle<JSObject> object);
+  bool ShouldCreateMemento(Handle<JSObject> object);
 
   static const bool kCopying = true;
 

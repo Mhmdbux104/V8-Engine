@@ -4,14 +4,22 @@
 
 #include "src/api/api-natives.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/common/message-template.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/dictionary-inl.h"
 #include "src/objects/hash-table-inl.h"
+#include "src/objects/js-function.h"
 #include "src/objects/lookup.h"
+#include "src/objects/oddball.h"
 #include "src/objects/property-cell.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/objects/templates.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

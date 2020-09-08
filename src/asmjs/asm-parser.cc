@@ -6,7 +6,6 @@
 
 #include <math.h>
 #include <string.h>
-
 #include <algorithm>
 
 #include "src/asmjs/asm-js.h"
@@ -14,7 +13,7 @@
 #include "src/base/optional.h"
 #include "src/base/overflowing-math.h"
 #include "src/flags/flags.h"
-#include "src/numbers/conversions-inl.h"
+#include "src/numbers/conversions.h"
 #include "src/parsing/scanner.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-opcodes.h"

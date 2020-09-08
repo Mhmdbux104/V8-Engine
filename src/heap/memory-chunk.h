@@ -78,7 +78,7 @@ class MemoryChunk : public BasicMemoryChunk {
   void SetOldGenerationPageFlags(bool is_marking);
   void SetYoungGenerationPageFlags(bool is_marking);
 
-  static inline void MoveExternalBackingStoreBytes(
+  static void MoveExternalBackingStoreBytes(
       ExternalBackingStoreType type, MemoryChunk* from, MemoryChunk* to,
       size_t amount);
 
@@ -180,10 +180,10 @@ class MemoryChunk : public BasicMemoryChunk {
     }
   }
 
-  inline void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
+  void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                  size_t amount);
 
-  inline void DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
+  void DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                  size_t amount);
 
   size_t ExternalBackingStoreBytes(ExternalBackingStoreType type) {
@@ -196,7 +196,7 @@ class MemoryChunk : public BasicMemoryChunk {
 
   // Gets the chunk's allocation space, potentially dealing with a null owner_
   // (like read-only chunks have).
-  inline AllocationSpace owner_identity() const;
+  AllocationSpace owner_identity() const;
 
   // Emits a memory barrier. For TSAN builds the other thread needs to perform
   // MemoryChunk::synchronized_heap() to simulate the barrier.

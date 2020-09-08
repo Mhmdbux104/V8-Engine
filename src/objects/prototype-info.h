@@ -9,7 +9,6 @@
 #include "src/objects/objects.h"
 #include "src/objects/struct.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -23,12 +22,12 @@ class PrototypeInfo
   static const int UNREGISTERED = -1;
 
   // [object_create_map]: A field caching the map for Object.create(prototype).
-  static inline void SetObjectCreateMap(Handle<PrototypeInfo> info,
+  static void SetObjectCreateMap(Handle<PrototypeInfo> info,
                                         Handle<Map> map);
-  inline Map ObjectCreateMap();
-  inline bool HasObjectCreateMap();
+  Map ObjectCreateMap();
+  bool HasObjectCreateMap();
 
-  DECL_BOOLEAN_ACCESSORS(should_be_fast_map)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(should_be_fast_map)
 
   // Dispatched behavior.
   DECL_PRINTER(PrototypeInfo)
@@ -39,7 +38,7 @@ class PrototypeInfo
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(PrototypeInfo)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PrototypeInfo)
 };
 
 // A growing array with an additional API for marking slots "empty". When adding
@@ -50,7 +49,7 @@ class V8_EXPORT_PRIVATE PrototypeUsers : public WeakArrayList {
                                    Handle<WeakArrayList> array,
                                    Handle<Map> value, int* assigned_index);
 
-  static inline void MarkSlotEmpty(WeakArrayList array, int index);
+  static void MarkSlotEmpty(WeakArrayList array, int index);
 
   // The callback is called when a weak pointer to HeapObject "object" is moved
   // from index "from_index" to index "to_index" during compaction. The callback
@@ -71,8 +70,8 @@ class V8_EXPORT_PRIVATE PrototypeUsers : public WeakArrayList {
   static const int kNoEmptySlotsMarker = 0;
 
  private:
-  static inline Smi empty_slot_index(WeakArrayList array);
-  static inline void set_empty_slot_index(WeakArrayList array, int index);
+  static Smi empty_slot_index(WeakArrayList array);
+  static void set_empty_slot_index(WeakArrayList array, int index);
 
   static void ScanForEmptySlots(WeakArrayList array);
 

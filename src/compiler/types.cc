@@ -8,7 +8,7 @@
 
 #include "src/handles/handles-inl.h"
 #include "src/objects/instance-type.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/utils/ostreams.h"
 
 namespace v8 {

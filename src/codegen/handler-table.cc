@@ -8,10 +8,14 @@
 #include <iomanip>
 
 #include "src/base/iterator.h"
+#include "src/codegen/assembler-arch.h"
 #include "src/codegen/assembler-inl.h"
-#include "src/objects/code-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/code.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/wasm/wasm-code-manager.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

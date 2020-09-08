@@ -7,8 +7,9 @@
 #include <memory>
 #include <unordered_set>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/api/api-natives.h"
+#include "src/api/convert-inl.h"
 #include "src/base/platform/mutex.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/assembler-inl.h"
@@ -22,23 +23,34 @@
 #include "src/execution/arguments.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/v8threads.h"
 #include "src/handles/global-handles.h"
-#include "src/heap/heap-inl.h"  // For NextDebuggingId.
+#include "src/handles/handles-inl.h"
+#include "src/handles/maybe-handles-inl.h"
+#include "src/heap/heap.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/bytecode-array-accessor.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/counters.h"
-#include "src/objects/api-callbacks-inl.h"
-#include "src/objects/debug-objects-inl.h"
-#include "src/objects/js-generator-inl.h"
-#include "src/objects/js-promise-inl.h"
+#include "src/objects/api-callbacks.h"
+#include "src/objects/debug-objects.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/is-compiled-scope-inl.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/js-promise.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/oddball.h"
+#include "src/objects/regexp-match-info.h"
 #include "src/objects/slots.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/snapshot/snapshot.h"
+#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-debug.h"
-#include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-objects.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

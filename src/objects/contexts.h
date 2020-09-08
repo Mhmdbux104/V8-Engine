@@ -343,7 +343,7 @@ enum ContextLookupFlags {
 // the subsequent slots 1..used contain ScriptContexts.
 class ScriptContextTable : public FixedArray {
  public:
-  DECL_CAST(ScriptContextTable)
+  DECL_CAST_NONINLINE(ScriptContextTable)
 
   struct LookupResult {
     int context_index;
@@ -353,13 +353,13 @@ class ScriptContextTable : public FixedArray {
     MaybeAssignedFlag maybe_assigned_flag;
   };
 
-  inline int synchronized_used() const;
-  inline void synchronized_set_used(int used);
+  int synchronized_used() const;
+  void synchronized_set_used(int used);
 
-  static inline Handle<Context> GetContext(Isolate* isolate,
+  static Handle<Context> GetContext(Isolate* isolate,
                                            Handle<ScriptContextTable> table,
                                            int i);
-  inline Context get_context(int i) const;
+  Context get_context(int i) const;
 
   // Lookup a variable `name` in a ScriptContextTable.
   // If it returns true, the variable is found and `result` contains
@@ -378,7 +378,7 @@ class ScriptContextTable : public FixedArray {
   static const int kFirstContextSlotIndex = 1;
   static const int kMinLength = kFirstContextSlotIndex;
 
-  OBJECT_CONSTRUCTORS(ScriptContextTable, FixedArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(ScriptContextTable, FixedArray);
 };
 
 // JSFunctions are pairs (context, function code), sometimes also called
@@ -429,23 +429,23 @@ class ScriptContextTable : public FixedArray {
 
 class Context : public HeapObject {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
 
-  DECL_CAST(Context)
+  DECL_CAST_NONINLINE(Context)
   // [length]: length of the context.
-  V8_INLINE int length() const;
-  V8_INLINE void set_length(int value);
+   int length() const;
+   void set_length(int value);
 
   // Setter and getter for elements.
-  V8_INLINE Object get(int index) const;
-  V8_INLINE Object get(const Isolate* isolate, int index) const;
-  V8_INLINE void set(int index, Object value);
+   Object get(int index) const;
+   Object get(const Isolate* isolate, int index) const;
+   void set(int index, Object value);
   // Setter with explicit barrier mode.
-  V8_INLINE void set(int index, Object value, WriteBarrierMode mode);
+   void set(int index, Object value, WriteBarrierMode mode);
   // Setter and getter with synchronization semantics.
-  V8_INLINE Object synchronized_get(int index) const;
-  V8_INLINE Object synchronized_get(const Isolate* isolate, int index) const;
-  V8_INLINE void synchronized_set(int index, Object value);
+   Object synchronized_get(int index) const;
+   Object synchronized_get(const Isolate* isolate, int index) const;
+   void synchronized_set(int index, Object value);
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 TORQUE_GENERATED_CONTEXT_FIELDS)
@@ -536,17 +536,17 @@ class Context : public HeapObject {
   static const int kInvalidContext = 1;
 
   // Direct slot access.
-  inline void set_scope_info(ScopeInfo scope_info);
+  void set_scope_info(ScopeInfo scope_info);
 
-  inline Object unchecked_previous();
-  inline Context previous();
-  inline void set_previous(Context context);
+  Object unchecked_previous();
+  Context previous();
+  void set_previous(Context context);
 
-  inline Object next_context_link();
+  Object next_context_link();
 
-  inline bool has_extension();
-  inline HeapObject extension();
-  inline void set_extension(HeapObject object);
+  bool has_extension();
+  HeapObject extension();
+  void set_extension(HeapObject object);
   JSObject extension_object();
   JSReceiver extension_receiver();
   V8_EXPORT_PRIVATE ScopeInfo scope_info();
@@ -573,21 +573,21 @@ class Context : public HeapObject {
   Context script_context();
 
   // Compute the native context.
-  inline NativeContext native_context() const;
+  NativeContext native_context() const;
 
   // Predicates for context types.  IsNativeContext is already defined on
   // Object.
-  inline bool IsFunctionContext() const;
-  inline bool IsCatchContext() const;
-  inline bool IsWithContext() const;
-  inline bool IsDebugEvaluateContext() const;
-  inline bool IsAwaitContext() const;
-  inline bool IsBlockContext() const;
-  inline bool IsModuleContext() const;
-  inline bool IsEvalContext() const;
-  inline bool IsScriptContext() const;
+  bool IsFunctionContext() const;
+  bool IsCatchContext() const;
+  bool IsWithContext() const;
+  bool IsDebugEvaluateContext() const;
+  bool IsAwaitContext() const;
+  bool IsBlockContext() const;
+  bool IsModuleContext() const;
+  bool IsEvalContext() const;
+  bool IsScriptContext() const;
 
-  inline bool HasSameSecurityTokenAs(Context that) const;
+  bool HasSameSecurityTokenAs(Context that) const;
 
   Handle<Object> ErrorMessageForCodeGenerationFromStrings();
 
@@ -595,9 +595,9 @@ class Context : public HeapObject {
   static int IntrinsicIndexForName(const unsigned char* name, int length);
 
 #define NATIVE_CONTEXT_FIELD_ACCESSORS(index, type, name) \
-  inline void set_##name(type value);                     \
-  inline bool is_##name(type value) const;                \
-  inline type name() const;
+  void set_##name(type value);                     \
+  bool is_##name(type value) const;                \
+  type name() const;
   NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSORS)
 #undef NATIVE_CONTEXT_FIELD_ACCESSORS
 
@@ -629,7 +629,7 @@ class Context : public HeapObject {
                                VariableMode* variable_mode,
                                bool* is_sloppy_function_name = nullptr);
 
-  static inline int FunctionMapIndex(LanguageMode language_mode,
+  static int FunctionMapIndex(LanguageMode language_mode,
                                      FunctionKind kind, bool has_shared_name,
                                      bool needs_home_object);
 
@@ -638,7 +638,7 @@ class Context : public HeapObject {
     return elements_kind + FIRST_JS_ARRAY_MAP_SLOT;
   }
 
-  inline Map GetInitialJSArrayMap(ElementsKind kind) const;
+  Map GetInitialJSArrayMap(ElementsKind kind) const;
 
   static const int kNotFound = -1;
 
@@ -654,21 +654,21 @@ class Context : public HeapObject {
   static bool IsBootstrappingOrValidParentContext(Object object, Context kid);
 #endif
 
-  OBJECT_CONSTRUCTORS(Context, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(Context, HeapObject);
 };
 
 class NativeContext : public Context {
  public:
-  DECL_CAST(NativeContext)
+  DECL_CAST_NONINLINE(NativeContext)
   // TODO(neis): Move some stuff from Context here.
 
   // [microtask_queue]: pointer to the MicrotaskQueue object.
-  DECL_GETTER(microtask_queue, MicrotaskQueue*)
-  inline void set_microtask_queue(Isolate* isolate, MicrotaskQueue* queue);
+  DECL_GETTER_NONINLINE(microtask_queue, MicrotaskQueue*)
+  void set_microtask_queue(Isolate* isolate, MicrotaskQueue* queue);
 
-  inline void synchronized_set_script_context_table(
+  void synchronized_set_script_context_table(
       ScriptContextTable script_context_table);
-  inline ScriptContextTable synchronized_script_context_table() const;
+  ScriptContextTable synchronized_script_context_table() const;
 
   // Dispatched behavior.
   DECL_PRINTER(NativeContext)
@@ -704,7 +704,7 @@ class NativeContext : public Context {
   void SetDeoptimizedCodeListHead(Object head);
   Object DeoptimizedCodeListHead();
 
-  inline OSROptimizedCodeCache GetOSROptimizedCodeCache();
+  OSROptimizedCodeCache GetOSROptimizedCodeCache();
 
   void ResetErrorsThrown();
   void IncrementErrorsThrown();
@@ -714,7 +714,7 @@ class NativeContext : public Context {
   STATIC_ASSERT(OffsetOfElementAt(EMBEDDER_DATA_INDEX) ==
                 Internals::kNativeContextEmbedderDataOffset);
 
-  OBJECT_CONSTRUCTORS(NativeContext, Context);
+  OBJECT_CONSTRUCTORS_NONINLINE(NativeContext, Context);
 };
 
 using ContextField = Context::Field;

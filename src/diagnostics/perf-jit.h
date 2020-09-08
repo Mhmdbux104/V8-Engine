@@ -29,10 +29,8 @@
 #define V8_DIAGNOSTICS_PERF_JIT_H_
 
 #include "include/v8config.h"
-
 // {PerfJitLogger} is only implemented on Linux.
 #if V8_OS_LINUX
-
 #include "src/logging/log.h"
 
 namespace v8 {

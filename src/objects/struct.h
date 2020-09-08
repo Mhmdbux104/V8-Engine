@@ -8,7 +8,6 @@
 #include "src/objects/heap-object.h"
 #include "src/objects/objects.h"
 #include "torque-generated/class-definitions-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -20,18 +19,18 @@ namespace internal {
 // identified in the type system.
 class Struct : public TorqueGeneratedStruct<Struct, HeapObject> {
  public:
-  inline void InitializeBody(int object_size);
+  void InitializeBody(int object_size);
   void BriefPrintDetails(std::ostream& os);
   STATIC_ASSERT(kHeaderSize == HeapObject::kHeaderSize);
 
-  TQ_OBJECT_CONSTRUCTORS(Struct)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(Struct)
 };
 
 class Tuple2 : public TorqueGeneratedTuple2<Tuple2, Struct> {
  public:
   void BriefPrintDetails(std::ostream& os);
 
-  TQ_OBJECT_CONSTRUCTORS(Tuple2)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(Tuple2)
 };
 
 // Support for JavaScript accessors: A pair of a getter and a setter. Each
@@ -42,11 +41,11 @@ class Tuple2 : public TorqueGeneratedTuple2<Tuple2, Struct> {
 //   * null: an accessor which has not been set
 class AccessorPair : public TorqueGeneratedAccessorPair<AccessorPair, Struct> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   static Handle<AccessorPair> Copy(Isolate* isolate, Handle<AccessorPair> pair);
 
-  inline Object get(AccessorComponent component);
-  inline void set(AccessorComponent component, Object value);
+  Object get(AccessorComponent component);
+  void set(AccessorComponent component, Object value);
 
   // Note: Returns undefined if the component is not set.
   static Handle<Object> GetComponent(Isolate* isolate,
@@ -55,14 +54,14 @@ class AccessorPair : public TorqueGeneratedAccessorPair<AccessorPair, Struct> {
                                      AccessorComponent component);
 
   // Set both components, skipping arguments which are a JavaScript null.
-  inline void SetComponents(Object getter, Object setter);
+  void SetComponents(Object getter, Object setter);
 
-  inline bool Equals(Object getter_value, Object setter_value);
+  bool Equals(Object getter_value, Object setter_value);
 
   // Dispatched behavior.
   DECL_PRINTER(AccessorPair)
 
-  TQ_OBJECT_CONSTRUCTORS(AccessorPair)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(AccessorPair)
 };
 
 class ClassPositions
@@ -72,7 +71,7 @@ class ClassPositions
   DECL_PRINTER(ClassPositions)
   void BriefPrintDetails(std::ostream& os);
 
-  TQ_OBJECT_CONSTRUCTORS(ClassPositions)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(ClassPositions)
 };
 
 }  // namespace internal

@@ -8,11 +8,16 @@
 
 #include "src/ast/scopes.h"
 #include "src/ast/variables.h"
+#include "src/handles/handles-inl.h"
 #include "src/init/bootstrapper.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/objects-inl.h"
-#include "src/objects/string-set-inl.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/source-text-module.h"
+#include "src/objects/string-set.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/roots/roots.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

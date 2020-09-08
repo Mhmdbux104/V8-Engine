@@ -3,10 +3,8 @@
 // found in the LICENSE file.
 
 #include "src/base/debug/stack_trace.h"
-
 #include <iomanip>
 #include <ostream>
-
 #include "src/base/platform/platform.h"
 
 namespace v8 {

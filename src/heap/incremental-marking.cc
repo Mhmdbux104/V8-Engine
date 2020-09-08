@@ -5,37 +5,85 @@
 #include "src/heap/incremental-marking.h"
 
 #include "src/codegen/compilation-cache.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/isolate.h"
+#include "src/execution/vm-state.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/embedder-tracing.h"
 #include "src/heap/gc-idle-time-handler.h"
 #include "src/heap/gc-tracer.h"
-#include "src/heap/heap-inl.h"
-#include "src/heap/incremental-marking-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/incremental-marking.h"
+#include "src/heap/large-spaces.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/marking-barrier.h"
 #include "src/heap/marking-visitor-inl.h"
 #include "src/heap/marking-visitor.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/new-spaces.h"
 #include "src/heap/object-stats.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
+#include "src/heap/paged-spaces.h"
 #include "src/heap/safepoint.h"
 #include "src/heap/sweeper.h"
 #include "src/init/v8.h"
 #include "src/numbers/conversions.h"
-#include "src/objects/data-handler-inl.h"
-#include "src/objects/embedder-data-array-inl.h"
+#include "src/objects/data-handler.h"
+#include "src/objects/embedder-data-array.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/slots-inl.h"
-#include "src/objects/transitions-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/objects.h"
+#include "src/objects/slots.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/objects/transitions.h"
 #include "src/objects/visitors.h"
 #include "src/tracing/trace-event.h"
 #include "src/utils/utils.h"
 
+#include "torque-generated/class-definitions-tq-inl.h"
+
+
 namespace v8 {
 namespace internal {
+
+void IncrementalMarking::TransferColor(HeapObject from, HeapObject to) {
+  if (atomic_marking_state()->IsBlack(to)) {
+    DCHECK(black_allocation());
+    return;
+  }
+
+  DCHECK(atomic_marking_state()->IsWhite(to));
+  if (atomic_marking_state()->IsGrey(from)) {
+    bool success = atomic_marking_state()->WhiteToGrey(to);
+    DCHECK(success);
+    USE(success);
+  } else if (atomic_marking_state()->IsBlack(from)) {
+    bool success = atomic_marking_state()->WhiteToBlack(to);
+    DCHECK(success);
+    USE(success);
+  }
+}
+
+bool IncrementalMarking::WhiteToGreyAndPush(HeapObject obj) {
+  if (marking_state()->WhiteToGrey(obj)) {
+    local_marking_worklists()->Push(obj);
+    return true;
+  }
+  return false;
+}
+
+void IncrementalMarking::RestartIfNotMarking() {
+  if (state_ == COMPLETE) {
+    state_ = MARKING;
+    if (FLAG_trace_incremental_marking) {
+      heap()->isolate()->PrintWithTimestamp(
+          "[IncrementalMarking] Restarting (new grey objects)\n");
+    }
+  }
+}
+
 
 void IncrementalMarking::Observer::Step(int bytes_allocated, Address addr,
                                         size_t size) {
@@ -1129,3 +1177,4 @@ StepResult IncrementalMarking::Step(double max_step_size_in_ms,
 
 }  // namespace internal
 }  // namespace v8
+

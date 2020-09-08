@@ -6,19 +6,21 @@
 
 #include "src/base/safe_conversions.h"
 #include "src/execution/isolate.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/regexp/regexp-macro-assembler-arch.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/regexp/special-case.h"
 #endif  // V8_INTL_SUPPORT
-#include "src/strings/unicode-inl.h"
+#include "src/strings/unicode.h"
 #include "src/zone/zone-list-inl.h"
-
 #ifdef V8_INTL_SUPPORT
 #include "unicode/locid.h"
 #include "unicode/uniset.h"
 #include "unicode/utypes.h"
 #endif  // V8_INTL_SUPPORT
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

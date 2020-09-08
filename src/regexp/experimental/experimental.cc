@@ -4,11 +4,20 @@
 
 #include "src/regexp/experimental/experimental.h"
 
-#include "src/objects/js-regexp-inl.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/code.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/oddball.h"
+#include "src/objects/regexp-match-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/regexp/experimental/experimental-compiler.h"
 #include "src/regexp/experimental/experimental-interpreter.h"
 #include "src/regexp/regexp-parser.h"
+#include "src/utils/memcopy.h"
 #include "src/utils/ostreams.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

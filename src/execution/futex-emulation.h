@@ -6,7 +6,6 @@
 #define V8_EXECUTION_FUTEX_EMULATION_H_
 
 #include <stdint.h>
-
 #include <map>
 
 #include "include/v8.h"

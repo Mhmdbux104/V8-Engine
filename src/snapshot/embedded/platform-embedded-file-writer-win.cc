@@ -7,7 +7,6 @@
 #include <algorithm>
 
 #include "src/common/globals.h"  // For V8_OS_WIN64
-
 #if defined(V8_OS_WIN64)
 #include "src/builtins/builtins.h"
 #include "src/diagnostics/unwinding-info-win64.h"

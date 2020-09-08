@@ -3,12 +3,16 @@
 // found in the LICENSE file.
 
 #include "src/execution/arguments-inl.h"
-#include "src/execution/isolate-inl.h"
-#include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
+#include "src/execution/isolate.h"
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/strings/string-builder-inl.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

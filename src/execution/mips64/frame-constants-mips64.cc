@@ -4,11 +4,11 @@
 
 #if V8_TARGET_ARCH_MIPS64
 
-#include "src/codegen/mips64/assembler-mips64-inl.h"
+#include "src/execution/mips64/frame-constants-mips64.h"
+
+#include "src/codegen/mips64/assembler-mips64.h"
 #include "src/execution/frame-constants.h"
 #include "src/execution/frames.h"
-
-#include "src/execution/mips64/frame-constants-mips64.h"
 
 namespace v8 {
 namespace internal {

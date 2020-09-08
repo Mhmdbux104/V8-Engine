@@ -8,12 +8,29 @@
 
 #include "src/objects/js-break-iterator.h"
 
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/objects/intl-objects.h"
-#include "src/objects/js-break-iterator-inl.h"
+#include "src/objects/js-break-iterator.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/brkiter.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSV8BreakIterator)
+
+ACCESSORS(JSV8BreakIterator, break_iterator, Managed<icu::BreakIterator>,
+          kBreakIteratorOffset)
+ACCESSORS(JSV8BreakIterator, unicode_string, Managed<icu::UnicodeString>,
+          kUnicodeStringOffset)
+
 
 namespace {
 enum class Type { CHARACTER, WORD, SENTENCE, LINE };
@@ -244,3 +261,6 @@ const std::set<std::string>& JSV8BreakIterator::GetAvailableLocales() {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

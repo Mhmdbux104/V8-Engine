@@ -11,7 +11,10 @@
 #include "src/ic/accessor-assembler.h"
 #include "src/objects/contexts.h"
 #include "src/objects/feedback-vector.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/transitions.h"
+
+#include "src/objects/property-cell.h"
 
 namespace v8 {
 namespace internal {

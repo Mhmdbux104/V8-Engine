@@ -7,7 +7,6 @@
 
 #include "src/objects/objects.h"
 #include "src/wasm/wasm-objects.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -32,15 +31,15 @@ class Handle;
 class FrameArray : public FixedArray {
  public:
 #define DECL_FRAME_ARRAY_ACCESSORS(name, type) \
-  inline type name(int frame_ix) const;        \
-  inline void Set##name(int frame_ix, type value);
+  type name(int frame_ix) const;        \
+  void Set##name(int frame_ix, type value);
   FRAME_ARRAY_FIELD_LIST(DECL_FRAME_ARRAY_ACCESSORS)
 #undef DECL_FRAME_ARRAY_ACCESSORS
 
-  inline bool IsWasmFrame(int frame_ix) const;
-  inline bool IsAsmJsWasmFrame(int frame_ix) const;
-  inline bool IsAnyWasmFrame(int frame_ix) const;
-  inline int FrameCount() const;
+  bool IsWasmFrame(int frame_ix) const;
+  bool IsAsmJsWasmFrame(int frame_ix) const;
+  bool IsAnyWasmFrame(int frame_ix) const;
+  int FrameCount() const;
 
   void ShrinkToFit(Isolate* isolate);
 
@@ -66,7 +65,7 @@ class FrameArray : public FixedArray {
       Handle<FrameArray> in, Handle<WasmInstanceObject> wasm_instance,
       int wasm_function_index, wasm::WasmCode* code, int offset, int flags);
 
-  DECL_CAST(FrameArray)
+  DECL_CAST_NONINLINE(FrameArray)
 
  private:
   // The underlying fixed array embodies a captured stack trace. Frame i
@@ -105,7 +104,7 @@ class FrameArray : public FixedArray {
                                         Handle<FrameArray> array, int length);
 
   friend class Factory;
-  OBJECT_CONSTRUCTORS(FrameArray, FixedArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(FrameArray, FixedArray);
 };
 
 }  // namespace internal

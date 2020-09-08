@@ -14,7 +14,6 @@
 #include "src/heap/factory.h"
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -62,11 +61,11 @@ class JSLocale : public TorqueGeneratedJSLocale<JSLocale, JSObject> {
   // Help function to check well-formed "3alpha"
   static bool Is3Alpha(const std::string& value);
 
-  DECL_ACCESSORS(icu_locale, Managed<icu::Locale>)
+  DECL_ACCESSORS_NONINLINE(icu_locale, Managed<icu::Locale>)
 
   DECL_PRINTER(JSLocale)
 
-  TQ_OBJECT_CONSTRUCTORS(JSLocale)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSLocale)
 };
 
 }  // namespace internal

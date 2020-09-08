@@ -40,7 +40,6 @@
 #include "src/base/platform/mutex.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/protocol/Protocol.h"
-
 #include "include/v8-inspector.h"
 
 namespace v8_inspector {

@@ -11,7 +11,9 @@
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
-#include "src/objects/contexts-inl.h"
+#include "src/objects/contexts.h"
+
+#include "src/objects/js-function.h"
 
 namespace v8 {
 namespace internal {

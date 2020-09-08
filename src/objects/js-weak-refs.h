@@ -7,7 +7,6 @@
 
 #include "src/objects/js-objects.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -23,27 +22,27 @@ class JSFinalizationRegistry : public JSObject {
  public:
   DECL_PRINTER(JSFinalizationRegistry)
   EXPORT_DECL_VERIFIER(JSFinalizationRegistry)
-  DECL_CAST(JSFinalizationRegistry)
+  DECL_CAST_NONINLINE(JSFinalizationRegistry)
 
-  DECL_ACCESSORS(native_context, NativeContext)
-  DECL_ACCESSORS(cleanup, Object)
+  DECL_ACCESSORS_NONINLINE(native_context, NativeContext)
+  DECL_ACCESSORS_NONINLINE(cleanup, Object)
 
-  DECL_ACCESSORS(active_cells, HeapObject)
-  DECL_ACCESSORS(cleared_cells, HeapObject)
-  DECL_ACCESSORS(key_map, Object)
+  DECL_ACCESSORS_NONINLINE(active_cells, HeapObject)
+  DECL_ACCESSORS_NONINLINE(cleared_cells, HeapObject)
+  DECL_ACCESSORS_NONINLINE(key_map, Object)
 
-  DECL_ACCESSORS(next_dirty, Object)
+  DECL_ACCESSORS_NONINLINE(next_dirty, Object)
 
-  DECL_INT_ACCESSORS(flags)
+  DECL_INT_ACCESSORS_NONINLINE(flags)
 
-  DECL_BOOLEAN_ACCESSORS(scheduled_for_cleanup)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(scheduled_for_cleanup)
 
   class BodyDescriptor;
 
-  inline static void RegisterWeakCellWithUnregisterToken(
+  static void RegisterWeakCellWithUnregisterToken(
       Handle<JSFinalizationRegistry> finalization_registry,
       Handle<WeakCell> weak_cell, Isolate* isolate);
-  inline static bool Unregister(
+  static bool Unregister(
       Handle<JSFinalizationRegistry> finalization_registry,
       Handle<JSReceiver> unregister_token, Isolate* isolate);
 
@@ -52,13 +51,13 @@ class JSFinalizationRegistry : public JSObject {
   // disabled during GC, we need to tell the GC about the modified slots via the
   // gc_notify_updated_slot function.
   template <typename MatchCallback, typename GCNotifyUpdatedSlotCallback>
-  inline bool RemoveUnregisterToken(
+  bool RemoveUnregisterToken(
       JSReceiver unregister_token, Isolate* isolate,
       MatchCallback match_callback,
       GCNotifyUpdatedSlotCallback gc_notify_updated_slot);
 
   // Returns true if the cleared_cells list is non-empty.
-  inline bool NeedsCleanup() const;
+  bool NeedsCleanup() const;
 
   // Remove the already-popped weak_cell from its unregister token linked list,
   // as well as removing the entry from the key map if it is the only WeakCell
@@ -77,7 +76,7 @@ class JSFinalizationRegistry : public JSObject {
   // Bitfields in flags.
   DEFINE_TORQUE_GENERATED_FINALIZATION_REGISTRY_FLAGS()
 
-  OBJECT_CONSTRUCTORS(JSFinalizationRegistry, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(JSFinalizationRegistry, JSObject);
 };
 
 // Internal object for storing weak references in JSFinalizationRegistry.
@@ -89,19 +88,19 @@ class WeakCell : public TorqueGeneratedWeakCell<WeakCell, HeapObject> {
   class BodyDescriptor;
 
   // Provide relaxed load access to target field.
-  inline HeapObject relaxed_target() const;
+  HeapObject relaxed_target() const;
 
   // Nullify is called during GC and it modifies the pointers in WeakCell and
   // JSFinalizationRegistry. Thus we need to tell the GC about the modified
   // slots via the gc_notify_updated_slot function. The normal write barrier is
   // not enough, since it's disabled before GC.
   template <typename GCNotifyUpdatedSlotCallback>
-  inline void Nullify(Isolate* isolate,
+  void Nullify(Isolate* isolate,
                       GCNotifyUpdatedSlotCallback gc_notify_updated_slot);
 
-  inline void RemoveFromFinalizationRegistryCells(Isolate* isolate);
+  void RemoveFromFinalizationRegistryCells(Isolate* isolate);
 
-  TQ_OBJECT_CONSTRUCTORS(WeakCell)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(WeakCell)
 };
 
 class JSWeakRef : public TorqueGeneratedJSWeakRef<JSWeakRef, JSObject> {
@@ -111,7 +110,7 @@ class JSWeakRef : public TorqueGeneratedJSWeakRef<JSWeakRef, JSObject> {
 
   class BodyDescriptor;
 
-  TQ_OBJECT_CONSTRUCTORS(JSWeakRef)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSWeakRef)
 };
 
 }  // namespace internal

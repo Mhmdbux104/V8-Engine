@@ -6,8 +6,14 @@
 
 #include "src/codegen/compilation-cache.h"
 #include "src/diagnostics/code-tracer.h"
-#include "src/heap/heap-inl.h"
-#include "src/objects/js-regexp-inl.h"
+#include "src/execution/interrupts-scope.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/map.h"
+#include "src/objects/oddball.h"
+#include "src/objects/regexp-match-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/regexp/experimental/experimental.h"
 #include "src/regexp/regexp-bytecode-generator.h"
 #include "src/regexp/regexp-bytecodes.h"
@@ -19,6 +25,8 @@
 #include "src/regexp/regexp-parser.h"
 #include "src/strings/string-search.h"
 #include "src/utils/ostreams.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

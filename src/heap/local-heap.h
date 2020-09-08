@@ -98,14 +98,14 @@ class V8_EXPORT_PRIVATE LocalHeap {
   static LocalHeap* Current();
 
   // Allocate an uninitialized object.
-  V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRaw(
+  V8_WARN_UNUSED_RESULT AllocationResult AllocateRaw(
       int size_in_bytes, AllocationType allocation,
       AllocationOrigin origin = AllocationOrigin::kRuntime,
       AllocationAlignment alignment = kWordAligned);
 
   // Allocates an uninitialized object and crashes when object
   // cannot be allocated.
-  V8_WARN_UNUSED_RESULT inline Address AllocateRawOrFail(
+  V8_WARN_UNUSED_RESULT Address AllocateRawOrFail(
       int size_in_bytes, AllocationType allocation,
       AllocationOrigin origin = AllocationOrigin::kRuntime,
       AllocationAlignment alignment = kWordAligned);

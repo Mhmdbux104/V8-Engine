@@ -9,11 +9,13 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/execution/protectors.h"
-#include "src/heap/factory-inl.h"
-#include "src/heap/heap-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory.h"
+#include "src/heap/heap.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-collection.h"
 #include "src/objects/ordered-hash-table.h"
+#include "src/objects/property-cell.h"
 #include "src/roots/roots.h"
 
 namespace v8 {

@@ -119,7 +119,7 @@ class V8_EXPORT_PRIVATE Space : public BaseSpace {
         0;
   }
 
-  static inline void MoveExternalBackingStoreBytes(
+  static void MoveExternalBackingStoreBytes(
       ExternalBackingStoreType type, Space* from, Space* to, size_t amount);
 
   ~Space() override {
@@ -154,10 +154,10 @@ class V8_EXPORT_PRIVATE Space : public BaseSpace {
 
   virtual std::unique_ptr<ObjectIterator> GetObjectIterator(Heap* heap) = 0;
 
-  inline void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
+  void IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                  size_t amount);
 
-  inline void DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
+  void DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                  size_t amount);
 
   // Returns amount of off-heap memory in-use by objects in this Space.
@@ -244,9 +244,9 @@ class Page : public MemoryChunk {
 
   static Page* ConvertNewToOld(Page* old_page);
 
-  inline void MarkNeverAllocateForTesting();
-  inline void MarkEvacuationCandidate();
-  inline void ClearEvacuationCandidate();
+  void MarkNeverAllocateForTesting();
+  void MarkEvacuationCandidate();
+  void ClearEvacuationCandidate();
 
   Page* next_page() { return static_cast<Page*>(list_node_.next()); }
   Page* prev_page() { return static_cast<Page*>(list_node_.prev()); }
@@ -323,8 +323,8 @@ class PageIteratorImpl
   bool operator!=(const PageIteratorImpl<PAGE_TYPE>& rhs) {
     return rhs.p_ != p_;
   }
-  inline PageIteratorImpl<PAGE_TYPE>& operator++();
-  inline PageIteratorImpl<PAGE_TYPE> operator++(int);
+  PageIteratorImpl<PAGE_TYPE>& operator++();
+  PageIteratorImpl<PAGE_TYPE> operator++(int);
 
  private:
   PAGE_TYPE* p_;
@@ -339,7 +339,7 @@ class PageRange {
   using iterator = PageIterator;
   PageRange(Page* begin, Page* end) : begin_(begin), end_(end) {}
   explicit PageRange(Page* page) : PageRange(page, page->next_page()) {}
-  inline PageRange(Address start, Address limit);
+  PageRange(Address start, Address limit);
 
   iterator begin() { return iterator(begin_); }
   iterator end() { return iterator(end_); }
@@ -436,7 +436,7 @@ class LocalAllocationBuffer {
 
   // Creates a new LAB from a given {AllocationResult}. Results in
   // InvalidBuffer if the result indicates a retry.
-  static inline LocalAllocationBuffer FromResult(Heap* heap,
+  static LocalAllocationBuffer FromResult(Heap* heap,
                                                  AllocationResult result,
                                                  intptr_t size);
 
@@ -450,16 +450,16 @@ class LocalAllocationBuffer {
   V8_EXPORT_PRIVATE LocalAllocationBuffer& operator=(
       LocalAllocationBuffer&& other) V8_NOEXCEPT;
 
-  V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRawAligned(
+  V8_WARN_UNUSED_RESULT AllocationResult AllocateRawAligned(
       int size_in_bytes, AllocationAlignment alignment);
 
   inline bool IsValid() { return allocation_info_.top() != kNullAddress; }
 
   // Try to merge LABs, which is only possible when they are adjacent in memory.
   // Returns true if the merge was successful, false otherwise.
-  inline bool TryMerge(LocalAllocationBuffer* other);
+  bool TryMerge(LocalAllocationBuffer* other);
 
-  inline bool TryFreeLast(HeapObject object, int object_size);
+  bool TryFreeLast(HeapObject object, int object_size);
 
   // Close a LAB, effectively invalidating it. Returns the unused area.
   V8_EXPORT_PRIVATE LinearAllocationArea CloseAndMakeIterable();

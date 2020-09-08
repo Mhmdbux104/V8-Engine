@@ -21,7 +21,7 @@
 #include "src/init/bootstrapper.h"
 #include "src/libsampler/sampler.h"
 #include "src/objects/elements.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/snapshot/snapshot.h"
 #include "src/tracing/tracing-category-observer.h"

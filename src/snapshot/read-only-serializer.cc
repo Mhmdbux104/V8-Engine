@@ -9,7 +9,8 @@
 #include "src/execution/v8threads.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/read-only-heap.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/slots.h"
 #include "src/snapshot/startup-serializer.h"
 

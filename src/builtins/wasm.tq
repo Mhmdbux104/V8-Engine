@@ -4,6 +4,8 @@
 
 #include 'src/builtins/builtins-wasm-gen.h'
 
+#include 'src/wasm/wasm-objects.h'
+
 namespace runtime {
 extern runtime WasmMemoryGrow(Context, WasmInstanceObject, Smi): Smi;
 extern runtime WasmRefFunc(Context, WasmInstanceObject, Smi): JSAny;

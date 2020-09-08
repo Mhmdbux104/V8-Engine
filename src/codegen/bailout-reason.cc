@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/codegen/bailout-reason.h"
+
 #include "src/base/logging.h"
 
 namespace v8 {

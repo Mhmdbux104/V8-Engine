@@ -6,7 +6,6 @@
 #define V8_BUILTINS_BUILTINS_DEFINITIONS_H_
 
 #include "builtins-generated/bytecodes-builtins-list.h"
-
 // include generated header
 #include "torque-generated/builtin-definitions-tq.h"
 

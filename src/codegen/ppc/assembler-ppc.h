@@ -80,7 +80,7 @@ class V8_EXPORT_PRIVATE Operand {
     value_.immediate = static_cast<intptr_t>(value.ptr());
   }
   // rm
-  V8_INLINE explicit Operand(Register rm);
+   explicit Operand(Register rm);
 
   static Operand EmbeddedNumber(double number);  // Smi or HeapNumber.
   static Operand EmbeddedStringConstant(const StringConstantBase* str);
@@ -230,53 +230,53 @@ class Assembler : public AssemblerBase {
     return link(L) - pc_offset();
   }
 
-  V8_INLINE static bool IsConstantPoolLoadStart(
+   static bool IsConstantPoolLoadStart(
       Address pc, ConstantPoolEntry::Access* access = nullptr);
-  V8_INLINE static bool IsConstantPoolLoadEnd(
+   static bool IsConstantPoolLoadEnd(
       Address pc, ConstantPoolEntry::Access* access = nullptr);
-  V8_INLINE static int GetConstantPoolOffset(Address pc,
+   static int GetConstantPoolOffset(Address pc,
                                              ConstantPoolEntry::Access access,
                                              ConstantPoolEntry::Type type);
-  V8_INLINE void PatchConstantPoolAccessInstruction(
+   void PatchConstantPoolAccessInstruction(
       int pc_offset, int offset, ConstantPoolEntry::Access access,
       ConstantPoolEntry::Type type);
 
   // Return the address in the constant pool of the code target address used by
   // the branch/call instruction at pc, or the object in a mov.
-  V8_INLINE static Address target_constant_pool_address_at(
+   static Address target_constant_pool_address_at(
       Address pc, Address constant_pool, ConstantPoolEntry::Access access,
       ConstantPoolEntry::Type type);
 
   // Read/Modify the code target address in the branch/call instruction at pc.
   // The isolate argument is unused (and may be nullptr) when skipping flushing.
-  V8_INLINE static Address target_address_at(Address pc, Address constant_pool);
-  V8_INLINE static void set_target_address_at(
+   static Address target_address_at(Address pc, Address constant_pool);
+   static void set_target_address_at(
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   // Read/Modify the code target address in the branch/call instruction at pc.
-  inline static Tagged_t target_compressed_address_at(Address pc,
+  static Tagged_t target_compressed_address_at(Address pc,
                                                       Address constant_pool);
-  inline static void set_target_compressed_address_at(
+  static void set_target_compressed_address_at(
       Address pc, Address constant_pool, Tagged_t target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
-  inline Handle<Object> code_target_object_handle_at(Address pc,
+  Handle<Object> code_target_object_handle_at(Address pc,
                                                      Address constant_pool);
-  inline Handle<HeapObject> compressed_embedded_object_handle_at(
+  Handle<HeapObject> compressed_embedded_object_handle_at(
       Address pc, Address constant_pool);
 
   // This sets the branch destination.
   // This is for calls and branches within generated code.
-  inline static void deserialization_set_special_target_at(
+  static void deserialization_set_special_target_at(
       Address instruction_payload, Code code, Address target);
 
   // Get the size of the special target encoded at 'instruction_payload'.
-  inline static int deserialization_special_target_size(
+  static int deserialization_special_target_size(
       Address instruction_payload);
 
   // This sets the internal reference at the pc.
-  inline static void deserialization_set_target_internal_reference_at(
+  static void deserialization_set_target_internal_reference_at(
       Address pc, Address target,
       RelocInfo::Mode mode = RelocInfo::INTERNAL_REFERENCE);
 
@@ -1319,7 +1319,7 @@ class Assembler : public AssemblerBase {
     }
   }
 
-  inline void UntrackBranch();
+  void UntrackBranch();
   void CheckTrampolinePoolQuick() {
     if (pc_offset() >= next_trampoline_check_) {
       CheckTrampolinePool();

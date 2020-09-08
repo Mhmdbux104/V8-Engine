@@ -8,13 +8,19 @@
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/v8threads.h"
 #include "src/handles/global-handles.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/heap/read-only-heap.h"
+#include "src/objects/api-callbacks.h"
 #include "src/objects/contexts.h"
-#include "src/objects/foreign-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/foreign.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/slots.h"
+#include "src/objects/string-table.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/snapshot/read-only-serializer.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

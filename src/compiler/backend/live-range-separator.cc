@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/compiler/backend/live-range-separator.h"
+
 #include "src/compiler/backend/register-allocator.h"
 
 namespace v8 {

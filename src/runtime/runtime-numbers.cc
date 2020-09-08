@@ -4,11 +4,18 @@
 
 #include "src/base/bits.h"
 #include "src/execution/arguments-inl.h"
-#include "src/execution/isolate-inl.h"
-#include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/heap.h"
 #include "src/init/bootstrapper.h"
 #include "src/logging/counters.h"
+#include "src/numbers/conversions.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/oddball.h"
 #include "src/runtime/runtime-utils.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

@@ -13,7 +13,6 @@
 #include "src/objects/objects.h"
 #include "src/objects/struct.h"
 #include "src/utils/utils.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -30,7 +29,7 @@ class EnumCache : public TorqueGeneratedEnumCache<EnumCache, Struct> {
  public:
   DECL_VERIFIER(EnumCache)
 
-  TQ_OBJECT_CONSTRUCTORS(EnumCache)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(EnumCache)
 };
 
 // A DescriptorArray is a custom array that holds instance descriptors.
@@ -53,41 +52,41 @@ class EnumCache : public TorqueGeneratedEnumCache<EnumCache, Struct> {
 class DescriptorArray
     : public TorqueGeneratedDescriptorArray<DescriptorArray, HeapObject> {
  public:
-  DECL_INT16_ACCESSORS(number_of_all_descriptors)
-  DECL_INT16_ACCESSORS(number_of_descriptors)
-  inline int16_t number_of_slack_descriptors() const;
-  inline int number_of_entries() const;
+  DECL_INT16_ACCESSORS_NONINLINE(number_of_all_descriptors)
+  DECL_INT16_ACCESSORS_NONINLINE(number_of_descriptors)
+  int16_t number_of_slack_descriptors() const;
+  int number_of_entries() const;
 
   void ClearEnumCache();
-  inline void CopyEnumCacheFrom(DescriptorArray array);
+  void CopyEnumCacheFrom(DescriptorArray array);
   static void InitializeOrChangeEnumCache(Handle<DescriptorArray> descriptors,
                                           Isolate* isolate,
                                           Handle<FixedArray> keys,
                                           Handle<FixedArray> indices);
 
   // Accessors for fetching instance descriptor at descriptor number.
-  inline Name GetKey(InternalIndex descriptor_number) const;
-  inline Name GetKey(const Isolate* isolate,
+  Name GetKey(InternalIndex descriptor_number) const;
+  Name GetKey(const Isolate* isolate,
                      InternalIndex descriptor_number) const;
-  inline Object GetStrongValue(InternalIndex descriptor_number);
-  inline Object GetStrongValue(const Isolate* isolate,
+  Object GetStrongValue(InternalIndex descriptor_number);
+  Object GetStrongValue(const Isolate* isolate,
                                InternalIndex descriptor_number);
-  inline MaybeObject GetValue(InternalIndex descriptor_number);
-  inline MaybeObject GetValue(const Isolate* isolate,
+  MaybeObject GetValue(InternalIndex descriptor_number);
+  MaybeObject GetValue(const Isolate* isolate,
                               InternalIndex descriptor_number);
-  inline PropertyDetails GetDetails(InternalIndex descriptor_number);
-  inline int GetFieldIndex(InternalIndex descriptor_number);
-  inline FieldType GetFieldType(InternalIndex descriptor_number);
-  inline FieldType GetFieldType(const Isolate* isolate,
+  PropertyDetails GetDetails(InternalIndex descriptor_number);
+  int GetFieldIndex(InternalIndex descriptor_number);
+  FieldType GetFieldType(InternalIndex descriptor_number);
+  FieldType GetFieldType(const Isolate* isolate,
                                 InternalIndex descriptor_number);
 
-  inline Name GetSortedKey(int descriptor_number);
-  inline Name GetSortedKey(const Isolate* isolate, int descriptor_number);
-  inline int GetSortedKeyIndex(int descriptor_number);
+  Name GetSortedKey(int descriptor_number);
+  Name GetSortedKey(const Isolate* isolate, int descriptor_number);
+  int GetSortedKeyIndex(int descriptor_number);
 
   // Accessor for complete descriptor.
-  inline void Set(InternalIndex descriptor_number, Descriptor* desc);
-  inline void Set(InternalIndex descriptor_number, Name key, MaybeObject value,
+  void Set(InternalIndex descriptor_number, Descriptor* desc);
+  void Set(InternalIndex descriptor_number, Name key, MaybeObject value,
                   PropertyDetails details);
   void Replace(InternalIndex descriptor_number, Descriptor* descriptor);
 
@@ -98,7 +97,7 @@ class DescriptorArray
   // Append automatically sets the enumeration index. This should only be used
   // to add descriptors in bulk at the end, followed by sorting the descriptor
   // array.
-  inline void Append(Descriptor* desc);
+  void Append(Descriptor* desc);
 
   static Handle<DescriptorArray> CopyUpTo(Isolate* isolate,
                                           Handle<DescriptorArray> desc,
@@ -118,14 +117,14 @@ class DescriptorArray
   // Search the instance descriptors for given name. {concurrent_search} signals
   // if we are doing the search on a background thread. If so, we will sacrifice
   // speed for thread-safety.
-  V8_INLINE InternalIndex Search(Name name, int number_of_own_descriptors,
+   InternalIndex Search(Name name, int number_of_own_descriptors,
                                  bool concurrent_search = false);
-  V8_INLINE InternalIndex Search(Name name, Map map,
+   InternalIndex Search(Name name, Map map,
                                  bool concurrent_search = false);
 
   // As the above, but uses DescriptorLookupCache and updates it when
   // necessary.
-  V8_INLINE InternalIndex SearchWithCache(Isolate* isolate, Name name, Map map);
+   InternalIndex SearchWithCache(Isolate* isolate, Name name, Map map);
 
   bool IsEqualUpTo(DescriptorArray desc, int nof_descriptors);
 
@@ -146,7 +145,7 @@ class DescriptorArray
   STATIC_ASSERT(IsAligned(kHeaderSize, kTaggedSize));
 
   // Garbage collection support.
-  DECL_INT16_ACCESSORS(raw_number_of_marked_descriptors)
+  DECL_INT16_ACCESSORS_NONINLINE(raw_number_of_marked_descriptors)
   // Atomic compare-and-swap operation on the raw_number_of_marked_descriptors.
   int16_t CompareAndSwapRawNumberOfMarkedDescriptors(int16_t expected,
                                                      int16_t value);
@@ -159,8 +158,8 @@ class DescriptorArray
   static constexpr int OffsetOfDescriptorAt(int descriptor) {
     return kDescriptorsOffset + descriptor * kEntrySize * kTaggedSize;
   }
-  inline ObjectSlot GetFirstPointerSlot();
-  inline ObjectSlot GetDescriptorSlot(int descriptor);
+  ObjectSlot GetFirstPointerSlot();
+  ObjectSlot GetDescriptorSlot(int descriptor);
 
   static_assert(kEndOfStrongFieldsOffset == kStartOfWeakFieldsOffset,
                 "Weak fields follow strong fields.");
@@ -217,23 +216,23 @@ class DescriptorArray
   using EntryValueField = TaggedField<MaybeObject, kEntryValueOffset>;
 
  private:
-  DECL_INT16_ACCESSORS(filler16bits)
+  DECL_INT16_ACCESSORS_NONINLINE(filler16bits)
 
-  inline void SetKey(InternalIndex descriptor_number, Name key);
-  inline void SetValue(InternalIndex descriptor_number, MaybeObject value);
-  inline void SetDetails(InternalIndex descriptor_number,
+  void SetKey(InternalIndex descriptor_number, Name key);
+  void SetValue(InternalIndex descriptor_number, MaybeObject value);
+  void SetDetails(InternalIndex descriptor_number,
                          PropertyDetails details);
 
   // Transfer a complete descriptor from the src descriptor array to this
   // descriptor array.
   void CopyFrom(InternalIndex index, DescriptorArray src);
 
-  inline void SetSortedKey(int pointer, int descriptor_number);
+  void SetSortedKey(int pointer, int descriptor_number);
 
   // Swap first and second descriptor.
-  inline void SwapSortedKeys(int first, int second);
+  void SwapSortedKeys(int first, int second);
 
-  TQ_OBJECT_CONSTRUCTORS(DescriptorArray)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(DescriptorArray)
 };
 
 class NumberOfMarkedDescriptors {

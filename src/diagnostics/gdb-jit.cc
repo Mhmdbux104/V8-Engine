@@ -8,7 +8,7 @@
 #include <memory>
 #include <vector>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/base/bits.h"
 #include "src/base/hashmap.h"
 #include "src/base/platform/platform.h"
@@ -17,9 +17,13 @@
 #include "src/handles/global-handles.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/objects.h"
+#include "src/objects/scope-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/utils/ostreams.h"
 #include "src/utils/vector.h"
 #include "src/zone/zone-chunk-list.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

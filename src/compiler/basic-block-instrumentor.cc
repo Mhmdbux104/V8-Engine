@@ -13,7 +13,10 @@
 #include "src/compiler/node.h"
 #include "src/compiler/operator-properties.h"
 #include "src/compiler/schedule.h"
-#include "src/objects/objects-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/objects.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

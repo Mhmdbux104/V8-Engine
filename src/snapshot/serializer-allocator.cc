@@ -4,7 +4,10 @@
 
 #include "src/snapshot/serializer-allocator.h"
 
-#include "src/heap/heap-inl.h"  // crbug.com/v8/8499
+#include "src/heap/base-space.h"
+#include "src/heap/heap.h"
+#include "src/heap/memory-chunk-layout.h"
+#include "src/objects/map.h"
 #include "src/snapshot/references.h"
 #include "src/snapshot/serializer.h"
 #include "src/snapshot/snapshot-source-sink.h"

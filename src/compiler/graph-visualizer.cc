@@ -23,11 +23,15 @@
 #include "src/compiler/operator.h"
 #include "src/compiler/schedule.h"
 #include "src/compiler/scheduler.h"
+#include "src/handles/handles-inl.h"
 #include "src/interpreter/bytecodes.h"
-#include "src/objects/script-inl.h"
+#include "src/objects/script.h"
 #include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/utils/ostreams.h"
 #include "src/utils/vector.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

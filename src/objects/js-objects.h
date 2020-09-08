@@ -12,7 +12,6 @@
 #include "src/objects/property-array.h"
 #include "torque-generated/class-definitions-tq.h"
 #include "torque-generated/field-offsets-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -33,18 +32,18 @@ class IsCompiledScope;
 // JSObject and JSProxy.
 class JSReceiver : public HeapObject {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   // Returns true if there is no slow (ie, dictionary) backing store.
-  DECL_GETTER(HasFastProperties, bool)
+  DECL_GETTER_NONINLINE(HasFastProperties, bool)
 
   // Returns the properties array backing store if it
   // exists. Otherwise, returns an empty_property_array when there's a
   // Smi (hash code) or an empty_fixed_array for a fast properties
   // map.
-  DECL_GETTER(property_array, PropertyArray)
+  DECL_GETTER_NONINLINE(property_array, PropertyArray)
 
   // Gets slow properties for non-global objects.
-  DECL_GETTER(property_dictionary, NameDictionary)
+  DECL_GETTER_NONINLINE(property_dictionary, NameDictionary)
 
   // Sets the properties backing store and makes sure any existing hash is moved
   // to the new properties store. To clear out the properties store, pass in the
@@ -68,15 +67,15 @@ class JSReceiver : public HeapObject {
   //
   // This is used only in the deoptimizer and heap. Please use the
   // above typed getters and setters to access the properties.
-  DECL_ACCESSORS(raw_properties_or_hash, Object)
+  DECL_ACCESSORS_NONINLINE(raw_properties_or_hash, Object)
 
-  inline void initialize_properties(Isolate* isolate);
+  void initialize_properties(Isolate* isolate);
 
   // Deletes an existing named property in a normalized object.
   static void DeleteNormalizedProperty(Handle<JSReceiver> object,
                                        InternalIndex entry);
 
-  DECL_CAST(JSReceiver)
+  DECL_CAST_NONINLINE(JSReceiver)
   DECL_VERIFIER(JSReceiver)
 
   // ES6 section 7.1.1 ToPrimitive
@@ -94,7 +93,7 @@ class JSReceiver : public HeapObject {
       Handle<JSReceiver> receiver);
 
   // Get the first non-hidden prototype.
-  static inline MaybeHandle<HeapObject> GetPrototype(
+  static MaybeHandle<HeapObject> GetPrototype(
       Isolate* isolate, Handle<JSReceiver> receiver);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> HasInPrototypeChain(
@@ -112,21 +111,21 @@ class JSReceiver : public HeapObject {
   // Implementation of [[HasProperty]], ECMA-262 5th edition, section 8.12.6.
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> HasProperty(
       LookupIterator* it);
-  V8_WARN_UNUSED_RESULT static inline Maybe<bool> HasProperty(
+  V8_WARN_UNUSED_RESULT static Maybe<bool> HasProperty(
       Handle<JSReceiver> object, Handle<Name> name);
-  V8_WARN_UNUSED_RESULT static inline Maybe<bool> HasElement(
+  V8_WARN_UNUSED_RESULT static Maybe<bool> HasElement(
       Handle<JSReceiver> object, uint32_t index);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> HasOwnProperty(
       Handle<JSReceiver> object, Handle<Name> name);
-  V8_WARN_UNUSED_RESULT static inline Maybe<bool> HasOwnProperty(
+  V8_WARN_UNUSED_RESULT static Maybe<bool> HasOwnProperty(
       Handle<JSReceiver> object, uint32_t index);
 
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetProperty(
       Isolate* isolate, Handle<JSReceiver> receiver, const char* key);
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetProperty(
       Isolate* isolate, Handle<JSReceiver> receiver, Handle<Name> name);
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetElement(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetElement(
       Isolate* isolate, Handle<JSReceiver> receiver, uint32_t index);
 
   // Implementation of ES6 [[Delete]]
@@ -222,16 +221,16 @@ class JSReceiver : public HeapObject {
 
   V8_EXPORT_PRIVATE Handle<NativeContext> GetCreationContext();
 
-  V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
+  V8_WARN_UNUSED_RESULT static Maybe<PropertyAttributes>
   GetPropertyAttributes(Handle<JSReceiver> object, Handle<Name> name);
-  V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
+  V8_WARN_UNUSED_RESULT static Maybe<PropertyAttributes>
   GetOwnPropertyAttributes(Handle<JSReceiver> object, Handle<Name> name);
-  V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
+  V8_WARN_UNUSED_RESULT static Maybe<PropertyAttributes>
   GetOwnPropertyAttributes(Handle<JSReceiver> object, uint32_t index);
 
-  V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
+  V8_WARN_UNUSED_RESULT static Maybe<PropertyAttributes>
   GetElementAttributes(Handle<JSReceiver> object, uint32_t index);
-  V8_WARN_UNUSED_RESULT static inline Maybe<PropertyAttributes>
+  V8_WARN_UNUSED_RESULT static Maybe<PropertyAttributes>
   GetOwnElementAttributes(Handle<JSReceiver> object, uint32_t index);
 
   V8_WARN_UNUSED_RESULT static Maybe<PropertyAttributes> GetPropertyAttributes(
@@ -242,7 +241,7 @@ class JSReceiver : public HeapObject {
       Handle<JSReceiver> object, Handle<Object> value, bool from_javascript,
       ShouldThrow should_throw);
 
-  inline static Handle<Object> GetDataProperty(Handle<JSReceiver> object,
+  static Handle<Object> GetDataProperty(Handle<JSReceiver> object,
                                                Handle<Name> name);
   V8_EXPORT_PRIVATE static Handle<Object> GetDataProperty(
       LookupIterator* it, AllocationPolicy allocation_policy =
@@ -262,7 +261,7 @@ class JSReceiver : public HeapObject {
   V8_EXPORT_PRIVATE void SetIdentityHash(int masked_hash);
 
   // ES6 [[OwnPropertyKeys]] (modulo return type)
-  V8_WARN_UNUSED_RESULT static inline MaybeHandle<FixedArray> OwnPropertyKeys(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<FixedArray> OwnPropertyKeys(
       Handle<JSReceiver> object);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<FixedArray> GetOwnValues(
@@ -279,7 +278,7 @@ class JSReceiver : public HeapObject {
                                 TORQUE_GENERATED_JS_RECEIVER_FIELDS)
   bool HasProxyInPrototype(Isolate* isolate);
 
-  OBJECT_CONSTRUCTORS(JSReceiver, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(JSReceiver, HeapObject);
 };
 
 // The JSObject describes real heap allocated JavaScript objects with
@@ -301,64 +300,64 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   static V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> ObjectCreate(
       Isolate* isolate, Handle<Object> prototype);
 
-  inline void initialize_elements();
-  static inline void SetMapAndElements(Handle<JSObject> object, Handle<Map> map,
+  void initialize_elements();
+  static void SetMapAndElements(Handle<JSObject> object, Handle<Map> map,
                                        Handle<FixedArrayBase> elements);
-  DECL_GETTER(GetElementsKind, ElementsKind)
-  DECL_GETTER(GetElementsAccessor, ElementsAccessor*)
+  DECL_GETTER_NONINLINE(GetElementsKind, ElementsKind)
+  DECL_GETTER_NONINLINE(GetElementsAccessor, ElementsAccessor*)
 
   // Returns true if an object has elements of PACKED_SMI_ELEMENTS or
   // HOLEY_SMI_ELEMENTS ElementsKind.
-  DECL_GETTER(HasSmiElements, bool)
+  DECL_GETTER_NONINLINE(HasSmiElements, bool)
   // Returns true if an object has elements of PACKED_ELEMENTS or
   // HOLEY_ELEMENTS ElementsKind.
-  DECL_GETTER(HasObjectElements, bool)
+  DECL_GETTER_NONINLINE(HasObjectElements, bool)
   // Returns true if an object has elements of PACKED_SMI_ELEMENTS,
   // HOLEY_SMI_ELEMENTS, PACKED_ELEMENTS, or HOLEY_ELEMENTS.
-  DECL_GETTER(HasSmiOrObjectElements, bool)
+  DECL_GETTER_NONINLINE(HasSmiOrObjectElements, bool)
   // Returns true if an object has any of the "fast" elements kinds.
-  DECL_GETTER(HasFastElements, bool)
+  DECL_GETTER_NONINLINE(HasFastElements, bool)
   // Returns true if an object has any of the PACKED elements kinds.
-  DECL_GETTER(HasFastPackedElements, bool)
+  DECL_GETTER_NONINLINE(HasFastPackedElements, bool)
   // Returns true if an object has elements of PACKED_DOUBLE_ELEMENTS or
   // HOLEY_DOUBLE_ELEMENTS ElementsKind.
-  DECL_GETTER(HasDoubleElements, bool)
+  DECL_GETTER_NONINLINE(HasDoubleElements, bool)
   // Returns true if an object has elements of HOLEY_SMI_ELEMENTS,
   // HOLEY_DOUBLE_ELEMENTS, or HOLEY_ELEMENTS ElementsKind.
-  DECL_GETTER(HasHoleyElements, bool)
-  DECL_GETTER(HasSloppyArgumentsElements, bool)
-  DECL_GETTER(HasStringWrapperElements, bool)
-  DECL_GETTER(HasDictionaryElements, bool)
+  DECL_GETTER_NONINLINE(HasHoleyElements, bool)
+  DECL_GETTER_NONINLINE(HasSloppyArgumentsElements, bool)
+  DECL_GETTER_NONINLINE(HasStringWrapperElements, bool)
+  DECL_GETTER_NONINLINE(HasDictionaryElements, bool)
 
   // Returns true if an object has elements of PACKED_ELEMENTS
-  DECL_GETTER(HasPackedElements, bool)
-  DECL_GETTER(HasAnyNonextensibleElements, bool)
-  DECL_GETTER(HasSealedElements, bool)
-  DECL_GETTER(HasNonextensibleElements, bool)
+  DECL_GETTER_NONINLINE(HasPackedElements, bool)
+  DECL_GETTER_NONINLINE(HasAnyNonextensibleElements, bool)
+  DECL_GETTER_NONINLINE(HasSealedElements, bool)
+  DECL_GETTER_NONINLINE(HasNonextensibleElements, bool)
 
-  DECL_GETTER(HasTypedArrayElements, bool)
+  DECL_GETTER_NONINLINE(HasTypedArrayElements, bool)
 
-  DECL_GETTER(HasFixedUint8ClampedElements, bool)
-  DECL_GETTER(HasFixedArrayElements, bool)
-  DECL_GETTER(HasFixedInt8Elements, bool)
-  DECL_GETTER(HasFixedUint8Elements, bool)
-  DECL_GETTER(HasFixedInt16Elements, bool)
-  DECL_GETTER(HasFixedUint16Elements, bool)
-  DECL_GETTER(HasFixedInt32Elements, bool)
-  DECL_GETTER(HasFixedUint32Elements, bool)
-  DECL_GETTER(HasFixedFloat32Elements, bool)
-  DECL_GETTER(HasFixedFloat64Elements, bool)
-  DECL_GETTER(HasFixedBigInt64Elements, bool)
-  DECL_GETTER(HasFixedBigUint64Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedUint8ClampedElements, bool)
+  DECL_GETTER_NONINLINE(HasFixedArrayElements, bool)
+  DECL_GETTER_NONINLINE(HasFixedInt8Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedUint8Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedInt16Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedUint16Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedInt32Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedUint32Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedFloat32Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedFloat64Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedBigInt64Elements, bool)
+  DECL_GETTER_NONINLINE(HasFixedBigUint64Elements, bool)
 
-  DECL_GETTER(HasFastArgumentsElements, bool)
-  DECL_GETTER(HasSlowArgumentsElements, bool)
-  DECL_GETTER(HasFastStringWrapperElements, bool)
-  DECL_GETTER(HasSlowStringWrapperElements, bool)
+  DECL_GETTER_NONINLINE(HasFastArgumentsElements, bool)
+  DECL_GETTER_NONINLINE(HasSlowArgumentsElements, bool)
+  DECL_GETTER_NONINLINE(HasFastStringWrapperElements, bool)
+  DECL_GETTER_NONINLINE(HasSlowStringWrapperElements, bool)
   bool HasEnumerableElements();
 
   // Gets slow elements.
-  DECL_GETTER(element_dictionary, NumberDictionary)
+  DECL_GETTER_NONINLINE(element_dictionary, NumberDictionary)
 
   // Requires: HasFastElements().
   static void EnsureWritableFastElements(Handle<JSObject> object);
@@ -466,15 +465,15 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
                               Isolate* isolate);
 
   // Utility used by many Array builtins and runtime functions
-  static inline bool PrototypeHasNoElements(Isolate* isolate, JSObject object);
+  static bool PrototypeHasNoElements(Isolate* isolate, JSObject object);
 
   // To be passed to PrototypeUsers::Compact.
   static void PrototypeRegistryCompactionCallback(HeapObject value,
                                                   int old_index, int new_index);
 
   // Retrieve interceptors.
-  DECL_GETTER(GetNamedInterceptor, InterceptorInfo)
-  DECL_GETTER(GetIndexedInterceptor, InterceptorInfo)
+  DECL_GETTER_NONINLINE(GetNamedInterceptor, InterceptorInfo)
+  DECL_GETTER_NONINLINE(GetIndexedInterceptor, InterceptorInfo)
 
   // Used from JSReceiver.
   V8_WARN_UNUSED_RESULT static Maybe<PropertyAttributes>
@@ -505,15 +504,15 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   static void ValidateElements(JSObject object);
 
   // Makes sure that this object can contain HeapObject as elements.
-  static inline void EnsureCanContainHeapObjectElements(Handle<JSObject> obj);
+  static void EnsureCanContainHeapObjectElements(Handle<JSObject> obj);
 
   // Makes sure that this object can contain the specified elements.
   // TSlot here is either ObjectSlot or FullObjectSlot.
   template <typename TSlot>
-  static inline void EnsureCanContainElements(Handle<JSObject> object,
+  static void EnsureCanContainElements(Handle<JSObject> object,
                                               TSlot elements, uint32_t count,
                                               EnsureElementsMode mode);
-  static inline void EnsureCanContainElements(Handle<JSObject> object,
+  static void EnsureCanContainElements(Handle<JSObject> object,
                                               Handle<FixedArrayBase> elements,
                                               uint32_t length,
                                               EnsureElementsMode mode);
@@ -542,8 +541,8 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
 
   // Lookup interceptors are used for handling properties controlled by host
   // objects.
-  DECL_GETTER(HasNamedInterceptor, bool)
-  DECL_GETTER(HasIndexedInterceptor, bool)
+  DECL_GETTER_NONINLINE(HasNamedInterceptor, bool)
+  DECL_GETTER_NONINLINE(HasIndexedInterceptor, bool)
 
   // Support functions for v8 api (needed for correct interceptor behavior).
   V8_WARN_UNUSED_RESULT static Maybe<bool> HasRealNamedProperty(
@@ -559,17 +558,17 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   // JSFunction objects.
   static int GetHeaderSize(InstanceType instance_type,
                            bool function_has_prototype_slot = false);
-  static inline int GetHeaderSize(Map map);
+  static int GetHeaderSize(Map map);
 
-  static inline int GetEmbedderFieldsStartOffset(Map map);
-  inline int GetEmbedderFieldsStartOffset();
+  static int GetEmbedderFieldsStartOffset(Map map);
+  int GetEmbedderFieldsStartOffset();
 
-  static inline int GetEmbedderFieldCount(Map map);
-  inline int GetEmbedderFieldCount() const;
-  inline int GetEmbedderFieldOffset(int index);
-  inline Object GetEmbedderField(int index);
-  inline void SetEmbedderField(int index, Object value);
-  inline void SetEmbedderField(int index, Smi value);
+  static int GetEmbedderFieldCount(Map map);
+  int GetEmbedderFieldCount() const;
+  int GetEmbedderFieldOffset(int index);
+  Object GetEmbedderField(int index);
+  void SetEmbedderField(int index, Object value);
+  void SetEmbedderField(int index, Smi value);
 
   // Returns true when the object is potentially a wrapper that gets special
   // garbage collection treatment.
@@ -619,35 +618,35 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
                                                   int unused_property_fields,
                                                   const char* reason);
 
-  inline bool IsUnboxedDoubleField(FieldIndex index) const;
-  inline bool IsUnboxedDoubleField(const Isolate* isolate,
+  bool IsUnboxedDoubleField(FieldIndex index) const;
+  bool IsUnboxedDoubleField(const Isolate* isolate,
                                    FieldIndex index) const;
 
   // Access fast-case object properties at index.
   static Handle<Object> FastPropertyAt(Handle<JSObject> object,
                                        Representation representation,
                                        FieldIndex index);
-  inline Object RawFastPropertyAt(FieldIndex index) const;
-  inline Object RawFastPropertyAt(const Isolate* isolate,
+  Object RawFastPropertyAt(FieldIndex index) const;
+  Object RawFastPropertyAt(const Isolate* isolate,
                                   FieldIndex index) const;
-  inline double RawFastDoublePropertyAt(FieldIndex index) const;
-  inline uint64_t RawFastDoublePropertyAsBitsAt(FieldIndex index) const;
+  double RawFastDoublePropertyAt(FieldIndex index) const;
+  uint64_t RawFastDoublePropertyAsBitsAt(FieldIndex index) const;
 
-  inline void FastPropertyAtPut(FieldIndex index, Object value);
-  inline void RawFastPropertyAtPut(
+  void FastPropertyAtPut(FieldIndex index, Object value);
+  void RawFastPropertyAtPut(
       FieldIndex index, Object value,
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void RawFastInobjectPropertyAtPut(
+  void RawFastInobjectPropertyAtPut(
       FieldIndex index, Object value,
       WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void RawFastDoublePropertyAsBitsAtPut(FieldIndex index, uint64_t bits);
-  inline void WriteToField(InternalIndex descriptor, PropertyDetails details,
+  void RawFastDoublePropertyAsBitsAtPut(FieldIndex index, uint64_t bits);
+  void WriteToField(InternalIndex descriptor, PropertyDetails details,
                            Object value);
 
   // Access to in object properties.
-  inline int GetInObjectPropertyOffset(int index);
-  inline Object InObjectPropertyAt(int index);
-  inline Object InObjectPropertyAtPut(
+  int GetInObjectPropertyOffset(int index);
+  Object InObjectPropertyAt(int index);
+  Object InObjectPropertyAtPut(
       int index, Object value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   // Set the object's prototype (only JSReceiver and null are allowed values).
@@ -664,7 +663,7 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   // pre_allocated_value and the rest with filler_value.
   // Note: this call does not update write barrier, the caller is responsible
   // to ensure that |filler_value| can be collected without WB here.
-  inline void InitializeBody(Map map, int start_offset,
+  void InitializeBody(Map map, int start_offset,
                              Object pre_allocated_value, Object filler_value);
 
   // Check whether this object references another object
@@ -813,7 +812,7 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   V8_WARN_UNUSED_RESULT static Maybe<bool> PreventExtensionsWithTransition(
       Handle<JSObject> object, ShouldThrow should_throw);
 
-  TQ_OBJECT_CONSTRUCTORS(JSObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSObject)
 };
 
 // An abstract superclass for JSObjects that may have elements while having an
@@ -825,7 +824,7 @@ class JSCustomElementsObject
                                                    JSObject> {
  public:
   STATIC_ASSERT(kHeaderSize == JSObject::kHeaderSize);
-  TQ_OBJECT_CONSTRUCTORS(JSCustomElementsObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSCustomElementsObject)
 };
 
 // An abstract superclass for JSObjects that require non-standard element
@@ -836,7 +835,7 @@ class JSSpecialObject
                                             JSCustomElementsObject> {
  public:
   STATIC_ASSERT(kHeaderSize == JSObject::kHeaderSize);
-  TQ_OBJECT_CONSTRUCTORS(JSSpecialObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSSpecialObject)
 };
 
 // JSAccessorPropertyDescriptor is just a JSObject with a specific initial
@@ -902,9 +901,9 @@ class JSDataPropertyDescriptor : public JSObject {
 // as specified by ES6 section 25.1.1.3 The IteratorResult Interface.
 class JSIteratorResult : public JSObject {
  public:
-  DECL_ACCESSORS(value, Object)
+  DECL_ACCESSORS_NONINLINE(value, Object)
 
-  DECL_ACCESSORS(done, Object)
+  DECL_ACCESSORS_NONINLINE(done, Object)
 
   // Layout description.
 #define JS_ITERATOR_RESULT_FIELDS(V) \
@@ -921,9 +920,9 @@ class JSIteratorResult : public JSObject {
   static const int kValueIndex = 0;
   static const int kDoneIndex = 1;
 
-  DECL_CAST(JSIteratorResult)
+  DECL_CAST_NONINLINE(JSIteratorResult)
 
-  OBJECT_CONSTRUCTORS(JSIteratorResult, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(JSIteratorResult, JSObject);
 };
 
 // JSGlobalProxy's prototype must be a JSGlobalObject or null,
@@ -937,7 +936,7 @@ class JSIteratorResult : public JSObject {
 class JSGlobalProxy
     : public TorqueGeneratedJSGlobalProxy<JSGlobalProxy, JSSpecialObject> {
  public:
-  inline bool IsDetachedFrom(JSGlobalObject global) const;
+  bool IsDetachedFrom(JSGlobalObject global) const;
 
   static int SizeWithEmbedderFields(int embedder_field_count);
 
@@ -945,32 +944,32 @@ class JSGlobalProxy
   DECL_PRINTER(JSGlobalProxy)
   DECL_VERIFIER(JSGlobalProxy)
 
-  TQ_OBJECT_CONSTRUCTORS(JSGlobalProxy)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSGlobalProxy)
 };
 
 // JavaScript global object.
 class JSGlobalObject : public JSSpecialObject {
  public:
   // [native context]: the natives corresponding to this global object.
-  DECL_ACCESSORS(native_context, NativeContext)
+  DECL_ACCESSORS_NONINLINE(native_context, NativeContext)
 
   // [global proxy]: the global proxy object of the context
-  DECL_ACCESSORS(global_proxy, JSGlobalProxy)
+  DECL_ACCESSORS_NONINLINE(global_proxy, JSGlobalProxy)
 
   // Gets global object properties.
-  DECL_GETTER(global_dictionary, GlobalDictionary)
-  inline void set_global_dictionary(GlobalDictionary dictionary);
+  DECL_GETTER_NONINLINE(global_dictionary, GlobalDictionary)
+  void set_global_dictionary(GlobalDictionary dictionary);
 
   static void InvalidatePropertyCell(Handle<JSGlobalObject> object,
                                      Handle<Name> name);
 
-  DECL_CAST(JSGlobalObject)
+  DECL_CAST_NONINLINE(JSGlobalObject)
 
-  inline bool IsDetached();
+  bool IsDetached();
 
   // May be called by the concurrent GC when the global object is not
   // fully initialized.
-  DECL_GETTER(native_context_unchecked, Object)
+  DECL_GETTER_NONINLINE(native_context_unchecked, Object)
 
   // Dispatched behavior.
   DECL_PRINTER(JSGlobalObject)
@@ -980,7 +979,7 @@ class JSGlobalObject : public JSSpecialObject {
   DEFINE_FIELD_OFFSET_CONSTANTS(JSSpecialObject::kHeaderSize,
                                 TORQUE_GENERATED_JS_GLOBAL_OBJECT_FIELDS)
 
-  OBJECT_CONSTRUCTORS(JSGlobalObject, JSSpecialObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(JSGlobalObject, JSSpecialObject);
 };
 
 // Representation for JS Wrapper objects, String, Number, Boolean, etc.
@@ -991,7 +990,7 @@ class JSPrimitiveWrapper
   // Dispatched behavior.
   DECL_PRINTER(JSPrimitiveWrapper)
 
-  TQ_OBJECT_CONSTRUCTORS(JSPrimitiveWrapper)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSPrimitiveWrapper)
 };
 
 class DateCache;
@@ -1057,9 +1056,9 @@ class JSDate : public TorqueGeneratedJSDate<JSDate, JSObject> {
   Object GetUTCField(FieldIndex index, double value, DateCache* date_cache);
 
   // Computes and caches the cacheable fields of the date.
-  inline void SetCachedFields(int64_t local_time_ms, DateCache* date_cache);
+  void SetCachedFields(int64_t local_time_ms, DateCache* date_cache);
 
-  TQ_OBJECT_CONSTRUCTORS(JSDate)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSDate)
 };
 
 // Representation of message objects used for error reporting through
@@ -1071,17 +1070,17 @@ class JSDate : public TorqueGeneratedJSDate<JSDate, JSObject> {
 class JSMessageObject : public JSObject {
  public:
   // [type]: the type of error message.
-  inline MessageTemplate type() const;
-  inline void set_type(MessageTemplate value);
+  MessageTemplate type() const;
+  void set_type(MessageTemplate value);
 
   // [arguments]: the arguments for formatting the error message.
-  DECL_ACCESSORS(argument, Object)
+  DECL_ACCESSORS_NONINLINE(argument, Object)
 
   // [script]: the script from which the error message originated.
-  DECL_ACCESSORS(script, Script)
+  DECL_ACCESSORS_NONINLINE(script, Script)
 
   // [stack_frames]: an array of stack frames for this error object.
-  DECL_ACCESSORS(stack_frames, Object)
+  DECL_ACCESSORS_NONINLINE(stack_frames, Object)
 
   // Initializes the source positions in the object if possible. Does nothing if
   // called more than once. If called when stack space is exhausted, then the
@@ -1092,8 +1091,8 @@ class JSMessageObject : public JSObject {
 
   // Gets the start and end positions for the message.
   // EnsureSourcePositionsAvailable must have been called before calling these.
-  inline int GetStartPosition() const;
-  inline int GetEndPosition() const;
+  int GetStartPosition() const;
+  int GetEndPosition() const;
 
   // Returns the line number for the error message (1-based), or
   // Message::kNoLineNumberInfo if the line cannot be determined.
@@ -1109,9 +1108,9 @@ class JSMessageObject : public JSObject {
   // EnsureSourcePositionsAvailable must have been called before calling this.
   Handle<String> GetSourceLine() const;
 
-  DECL_INT_ACCESSORS(error_level)
+  DECL_INT_ACCESSORS_NONINLINE(error_level)
 
-  DECL_CAST(JSMessageObject)
+  DECL_CAST_NONINLINE(JSMessageObject)
 
   // Dispatched behavior.
   DECL_PRINTER(JSMessageObject)
@@ -1129,25 +1128,25 @@ class JSMessageObject : public JSObject {
  private:
   friend class Factory;
 
-  inline bool DidEnsureSourcePositionsAvailable() const;
+  bool DidEnsureSourcePositionsAvailable() const;
 
   // [shared]: optional SharedFunctionInfo that can be used to reconstruct the
   // source position if not available when the message was generated.
-  DECL_ACCESSORS(shared_info, HeapObject)
+  DECL_ACCESSORS_NONINLINE(shared_info, HeapObject)
 
   // [bytecode_offset]: optional offset using along with |shared| to generation
   // source positions.
-  DECL_ACCESSORS(bytecode_offset, Smi)
+  DECL_ACCESSORS_NONINLINE(bytecode_offset, Smi)
 
   // [start_position]: the start position in the script for the error message.
-  DECL_INT_ACCESSORS(start_position)
+  DECL_INT_ACCESSORS_NONINLINE(start_position)
 
   // [end_position]: the end position in the script for the error message.
-  DECL_INT_ACCESSORS(end_position)
+  DECL_INT_ACCESSORS_NONINLINE(end_position)
 
-  DECL_INT_ACCESSORS(raw_type)
+  DECL_INT_ACCESSORS_NONINLINE(raw_type)
 
-  OBJECT_CONSTRUCTORS(JSMessageObject, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(JSMessageObject, JSObject);
 };
 
 // The [Async-from-Sync Iterator] object
@@ -1167,7 +1166,7 @@ class JSAsyncFromSyncIterator
   // slots listed in Table 4.
   // (proposal-async-iteration/#table-async-from-sync-iterator-internal-slots)
 
-  TQ_OBJECT_CONSTRUCTORS(JSAsyncFromSyncIterator)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSAsyncFromSyncIterator)
 };
 
 class JSStringIterator
@@ -1177,8 +1176,12 @@ class JSStringIterator
   DECL_PRINTER(JSStringIterator)
   DECL_VERIFIER(JSStringIterator)
 
-  TQ_OBJECT_CONSTRUCTORS(JSStringIterator)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSStringIterator)
 };
+
+bool ShouldConvertToSlowElements(uint32_t used_elements, uint32_t new_capacity);
+bool ShouldConvertToSlowElements(JSObject object, uint32_t capacity,
+                                 uint32_t index, uint32_t* new_capacity);
 
 }  // namespace internal
 }  // namespace v8

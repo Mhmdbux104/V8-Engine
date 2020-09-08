@@ -7,7 +7,6 @@
 
 #include "src/objects/js-objects.h"
 #include "src/objects/struct.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -22,9 +21,9 @@ class JSGeneratorObject
  public:
   enum ResumeMode { kNext, kReturn, kThrow };
 
-  inline bool is_closed() const;
-  inline bool is_executing() const;
-  inline bool is_suspended() const;
+  bool is_closed() const;
+  bool is_executing() const;
+  bool is_suspended() const;
 
   // For suspended generators: the source position at which the generator
   // is suspended.
@@ -37,7 +36,7 @@ class JSGeneratorObject
   static const int kGeneratorExecuting = -2;
   static const int kGeneratorClosed = -1;
 
-  TQ_OBJECT_CONSTRUCTORS(JSGeneratorObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSGeneratorObject)
 };
 
 class JSAsyncFunctionObject
@@ -48,7 +47,7 @@ class JSAsyncFunctionObject
   DECL_VERIFIER(JSAsyncFunctionObject)
   DECL_PRINTER(JSAsyncFunctionObject)
 
-  TQ_OBJECT_CONSTRUCTORS(JSAsyncFunctionObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSAsyncFunctionObject)
 };
 
 class JSAsyncGeneratorObject
@@ -59,7 +58,7 @@ class JSAsyncGeneratorObject
   DECL_VERIFIER(JSAsyncGeneratorObject)
   DECL_PRINTER(JSAsyncGeneratorObject)
 
-  TQ_OBJECT_CONSTRUCTORS(JSAsyncGeneratorObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSAsyncGeneratorObject)
 };
 
 class AsyncGeneratorRequest
@@ -69,7 +68,7 @@ class AsyncGeneratorRequest
   DECL_PRINTER(AsyncGeneratorRequest)
   DECL_VERIFIER(AsyncGeneratorRequest)
 
-  TQ_OBJECT_CONSTRUCTORS(AsyncGeneratorRequest)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(AsyncGeneratorRequest)
 };
 
 }  // namespace internal

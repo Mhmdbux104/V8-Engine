@@ -8,7 +8,6 @@
 #include <iosfwd>
 
 #include "src/objects/fixed-array.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -29,7 +28,7 @@ namespace internal {
 // GC moves objects in parallel.
 class V8_EXPORT_PRIVATE LayoutDescriptor : public ByteArray {
  public:
-  V8_INLINE bool IsTagged(int field_index);
+   bool IsTagged(int field_index);
 
   // Queries the contiguous region of fields that are either tagged or not.
   // Returns true if the given field is tagged or false otherwise and writes
@@ -40,15 +39,15 @@ class V8_EXPORT_PRIVATE LayoutDescriptor : public ByteArray {
                 int* out_sequence_length);
 
   // Returns true if this is a layout of the object having only tagged fields.
-  V8_INLINE bool IsFastPointerLayout();
-  V8_INLINE static bool IsFastPointerLayout(Object layout_descriptor);
+   bool IsFastPointerLayout();
+   static bool IsFastPointerLayout(Object layout_descriptor);
 
   // Returns true if the layout descriptor is in non-Smi form.
-  V8_INLINE bool IsSlowLayout();
+   bool IsSlowLayout();
 
-  DECL_CAST(LayoutDescriptor)
+  DECL_CAST_NONINLINE(LayoutDescriptor)
 
-  V8_INLINE static LayoutDescriptor cast_gc_safe(Object object);
+   static LayoutDescriptor cast_gc_safe(Object object);
 
   // Builds layout descriptor optimized for given |map| by |num_descriptors|
   // elements of given descriptors array. The |map|'s descriptors could be
@@ -71,7 +70,7 @@ class V8_EXPORT_PRIVATE LayoutDescriptor : public ByteArray {
 
   // Layout descriptor that corresponds to an object all fields of which are
   // tagged (FastPointerLayout).
-  V8_INLINE static LayoutDescriptor FastPointerLayout();
+   static LayoutDescriptor FastPointerLayout();
 
   // Check that this layout descriptor corresponds to given map.
   bool IsConsistentWithMap(Map map, bool check_tail = false);
@@ -92,7 +91,7 @@ class V8_EXPORT_PRIVATE LayoutDescriptor : public ByteArray {
 #endif
 
   // Capacity of layout descriptors in bits.
-  V8_INLINE int capacity();
+   int capacity();
 
   static Handle<LayoutDescriptor> NewForTesting(Isolate* isolate, int length);
   LayoutDescriptor SetTaggedForTesting(int field_index, bool tagged);
@@ -104,28 +103,28 @@ class V8_EXPORT_PRIVATE LayoutDescriptor : public ByteArray {
 
   static const int kBitsPerLayoutWord = 32;
 
-  V8_INLINE int number_of_layout_words();
-  V8_INLINE uint32_t get_layout_word(int index) const;
-  V8_INLINE void set_layout_word(int index, uint32_t value);
+   int number_of_layout_words();
+   uint32_t get_layout_word(int index) const;
+   void set_layout_word(int index, uint32_t value);
 
-  V8_INLINE static Handle<LayoutDescriptor> New(Isolate* isolate, int length);
-  V8_INLINE static LayoutDescriptor FromSmi(Smi smi);
+   static Handle<LayoutDescriptor> New(Isolate* isolate, int length);
+   static LayoutDescriptor FromSmi(Smi smi);
 
-  V8_INLINE static bool InobjectUnboxedField(int inobject_properties,
+   static bool InobjectUnboxedField(int inobject_properties,
                                              PropertyDetails details);
 
   // Calculates minimal layout descriptor capacity required for given
   // |map|, |descriptors| and |num_descriptors|.
-  V8_INLINE static int CalculateCapacity(Map map, DescriptorArray descriptors,
+   static int CalculateCapacity(Map map, DescriptorArray descriptors,
                                          int num_descriptors);
 
   // Calculates the length of the slow-mode backing store array by given layout
   // descriptor length.
-  V8_INLINE static int GetSlowModeBackingStoreLength(int length);
+   static int GetSlowModeBackingStoreLength(int length);
 
   // Fills in clean |layout_descriptor| according to given |map|, |descriptors|
   // and |num_descriptors|.
-  V8_INLINE static LayoutDescriptor Initialize(
+   static LayoutDescriptor Initialize(
       LayoutDescriptor layout_descriptor, Map map, DescriptorArray descriptors,
       int num_descriptors);
 
@@ -134,25 +133,25 @@ class V8_EXPORT_PRIVATE LayoutDescriptor : public ByteArray {
       int new_capacity);
 
   // Returns false if requested field_index is out of bounds.
-  V8_INLINE bool GetIndexes(int field_index, int* layout_word_index,
+   bool GetIndexes(int field_index, int* layout_word_index,
                             int* layout_bit_index);
 
-  V8_INLINE V8_WARN_UNUSED_RESULT LayoutDescriptor SetRawData(int field_index);
+   V8_WARN_UNUSED_RESULT LayoutDescriptor SetRawData(int field_index);
 
-  V8_INLINE V8_WARN_UNUSED_RESULT LayoutDescriptor SetTagged(int field_index,
+   V8_WARN_UNUSED_RESULT LayoutDescriptor SetTagged(int field_index,
                                                              bool tagged);
 
-  OBJECT_CONSTRUCTORS(LayoutDescriptor, ByteArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(LayoutDescriptor, ByteArray);
 };
 
 // LayoutDescriptorHelper is a helper class for querying layout descriptor
 // about whether the field at given offset is tagged or not.
 class LayoutDescriptorHelper {
  public:
-  inline explicit LayoutDescriptorHelper(Map map);
+  explicit LayoutDescriptorHelper(Map map);
 
   bool all_fields_tagged() { return all_fields_tagged_; }
-  inline bool IsTagged(int offset_in_bytes);
+  bool IsTagged(int offset_in_bytes);
 
   // Queries the contiguous region of fields that are either tagged or not.
   // Returns true if fields starting at |offset_in_bytes| are tagged or false

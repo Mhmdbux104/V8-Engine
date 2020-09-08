@@ -29,11 +29,14 @@
 
 #include "src/base/logging.h"
 #include "src/common/globals.h"
-#include "src/heap/factory-inl.h"
-#include "src/heap/local-factory-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/execution/isolate.h"
+#include "src/execution/local-isolate.h"
+#include "src/heap/factory.h"
+#include "src/heap/local-factory.h"
 #include "src/objects/objects.h"
+#include "src/objects/string-table-keys.h"
 #include "src/strings/char-predicates-inl.h"
+#include "src/strings/string-hasher-inl.h"
 #include "src/strings/string-hasher.h"
 #include "src/utils/utils-inl.h"
 

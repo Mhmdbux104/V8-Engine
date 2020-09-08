@@ -7,7 +7,6 @@
 
 #include "src/objects/heap-object.h"
 #include "torque-generated/field-offsets-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -17,17 +16,17 @@ namespace internal {
 class PropertyCell : public HeapObject {
  public:
   // [name]: the name of the global property.
-  DECL_ACCESSORS(name, Name)
+  DECL_ACCESSORS_NONINLINE(name, Name)
   // [property_details]: details of the global property.
-  DECL_ACCESSORS(property_details_raw, Smi)
+  DECL_ACCESSORS_NONINLINE(property_details_raw, Smi)
   // [value]: value of the global property.
-  DECL_ACCESSORS(value, Object)
+  DECL_ACCESSORS_NONINLINE(value, Object)
   // [dependent_code]: dependent code that depends on the type of the global
   // property.
-  DECL_ACCESSORS(dependent_code, DependentCode)
+  DECL_ACCESSORS_NONINLINE(dependent_code, DependentCode)
 
-  inline PropertyDetails property_details() const;
-  inline void set_property_details(PropertyDetails details);
+  PropertyDetails property_details() const;
+  void set_property_details(PropertyDetails details);
 
   PropertyCellConstantType GetConstantType();
 
@@ -58,7 +57,7 @@ class PropertyCell : public HeapObject {
                                        Handle<PropertyCell> cell,
                                        Handle<Object> new_value);
 
-  DECL_CAST(PropertyCell)
+  DECL_CAST_NONINLINE(PropertyCell)
 
   // Dispatched behavior.
   DECL_PRINTER(PropertyCell)
@@ -69,7 +68,7 @@ class PropertyCell : public HeapObject {
 
   using BodyDescriptor = FixedBodyDescriptor<kNameOffset, kSize, kSize>;
 
-  OBJECT_CONSTRUCTORS(PropertyCell, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(PropertyCell, HeapObject);
 };
 
 }  // namespace internal

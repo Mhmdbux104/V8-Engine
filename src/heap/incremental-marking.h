@@ -99,7 +99,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   void NotifyLeftTrimming(HeapObject from, HeapObject to);
 
-  V8_INLINE void TransferColor(HeapObject from, HeapObject to);
+   void TransferColor(HeapObject from, HeapObject to);
 
   State state() const {
     DCHECK(state_ == STOPPED || FLAG_incremental_marking);
@@ -178,11 +178,11 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   bool ShouldDoEmbedderStep();
   StepResult EmbedderStep(double expected_duration_ms, double* duration_ms);
 
-  V8_INLINE void RestartIfNotMarking();
+   void RestartIfNotMarking();
 
   // Returns true if the function succeeds in transitioning the object
   // from white to grey.
-  V8_INLINE bool WhiteToGreyAndPush(HeapObject obj);
+   bool WhiteToGreyAndPush(HeapObject obj);
 
   // This function is used to color the object black before it undergoes an
   // unsafe layout change. This is a part of synchronization protocol with

@@ -3,7 +3,8 @@
 // found in the LICENSE file.
 
 #include "src/heap/combined-heap.h"
-#include "src/heap/heap-inl.h"
+
+#include "src/heap/heap.h"
 
 namespace v8 {
 namespace internal {

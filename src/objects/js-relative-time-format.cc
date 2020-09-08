@@ -13,18 +13,43 @@
 #include <string>
 
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-number-format.h"
-#include "src/objects/js-relative-time-format-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-relative-time-format.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/decimfmt.h"
 #include "unicode/numfmt.h"
 #include "unicode/reldatefmt.h"
 #include "unicode/unum.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSRelativeTimeFormat)
+
+// Base relative time format accessors.
+ACCESSORS(JSRelativeTimeFormat, icu_formatter,
+          Managed<icu::RelativeDateTimeFormatter>, kIcuFormatterOffset)
+
+void JSRelativeTimeFormat::set_numeric(Numeric numeric) {
+  DCHECK_GE(NumericBit::kMax, numeric);
+  int hints = flags();
+  hints = NumericBit::update(hints, numeric);
+  set_flags(hints);
+}
+
+JSRelativeTimeFormat::Numeric JSRelativeTimeFormat::numeric() const {
+  return NumericBit::decode(flags());
+}
+
 
 namespace {
 // Style: identifying the relative time format style used.
@@ -515,3 +540,6 @@ const std::set<std::string>& JSRelativeTimeFormat::GetAvailableLocales() {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

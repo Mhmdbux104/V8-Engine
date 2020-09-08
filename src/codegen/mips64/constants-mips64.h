@@ -8,7 +8,6 @@
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/common/globals.h"
-
 // UNIMPLEMENTED_ macro for MIPS.
 #ifdef DEBUG
 #define UNIMPLEMENTED_MIPS()                                               \
@@ -17,11 +16,8 @@
 #else
 #define UNIMPLEMENTED_MIPS()
 #endif
-
 #define UNSUPPORTED_MIPS() v8::internal::PrintF("Unsupported instruction.\n")
-
 enum ArchVariants { kMips64r2, kMips64r6 };
-
 #ifdef _MIPS_ARCH_MIPS64R2
 static const ArchVariants kArchVariant = kMips64r2;
 #elif _MIPS_ARCH_MIPS64R6
@@ -29,9 +25,7 @@ static const ArchVariants kArchVariant = kMips64r6;
 #else
 static const ArchVariants kArchVariant = kMips64r2;
 #endif
-
 enum Endianness { kLittle, kBig };
-
 #if defined(V8_TARGET_LITTLE_ENDIAN)
 static const Endianness kArchEndian = kLittle;
 #elif defined(V8_TARGET_BIG_ENDIAN)
@@ -39,7 +33,6 @@ static const Endianness kArchEndian = kBig;
 #else
 #error Unknown endianness
 #endif
-
 // TODO(plind): consider renaming these ...
 #if defined(__mips_hard_float) && __mips_hard_float != 0
 // Use floating-point coprocessor instructions. This flag is raised when
@@ -53,7 +46,6 @@ const bool IsMipsSoftFloatABI = true;
 #else
 const bool IsMipsSoftFloatABI = true;
 #endif
-
 #if defined(V8_TARGET_LITTLE_ENDIAN)
 const uint32_t kMipsLwrOffset = 0;
 const uint32_t kMipsLwlOffset = 3;
@@ -75,7 +67,6 @@ const uint32_t kMipsSdlOffset = 0;
 #else
 #error Unknown endianness
 #endif
-
 #if defined(V8_TARGET_LITTLE_ENDIAN)
 const uint32_t kLeastSignificantByteInInt32Offset = 0;
 const uint32_t kLessSignificantWordInDoublewordOffset = 0;
@@ -85,7 +76,6 @@ const uint32_t kLessSignificantWordInDoublewordOffset = 4;
 #else
 #error Unknown endianness
 #endif
-
 #ifndef __STDC_FORMAT_MACROS
 #define __STDC_FORMAT_MACROS
 #endif

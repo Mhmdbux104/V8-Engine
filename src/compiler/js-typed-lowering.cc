@@ -20,8 +20,12 @@
 #include "src/compiler/types.h"
 #include "src/execution/protectors.h"
 #include "src/objects/js-generator.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/property-cell.h"
+#include "src/objects/scope-info.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

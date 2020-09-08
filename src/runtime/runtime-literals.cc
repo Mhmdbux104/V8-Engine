@@ -4,16 +4,26 @@
 
 #include "src/ast/ast.h"
 #include "src/execution/arguments-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/logging/counters.h"
-#include "src/objects/allocation-site-scopes-inl.h"
+#include "src/objects/allocation-site-scopes.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/dictionary-inl.h"
+#include "src/objects/feedback-vector.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/heap-number-inl.h"
-#include "src/objects/heap-object-inl.h"
-#include "src/objects/js-regexp-inl.h"
-#include "src/objects/literal-objects-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/literal-objects.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/runtime/runtime.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

@@ -6,8 +6,12 @@
 
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-array-random-iterator.h"
+#include "src/objects/code.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/utils/ostreams.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

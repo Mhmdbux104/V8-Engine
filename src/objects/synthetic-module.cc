@@ -4,13 +4,19 @@
 
 #include "src/objects/synthetic-module.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/builtins/accessors.h"
-#include "src/objects/js-generator-inl.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/cell.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/utils/ostreams.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

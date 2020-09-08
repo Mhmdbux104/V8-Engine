@@ -4,16 +4,51 @@
 
 #include "src/heap/concurrent-allocator.h"
 
+#include "include/v8-internal.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/handles/persistent-handles.h"
-#include "src/heap/concurrent-allocator-inl.h"
-#include "src/heap/local-heap-inl.h"
+#include "src/heap/concurrent-allocator.h"
+#include "src/heap/heap.h"
+#include "src/heap/incremental-marking.h"
+#include "src/heap/local-heap.h"
 #include "src/heap/marking.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/spaces.h"
+#include "src/objects/heap-object.h"
+
+#include "src/heap/paged-spaces.h"
+
 
 namespace v8 {
 namespace internal {
+
+AllocationResult ConcurrentAllocator::AllocateRaw(int object_size,
+                                                  AllocationAlignment alignment,
+                                                  AllocationOrigin origin) {
+  // TODO(dinfuehr): Add support for allocation observers
+  CHECK(FLAG_concurrent_allocation);
+
+  // Ensure that we are on the right thread
+  DCHECK_EQ(LocalHeap::Current(), local_heap_);
+
+  if (object_size > kMaxLabObjectSize) {
+    return AllocateOutsideLab(object_size, alignment, origin);
+  }
+
+  return AllocateInLab(object_size, alignment, origin);
+}
+
+AllocationResult ConcurrentAllocator::AllocateInLab(
+    int object_size, AllocationAlignment alignment, AllocationOrigin origin) {
+  AllocationResult allocation = lab_.AllocateRawAligned(object_size, alignment);
+  if (allocation.IsRetry()) {
+    return AllocateInLabSlow(object_size, alignment, origin);
+  } else {
+    return allocation;
+  }
+}
+
 
 void StressConcurrentAllocatorTask::RunInternal() {
   Heap* heap = isolate_->heap();
@@ -163,3 +198,4 @@ AllocationResult ConcurrentAllocator::AllocateOutsideLab(
 
 }  // namespace internal
 }  // namespace v8
+

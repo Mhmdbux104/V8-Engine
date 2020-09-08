@@ -5,10 +5,31 @@
 #include "src/objects/embedder-data-array.h"
 
 #include "src/execution/isolate.h"
-#include "src/objects/embedder-data-array-inl.h"
+#include "src/objects/embedder-data-array.h"
+#include "src/objects/instance-type.h"
+#include "src/objects/maybe-object.h"
+#include "src/utils/memcopy.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(EmbedderDataArray)
+
+Address EmbedderDataArray::slots_start() {
+  return FIELD_ADDR(*this, OffsetOfElementAt(0));
+}
+
+Address EmbedderDataArray::slots_end() {
+  return FIELD_ADDR(*this, OffsetOfElementAt(length()));
+}
+
 
 // static
 Handle<EmbedderDataArray> EmbedderDataArray::EnsureCapacity(
@@ -27,3 +48,6 @@ Handle<EmbedderDataArray> EmbedderDataArray::EnsureCapacity(
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "src/tracing/trace-categories.h"
-
 #if defined(V8_USE_PERFETTO)
 PERFETTO_TRACK_EVENT_STATIC_STORAGE();
 #endif

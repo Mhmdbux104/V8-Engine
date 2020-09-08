@@ -10,15 +10,18 @@
 #include "src/codegen/source-position-table.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/handles/handles-inl.h"
-#include "src/objects/code-inl.h"
-#include "src/objects/objects-inl.h"
-#include "src/objects/script-inl.h"
-#include "src/objects/shared-function-info-inl.h"
-#include "src/objects/string-inl.h"
+#include "src/objects/code.h"
+#include "src/objects/objects.h"
+#include "src/objects/script.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/string.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/profiler/cpu-profiler.h"
-#include "src/profiler/profile-generator-inl.h"
+#include "src/profiler/profile-generator.h"
 #include "src/utils/vector.h"
 #include "src/wasm/wasm-code-manager.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

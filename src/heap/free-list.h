@@ -70,7 +70,7 @@ class FreeListCategory {
   // actual size in |node_size|. Returns nullptr if no node is found.
   FreeSpace SearchForNodeInList(size_t minimum_size, size_t* node_size);
 
-  inline bool is_linked(FreeList* owner) const;
+  bool is_linked(FreeList* owner) const;
   bool is_empty() { return top().is_null(); }
   uint32_t available() const { return available_; }
 
@@ -84,7 +84,7 @@ class FreeListCategory {
 
   // Updates |available_|, |length_| and free_list_->Available() after an
   // allocation of size |allocation_size|.
-  inline void UpdateCountersAfterAllocation(size_t allocation_size);
+  void UpdateCountersAfterAllocation(size_t allocation_size);
 
   FreeSpace top() { return top_; }
   void set_top(FreeSpace top) { top_ = top; }
@@ -243,7 +243,7 @@ class FreeList {
     return categories_[type];
   }
 
-  inline Page* GetPageForCategoryType(FreeListCategoryType type);
+  Page* GetPageForCategoryType(FreeListCategoryType type);
 
   int number_of_categories_ = 0;
   FreeListCategoryType last_category_ = 0;

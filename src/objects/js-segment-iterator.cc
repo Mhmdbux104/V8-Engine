@@ -13,16 +13,46 @@
 #include <string>
 
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/objects/intl-objects.h"
-#include "src/objects/js-segment-iterator-inl.h"
+#include "src/objects/js-segment-iterator.h"
 #include "src/objects/js-segments.h"
 #include "src/objects/managed.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/map.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/brkiter.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSSegmentIterator)
+
+// Base segment iterator accessors.
+ACCESSORS(JSSegmentIterator, icu_break_iterator, Managed<icu::BreakIterator>,
+          kIcuBreakIteratorOffset)
+ACCESSORS(JSSegmentIterator, unicode_string, Managed<icu::UnicodeString>,
+          kUnicodeStringOffset)
+
+void JSSegmentIterator::set_granularity(
+    JSSegmenter::Granularity granularity) {
+  DCHECK_GE(GranularityBits::kMax, granularity);
+  int hints = flags();
+  hints = GranularityBits::update(hints, granularity);
+  set_flags(hints);
+}
+
+JSSegmenter::Granularity JSSegmentIterator::granularity() const {
+  return GranularityBits::decode(flags());
+}
+
 
 Handle<String> JSSegmentIterator::GranularityAsString(Isolate* isolate) const {
   return JSSegmenter::GetGranularityString(isolate, granularity());
@@ -107,3 +137,6 @@ MaybeHandle<JSReceiver> JSSegmentIterator::Next(
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

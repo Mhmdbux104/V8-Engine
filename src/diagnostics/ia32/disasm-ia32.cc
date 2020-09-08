@@ -5,9 +5,7 @@
 #include <assert.h>
 #include <stdarg.h>
 #include <stdio.h>
-
 #if V8_TARGET_ARCH_IA32
-
 #include "src/base/compiler-specific.h"
 #include "src/codegen/ia32/sse-instr.h"
 #include "src/diagnostics/disasm.h"

@@ -4,13 +4,15 @@
 
 #include "src/codegen/reloc-info.h"
 
+#include "src/codegen/assembler-arch.h"
 #include "src/codegen/assembler-inl.h"
+#include "src/codegen/code-desc.h"
 #include "src/codegen/code-reference.h"
 #include "src/codegen/external-reference-encoder.h"
 #include "src/deoptimizer/deoptimize-reason.h"
 #include "src/deoptimizer/deoptimizer.h"
-#include "src/heap/heap-write-barrier-inl.h"
-#include "src/objects/code-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/objects/code.h"
 #include "src/snapshot/embedded/embedded-data.h"
 
 namespace v8 {

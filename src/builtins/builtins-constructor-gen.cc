@@ -14,7 +14,8 @@
 #include "src/codegen/interface-descriptors.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/logging/counters.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/feedback-vector.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

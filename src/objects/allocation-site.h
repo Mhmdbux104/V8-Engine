@@ -7,7 +7,6 @@
 
 #include "src/objects/objects.h"
 #include "src/objects/struct.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -18,7 +17,7 @@ enum InstanceType : uint16_t;
 
 class AllocationSite : public Struct {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   static const uint32_t kMaximumArrayBytesToPretransition = 8 * 1024;
   static const double kPretenureRatio;
   static const int kPretenureMinimumCreated = 100;
@@ -37,30 +36,30 @@ class AllocationSite : public Struct {
 
   // Contains either a Smi-encoded bitfield or a boilerplate. If it's a Smi the
   // AllocationSite is for a constructed Array.
-  DECL_ACCESSORS(transition_info_or_boilerplate, Object)
-  DECL_ACCESSORS(boilerplate, JSObject)
-  DECL_INT_ACCESSORS(transition_info)
+  DECL_ACCESSORS_NONINLINE(transition_info_or_boilerplate, Object)
+  DECL_ACCESSORS_NONINLINE(boilerplate, JSObject)
+  DECL_INT_ACCESSORS_NONINLINE(transition_info)
 
   // nested_site threads a list of sites that represent nested literals
   // walked in a particular order. So [[1, 2], 1, 2] will have one
   // nested_site, but [[1, 2], 3, [4]] will have a list of two.
-  DECL_ACCESSORS(nested_site, Object)
+  DECL_ACCESSORS_NONINLINE(nested_site, Object)
 
   // Bitfield containing pretenuring information.
-  DECL_INT32_ACCESSORS(pretenure_data)
+  DECL_INT32_ACCESSORS_NONINLINE(pretenure_data)
 
-  DECL_INT32_ACCESSORS(pretenure_create_count)
-  DECL_ACCESSORS(dependent_code, DependentCode)
+  DECL_INT32_ACCESSORS_NONINLINE(pretenure_create_count)
+  DECL_ACCESSORS_NONINLINE(dependent_code, DependentCode)
 
   // heap->allocation_site_list() points to the last AllocationSite which form
   // a linked list through the weak_next property. The GC might remove elements
   // from the list by updateing weak_next.
-  DECL_ACCESSORS(weak_next, Object)
+  DECL_ACCESSORS_NONINLINE(weak_next, Object)
 
-  inline void Initialize();
+  void Initialize();
 
   // Checks if the allocation site contain weak_next field;
-  inline bool HasWeakNext() const;
+  bool HasWeakNext() const;
 
   // This method is expensive, it should only be called for reporting.
   bool IsNested();
@@ -78,48 +77,48 @@ class AllocationSite : public Struct {
 
   // Increments the mementos found counter and returns true when the first
   // memento was found for a given allocation site.
-  inline bool IncrementMementoFoundCount(int increment = 1);
+  bool IncrementMementoFoundCount(int increment = 1);
 
-  inline void IncrementMementoCreateCount();
+  void IncrementMementoCreateCount();
 
   AllocationType GetAllocationType() const;
 
   void ResetPretenureDecision();
 
-  inline PretenureDecision pretenure_decision() const;
-  inline void set_pretenure_decision(PretenureDecision decision);
+  PretenureDecision pretenure_decision() const;
+  void set_pretenure_decision(PretenureDecision decision);
 
-  inline bool deopt_dependent_code() const;
-  inline void set_deopt_dependent_code(bool deopt);
+  bool deopt_dependent_code() const;
+  void set_deopt_dependent_code(bool deopt);
 
-  inline int memento_found_count() const;
-  inline void set_memento_found_count(int count);
+  int memento_found_count() const;
+  void set_memento_found_count(int count);
 
-  inline int memento_create_count() const;
-  inline void set_memento_create_count(int count);
+  int memento_create_count() const;
+  void set_memento_create_count(int count);
 
   // The pretenuring decision is made during gc, and the zombie state allows
   // us to recognize when an allocation site is just being kept alive because
   // a later traversal of new space may discover AllocationMementos that point
   // to this AllocationSite.
-  inline bool IsZombie() const;
+  bool IsZombie() const;
 
-  inline bool IsMaybeTenure() const;
+  bool IsMaybeTenure() const;
 
-  inline void MarkZombie();
+  void MarkZombie();
 
-  inline bool MakePretenureDecision(PretenureDecision current_decision,
+  bool MakePretenureDecision(PretenureDecision current_decision,
                                     double ratio, bool maximum_size_scavenge);
 
-  inline bool DigestPretenuringFeedback(bool maximum_size_scavenge);
+  bool DigestPretenuringFeedback(bool maximum_size_scavenge);
 
-  inline ElementsKind GetElementsKind() const;
-  inline void SetElementsKind(ElementsKind kind);
+  ElementsKind GetElementsKind() const;
+  void SetElementsKind(ElementsKind kind);
 
-  inline bool CanInlineCall() const;
-  inline void SetDoNotInlineCall();
+  bool CanInlineCall() const;
+  void SetDoNotInlineCall();
 
-  inline bool PointsToLiteral() const;
+  bool PointsToLiteral() const;
 
   template <AllocationSiteUpdateMode update_or_check =
                 AllocationSiteUpdateMode::kUpdate>
@@ -129,10 +128,10 @@ class AllocationSite : public Struct {
   DECL_PRINTER(AllocationSite)
   DECL_VERIFIER(AllocationSite)
 
-  DECL_CAST(AllocationSite)
-  static inline bool ShouldTrack(ElementsKind boilerplate_elements_kind);
+  DECL_CAST_NONINLINE(AllocationSite)
+  static bool ShouldTrack(ElementsKind boilerplate_elements_kind);
   static bool ShouldTrack(ElementsKind from, ElementsKind to);
-  static inline bool CanTrack(InstanceType type);
+  static bool CanTrack(InstanceType type);
 
   // Layout description.
   // AllocationSite has to start with TransitionInfoOrboilerPlateOffset
@@ -157,23 +156,23 @@ class AllocationSite : public Struct {
   class BodyDescriptor;
 
  private:
-  inline bool PretenuringDecisionMade() const;
+  bool PretenuringDecisionMade() const;
 
-  OBJECT_CONSTRUCTORS(AllocationSite, Struct);
+  OBJECT_CONSTRUCTORS_NONINLINE(AllocationSite, Struct);
 };
 
 class AllocationMemento
     : public TorqueGeneratedAllocationMemento<AllocationMemento, Struct> {
  public:
-  DECL_ACCESSORS(allocation_site, Object)
+  DECL_ACCESSORS_NONINLINE(allocation_site, Object)
 
-  inline bool IsValid() const;
-  inline AllocationSite GetAllocationSite() const;
-  inline Address GetAllocationSiteUnchecked() const;
+  bool IsValid() const;
+  AllocationSite GetAllocationSite() const;
+  Address GetAllocationSiteUnchecked() const;
 
   DECL_PRINTER(AllocationMemento)
 
-  TQ_OBJECT_CONSTRUCTORS(AllocationMemento)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(AllocationMemento)
 };
 
 }  // namespace internal

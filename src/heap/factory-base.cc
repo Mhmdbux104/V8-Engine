@@ -6,25 +6,65 @@
 
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
+#include "src/base/macros.h"
 #include "src/execution/local-isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
-#include "src/heap/heap-inl.h"
-#include "src/heap/local-factory-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/heap/heap.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/heap/local-factory.h"
+#include "src/heap/local-heap.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
+#include "src/interpreter/bytecode-register.h"
 #include "src/logging/local-logger.h"
 #include "src/logging/log.h"
-#include "src/objects/literal-objects-inl.h"
-#include "src/objects/module-inl.h"
+#include "src/objects/debug-objects.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/feedback-vector.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/literal-objects.h"
+#include "src/objects/memset-tagged-inl.h"
+#include "src/objects/module.h"
 #include "src/objects/oddball.h"
-#include "src/objects/shared-function-info-inl.h"
+#include "src/objects/scope-info.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/slots.h"
 #include "src/objects/source-text-module.h"
-#include "src/objects/string-inl.h"
-#include "src/objects/template-objects-inl.h"
+#include "src/objects/string-table-keys.h"
+#include "src/objects/string-table.h"
+#include "src/objects/string.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/objects/template-objects.h"
+#include "src/objects/templates.h"
+#include "src/strings/string-hasher-inl.h"
+#include "src/wasm/wasm-objects.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+#include "torque-generated/exported-class-definitions-tq-inl.h"
+
+#include "src/objects/templates.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
 
 namespace v8 {
 namespace internal {
+template <typename LocalIsolate>
+void UncompiledDataWithPreparseData::Init(LocalIsolate* isolate,
+                                          String inferred_name,
+                                          int start_position, int end_position,
+                                          PreparseData scope_data) {
+  this->UncompiledData::Init(isolate, inferred_name, start_position,
+                             end_position);
+  set_preparse_data(scope_data);
+}
+template <typename LocalIsolate>
+void UncompiledData::Init(LocalIsolate* isolate, String inferred_name,
+                          int start_position, int end_position) {
+  set_inferred_name(inferred_name);
+  set_start_position(start_position);
+  set_end_position(end_position);
+}
 
 template <typename Impl>
 template <AllocationType allocation>

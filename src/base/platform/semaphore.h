@@ -10,13 +10,11 @@
 #if V8_OS_WIN
 #include "src/base/win32-headers.h"
 #endif
-
 #if V8_OS_MACOSX
 #include <dispatch/dispatch.h>  // NOLINT
 #elif V8_OS_POSIX
 #include <semaphore.h>  // NOLINT
 #endif
-
 #if V8_OS_STARBOARD
 #include "starboard/common/semaphore.h"
 #endif

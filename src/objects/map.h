@@ -13,7 +13,6 @@
 #include "src/objects/objects.h"
 #include "torque-generated/bit-fields-tq.h"
 #include "torque-generated/field-offsets-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -198,63 +197,63 @@ class Map : public HeapObject {
   // Instance size.
   // Size in bytes or kVariableSizeSentinel if instances do not have
   // a fixed size.
-  DECL_INT_ACCESSORS(instance_size)
+  DECL_INT_ACCESSORS_NONINLINE(instance_size)
   // Size in words or kVariableSizeSentinel if instances do not have
   // a fixed size.
-  DECL_INT_ACCESSORS(instance_size_in_words)
+  DECL_INT_ACCESSORS_NONINLINE(instance_size_in_words)
 
   // [inobject_properties_start_or_constructor_function_index]:
   // Provides access to the inobject properties start offset in words in case of
   // JSObject maps, or the constructor function index in case of primitive maps.
-  DECL_INT_ACCESSORS(inobject_properties_start_or_constructor_function_index)
+  DECL_INT_ACCESSORS_NONINLINE(inobject_properties_start_or_constructor_function_index)
 
   // Get/set the in-object property area start offset in words in the object.
-  inline int GetInObjectPropertiesStartInWords() const;
-  inline void SetInObjectPropertiesStartInWords(int value);
+  int GetInObjectPropertiesStartInWords() const;
+  void SetInObjectPropertiesStartInWords(int value);
   // Count of properties allocated in the object (JSObject only).
-  inline int GetInObjectProperties() const;
+  int GetInObjectProperties() const;
   // Index of the constructor function in the native context (primitives only),
   // or the special sentinel value to indicate that there is no object wrapper
   // for the primitive (i.e. in case of null or undefined).
   static const int kNoConstructorFunctionIndex = 0;
-  inline int GetConstructorFunctionIndex() const;
-  inline void SetConstructorFunctionIndex(int value);
+  int GetConstructorFunctionIndex() const;
+  void SetConstructorFunctionIndex(int value);
   static MaybeHandle<JSFunction> GetConstructorFunction(
       Handle<Map> map, Handle<Context> native_context);
 
   // Retrieve interceptors.
-  DECL_GETTER(GetNamedInterceptor, InterceptorInfo)
-  DECL_GETTER(GetIndexedInterceptor, InterceptorInfo)
+  DECL_GETTER_NONINLINE(GetNamedInterceptor, InterceptorInfo)
+  DECL_GETTER_NONINLINE(GetIndexedInterceptor, InterceptorInfo)
 
   // Instance type.
-  DECL_PRIMITIVE_ACCESSORS(instance_type, InstanceType)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(instance_type, InstanceType)
 
   // Returns the size of the used in-object area including object header
   // (only used for JSObject in fast mode, for the other kinds of objects it
   // is equal to the instance size).
-  inline int UsedInstanceSize() const;
+  int UsedInstanceSize() const;
 
   // Tells how many unused property fields (in-object or out-of object) are
   // available in the instance (only used for JSObject in fast mode).
-  inline int UnusedPropertyFields() const;
+  int UnusedPropertyFields() const;
   // Tells how many unused in-object property words are present.
-  inline int UnusedInObjectProperties() const;
+  int UnusedInObjectProperties() const;
   // Updates the counters tracking unused fields in the object.
-  inline void SetInObjectUnusedPropertyFields(int unused_property_fields);
+  void SetInObjectUnusedPropertyFields(int unused_property_fields);
   // Updates the counters tracking unused fields in the property array.
-  inline void SetOutOfObjectUnusedPropertyFields(int unused_property_fields);
-  inline void CopyUnusedPropertyFields(Map map);
-  inline void CopyUnusedPropertyFieldsAdjustedForInstanceSize(Map map);
-  inline void AccountAddedPropertyField();
-  inline void AccountAddedOutOfObjectPropertyField(
+  void SetOutOfObjectUnusedPropertyFields(int unused_property_fields);
+  void CopyUnusedPropertyFields(Map map);
+  void CopyUnusedPropertyFieldsAdjustedForInstanceSize(Map map);
+  void AccountAddedPropertyField();
+  void AccountAddedOutOfObjectPropertyField(
       int unused_in_property_array);
 
   //
   // Bit field.
   //
-  DECL_PRIMITIVE_ACCESSORS(bit_field, byte)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(bit_field, byte)
   // Atomic accessors, used for allowlisting legitimate concurrent accesses.
-  DECL_PRIMITIVE_ACCESSORS(relaxed_bit_field, byte)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(relaxed_bit_field, byte)
 
   // Bit positions for |bit_field|.
   struct Bits1 {
@@ -264,7 +263,7 @@ class Map : public HeapObject {
   //
   // Bit field 2.
   //
-  DECL_PRIMITIVE_ACCESSORS(bit_field2, byte)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(bit_field2, byte)
 
   // Bit positions for |bit_field2|.
   struct Bits2 {
@@ -274,11 +273,11 @@ class Map : public HeapObject {
   //
   // Bit field 3.
   //
-  DECL_PRIMITIVE_ACCESSORS(bit_field3, uint32_t)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(bit_field3, uint32_t)
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic. Depending on the V8 build mode there could be no padding.
-  V8_INLINE void clear_padding();
+   void clear_padding();
 
   // Bit positions for |bit_field3|.
   struct Bits3 {
@@ -336,15 +335,15 @@ class Map : public HeapObject {
 
   // True if the object constructions countdown counter is a range
   // [kSlackTrackingCounterEnd, kSlackTrackingCounterStart].
-  inline bool IsInobjectSlackTrackingInProgress() const;
+  bool IsInobjectSlackTrackingInProgress() const;
 
   // Does the tracking step.
-  inline void InobjectSlackTrackingStep(Isolate* isolate);
+  void InobjectSlackTrackingStep(Isolate* isolate);
 
   // Computes inobject slack for the transition tree starting at this initial
   // map.
   int ComputeMinObjectSlack(Isolate* isolate);
-  inline int InstanceSizeFromSlack(int slack) const;
+  int InstanceSizeFromSlack(int slack) const;
 
   // Completes inobject slack tracking for the transition tree starting at this
   // initial map.
@@ -355,25 +354,25 @@ class Map : public HeapObject {
   // property is set to a value that is not a JSObject, the prototype
   // property will not be used to create instances of the function.
   // See ECMA-262, 13.2.2.
-  DECL_BOOLEAN_ACCESSORS(has_non_instance_prototype)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(has_non_instance_prototype)
 
   // Tells whether the instance has a [[Construct]] internal method.
   // This property is implemented according to ES6, section 7.2.4.
-  DECL_BOOLEAN_ACCESSORS(is_constructor)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_constructor)
 
   // Tells whether the instance with this map may have properties for
   // interesting symbols on it.
   // An "interesting symbol" is one for which Name::IsInterestingSymbol()
   // returns true, i.e. a well-known symbol like @@toStringTag.
-  DECL_BOOLEAN_ACCESSORS(may_have_interesting_symbols)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(may_have_interesting_symbols)
 
-  DECL_BOOLEAN_ACCESSORS(has_prototype_slot)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(has_prototype_slot)
 
   // Records and queries whether the instance has a named interceptor.
-  DECL_BOOLEAN_ACCESSORS(has_named_interceptor)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(has_named_interceptor)
 
   // Records and queries whether the instance has an indexed interceptor.
-  DECL_BOOLEAN_ACCESSORS(has_indexed_interceptor)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(has_indexed_interceptor)
 
   // Tells whether the instance is undetectable.
   // An undetectable object is a special class of JSObject: 'typeof' operator
@@ -381,45 +380,45 @@ class Map : public HeapObject {
   // a normal JS object.  It is useful for implementing undetectable
   // document.all in Firefox & Safari.
   // See https://bugzilla.mozilla.org/show_bug.cgi?id=248549.
-  DECL_BOOLEAN_ACCESSORS(is_undetectable)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_undetectable)
 
   // Tells whether the instance has a [[Call]] internal method.
   // This property is implemented according to ES6, section 7.2.3.
-  DECL_BOOLEAN_ACCESSORS(is_callable)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_callable)
 
-  DECL_BOOLEAN_ACCESSORS(new_target_is_base)
-  DECL_BOOLEAN_ACCESSORS(is_extensible)
-  DECL_BOOLEAN_ACCESSORS(is_prototype_map)
-  inline bool is_abandoned_prototype_map() const;
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(new_target_is_base)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_extensible)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_prototype_map)
+  bool is_abandoned_prototype_map() const;
 
   // Whether the instance has been added to the retained map list by
   // Heap::AddRetainedMap.
-  DECL_BOOLEAN_ACCESSORS(is_in_retained_map_list)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_in_retained_map_list)
 
-  DECL_PRIMITIVE_ACCESSORS(elements_kind, ElementsKind)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(elements_kind, ElementsKind)
 
   // Tells whether the instance has fast elements that are only Smis.
-  inline bool has_fast_smi_elements() const;
+  bool has_fast_smi_elements() const;
 
   // Tells whether the instance has fast elements.
-  inline bool has_fast_object_elements() const;
-  inline bool has_fast_smi_or_object_elements() const;
-  inline bool has_fast_double_elements() const;
-  inline bool has_fast_elements() const;
-  inline bool has_sloppy_arguments_elements() const;
-  inline bool has_fast_sloppy_arguments_elements() const;
-  inline bool has_fast_string_wrapper_elements() const;
-  inline bool has_typed_array_elements() const;
-  inline bool has_dictionary_elements() const;
-  inline bool has_any_nonextensible_elements() const;
-  inline bool has_nonextensible_elements() const;
-  inline bool has_sealed_elements() const;
-  inline bool has_frozen_elements() const;
+  bool has_fast_object_elements() const;
+  bool has_fast_smi_or_object_elements() const;
+  bool has_fast_double_elements() const;
+  bool has_fast_elements() const;
+  bool has_sloppy_arguments_elements() const;
+  bool has_fast_sloppy_arguments_elements() const;
+  bool has_fast_string_wrapper_elements() const;
+  bool has_typed_array_elements() const;
+  bool has_dictionary_elements() const;
+  bool has_any_nonextensible_elements() const;
+  bool has_nonextensible_elements() const;
+  bool has_sealed_elements() const;
+  bool has_frozen_elements() const;
 
   // Weakly checks whether a map is detached from all transition trees. If this
   // returns true, the map is guaranteed to be detached. If it returns false,
   // there is no guarantee it is attached.
-  inline bool IsDetached(Isolate* isolate) const;
+  bool IsDetached(Isolate* isolate) const;
 
   // Returns true if there is an object with potentially read-only elements
   // in the prototype chain. It could be a Proxy, a string wrapper,
@@ -427,24 +426,24 @@ class Map : public HeapObject {
   // elements or an object with any frozen elements, or a slow arguments object.
   bool MayHaveReadOnlyElementsInPrototypeChain(Isolate* isolate);
 
-  inline Map ElementsTransitionMap(Isolate* isolate);
+  Map ElementsTransitionMap(Isolate* isolate);
 
-  inline FixedArrayBase GetInitialElements() const;
+  FixedArrayBase GetInitialElements() const;
 
   // [raw_transitions]: Provides access to the transitions storage field.
   // Don't call set_raw_transitions() directly to overwrite transitions, use
   // the TransitionArray::ReplaceTransitions() wrapper instead!
-  DECL_ACCESSORS(raw_transitions, MaybeObject)
+  DECL_ACCESSORS_NONINLINE(raw_transitions, MaybeObject)
   // [prototype_info]: Per-prototype metadata. Aliased with transitions
   // (which prototype maps don't have).
-  DECL_ACCESSORS(prototype_info, Object)
+  DECL_ACCESSORS_NONINLINE(prototype_info, Object)
   // PrototypeInfo is created lazily using this helper (which installs it on
   // the given prototype's map).
   static Handle<PrototypeInfo> GetOrCreatePrototypeInfo(
       Handle<JSObject> prototype, Isolate* isolate);
   static Handle<PrototypeInfo> GetOrCreatePrototypeInfo(
       Handle<Map> prototype_map, Isolate* isolate);
-  inline bool should_be_fast_prototype_map() const;
+  bool should_be_fast_prototype_map() const;
   static void SetShouldBeFastPrototypeMap(Handle<Map> map, bool value,
                                           Isolate* isolate);
 
@@ -468,7 +467,7 @@ class Map : public HeapObject {
   V8_EXPORT_PRIVATE Map FindFieldOwner(Isolate* isolate,
                                        InternalIndex descriptor) const;
 
-  inline int GetInObjectPropertyOffset(int index) const;
+  int GetInObjectPropertyOffset(int index) const;
 
   class FieldCounts {
    public:
@@ -515,7 +514,7 @@ class Map : public HeapObject {
                               Handle<FieldType> new_field_type);
   // Returns true if the |field_type| is the most general one for
   // given |representation|.
-  static inline bool IsMostGeneralFieldType(Representation representation,
+  static bool IsMostGeneralFieldType(Representation representation,
                                             FieldType field_type);
 
   // Generalizes representation and field_type if objects with given
@@ -525,7 +524,7 @@ class Map : public HeapObject {
   // transitions performed by stubs / optimized code don't silently transition
   // fields with representation "Tagged" back to "Smi" or "HeapObject" or
   // fields with HeapObject representation and "Any" type back to "Class" type.
-  static inline void GeneralizeIfCanHaveTransitionableFastElementsKind(
+  static void GeneralizeIfCanHaveTransitionableFastElementsKind(
       Isolate* isolate, InstanceType instance_type,
       Representation* representation, Handle<FieldType>* field_type);
 
@@ -547,7 +546,7 @@ class Map : public HeapObject {
                                                  PropertyNormalizationMode mode,
                                                  const char* reason);
 
-  inline static Handle<Map> Normalize(Isolate* isolate, Handle<Map> fast_map,
+  static Handle<Map> Normalize(Isolate* isolate, Handle<Map> fast_map,
                                       PropertyNormalizationMode mode,
                                       const char* reason);
 
@@ -555,14 +554,14 @@ class Map : public HeapObject {
   // normalized objects, ie objects for which HasFastProperties returns false).
   // A map can never be used for both dictionary mode and fast mode JSObjects.
   // False by default and for HeapObjects that are not JSObjects.
-  DECL_BOOLEAN_ACCESSORS(is_dictionary_map)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_dictionary_map)
 
   // Tells whether the instance needs security checks when accessing its
   // properties.
-  DECL_BOOLEAN_ACCESSORS(is_access_check_needed)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_access_check_needed)
 
   // [prototype]: implicit prototype object.
-  DECL_ACCESSORS(prototype, HeapObject)
+  DECL_ACCESSORS_NONINLINE(prototype, HeapObject)
   // TODO(jkummerow): make set_prototype private.
   V8_EXPORT_PRIVATE static void SetPrototype(
       Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype,
@@ -577,50 +576,50 @@ class Map : public HeapObject {
   // FunctionTemplateInfo available.
   // The field also overlaps with the native context pointer for context maps,
   // and with the Wasm type info for WebAssembly object maps.
-  DECL_ACCESSORS(constructor_or_backpointer, Object)
-  DECL_ACCESSORS(native_context, NativeContext)
-  DECL_ACCESSORS(wasm_type_info, WasmTypeInfo)
-  DECL_GETTER(GetConstructor, Object)
-  DECL_GETTER(GetFunctionTemplateInfo, FunctionTemplateInfo)
-  inline void SetConstructor(Object constructor,
+  DECL_ACCESSORS_NONINLINE(constructor_or_backpointer, Object)
+  DECL_ACCESSORS_NONINLINE(native_context, NativeContext)
+  DECL_ACCESSORS_NONINLINE(wasm_type_info, WasmTypeInfo)
+  DECL_GETTER_NONINLINE(GetConstructor, Object)
+  DECL_GETTER_NONINLINE(GetFunctionTemplateInfo, FunctionTemplateInfo)
+  void SetConstructor(Object constructor,
                              WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   // Constructor getter that performs at most the given number of steps
   // in the transition tree. Returns either the constructor or the map at
   // which the walk has stopped.
-  inline Object TryGetConstructor(Isolate* isolate, int max_steps);
+  Object TryGetConstructor(Isolate* isolate, int max_steps);
   // [back pointer]: points back to the parent map from which a transition
   // leads to this map. The field overlaps with the constructor (see above).
-  DECL_GETTER(GetBackPointer, HeapObject)
-  inline void SetBackPointer(HeapObject value,
+  DECL_GETTER_NONINLINE(GetBackPointer, HeapObject)
+  void SetBackPointer(HeapObject value,
                              WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   // [instance descriptors]: describes the object.
-  DECL_GETTER(synchronized_instance_descriptors, DescriptorArray)
-  DECL_GETTER(instance_descriptors, DescriptorArray)
+  DECL_GETTER_NONINLINE(synchronized_instance_descriptors, DescriptorArray)
+  DECL_GETTER_NONINLINE(instance_descriptors, DescriptorArray)
   V8_EXPORT_PRIVATE void SetInstanceDescriptors(Isolate* isolate,
                                                 DescriptorArray descriptors,
                                                 int number_of_own_descriptors);
 
   // [layout descriptor]: describes the object layout.
-  DECL_ACCESSORS(layout_descriptor, LayoutDescriptor)
+  DECL_ACCESSORS_NONINLINE(layout_descriptor, LayoutDescriptor)
   // |layout descriptor| accessor which can be used from GC.
-  inline LayoutDescriptor layout_descriptor_gc_safe() const;
-  inline bool HasFastPointerLayout() const;
+  LayoutDescriptor layout_descriptor_gc_safe() const;
+  bool HasFastPointerLayout() const;
 
   // |layout descriptor| accessor that is safe to call even when
   // FLAG_unbox_double_fields is disabled (in this case Map does not contain
   // |layout_descriptor| field at all).
-  inline LayoutDescriptor GetLayoutDescriptor() const;
+  LayoutDescriptor GetLayoutDescriptor() const;
 
-  inline void UpdateDescriptors(Isolate* isolate, DescriptorArray descriptors,
+  void UpdateDescriptors(Isolate* isolate, DescriptorArray descriptors,
                                 LayoutDescriptor layout_descriptor,
                                 int number_of_own_descriptors);
-  inline void InitializeDescriptors(Isolate* isolate,
+  void InitializeDescriptors(Isolate* isolate,
                                     DescriptorArray descriptors,
                                     LayoutDescriptor layout_descriptor);
 
   // [dependent code]: list of optimized codes that weakly embed this map.
-  DECL_ACCESSORS(dependent_code, DependentCode)
+  DECL_ACCESSORS_NONINLINE(dependent_code, DependentCode)
 
   // [prototype_validity_cell]: Cell containing the validity bit for prototype
   // chains or Smi(0) if uninitialized.
@@ -634,37 +633,37 @@ class Map : public HeapObject {
   // For non-prototype maps which are used as transitioning store handlers this
   // field contains the validity cell which guards modifications of this map's
   // prototype.
-  DECL_ACCESSORS(prototype_validity_cell, Object)
+  DECL_ACCESSORS_NONINLINE(prototype_validity_cell, Object)
 
   // Returns true if prototype validity cell value represents "valid" prototype
   // chain state.
-  inline bool IsPrototypeValidityCellValid() const;
+  bool IsPrototypeValidityCellValid() const;
 
-  inline PropertyDetails GetLastDescriptorDetails(Isolate* isolate) const;
+  PropertyDetails GetLastDescriptorDetails(Isolate* isolate) const;
 
-  inline InternalIndex LastAdded() const;
+  InternalIndex LastAdded() const;
 
-  inline int NumberOfOwnDescriptors() const;
-  inline void SetNumberOfOwnDescriptors(int number);
-  inline InternalIndex::Range IterateOwnDescriptors() const;
+  int NumberOfOwnDescriptors() const;
+  void SetNumberOfOwnDescriptors(int number);
+  InternalIndex::Range IterateOwnDescriptors() const;
 
-  inline Cell RetrieveDescriptorsPointer();
+  Cell RetrieveDescriptorsPointer();
 
   // Checks whether all properties are stored either in the map or on the object
   // (inobject, properties, or elements backing store), requiring no special
   // checks.
   bool OnlyHasSimpleProperties() const;
-  inline int EnumLength() const;
-  inline void SetEnumLength(int length);
+  int EnumLength() const;
+  void SetEnumLength(int length);
 
-  DECL_BOOLEAN_ACCESSORS(owns_descriptors)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(owns_descriptors)
 
-  inline void mark_unstable();
-  inline bool is_stable() const;
+  void mark_unstable();
+  bool is_stable() const;
 
-  DECL_BOOLEAN_ACCESSORS(is_migration_target)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_migration_target)
 
-  DECL_BOOLEAN_ACCESSORS(is_immutable_proto)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_immutable_proto)
 
   // This counter is used for in-object slack tracking.
   // The in-object slack tracking is considered enabled when the counter is
@@ -673,10 +672,10 @@ class Map : public HeapObject {
   // slack tracking already finished for the transition tree. Any other value
   // indicates that either inobject slack tracking is still in progress, or that
   // the map isn't part of the transition tree anymore.
-  DECL_INT_ACCESSORS(construction_counter)
+  DECL_INT_ACCESSORS_NONINLINE(construction_counter)
 
-  DECL_BOOLEAN_ACCESSORS(is_deprecated)
-  inline bool CanBeDeprecated() const;
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_deprecated)
+  bool CanBeDeprecated() const;
   // Returns a non-deprecated version of the input. If the input was not
   // deprecated, it is directly returned. Otherwise, the non-deprecated version
   // is found by re-transitioning from the root of the transition tree using the
@@ -693,7 +692,7 @@ class Map : public HeapObject {
   V8_EXPORT_PRIVATE static Handle<Map> Update(Isolate* isolate,
                                               Handle<Map> map);
 
-  static inline Handle<Map> CopyInitialMap(Isolate* isolate, Handle<Map> map);
+  static Handle<Map> CopyInitialMap(Isolate* isolate, Handle<Map> map);
   V8_EXPORT_PRIVATE static Handle<Map> CopyInitialMap(
       Isolate* isolate, Handle<Map> map, int instance_size,
       int in_object_properties, int unused_property_fields);
@@ -743,7 +742,7 @@ class Map : public HeapObject {
   // Maximal number of fast properties. Used to restrict the number of map
   // transitions to avoid an explosion in the number of maps for objects used as
   // dictionaries.
-  inline bool TooManyFastProperties(StoreOrigin store_origin) const;
+  bool TooManyFastProperties(StoreOrigin store_origin) const;
   V8_EXPORT_PRIVATE static Handle<Map> TransitionToDataProperty(
       Isolate* isolate, Handle<Map> map, Handle<Name> name,
       Handle<Object> value, PropertyAttributes attributes,
@@ -757,7 +756,7 @@ class Map : public HeapObject {
       PropertyKind kind, PropertyAttributes attributes,
       PropertyConstness constness);
 
-  inline void AppendDescriptor(Isolate* isolate, Descriptor* desc);
+  void AppendDescriptor(Isolate* isolate, Descriptor* desc);
 
   // Returns a copy of the map, prepared for inserting into the transition
   // tree (if the |map| owns descriptors then the new one will share
@@ -778,9 +777,9 @@ class Map : public HeapObject {
   // Returns the number of enumerable properties.
   int NumberOfEnumerableProperties() const;
 
-  DECL_CAST(Map)
+  DECL_CAST_NONINLINE(Map)
 
-  static inline int SlackForArraySize(int old_size, int size_limit);
+  static int SlackForArraySize(int old_size, int size_limit);
 
   V8_EXPORT_PRIVATE static void EnsureDescriptorSlack(Isolate* isolate,
                                                       Handle<Map> map,
@@ -805,18 +804,18 @@ class Map : public HeapObject {
   V8_EXPORT_PRIVATE Map FindElementsKindTransitionedMap(
       Isolate* isolate, MapHandles const& candidates);
 
-  inline bool CanTransition() const;
+  bool CanTransition() const;
 
   static Map GetInstanceTypeMap(ReadOnlyRoots roots, InstanceType type);
 
-#define DECL_TESTER(Type, ...) inline bool Is##Type##Map() const;
+#define DECL_TESTER(Type, ...) bool Is##Type##Map() const;
   INSTANCE_TYPE_CHECKERS(DECL_TESTER)
 #undef DECL_TESTER
-  inline bool IsBooleanMap() const;
-  inline bool IsNullOrUndefinedMap() const;
-  inline bool IsPrimitiveMap() const;
-  inline bool IsSpecialReceiverMap() const;
-  inline bool IsCustomElementsReceiverMap() const;
+  bool IsBooleanMap() const;
+  bool IsNullOrUndefinedMap() const;
+  bool IsPrimitiveMap() const;
+  bool IsSpecialReceiverMap() const;
+  bool IsCustomElementsReceiverMap() const;
 
   bool IsMapInArrayPrototypeChain(Isolate* isolate) const;
 
@@ -828,7 +827,7 @@ class Map : public HeapObject {
   void DictionaryMapVerify(Isolate* isolate);
 #endif
 
-  DECL_PRIMITIVE_ACCESSORS(visitor_id, VisitorId)
+  DECL_PRIMITIVE_ACCESSORS_NONINLINE(visitor_id, VisitorId)
 
   static ObjectFields ObjectFieldsFrom(VisitorId visitor_id) {
     return (visitor_id < kDataOnlyVisitorIdCount)
@@ -858,17 +857,17 @@ class Map : public HeapObject {
   // The "shared" flags of both this map and |other| are ignored.
   bool EquivalentToForNormalization(const Map other, ElementsKind elements_kind,
                                     PropertyNormalizationMode mode) const;
-  inline bool EquivalentToForNormalization(
+  bool EquivalentToForNormalization(
       const Map other, PropertyNormalizationMode mode) const;
 
   // Returns true if given field is unboxed double.
-  inline bool IsUnboxedDoubleField(FieldIndex index) const;
-  inline bool IsUnboxedDoubleField(const Isolate* isolate,
+  bool IsUnboxedDoubleField(FieldIndex index) const;
+  bool IsUnboxedDoubleField(const Isolate* isolate,
                                    FieldIndex index) const;
 
   void PrintMapDetails(std::ostream& os);
 
-  static inline Handle<Map> AddMissingTransitionsForTesting(
+  static Handle<Map> AddMissingTransitionsForTesting(
       Isolate* isolate, Handle<Map> split_map,
       Handle<DescriptorArray> descriptors,
       Handle<LayoutDescriptor> full_layout_descriptor);
@@ -876,7 +875,7 @@ class Map : public HeapObject {
   // Fires when the layout of an object with a leaf map changes.
   // This includes adding transitions to the leaf map or changing
   // the descriptor array.
-  inline void NotifyLeafMapLayoutChange(Isolate* isolate);
+  void NotifyLeafMapLayoutChange(Isolate* isolate);
 
   V8_EXPORT_PRIVATE static VisitorId GetVisitorId(Map map);
 
@@ -886,9 +885,9 @@ class Map : public HeapObject {
   // get in-place generalizable fields because the elements kind transition
   // performed by stubs or optimized code can't properly generalize such
   // fields.
-  static inline bool CanHaveFastTransitionableElementsKind(
+  static bool CanHaveFastTransitionableElementsKind(
       InstanceType instance_type);
-  inline bool CanHaveFastTransitionableElementsKind() const;
+  bool CanHaveFastTransitionableElementsKind() const;
 
  private:
   // This byte encodes either the instance size without the in-object slack or
@@ -902,7 +901,7 @@ class Map : public HeapObject {
   //     - there is no slack in the object.
   //     - the property array has value slack slots.
   // Note that this encoding requires that H = JSObject::kFieldsAdded.
-  DECL_INT_ACCESSORS(used_or_unused_instance_size_in_words)
+  DECL_INT_ACCESSORS_NONINLINE(used_or_unused_instance_size_in_words)
 
   // Returns the map that this (root) map transitions to if its elements_kind
   // is changed to |elements_kind|, or |nullptr| if no such map is cached yet.
@@ -978,7 +977,7 @@ class Map : public HeapObject {
       MaybeHandle<Object> new_value);
 
   // Use the high-level instance_descriptors/SetInstanceDescriptors instead.
-  inline void set_synchronized_instance_descriptors(
+  void set_synchronized_instance_descriptors(
       DescriptorArray value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   static const int kFastPropertiesSoftLimit = 12;
@@ -988,7 +987,7 @@ class Map : public HeapObject {
   template <typename ConcreteVisitor, typename MarkingState>
   friend class MarkingVisitorBase;
 
-  OBJECT_CONSTRUCTORS(Map, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(Map, HeapObject);
 };
 
 // The cache for maps used by normalized (dictionary mode) objects.
@@ -996,7 +995,7 @@ class Map : public HeapObject {
 // needs very limited number of distinct normalized maps.
 class NormalizedMapCache : public WeakFixedArray {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   static Handle<NormalizedMapCache> New(Isolate* isolate);
 
   V8_WARN_UNUSED_RESULT MaybeHandle<Map> Get(Handle<Map> fast_map,
@@ -1004,7 +1003,7 @@ class NormalizedMapCache : public WeakFixedArray {
                                              PropertyNormalizationMode mode);
   void Set(Handle<Map> fast_map, Handle<Map> normalized_map);
 
-  DECL_CAST(NormalizedMapCache)
+  DECL_CAST_NONINLINE(NormalizedMapCache)
   DECL_VERIFIER(NormalizedMapCache)
 
  private:
@@ -1012,13 +1011,13 @@ class NormalizedMapCache : public WeakFixedArray {
 
   static const int kEntries = 64;
 
-  static inline int GetIndex(Handle<Map> map);
+  static int GetIndex(Handle<Map> map);
 
   // The following declarations hide base class methods.
   Object get(int index);
   void set(int index, Object value);
 
-  OBJECT_CONSTRUCTORS(NormalizedMapCache, WeakFixedArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(NormalizedMapCache, WeakFixedArray);
 };
 
 }  // namespace internal

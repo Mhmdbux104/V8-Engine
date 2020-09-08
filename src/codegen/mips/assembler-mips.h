@@ -37,7 +37,6 @@
 
 #include <stdio.h>
 #include <memory>
-
 #include <set>
 
 #include "src/codegen/assembler.h"
@@ -71,7 +70,7 @@ class Operand {
       : rm_(no_reg), rmode_(RelocInfo::EXTERNAL_REFERENCE) {
     value_.immediate = static_cast<int32_t>(f.address());
   }
-  V8_INLINE explicit Operand(const char* s);
+   explicit Operand(const char* s);
   explicit Operand(Handle<HeapObject> handle);
   V8_INLINE explicit Operand(Smi value) : rm_(no_reg), rmode_(RelocInfo::NONE) {
     value_.immediate = static_cast<intptr_t>(value.ptr());
@@ -84,9 +83,9 @@ class Operand {
   V8_INLINE explicit Operand(Register rm) : rm_(rm) {}
 
   // Return true if this is a register operand.
-  V8_INLINE bool is_reg() const;
+   bool is_reg() const;
 
-  inline int32_t immediate() const;
+  int32_t immediate() const;
 
   bool IsImmediate() const { return !rm_.is_valid(); }
 
@@ -288,15 +287,15 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // This sets the branch destination (which gets loaded at the call address).
   // This is for calls and branches within generated code.  The serializer
   // has already deserialized the lui/ori instructions etc.
-  inline static void deserialization_set_special_target_at(
+  static void deserialization_set_special_target_at(
       Address instruction_payload, Code code, Address target);
 
   // Get the size of the special target encoded at 'instruction_payload'.
-  inline static int deserialization_special_target_size(
+  static int deserialization_special_target_size(
       Address instruction_payload);
 
   // This sets the internal reference at the pc.
-  inline static void deserialization_set_target_internal_reference_at(
+  static void deserialization_set_target_internal_reference_at(
       Address pc, Address target,
       RelocInfo::Mode mode = RelocInfo::INTERNAL_REFERENCE);
 
@@ -1525,7 +1524,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   }
 
   // Get the code target object for a pc-relative call or jump.
-  V8_INLINE Handle<Code> relative_code_target_object_handle_at(
+   Handle<Code> relative_code_target_object_handle_at(
       Address pc_) const;
 
   inline int UnboundLabelsCount() { return unbound_labels_count_; }
@@ -1612,7 +1611,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     }
   }
 
-  inline void CheckBuffer();
+  void CheckBuffer();
 
   RegList scratch_register_list_;
 
@@ -1628,7 +1627,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Avoid overflows for displacements etc.
   static const int kMaximalBufferSize = 512 * MB;
 
-  inline static void set_target_internal_reference_encoded_at(Address pc,
+  static void set_target_internal_reference_encoded_at(Address pc,
                                                               Address target);
 
   // Buffer size and constant pool distance are checked together at regular
@@ -1675,13 +1674,13 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Code emission.
   void GrowBuffer();
-  inline void emit(Instr x,
+  void emit(Instr x,
                    CompactBranchType is_compact_branch = CompactBranchType::NO);
-  inline void emit(uint64_t x);
-  inline void CheckForEmitInForbiddenSlot();
+  void emit(uint64_t x);
+  void CheckForEmitInForbiddenSlot();
   template <typename T>
-  inline void EmitHelper(T x);
-  inline void EmitHelper(Instr x, CompactBranchType is_compact_branch);
+  void EmitHelper(T x);
+  void EmitHelper(Instr x, CompactBranchType is_compact_branch);
 
   // Instruction generation.
   // We have 3 different kind of encoding layout on MIPS.
@@ -1905,7 +1904,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
 class EnsureSpace {
  public:
-  explicit inline EnsureSpace(Assembler* assembler);
+  explicit EnsureSpace(Assembler* assembler);
 };
 
 class V8_EXPORT_PRIVATE UseScratchRegisterScope {

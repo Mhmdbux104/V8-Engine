@@ -14,11 +14,8 @@
 #undef MINGW_HAS_SECURE_API
 #endif  // MINGW_HAS_SECURE_API
 #endif  // __MINGW32__
-
 #include <limits>
-
 #include "src/base/win32-headers.h"
-
 #include "src/base/bits.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
@@ -26,55 +23,39 @@
 #include "src/base/platform/time.h"
 #include "src/base/timezone-cache.h"
 #include "src/base/utils/random-number-generator.h"
-
 #include <VersionHelpers.h>
-
 #if defined(_MSC_VER)
 #include <crtdbg.h>  // NOLINT
 #endif               // defined(_MSC_VER)
-
 // Extra functions for MinGW. Most of these are the _s functions which are in
 // the Microsoft Visual Studio C++ CRT.
 #ifdef __MINGW32__
-
-
 #ifndef __MINGW64_VERSION_MAJOR
-
 #define _TRUNCATE 0
 #define STRUNCATE 80
-
 inline void MemoryFence() {
   int barrier = 0;
   __asm__ __volatile__("xchgl %%eax,%0 ":"=r" (barrier));
 }
-
 #endif  // __MINGW64_VERSION_MAJOR
-
-
 int localtime_s(tm* out_tm, const time_t* time) {
   tm* posix_local_time_struct = localtime_r(time, out_tm);
   if (posix_local_time_struct == nullptr) return 1;
   return 0;
 }
-
-
 int fopen_s(FILE** pFile, const char* filename, const char* mode) {
   *pFile = fopen(filename, mode);
   return *pFile != nullptr ? 0 : 1;
 }
-
 int _vsnprintf_s(char* buffer, size_t sizeOfBuffer, size_t count,
                  const char* format, va_list argptr) {
   DCHECK(count == _TRUNCATE);
   return _vsnprintf(buffer, sizeOfBuffer, format, argptr);
 }
-
-
 int strncpy_s(char* dest, size_t dest_size, const char* source, size_t count) {
   CHECK(source != nullptr);
   CHECK(dest != nullptr);
   CHECK_GT(dest_size, 0);
-
   if (count == _TRUNCATE) {
     while (dest_size > 0 && *source != 0) {
       *(dest++) = *(source++);
@@ -95,7 +76,6 @@ int strncpy_s(char* dest, size_t dest_size, const char* source, size_t count) {
   *dest = 0;
   return 0;
 }
-
 #endif  // __MINGW32__
 
 namespace v8 {

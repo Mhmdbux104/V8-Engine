@@ -2,13 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/builtins/builtins-utils-inl.h"
+#include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/logging/counters.h"
-#include "src/objects/objects-inl.h"
+#include "src/numbers/conversions.h"
+#include "src/objects/js-function.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/regexp-match-info.h"
 #include "src/regexp/regexp-utils.h"
 #include "src/regexp/regexp.h"
 #include "src/strings/string-builder-inl.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

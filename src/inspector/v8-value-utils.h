@@ -6,7 +6,6 @@
 #define V8_INSPECTOR_V8_VALUE_UTILS_H_
 
 #include "src/inspector/protocol/Protocol.h"
-
 #include "include/v8.h"
 
 namespace v8_inspector {

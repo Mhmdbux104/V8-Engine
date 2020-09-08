@@ -6,7 +6,6 @@
 #define V8_OBJECTS_ODDBALL_H_
 
 #include "src/objects/primitive-heap-object.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -17,16 +16,16 @@ namespace internal {
 class Oddball : public TorqueGeneratedOddball<Oddball, PrimitiveHeapObject> {
  public:
   // [to_number_raw]: Cached raw to_number computed at startup.
-  inline void set_to_number_raw_as_bits(uint64_t bits);
+  void set_to_number_raw_as_bits(uint64_t bits);
 
-  inline byte kind() const;
-  inline void set_kind(byte kind);
+  byte kind() const;
+  void set_kind(byte kind);
 
   // Oddball has a custom verifier.
   void OddballVerify(Isolate* isolate);
 
   // ES6 section 7.1.3 ToNumber for Boolean, Null, Undefined.
-  V8_WARN_UNUSED_RESULT static inline Handle<Object> ToNumber(
+  V8_WARN_UNUSED_RESULT static Handle<Object> ToNumber(
       Isolate* isolate, Handle<Oddball> input);
 
   // Initialize the fields.
@@ -60,7 +59,7 @@ class Oddball : public TorqueGeneratedOddball<Oddball, PrimitiveHeapObject> {
 
   DECL_PRINTER(Oddball)
 
-  TQ_OBJECT_CONSTRUCTORS(Oddball)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(Oddball)
 };
 
 }  // namespace internal

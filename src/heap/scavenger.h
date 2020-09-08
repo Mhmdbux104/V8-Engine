@@ -81,13 +81,13 @@ class Scavenger {
       View(PromotionList* promotion_list, int task_id)
           : promotion_list_(promotion_list), task_id_(task_id) {}
 
-      inline void PushRegularObject(HeapObject object, int size);
-      inline void PushLargeObject(HeapObject object, Map map, int size);
-      inline bool IsEmpty();
-      inline size_t LocalPushSegmentSize();
-      inline bool Pop(struct PromotionListEntry* entry);
-      inline bool IsGlobalPoolEmpty();
-      inline bool ShouldEagerlyProcessPromotionList();
+      void PushRegularObject(HeapObject object, int size);
+      void PushLargeObject(HeapObject object, Map map, int size);
+      bool IsEmpty();
+      size_t LocalPushSegmentSize();
+      bool Pop(struct PromotionListEntry* entry);
+      bool IsGlobalPoolEmpty();
+      bool ShouldEagerlyProcessPromotionList();
 
      private:
       PromotionList* promotion_list_;
@@ -98,14 +98,14 @@ class Scavenger {
         : regular_object_promotion_list_(num_tasks),
           large_object_promotion_list_(num_tasks) {}
 
-    inline void PushRegularObject(int task_id, HeapObject object, int size);
-    inline void PushLargeObject(int task_id, HeapObject object, Map map,
+    void PushRegularObject(int task_id, HeapObject object, int size);
+    void PushLargeObject(int task_id, HeapObject object, Map map,
                                 int size);
-    inline bool IsEmpty();
-    inline size_t LocalPushSegmentSize(int task_id);
-    inline bool Pop(int task_id, struct PromotionListEntry* entry);
-    inline bool IsGlobalPoolEmpty();
-    inline bool ShouldEagerlyProcessPromotionList(int task_id);
+    bool IsEmpty();
+    size_t LocalPushSegmentSize(int task_id);
+    bool Pop(int task_id, struct PromotionListEntry* entry);
+    bool IsGlobalPoolEmpty();
+    bool ShouldEagerlyProcessPromotionList(int task_id);
 
    private:
     static const int kRegularObjectPromotionListSegmentSize = 256;
@@ -152,59 +152,59 @@ class Scavenger {
 
   inline Heap* heap() { return heap_; }
 
-  inline void PageMemoryFence(MaybeObject object);
+  void PageMemoryFence(MaybeObject object);
 
   void AddPageToSweeperIfNecessary(MemoryChunk* page);
 
   // Potentially scavenges an object referenced from |slot| if it is
   // indeed a HeapObject and resides in from space.
   template <typename TSlot>
-  inline SlotCallbackResult CheckAndScavengeObject(Heap* heap, TSlot slot);
+  SlotCallbackResult CheckAndScavengeObject(Heap* heap, TSlot slot);
 
   // Scavenges an object |object| referenced from slot |p|. |object| is required
   // to be in from space.
   template <typename THeapObjectSlot>
-  inline SlotCallbackResult ScavengeObject(THeapObjectSlot p,
+  SlotCallbackResult ScavengeObject(THeapObjectSlot p,
                                            HeapObject object);
 
   // Copies |source| to |target| and sets the forwarding pointer in |source|.
-  V8_INLINE bool MigrateObject(Map map, HeapObject source, HeapObject target,
+   bool MigrateObject(Map map, HeapObject source, HeapObject target,
                                int size);
 
-  V8_INLINE SlotCallbackResult
+   SlotCallbackResult
   RememberedSetEntryNeeded(CopyAndForwardResult result);
 
   template <typename THeapObjectSlot>
-  V8_INLINE CopyAndForwardResult
+   CopyAndForwardResult
   SemiSpaceCopyObject(Map map, THeapObjectSlot slot, HeapObject object,
                       int object_size, ObjectFields object_fields);
 
   template <typename THeapObjectSlot>
-  V8_INLINE CopyAndForwardResult PromoteObject(Map map, THeapObjectSlot slot,
+   CopyAndForwardResult PromoteObject(Map map, THeapObjectSlot slot,
                                                HeapObject object,
                                                int object_size,
                                                ObjectFields object_fields);
 
   template <typename THeapObjectSlot>
-  V8_INLINE SlotCallbackResult EvacuateObject(THeapObjectSlot slot, Map map,
+   SlotCallbackResult EvacuateObject(THeapObjectSlot slot, Map map,
                                               HeapObject source);
 
-  V8_INLINE bool HandleLargeObject(Map map, HeapObject object, int object_size,
+   bool HandleLargeObject(Map map, HeapObject object, int object_size,
                                    ObjectFields object_fields);
 
   // Different cases for object evacuation.
   template <typename THeapObjectSlot>
-  V8_INLINE SlotCallbackResult
+   SlotCallbackResult
   EvacuateObjectDefault(Map map, THeapObjectSlot slot, HeapObject object,
                         int object_size, ObjectFields object_fields);
 
   template <typename THeapObjectSlot>
-  inline SlotCallbackResult EvacuateThinString(Map map, THeapObjectSlot slot,
+  SlotCallbackResult EvacuateThinString(Map map, THeapObjectSlot slot,
                                                ThinString object,
                                                int object_size);
 
   template <typename THeapObjectSlot>
-  inline SlotCallbackResult EvacuateShortcutCandidate(Map map,
+  SlotCallbackResult EvacuateShortcutCandidate(Map map,
                                                       THeapObjectSlot slot,
                                                       ConsString object,
                                                       int object_size);
@@ -255,23 +255,23 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
  public:
   explicit ScavengeVisitor(Scavenger* scavenger);
 
-  V8_INLINE void VisitPointers(HeapObject host, ObjectSlot start,
+   void VisitPointers(HeapObject host, ObjectSlot start,
                                ObjectSlot end) final;
 
-  V8_INLINE void VisitPointers(HeapObject host, MaybeObjectSlot start,
+   void VisitPointers(HeapObject host, MaybeObjectSlot start,
                                MaybeObjectSlot end) final;
 
-  V8_INLINE void VisitCodeTarget(Code host, RelocInfo* rinfo) final;
-  V8_INLINE void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final;
-  V8_INLINE int VisitEphemeronHashTable(Map map, EphemeronHashTable object);
-  V8_INLINE int VisitJSArrayBuffer(Map map, JSArrayBuffer object);
+   void VisitCodeTarget(Code host, RelocInfo* rinfo) final;
+   void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final;
+   int VisitEphemeronHashTable(Map map, EphemeronHashTable object);
+   int VisitJSArrayBuffer(Map map, JSArrayBuffer object);
 
  private:
   template <typename TSlot>
-  V8_INLINE void VisitHeapObjectImpl(TSlot slot, HeapObject heap_object);
+   void VisitHeapObjectImpl(TSlot slot, HeapObject heap_object);
 
   template <typename TSlot>
-  V8_INLINE void VisitPointersImpl(HeapObject host, TSlot start, TSlot end);
+   void VisitPointersImpl(HeapObject host, TSlot start, TSlot end);
 
   Scavenger* const scavenger_;
 };

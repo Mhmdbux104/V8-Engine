@@ -6,10 +6,8 @@
 // file.
 #undef USING_V8_SHARED  // NOLINT
 #include "include/v8.h"
-
 #if V8_OS_WIN
 #include "src/base/win32-headers.h"
-
 extern "C" {
 BOOL WINAPI DllMain(HANDLE hinstDLL, DWORD dwReason, LPVOID lpvReserved) {
   // Do nothing.

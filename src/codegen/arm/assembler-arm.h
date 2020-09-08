@@ -88,13 +88,13 @@ class V8_EXPORT_PRIVATE Operand {
       : rmode_(rmode) {
     value_.immediate = immediate;
   }
-  V8_INLINE static Operand Zero();
-  V8_INLINE explicit Operand(const ExternalReference& f);
+   static Operand Zero();
+   explicit Operand(const ExternalReference& f);
   explicit Operand(Handle<HeapObject> handle);
-  V8_INLINE explicit Operand(Smi value);
+   explicit Operand(Smi value);
 
   // rm
-  V8_INLINE explicit Operand(Register rm);
+   explicit Operand(Register rm);
 
   // rm <shift_op> shift_imm
   explicit Operand(Register rm, ShiftOp shift_op, int shift_imm);
@@ -346,30 +346,30 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Returns true if the given pc address is the start of a constant pool load
   // instruction sequence.
-  V8_INLINE static bool is_constant_pool_load(Address pc);
+   static bool is_constant_pool_load(Address pc);
 
   // Return the address in the constant pool of the code target address used by
   // the branch/call instruction at pc, or the object in a mov.
-  V8_INLINE static Address constant_pool_entry_address(Address pc,
+   static Address constant_pool_entry_address(Address pc,
                                                        Address constant_pool);
 
   // Read/Modify the code target address in the branch/call instruction at pc.
   // The isolate argument is unused (and may be nullptr) when skipping flushing.
-  V8_INLINE static Address target_address_at(Address pc, Address constant_pool);
-  V8_INLINE static void set_target_address_at(
+   static Address target_address_at(Address pc, Address constant_pool);
+   static void set_target_address_at(
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   // This sets the branch destination (which is in the constant pool on ARM).
   // This is for calls and branches within generated code.
-  inline static void deserialization_set_special_target_at(
+  static void deserialization_set_special_target_at(
       Address constant_pool_entry, Code code, Address target);
 
   // Get the size of the special target encoded at 'location'.
-  inline static int deserialization_special_target_size(Address location);
+  static int deserialization_special_target_size(Address location);
 
   // This sets the internal reference at the pc.
-  inline static void deserialization_set_target_internal_reference_at(
+  static void deserialization_set_target_internal_reference_at(
       Address pc, Address target,
       RelocInfo::Mode mode = RelocInfo::INTERNAL_REFERENCE);
 
@@ -1152,7 +1152,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void Move32BitImmediate(Register rd, const Operand& x, Condition cond = al);
 
   // Get the code target object for a pc-relative call or jump.
-  V8_INLINE Handle<Code> relative_code_target_object_handle_at(
+   Handle<Code> relative_code_target_object_handle_at(
       Address pc_) const;
 
  protected:
@@ -1212,7 +1212,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
            (reg.code() < LowDwVfpRegister::kNumRegisters / 2);
   }
 
-  inline void emit(Instr x);
+  void emit(Instr x);
 
   // Code generation
   // The relocation writer's position is at least kGap bytes below the end of
@@ -1275,7 +1275,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // The bound position, before this we cannot do instruction elimination.
   int last_bound_pos_;
 
-  inline void CheckBuffer();
+  void CheckBuffer();
   void GrowBuffer();
 
   // Instruction generation
@@ -1313,7 +1313,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
 class EnsureSpace {
  public:
-  V8_INLINE explicit EnsureSpace(Assembler* assembler);
+   explicit EnsureSpace(Assembler* assembler);
 };
 
 class PatchingAssembler : public Assembler {

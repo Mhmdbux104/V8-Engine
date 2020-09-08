@@ -4041,14 +4041,24 @@ void EmitClassDefinitionHeadersIncludes(const std::string& basename,
   header << "#include <type_traits>\n\n";
 
   inline_header << "#include \"torque-generated/class-definitions-tq.h\"\n";
+  inline_header << "#include \"src/heap/heap-write-barrier.h\"\n";
+  inline_header << "#include \"src/objects/allocation-site.h\"\n";
+  inline_header << "#include \"src/objects/descriptor-array.h\"\n";
+  inline_header << "#include \"src/objects/foreign.h\"\n";
+  inline_header << "#include \"src/objects/js-array.h\"\n";
+  inline_header << "#include \"src/objects/js-array-buffer.h\"\n";
   inline_header << "#include \"src/objects/js-function.h\"\n";
   inline_header << "#include \"src/objects/js-objects.h\"\n";
   inline_header << "#include \"src/objects/js-promise.h\"\n";
   inline_header << "#include \"src/objects/js-weak-refs.h\"\n";
+  inline_header << "#include \"src/objects/map.h\"\n";
   inline_header << "#include \"src/objects/module.h\"\n";
-  inline_header << "#include \"src/objects/objects-inl.h\"\n";
+  inline_header << "#include \"src/objects/maybe-object.h\"\n";
+  inline_header << "#include \"src/objects/oddball.h\"\n";
+  inline_header << "#include \"src/objects/primitive-heap-object.h\"\n";
   inline_header << "#include \"src/objects/script.h\"\n";
   inline_header << "#include \"src/objects/shared-function-info.h\"\n";
+  inline_header << "#include \"src/objects/string.h\"\n";
   inline_header << "#include \"src/objects/tagged-field.h\"\n\n";
 }
 
@@ -4126,7 +4136,6 @@ void ImplementationVisitor::GenerateClassDefinitions(
     exported_header << "#include \"torque-generated/class-definitions-tq.h\"\n";
     inline_exported_header
         << "#include \"torque-generated/exported-class-definitions-tq.h\"\n";
-    inline_exported_header << "#include \"src/objects/fixed-array-inl.h\"\n";
 
     EmitClassDefinitionHeadersIncludes(basename, external_header,
                                        inline_external_header);
@@ -4160,11 +4169,11 @@ void ImplementationVisitor::GenerateClassDefinitions(
     EmitClassDefinitionHeadersForwardDeclarations(external_header);
     EmitClassDefinitionHeadersForwardDeclarations(internal_header);
 
+    factory_impl << "#include \"src/handles/handles-inl.h\"\n";
     factory_impl << "#include \"src/heap/factory.h\"\n";
-    factory_impl << "#include \"src/heap/factory-inl.h\"\n";
     factory_impl << "#include \"src/heap/heap.h\"\n";
-    factory_impl << "#include \"src/heap/heap-inl.h\"\n";
     factory_impl << "#include \"src/execution/isolate.h\"\n\n";
+    factory_impl << "#include \"src/objects/tagged-field-inl.h\"\n\n";
     factory_impl
         << "#include "
            "\"torque-generated/internal-class-definitions-tq-inl.h\"\n\n";
@@ -4345,12 +4354,13 @@ void ImplementationVisitor::GeneratePrintDefinitions(
 
     impl << "#include \"src/objects/objects.h\"\n\n";
     impl << "#include <iosfwd>\n\n";
+    impl << "#include \"src/execution/isolate-utils.h\"\n";
+    impl << "#include \"src/objects/js-array.h\"\n";
+    impl << "#include \"src/objects/tagged-field-inl.h\"\n";
     impl << "#include "
             "\"torque-generated/internal-class-definitions-tq-inl.h\"\n";
     impl << "#include "
             "\"torque-generated/exported-class-definitions-tq-inl.h\"\n";
-    impl << "#include \"src/objects/struct-inl.h\"\n\n";
-    impl << "#include \"src/objects/template-objects-inl.h\"\n\n";
 
     NamespaceScope impl_namespaces(impl, {"v8", "internal"});
 
@@ -4669,6 +4679,14 @@ void ImplementationVisitor::GenerateClassVerifiers(
     for (const std::string& include_path : GlobalContext::CppIncludes()) {
       cc_contents << "#include " << StringLiteralQuote(include_path) << "\n";
     }
+    cc_contents << "#include \"src/objects/api-callbacks.h\"\n";
+    cc_contents << "#include \"src/objects/cell.h\"\n";
+    cc_contents << "#include \"src/objects/embedder-data-array.h\"\n";
+    cc_contents << "#include \"src/objects/property-cell.h\"\n";
+    cc_contents << "#include \"src/objects/prototype-info.h\"\n";
+    cc_contents << "#include \"src/objects/tagged-field-inl.h\"\n";
+    cc_contents << "#include \"src/objects/templates.h\"\n";
+    cc_contents << "#include \"src/wasm/wasm-objects.h\"\n";
     cc_contents << "#include \"torque-generated/" << file_name << ".h\"\n";
     cc_contents << "#include "
                    "\"torque-generated/internal-class-definitions-tq-inl.h\"\n";
@@ -4788,7 +4806,7 @@ void ImplementationVisitor::GenerateExportedMacrosAssembler(
         << "#include \"torque-generated/internal-class-definitions-tq.h\"\n";
     h_contents
         << "#include \"torque-generated/exported-class-definitions-tq.h\"\n";
-    cc_contents << "#include \"src/objects/fixed-array-inl.h\"\n";
+
     cc_contents << "#include \"src/objects/free-space.h\"\n";
     cc_contents << "#include \"src/objects/js-regexp-string-iterator.h\"\n";
     cc_contents << "#include \"src/objects/ordered-hash-table.h\"\n";

@@ -68,7 +68,7 @@ class ReadOnlyHeap {
   // Gets read-only roots from an appropriate root list: shared read-only root
   // list if the shared read-only heap has been initialized or the isolate
   // specific roots table.
-  V8_EXPORT_PRIVATE inline static ReadOnlyRoots GetReadOnlyRoots(
+  V8_EXPORT_PRIVATE static ReadOnlyRoots GetReadOnlyRoots(
       HeapObject object);
 
   // Extends the read-only object cache with new zero smi and returns a

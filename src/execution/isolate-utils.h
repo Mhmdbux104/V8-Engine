@@ -14,16 +14,19 @@ namespace internal {
 // value is intended to be used only as a hoisted computation of isolate root
 // inside trivial accessors for optmizing value decompression.
 // When pointer compression is disabled this function always returns nullptr.
-V8_INLINE const Isolate* GetIsolateForPtrCompr(HeapObject object);
+ const Isolate* GetIsolateForPtrCompr(HeapObject object);
+const Isolate* GetIsolateForPtrCompr(const Isolate* isolate);
+const Isolate* GetIsolateForPtrCompr(const LocalIsolate* isolate);
+const Isolate* GetIsolateForPtrComprFromOnHeapAddress(Address address);
 
-V8_INLINE Heap* GetHeapFromWritableObject(HeapObject object);
+ Heap* GetHeapFromWritableObject(HeapObject object);
 
-V8_INLINE Isolate* GetIsolateFromWritableObject(HeapObject object);
+ Isolate* GetIsolateFromWritableObject(HeapObject object);
 
 // Returns true if it succeeded to obtain isolate from given object.
 // If it fails then the object is definitely a read-only object but it may also
 // succeed for read only objects if pointer compression is enabled.
-V8_INLINE bool GetIsolateFromHeapObject(HeapObject object, Isolate** isolate);
+ bool GetIsolateFromHeapObject(HeapObject object, Isolate** isolate);
 
 }  // namespace internal
 }  // namespace v8

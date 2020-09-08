@@ -8,7 +8,6 @@
 
 #include "src/inspector/string-util.h"
 #include "src/inspector/v8-inspector-impl.h"
-
 #include "include/v8-inspector.h"
 
 namespace v8_inspector {

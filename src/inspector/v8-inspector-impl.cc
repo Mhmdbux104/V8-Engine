@@ -44,7 +44,6 @@
 #include "src/inspector/v8-profiler-agent-impl.h"
 #include "src/inspector/v8-runtime-agent-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
-
 #include "include/v8-platform.h"
 
 namespace v8_inspector {

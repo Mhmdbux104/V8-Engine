@@ -32,13 +32,10 @@
 // - libc++: captures __config for _LIBCPP_VERSION
 // - libstdc++: captures bits/c++config.h for __GLIBCXX__
 #include <cstddef>
-
 #include "src/base/base-export.h"
 #include "src/base/build_config.h"
-
 #if defined(V8_OS_STARBOARD)
 #include "starboard/atomic.h"
-
 #if SB_API_VERSION < 10
 #error Your version of Starboard must support SbAtomic8 in order to use V8.
 #endif  // SB_API_VERSION < 10

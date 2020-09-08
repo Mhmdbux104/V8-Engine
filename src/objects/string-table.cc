@@ -8,19 +8,41 @@
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/common/ptr-compr-inl.h"
-#include "src/execution/isolate-utils-inl.h"
+#include "src/execution/isolate-utils.h"
+#include "src/execution/local-isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/hash-table-inl.h"
 #include "src/objects/internal-index.h"
+#include "src/objects/memset-tagged-inl.h"
 #include "src/objects/object-list-macros.h"
-#include "src/objects/slots-inl.h"
 #include "src/objects/slots.h"
-#include "src/objects/string-inl.h"
-#include "src/objects/string-table-inl.h"
+#include "src/objects/string-table-keys.h"
+#include "src/objects/string.h"
+#include "src/objects/string-table.h"
 #include "src/snapshot/deserializer.h"
+#include "src/strings/string-hasher-inl.h"
 #include "src/utils/allocation.h"
 #include "src/utils/ostreams.h"
 
+#include "torque-generated/class-definitions-tq-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
+
 namespace v8 {
 namespace internal {
+
+StringTableKey::StringTableKey(uint32_t hash_field, int length)
+    : hash_field_(hash_field), length_(length) {}
+
+void StringTableKey::set_hash_field(uint32_t hash_field) {
+  hash_field_ = hash_field;
+}
+
+uint32_t StringTableKey::hash() const {
+  return hash_field_ >> Name::kHashShift;
+}
+
 
 namespace {
 
@@ -673,3 +695,6 @@ void StringTable::NotifyElementsRemoved(int count) {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+
