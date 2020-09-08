@@ -53,6 +53,46 @@
     },
     {
       "key": {
+        "uuid": "0bf354f6_4b89372e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-08T09:59:43Z",
+      "side": 1,
+      "message": "I\u0027m not keen on this code here, it is kind of a hack due to the fact that NCI code can\u0027t deal with the optimization marker. Is there any reason why we can\u0027t just insert the NCI code into the optimized code-cache when it is used as a mid-tier, then have the tier-up check be a check of whether the optimized-code-cache entry \u003d\u003d the current code being executed? This would be closer to what we want for TurboProp too I think.",
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08b49d68_2360ecc2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-08T09:59:43Z",
+      "side": 1,
+      "message": "Again, it would be good if we could just use the entry in the optimized code-cache here without having to check for tiers (if we do the suggestion above).",
+      "range": {
+        "startLine": 1006,
+        "startChar": 6,
+        "endLine": 1008,
+        "endChar": 36
+      },
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64f3493d_6da07c79",
         "filename": "src/compiler/bytecode-graph-builder.cc",
         "patchSetId": 8
@@ -70,6 +110,23 @@
         "endLine": 1163,
         "endChar": 28
       },
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fb0d22_a1d562b4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3693,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-08T09:59:43Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen if the non-fallthrough blocks are marked deferred, the spills should only happen in the deferred blocks if the register allocator is doing its job.",
       "revId": "02f37a99291d40c3427d684c67a53c106795592b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
