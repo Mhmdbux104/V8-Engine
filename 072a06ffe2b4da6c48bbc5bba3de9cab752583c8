@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a69fb0d0_00ad55f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-08T13:16:48Z",
+      "side": 1,
+      "message": "PTAL at this re-land, diff is between patchset 1 and 2",
+      "revId": "072a06ffe2b4da6c48bbc5bba3de9cab752583c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
