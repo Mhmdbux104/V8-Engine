@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71e1f332_ea576704",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T12:22:31Z",
+      "side": 1,
+      "message": "Please explain briefly.",
+      "revId": "62db9d25fedf5bc32fcede76674bcf33f6010263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac39429_157fc458",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T12:22:31Z",
+      "side": 1,
+      "message": "Do you mean \u0027!\u003d 0\u0027? The point of this assertion is that kSupportsUnicode matches the actually supported flags, right? So we could actually check\n\n ExperimentalRegExp::kSupportsUnicode \u003d\u003d ((kAllowedFlags \u0026 JSRegExp::kUnicode) !\u003d 0)\n\nor so.",
+      "revId": "62db9d25fedf5bc32fcede76674bcf33f6010263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
