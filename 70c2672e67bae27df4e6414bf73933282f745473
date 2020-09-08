@@ -16,6 +16,57 @@
       "revId": "70c2672e67bae27df4e6414bf73933282f745473",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a202663_96d144de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-08T14:16:41Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "70c2672e67bae27df4e6414bf73933282f745473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6194407a_bda6edbe",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-08T14:16:41Z",
+      "side": 1,
+      "message": "nit: For symmetry, we should introduce kKindBits. Also we should put all constant definitions together, same with type definitions.",
+      "revId": "70c2672e67bae27df4e6414bf73933282f745473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8643e2b_0adb7a37",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-08T14:16:41Z",
+      "side": 1,
+      "message": "nit: Maybe add a passing test here like above.",
+      "revId": "70c2672e67bae27df4e6414bf73933282f745473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
