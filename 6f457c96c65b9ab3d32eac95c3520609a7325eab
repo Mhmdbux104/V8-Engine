@@ -103,6 +103,23 @@
       "revId": "6f457c96c65b9ab3d32eac95c3520609a7325eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e36e91de_c8d64ac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T12:35:46Z",
+      "side": 1,
+      "message": "rubberstamping mips/mips64",
+      "revId": "6f457c96c65b9ab3d32eac95c3520609a7325eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
