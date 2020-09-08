@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aa961f9_e4a0b54c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T12:53:21Z",
+      "side": 1,
+      "message": "Nice, lgtm.",
+      "revId": "afc12a6e86ce7a8ee63a27fe880d01e7a65b198c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74720a63_af82437d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T12:53:21Z",
+      "side": 1,
+      "message": "A bit more explicit, could we return the return value of Write here?",
+      "revId": "afc12a6e86ce7a8ee63a27fe880d01e7a65b198c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
