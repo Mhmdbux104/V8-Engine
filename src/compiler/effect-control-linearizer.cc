@@ -284,7 +284,8 @@ class EffectControlLinearizer {
 
   // Helper functions used in LowerDynamicCheckMaps
   void CheckPolymorphic(Node* feedback, Node* value_map, Node* handler,
-                        GraphAssemblerLabel<0>* done, Node* frame_state);
+                        GraphAssemblerLabel<0>* done, Node* frame_state,
+                        bool use_builtin);
   void ProcessMonomorphic(Node* handler, GraphAssemblerLabel<0>* done,
                           Node* frame_state, int slot, Node* vector);
   void BranchOnICState(int slot_index, Node* vector, Node* value_map,
@@ -1885,89 +1886,106 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
 void EffectControlLinearizer::CheckPolymorphic(Node* feedback_slot,
                                                Node* value_map, Node* handler,
                                                GraphAssemblerLabel<0>* done,
-                                               Node* frame_state) {
-  Node* weak_value_map = MakeWeakForComparison(value_map);
-  Node* feedback_slot_map =
-      __ LoadField(AccessBuilder::ForMap(), feedback_slot);
-  Node* is_weak_fixed_array_check =
-      __ TaggedEqual(feedback_slot_map, __ WeakFixedArrayMapConstant());
-  __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMegamorphicIC,
-                     FeedbackSource(), is_weak_fixed_array_check, frame_state,
-                     IsSafetyCheck::kCriticalSafetyCheck);
+                                               Node* frame_state,
+                                               bool use_builtin) {
+  if (use_builtin) {
+    Operator::Properties properties = Operator::kNoDeopt | Operator::kNoThrow;
+    Node* result = CallBuiltin(Builtins::kDynamicMapChecks, properties,
+                               feedback_slot, value_map, handler);
+    __ GotoIf(__ WordEqual(result, __ IntPtrConstant(0)), done);
+    __ DeoptimizeIf(DeoptimizeKind::kBailout, DeoptimizeReason::kMissingMap,
+                    FeedbackSource(),
+                    __ WordEqual(result, __ IntPtrConstant(1)), frame_state,
+                    IsSafetyCheck::kCriticalSafetyCheck);
+    __ DeoptimizeIf(DeoptimizeReason::kWrongHandler, FeedbackSource(),
+                    __ WordEqual(result, __ IntPtrConstant(2)), frame_state,
+                    IsSafetyCheck::kCriticalSafetyCheck);
+    __ Unreachable(done);
+  } else {
+    Node* weak_value_map = MakeWeakForComparison(value_map);
+    Node* feedback_slot_map =
+        __ LoadField(AccessBuilder::ForMap(), feedback_slot);
+    Node* is_weak_fixed_array_check =
+        __ TaggedEqual(feedback_slot_map, __ WeakFixedArrayMapConstant());
+    __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMegamorphicIC,
+                       FeedbackSource(), is_weak_fixed_array_check, frame_state,
+                       IsSafetyCheck::kCriticalSafetyCheck);
 
-  Node* length = ChangeSmiToInt32(
-      __ LoadField(AccessBuilder::ForWeakFixedArrayLength(), feedback_slot));
-  auto do_handler_check = __ MakeLabel(MachineRepresentation::kWord32);
+    Node* length = ChangeSmiToInt32(
+        __ LoadField(AccessBuilder::ForWeakFixedArrayLength(), feedback_slot));
+    auto do_handler_check = __ MakeLabel(MachineRepresentation::kWord32);
 
-  int kEntrySize = FeedbackIterator::kEntrySize;
-  GraphAssemblerLabel<0> labels[] = {__ MakeLabel(), __ MakeLabel(),
-                                     __ MakeLabel(), __ MakeLabel()};
+    int kEntrySize = FeedbackIterator::kEntrySize;
+    GraphAssemblerLabel<0> labels[] = {__ MakeLabel(), __ MakeLabel(),
+                                       __ MakeLabel(), __ MakeLabel()};
 
-  STATIC_ASSERT(FLAG_max_minimorphic_map_checks == arraysize(labels));
-  // The following generates a switch based on the length of the
-  // array:
-  //
-  // if length >= 4: goto labels[3]
-  // if length == 3: goto labels[2]
-  // if length == 2: goto labels[1]
-  // if length == 1: goto labels[0]
-  __ GotoIf(__ Int32LessThanOrEqual(__ Int32Constant(4 * kEntrySize), length),
-            &labels[3]);
-  __ GotoIf(__ Word32Equal(length, __ Int32Constant(3 * kEntrySize)),
-            &labels[2]);
-  __ GotoIf(__ Word32Equal(length, __ Int32Constant(2 * kEntrySize)),
-            &labels[1]);
-  __ GotoIf(__ Word32Equal(length, __ Int32Constant(1 * kEntrySize)),
-            &labels[0]);
+    STATIC_ASSERT(FLAG_max_minimorphic_map_checks == arraysize(labels));
+    // The following generates a switch based on the length of the
+    // array:
+    //
+    // if length >= 4: goto labels[3]
+    // if length == 3: goto labels[2]
+    // if length == 2: goto labels[1]
+    // if length == 1: goto labels[0]
+    __ GotoIf(__ Int32LessThanOrEqual(__ Int32Constant(4 * kEntrySize), length),
+              &labels[3]);
+    __ GotoIf(__ Word32Equal(length, __ Int32Constant(3 * kEntrySize)),
+              &labels[2]);
+    __ GotoIf(__ Word32Equal(length, __ Int32Constant(2 * kEntrySize)),
+              &labels[1]);
+    __ GotoIf(__ Word32Equal(length, __ Int32Constant(1 * kEntrySize)),
+              &labels[0]);
 
-  // We should never have an polymorphic feedback array of size 0.
-  __ Unreachable(done);
+    // We should never have an polymorphic feedback array of size 0.
+    __ Unreachable(done);
 
-  // This loop generates code like this to do the dynamic map check:
-  //
-  // labels[3]:
-  //   maybe_map = load(feedback_slot, i)
-  //   if weak_value_map == maybe_map goto handler_check
-  //   goto labels[2]
-  // labels[2]:
-  //   maybe_map = load(feedback_slot, i - 1)
-  //   if weak_value_map == maybe_map goto handler_check
-  //   goto labels[1]
-  // labels[1]:
-  //   maybe_map = load(feedback_slot, i - 2)
-  //   if weak_value_map == maybe_map goto handler_check
-  //   goto labels[0]
-  // labels[0]:
-  //   maybe_map = load(feedback_slot, i - 3)
-  //   if weak_value_map == maybe_map goto handler_check
-  //   bailout
-  for (int i = arraysize(labels) - 1; i >= 0; i--) {
-    __ Bind(&labels[i]);
-    Node* maybe_map = __ LoadField(
-        AccessBuilder::ForWeakFixedArraySlot(i * kEntrySize), feedback_slot);
-    Node* map_check = __ TaggedEqual(maybe_map, weak_value_map);
+    // This loop generates code like this to do the dynamic map check:
+    //
+    // labels[3]:
+    //   maybe_map = load(feedback_slot, i)
+    //   if weak_value_map == maybe_map goto handler_check
+    //   goto labels[2]
+    // labels[2]:
+    //   maybe_map = load(feedback_slot, i - 1)
+    //   if weak_value_map == maybe_map goto handler_check
+    //   goto labels[1]
+    // labels[1]:
+    //   maybe_map = load(feedback_slot, i - 2)
+    //   if weak_value_map == maybe_map goto handler_check
+    //   goto labels[0]
+    // labels[0]:
+    //   maybe_map = load(feedback_slot, i - 3)
+    //   if weak_value_map == maybe_map goto handler_check
+    //   bailout
+    for (int i = arraysize(labels) - 1; i >= 0; i--) {
+      __ Bind(&labels[i]);
+      Node* maybe_map = __ LoadField(
+          AccessBuilder::ForWeakFixedArraySlot(i * kEntrySize), feedback_slot);
+      Node* map_check = __ TaggedEqual(maybe_map, weak_value_map);
 
-    int handler_index = (i * kEntrySize) + FeedbackIterator::kHandlerOffset;
-    __ GotoIf(map_check, &do_handler_check, __ Int32Constant(handler_index));
-    if (i > 0) {
-      __ Goto(&labels[i - 1]);
-    } else {
-      // TODO(turbofan): Add support for gasm->Deoptimize.
-      __ DeoptimizeIf(DeoptimizeKind::kBailout, DeoptimizeReason::kMissingMap,
-                      FeedbackSource(), __ IntPtrConstant(1),
-                      FrameState(frame_state));
-      __ Unreachable(done);
+      int handler_index = (i * kEntrySize) + FeedbackIterator::kHandlerOffset;
+      __ GotoIf(map_check, &do_handler_check, __ Int32Constant(handler_index));
+      if (i > 0) {
+        __ Goto(&labels[i - 1]);
+      } else {
+        // TODO(turbofan): Add support for gasm->Deoptimize.
+        __ DeoptimizeIf(DeoptimizeKind::kBailout, DeoptimizeReason::kMissingMap,
+                        FeedbackSource(), __ IntPtrConstant(1),
+                        FrameState(frame_state));
+        __ Unreachable(done);
+      }
     }
-  }
 
-  __ Bind(&do_handler_check);
-  Node* handler_index = do_handler_check.PhiAt(0);
-  Node* maybe_handler = __ LoadElement(
-      AccessBuilder::ForWeakFixedArrayElement(), feedback_slot, handler_index);
-  __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
-                     __ TaggedEqual(maybe_handler, handler), frame_state,
-                     IsSafetyCheck::kCriticalSafetyCheck);
-  __ Goto(done);
+    __ Bind(&do_handler_check);
+    Node* handler_index = do_handler_check.PhiAt(0);
+    Node* maybe_handler =
+        __ LoadElement(AccessBuilder::ForWeakFixedArrayElement(), feedback_slot,
+                       handler_index);
+    __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
+                       __ TaggedEqual(maybe_handler, handler), frame_state,
+                       IsSafetyCheck::kCriticalSafetyCheck);
+    __ Goto(done);
+  }
 }
 
 void EffectControlLinearizer::ProcessMonomorphic(Node* handler,
@@ -2076,7 +2094,7 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
     // So it is not equired to migrate the instance for polymorphic case.
     // When we change dynamic map checks to check only four maps re-evaluate
     // if this is required.
-    CheckPolymorphic(poly_array, value_map, handler, &done, frame_state);
+    CheckPolymorphic(poly_array, value_map, handler, &done, frame_state, true);
   } else {
     DCHECK_EQ(p.state(), DynamicCheckMapsParameters::kPolymorphic);
     Node* feedback_slot = __ LoadField(
@@ -2089,7 +2107,8 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
     __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMonomorphicIC,
                        FeedbackSource(), is_poly_or_megamorphic, frame_state,
                        IsSafetyCheck::kCriticalSafetyCheck);
-    CheckPolymorphic(feedback_slot, value_map, handler, &done, frame_state);
+    CheckPolymorphic(feedback_slot, value_map, handler, &done, frame_state,
+                     false);
   }
   __ Bind(&done);
 }
