@@ -51,6 +51,24 @@
       "revId": "6529db41b4ce95335e80486a5e83602ce88e4202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fdb18b7_af6a7fe9",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T10:06:49Z",
+      "side": 1,
+      "message": "Smis aren\u0027t allocated on the heap",
+      "parentUuid": "c1574f54_d0cd16ec",
+      "revId": "6529db41b4ce95335e80486a5e83602ce88e4202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
