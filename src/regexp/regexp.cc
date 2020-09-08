@@ -175,6 +175,7 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
   bool has_been_compiled = false;
 
   if (FLAG_enable_experimental_regexp_engine &&
+      parse_result.capture_count == 0 &&
       ExperimentalRegExp::CanBeHandled(parse_result.tree, flags, &zone)) {
     ExperimentalRegExp::Initialize(isolate, re, pattern, flags,
                                    parse_result.capture_count);
