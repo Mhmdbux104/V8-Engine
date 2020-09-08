@@ -83,6 +83,13 @@ void ExperimentalRegExp::Compile(Isolate* isolate, Handle<JSRegExp> re) {
   Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpExperimentalTrampoline);
   re->SetDataAt(JSRegExp::kIrregexpLatin1CodeIndex, *trampoline);
   re->SetDataAt(JSRegExp::kIrregexpUC16CodeIndex, *trampoline);
+
+  if (parse_result.capture_name_map.is_null()) {
+    re->SetDataAt(JSRegExp::kIrregexpCaptureNameMapIndex, Smi::zero());
+  } else {
+    re->SetDataAt(JSRegExp::kIrregexpCaptureNameMapIndex,
+                  *parse_result.capture_name_map);
+  }
 }
 
 Vector<RegExpInstruction> AsInstructionSequence(ByteArray raw_bytes) {
@@ -92,8 +99,6 @@ Vector<RegExpInstruction> AsInstructionSequence(ByteArray raw_bytes) {
   DCHECK_EQ(sizeof(RegExpInstruction) * inst_num, raw_bytes.length());
   return Vector<RegExpInstruction>(inst_begin, inst_num);
 }
-
-using MatchRange = ExperimentalRegExpInterpreter::MatchRange;
 
 // Returns the number of matches.
 int32_t ExperimentalRegExp::ExecRaw(JSRegExp regexp, String subject,
@@ -120,18 +125,14 @@ int32_t ExperimentalRegExp::ExecRaw(JSRegExp regexp, String subject,
   DCHECK(subject.IsFlat());
   String::FlatContent subject_content = subject.GetFlatContent(no_gc);
 
-  DCHECK_EQ(output_register_count % 2, 0);
-  MatchRange* matches = reinterpret_cast<MatchRange*>(output_registers);
-  const int32_t max_match_num = output_register_count / 2;
-
   if (subject_content.IsOneByte()) {
     return ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
-        bytecode, subject_content.ToOneByteVector(), subject_index, matches,
-        max_match_num);
+        bytecode, subject_content.ToOneByteVector(), subject_index,
+        output_registers, output_register_count);
   } else {
     return ExperimentalRegExpInterpreter::FindMatchesNfaTwoByte(
-        bytecode, subject_content.ToUC16Vector(), subject_index, matches,
-        max_match_num);
+        bytecode, subject_content.ToUC16Vector(), subject_index,
+        output_registers, output_register_count);
   }
 }
 
@@ -177,12 +178,17 @@ MaybeHandle<Object> ExperimentalRegExp::Exec(
 
   subject = String::Flatten(isolate, subject);
 
-  MatchRange match;
-
-  int32_t* output_registers = &match.begin;
-  int32_t output_register_count = sizeof(MatchRange) / sizeof(int32_t);
-
   int capture_count = regexp->CaptureCount();
+  int output_register_count = (capture_count + 1) * 2;
+
+  int32_t* output_registers;
+  std::unique_ptr<int32_t[]> output_registers_release;
+  if (output_register_count <= Isolate::kJSRegexpStaticOffsetsVectorSize) {
+    output_registers = isolate->jsregexp_static_offsets_vector();
+  } else {
+    output_registers = NewArray<int32_t>(output_register_count);
+    output_registers_release.reset(output_registers);
+  }
 
   int num_matches = ExecRaw(*regexp, *subject, output_registers,
                             output_register_count, subject_index);
