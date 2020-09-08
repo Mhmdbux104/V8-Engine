@@ -16,6 +16,23 @@
       "revId": "9a3c85049f112e234301d44c4c1e4b64908e026a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75f9dd54_4bfebef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T04:57:53Z",
+      "side": 1,
+      "message": "Started two pinpoint jobs:\n\ndesktop https://pinpoint-dot-chromeperf.appspot.com/job/126e087f920000\nmobile https://pinpoint-dot-chromeperf.appspot.com/job/12260f3f920000\n",
+      "revId": "9a3c85049f112e234301d44c4c1e4b64908e026a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
