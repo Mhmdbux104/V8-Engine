@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0d5dccf_af379135",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 6246,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-08T07:58:13Z",
+      "side": 1,
+      "message": "This could be moved to e.g. linkage.h/c-linkage.cc, but then I\u0027m not sure where to declare the EncodedCSignature.",
+      "range": {
+        "startLine": 6246,
+        "startChar": 29,
+        "endLine": 6246,
+        "endChar": 55
+      },
+      "revId": "ebe7a197362b468d58685bbb514093e6715ffd77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
