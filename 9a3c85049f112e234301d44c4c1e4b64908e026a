@@ -51,6 +51,24 @@
       "revId": "9a3c85049f112e234301d44c4c1e4b64908e026a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88c54cc8_7cbac43a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T08:18:36Z",
+      "side": 1,
+      "message": "Oh I just noticed \u0027Tests and other platforms probably won\u0027t\u0027, that may explain why pinpoint/chromium builds fail.\n\nNext attempt, on top of 6131eb90782351c0d5d3077fd5765d2099b3bf67: https://pinpoint-dot-chromeperf.appspot.com/job/1353681b920000",
+      "parentUuid": "08c1910e_9baab92c",
+      "revId": "9a3c85049f112e234301d44c4c1e4b64908e026a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
