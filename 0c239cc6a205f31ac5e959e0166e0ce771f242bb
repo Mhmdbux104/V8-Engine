@@ -22,6 +22,30 @@
       "revId": "0c239cc6a205f31ac5e959e0166e0ce771f242bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21bf73c7_53c4e564",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-08T10:40:00Z",
+      "side": 1,
+      "message": "I didn\u0027t know how to map that to a variant here in this status o.O",
+      "parentUuid": "bab7d3ad_0672a00b",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "0c239cc6a205f31ac5e959e0166e0ce771f242bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
