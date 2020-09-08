@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ddb9a712_8ad15238",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T15:18:53Z",
+      "side": 1,
+      "message": "All the write barrier and weak ref stuff doesn\u0027t really make sense here, since we\u0027re not deserializing into a slot; if I were to call ReadData, I\u0027d have to create a \"fake\" on-stack slot like ReadObject() does.",
+      "parentUuid": "cf0da8ad_2d91ad83",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "333adec0_98950ab5",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 5
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Still confused, is this DCHECK impl / the comment still correct with your latest changes?",
       "parentUuid": "8c41a263_478c2674",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41169434_198990f7",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T15:18:53Z",
+      "side": 1,
+      "message": "It is, RegisterObjectIsPending is only called by deferring or by SerializeObject, and the latter is necessarily the last call (so all calls before the last had to be defer calls).",
+      "parentUuid": "00b33cc4_cbf46a64",
       "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
