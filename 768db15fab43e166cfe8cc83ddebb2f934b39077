@@ -33,6 +33,24 @@
       "revId": "768db15fab43e166cfe8cc83ddebb2f934b39077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0594a927_16168bd9",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-08T11:08:13Z",
+      "side": 1,
+      "message": "The interpreter is currently not aware of whether we\u0027re in unicode mode or not. Not sure whether it will necessarily need to be aware of this at some point or whether unicode can be handled entirely in the compiler. I\u0027ve added a TODO for now.",
+      "parentUuid": "cb26622c_32640207",
+      "revId": "768db15fab43e166cfe8cc83ddebb2f934b39077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
