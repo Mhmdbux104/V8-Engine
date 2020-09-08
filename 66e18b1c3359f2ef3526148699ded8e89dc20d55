@@ -33,6 +33,92 @@
       "revId": "66e18b1c3359f2ef3526148699ded8e89dc20d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57a61464_63b641c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T08:44:05Z",
+      "side": 1,
+      "message": "interpreter lgtm with nits",
+      "revId": "66e18b1c3359f2ef3526148699ded8e89dc20d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e715dcd_02a385bf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 6602,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T08:44:05Z",
+      "side": 1,
+      "message": "nit: add a new overload, without the index, to FeedbackSlotCache::Get",
+      "range": {
+        "startLine": 6602,
+        "startChar": 43,
+        "endLine": 6602,
+        "endChar": 46
+      },
+      "revId": "66e18b1c3359f2ef3526148699ded8e89dc20d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22bbca90_032c92c9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 6607,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T08:44:05Z",
+      "side": 1,
+      "message": "nit: add a new overload, without the index, to FeedbackSlotCache::Put",
+      "range": {
+        "startLine": 6607,
+        "startChar": 25,
+        "endLine": 6607,
+        "endChar": 28
+      },
+      "revId": "66e18b1c3359f2ef3526148699ded8e89dc20d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "275b3b4d_ced251a9",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T08:44:05Z",
+      "side": 1,
+      "message": "nit: update comment to include slot index",
+      "range": {
+        "startLine": 556,
+        "startChar": 39,
+        "endLine": 556,
+        "endChar": 52
+      },
+      "revId": "66e18b1c3359f2ef3526148699ded8e89dc20d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
