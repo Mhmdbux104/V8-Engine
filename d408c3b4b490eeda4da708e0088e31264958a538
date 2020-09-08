@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "bc62dce6_f8d376a8",
+        "filename": "src/codegen/interface-descriptors.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-08T08:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "683f9e1e_09ebec50",
+      "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "116ab986_c06c3373",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 24
@@ -76,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "e8bc761b_d98769cc",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-08T08:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116ab986_c06c3373",
+      "range": {
+        "startLine": 824,
+        "startChar": 51,
+        "endLine": 824,
+        "endChar": 65
+      },
+      "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dbe1434_c8960f61",
         "filename": "src/codegen/interface-descriptors.h",
         "patchSetId": 24
@@ -90,6 +132,24 @@
       "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7625043e_91fea7ab",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-08T08:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dbe1434_c8960f61",
+      "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -113,6 +173,30 @@
       "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d81afdcc_d93435a5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4730,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-08T08:37:31Z",
+      "side": 1,
+      "message": "Afaics, it\u0027s not overshared, it\u0027s undershared 😊\n\n(GetCachedLoadICSlot just gets a new slot if the expression is not a variable proxy, and here it isn\u0027t.)\n\n-\u003e Implemented proper sharing.",
+      "parentUuid": "99f7265a_15f6e01e",
+      "range": {
+        "startLine": 4730,
+        "startChar": 24,
+        "endLine": 4730,
+        "endChar": 43
+      },
+      "revId": "d408c3b4b490eeda4da708e0088e31264958a538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
