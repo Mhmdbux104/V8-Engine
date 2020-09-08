@@ -33,6 +33,24 @@
       "revId": "eb31696cc0a5d5dd1d8d0b8bd7163ff0ea0d00af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aaba25a_598d08ba",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T13:25:36Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "9ea11b19_0cde1823",
+      "revId": "eb31696cc0a5d5dd1d8d0b8bd7163ff0ea0d00af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
