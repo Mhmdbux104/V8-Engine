@@ -451,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "3ca47fb1_49215f2a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-08T11:04:28Z",
+      "side": 1,
+      "message": "This was my other option, but I wanted to keep this a runtime flag to run pinpoint jobs.. I\u0027ll change it to be compile time for now and we can revisit if it gets too tedius.",
+      "parentUuid": "73ff7300_821087c5",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e8a1602_2c065b68",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -825,6 +843,24 @@
     },
     {
       "key": {
+        "uuid": "1cbf281a_8935e97c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-08T11:04:28Z",
+      "side": 1,
+      "message": "\u003e The lowered dynamic map check produces a ~160 byte instruction sequence at each map check. That seems a bit big.. Did you consider moving the actual map check (maybe just for the polymorphic case) to a builtin, and just calling DynamicCheckMaps(handler, value_map) from the optimized code? The builtin could return passed/not-passed. If we take the builtin approach, IMO we should move straight there and not do these ECL modifications first.\n\nAs discussed offline, the hybrid approach will fix this problem.",
+      "parentUuid": "0e2df50e_f51b6dc1",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edd19dac_58198f83",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -875,6 +911,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad55d114_cbd38023",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6439,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-08T11:04:28Z",
+      "side": 1,
+      "message": "As I explained in the other comment, BuildIsWeakReferenceTo converts each weakly held map in the feedback vector to be strongly held and then does the comparison against the incoming strongly held map.\n\nMakeWeakForComparison converts the incoming strongly held map to be weak and then does a comparison against each weakly held map in the feedback vector.\n\nInstead of converting each map in feedback vector to be strongly held, we now only need to convert the incoming map to be weakly held.",
+      "parentUuid": "038dc283_d564a670",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1011,6 +1065,24 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a5bd5b_38a20050",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-08T11:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4aa7cf_b4930fb9",
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1153,6 +1225,30 @@
       "revId": "68dfa8d623173496420923d9f689ff27986a833f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cad84d3b_9da50a63",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-08T11:04:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50833092_4f8964d4",
+      "range": {
+        "startLine": 737,
+        "startChar": 35,
+        "endLine": 737,
+        "endChar": 36
+      },
+      "revId": "68dfa8d623173496420923d9f689ff27986a833f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
