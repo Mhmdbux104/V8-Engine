@@ -59,6 +59,8 @@ enum class OddballType : uint8_t {
   V(ObjectBoilerplateDescription)                   \
   /* Subtypes of FixedArrayBase */                  \
   V(FixedDoubleArray)                               \
+  /* Subtypes of Name */                            \
+  V(InternalizedString)                             \
   /* Subtypes of HeapObject */                      \
   V(ArrayBoilerplateDescription)                    \
   V(HeapNumber)
@@ -85,7 +87,6 @@ enum class OddballType : uint8_t {
   V(BytecodeArray)                            \
   V(FixedArray)                               \
   /* Subtypes of Name */                      \
-  V(InternalizedString)                       \
   V(String)                                   \
   V(Symbol)                                   \
   /* Subtypes of JSReceiver */                \
