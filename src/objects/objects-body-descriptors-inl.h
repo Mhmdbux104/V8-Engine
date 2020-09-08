@@ -510,7 +510,7 @@ class FeedbackVector::BodyDescriptor final : public BodyDescriptorBase {
     return offset == kSharedFunctionInfoOffset ||
            offset == kOptimizedCodeWeakOrSmiOffset ||
            offset == kClosureFeedbackCellArrayOffset ||
-           offset >= kFeedbackSlotsOffset;
+           offset >= kRawFeedbackSlotsOffset;
   }
 
   template <typename ObjectVisitor>
@@ -519,7 +519,7 @@ class FeedbackVector::BodyDescriptor final : public BodyDescriptorBase {
     IteratePointer(obj, kSharedFunctionInfoOffset, v);
     IterateMaybeWeakPointer(obj, kOptimizedCodeWeakOrSmiOffset, v);
     IteratePointer(obj, kClosureFeedbackCellArrayOffset, v);
-    IterateMaybeWeakPointers(obj, kFeedbackSlotsOffset, object_size, v);
+    IterateMaybeWeakPointers(obj, kRawFeedbackSlotsOffset, object_size, v);
   }
 
   static inline int SizeOf(Map map, HeapObject obj) {
