@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae5228e5_4601c534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T10:29:24Z",
+      "side": 1,
+      "message": "LGTM with the check/todo mentioned below.",
+      "revId": "768db15fab43e166cfe8cc83ddebb2f934b39077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb26622c_32640207",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T10:29:24Z",
+      "side": 1,
+      "message": "This may be more involved in unicode mode, see https://tc39.es/ecma262/#sec-advancestringindex. Please either implement, or check we are not in unicode mode and add a todo mentioning AdvanceStringIndex.",
+      "revId": "768db15fab43e166cfe8cc83ddebb2f934b39077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
