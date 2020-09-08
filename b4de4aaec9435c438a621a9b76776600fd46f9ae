@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aa16a959_fc341e97",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T13:21:49Z",
+      "side": 1,
+      "message": "Interesting point -- I think it\u0027s slightly nicer that we have the implicit DCHECK for kNewObject here, to catch serialization errors where deferred objects are e.g. backrefs, and I don\u0027t see a reason to waste cycles switching over the bytecode, but I can change it to ReadData/parameter-less-ReadObject if you want.\n\nWDYT?",
+      "parentUuid": "314c921a_38190210",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "333adec0_98950ab5",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8c41a263_478c2674",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T13:21:49Z",
+      "side": 1,
+      "message": "Good point, I can just call RegisterObjectIsPending in when enqueing the deferred object, and I can make PutPendingForwardReference do the map stuff.",
+      "parentUuid": "333adec0_98950ab5",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afcf949b_df516cf8",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 5
@@ -47,6 +83,30 @@
       "writtenOn": "2020-09-08T12:14:01Z",
       "side": 1,
       "message": "Could/should all this move inside QueueDeferredObject?",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 603,
+        "endChar": 24
+      },
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46e946e_813ae992",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T13:21:49Z",
+      "side": 1,
+      "message": "Hm, enqueueing the object and emitting a forward ref for the slot feel like two different things. Same as the old code separated enqueuing and emitting kDeferred.\n\nCalling RegisterObjectIsPending makes sense though. I could wrap these three operations in a Defer method, but that feels superfluous?",
+      "parentUuid": "afcf949b_df516cf8",
       "range": {
         "startLine": 595,
         "startChar": 4,
