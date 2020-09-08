@@ -792,11 +792,12 @@ class V8_EXPORT_PRIVATE FeedbackIterator final {
   Map map() { return map_; }
   MaybeObject handler() { return handler_; }
 
+  static constexpr int kEntrySize = 2;
+  static constexpr int kHandlerOffset = 1;
+
  private:
   void AdvancePolymorphic();
   enum State { kMonomorphic, kPolymorphic, kOther };
-  static constexpr int kEntrySize = 2;
-  static constexpr int kHandlerOffset = 1;
 
   Handle<WeakFixedArray> polymorphic_feedback_;
   Map map_;
