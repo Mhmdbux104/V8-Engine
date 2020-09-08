@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "314c921a_38190210",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T12:14:01Z",
+      "side": 1,
+      "message": "Reading this, I wonder if we couldn\u0027t reuse ReadData here as well instead of inlining the NewObject case. Was there a specific reason to do it this way?",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333adec0_98950ab5",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T12:14:01Z",
+      "side": 1,
+      "message": "I think I need a bit more explanation here. There are now two entry-points into the forward-refs system, and they are different how/why? Rephrasing, why don\u0027t deferred objects call RegisterObjectIsPending? (I realize the comment may already be explaining this but I got somewhat lost in the explanation.)\n\nAlso, please consider a dedicated helper function for adding a deferred object to the map.",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcf949b_df516cf8",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T12:14:01Z",
+      "side": 1,
+      "message": "Could/should all this move inside QueueDeferredObject?",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 603,
+        "endChar": 24
+      },
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
