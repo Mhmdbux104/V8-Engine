@@ -7,7 +7,6 @@
 
 #include "src/ast/ast-traversal-visitor.h"
 #include "src/base/macros.h"
-
 #ifdef DEBUG
 #include <set>
 #endif

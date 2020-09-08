@@ -8,9 +8,7 @@
 #include <map>
 
 #include "src/heap/marking-worklist-inl.h"
-#include "src/objects/heap-object-inl.h"
 #include "src/objects/heap-object.h"
-#include "src/objects/instance-type-inl.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/map.h"
 #include "src/objects/objects-definitions.h"

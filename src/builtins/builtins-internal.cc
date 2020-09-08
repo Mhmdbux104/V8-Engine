@@ -5,8 +5,11 @@
 #include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/interface-descriptors.h"
+#include "src/handles/handles-inl.h"
 #include "src/logging/counters.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

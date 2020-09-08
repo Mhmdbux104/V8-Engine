@@ -42,7 +42,7 @@ class ConcurrentAllocator {
         space_(space),
         lab_(LocalAllocationBuffer::InvalidBuffer()) {}
 
-  inline AllocationResult AllocateRaw(int object_size,
+  AllocationResult AllocateRaw(int object_size,
                                       AllocationAlignment alignment,
                                       AllocationOrigin origin);
 
@@ -56,7 +56,7 @@ class ConcurrentAllocator {
       int object_size, AllocationAlignment alignment, AllocationOrigin origin);
   bool EnsureLab(AllocationOrigin origin);
 
-  inline AllocationResult AllocateInLab(int object_size,
+  AllocationResult AllocateInLab(int object_size,
                                         AllocationAlignment alignment,
                                         AllocationOrigin origin);
 

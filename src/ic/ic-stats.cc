@@ -6,9 +6,15 @@
 
 #include "src/init/v8.h"
 #include "src/logging/counters.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/objects.h"
+#include "src/objects/script.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/tracing/traced-value.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

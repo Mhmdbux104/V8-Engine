@@ -4,14 +4,20 @@
 
 #include "src/common/message-template.h"
 #include "src/execution/arguments-inl.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
+#include "src/numbers/conversions.h"
 #include "src/objects/elements.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/runtime/runtime.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

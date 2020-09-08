@@ -6,7 +6,6 @@
 #define V8_INSPECTOR_STRING_UTIL_H_
 
 #include <stdint.h>
-
 #include <memory>
 
 #include "../../third_party/inspector_protocol/crdtp/protocol_core.h"

@@ -19,7 +19,7 @@ namespace internal {
 // can.
 class CustomArgumentsBase : public Relocatable {
  protected:
-  explicit inline CustomArgumentsBase(Isolate* isolate);
+  explicit CustomArgumentsBase(Isolate* isolate);
 };
 
 template <typename T>
@@ -77,48 +77,48 @@ class PropertyCallbackArguments
   // -------------------------------------------------------------------------
   // Accessor Callbacks
   // Also used for AccessorSetterCallback.
-  inline Handle<Object> CallAccessorSetter(Handle<AccessorInfo> info,
+  Handle<Object> CallAccessorSetter(Handle<AccessorInfo> info,
                                            Handle<Name> name,
                                            Handle<Object> value);
   // Also used for AccessorGetterCallback, AccessorNameGetterCallback.
-  inline Handle<Object> CallAccessorGetter(Handle<AccessorInfo> info,
+  Handle<Object> CallAccessorGetter(Handle<AccessorInfo> info,
                                            Handle<Name> name);
 
   // -------------------------------------------------------------------------
   // Named Interceptor Callbacks
-  inline Handle<Object> CallNamedQuery(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallNamedQuery(Handle<InterceptorInfo> interceptor,
                                        Handle<Name> name);
-  inline Handle<Object> CallNamedGetter(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallNamedGetter(Handle<InterceptorInfo> interceptor,
                                         Handle<Name> name);
-  inline Handle<Object> CallNamedSetter(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallNamedSetter(Handle<InterceptorInfo> interceptor,
                                         Handle<Name> name,
                                         Handle<Object> value);
-  inline Handle<Object> CallNamedDefiner(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallNamedDefiner(Handle<InterceptorInfo> interceptor,
                                          Handle<Name> name,
                                          const v8::PropertyDescriptor& desc);
-  inline Handle<Object> CallNamedDeleter(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallNamedDeleter(Handle<InterceptorInfo> interceptor,
                                          Handle<Name> name);
-  inline Handle<Object> CallNamedDescriptor(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallNamedDescriptor(Handle<InterceptorInfo> interceptor,
                                             Handle<Name> name);
-  inline Handle<JSObject> CallNamedEnumerator(
+  Handle<JSObject> CallNamedEnumerator(
       Handle<InterceptorInfo> interceptor);
 
   // -------------------------------------------------------------------------
   // Indexed Interceptor Callbacks
-  inline Handle<Object> CallIndexedQuery(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallIndexedQuery(Handle<InterceptorInfo> interceptor,
                                          uint32_t index);
-  inline Handle<Object> CallIndexedGetter(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallIndexedGetter(Handle<InterceptorInfo> interceptor,
                                           uint32_t index);
-  inline Handle<Object> CallIndexedSetter(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallIndexedSetter(Handle<InterceptorInfo> interceptor,
                                           uint32_t index, Handle<Object> value);
-  inline Handle<Object> CallIndexedDefiner(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallIndexedDefiner(Handle<InterceptorInfo> interceptor,
                                            uint32_t index,
                                            const v8::PropertyDescriptor& desc);
-  inline Handle<Object> CallIndexedDeleter(Handle<InterceptorInfo> interceptor,
+  Handle<Object> CallIndexedDeleter(Handle<InterceptorInfo> interceptor,
                                            uint32_t index);
-  inline Handle<Object> CallIndexedDescriptor(
+  Handle<Object> CallIndexedDescriptor(
       Handle<InterceptorInfo> interceptor, uint32_t index);
-  inline Handle<JSObject> CallIndexedEnumerator(
+  Handle<JSObject> CallIndexedEnumerator(
       Handle<InterceptorInfo> interceptor);
 
  private:
@@ -130,17 +130,17 @@ class PropertyCallbackArguments
    * and used if it's been set to anything inside the callback.
    * New style callbacks always use the return value.
    */
-  inline Handle<JSObject> CallPropertyEnumerator(
+  Handle<JSObject> CallPropertyEnumerator(
       Handle<InterceptorInfo> interceptor);
 
-  inline Handle<Object> BasicCallIndexedGetterCallback(
+  Handle<Object> BasicCallIndexedGetterCallback(
       IndexedPropertyGetterCallback f, uint32_t index, Handle<Object> info);
-  inline Handle<Object> BasicCallNamedGetterCallback(
+  Handle<Object> BasicCallNamedGetterCallback(
       GenericNamedPropertyGetterCallback f, Handle<Name> name,
       Handle<Object> info, Handle<Object> receiver = Handle<Object>());
 
-  inline JSObject holder();
-  inline Object receiver();
+  JSObject holder();
+  Object receiver();
 
   // Don't copy PropertyCallbackArguments, because they would both have the
   // same prev_ pointer.
@@ -172,10 +172,10 @@ class FunctionCallbackArguments
    * and used if it's been set to anything inside the callback.
    * New style callbacks always use the return value.
    */
-  inline Handle<Object> Call(CallHandlerInfo handler);
+  Handle<Object> Call(CallHandlerInfo handler);
 
  private:
-  inline JSObject holder();
+  JSObject holder();
 
   internal::Address* argv_;
   int argc_;

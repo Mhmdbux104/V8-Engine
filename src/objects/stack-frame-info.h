@@ -7,7 +7,6 @@
 
 #include "src/objects/struct.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -20,18 +19,18 @@ class WasmInstanceObject;
 class StackFrameInfo
     : public TorqueGeneratedStackFrameInfo<StackFrameInfo, Struct> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   // Wasm frames only: function_offset instead of promise_combinator_index.
-  DECL_INT_ACCESSORS(function_offset)
-  DECL_BOOLEAN_ACCESSORS(is_eval)
-  DECL_BOOLEAN_ACCESSORS(is_constructor)
-  DECL_BOOLEAN_ACCESSORS(is_wasm)
-  DECL_BOOLEAN_ACCESSORS(is_asmjs_wasm)
-  DECL_BOOLEAN_ACCESSORS(is_user_java_script)
-  DECL_BOOLEAN_ACCESSORS(is_toplevel)
-  DECL_BOOLEAN_ACCESSORS(is_async)
-  DECL_BOOLEAN_ACCESSORS(is_promise_all)
-  DECL_BOOLEAN_ACCESSORS(is_promise_any)
+  DECL_INT_ACCESSORS_NONINLINE(function_offset)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_eval)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_constructor)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_wasm)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_asmjs_wasm)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_user_java_script)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_toplevel)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_async)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_promise_all)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_promise_any)
 
   // Dispatched behavior.
   DECL_PRINTER(StackFrameInfo)
@@ -40,7 +39,7 @@ class StackFrameInfo
   // Bit position in the flag, from least significant bit position.
   DEFINE_TORQUE_GENERATED_STACK_FRAME_INFO_FLAGS()
 
-  TQ_OBJECT_CONSTRUCTORS(StackFrameInfo)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(StackFrameInfo)
 };
 
 // This class is used to lazily initialize a StackFrameInfo object from
@@ -51,7 +50,7 @@ class StackFrameInfo
 class StackTraceFrame
     : public TorqueGeneratedStackTraceFrame<StackTraceFrame, Struct> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
 
   // Dispatched behavior.
   DECL_PRINTER(StackTraceFrame)
@@ -89,7 +88,7 @@ class StackTraceFrame
   static Handle<StackFrameInfo> GetFrameInfo(Handle<StackTraceFrame> frame);
   static void InitializeFrameInfo(Handle<StackTraceFrame> frame);
 
-  TQ_OBJECT_CONSTRUCTORS(StackTraceFrame)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(StackTraceFrame)
 };
 
 // Small helper that retrieves the FrameArray from a stack-trace

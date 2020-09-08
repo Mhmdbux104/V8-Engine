@@ -15,13 +15,16 @@
 #include "src/heap/allocation-stats.h"
 #include "src/heap/basic-memory-chunk.h"
 #include "src/heap/combined-heap.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/incremental-marking.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/objects.h"
 #include "src/objects/property-details.h"
 #include "src/objects/string.h"
+#include "src/sanitizer/msan.h"
 #include "src/snapshot/read-only-deserializer.h"
 
 namespace v8 {

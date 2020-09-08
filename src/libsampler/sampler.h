@@ -12,7 +12,6 @@
 #include "include/v8.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
-
 #if V8_OS_POSIX && !V8_OS_CYGWIN && !V8_OS_FUCHSIA
 #define USE_SIGNALS
 #endif

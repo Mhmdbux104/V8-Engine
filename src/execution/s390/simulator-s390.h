@@ -14,10 +14,8 @@
 
 // globals.h defines USE_SIMULATOR.
 #include "src/common/globals.h"
-
 #if defined(USE_SIMULATOR)
 // Running with a simulator.
-
 #include "src/base/hashmap.h"
 #include "src/codegen/assembler.h"
 #include "src/codegen/s390/constants-s390.h"

@@ -14,7 +14,7 @@ namespace internal {
 
 class V8_EXPORT OSROptimizedCodeCache : public WeakFixedArray {
  public:
-  DECL_CAST(OSROptimizedCodeCache)
+  DECL_CAST_NONINLINE(OSROptimizedCodeCache)
 
   enum OSRCodeCacheConstants {
     kSharedOffset,
@@ -60,13 +60,13 @@ class V8_EXPORT OSROptimizedCodeCache : public WeakFixedArray {
   SharedFunctionInfo GetSFIFromEntry(int index);
   BailoutId GetBailoutIdFromEntry(int index);
 
-  inline int FindEntry(Handle<SharedFunctionInfo> shared, BailoutId osr_offset);
-  inline void ClearEntry(int src, Isolate* isolate);
-  inline void InitializeEntry(int entry, SharedFunctionInfo shared, Code code,
+  int FindEntry(Handle<SharedFunctionInfo> shared, BailoutId osr_offset);
+  void ClearEntry(int src, Isolate* isolate);
+  void InitializeEntry(int entry, SharedFunctionInfo shared, Code code,
                               BailoutId osr_offset);
-  inline void MoveEntry(int src, int dst, Isolate* isolate);
+  void MoveEntry(int src, int dst, Isolate* isolate);
 
-  OBJECT_CONSTRUCTORS(OSROptimizedCodeCache, WeakFixedArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(OSROptimizedCodeCache, WeakFixedArray);
 };
 
 }  // namespace internal

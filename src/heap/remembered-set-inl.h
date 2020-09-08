@@ -5,8 +5,9 @@
 #ifndef V8_HEAP_REMEMBERED_SET_INL_H_
 #define V8_HEAP_REMEMBERED_SET_INL_H_
 
-#include "src/common/ptr-compr-inl.h"
 #include "src/heap/remembered-set.h"
+
+#include "src/common/ptr-compr-inl.h"
 
 namespace v8 {
 namespace internal {

@@ -3,13 +3,10 @@
 // found in the LICENSE file.
 
 #include "src/base/platform/semaphore.h"
-
 #if V8_OS_MACOSX
 #include <dispatch/dispatch.h>
 #endif
-
 #include <errno.h>
-
 #include "src/base/logging.h"
 #include "src/base/platform/elapsed-timer.h"
 #include "src/base/platform/time.h"

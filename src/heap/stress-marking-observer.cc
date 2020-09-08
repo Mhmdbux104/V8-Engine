@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/heap/stress-marking-observer.h"
+
 #include "src/heap/incremental-marking.h"
 
 namespace v8 {

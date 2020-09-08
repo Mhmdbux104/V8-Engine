@@ -17,6 +17,7 @@
 #include "src/compiler/schedule.h"
 #include "src/compiler/state-values-utils.h"
 #include "src/deoptimizer/deoptimizer.h"
+#include "src/roots/is-root-handle-inl.h"
 #include "src/wasm/simd-shuffle.h"
 
 namespace v8 {

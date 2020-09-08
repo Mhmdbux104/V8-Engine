@@ -27,8 +27,8 @@ inline uint64_t HashSeed(ReadOnlyRoots roots);
 }  // namespace v8
 
 // See comment above for why this isn't at the top of the file.
-#include "src/objects/fixed-array-inl.h"
-#include "src/roots/roots-inl.h"
+#include "src/objects/fixed-array.h"
+#include "src/roots/roots.h"
 
 namespace v8 {
 namespace internal {

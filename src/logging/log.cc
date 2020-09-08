@@ -8,7 +8,8 @@
 #include <memory>
 #include <sstream>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
+#include "src/api/convert-inl.h"
 #include "src/base/platform/platform.h"
 #include "src/builtins/profile-data-reader.h"
 #include "src/codegen/bailout-reason.h"
@@ -18,30 +19,72 @@
 #include "src/diagnostics/perf-jit.h"
 #include "src/execution/isolate.h"
 #include "src/execution/runtime-profiler.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/combined-heap.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter.h"
 #include "src/libsampler/sampler.h"
 #include "src/logging/counters.h"
-#include "src/logging/log-inl.h"
+#include "src/logging/log.h"
 #include "src/logging/log-utils.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/objects.h"
+#include "src/objects/pod-array-inl.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/profiler/tick-sample.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/strings/string-stream.h"
-#include "src/strings/unicode-inl.h"
+#include "src/strings/unicode.h"
+#include "src/tracing/trace-event.h"
 #include "src/tracing/tracing-category-observer.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/version.h"
 #include "src/wasm/wasm-code-manager.h"
-#include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-engine.h"
+#include "src/wasm/wasm-objects.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
+
 
 namespace v8 {
 namespace internal {
+
+CodeEventListener::LogEventsAndTags Logger::ToNativeByScript(
+    CodeEventListener::LogEventsAndTags tag, Script script) {
+  if (script.type() != Script::TYPE_NATIVE) return tag;
+  switch (tag) {
+    case CodeEventListener::FUNCTION_TAG:
+      return CodeEventListener::NATIVE_FUNCTION_TAG;
+    case CodeEventListener::LAZY_COMPILE_TAG:
+      return CodeEventListener::NATIVE_LAZY_COMPILE_TAG;
+    case CodeEventListener::SCRIPT_TAG:
+      return CodeEventListener::NATIVE_SCRIPT_TAG;
+    default:
+      return tag;
+  }
+}
+
+void Logger::CallEventLogger(Isolate* isolate, const char* name, StartEnd se,
+                             bool expose_to_api) {
+  if (isolate->event_logger()) {
+    if (isolate->event_logger() == DefaultEventLoggerSentinel) {
+      LOG(isolate, TimerEvent(se, name));
+    } else if (expose_to_api) {
+      isolate->event_logger()(name, se);
+    }
+  }
+}
+
+template <class TimerEvent>
+void TimerEventScope<TimerEvent>::LogTimerEvent(Logger::StartEnd se) {
+  Logger::CallEventLogger(isolate_, TimerEvent::name(), se,
+                          TimerEvent::expose_to_api());
+}
+
 
 #define DECLARE_EVENT(ignore1, name) #name,
 static const char* kLogEventsNames[CodeEventListener::NUMBER_OF_LOG_EVENTS] = {
@@ -2296,3 +2339,4 @@ void ExistingCodeLogger::LogExistingFunction(
 
 }  // namespace internal
 }  // namespace v8
+

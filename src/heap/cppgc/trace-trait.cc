@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "include/cppgc/trace-trait.h"
-
 #include "src/heap/cppgc/gc-info-table.h"
 #include "src/heap/cppgc/heap-page.h"
 

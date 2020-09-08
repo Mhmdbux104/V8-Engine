@@ -6,10 +6,12 @@
 
 #include "src/base/platform/time.h"
 #include "src/execution/isolate.h"
-#include "src/execution/vm-state-inl.h"
-#include "src/heap/heap-inl.h"
+#include "src/execution/vm-state.h"
 #include "src/heap/heap.h"
+#include "src/heap/new-spaces.h"
 #include "src/init/v8.h"
+
+#include "src/tracing/trace-event.h"
 
 namespace v8 {
 namespace internal {

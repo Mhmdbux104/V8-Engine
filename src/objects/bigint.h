@@ -9,7 +9,6 @@
 #include "src/objects/objects.h"
 #include "src/objects/primitive-heap-object.h"
 #include "src/utils/utils.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -72,7 +71,7 @@ class BigIntBase : public PrimitiveHeapObject {
     return FIELD_SIZE(kOptionalPaddingOffset) > 0;
   }
 
-  DECL_CAST(BigIntBase)
+  DECL_CAST_NONINLINE(BigIntBase)
   DECL_VERIFIER(BigIntBase)
   DECL_PRINTER(BigIntBase)
 
@@ -102,7 +101,7 @@ class BigIntBase : public PrimitiveHeapObject {
 
   bool is_zero() const { return length() == 0; }
 
-  OBJECT_CONSTRUCTORS(BigIntBase, PrimitiveHeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(BigIntBase, PrimitiveHeapObject);
 };
 
 class FreshlyAllocatedBigInt : public BigIntBase {
@@ -118,7 +117,7 @@ class FreshlyAllocatedBigInt : public BigIntBase {
   //   (and no explicit operator is provided either).
 
  public:
-  inline static FreshlyAllocatedBigInt cast(Object object);
+  static FreshlyAllocatedBigInt cast(Object object);
   inline static FreshlyAllocatedBigInt unchecked_cast(Object o) {
     return bit_cast<FreshlyAllocatedBigInt>(o);
   }
@@ -136,7 +135,7 @@ class FreshlyAllocatedBigInt : public BigIntBase {
   // Only serves to make macros happy; other code should use IsBigInt.
   bool IsFreshlyAllocatedBigInt() const { return true; }
 
-  OBJECT_CONSTRUCTORS(FreshlyAllocatedBigInt, BigIntBase);
+  OBJECT_CONSTRUCTORS_NONINLINE(FreshlyAllocatedBigInt, BigIntBase);
 };
 
 // Arbitrary precision integers in JavaScript.
@@ -214,7 +213,7 @@ class BigInt : public BigIntBase {
   int Words64Count();
   void ToWordsArray64(int* sign_bit, int* words64_count, uint64_t* words);
 
-  DECL_CAST(BigInt)
+  DECL_CAST_NONINLINE(BigInt)
   void BigIntShortPrint(std::ostream& os);
 
   inline static int SizeFor(int length) {
@@ -267,7 +266,7 @@ class BigInt : public BigIntBase {
       Isolate* isolate, uint32_t bitfield,
       Vector<const uint8_t> digits_storage);
 
-  OBJECT_CONSTRUCTORS(BigInt, BigIntBase);
+  OBJECT_CONSTRUCTORS_NONINLINE(BigInt, BigIntBase);
 };
 
 }  // namespace internal

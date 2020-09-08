@@ -13,7 +13,6 @@
 #include <sys/resource.h>
 #include <sys/time.h>
 #include <sys/ucontext.h>
-
 #include <errno.h>
 #include <fcntl.h>  // open
 #include <limits.h>
@@ -23,11 +22,9 @@
 #include <sys/stat.h>   // open
 #include <sys/types.h>  // mmap & munmap
 #include <unistd.h>     // getpagesize
-
 #include <cmath>
 
 #undef MAP_TYPE
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform-posix.h"
 #include "src/base/platform/platform.h"

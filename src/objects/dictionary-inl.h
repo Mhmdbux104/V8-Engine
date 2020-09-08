@@ -5,14 +5,17 @@
 #ifndef V8_OBJECTS_DICTIONARY_INL_H_
 #define V8_OBJECTS_DICTIONARY_INL_H_
 
-#include "src/execution/isolate-utils-inl.h"
-#include "src/numbers/hash-seed-inl.h"
 #include "src/objects/dictionary.h"
-#include "src/objects/hash-table-inl.h"
-#include "src/objects/objects-inl.h"
-#include "src/objects/oddball.h"
-#include "src/objects/property-cell-inl.h"
 
+#include "src/execution/isolate-utils.h"
+#include "src/execution/isolate.h"
+#include "src/execution/local-isolate.h"
+#include "src/numbers/hash-seed-inl.h"
+#include "src/objects/hash-table-inl.h"
+#include "src/objects/name.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/property-cell.h"
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 

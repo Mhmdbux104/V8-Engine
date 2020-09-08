@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+
+#include 'src/objects/api-callbacks.h'
 @generateCppClass
 extern class CallHandlerInfo extends Struct {
   callback: NonNullForeign|Undefined|Zero;

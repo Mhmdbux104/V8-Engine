@@ -5,10 +5,18 @@
 #include "src/codegen/pending-optimization-table.h"
 
 #include "src/base/flags.h"
-#include "src/execution/isolate-inl.h"
-#include "src/heap/heap-inl.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap.h"
+#include "src/objects/hash-table-inl.h"
 #include "src/objects/hash-table.h"
+#include "src/objects/js-function.h"
 #include "src/objects/js-objects.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

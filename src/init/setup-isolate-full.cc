@@ -3,11 +3,10 @@
 // found in the LICENSE file.
 
 #include "src/init/setup-isolate.h"
-
 #include "src/base/logging.h"
 #include "src/debug/debug-evaluate.h"
 #include "src/execution/isolate.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/interpreter/interpreter.h"
 
 namespace v8 {

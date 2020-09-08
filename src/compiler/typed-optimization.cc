@@ -12,7 +12,9 @@
 #include "src/compiler/node-properties.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

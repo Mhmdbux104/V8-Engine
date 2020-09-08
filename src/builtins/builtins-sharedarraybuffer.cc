@@ -5,16 +5,22 @@
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/time.h"
-#include "src/builtins/builtins-utils-inl.h"
+#include "src/builtins/builtins-utils.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/code-factory.h"
 #include "src/common/globals.h"
 #include "src/execution/futex-emulation.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/factory.h"
 #include "src/logging/counters.h"
-#include "src/numbers/conversions-inl.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/numbers/conversions.h"
+#include "src/objects/bigint.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/objects.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

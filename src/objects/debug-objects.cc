@@ -6,11 +6,59 @@
 
 #include "src/debug/debug-evaluate.h"
 #include "src/handles/handles-inl.h"
-#include "src/objects/debug-objects-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/objects/code.h"
+#include "src/objects/debug-objects.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/utils/ostreams.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(BreakPoint)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(BreakPointInfo)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(CoverageInfo)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(DebugInfo)
+
+NEVER_READ_ONLY_SPACE_IMPL(DebugInfo)
+
+BIT_FIELD_ACCESSORS(DebugInfo, debugger_hints, side_effect_state,
+                    DebugInfo::SideEffectStateBits)
+BIT_FIELD_ACCESSORS(DebugInfo, debugger_hints, debug_is_blackboxed,
+                    DebugInfo::DebugIsBlackboxedBit)
+BIT_FIELD_ACCESSORS(DebugInfo, debugger_hints, computed_debug_is_blackboxed,
+                    DebugInfo::ComputedDebugIsBlackboxedBit)
+BIT_FIELD_ACCESSORS(DebugInfo, debugger_hints, debugging_id,
+                    DebugInfo::DebuggingIdBits)
+
+bool DebugInfo::HasInstrumentedBytecodeArray() {
+  DCHECK_EQ(debug_bytecode_array().IsBytecodeArray(),
+            original_bytecode_array().IsBytecodeArray());
+  return debug_bytecode_array().IsBytecodeArray();
+}
+
+BytecodeArray DebugInfo::OriginalBytecodeArray() {
+  DCHECK(HasInstrumentedBytecodeArray());
+  return BytecodeArray::cast(original_bytecode_array());
+}
+
+BytecodeArray DebugInfo::DebugBytecodeArray() {
+  DCHECK(HasInstrumentedBytecodeArray());
+  DCHECK_EQ(shared().GetDebugBytecodeArray(), debug_bytecode_array());
+  return BytecodeArray::cast(debug_bytecode_array());
+}
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(WasmValue)
+NEVER_READ_ONLY_SPACE_IMPL(WasmValue)
+
 
 bool DebugInfo::IsEmpty() const {
   return flags() == kNone && debugger_hints() == 0;
@@ -417,3 +465,6 @@ void CoverageInfo::CoverageInfoPrint(std::ostream& os,
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

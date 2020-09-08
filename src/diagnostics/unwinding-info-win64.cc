@@ -6,12 +6,11 @@
 
 #include "src/codegen/macro-assembler.h"
 #include "src/utils/allocation.h"
-
 #if defined(V8_OS_WIN_X64)
 #include "src/codegen/x64/assembler-x64.h"
 #elif defined(V8_OS_WIN_ARM64)
-#include "src/codegen/arm64/assembler-arm64-inl.h"
-#include "src/codegen/arm64/macro-assembler-arm64-inl.h"
+#include "src/codegen/arm64/assembler-arm64.h"
+#include "src/codegen/arm64/macro-assembler-arm64.h"
 #else
 #error "Unsupported OS"
 #endif  // V8_OS_WIN_X64

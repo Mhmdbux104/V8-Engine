@@ -6,7 +6,6 @@
 #define V8_OBJECTS_TAGGED_VALUE_H_
 
 #include "src/objects/objects.h"
-
 #include "include/v8-internal.h"
 #include "src/objects/tagged-impl.h"
 
@@ -23,7 +22,7 @@ class StrongTaggedValue
   explicit constexpr StrongTaggedValue(Tagged_t ptr) : TaggedImpl(ptr) {}
   explicit StrongTaggedValue(Object o);
 
-  inline static Object ToObject(Isolate* isolate, StrongTaggedValue object);
+  static Object ToObject(Isolate* isolate, StrongTaggedValue object);
 };
 
 // Almost same as MaybeObject but this one deals with in-heap and potentially
@@ -35,7 +34,7 @@ class TaggedValue : public TaggedImpl<HeapObjectReferenceType::WEAK, Tagged_t> {
   explicit constexpr TaggedValue(Tagged_t ptr) : TaggedImpl(ptr) {}
   explicit TaggedValue(MaybeObject o);
 
-  inline static MaybeObject ToMaybeObject(Isolate* isolate, TaggedValue object);
+  static MaybeObject ToMaybeObject(Isolate* isolate, TaggedValue object);
 };
 
 }  // namespace internal

@@ -4,7 +4,8 @@
 
 #include "src/debug/liveedit.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
+#include "src/api/convert-inl.h"
 #include "src/ast/ast-traversal-visitor.h"
 #include "src/ast/ast.h"
 #include "src/ast/scopes.h"
@@ -15,15 +16,22 @@
 #include "src/debug/debug-interface.h"
 #include "src/debug/debug.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/v8threads.h"
+#include "src/handles/handles-inl.h"
 #include "src/init/v8.h"
 #include "src/logging/log.h"
 #include "src/objects/hash-table-inl.h"
-#include "src/objects/js-generator-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/is-compiled-scope-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/maybe-object.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parsing.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

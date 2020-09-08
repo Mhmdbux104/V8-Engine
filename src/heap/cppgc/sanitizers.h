@@ -9,42 +9,28 @@
 #include <string.h>
 
 #include "src/base/macros.h"
-
 //
 // TODO(chromium:1056170): Find a place in base for sanitizer support.
 //
-
 #ifdef V8_USE_ADDRESS_SANITIZER
-
 #include <sanitizer/asan_interface.h>
-
 #define NO_SANITIZE_ADDRESS __attribute__((no_sanitize_address))
 #if !defined(ASAN_POISON_MEMORY_REGION) || !defined(ASAN_UNPOISON_MEMORY_REGION)
 #error "ASAN_POISON_MEMORY_REGION must be defined"
 #endif
-
 #else  // !V8_USE_ADDRESS_SANITIZER
-
 #define NO_SANITIZE_ADDRESS
 #define ASAN_POISON_MEMORY_REGION(addr, size) ((void)(addr), (void)(size))
 #define ASAN_UNPOISON_MEMORY_REGION(addr, size) ((void)(addr), (void)(size))
-
 #endif  // V8_USE_ADDRESS_SANITIZER
-
 #ifdef V8_USE_MEMORY_SANITIZER
-
 #include <sanitizer/msan_interface.h>
-
 #define MSAN_POISON(addr, size) __msan_allocated_memory(addr, size)
 #define MSAN_UNPOISON(addr, size) __msan_unpoison(addr, size)
-
 #else  // !V8_USE_MEMORY_SANITIZER
-
 #define MSAN_POISON(addr, size) ((void)(addr), (void)(size))
 #define MSAN_UNPOISON(addr, size) ((void)(addr), (void)(size))
-
 #endif  // V8_USE_MEMORY_SANITIZER
-
 // API for newly allocated or reclaimed memory.
 #if defined(V8_USE_MEMORY_SANITIZER)
 #define SET_MEMORY_ACCESIBLE(address, size) \

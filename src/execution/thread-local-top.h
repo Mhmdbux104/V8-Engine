@@ -9,7 +9,6 @@
 #include "src/execution/thread-id.h"
 #include "src/objects/contexts.h"
 #include "src/utils/utils.h"
-
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 #include "src/heap/base/stack.h"
 #endif

@@ -12,7 +12,6 @@
 #include "src/utils/utils.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -40,7 +39,7 @@ class ScopeInfo : public FixedArray {
  public:
   DEFINE_TORQUE_GENERATED_SCOPE_FLAGS()
 
-  DECL_CAST(ScopeInfo)
+  DECL_CAST_NONINLINE(ScopeInfo)
   DECL_PRINTER(ScopeInfo)
 
   // Return the type of this scope.
@@ -105,9 +104,9 @@ class ScopeInfo : public FixedArray {
   bool HasContext() const;
 
   // Return if this is a function scope with "use asm".
-  inline bool IsAsmModule() const;
+  bool IsAsmModule() const;
 
-  inline bool HasSimpleParameters() const;
+  bool HasSimpleParameters() const;
 
   // Return the function_name if present.
   V8_EXPORT_PRIVATE Object FunctionName() const;
@@ -253,8 +252,8 @@ class ScopeInfo : public FixedArray {
   V(ContextLocalCount)
 
 #define FIELD_ACCESSORS(name)       \
-  inline void Set##name(int value); \
-  inline int name() const;
+  void Set##name(int value); \
+  int name() const;
   FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(FIELD_ACCESSORS)
 #undef FIELD_ACCESSORS
 
@@ -353,7 +352,7 @@ class ScopeInfo : public FixedArray {
   friend class ScopeIterator;
   friend std::ostream& operator<<(std::ostream& os, VariableAllocationInfo var);
 
-  OBJECT_CONSTRUCTORS(ScopeInfo, FixedArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(ScopeInfo, FixedArray);
   FRIEND_TEST(TestWithNativeContext, RecreateScopeInfoWithLocalsBlocklistWorks);
 };
 

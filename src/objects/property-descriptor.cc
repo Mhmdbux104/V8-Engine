@@ -4,13 +4,19 @@
 
 #include "src/objects/property-descriptor.h"
 
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/factory.h"
-#include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
+#include "src/heap/heap.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/lookup.h"
-#include "src/objects/objects-inl.h"
-#include "src/objects/property-descriptor-object-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/property-descriptor-object.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

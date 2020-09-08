@@ -679,11 +679,11 @@ class RuntimeCallTimer final {
   void set_parent(RuntimeCallTimer* timer) { parent_.SetValue(timer); }
   const char* name() const { return counter_->name(); }
 
-  inline bool IsStarted();
+  bool IsStarted();
 
-  inline void Start(RuntimeCallCounter* counter, RuntimeCallTimer* parent);
+  void Start(RuntimeCallCounter* counter, RuntimeCallTimer* parent);
   void Snapshot();
-  inline RuntimeCallTimer* Stop();
+  RuntimeCallTimer* Stop();
 
   // Make the time source configurable for testing purposes.
   V8_EXPORT_PRIVATE static base::TimeTicks (*Now)();
@@ -692,9 +692,9 @@ class RuntimeCallTimer final {
   static base::TimeTicks NowCPUTime();
 
  private:
-  inline void Pause(base::TimeTicks now);
-  inline void Resume(base::TimeTicks now);
-  inline void CommitTimeToCounter();
+  void Pause(base::TimeTicks now);
+  void Resume(base::TimeTicks now);
+  void CommitTimeToCounter();
 
   RuntimeCallCounter* counter_ = nullptr;
   base::AtomicValue<RuntimeCallTimer*> parent_;

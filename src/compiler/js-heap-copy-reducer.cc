@@ -9,7 +9,7 @@
 #include "src/compiler/js-operator.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/simplified-operator.h"
-#include "src/heap/factory-inl.h"
+#include "src/heap/factory.h"
 #include "src/objects/map.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/template-objects.h"

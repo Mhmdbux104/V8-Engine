@@ -7,7 +7,6 @@
 
 #include "src/objects/heap-object.h"
 #include "torque-generated/class-definitions-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -22,25 +21,25 @@ namespace internal {
 class FreeSpace : public TorqueGeneratedFreeSpace<FreeSpace, HeapObject> {
  public:
   // [size]: size of the free space including the header.
-  inline int relaxed_read_size() const;
-  inline void relaxed_write_size(int value);
+  int relaxed_read_size() const;
+  void relaxed_write_size(int value);
 
-  inline int Size();
+  int Size();
 
   // Accessors for the next field.
-  inline FreeSpace next();
-  inline void set_next(FreeSpace next);
+  FreeSpace next();
+  void set_next(FreeSpace next);
 
-  inline static FreeSpace cast(HeapObject obj);
-  inline static FreeSpace unchecked_cast(const Object obj);
+  static FreeSpace cast(HeapObject obj);
+  static FreeSpace unchecked_cast(const Object obj);
 
   // Dispatched behavior.
   DECL_PRINTER(FreeSpace)
 
  private:
-  inline bool IsValid();
+  bool IsValid();
 
-  TQ_OBJECT_CONSTRUCTORS(FreeSpace)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(FreeSpace)
 };
 
 }  // namespace internal

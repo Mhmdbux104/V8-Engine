@@ -7,8 +7,14 @@
 #include "src/compiler/compilation-dependency.h"
 #include "src/execution/protectors.h"
 #include "src/handles/handles-inl.h"
-#include "src/objects/allocation-site-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/handles/maybe-handles-inl.h"
+#include "src/objects/allocation-site.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/field-type.h"
+#include "src/objects/js-function.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/property-cell.h"
 #include "src/zone/zone-handle-set.h"
 
 namespace v8 {

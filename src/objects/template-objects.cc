@@ -6,13 +6,27 @@
 
 #include "src/base/functional.h"
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/hash-table-inl.h"
+#include "src/objects/js-array.h"
+#include "src/objects/objects.h"
 #include "src/objects/property-descriptor.h"
-#include "src/objects/template-objects-inl.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/objects/template-objects.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(TemplateObjectDescription)
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(CachedTemplateObject)
+
 
 // static
 Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
@@ -94,3 +108,6 @@ Handle<CachedTemplateObject> CachedTemplateObject::New(
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

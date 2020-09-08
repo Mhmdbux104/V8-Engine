@@ -5,9 +5,13 @@
 #include "src/codegen/string-constants.h"
 
 #include "src/base/functional.h"
+#include "src/execution/isolate.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/numbers/dtoa.h"
 #include "src/objects/objects.h"
-#include "src/objects/string-inl.h"
+#include "src/objects/string.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

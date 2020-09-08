@@ -7,8 +7,12 @@
 #include "src/api/api.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/execution/v8threads.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
+#include "src/heap/page-iterator-inl.h"
+#include "src/heap/paged-spaces.h"
+#include "src/heap/spaces.h"
 #include "src/logging/log.h"
+#include "src/objects/oddball.h"
 #include "src/snapshot/snapshot.h"
 
 namespace v8 {

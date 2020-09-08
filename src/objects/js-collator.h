@@ -18,7 +18,6 @@
 #include "src/objects/js-objects.h"
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -44,9 +43,9 @@ class JSCollator : public TorqueGeneratedJSCollator<JSCollator, JSObject> {
 
   DECL_PRINTER(JSCollator)
 
-  DECL_ACCESSORS(icu_collator, Managed<icu::Collator>)
+  DECL_ACCESSORS_NONINLINE(icu_collator, Managed<icu::Collator>)
 
-  TQ_OBJECT_CONSTRUCTORS(JSCollator)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSCollator)
 };
 
 }  // namespace internal

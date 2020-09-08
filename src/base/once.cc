@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "src/base/once.h"
-
 #ifdef _WIN32
 #include <windows.h>
 #elif defined(V8_OS_STARBOARD)

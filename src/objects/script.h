@@ -12,7 +12,6 @@
 #include "src/objects/objects.h"
 #include "src/objects/struct.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -27,7 +26,7 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   // script list.
   static constexpr int kTemporaryScriptId = -2;
 
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   // Script types.
   enum Type {
     TYPE_NATIVE = 0,
@@ -47,73 +46,73 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   };
 
   // [type]: the script type.
-  DECL_INT_ACCESSORS(type)
+  DECL_INT_ACCESSORS_NONINLINE(type)
 
-  DECL_ACCESSORS(eval_from_shared_or_wrapped_arguments, Object)
+  DECL_ACCESSORS_NONINLINE(eval_from_shared_or_wrapped_arguments, Object)
 
   // [eval_from_shared]: for eval scripts the shared function info for the
   // function from which eval was called.
-  DECL_ACCESSORS(eval_from_shared, SharedFunctionInfo)
+  DECL_ACCESSORS_NONINLINE(eval_from_shared, SharedFunctionInfo)
 
   // [wrapped_arguments]: for the list of arguments in a wrapped script.
-  DECL_ACCESSORS(wrapped_arguments, FixedArray)
+  DECL_ACCESSORS_NONINLINE(wrapped_arguments, FixedArray)
 
   // Whether the script is implicitly wrapped in a function.
-  inline bool is_wrapped() const;
+  bool is_wrapped() const;
 
   // Whether the eval_from_shared field is set with a shared function info
   // for the eval site.
-  inline bool has_eval_from_shared() const;
+  bool has_eval_from_shared() const;
 
   // [eval_from_position]: the source position in the code for the function
   // from which eval was called, as positive integer. Or the code offset in the
   // code from which eval was called, as negative integer.
-  DECL_INT_ACCESSORS(eval_from_position)
+  DECL_INT_ACCESSORS_NONINLINE(eval_from_position)
 
   // [shared_function_infos]: weak fixed array containing all shared
   // function infos created from this script.
-  DECL_ACCESSORS(shared_function_infos, WeakFixedArray)
+  DECL_ACCESSORS_NONINLINE(shared_function_infos, WeakFixedArray)
 
   // [wasm_breakpoint_infos]: the list of {BreakPointInfo} objects describing
   // all WebAssembly breakpoints for modules/instances managed via this script.
   // This must only be called if the type of this script is TYPE_WASM.
-  DECL_ACCESSORS(wasm_breakpoint_infos, FixedArray)
-  inline bool has_wasm_breakpoint_infos() const;
+  DECL_ACCESSORS_NONINLINE(wasm_breakpoint_infos, FixedArray)
+  bool has_wasm_breakpoint_infos() const;
 
   // [wasm_native_module]: the wasm {NativeModule} this script belongs to.
   // This must only be called if the type of this script is TYPE_WASM.
-  DECL_ACCESSORS(wasm_managed_native_module, Object)
-  inline wasm::NativeModule* wasm_native_module() const;
+  DECL_ACCESSORS_NONINLINE(wasm_managed_native_module, Object)
+  wasm::NativeModule* wasm_native_module() const;
 
   // [wasm_weak_instance_list]: the list of all {WasmInstanceObject} being
   // affected by breakpoints that are managed via this script.
   // This must only be called if the type of this script is TYPE_WASM.
-  DECL_ACCESSORS(wasm_weak_instance_list, WeakArrayList)
+  DECL_ACCESSORS_NONINLINE(wasm_weak_instance_list, WeakArrayList)
 
   // [compilation_type]: how the the script was compiled. Encoded in the
   // 'flags' field.
-  inline CompilationType compilation_type();
-  inline void set_compilation_type(CompilationType type);
+  CompilationType compilation_type();
+  void set_compilation_type(CompilationType type);
 
   // [compilation_state]: determines whether the script has already been
   // compiled. Encoded in the 'flags' field.
-  inline CompilationState compilation_state();
-  inline void set_compilation_state(CompilationState state);
+  CompilationState compilation_state();
+  void set_compilation_state(CompilationState state);
 
   // [is_repl_mode]: whether this script originated from a REPL via debug
   // evaluate and therefore has different semantics, e.g. re-declaring let.
-  inline bool is_repl_mode() const;
-  inline void set_is_repl_mode(bool value);
+  bool is_repl_mode() const;
+  void set_is_repl_mode(bool value);
 
   // [origin_options]: optional attributes set by the embedder via ScriptOrigin,
   // and used by the embedder to make decisions about the script. V8 just passes
   // this through. Encoded in the 'flags' field.
-  inline v8::ScriptOriginOptions origin_options();
-  inline void set_origin_options(ScriptOriginOptions origin_options);
+  v8::ScriptOriginOptions origin_options();
+  void set_origin_options(ScriptOriginOptions origin_options);
 
   // If script source is an external string, check that the underlying
   // resource is accessible. Otherwise, always return true.
-  inline bool HasValidSource();
+  bool HasValidSource();
 
   Object GetNameOrSourceURL();
 
@@ -187,7 +186,7 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   // Bit positions in the flags field.
   DEFINE_TORQUE_GENERATED_SCRIPT_FLAGS()
 
-  TQ_OBJECT_CONSTRUCTORS(Script)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(Script)
 };
 
 }  // namespace internal

@@ -3,9 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/init/v8.h"
-
 #if V8_TARGET_ARCH_S390
-
 #include "src/base/bits.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"

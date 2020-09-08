@@ -18,7 +18,6 @@
 #include "src/objects/intl-objects.h"
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -50,8 +49,8 @@ class JSPluralRules
   // [[Type]] is one of the values "cardinal" or "ordinal",
   // identifying the plural rules used.
   enum class Type { CARDINAL, ORDINAL };
-  inline void set_type(Type type);
-  inline Type type() const;
+  void set_type(Type type);
+  Type type() const;
 
   Handle<String> TypeAsString() const;
 
@@ -63,11 +62,11 @@ class JSPluralRules
   STATIC_ASSERT(Type::CARDINAL <= TypeBit::kMax);
   STATIC_ASSERT(Type::ORDINAL <= TypeBit::kMax);
 
-  DECL_ACCESSORS(icu_plural_rules, Managed<icu::PluralRules>)
-  DECL_ACCESSORS(icu_number_formatter,
+  DECL_ACCESSORS_NONINLINE(icu_plural_rules, Managed<icu::PluralRules>)
+  DECL_ACCESSORS_NONINLINE(icu_number_formatter,
                  Managed<icu::number::LocalizedNumberFormatter>)
 
-  TQ_OBJECT_CONSTRUCTORS(JSPluralRules)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSPluralRules)
 };
 
 }  // namespace internal

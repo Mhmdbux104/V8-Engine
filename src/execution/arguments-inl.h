@@ -8,7 +8,7 @@
 #include "src/execution/arguments.h"
 
 #include "src/handles/handles-inl.h"
-#include "src/objects/objects-inl.h"  // TODO(jkummerow): Just smi-inl.h.
+#include "src/objects/objects.h"
 #include "src/objects/tagged-index.h"
 
 namespace v8 {

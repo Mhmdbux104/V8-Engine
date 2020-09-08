@@ -3,15 +3,13 @@
 // found in the LICENSE file.
 
 #include "src/regexp/regexp-compiler.h"
-
 #include "src/execution/isolate.h"
 #include "src/regexp/regexp.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/regexp/special-case.h"
 #endif  // V8_INTL_SUPPORT
-#include "src/strings/unicode-inl.h"
+#include "src/strings/unicode.h"
 #include "src/zone/zone-list-inl.h"
-
 #ifdef V8_INTL_SUPPORT
 #include "unicode/locid.h"
 #include "unicode/uniset.h"

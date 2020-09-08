@@ -7,7 +7,6 @@
 
 #include "src/objects/heap-object.h"
 #include "torque-generated/class-definitions-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -18,9 +17,9 @@ namespace internal {
 class Foreign : public TorqueGeneratedForeign<Foreign, HeapObject> {
  public:
   // [address]: field containing the address.
-  DECL_GETTER(foreign_address, Address)
+  DECL_GETTER_NONINLINE(foreign_address, Address)
 
-  static inline bool IsNormalized(Object object);
+  static bool IsNormalized(Object object);
 
   // Dispatched behavior.
   DECL_PRINTER(Foreign)
@@ -43,9 +42,9 @@ class Foreign : public TorqueGeneratedForeign<Foreign, HeapObject> {
   friend class StartupSerializer;
   friend class WasmTypeInfo;
 
-  inline void set_foreign_address(Isolate* isolate, Address value);
+  void set_foreign_address(Isolate* isolate, Address value);
 
-  TQ_OBJECT_CONSTRUCTORS(Foreign)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(Foreign)
 };
 
 }  // namespace internal

@@ -17,12 +17,17 @@
 #include "src/ic/call-optimization.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/objects/code.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-regexp-inl.h"
-#include "src/objects/literal-objects-inl.h"
-#include "src/objects/shared-function-info-inl.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-function.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/literal-objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/zone/zone-containers.h"
 #include "src/zone/zone.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

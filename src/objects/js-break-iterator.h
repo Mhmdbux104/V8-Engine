@@ -16,7 +16,6 @@
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
 #include "torque-generated/field-offsets-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -54,10 +53,10 @@ class JSV8BreakIterator
 
   DECL_PRINTER(JSV8BreakIterator)
 
-  DECL_ACCESSORS(break_iterator, Managed<icu::BreakIterator>)
-  DECL_ACCESSORS(unicode_string, Managed<icu::UnicodeString>)
+  DECL_ACCESSORS_NONINLINE(break_iterator, Managed<icu::BreakIterator>)
+  DECL_ACCESSORS_NONINLINE(unicode_string, Managed<icu::UnicodeString>)
 
-  TQ_OBJECT_CONSTRUCTORS(JSV8BreakIterator)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSV8BreakIterator)
 };
 
 }  // namespace internal

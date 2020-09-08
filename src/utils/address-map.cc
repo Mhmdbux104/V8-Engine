@@ -3,10 +3,11 @@
 // found in the LICENSE file.
 
 #include "src/utils/address-map.h"
+
 #include "src/execution/isolate.h"
 #include "src/heap/heap.h"
-#include "src/objects/heap-object-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

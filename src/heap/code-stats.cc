@@ -6,10 +6,14 @@
 
 #include "src/codegen/code-comments.h"
 #include "src/codegen/reloc-info.h"
-#include "src/heap/heap-inl.h"
+#include "src/execution/isolate.h"
+#include "src/heap/heap.h"
 #include "src/heap/large-spaces.h"
-#include "src/heap/paged-spaces-inl.h"  // For PagedSpaceObjectIterator.
-#include "src/objects/objects-inl.h"
+#include "src/heap/paged-spaces.h"
+#include "src/objects/objects.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

@@ -9,7 +9,6 @@
 #include "src/objects/fixed-array.h"
 #include "src/objects/js-objects.h"
 #include "torque-generated/field-offsets-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -24,11 +23,11 @@ namespace internal {
 class JSArray : public JSObject {
  public:
   // [length]: The length property.
-  DECL_ACCESSORS(length, Object)
+  DECL_ACCESSORS_NONINLINE(length, Object)
 
   // Overload the length setter to skip write barrier when the length
   // is set to a smi. This matches the set function on FixedArray.
-  inline void set_length(Smi length);
+  void set_length(Smi length);
 
   static bool MayHaveReadOnlyLength(Map js_array_map);
   static bool HasReadOnlyLength(Handle<JSArray> array);
@@ -43,16 +42,16 @@ class JSArray : public JSObject {
   // If the JSArray has fast elements, and new_length would result in
   // normalization, returns true.
   bool SetLengthWouldNormalize(uint32_t new_length);
-  static inline bool SetLengthWouldNormalize(Heap* heap, uint32_t new_length);
+  static bool SetLengthWouldNormalize(Heap* heap, uint32_t new_length);
 
   // Initializes the array to a certain length.
-  inline bool AllowsSetLength();
+  bool AllowsSetLength();
 
   V8_EXPORT_PRIVATE static void SetLength(Handle<JSArray> array,
                                           uint32_t length);
 
   // Set the content of the array to the content of storage.
-  static inline void SetContent(Handle<JSArray> array,
+  static void SetContent(Handle<JSArray> array,
                                 Handle<FixedArrayBase> storage);
 
   // ES6 9.4.2.1
@@ -97,9 +96,9 @@ class JSArray : public JSObject {
   // prototype. This function is best-effort and only gives a conservative
   // approximation, erring on the side of false, in particular with respect
   // to Proxies and objects with a hidden prototype.
-  inline bool HasArrayPrototype(Isolate* isolate);
+  bool HasArrayPrototype(Isolate* isolate);
 
-  DECL_CAST(JSArray)
+  DECL_CAST_NONINLINE(JSArray)
 
   // Dispatched behavior.
   DECL_PRINTER(JSArray)
@@ -130,7 +129,7 @@ class JSArray : public JSObject {
   // Valid array indices range from +0 <= i < 2^32 - 1 (kMaxUInt32).
   static const uint32_t kMaxArrayIndex = kMaxUInt32 - 1;
 
-  OBJECT_CONSTRUCTORS(JSArray, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(JSArray, JSObject);
 };
 
 Handle<Object> CacheInitialJSArrayMaps(Isolate* isolate,
@@ -144,10 +143,10 @@ class JSArrayIterator : public JSObject {
   DECL_PRINTER(JSArrayIterator)
   DECL_VERIFIER(JSArrayIterator)
 
-  DECL_CAST(JSArrayIterator)
+  DECL_CAST_NONINLINE(JSArrayIterator)
 
   // [iterated_object]: the [[IteratedObject]] inobject property.
-  DECL_ACCESSORS(iterated_object, Object)
+  DECL_ACCESSORS_NONINLINE(iterated_object, Object)
 
   // [next_index]: The [[ArrayIteratorNextIndex]] inobject property.
   // The next_index is always a positive integer, and it points to
@@ -172,19 +171,19 @@ class JSArrayIterator : public JSObject {
   // iterator next calls in TurboFan (in the JSCallReducer) to
   // keep the index in Word32 representation. This invariant is
   // checked in JSArrayIterator::JSArrayIteratorVerify().
-  DECL_ACCESSORS(next_index, Object)
+  DECL_ACCESSORS_NONINLINE(next_index, Object)
 
   // [kind]: the [[ArrayIterationKind]] inobject property.
-  inline IterationKind kind() const;
-  inline void set_kind(IterationKind kind);
+  IterationKind kind() const;
+  void set_kind(IterationKind kind);
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
                                 TORQUE_GENERATED_JS_ARRAY_ITERATOR_FIELDS)
 
  private:
-  DECL_INT_ACCESSORS(raw_kind)
+  DECL_INT_ACCESSORS_NONINLINE(raw_kind)
 
-  OBJECT_CONSTRUCTORS(JSArrayIterator, JSObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(JSArrayIterator, JSObject);
 };
 
 }  // namespace internal

@@ -20,10 +20,10 @@ class DescriptorLookupCache {
  public:
   // Lookup descriptor index for (map, name).
   // If absent, kAbsent is returned.
-  inline int Lookup(Map source, Name name);
+  int Lookup(Map source, Name name);
 
   // Update an element in the cache.
-  inline void Update(Map source, Name name, int result);
+  void Update(Map source, Name name, int result);
 
   // Clear the cache.
   void Clear();
@@ -39,7 +39,7 @@ class DescriptorLookupCache {
     }
   }
 
-  static inline int Hash(Map source, Name name);
+  static int Hash(Map source, Name name);
 
   static const int kLength = 64;
   struct Key {

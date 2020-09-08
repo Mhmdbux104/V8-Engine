@@ -6,9 +6,16 @@
 #define V8_HEAP_MARKING_VISITOR_INL_H_
 
 #include "src/heap/marking-visitor.h"
+
+#include "src/codegen/reloc-info.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
 #include "src/heap/spaces.h"
+#include "src/objects/js-function.h"
+#include "src/objects/objects-body-descriptors-inl.h"
+#include "src/objects/tagged-field-inl.h"
+
+#include "src/objects/descriptor-array.h"
 
 namespace v8 {
 namespace internal {

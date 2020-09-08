@@ -4,12 +4,14 @@
 
 #if V8_TARGET_ARCH_X64
 
+#include "src/codegen/code-desc.h"
+#include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/regexp/x64/regexp-macro-assembler-x64.h"
-
 #include "src/codegen/macro-assembler.h"
 #include "src/heap/factory.h"
 #include "src/logging/log.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/regexp/regexp-macro-assembler.h"
 #include "src/regexp/regexp-stack.h"
 #include "src/strings/unicode.h"

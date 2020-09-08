@@ -10,13 +10,11 @@
 #define __STDC_FORMAT_MACROS
 #endif
 #include <inttypes.h>
-
 #include <stdint.h>
 
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/common/globals.h"
-
 // UNIMPLEMENTED_ macro for S390.
 #ifdef DEBUG
 #define UNIMPLEMENTED_S390()                                               \

@@ -13,16 +13,13 @@
 #else
 #define UNIMPLEMENTED_MIPS()
 #endif
-
 #define UNSUPPORTED_MIPS() v8::internal::PrintF("Unsupported instruction.\n")
-
 enum ArchVariants {
   kMips32r1 = v8::internal::MIPSr1,
   kMips32r2 = v8::internal::MIPSr2,
   kMips32r6 = v8::internal::MIPSr6,
   kLoongson
 };
-
 #ifdef _MIPS_ARCH_MIPS32R2
 static const ArchVariants kArchVariant = kMips32r2;
 #elif _MIPS_ARCH_MIPS32R6
@@ -39,9 +36,7 @@ static const ArchVariants kArchVariant = kMips32r1;
 #else
 static const ArchVariants kArchVariant = kMips32r1;
 #endif
-
 enum Endianness { kLittle, kBig };
-
 #if defined(V8_TARGET_LITTLE_ENDIAN)
 static const Endianness kArchEndian = kLittle;
 #elif defined(V8_TARGET_BIG_ENDIAN)
@@ -49,9 +44,7 @@ static const Endianness kArchEndian = kBig;
 #else
 #error Unknown endianness
 #endif
-
 enum FpuMode { kFP32, kFP64, kFPXX };
-
 #if defined(FPU_MODE_FP32)
 static const FpuMode kFpuMode = kFP32;
 #elif defined(FPU_MODE_FP64)
@@ -65,7 +58,6 @@ static const FpuMode kFpuMode = kFPXX;
 #else
 static const FpuMode kFpuMode = kFP32;
 #endif
-
 #if defined(__mips_hard_float) && __mips_hard_float != 0
 // Use floating-point coprocessor instructions. This flag is raised when
 // -mhard-float is passed to the compiler.
@@ -78,7 +70,6 @@ const bool IsMipsSoftFloatABI = true;
 #else
 const bool IsMipsSoftFloatABI = true;
 #endif
-
 #if defined(V8_TARGET_LITTLE_ENDIAN)
 const uint32_t kHoleNanUpper32Offset = 4;
 const uint32_t kHoleNanLower32Offset = 0;
@@ -88,11 +79,9 @@ const uint32_t kHoleNanLower32Offset = 4;
 #else
 #error Unknown endianness
 #endif
-
 constexpr bool IsFp64Mode() { return kFpuMode == kFP64; }
 constexpr bool IsFp32Mode() { return kFpuMode == kFP32; }
 constexpr bool IsFpxxMode() { return kFpuMode == kFPXX; }
-
 #ifndef _MIPS_ARCH_MIPS32RX
 constexpr bool IsMipsArchVariant(const ArchVariants check) {
   return kArchVariant == check;
@@ -102,7 +91,6 @@ bool IsMipsArchVariant(const ArchVariants check) {
   return CpuFeatures::IsSupported(static_cast<CpuFeature>(check));
 }
 #endif
-
 #if defined(V8_TARGET_LITTLE_ENDIAN)
 const uint32_t kMipsLwrOffset = 0;
 const uint32_t kMipsLwlOffset = 3;
@@ -116,7 +104,6 @@ const uint32_t kMipsSwlOffset = 0;
 #else
 #error Unknown endianness
 #endif
-
 #if defined(V8_TARGET_LITTLE_ENDIAN)
 const uint32_t kLeastSignificantByteInInt32Offset = 0;
 #elif defined(V8_TARGET_BIG_ENDIAN)
@@ -124,7 +111,6 @@ const uint32_t kLeastSignificantByteInInt32Offset = 3;
 #else
 #error Unknown endianness
 #endif
-
 #ifndef __STDC_FORMAT_MACROS
 #define __STDC_FORMAT_MACROS
 #endif

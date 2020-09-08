@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "src/init/setup-isolate.h"
-
 #include "src/base/logging.h"
 
 namespace v8 {

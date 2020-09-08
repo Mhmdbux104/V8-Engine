@@ -5,67 +5,202 @@
 #include "src/heap/factory.h"
 
 #include <algorithm>  // For copy
+#include <cmath>
 #include <memory>     // For shared_ptr<>
 #include <string>
 #include <utility>  // For move
 
 #include "src/ast/ast-source-ranges.h"
+#include "src/base/atomic-utils.h"
+#include "src/base/atomicops.h"
 #include "src/base/bits.h"
+#include "src/base/platform/platform.h"
 #include "src/builtins/accessors.h"
 #include "src/builtins/constants-table-builder.h"
+#include "src/codegen/code-desc.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/compiler.h"
 #include "src/common/globals.h"
+#include "src/common/ptr-compr-inl.h"
 #include "src/diagnostics/basic-block-profiler.h"
-#include "src/execution/isolate-inl.h"
-#include "src/execution/protectors-inl.h"
+#include "src/execution/isolate-data.h"
+#include "src/execution/isolate.h"
+#include "src/execution/protectors.h"
+#include "src/handles/handles-inl.h"
+#include "src/handles/maybe-handles-inl.h"
 #include "src/heap/basic-memory-chunk.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/code-object-registry.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/heap/heap.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/heap/heap.h"
 #include "src/heap/incremental-marking.h"
+#include "src/heap/large-spaces.h"
 #include "src/heap/mark-compact-inl.h"
+#include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk.h"
+#include "src/heap/new-spaces.h"
+#include "src/heap/paged-spaces.h"
 #include "src/heap/read-only-heap.h"
-#include "src/ic/handler-configuration-inl.h"
+#include "src/heap/read-only-spaces.h"
+#include "src/heap/spaces.h"
+#include "src/heap/third-party/heap-api.h"
+#include "src/ic/handler-configuration.h"
 #include "src/init/bootstrapper.h"
+#include "src/interpreter/bytecode-register.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/numbers/conversions.h"
 #include "src/numbers/hash-seed-inl.h"
-#include "src/objects/allocation-site-inl.h"
+#include "src/objects/allocation-site.h"
 #include "src/objects/allocation-site-scopes.h"
 #include "src/objects/api-callbacks.h"
-#include "src/objects/arguments-inl.h"
+#include "src/objects/arguments.h"
 #include "src/objects/bigint.h"
-#include "src/objects/cell-inl.h"
-#include "src/objects/debug-objects-inl.h"
-#include "src/objects/embedder-data-array-inl.h"
-#include "src/objects/feedback-cell-inl.h"
-#include "src/objects/fixed-array-inl.h"
-#include "src/objects/foreign-inl.h"
-#include "src/objects/frame-array-inl.h"
-#include "src/objects/instance-type-inl.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-collection-inl.h"
-#include "src/objects/js-generator-inl.h"
-#include "src/objects/js-regexp-inl.h"
-#include "src/objects/js-weak-refs-inl.h"
-#include "src/objects/literal-objects-inl.h"
-#include "src/objects/microtask-inl.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/promise-inl.h"
-#include "src/objects/property-descriptor-object-inl.h"
+#include "src/objects/cell.h"
+#include "src/objects/debug-objects.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/embedder-data-array.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/feedback-vector.h"
+#include "src/objects/fixed-array.h"
+#include "src/objects/foreign.h"
+#include "src/objects/frame-array.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/instance-type.h"
+#include "src/objects/is-compiled-scope-inl.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-collection.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/js-weak-refs.h"
+#include "src/objects/layout-descriptor.h"
+#include "src/objects/literal-objects.h"
+#include "src/objects/memset-tagged-inl.h"
+#include "src/objects/microtask.h"
+#include "src/objects/module.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
+#include "src/objects/promise.h"
+#include "src/objects/property-cell.h"
+#include "src/objects/property-descriptor-object.h"
+#include "src/objects/property.h"
+#include "src/objects/prototype-info.h"
+#include "src/objects/regexp-match-info.h"
 #include "src/objects/scope-info.h"
-#include "src/objects/stack-frame-info-inl.h"
-#include "src/objects/string-set-inl.h"
-#include "src/objects/struct-inl.h"
-#include "src/objects/template-objects-inl.h"
-#include "src/objects/transitions-inl.h"
+#include "src/objects/script.h"
+#include "src/objects/slots.h"
+#include "src/objects/stack-frame-info.h"
+#include "src/objects/string-set.h"
+#include "src/objects/string-table-keys.h"
+#include "src/objects/string-table.h"
+#include "src/objects/string.h"
+#include "src/objects/struct.h"
+#include "src/objects/synthetic-module.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/objects/template-objects.h"
+#include "src/objects/transitions.h"
+#include "src/profiler/heap-profiler.h"
 #include "src/roots/roots.h"
-#include "src/strings/unicode-inl.h"
+#include "src/sanitizer/msan.h"
+#include "src/strings/string-hasher-inl.h"
+#include "src/strings/string-hasher.h"
+#include "src/strings/unicode.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+#include "torque-generated/exported-class-definitions-tq-inl.h"
+
+#include "src/zone/zone-list-inl.h"
+
 
 namespace v8 {
 namespace internal {
+
+#define ROOT_ACCESSOR(Type, name, CamelName)                                 \
+  Handle<Type> Factory::name() {                                             \
+    return Handle<Type>(&isolate()->roots_table()[RootIndex::k##CamelName]); \
+  }
+ROOT_LIST(ROOT_ACCESSOR)
+#undef ROOT_ACCESSOR
+
+Handle<String> Factory::InternalizeString(Handle<String> string) {
+  if (string->IsInternalizedString()) return string;
+  return isolate()->string_table()->LookupString(isolate(), string);
+}
+
+Handle<Name> Factory::InternalizeName(Handle<Name> name) {
+  if (name->IsUniqueName()) return name;
+  return isolate()->string_table()->LookupString(isolate(),
+                                                 Handle<String>::cast(name));
+}
+
+Handle<String> Factory::NewSubString(Handle<String> str, int begin, int end) {
+  if (begin == 0 && end == str->length()) return str;
+  return NewProperSubString(str, begin, end);
+}
+
+Handle<JSArray> Factory::NewJSArrayWithElements(Handle<FixedArrayBase> elements,
+                                                ElementsKind elements_kind,
+                                                AllocationType allocation) {
+  return NewJSArrayWithElements(elements, elements_kind, elements->length(),
+                                allocation);
+}
+
+Handle<JSObject> Factory::NewFastOrSlowJSObjectFromMap(
+    Handle<Map> map, int number_of_slow_properties, AllocationType allocation,
+    Handle<AllocationSite> allocation_site) {
+  return map->is_dictionary_map()
+             ? NewSlowJSObjectFromMap(map, number_of_slow_properties,
+                                      allocation, allocation_site)
+             : NewJSObjectFromMap(map, allocation, allocation_site);
+}
+
+Handle<Object> Factory::NewURIError() {
+  return NewError(isolate()->uri_error_function(),
+                  MessageTemplate::kURIMalformed);
+}
+
+ReadOnlyRoots Factory::read_only_roots() { return ReadOnlyRoots(isolate()); }
+
+template <Heap::AllocationRetryMode mode>
+HeapObject Heap::AllocateRawWith(int size, AllocationType allocation,
+                                 AllocationOrigin origin,
+                                 AllocationAlignment alignment) {
+  DCHECK(AllowHandleAllocation::IsAllowed());
+  DCHECK(AllowHeapAllocation::IsAllowed());
+  if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
+    AllocationResult result = AllocateRaw(size, allocation, origin, alignment);
+    DCHECK(!result.IsRetry());
+    return result.ToObjectChecked();
+  }
+  DCHECK_EQ(gc_state(), NOT_IN_GC);
+  Heap* heap = isolate()->heap();
+  Address* top = heap->NewSpaceAllocationTopAddress();
+  Address* limit = heap->NewSpaceAllocationLimitAddress();
+  if (allocation == AllocationType::kYoung &&
+      alignment == AllocationAlignment::kWordAligned &&
+      size <= kMaxRegularHeapObjectSize &&
+      (*limit - *top >= static_cast<unsigned>(size)) &&
+      V8_LIKELY(!FLAG_single_generation && FLAG_inline_new &&
+                FLAG_gc_interval == 0)) {
+    DCHECK(IsAligned(size, kTaggedSize));
+    HeapObject obj = HeapObject::FromAddress(*top);
+    *top += size;
+    heap->CreateFillerObjectAt(obj.address(), size, ClearRecordedSlots::kNo);
+    MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), size);
+    return obj;
+  }
+  switch (mode) {
+    case kLightRetry:
+      return AllocateRawWithLightRetrySlowPath(size, allocation, origin,
+                                               alignment);
+    case kRetryOrFail:
+      return AllocateRawWithRetryOrFailSlowPath(size, allocation, origin,
+                                                alignment);
+  }
+  UNREACHABLE();
+}
 
 namespace {
 
@@ -3775,3 +3910,4 @@ Handle<Map> NewFunctionArgs::GetMap(Isolate* isolate) const {
 
 }  // namespace internal
 }  // namespace v8
+

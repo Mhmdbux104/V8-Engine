@@ -7,9 +7,7 @@
 #if defined(__GNUC__) && !defined(__MINGW64__)
 #include "src/third_party/valgrind/valgrind.h"
 #endif
-
 #if V8_TARGET_ARCH_X64
-
 #include "src/codegen/cpu-features.h"
 
 namespace v8 {

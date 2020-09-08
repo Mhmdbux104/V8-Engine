@@ -6,7 +6,7 @@
 
 #include <inttypes.h>
 #include <functional>
-#include "src/api/api-inl.h"
+
 #include "src/api/api.h"
 #include "src/debug/debug.h"
 #include "src/debug/wasm/gdb-server/gdb-server-thread.h"

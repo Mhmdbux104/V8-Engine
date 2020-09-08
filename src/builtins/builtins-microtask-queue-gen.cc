@@ -7,9 +7,9 @@
 #include "src/codegen/code-stub-assembler.h"
 #include "src/execution/microtask-queue.h"
 #include "src/objects/js-weak-refs.h"
-#include "src/objects/microtask-inl.h"
+#include "src/objects/microtask.h"
 #include "src/objects/promise.h"
-#include "src/objects/smi-inl.h"
+#include "src/objects/smi.h"
 
 namespace v8 {
 namespace internal {

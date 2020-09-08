@@ -19,10 +19,10 @@
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/interpreter/bytecodes.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/js-array.h"
 #include "src/objects/js-generator.h"
-#include "src/objects/literal-objects-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/literal-objects.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/objects/template-objects.h"
 

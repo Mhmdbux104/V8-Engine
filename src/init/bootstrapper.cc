@@ -4,7 +4,7 @@
 
 #include "src/init/bootstrapper.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/api/api-natives.h"
 #include "src/base/hashmap.h"
 #include "src/base/ieee754.h"
@@ -12,7 +12,7 @@
 #include "src/codegen/compiler.h"
 #include "src/common/globals.h"
 #include "src/debug/debug.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/microtask-queue.h"
 #include "src/execution/protectors.h"
 #include "src/extensions/cputracemark-extension.h"
@@ -24,19 +24,26 @@
 #ifdef ENABLE_VTUNE_TRACEMARK
 #include "src/extensions/vtunedomain-support-extension.h"
 #endif  // ENABLE_VTUNE_TRACEMARK
-#include "src/heap/heap-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/numbers/math-random.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/arguments.h"
+#include "src/objects/descriptor-array.h"
+#include "src/objects/dictionary-inl.h"
+#include "src/objects/embedder-data-array.h"
+#include "src/objects/field-type.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/hash-table-inl.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/intl-objects.h"
 #endif  // V8_INTL_SUPPORT
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/js-array.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-break-iterator.h"
 #include "src/objects/js-collator.h"
@@ -47,6 +54,7 @@
 #include "src/objects/js-number-format.h"
 #include "src/objects/js-plural-rules.h"
 #endif  // V8_INTL_SUPPORT
+#include "src/objects/js-function.h"
 #include "src/objects/js-regexp-string-iterator.h"
 #include "src/objects/js-regexp.h"
 #ifdef V8_INTL_SUPPORT
@@ -56,13 +64,22 @@
 #include "src/objects/js-segments.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-weak-refs.h"
+#include "src/objects/lookup.h"
+#include "src/objects/oddball.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/objects/property-cell.h"
-#include "src/objects/slots-inl.h"
+#include "src/objects/property.h"
+#include "src/objects/prototype.h"
+#include "src/objects/regexp-match-info.h"
+#include "src/objects/scope-info.h"
+#include "src/objects/slots.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/objects/templates.h"
 #include "src/snapshot/snapshot.h"
 #include "src/wasm/wasm-js.h"
 #include "src/zone/zone-hashmap.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

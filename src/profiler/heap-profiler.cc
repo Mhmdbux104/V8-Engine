@@ -4,12 +4,14 @@
 
 #include "src/profiler/heap-profiler.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/debug/debug.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/combined-heap.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
+#include "src/objects/feedback-vector.h"
 #include "src/profiler/allocation-tracker.h"
-#include "src/profiler/heap-snapshot-generator-inl.h"
+#include "src/profiler/heap-snapshot-generator.h"
 #include "src/profiler/sampling-heap-profiler.h"
 
 namespace v8 {

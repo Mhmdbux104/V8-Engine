@@ -13,7 +13,6 @@
 #include <sys/syscall.h>
 #include <sys/time.h>
 #include <sys/types.h>
-
 #include <errno.h>
 #include <fcntl.h>      // open
 #include <stdarg.h>
@@ -21,11 +20,9 @@
 #include <sys/mman.h>   // mmap & munmap
 #include <sys/stat.h>   // open
 #include <unistd.h>     // sysconf
-
 #include <cmath>
 
 #undef MAP_TYPE
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform-posix-time.h"
 #include "src/base/platform/platform-posix.h"

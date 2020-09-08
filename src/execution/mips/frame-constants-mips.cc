@@ -6,7 +6,7 @@
 
 #include "src/execution/mips/frame-constants-mips.h"
 
-#include "src/codegen/mips/assembler-mips-inl.h"
+#include "src/codegen/mips/assembler-mips.h"
 #include "src/execution/frame-constants.h"
 #include "src/execution/frames.h"
 

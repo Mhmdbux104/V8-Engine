@@ -2,16 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/handles/handles-inl.h"
+#include "src/objects/oddball.h"
 #include "src/runtime/runtime-utils.h"
-
 #include "src/base/platform/time.h"
 #include "src/common/globals.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/futex-emulation.h"
 #include "src/logging/counters.h"
-#include "src/numbers/conversions-inl.h"
-#include "src/objects/heap-object-inl.h"
-#include "src/objects/js-array-buffer-inl.h"
+#include "src/numbers/conversions.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/js-array-buffer.h"
 
 // Implement Futex API for SharedArrayBuffers as defined in the
 // SharedArrayBuffer draft spec, found here:

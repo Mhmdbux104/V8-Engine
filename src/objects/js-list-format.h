@@ -18,7 +18,6 @@
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
 #include "unicode/uversion.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -57,7 +56,7 @@ class JSListFormat
   Handle<String> TypeAsString() const;
 
   // ListFormat accessors.
-  DECL_ACCESSORS(icu_formatter, Managed<icu::ListFormatter>)
+  DECL_ACCESSORS_NONINLINE(icu_formatter, Managed<icu::ListFormatter>)
 
   // Style: identifying the relative time format style used.
   //
@@ -67,8 +66,8 @@ class JSListFormat
     SHORT,  // Abbreviations used when possible.
     NARROW  // Use the shortest possible form.
   };
-  inline void set_style(Style style);
-  inline Style style() const;
+  void set_style(Style style);
+  Style style() const;
 
   // Type: identifying the list of types used.
   //
@@ -78,8 +77,8 @@ class JSListFormat
     DISJUNCTION,  // for "or"-based lists (e.g., "A, B or C"),
     UNIT  // for lists of values with units (e.g., "5 pounds, 12 ounces").
   };
-  inline void set_type(Type type);
-  inline Type type() const;
+  void set_type(Type type);
+  Type type() const;
 
   // Bit positions in |flags|.
   DEFINE_TORQUE_GENERATED_JS_LIST_FORMAT_FLAGS()
@@ -93,7 +92,7 @@ class JSListFormat
 
   DECL_PRINTER(JSListFormat)
 
-  TQ_OBJECT_CONSTRUCTORS(JSListFormat)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSListFormat)
 };
 
 }  // namespace internal

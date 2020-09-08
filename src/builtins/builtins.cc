@@ -4,19 +4,21 @@
 
 #include "src/builtins/builtins.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/builtins/builtins-descriptors.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/callable.h"
-#include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/code-desc.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/diagnostics/code-tracer.h"
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/logging/code-events.h"  // For CodeCreateEvent.
 #include "src/logging/log.h"          // For Logger.
 #include "src/objects/fixed-array.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/objects.h"
 #include "src/objects/visitors.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/utils/ostreams.h"

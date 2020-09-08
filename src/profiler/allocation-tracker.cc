@@ -5,9 +5,19 @@
 #include "src/profiler/allocation-tracker.h"
 
 #include "src/execution/frames-inl.h"
+#include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
-#include "src/objects/objects-inl.h"
-#include "src/profiler/heap-snapshot-generator-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/heap.h"
+#include "src/objects/js-function.h"
+#include "src/objects/name.h"
+#include "src/objects/objects.h"
+#include "src/objects/script.h"
+#include "src/objects/shared-function-info.h"
+#include "src/objects/tagged-field-inl.h"
+#include "src/profiler/heap-snapshot-generator.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

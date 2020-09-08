@@ -11,7 +11,6 @@
 #include "src/objects/js-objects.h"
 #include "src/objects/smi.h"
 #include "src/roots/roots.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -227,7 +226,7 @@ class OrderedHashTable : public FixedArray {
     return set(RemovedHolesIndex() + index, Smi::FromInt(removed_index));
   }
 
-  OBJECT_CONSTRUCTORS(OrderedHashTable, FixedArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(OrderedHashTable, FixedArray);
 
  private:
   friend class OrderedNameDictionaryHandler;
@@ -236,7 +235,7 @@ class OrderedHashTable : public FixedArray {
 class V8_EXPORT_PRIVATE OrderedHashSet
     : public OrderedHashTable<OrderedHashSet, 1> {
  public:
-  DECL_CAST(OrderedHashSet)
+  DECL_CAST_NONINLINE(OrderedHashSet)
 
   static MaybeHandle<OrderedHashSet> Add(Isolate* isolate,
                                          Handle<OrderedHashSet> table,
@@ -253,17 +252,17 @@ class V8_EXPORT_PRIVATE OrderedHashSet
       Isolate* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung);
   static HeapObject GetEmpty(ReadOnlyRoots ro_roots);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
-  static inline bool Is(Handle<HeapObject> table);
+  static Handle<Map> GetMap(ReadOnlyRoots roots);
+  static bool Is(Handle<HeapObject> table);
   static const int kPrefixSize = 0;
 
-  OBJECT_CONSTRUCTORS(OrderedHashSet, OrderedHashTable<OrderedHashSet, 1>);
+  OBJECT_CONSTRUCTORS_NONINLINE(OrderedHashSet, OrderedHashTable<OrderedHashSet, 1>);
 };
 
 class V8_EXPORT_PRIVATE OrderedHashMap
     : public OrderedHashTable<OrderedHashMap, 2> {
  public:
-  DECL_CAST(OrderedHashMap)
+  DECL_CAST_NONINLINE(OrderedHashMap)
 
   // Returns a value if the OrderedHashMap contains the key, otherwise
   // returns undefined.
@@ -287,13 +286,13 @@ class V8_EXPORT_PRIVATE OrderedHashMap
   static Address GetHash(Isolate* isolate, Address raw_key);
 
   static HeapObject GetEmpty(ReadOnlyRoots ro_roots);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
-  static inline bool Is(Handle<HeapObject> table);
+  static Handle<Map> GetMap(ReadOnlyRoots roots);
+  static bool Is(Handle<HeapObject> table);
 
   static const int kValueOffset = 1;
   static const int kPrefixSize = 0;
 
-  OBJECT_CONSTRUCTORS(OrderedHashMap, OrderedHashTable<OrderedHashMap, 2>);
+  OBJECT_CONSTRUCTORS_NONINLINE(OrderedHashMap, OrderedHashTable<OrderedHashMap, 2>);
 };
 
 // This is similar to the OrderedHashTable, except for the memory
@@ -418,7 +417,7 @@ class SmallOrderedHashTable : public HeapObject {
 
   int NumberOfBuckets() const { return getByte(NumberOfBucketsOffset(), 0); }
 
-  V8_INLINE Object KeyAt(int entry) const;
+   Object KeyAt(int entry) const;
 
   DECL_VERIFIER(SmallOrderedHashTable)
 
@@ -498,7 +497,7 @@ class SmallOrderedHashTable : public HeapObject {
     return getByte(GetChainTableOffset(), entry);
   }
 
-  V8_INLINE Object GetDataEntry(int entry, int relative_index);
+   Object GetDataEntry(int entry, int relative_index);
 
   int HashToBucket(int hash) const { return hash & (NumberOfBuckets() - 1); }
 
@@ -585,12 +584,12 @@ class SmallOrderedHashTable : public HeapObject {
   friend class OrderedNameDictionaryHandler;
   friend class CodeStubAssembler;
 
-  OBJECT_CONSTRUCTORS(SmallOrderedHashTable, HeapObject);
+  OBJECT_CONSTRUCTORS_NONINLINE(SmallOrderedHashTable, HeapObject);
 };
 
 class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
  public:
-  DECL_CAST(SmallOrderedHashSet)
+  DECL_CAST_NONINLINE(SmallOrderedHashSet)
 
   DECL_PRINTER(SmallOrderedHashSet)
   EXPORT_DECL_VERIFIER(SmallOrderedHashSet)
@@ -608,12 +607,12 @@ class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
                                        SmallOrderedHashSet table, Object key);
   V8_EXPORT_PRIVATE bool HasKey(Isolate* isolate, Handle<Object> key);
 
-  static inline bool Is(Handle<HeapObject> table);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
+  static bool Is(Handle<HeapObject> table);
+  static Handle<Map> GetMap(ReadOnlyRoots roots);
   static Handle<SmallOrderedHashSet> Rehash(Isolate* isolate,
                                             Handle<SmallOrderedHashSet> table,
                                             int new_capacity);
-  OBJECT_CONSTRUCTORS(SmallOrderedHashSet,
+  OBJECT_CONSTRUCTORS_NONINLINE(SmallOrderedHashSet,
                       SmallOrderedHashTable<SmallOrderedHashSet>);
 };
 
@@ -622,7 +621,7 @@ STATIC_ASSERT(kSmallOrderedHashSetMinCapacity ==
 
 class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
  public:
-  DECL_CAST(SmallOrderedHashMap)
+  DECL_CAST_NONINLINE(SmallOrderedHashMap)
 
   DECL_PRINTER(SmallOrderedHashMap)
   EXPORT_DECL_VERIFIER(SmallOrderedHashMap)
@@ -641,14 +640,14 @@ class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
   V8_EXPORT_PRIVATE static bool Delete(Isolate* isolate,
                                        SmallOrderedHashMap table, Object key);
   V8_EXPORT_PRIVATE bool HasKey(Isolate* isolate, Handle<Object> key);
-  static inline bool Is(Handle<HeapObject> table);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
+  static bool Is(Handle<HeapObject> table);
+  static Handle<Map> GetMap(ReadOnlyRoots roots);
 
   static Handle<SmallOrderedHashMap> Rehash(Isolate* isolate,
                                             Handle<SmallOrderedHashMap> table,
                                             int new_capacity);
 
-  OBJECT_CONSTRUCTORS(SmallOrderedHashMap,
+  OBJECT_CONSTRUCTORS_NONINLINE(SmallOrderedHashMap,
                       SmallOrderedHashTable<SmallOrderedHashMap>);
 };
 
@@ -702,7 +701,7 @@ class V8_EXPORT_PRIVATE OrderedHashSetHandler
 class OrderedNameDictionary
     : public OrderedHashTable<OrderedNameDictionary, 3> {
  public:
-  DECL_CAST(OrderedNameDictionary)
+  DECL_CAST_NONINLINE(OrderedNameDictionary)
 
   V8_EXPORT_PRIVATE static MaybeHandle<OrderedNameDictionary> Add(
       Isolate* isolate, Handle<OrderedNameDictionary> table, Handle<Name> key,
@@ -722,29 +721,29 @@ class OrderedNameDictionary
       Isolate* isolate, Handle<OrderedNameDictionary> table, int new_capacity);
 
   // Returns the value for entry.
-  inline Object ValueAt(int entry);
+  Object ValueAt(int entry);
 
   // Set the value for entry.
-  inline void ValueAtPut(int entry, Object value);
+  void ValueAtPut(int entry, Object value);
 
   // Returns the property details for the property at entry.
-  inline PropertyDetails DetailsAt(int entry);
+  PropertyDetails DetailsAt(int entry);
 
   // Set the details for entry.
-  inline void DetailsAtPut(int entry, PropertyDetails value);
+  void DetailsAtPut(int entry, PropertyDetails value);
 
-  inline void SetHash(int hash);
-  inline int Hash();
+  void SetHash(int hash);
+  int Hash();
 
   static HeapObject GetEmpty(ReadOnlyRoots ro_roots);
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
-  static inline bool Is(Handle<HeapObject> table);
+  static Handle<Map> GetMap(ReadOnlyRoots roots);
+  static bool Is(Handle<HeapObject> table);
 
   static const int kValueOffset = 1;
   static const int kPropertyDetailsOffset = 2;
   static const int kPrefixSize = 1;
 
-  OBJECT_CONSTRUCTORS(OrderedNameDictionary,
+  OBJECT_CONSTRUCTORS_NONINLINE(OrderedNameDictionary,
                       OrderedHashTable<OrderedNameDictionary, 3>);
 };
 
@@ -796,13 +795,13 @@ class V8_EXPORT_PRIVATE OrderedNameDictionaryHandler
 class SmallOrderedNameDictionary
     : public SmallOrderedHashTable<SmallOrderedNameDictionary> {
  public:
-  DECL_CAST(SmallOrderedNameDictionary)
+  DECL_CAST_NONINLINE(SmallOrderedNameDictionary)
 
   DECL_PRINTER(SmallOrderedNameDictionary)
   DECL_VERIFIER(SmallOrderedNameDictionary)
 
   // Returns the value for entry.
-  inline Object ValueAt(int entry);
+  Object ValueAt(int entry);
 
   static Handle<SmallOrderedNameDictionary> Rehash(
       Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
@@ -812,16 +811,16 @@ class SmallOrderedNameDictionary
       Isolate* isolate, Handle<SmallOrderedNameDictionary> table, int entry);
 
   // Set the value for entry.
-  inline void ValueAtPut(int entry, Object value);
+  void ValueAtPut(int entry, Object value);
 
   // Returns the property details for the property at entry.
-  inline PropertyDetails DetailsAt(int entry);
+  PropertyDetails DetailsAt(int entry);
 
   // Set the details for entry.
-  inline void DetailsAtPut(int entry, PropertyDetails value);
+  void DetailsAtPut(int entry, PropertyDetails value);
 
-  inline void SetHash(int hash);
-  inline int Hash();
+  void SetHash(int hash);
+  int Hash();
 
   static const int kKeyIndex = 0;
   static const int kValueIndex = 1;
@@ -839,10 +838,10 @@ class SmallOrderedNameDictionary
   V8_EXPORT_PRIVATE void SetEntry(int entry, Object key, Object value,
                                   PropertyDetails details);
 
-  static inline Handle<Map> GetMap(ReadOnlyRoots roots);
-  static inline bool Is(Handle<HeapObject> table);
+  static Handle<Map> GetMap(ReadOnlyRoots roots);
+  static bool Is(Handle<HeapObject> table);
 
-  OBJECT_CONSTRUCTORS(SmallOrderedNameDictionary,
+  OBJECT_CONSTRUCTORS_NONINLINE(SmallOrderedNameDictionary,
                       SmallOrderedHashTable<SmallOrderedNameDictionary>);
 };
 

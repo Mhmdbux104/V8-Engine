@@ -35,7 +35,6 @@
 #include "src/base/macros.h"
 #include "src/inspector/string-16.h"
 #include "src/inspector/string-util.h"
-
 #include "include/v8.h"
 #include "src/debug/debug-interface.h"
 

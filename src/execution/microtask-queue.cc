@@ -7,13 +7,14 @@
 #include <stddef.h>
 #include <algorithm>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/base/logging.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
-#include "src/objects/microtask-inl.h"
+#include "src/objects/microtask.h"
+#include "src/objects/oddball.h"
 #include "src/objects/visitors.h"
-#include "src/roots/roots-inl.h"
+#include "src/roots/roots.h"
 #include "src/tracing/trace-event.h"
 
 namespace v8 {

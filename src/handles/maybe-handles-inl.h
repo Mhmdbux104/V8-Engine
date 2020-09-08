@@ -8,7 +8,7 @@
 #include "src/handles/maybe-handles.h"
 
 #include "src/handles/handles-inl.h"
-#include "src/objects/maybe-object-inl.h"
+#include "src/objects/maybe-object.h"
 
 namespace v8 {
 namespace internal {

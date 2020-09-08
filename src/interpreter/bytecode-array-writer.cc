@@ -4,8 +4,9 @@
 
 #include "src/interpreter/bytecode-array-writer.h"
 
-#include "src/api/api-inl.h"
-#include "src/heap/local-factory-inl.h"
+#include "src/api/api.h"
+#include "src/execution/local-isolate.h"
+#include "src/heap/local-factory.h"
 #include "src/interpreter/bytecode-jump-table.h"
 #include "src/interpreter/bytecode-label.h"
 #include "src/interpreter/bytecode-node.h"
@@ -13,7 +14,7 @@
 #include "src/interpreter/bytecode-source-info.h"
 #include "src/interpreter/constant-array-builder.h"
 #include "src/interpreter/handler-table-builder.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

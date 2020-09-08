@@ -5,12 +5,14 @@
 #if V8_TARGET_ARCH_X64
 
 #include "src/debug/debug.h"
-
 #include "src/codegen/assembler.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/debug/liveedit.h"
 #include "src/execution/frames-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-function.h"
+#include "src/objects/objects.h"
+
+#include "src/objects/shared-function-info.h"
 
 namespace v8 {
 namespace internal {
