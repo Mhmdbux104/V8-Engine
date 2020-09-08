@@ -51,6 +51,24 @@
       "revId": "768db15fab43e166cfe8cc83ddebb2f934b39077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b04dfd2e_8caed47d",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T11:10:02Z",
+      "side": 1,
+      "message": "Wdyt of adding a ExperimentalRegExp::kSupportsUnicode constant, and static-asserting on it in relevant spots (i.e. here and in CanBeHandled)?",
+      "parentUuid": "0594a927_16168bd9",
+      "revId": "768db15fab43e166cfe8cc83ddebb2f934b39077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
