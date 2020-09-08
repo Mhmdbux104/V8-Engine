@@ -69,6 +69,24 @@
       "revId": "6529db41b4ce95335e80486a5e83602ce88e4202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5519ec46_f68cb07d",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T10:50:19Z",
+      "side": 1,
+      "message": "Ah, logic hickup, I somehow thought we were looking at the slots of the allocated object. Makes sense now.",
+      "parentUuid": "1fdb18b7_af6a7fe9",
+      "revId": "6529db41b4ce95335e80486a5e83602ce88e4202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
