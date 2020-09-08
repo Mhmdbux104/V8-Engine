@@ -46,6 +46,30 @@
       "revId": "0c239cc6a205f31ac5e959e0166e0ce771f242bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d09e7e_52094bac",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-08T10:43:09Z",
+      "side": 1,
+      "message": "arch \u003d\u003d x64 and mode \u003d\u003d debug should do the trick, i.e:\n\n[\u0027arch \u003d\u003d x64 and mode \u003d\u003d debug\u0027, {\n  # https://crbug.com/v8/10876\n  \u0027debugger/pause-on-oom-extrawide\u0027: [SKIP],\n}],  # \u0027arch \u003d\u003d x64 and mode \u003d\u003d debug\u0027\n\nHere\u0027s a similar one in cctest status (https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/cctest.status;l\u003d263;drc\u003d5d471ee6dfe691561c599ab371f80c8ca146efdd)",
+      "parentUuid": "21bf73c7_53c4e564",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "0c239cc6a205f31ac5e959e0166e0ce771f242bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
