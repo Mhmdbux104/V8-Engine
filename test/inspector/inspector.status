@@ -19,6 +19,9 @@
   # This test worked in the wasm interpreter, but fails when using Liftoff for
   # debugging.
   'debugger/wasm-externref-global': [FAIL],
+
+  # https://crbug.com/v8/10876
+  'debugger/pause-on-oom-extrawide': [SKIP],
 }],  # ALWAYS
 
 ##############################################################################
