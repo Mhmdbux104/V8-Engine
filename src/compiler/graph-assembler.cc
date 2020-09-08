@@ -733,16 +733,6 @@ Node* GraphAssembler::Word32PoisonOnSpeculation(Node* value) {
                                   effect(), control()));
 }
 
-Node* GraphAssembler::DeoptimizeIf(DeoptimizeReason reason,
-                                   FeedbackSource const& feedback,
-                                   Node* condition, Node* frame_state,
-                                   IsSafetyCheck is_safety_check) {
-  return AddNode(
-      graph()->NewNode(common()->DeoptimizeIf(DeoptimizeKind::kEager, reason,
-                                              feedback, is_safety_check),
-                       condition, frame_state, effect(), control()));
-}
-
 Node* GraphAssembler::DeoptimizeIf(DeoptimizeKind kind, DeoptimizeReason reason,
                                    FeedbackSource const& feedback,
                                    Node* condition, Node* frame_state,
@@ -750,6 +740,14 @@ Node* GraphAssembler::DeoptimizeIf(DeoptimizeKind kind, DeoptimizeReason reason,
   return AddNode(graph()->NewNode(
       common()->DeoptimizeIf(kind, reason, feedback, is_safety_check),
       condition, frame_state, effect(), control()));
+}
+
+Node* GraphAssembler::DeoptimizeIf(DeoptimizeReason reason,
+                                   FeedbackSource const& feedback,
+                                   Node* condition, Node* frame_state,
+                                   IsSafetyCheck is_safety_check) {
+  return DeoptimizeIf(DeoptimizeKind::kEager, reason, feedback, condition,
+                      frame_state, is_safety_check);
 }
 
 Node* GraphAssembler::DeoptimizeIfNot(DeoptimizeKind kind,
