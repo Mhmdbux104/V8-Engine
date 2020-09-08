@@ -16,6 +16,92 @@
       "revId": "ca32120e8d4b960ef8703b31118e8c76f07b6e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "867ea16e_5c738a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-08T10:42:53Z",
+      "side": 1,
+      "message": "mostly nits",
+      "revId": "ca32120e8d4b960ef8703b31118e8c76f07b6e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b4b5081_43fc9c1b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-08T10:42:53Z",
+      "side": 1,
+      "message": "The size here is not in bits, it is in bytes, is it not?\nIs it arguments_size_in_bytes? \nAs a small nit: I think often it is nicer to use spelled out words instead of abbreviations. With auto completion, long variable names are not a problem, and abbreviations just cause confusions.",
+      "range": {
+        "startLine": 3371,
+        "startChar": 11,
+        "endLine": 3371,
+        "endChar": 24
+      },
+      "revId": "ca32120e8d4b960ef8703b31118e8c76f07b6e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99bdaa55_6a60fae5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-08T10:42:53Z",
+      "side": 1,
+      "message": "Can you do the same with a left shift, by kSystemPointerSizeLog2?",
+      "range": {
+        "startLine": 3372,
+        "startChar": 2,
+        "endLine": 3374,
+        "endChar": 24
+      },
+      "revId": "ca32120e8d4b960ef8703b31118e8c76f07b6e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ac1bbd_a17bc9f6",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-08T10:42:53Z",
+      "side": 1,
+      "message": "you can still return 3 here after the call to defineProperty, as above. Then the result of your calculation would be the same as before. At the moment, there is no return value, so the result would be undefined, which ends up being 0.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 5
+      },
+      "revId": "ca32120e8d4b960ef8703b31118e8c76f07b6e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
