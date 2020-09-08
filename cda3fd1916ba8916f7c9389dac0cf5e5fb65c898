@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a3f0268_57d1d06c",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T10:30:42Z",
+      "side": 1,
+      "message": "Should this condition be moved inside CanBeHandled?",
+      "revId": "cda3fd1916ba8916f7c9389dac0cf5e5fb65c898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
