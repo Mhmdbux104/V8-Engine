@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "9ecc0859_e21d6e6c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 6602,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-08T08:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e715dcd_02a385bf",
+      "range": {
+        "startLine": 6602,
+        "startChar": 43,
+        "endLine": 6602,
+        "endChar": 46
+      },
+      "revId": "66e18b1c3359f2ef3526148699ded8e89dc20d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22bbca90_032c92c9",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 26
@@ -99,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "67163810_024a3a74",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 6607,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-08T08:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22bbca90_032c92c9",
+      "range": {
+        "startLine": 6607,
+        "startChar": 25,
+        "endLine": 6607,
+        "endChar": 28
+      },
+      "revId": "66e18b1c3359f2ef3526148699ded8e89dc20d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "275b3b4d_ced251a9",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 26
@@ -119,6 +167,30 @@
       "revId": "66e18b1c3359f2ef3526148699ded8e89dc20d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45a7083d_02c7ffb7",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-08T08:52:54Z",
+      "side": 1,
+      "message": "Done (also, oops, the whole comment was out of date)",
+      "parentUuid": "275b3b4d_ced251a9",
+      "range": {
+        "startLine": 556,
+        "startChar": 39,
+        "endLine": 556,
+        "endChar": 52
+      },
+      "revId": "66e18b1c3359f2ef3526148699ded8e89dc20d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
