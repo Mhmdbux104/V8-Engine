@@ -16,6 +16,24 @@
       "revId": "f918ef26fb37ab9b9d4c212a52dcaa6d2cec1263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463f9cce_c188fb0b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5889,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-08T14:00:54Z",
+      "side": 0,
+      "message": "or, well, DCHECKed, we can\u0027t default: UNREACHABLE() because we want to allow the caller to keep calling Next.",
+      "parentUuid": "a9eb3442_cea8351f",
+      "revId": "f918ef26fb37ab9b9d4c212a52dcaa6d2cec1263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
