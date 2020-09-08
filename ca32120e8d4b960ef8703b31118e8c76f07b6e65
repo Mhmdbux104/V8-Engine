@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "e41d2570_fbf6d877",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-08T11:04:48Z",
+      "side": 1,
+      "message": "Yes, sure.",
+      "parentUuid": "9b4b5081_43fc9c1b",
+      "range": {
+        "startLine": 3371,
+        "startChar": 11,
+        "endLine": 3371,
+        "endChar": 24
+      },
+      "revId": "ca32120e8d4b960ef8703b31118e8c76f07b6e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99bdaa55_6a60fae5",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 2
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "8d734df0_296ed23e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-08T11:04:48Z",
+      "side": 1,
+      "message": "Oh, yes, I don\u0027t even know why I didn\u0027t use that..",
+      "parentUuid": "99bdaa55_6a60fae5",
+      "range": {
+        "startLine": 3372,
+        "startChar": 2,
+        "endLine": 3374,
+        "endChar": 24
+      },
+      "revId": "ca32120e8d4b960ef8703b31118e8c76f07b6e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6ac1bbd_a17bc9f6",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 2
@@ -102,6 +150,30 @@
       "revId": "ca32120e8d4b960ef8703b31118e8c76f07b6e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae406ba_758bb43d",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-08T11:04:48Z",
+      "side": 1,
+      "message": "Ok, done.",
+      "parentUuid": "f6ac1bbd_a17bc9f6",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 5
+      },
+      "revId": "ca32120e8d4b960ef8703b31118e8c76f07b6e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
