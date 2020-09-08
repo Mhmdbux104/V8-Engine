@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "2d585e11_d76989ea",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T05:26:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ffcae802_ee3686aa",
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f17eae2_7f2200ec",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 3
@@ -633,6 +651,30 @@
       "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6e4026_9ec26018",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T05:26:45Z",
+      "side": 1,
+      "message": "That would be invalid - Bind is only called once we are ready to start emitting instructions into the label\u0027s block. Let\u0027s perhaps chat offline, and clean this up in a future CL.",
+      "parentUuid": "263bce3f_fa2d5248",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 16
+      },
+      "revId": "b298c500321fe48b21a0e6043806f316cc4b1492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
