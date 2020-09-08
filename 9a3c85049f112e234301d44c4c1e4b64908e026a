@@ -69,6 +69,24 @@
       "revId": "9a3c85049f112e234301d44c4c1e4b64908e026a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63fc0ae6_a0e7708e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T09:38:21Z",
+      "side": 1,
+      "message": "Next attempt, using PS2: https://pinpoint-dot-chromeperf.appspot.com/job/15d1c6fd920000",
+      "parentUuid": "88c54cc8_7cbac43a",
+      "revId": "9a3c85049f112e234301d44c4c1e4b64908e026a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
