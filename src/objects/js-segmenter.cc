@@ -13,15 +13,40 @@
 #include <string>
 
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/objects/intl-objects.h"
-#include "src/objects/js-segmenter-inl.h"
+#include "src/objects/js-segmenter.h"
 #include "src/objects/managed.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
 #include "unicode/brkiter.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
 
 namespace v8 {
 namespace internal {
+
+TQ_OBJECT_CONSTRUCTORS_IMPL_NONINLINE(JSSegmenter)
+
+// Base segmenter accessors.
+ACCESSORS(JSSegmenter, icu_break_iterator, Managed<icu::BreakIterator>,
+          kIcuBreakIteratorOffset)
+
+void JSSegmenter::set_granularity(Granularity granularity) {
+  DCHECK_GE(GranularityBits::kMax, granularity);
+  int hints = flags();
+  hints = GranularityBits::update(hints, granularity);
+  set_flags(hints);
+}
+
+JSSegmenter::Granularity JSSegmenter::granularity() const {
+  return GranularityBits::decode(flags());
+}
+
 
 MaybeHandle<JSSegmenter> JSSegmenter::New(Isolate* isolate, Handle<Map> map,
                                           Handle<Object> locales,
@@ -178,3 +203,6 @@ const std::set<std::string>& JSSegmenter::GetAvailableLocales() {
 
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+

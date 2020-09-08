@@ -6,9 +6,7 @@
 #include <cinttypes>
 #include <cstdarg>
 #include <cstdio>
-
 #if V8_TARGET_ARCH_X64
-
 #include "src/base/compiler-specific.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/memory.h"

@@ -11,8 +11,15 @@
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
-#include "src/objects/debug-objects-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/debug-objects.h"
+#include "src/objects/feedback-cell.h"
+#include "src/objects/is-compiled-scope-inl.h"
 #include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

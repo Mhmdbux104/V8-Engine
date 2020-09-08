@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 #include "src/base/sys-info.h"
-
 #if V8_OS_POSIX
 #include <sys/stat.h>
 #include <sys/time.h>
@@ -13,13 +12,10 @@
 #include <sys/resource.h>
 #endif
 #endif
-
 #if V8_OS_BSD
 #include <sys/sysctl.h>
 #endif
-
 #include <limits>
-
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #if V8_OS_WIN

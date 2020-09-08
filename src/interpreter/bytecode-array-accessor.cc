@@ -4,11 +4,15 @@
 
 #include "src/interpreter/bytecode-array-accessor.h"
 
+#include "src/handles/handles-inl.h"
 #include "src/interpreter/bytecode-decoder.h"
 #include "src/interpreter/interpreter-intrinsics.h"
-#include "src/objects/code-inl.h"
+#include "src/objects/code.h"
 #include "src/objects/feedback-vector.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

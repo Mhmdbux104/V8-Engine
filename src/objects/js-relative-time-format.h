@@ -18,7 +18,6 @@
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
 #include "unicode/uversion.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -57,7 +56,7 @@ class JSRelativeTimeFormat
   V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
 
   // RelativeTimeFormat accessors.
-  DECL_ACCESSORS(icu_formatter, Managed<icu::RelativeDateTimeFormatter>)
+  DECL_ACCESSORS_NONINLINE(icu_formatter, Managed<icu::RelativeDateTimeFormatter>)
 
   // Numeric: identifying whether numerical descriptions are always used, or
   // used only when no more specific version is available (e.g., "1 day ago" vs
@@ -69,8 +68,8 @@ class JSRelativeTimeFormat
     AUTO     // numerical descriptions are used only when no more specific
              // version is available ("yesterday")
   };
-  inline void set_numeric(Numeric numeric);
-  inline Numeric numeric() const;
+  void set_numeric(Numeric numeric);
+  Numeric numeric() const;
 
   // Bit positions in |flags|.
   DEFINE_TORQUE_GENERATED_JS_RELATIVE_TIME_FORMAT_FLAGS()
@@ -80,7 +79,7 @@ class JSRelativeTimeFormat
 
   DECL_PRINTER(JSRelativeTimeFormat)
 
-  TQ_OBJECT_CONSTRUCTORS(JSRelativeTimeFormat)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSRelativeTimeFormat)
 };
 
 }  // namespace internal

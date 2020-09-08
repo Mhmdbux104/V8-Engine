@@ -6,7 +6,6 @@
 #define V8_COMPILER_BACKEND_UNWINDING_INFO_WRITER_H_
 
 #include "src/flags/flags.h"
-
 #if V8_TARGET_ARCH_ARM
 #include "src/compiler/backend/arm/unwinding-info-writer-arm.h"
 #elif V8_TARGET_ARCH_ARM64
@@ -18,9 +17,7 @@
 #elif V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_PPC64
 #include "src/compiler/backend/ppc/unwinding-info-writer-ppc.h"
 #else
-
 // Placeholder for unsupported architectures.
-
 #include "src/base/logging.h"
 
 namespace v8 {

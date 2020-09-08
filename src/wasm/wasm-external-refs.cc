@@ -2,25 +2,24 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/wasm/wasm-external-refs.h"
+
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <limits>
 
 #include "include/v8config.h"
-
 #include "src/base/bits.h"
 #include "src/base/ieee754.h"
 #include "src/common/assert-scope.h"
 #include "src/utils/memcopy.h"
-#include "src/wasm/wasm-objects-inl.h"
-
+#include "src/wasm/wasm-objects.h"
 #if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
     defined(THREAD_SANITIZER) || defined(LEAK_SANITIZER) ||    \
     defined(UNDEFINED_SANITIZER)
 #define V8_WITH_SANITIZER
 #endif
-
 #if defined(V8_OS_WIN) && defined(V8_WITH_SANITIZER)
 // With ASAN on Windows we have to reset the thread-in-wasm flag. Exceptions
 // caused by ASAN let the thread-in-wasm flag get out of sync. Even marking
@@ -30,10 +29,8 @@
 #define RESET_THREAD_IN_WASM_FLAG_FOR_ASAN_ON_WINDOWS
 #include "src/trap-handler/trap-handler.h"
 #endif
-
 #include "src/base/memory.h"
 #include "src/utils/utils.h"
-#include "src/wasm/wasm-external-refs.h"
 
 namespace v8 {
 namespace internal {

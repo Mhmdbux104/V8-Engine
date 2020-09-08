@@ -46,22 +46,17 @@
 // for hardware detection, which is sensible only on s390 hosts.
 #include <elf.h>
 #endif
-
 #include <fcntl.h>
 #include <unistd.h>
 #include <vector>
-
 #include "src/codegen/assembler.h"
 #include "src/codegen/external-reference.h"
 #include "src/codegen/label.h"
 #include "src/codegen/s390/constants-s390.h"
 #include "src/codegen/s390/register-s390.h"
 #include "src/objects/smi.h"
-
 #define ABI_USES_FUNCTION_DESCRIPTORS 0
-
 #define ABI_PASSES_HANDLES_IN_REGS 1
-
 // ObjectPair is defined under runtime/runtime-util.h.
 // On 31-bit, ObjectPair == uint64_t.  ABI dictates long long
 //            be returned with the lower addressed half in r2
@@ -108,7 +103,7 @@ class V8_EXPORT_PRIVATE Operand {
   }
 
   // rm
-  V8_INLINE explicit Operand(Register rm);
+   explicit Operand(Register rm);
 
   static Operand EmbeddedNumber(double value);  // Smi or HeapNumber
   static Operand EmbeddedStringConstant(const StringConstantBase* str);
@@ -274,33 +269,33 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Read/Modify the code target address in the branch/call instruction at pc.
   // The isolate argument is unused (and may be nullptr) when skipping flushing.
-  V8_INLINE static Address target_address_at(Address pc, Address constant_pool);
+   static Address target_address_at(Address pc, Address constant_pool);
 
   // Read/Modify the code target address in the branch/call instruction at pc.
-  inline static Tagged_t target_compressed_address_at(Address pc,
+  static Tagged_t target_compressed_address_at(Address pc,
                                                       Address constant_pool);
-  V8_INLINE static void set_target_address_at(
+   static void set_target_address_at(
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
-  inline static void set_target_compressed_address_at(
+  static void set_target_compressed_address_at(
       Address pc, Address constant_pool, Tagged_t target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
-  inline Handle<Object> code_target_object_handle_at(Address pc);
-  inline Handle<HeapObject> compressed_embedded_object_handle_at(
+  Handle<Object> code_target_object_handle_at(Address pc);
+  Handle<HeapObject> compressed_embedded_object_handle_at(
       Address pc, Address constant_pool);
   // This sets the branch destination.
   // This is for calls and branches within generated code.
-  inline static void deserialization_set_special_target_at(
+  static void deserialization_set_special_target_at(
       Address instruction_payload, Code code, Address target);
 
   // Get the size of the special target encoded at 'instruction_payload'.
-  inline static int deserialization_special_target_size(
+  static int deserialization_special_target_size(
       Address instruction_payload);
 
   // This sets the internal reference at the pc.
-  inline static void deserialization_set_target_internal_reference_at(
+  static void deserialization_set_target_internal_reference_at(
       Address pc, Address target,
       RelocInfo::Mode mode = RelocInfo::INTERNAL_REFERENCE);
 
@@ -1408,8 +1403,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     }
   }
   void GrowBuffer(int needed = 0);
-  inline void TrackBranch();
-  inline void UntrackBranch();
+  void TrackBranch();
+  void UntrackBranch();
 
   // Helper to emit the binary encoding of a 2 byte instruction
   void emit2bytes(uint16_t x) {

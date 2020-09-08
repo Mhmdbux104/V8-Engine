@@ -8,7 +8,7 @@
 
 #include "src/interpreter/interpreter-intrinsics.h"
 #include "src/objects/contexts.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

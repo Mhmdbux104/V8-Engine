@@ -47,7 +47,7 @@ class ElementsAccessor {
                           FixedArrayBase backing_store,
                           PropertyFilter filter = ALL_PROPERTIES) = 0;
 
-  inline bool HasElement(JSObject holder, uint32_t index,
+  bool HasElement(JSObject holder, uint32_t index,
                          PropertyFilter filter = ALL_PROPERTIES);
 
   // Note: this is currently not implemented for string wrapper and
@@ -73,7 +73,7 @@ class ElementsAccessor {
       Handle<JSObject> object, Handle<FixedArrayBase> backing_store,
       KeyAccumulator* keys) = 0;
 
-  V8_WARN_UNUSED_RESULT inline ExceptionStatus CollectElementIndices(
+  V8_WARN_UNUSED_RESULT ExceptionStatus CollectElementIndices(
       Handle<JSObject> object, KeyAccumulator* keys);
 
   virtual Maybe<bool> CollectValuesOrEntries(
@@ -86,7 +86,7 @@ class ElementsAccessor {
       Handle<FixedArray> keys, GetKeysConversion convert,
       PropertyFilter filter = ALL_PROPERTIES) = 0;
 
-  inline MaybeHandle<FixedArray> PrependElementIndices(
+  MaybeHandle<FixedArray> PrependElementIndices(
       Handle<JSObject> object, Handle<FixedArray> keys,
       GetKeysConversion convert, PropertyFilter filter = ALL_PROPERTIES);
 

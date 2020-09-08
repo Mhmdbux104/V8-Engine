@@ -15,7 +15,7 @@
 #include "include/v8-fast-api-calls.h"
 #include "include/v8-profiler.h"
 #include "include/v8-util.h"
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/api/api-natives.h"
 #include "src/base/functional.h"
 #include "src/base/logging.h"
@@ -41,17 +41,23 @@
 #include "src/diagnostics/gdb-jit.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/messages.h"
 #include "src/execution/microtask-queue.h"
 #include "src/execution/runtime-profiler.h"
 #include "src/execution/simulator.h"
 #include "src/execution/v8threads.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles-inl.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/embedder-tracing.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/factory.h"
+#include "src/heap/heap.h"
+#include "src/heap/incremental-marking.h"
+#include "src/heap/memory-allocator.h"
+#include "src/heap/read-only-spaces.h"
 #include "src/init/bootstrapper.h"
 #include "src/init/icu_util.h"
 #include "src/init/startup-data-util.h"
@@ -61,31 +67,42 @@
 #include "src/logging/counters.h"
 #include "src/logging/metrics.h"
 #include "src/logging/tracing-flags.h"
-#include "src/numbers/conversions-inl.h"
+#include "src/numbers/conversions.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/contexts.h"
-#include "src/objects/embedder-data-array-inl.h"
-#include "src/objects/embedder-data-slot-inl.h"
-#include "src/objects/frame-array-inl.h"
+#include "src/objects/dictionary-inl.h"
+#include "src/objects/embedder-data-array.h"
+#include "src/objects/embedder-data-slot.h"
+#include "src/objects/foreign.h"
+#include "src/objects/frame-array.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/heap-object.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-collection-inl.h"
-#include "src/objects/js-generator-inl.h"
-#include "src/objects/js-promise-inl.h"
-#include "src/objects/js-regexp-inl.h"
-#include "src/objects/js-weak-refs-inl.h"
-#include "src/objects/module-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-collection.h"
+#include "src/objects/js-generator.h"
+#include "src/objects/js-promise.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/js-weak-refs.h"
+#include "src/objects/keys.h"
+#include "src/objects/lookup-cache.h"
+#include "src/objects/lookup.h"
+#include "src/objects/module.h"
+#include "src/objects/name.h"
+#include "src/objects/objects.h"
 #include "src/objects/oddball.h"
-#include "src/objects/ordered-hash-table-inl.h"
+#include "src/objects/ordered-hash-table.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/property-details.h"
 #include "src/objects/property.h"
 #include "src/objects/prototype.h"
+#include "src/objects/scope-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
-#include "src/objects/stack-frame-info-inl.h"
+#include "src/objects/stack-frame-info.h"
+#include "src/objects/string-table.h"
+#include "src/objects/string.h"
+#include "src/objects/synthetic-module.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/objects/templates.h"
 #include "src/objects/value-serializer.h"
 #include "src/parsing/parse-info.h"
@@ -94,8 +111,8 @@
 #include "src/parsing/scanner-character-streams.h"
 #include "src/profiler/cpu-profiler.h"
 #include "src/profiler/heap-profiler.h"
-#include "src/profiler/heap-snapshot-generator-inl.h"
-#include "src/profiler/profile-generator-inl.h"
+#include "src/profiler/heap-snapshot-generator.h"
+#include "src/profiler/profile-generator.h"
 #include "src/profiler/tick-sample.h"
 #include "src/regexp/regexp-utils.h"
 #include "src/runtime/runtime.h"
@@ -103,8 +120,9 @@
 #include "src/snapshot/snapshot.h"
 #include "src/snapshot/startup-serializer.h"  // For SerializedHandleChecker.
 #include "src/strings/char-predicates-inl.h"
+#include "src/strings/string-hasher-inl.h"
 #include "src/strings/string-hasher.h"
-#include "src/strings/unicode-inl.h"
+#include "src/strings/unicode.h"
 #include "src/tracing/trace-event.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/utils/detachable-vector.h"
@@ -112,16 +130,14 @@
 #include "src/wasm/streaming-decoder.h"
 #include "src/wasm/value-type.h"
 #include "src/wasm/wasm-engine.h"
-#include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"
 #include "src/wasm/wasm-serialization.h"
-
 #if V8_OS_LINUX || V8_OS_MACOSX || V8_OS_FREEBSD
 #include <signal.h>
 #include "include/v8-wasm-trap-handler-posix.h"
 #include "src/trap-handler/handler-inside-posix.h"
 #endif
-
 #if V8_OS_WIN
 #include <versionhelpers.h>
 #include <windows.h>
@@ -131,6 +147,208 @@
 #include "src/diagnostics/unwinding-info-win64.h"
 #endif  // V8_OS_WIN64
 #endif  // V8_OS_WIN
+
+#include "torque-generated/class-definitions-tq-inl.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
+namespace v8 {
+
+template <typename T>
+T ToCData(v8::internal::Object obj) {
+  STATIC_ASSERT(sizeof(T) == sizeof(v8::internal::Address));
+  if (obj == v8::internal::Smi::zero()) return nullptr;
+  return reinterpret_cast<T>(
+      v8::internal::Foreign::cast(obj).foreign_address());
+}
+
+template <>
+v8::internal::Address ToCData(v8::internal::Object obj) {
+  if (obj == v8::internal::Smi::zero()) return v8::internal::kNullAddress;
+  return v8::internal::Foreign::cast(obj).foreign_address();
+}
+
+template <typename T>
+v8::internal::Handle<v8::internal::Object> FromCData(
+    v8::internal::Isolate* isolate, T obj) {
+  STATIC_ASSERT(sizeof(T) == sizeof(v8::internal::Address));
+  if (obj == nullptr) return handle(v8::internal::Smi::zero(), isolate);
+  return isolate->factory()->NewForeign(
+      reinterpret_cast<v8::internal::Address>(obj));
+}
+
+template <>
+v8::internal::Handle<v8::internal::Object> FromCData(
+    v8::internal::Isolate* isolate, v8::internal::Address obj) {
+  if (obj == v8::internal::kNullAddress) {
+    return handle(v8::internal::Smi::zero(), isolate);
+  }
+  return isolate->factory()->NewForeign(obj);
+}
+
+template <class From, class To>
+Local<To> Utils::Convert(v8::internal::Handle<From> obj) {
+  DCHECK(obj.is_null() || (obj->IsSmi() || !obj->IsTheHole()));
+  return Local<To>(reinterpret_cast<To*>(obj.location()));
+}
+
+// Implementations of ToLocal
+
+#define MAKE_TO_LOCAL(Name, From, To)                                       \
+  Local<v8::To> Utils::Name(v8::internal::Handle<v8::internal::From> obj) { \
+    return Convert<v8::internal::From, v8::To>(obj);                        \
+  }
+
+#define MAKE_TO_LOCAL_TYPED_ARRAY(Type, typeName, TYPE, ctype)        \
+  Local<v8::Type##Array> Utils::ToLocal##Type##Array(                 \
+      v8::internal::Handle<v8::internal::JSTypedArray> obj) {         \
+    DCHECK(obj->type() == v8::internal::kExternal##Type##Array);      \
+    return Convert<v8::internal::JSTypedArray, v8::Type##Array>(obj); \
+  }
+
+MAKE_TO_LOCAL(ToLocal, AccessorPair, debug::AccessorPair)
+MAKE_TO_LOCAL(ToLocal, Context, Context)
+MAKE_TO_LOCAL(ToLocal, Object, Value)
+MAKE_TO_LOCAL(ToLocal, Module, Module)
+MAKE_TO_LOCAL(ToLocal, Name, Name)
+MAKE_TO_LOCAL(ToLocal, String, String)
+MAKE_TO_LOCAL(ToLocal, Symbol, Symbol)
+MAKE_TO_LOCAL(ToLocal, JSRegExp, RegExp)
+MAKE_TO_LOCAL(ToLocal, JSReceiver, Object)
+MAKE_TO_LOCAL(ToLocal, JSObject, Object)
+MAKE_TO_LOCAL(ToLocal, JSFunction, Function)
+MAKE_TO_LOCAL(ToLocal, JSArray, Array)
+MAKE_TO_LOCAL(ToLocal, JSMap, Map)
+MAKE_TO_LOCAL(ToLocal, JSSet, Set)
+MAKE_TO_LOCAL(ToLocal, JSProxy, Proxy)
+MAKE_TO_LOCAL(ToLocal, JSArrayBuffer, ArrayBuffer)
+MAKE_TO_LOCAL(ToLocal, JSArrayBufferView, ArrayBufferView)
+MAKE_TO_LOCAL(ToLocal, JSDataView, DataView)
+MAKE_TO_LOCAL(ToLocal, JSTypedArray, TypedArray)
+MAKE_TO_LOCAL(ToLocalShared, JSArrayBuffer, SharedArrayBuffer)
+
+TYPED_ARRAYS(MAKE_TO_LOCAL_TYPED_ARRAY)
+
+MAKE_TO_LOCAL(ToLocal, FunctionTemplateInfo, FunctionTemplate)
+MAKE_TO_LOCAL(ToLocal, ObjectTemplateInfo, ObjectTemplate)
+MAKE_TO_LOCAL(SignatureToLocal, FunctionTemplateInfo, Signature)
+MAKE_TO_LOCAL(AccessorSignatureToLocal, FunctionTemplateInfo, AccessorSignature)
+MAKE_TO_LOCAL(MessageToLocal, Object, Message)
+MAKE_TO_LOCAL(PromiseToLocal, JSObject, Promise)
+MAKE_TO_LOCAL(StackTraceToLocal, FixedArray, StackTrace)
+MAKE_TO_LOCAL(StackFrameToLocal, StackTraceFrame, StackFrame)
+MAKE_TO_LOCAL(NumberToLocal, Object, Number)
+MAKE_TO_LOCAL(IntegerToLocal, Object, Integer)
+MAKE_TO_LOCAL(Uint32ToLocal, Object, Uint32)
+MAKE_TO_LOCAL(ToLocal, BigInt, BigInt)
+MAKE_TO_LOCAL(ExternalToLocal, JSObject, External)
+MAKE_TO_LOCAL(CallableToLocal, JSReceiver, Function)
+MAKE_TO_LOCAL(ToLocalPrimitive, Object, Primitive)
+MAKE_TO_LOCAL(ToLocal, FixedArray, PrimitiveArray)
+MAKE_TO_LOCAL(ScriptOrModuleToLocal, Script, ScriptOrModule)
+
+#undef MAKE_TO_LOCAL_TYPED_ARRAY
+#undef MAKE_TO_LOCAL
+
+// Implementations of OpenHandle
+
+#define MAKE_OPEN_HANDLE(From, To)                                    \
+  v8::internal::Handle<v8::internal::To> Utils::OpenHandle(           \
+      const v8::From* that, bool allow_empty_handle) {                \
+    DCHECK(allow_empty_handle || that != nullptr);                    \
+    DCHECK(that == nullptr ||                                         \
+           v8::internal::Object(                                      \
+               *reinterpret_cast<const v8::internal::Address*>(that)) \
+               .Is##To());                                            \
+    return v8::internal::Handle<v8::internal::To>(                    \
+        reinterpret_cast<v8::internal::Address*>(                     \
+            const_cast<v8::From*>(that)));                            \
+  }
+
+OPEN_HANDLE_LIST(MAKE_OPEN_HANDLE)
+
+#undef MAKE_OPEN_HANDLE
+#undef OPEN_HANDLE_LIST
+
+namespace internal {
+
+Handle<Context> HandleScopeImplementer::LastEnteredContext() {
+  DCHECK_EQ(entered_contexts_.size(), is_microtask_context_.size());
+
+  for (size_t i = 0; i < entered_contexts_.size(); ++i) {
+    size_t j = entered_contexts_.size() - i - 1;
+    if (!is_microtask_context_.at(j)) {
+      return Handle<Context>(entered_contexts_.at(j), isolate_);
+    }
+  }
+
+  return Handle<Context>::null();
+}
+
+Handle<Context> HandleScopeImplementer::LastEnteredOrMicrotaskContext() {
+  if (entered_contexts_.empty()) return Handle<Context>::null();
+  return Handle<Context>(entered_contexts_.back(), isolate_);
+}
+
+template <class Visitor>
+ConsString String::VisitFlat(Visitor* visitor, String string,
+                             const int offset) {
+  DisallowHeapAllocation no_gc;
+  int slice_offset = offset;
+  const int length = string.length();
+  DCHECK(offset <= length);
+  while (true) {
+    int32_t type = string.map().instance_type();
+    switch (type & (kStringRepresentationMask | kStringEncodingMask)) {
+      case kSeqStringTag | kOneByteStringTag:
+        visitor->VisitOneByteString(
+            SeqOneByteString::cast(string).GetChars(no_gc) + slice_offset,
+            length - offset);
+        return ConsString();
+
+      case kSeqStringTag | kTwoByteStringTag:
+        visitor->VisitTwoByteString(
+            SeqTwoByteString::cast(string).GetChars(no_gc) + slice_offset,
+            length - offset);
+        return ConsString();
+
+      case kExternalStringTag | kOneByteStringTag:
+        visitor->VisitOneByteString(
+            ExternalOneByteString::cast(string).GetChars() + slice_offset,
+            length - offset);
+        return ConsString();
+
+      case kExternalStringTag | kTwoByteStringTag:
+        visitor->VisitTwoByteString(
+            ExternalTwoByteString::cast(string).GetChars() + slice_offset,
+            length - offset);
+        return ConsString();
+
+      case kSlicedStringTag | kOneByteStringTag:
+      case kSlicedStringTag | kTwoByteStringTag: {
+        SlicedString slicedString = SlicedString::cast(string);
+        slice_offset += slicedString.offset();
+        string = slicedString.parent();
+        continue;
+      }
+
+      case kConsStringTag | kOneByteStringTag:
+      case kConsStringTag | kTwoByteStringTag:
+        return ConsString::cast(string);
+
+      case kThinStringTag | kOneByteStringTag:
+      case kThinStringTag | kTwoByteStringTag:
+        string = ThinString::cast(string).actual();
+        continue;
+
+      default:
+        UNREACHABLE();
+    }
+  }
+}
+}  // namespace internal
+}  // namespace v8
+
 
 #define TRACE_BS(...)                                     \
   do {                                                    \

@@ -9,10 +9,11 @@
 #include "src/base/logging.h"
 #include "src/debug/debug.h"
 #include "src/execution/isolate.h"
+#include "src/execution/local-isolate.h"
 #include "src/execution/messages.h"
 #include "src/handles/handles.h"
-#include "src/heap/local-heap-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/heap/local-heap.h"
+#include "src/objects/objects.h"
 
 namespace v8 {
 namespace internal {

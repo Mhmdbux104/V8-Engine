@@ -5,7 +5,7 @@
 #include "src/handles/persistent-handles.h"
 
 #include "src/api/api.h"
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/heap/safepoint.h"
 #include "src/utils/allocation.h"
 

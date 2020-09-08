@@ -12,7 +12,6 @@
 #include "src/objects/objects.h"
 #include "src/objects/struct.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -26,7 +25,7 @@ class BytecodeArray;
 // debugged.
 class DebugInfo : public TorqueGeneratedDebugInfo<DebugInfo, Struct> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   DEFINE_TORQUE_GENERATED_DEBUG_INFO_FLAGS()
 
   // DebugInfo can be detached from the SharedFunctionInfo iff it is empty.
@@ -46,10 +45,10 @@ class DebugInfo : public TorqueGeneratedDebugInfo<DebugInfo, Struct> {
   // Specifies whether the associated function has an instrumented bytecode
   // array. If so, OriginalBytecodeArray returns the non-instrumented bytecode,
   // and DebugBytecodeArray returns the instrumented bytecode.
-  inline bool HasInstrumentedBytecodeArray();
+  bool HasInstrumentedBytecodeArray();
 
-  inline BytecodeArray OriginalBytecodeArray();
-  inline BytecodeArray DebugBytecodeArray();
+  BytecodeArray OriginalBytecodeArray();
+  BytecodeArray DebugBytecodeArray();
 
   // --- Break points ---
   // --------------------
@@ -91,13 +90,13 @@ class DebugInfo : public TorqueGeneratedDebugInfo<DebugInfo, Struct> {
   // ---------------------------
 
   // Indicates that the function should be skipped during stepping.
-  DECL_BOOLEAN_ACCESSORS(debug_is_blackboxed)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(debug_is_blackboxed)
 
   // Indicates that |debug_is_blackboxed| has been computed and set.
-  DECL_BOOLEAN_ACCESSORS(computed_debug_is_blackboxed)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(computed_debug_is_blackboxed)
 
   // Indicates the side effect state.
-  DECL_INT_ACCESSORS(side_effect_state)
+  DECL_INT_ACCESSORS_NONINLINE(side_effect_state)
 
   enum SideEffectState {
     kNotComputed = 0,
@@ -110,7 +109,7 @@ class DebugInfo : public TorqueGeneratedDebugInfo<DebugInfo, Struct> {
 
   // Id assigned to the function for debugging.
   // This could also be implemented as a weak hash table.
-  DECL_INT_ACCESSORS(debugging_id)
+  DECL_INT_ACCESSORS_NONINLINE(debugging_id)
 
   // Bit positions in |debugger_hints|.
   DEFINE_TORQUE_GENERATED_DEBUGGER_HINTS()
@@ -131,7 +130,7 @@ class DebugInfo : public TorqueGeneratedDebugInfo<DebugInfo, Struct> {
   // Get the break point info object for a source position.
   Object GetBreakPointInfo(Isolate* isolate, int source_position);
 
-  TQ_OBJECT_CONSTRUCTORS(DebugInfo)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(DebugInfo)
 };
 
 // The BreakPointInfo class holds information for break points set in a
@@ -158,7 +157,7 @@ class BreakPointInfo
 
   int GetStatementPosition(Handle<DebugInfo> debug_info);
 
-  TQ_OBJECT_CONSTRUCTORS(BreakPointInfo)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(BreakPointInfo)
 };
 
 // Holds information related to block code coverage.
@@ -189,21 +188,21 @@ class CoverageInfo
  private:
   int SlotFieldOffset(int slot_index, int field_offset) const;
 
-  TQ_OBJECT_CONSTRUCTORS(CoverageInfo)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(CoverageInfo)
 };
 
 // Holds breakpoint related information. This object is used by inspector.
 class BreakPoint : public TorqueGeneratedBreakPoint<BreakPoint, Struct> {
  public:
-  TQ_OBJECT_CONSTRUCTORS(BreakPoint)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(BreakPoint)
 };
 
 // Holds Wasm values. This is used by the inspector.
 class WasmValue : public TorqueGeneratedWasmValue<WasmValue, Struct> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
 
-  TQ_OBJECT_CONSTRUCTORS(WasmValue)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(WasmValue)
 };
 
 }  // namespace internal

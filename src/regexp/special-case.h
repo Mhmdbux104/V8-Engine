@@ -8,7 +8,6 @@
 #ifdef V8_INTL_SUPPORT
 #include "src/base/logging.h"
 #include "src/common/globals.h"
-
 #include "unicode/uchar.h"
 #include "unicode/uniset.h"
 #include "unicode/unistr.h"

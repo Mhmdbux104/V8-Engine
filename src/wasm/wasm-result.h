@@ -11,7 +11,6 @@
 #include "src/base/compiler-specific.h"
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
-
 #include "src/common/globals.h"
 
 namespace v8 {

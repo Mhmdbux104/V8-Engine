@@ -8,7 +8,6 @@
 #include "src/objects/module.h"
 #include "src/objects/promise.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -22,7 +21,7 @@ class UnorderedModuleSet;
 class SourceTextModule
     : public TorqueGeneratedSourceTextModule<SourceTextModule, Module> {
  public:
-  NEVER_READ_ONLY_SPACE
+  NEVER_READ_ONLY_SPACE_NONINLINE
   DECL_VERIFIER(SourceTextModule)
   DECL_PRINTER(SourceTextModule)
 
@@ -32,10 +31,10 @@ class SourceTextModule
 
   // Whether or not this module is an async module. Set during module creation
   // and does not change afterwards.
-  DECL_BOOLEAN_ACCESSORS(async)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(async)
 
   // Get the SourceTextModuleInfo associated with the code.
-  inline SourceTextModuleInfo info() const;
+  SourceTextModuleInfo info() const;
 
   Cell GetCell(int cell_index);
   static Handle<Object> LoadVariable(Isolate* isolate,
@@ -75,21 +74,21 @@ class SourceTextModule
 
   // Appends a tuple of module and generator to the async parent modules
   // ArrayList.
-  inline static void AddAsyncParentModule(Isolate* isolate,
+  static void AddAsyncParentModule(Isolate* isolate,
                                           Handle<SourceTextModule> module,
                                           Handle<SourceTextModule> parent);
 
   // Returns a SourceTextModule, the
   // ith parent in depth first traversal order of a given async child.
-  inline Handle<SourceTextModule> GetAsyncParentModule(Isolate* isolate,
+  Handle<SourceTextModule> GetAsyncParentModule(Isolate* isolate,
                                                        int index);
 
   // Returns the number of async parent modules for a given async child.
-  inline int AsyncParentModuleCount();
+  int AsyncParentModuleCount();
 
-  inline bool HasPendingAsyncDependencies();
-  inline void IncrementPendingAsyncDependencies();
-  inline void DecrementPendingAsyncDependencies();
+  bool HasPendingAsyncDependencies();
+  void IncrementPendingAsyncDependencies();
+  void DecrementPendingAsyncDependencies();
 
   // Bits for flags.
   DEFINE_TORQUE_GENERATED_SOURCE_TEXT_MODULE_FLAGS()
@@ -100,15 +99,15 @@ class SourceTextModule
   //
   // Whether or not this module is async and evaluating or currently evaluating
   // an async child.
-  DECL_BOOLEAN_ACCESSORS(async_evaluating)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(async_evaluating)
 
   // The top level promise capability of this module. Will only be defined
   // for cycle roots.
-  DECL_ACCESSORS(top_level_capability, HeapObject)
+  DECL_ACCESSORS_NONINLINE(top_level_capability, HeapObject)
 
   // The parent modules of a given async dependency, use async_parent_modules()
   // to retrieve the ArrayList representation.
-  DECL_ACCESSORS(async_parent_modules, ArrayList)
+  DECL_ACCESSORS_NONINLINE(async_parent_modules, ArrayList)
 
   // Helpers for Instantiate and Evaluate.
   static void CreateExport(Isolate* isolate, Handle<SourceTextModule> module,
@@ -183,25 +182,25 @@ class SourceTextModule
 
   static void Reset(Isolate* isolate, Handle<SourceTextModule> module);
 
-  TQ_OBJECT_CONSTRUCTORS(SourceTextModule)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(SourceTextModule)
 };
 
 // SourceTextModuleInfo is to SourceTextModuleDescriptor what ScopeInfo is to
 // Scope.
 class SourceTextModuleInfo : public FixedArray {
  public:
-  DECL_CAST(SourceTextModuleInfo)
+  DECL_CAST_NONINLINE(SourceTextModuleInfo)
 
   template <typename LocalIsolate>
   static Handle<SourceTextModuleInfo> New(LocalIsolate* isolate, Zone* zone,
                                           SourceTextModuleDescriptor* descr);
 
-  inline FixedArray module_requests() const;
-  inline FixedArray special_exports() const;
-  inline FixedArray regular_exports() const;
-  inline FixedArray regular_imports() const;
-  inline FixedArray namespace_imports() const;
-  inline FixedArray module_request_positions() const;
+  FixedArray module_requests() const;
+  FixedArray special_exports() const;
+  FixedArray regular_exports() const;
+  FixedArray regular_imports() const;
+  FixedArray namespace_imports() const;
+  FixedArray module_request_positions() const;
 
   // Accessors for [regular_exports].
   int RegularExportCount() const;
@@ -210,7 +209,7 @@ class SourceTextModuleInfo : public FixedArray {
   FixedArray RegularExportExportNames(int i) const;
 
 #ifdef DEBUG
-  inline bool Equals(SourceTextModuleInfo other) const;
+  bool Equals(SourceTextModuleInfo other) const;
 #endif
 
  private:
@@ -233,7 +232,7 @@ class SourceTextModuleInfo : public FixedArray {
     kRegularExportLength
   };
 
-  OBJECT_CONSTRUCTORS(SourceTextModuleInfo, FixedArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(SourceTextModuleInfo, FixedArray);
 };
 
 class SourceTextModuleInfoEntry
@@ -250,7 +249,7 @@ class SourceTextModuleInfoEntry
       Handle<PrimitiveHeapObject> import_name, int module_request,
       int cell_index, int beg_pos, int end_pos);
 
-  TQ_OBJECT_CONSTRUCTORS(SourceTextModuleInfoEntry)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(SourceTextModuleInfoEntry)
 };
 
 }  // namespace internal

@@ -3,11 +3,9 @@
 // found in the LICENSE file.
 
 #include "src/base/cpu.h"
-
 #if defined(STARBOARD)
 #include "starboard/cpu_features.h"
 #endif
-
 #if V8_LIBC_MSVCRT
 #include <intrin.h>  // __cpuid()
 #endif
@@ -35,14 +33,12 @@
 #if V8_OS_POSIX
 #include <unistd.h>  // sysconf()
 #endif
-
 #include <ctype.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <algorithm>
-
 #include "src/base/logging.h"
 #if V8_OS_WIN
 #include "src/base/win32-headers.h"  // NOLINT

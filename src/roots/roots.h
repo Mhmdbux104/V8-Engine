@@ -415,6 +415,8 @@ enum class RootIndex : uint16_t {
 };
 // clang-format on
 
+RootIndex operator++(RootIndex&);
+
 // Represents a storage of V8 heap roots.
 class RootsTable {
  public:
@@ -423,7 +425,7 @@ class RootsTable {
 
   RootsTable() : roots_{} {}
 
-  inline bool IsRootHandleLocation(Address* handle_location,
+  bool IsRootHandleLocation(Address* handle_location,
                                    RootIndex* index) const;
 
   template <typename T>
@@ -538,20 +540,20 @@ class ReadOnlyRoots {
   static constexpr size_t kEntriesCount =
       static_cast<size_t>(RootIndex::kReadOnlyRootsCount);
 
-  V8_INLINE explicit ReadOnlyRoots(Heap* heap);
-  V8_INLINE explicit ReadOnlyRoots(Isolate* isolate);
-  V8_INLINE explicit ReadOnlyRoots(LocalIsolate* isolate);
+   explicit ReadOnlyRoots(Heap* heap);
+   explicit ReadOnlyRoots(Isolate* isolate);
+   explicit ReadOnlyRoots(LocalIsolate* isolate);
 
 #define ROOT_ACCESSOR(Type, name, CamelName)     \
-  V8_INLINE class Type name() const;             \
-  V8_INLINE class Type unchecked_##name() const; \
-  V8_INLINE Handle<Type> name##_handle() const;
+   class Type name() const;             \
+   class Type unchecked_##name() const; \
+   Handle<Type> name##_handle() const;
 
   READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
   // Get the address of a given read-only root index, without type checks.
-  V8_INLINE Address at(RootIndex root_index) const;
+   Address at(RootIndex root_index) const;
 
   // Iterate over all the read-only roots. This is not necessary for garbage
   // collection and is usually only performed as part of (de)serialization or
@@ -570,7 +572,7 @@ class ReadOnlyRoots {
   V8_INLINE explicit ReadOnlyRoots(Address* ro_roots)
       : read_only_roots_(ro_roots) {}
 
-  V8_INLINE Address* GetLocation(RootIndex root_index) const;
+   Address* GetLocation(RootIndex root_index) const;
 
   Address* read_only_roots_;
 

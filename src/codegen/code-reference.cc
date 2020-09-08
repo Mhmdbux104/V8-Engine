@@ -7,7 +7,7 @@
 #include "src/codegen/code-desc.h"
 #include "src/common/globals.h"
 #include "src/handles/handles-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/wasm/wasm-code-manager.h"
 
 namespace v8 {

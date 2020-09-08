@@ -9,7 +9,6 @@
 #include "src/objects/js-objects.h"
 #include "src/objects/objects.h"
 #include "src/objects/smi.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -22,7 +21,7 @@ class JSCollectionIterator
  public:
   void JSCollectionIteratorPrint(std::ostream& os, const char* name);
 
-  TQ_OBJECT_CONSTRUCTORS(JSCollectionIterator)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSCollectionIterator)
 };
 
 // OrderedHashTableIterator is an iterator that iterates over the keys and
@@ -49,14 +48,14 @@ class OrderedHashTableIterator : public JSCollectionIterator {
 
   // Returns the current key of the iterator. This should only be called when
   // |HasMore| returns true.
-  inline Object CurrentKey();
+  Object CurrentKey();
 
  private:
   // Transitions the iterator to the non obsolete backing store. This is a NOP
   // if the [table] is not obsolete.
   void Transition();
 
-  OBJECT_CONSTRUCTORS(OrderedHashTableIterator, JSCollectionIterator);
+  OBJECT_CONSTRUCTORS_NONINLINE(OrderedHashTableIterator, JSCollectionIterator);
 };
 
 }  // namespace internal

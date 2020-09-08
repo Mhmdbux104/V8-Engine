@@ -8,7 +8,6 @@
 #include "src/common/assert-scope.h"
 #include "src/objects/string.h"
 #include "src/roots/roots.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -20,7 +19,7 @@ namespace internal {
 class StringTableKey {
  public:
   virtual ~StringTableKey() = default;
-  inline StringTableKey(uint32_t hash_field, int length);
+  StringTableKey(uint32_t hash_field, int length);
 
   // The individual keys will have their own AsHandle, we shouldn't call the
   // base version.
@@ -32,11 +31,11 @@ class StringTableKey {
   }
 
   virtual bool IsMatch(String string) = 0;
-  inline uint32_t hash() const;
+  uint32_t hash() const;
   int length() const { return length_; }
 
  protected:
-  inline void set_hash_field(uint32_t hash_field);
+  void set_hash_field(uint32_t hash_field);
 
  private:
   uint32_t hash_field_ = 0;

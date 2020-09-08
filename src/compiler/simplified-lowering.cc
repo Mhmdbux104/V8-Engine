@@ -25,8 +25,9 @@
 #include "src/compiler/representation-change.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
-#include "src/numbers/conversions-inl.h"
+#include "src/numbers/conversions.h"
 #include "src/objects/objects.h"
+#include "src/roots/is-root-handle-inl.h"
 #include "src/utils/address-map.h"
 
 namespace v8 {

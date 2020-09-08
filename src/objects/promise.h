@@ -6,7 +6,6 @@
 #define V8_OBJECTS_PROMISE_H_
 
 #include "src/objects/microtask.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -29,7 +28,7 @@ class PromiseReactionJobTask
                                                    Microtask> {
  public:
   static const int kSizeOfAllPromiseReactionJobTasks = kHeaderSize;
-  TQ_OBJECT_CONSTRUCTORS(PromiseReactionJobTask)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PromiseReactionJobTask)
 };
 
 // Struct to hold state required for a PromiseReactionJob of type "Fulfill".
@@ -42,7 +41,7 @@ class PromiseFulfillReactionJobTask
 
   STATIC_ASSERT(kSize == kSizeOfAllPromiseReactionJobTasks);
 
-  TQ_OBJECT_CONSTRUCTORS(PromiseFulfillReactionJobTask)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PromiseFulfillReactionJobTask)
 };
 
 // Struct to hold state required for a PromiseReactionJob of type "Reject".
@@ -55,7 +54,7 @@ class PromiseRejectReactionJobTask
 
   STATIC_ASSERT(kSize == kSizeOfAllPromiseReactionJobTasks);
 
-  TQ_OBJECT_CONSTRUCTORS(PromiseRejectReactionJobTask)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PromiseRejectReactionJobTask)
 };
 
 // A container struct to hold state required for PromiseResolveThenableJob.
@@ -66,7 +65,7 @@ class PromiseResolveThenableJobTask
   // Dispatched behavior.
   DECL_PRINTER(PromiseResolveThenableJobTask)
 
-  TQ_OBJECT_CONSTRUCTORS(PromiseResolveThenableJobTask)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PromiseResolveThenableJobTask)
 };
 
 // Struct to hold the state of a PromiseCapability.
@@ -76,7 +75,7 @@ class PromiseCapability
   // Dispatched behavior.
   DECL_PRINTER(PromiseCapability)
 
-  TQ_OBJECT_CONSTRUCTORS(PromiseCapability)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PromiseCapability)
 };
 
 // A representation of promise reaction. This differs from the specification
@@ -104,7 +103,7 @@ class PromiseReaction
   // Dispatched behavior.
   DECL_PRINTER(PromiseReaction)
 
-  TQ_OBJECT_CONSTRUCTORS(PromiseReaction)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(PromiseReaction)
 };
 
 }  // namespace internal

@@ -9,8 +9,22 @@
 #include "src/handles/handles-inl.h"
 #include "src/logging/local-logger.h"
 
+#include "src/roots/roots.h"
+
+
 namespace v8 {
 namespace internal {
+
+Address LocalIsolate::isolate_root() const { return isolate_->isolate_root(); }
+ReadOnlyHeap* LocalIsolate::read_only_heap() {
+  return isolate_->read_only_heap();
+}
+
+Object LocalIsolate::root(RootIndex index) {
+  DCHECK(RootsTable::IsImmortalImmovable(index));
+  return isolate_->root(index);
+}
+
 
 LocalIsolate::LocalIsolate(Isolate* isolate)
     : HiddenLocalFactory(isolate),
@@ -36,3 +50,4 @@ bool LocalIsolate::is_collecting_type_profile() {
 
 }  // namespace internal
 }  // namespace v8
+

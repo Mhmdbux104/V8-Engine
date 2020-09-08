@@ -6,7 +6,6 @@
 #define V8_OBJECTS_STRING_SET_H_
 
 #include "src/objects/hash-table.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -15,9 +14,9 @@ namespace internal {
 
 class StringSetShape : public BaseShape<String> {
  public:
-  static inline bool IsMatch(String key, Object value);
-  static inline uint32_t Hash(ReadOnlyRoots roots, String key);
-  static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
+  static bool IsMatch(String key, Object value);
+  static uint32_t Hash(ReadOnlyRoots roots, String key);
+  static uint32_t HashForObject(ReadOnlyRoots roots, Object object);
 
   static const int kPrefixSize = 0;
   static const int kEntrySize = 1;
@@ -34,8 +33,8 @@ class StringSet : public HashTable<StringSet, StringSetShape> {
                                                  Handle<String> name);
   V8_EXPORT_PRIVATE bool Has(Isolate* isolate, Handle<String> name);
 
-  DECL_CAST(StringSet)
-  OBJECT_CONSTRUCTORS(StringSet, HashTable<StringSet, StringSetShape>);
+  DECL_CAST_NONINLINE(StringSet)
+  OBJECT_CONSTRUCTORS_NONINLINE(StringSet, HashTable<StringSet, StringSetShape>);
 };
 
 }  // namespace internal

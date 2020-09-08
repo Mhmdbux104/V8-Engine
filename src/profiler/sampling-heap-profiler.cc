@@ -7,13 +7,19 @@
 #include <stdint.h>
 #include <memory>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
+#include "src/api/convert-inl.h"
 #include "src/base/ieee754.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/heap.h"
+#include "src/objects/js-function.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/profiler/strings-storage.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

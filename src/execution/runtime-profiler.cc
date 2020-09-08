@@ -13,9 +13,15 @@
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
 #include "src/handles/global-handles.h"
+#include "src/handles/handles-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/interpreter.h"
+#include "src/objects/feedback-vector.h"
+#include "src/objects/js-function.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/tracing/trace-event.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

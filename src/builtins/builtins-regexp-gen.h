@@ -9,6 +9,8 @@
 #include "src/codegen/code-stub-assembler.h"
 #include "src/common/message-template.h"
 
+#include "src/objects/regexp-match-info.h"
+
 namespace v8 {
 namespace internal {
 

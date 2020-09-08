@@ -7,7 +7,6 @@
 
 #include "src/objects/fixed-array.h"
 #include "src/objects/struct.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -24,7 +23,7 @@ class CachedTemplateObject final
                                           Handle<JSArray> template_object,
                                           Handle<HeapObject> next);
 
-  TQ_OBJECT_CONSTRUCTORS(CachedTemplateObject)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(CachedTemplateObject)
 };
 
 // TemplateObjectDescription is a tuple of raw strings and cooked strings for
@@ -39,7 +38,7 @@ class TemplateObjectDescription final
       Handle<TemplateObjectDescription> description,
       Handle<SharedFunctionInfo> shared_info, int slot_id);
 
-  TQ_OBJECT_CONSTRUCTORS(TemplateObjectDescription)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(TemplateObjectDescription)
 };
 
 }  // namespace internal

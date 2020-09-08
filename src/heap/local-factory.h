@@ -35,7 +35,7 @@ class V8_EXPORT_PRIVATE LocalFactory : public FactoryBase<LocalFactory> {
 
   ReadOnlyRoots read_only_roots() const { return roots_; }
 
-#define ROOT_ACCESSOR(Type, name, CamelName) inline Handle<Type> name();
+#define ROOT_ACCESSOR(Type, name, CamelName) Handle<Type> name();
   READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
   // AccessorInfos appear mutable, but they're actually not mutated once they
   // finish initializing. In particular, the root accessors are not mutated and

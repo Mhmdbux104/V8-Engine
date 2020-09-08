@@ -6,18 +6,24 @@
 
 #include "src/common/message-template.h"
 #include "src/execution/arguments-inl.h"
-#include "src/execution/isolate-inl.h"
-#include "src/heap/heap-inl.h"  // For ToBoolean. TODO(jkummerow): Drop.
+#include "src/execution/isolate.h"
+#include "src/heap/heap.h"
 #include "src/logging/counters.h"
-#include "src/numbers/conversions-inl.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-regexp-inl.h"
+#include "src/numbers/conversions.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/oddball.h"
+#include "src/objects/regexp-match-info.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/regexp/regexp-utils.h"
 #include "src/regexp/regexp.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/strings/string-builder-inl.h"
 #include "src/strings/string-search.h"
 #include "src/zone/zone-chunk-list.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/zone/zone-containers.h"
 
 namespace v8 {
 namespace internal {

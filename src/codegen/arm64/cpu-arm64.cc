@@ -8,7 +8,6 @@
 
 #include "src/codegen/arm64/utils-arm64.h"
 #include "src/codegen/cpu-features.h"
-
 #if V8_OS_MACOSX
 #include <libkern/OSCacheControl.h>
 #endif

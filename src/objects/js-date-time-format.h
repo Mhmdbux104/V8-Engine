@@ -18,7 +18,6 @@
 #include "src/objects/managed.h"
 #include "torque-generated/field-offsets-tq.h"
 #include "unicode/uversion.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -92,14 +91,14 @@ class JSDateTimeFormat
   // enum for "hourCycle" option.
   enum class HourCycle { kUndefined, kH11, kH12, kH23, kH24 };
 
-  inline void set_hour_cycle(HourCycle hour_cycle);
-  inline HourCycle hour_cycle() const;
+  void set_hour_cycle(HourCycle hour_cycle);
+  HourCycle hour_cycle() const;
 
-  inline void set_date_style(DateTimeStyle date_style);
-  inline DateTimeStyle date_style() const;
+  void set_date_style(DateTimeStyle date_style);
+  DateTimeStyle date_style() const;
 
-  inline void set_time_style(DateTimeStyle time_style);
-  inline DateTimeStyle time_style() const;
+  void set_time_style(DateTimeStyle time_style);
+  DateTimeStyle time_style() const;
 
   // Bit positions in |flags|.
   DEFINE_TORQUE_GENERATED_JS_DATE_TIME_FORMAT_FLAGS()
@@ -122,13 +121,13 @@ class JSDateTimeFormat
   STATIC_ASSERT(DateTimeStyle::kMedium <= TimeStyleBits::kMax);
   STATIC_ASSERT(DateTimeStyle::kShort <= TimeStyleBits::kMax);
 
-  DECL_ACCESSORS(icu_locale, Managed<icu::Locale>)
-  DECL_ACCESSORS(icu_simple_date_format, Managed<icu::SimpleDateFormat>)
-  DECL_ACCESSORS(icu_date_interval_format, Managed<icu::DateIntervalFormat>)
+  DECL_ACCESSORS_NONINLINE(icu_locale, Managed<icu::Locale>)
+  DECL_ACCESSORS_NONINLINE(icu_simple_date_format, Managed<icu::SimpleDateFormat>)
+  DECL_ACCESSORS_NONINLINE(icu_date_interval_format, Managed<icu::DateIntervalFormat>)
 
   DECL_PRINTER(JSDateTimeFormat)
 
-  TQ_OBJECT_CONSTRUCTORS(JSDateTimeFormat)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSDateTimeFormat)
 };
 
 }  // namespace internal

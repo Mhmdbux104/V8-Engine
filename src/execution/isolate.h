@@ -37,7 +37,6 @@
 #include "src/runtime/runtime.h"
 #include "src/strings/unicode.h"
 #include "src/utils/allocation.h"
-
 #ifdef V8_INTL_SUPPORT
 #include "unicode/uversion.h"  // Define U_ICU_NAMESPACE.
 namespace U_ICU_NAMESPACE {
@@ -539,7 +538,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void set_read_only_heap(ReadOnlyHeap* ro_heap) { read_only_heap_ = ro_heap; }
 
   // Returns allocation mode of this isolate.
-  V8_INLINE IsolateAllocationMode isolate_allocation_mode();
+   IsolateAllocationMode isolate_allocation_mode();
 
   // Page allocator that must be used for allocating V8 heap pages.
   v8::PageAllocator* page_allocator();
@@ -628,23 +627,23 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // Access to top context (where the current function object was created).
   Context context() { return thread_local_top()->context_; }
-  inline void set_context(Context context);
+  void set_context(Context context);
   Context* context_address() { return &thread_local_top()->context_; }
 
   // Access to current thread id.
   THREAD_LOCAL_TOP_ACCESSOR(ThreadId, thread_id)
 
   // Interface to pending exception.
-  inline Object pending_exception();
-  inline void set_pending_exception(Object exception_obj);
-  inline void clear_pending_exception();
+  Object pending_exception();
+  void set_pending_exception(Object exception_obj);
+  void clear_pending_exception();
 
   bool AreWasmThreadsEnabled(Handle<Context> context);
   bool IsWasmSimdEnabled(Handle<Context> context);
 
   THREAD_LOCAL_TOP_ADDRESS(Object, pending_exception)
 
-  inline bool has_pending_exception();
+  bool has_pending_exception();
 
   THREAD_LOCAL_TOP_ADDRESS(Context, pending_handler_context)
   THREAD_LOCAL_TOP_ADDRESS(Address, pending_handler_entrypoint)
@@ -663,20 +662,20 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   THREAD_LOCAL_TOP_ADDRESS(Object, scheduled_exception)
 
-  inline void clear_pending_message();
+  void clear_pending_message();
   Address pending_message_obj_address() {
     return reinterpret_cast<Address>(&thread_local_top()->pending_message_obj_);
   }
 
-  inline Object scheduled_exception();
-  inline bool has_scheduled_exception();
-  inline void clear_scheduled_exception();
+  Object scheduled_exception();
+  bool has_scheduled_exception();
+  void clear_scheduled_exception();
 
   bool IsJavaScriptHandlerOnTop(Object exception);
   bool IsExternalHandlerOnTop(Object exception);
 
-  inline bool is_catchable_by_javascript(Object exception);
-  inline bool is_catchable_by_wasm(Object exception);
+  bool is_catchable_by_javascript(Object exception);
+  bool is_catchable_by_wasm(Object exception);
 
   // JS execution stack (see frames.h).
   static Address c_entry_fp(ThreadLocalTop* thread) {
@@ -710,10 +709,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // Returns the global object of the current context. It could be
   // a builtin object, or a JS global object.
-  inline Handle<JSGlobalObject> global_object();
+  Handle<JSGlobalObject> global_object();
 
   // Returns the global proxy object of the current context.
-  inline Handle<JSGlobalProxy> global_proxy();
+  Handle<JSGlobalProxy> global_proxy();
 
   static int ArchiveSpacePerThread() { return sizeof(ThreadLocalTop); }
   void FreeThreadResources() { thread_local_top()->Free(); }
@@ -739,8 +738,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
    public:
     // Scope currently can only be used for regular exceptions,
     // not termination exception.
-    inline explicit ExceptionScope(Isolate* isolate);
-    inline ~ExceptionScope();
+    explicit ExceptionScope(Isolate* isolate);
+    ~ExceptionScope();
 
    private:
     Isolate* isolate_;
@@ -880,8 +879,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void IterateThread(ThreadVisitor* v, char* t);
 
   // Returns the current native context.
-  inline Handle<NativeContext> native_context();
-  inline NativeContext raw_native_context();
+  Handle<NativeContext> native_context();
+  NativeContext raw_native_context();
 
   Handle<Context> GetIncumbentContext();
 
@@ -916,8 +915,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 #undef GLOBAL_ARRAY_ACCESSOR
 
 #define NATIVE_CONTEXT_FIELD_ACCESSOR(index, type, name) \
-  inline Handle<type> name();                            \
-  inline bool is_##name(type value);
+  Handle<type> name();                            \
+  bool is_##name(type value);
   NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSOR)
 #undef NATIVE_CONTEXT_FIELD_ACCESSOR
 
@@ -1292,7 +1291,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void AddBeforeCallEnteredCallback(BeforeCallEnteredCallback callback);
   void RemoveBeforeCallEnteredCallback(BeforeCallEnteredCallback callback);
-  inline void FireBeforeCallEnteredCallback();
+  void FireBeforeCallEnteredCallback();
 
   void SetPromiseRejectCallback(PromiseRejectCallback callback);
   void ReportPromiseReject(Handle<JSPromise> promise, Handle<Object> value,

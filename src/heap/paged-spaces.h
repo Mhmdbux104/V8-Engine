@@ -45,11 +45,11 @@ class V8_EXPORT_PRIVATE PagedSpaceObjectIterator : public ObjectIterator {
   // Advance to the next object, skipping free spaces and other fillers and
   // skipping the special garbage section of which there is one per space.
   // Returns nullptr when the iteration has ended.
-  inline HeapObject Next() override;
+  HeapObject Next() override;
 
  private:
   // Fast (inlined) path of next().
-  inline HeapObject FromCurrentPage();
+  HeapObject FromCurrentPage();
 
   // Slow path of next(), goes into the next page.  Returns false if the
   // iteration has ended.
@@ -78,8 +78,8 @@ class V8_EXPORT_PRIVATE PagedSpace
   ~PagedSpace() override { TearDown(); }
 
   // Checks whether an object/address is in this space.
-  inline bool Contains(Address a) const;
-  inline bool Contains(Object o) const;
+  bool Contains(Address a) const;
+  bool Contains(Object o) const;
   bool ContainsSlow(Address addr) const;
 
   // Does the space need executable memory?
@@ -122,18 +122,18 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   // Allocate the requested number of bytes in the space if possible, return a
   // failure object if not.
-  V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRawUnaligned(
+  V8_WARN_UNUSED_RESULT AllocationResult AllocateRawUnaligned(
       int size_in_bytes, AllocationOrigin origin = AllocationOrigin::kRuntime);
 
   // Allocate the requested number of bytes in the space double aligned if
   // possible, return a failure object if not.
-  V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRawAligned(
+  V8_WARN_UNUSED_RESULT AllocationResult AllocateRawAligned(
       int size_in_bytes, AllocationAlignment alignment,
       AllocationOrigin origin = AllocationOrigin::kRuntime);
 
   // Allocate the requested number of bytes in the space and consider allocation
   // alignment if needed.
-  V8_WARN_UNUSED_RESULT inline AllocationResult AllocateRaw(
+  V8_WARN_UNUSED_RESULT AllocationResult AllocateRaw(
       int size_in_bytes, AllocationAlignment alignment,
       AllocationOrigin origin = AllocationOrigin::kRuntime);
 
@@ -175,7 +175,7 @@ class V8_EXPORT_PRIVATE PagedSpace
     return size_in_bytes - wasted;
   }
 
-  inline bool TryFreeLast(HeapObject object, int object_size);
+  bool TryFreeLast(HeapObject object, int object_size);
 
   void ResetFreeList();
 
@@ -276,8 +276,8 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   base::Mutex* mutex() { return &space_mutex_; }
 
-  inline void UnlinkFreeListCategories(Page* page);
-  inline size_t RelinkFreeListCategories(Page* page);
+  void UnlinkFreeListCategories(Page* page);
+  size_t RelinkFreeListCategories(Page* page);
 
   Page* first_page() { return reinterpret_cast<Page*>(Space::first_page()); }
   const Page* first_page() const {
@@ -348,15 +348,15 @@ class V8_EXPORT_PRIVATE PagedSpace
   // Sets up a linear allocation area that fits the given number of bytes.
   // Returns false if there is not enough space and the caller has to retry
   // after collecting garbage.
-  inline bool EnsureLabMain(int size_in_bytes, AllocationOrigin origin);
+  bool EnsureLabMain(int size_in_bytes, AllocationOrigin origin);
   // Allocates an object from the linear allocation area. Assumes that the
   // linear allocation area is large enought to fit the object.
-  inline AllocationResult AllocateFastUnaligned(int size_in_bytes);
+  AllocationResult AllocateFastUnaligned(int size_in_bytes);
   // Tries to allocate an aligned object from the linear allocation area.
   // Returns nullptr if the linear allocation area does not fit the object.
   // Otherwise, returns the object pointer and writes the allocation size
   // (object size + alignment filler size) to the size_in_bytes.
-  inline AllocationResult AllocateFastAligned(int size_in_bytes,
+  AllocationResult AllocateFastAligned(int size_in_bytes,
                                               int* aligned_size_in_bytes,
                                               AllocationAlignment alignment);
 
@@ -527,10 +527,10 @@ class MapSpace : public PagedSpace {
 // pointers to new space or to evacuation candidates.
 class OldGenerationMemoryChunkIterator {
  public:
-  inline explicit OldGenerationMemoryChunkIterator(Heap* heap);
+  explicit OldGenerationMemoryChunkIterator(Heap* heap);
 
   // Return nullptr when the iterator is done.
-  inline MemoryChunk* next();
+  MemoryChunk* next();
 
  private:
   enum State {

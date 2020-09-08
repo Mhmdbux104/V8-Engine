@@ -9,7 +9,7 @@
 
 #include "src/codegen/source-position-table.h"
 #include "src/flags/flags.h"  // For ENABLE_CONTROL_FLOW_INTEGRITY_BOOL
-#include "src/objects/code-inl.h"
+#include "src/objects/code.h"
 
 namespace v8 {
 namespace internal {

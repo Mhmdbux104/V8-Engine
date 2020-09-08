@@ -4,9 +4,14 @@
 
 #include "src/heap/objects-visiting.h"
 
-#include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/objects-visiting-inl.h"
+#include "src/objects/cell.h"
+#include "src/objects/data-handler.h"
+#include "src/objects/tagged-field-inl.h"
+
+#include "src/objects/bigint.h"
 
 namespace v8 {
 namespace internal {

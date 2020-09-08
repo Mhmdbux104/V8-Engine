@@ -5,7 +5,7 @@
 #include "src/wasm/jump-table-assembler.h"
 
 #include "src/codegen/assembler-inl.h"
-#include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/macro-assembler.h"
 
 namespace v8 {
 namespace internal {

@@ -6,6 +6,8 @@
 // own, but contains the parts which are the same across the POSIX platforms
 // Linux, MacOS, FreeBSD, OpenBSD, NetBSD and QNX.
 
+#include "src/base/platform/platform-posix.h"
+
 #include <errno.h>
 #include <limits.h>
 #include <pthread.h>
@@ -16,7 +18,6 @@
 #include <stdio.h>
 #include <time.h>
 #include <unistd.h>
-
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/time.h>
@@ -25,50 +26,38 @@
     defined(__NetBSD__) || defined(__OpenBSD__)
 #include <sys/sysctl.h>  // NOLINT, for sysctl
 #endif
-
 #if defined(ANDROID) && !defined(V8_ANDROID_LOG_STDOUT)
 #define LOG_TAG "v8"
 #include <android/log.h>  // NOLINT
 #endif
-
 #include <cmath>
 #include <cstdlib>
-
-#include "src/base/platform/platform-posix.h"
-
 #include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
 #include "src/base/utils/random-number-generator.h"
-
 #ifdef V8_FAST_TLS_SUPPORTED
 #include <atomic>
 #endif
-
 #if V8_OS_MACOSX
 #include <dlfcn.h>
 #include <mach/mach.h>
 #endif
-
 #if V8_OS_LINUX
 #include <sys/prctl.h>  // NOLINT, for prctl
 #endif
-
 #if defined(V8_OS_FUCHSIA)
 #include <zircon/process.h>
 #else
 #include <sys/resource.h>
 #endif
-
 #if !defined(_AIX) && !defined(V8_OS_FUCHSIA)
 #include <sys/syscall.h>
 #endif
-
 #if V8_OS_FREEBSD || V8_OS_MACOSX || V8_OS_OPENBSD || V8_OS_SOLARIS
 #define MAP_ANONYMOUS MAP_ANON
 #endif
-
 #if defined(V8_OS_SOLARIS)
 #if (defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE > 2) || defined(__EXTENSIONS__)
 extern "C" int madvise(caddr_t, size_t, int);
@@ -76,11 +65,9 @@ extern "C" int madvise(caddr_t, size_t, int);
 extern int madvise(caddr_t, size_t, int);
 #endif
 #endif
-
 #ifndef MADV_FREE
 #define MADV_FREE MADV_DONTNEED
 #endif
-
 #if defined(V8_LIBC_GLIBC)
 extern "C" void* __libc_stack_end;  // NOLINT
 #endif

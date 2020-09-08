@@ -9,7 +9,8 @@
 #include "src/compiler/backend/instruction-selector-impl.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
-#include "src/roots/roots-inl.h"
+#include "src/roots/is-root-handle-inl.h"
+#include "src/roots/roots.h"
 #include "src/wasm/simd-shuffle.h"
 
 namespace v8 {

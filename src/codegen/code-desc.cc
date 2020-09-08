@@ -4,6 +4,7 @@
 
 #include "src/codegen/code-desc.h"
 
+#include "src/codegen/assembler-arch.h"
 #include "src/codegen/assembler-inl.h"
 
 namespace v8 {

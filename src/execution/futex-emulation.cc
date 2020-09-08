@@ -6,17 +6,18 @@
 
 #include <limits>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/execution/isolate.h"
-#include "src/execution/vm-state-inl.h"
+#include "src/execution/vm-state.h"
 #include "src/handles/handles-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/bigint.h"
-#include "src/objects/js-array-buffer-inl.h"
-#include "src/objects/js-promise-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/js-array-buffer.h"
+#include "src/objects/js-promise.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/tasks/cancelable-task.h"
 
 namespace v8 {

@@ -12,7 +12,6 @@
 #include "src/objects/maybe-object.h"
 #include "src/objects/name.h"
 #include "src/objects/objects.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -39,12 +38,12 @@ namespace internal {
 class V8_EXPORT_PRIVATE TransitionsAccessor {
  public:
   // For concurrent access, use the other constructor.
-  inline TransitionsAccessor(Isolate* isolate, Map map,
+  TransitionsAccessor(Isolate* isolate, Map map,
                              DisallowHeapAllocation* no_gc);
   // {concurrent_access} signals that the TransitionsAccessor will only be used
   // in background threads. It acquires a reader lock for critical paths, as
   // well as blocking the accessor from modifying the TransitionsArray.
-  inline TransitionsAccessor(Isolate* isolate, Handle<Map> map,
+  TransitionsAccessor(Isolate* isolate, Handle<Map> map,
                              bool concurrent_access = false);
   // Insert a new transition into |map|'s transition array, extending it
   // as necessary.
@@ -68,8 +67,8 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
     return FindTransitionToDataProperty(name, kFieldOnly);
   }
 
-  inline Handle<String> ExpectedTransitionKey();
-  inline Handle<Map> ExpectedTransitionTarget();
+  Handle<String> ExpectedTransitionKey();
+  Handle<Map> ExpectedTransitionTarget();
 
   int NumberOfTransitions();
   // The size of transition arrays are limited so they do not end up in large
@@ -77,9 +76,9 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   // applying in-place right trimming.
   static const int kMaxNumberOfTransitions = 1024 + 512;
   bool CanHaveMoreTransitions();
-  inline Name GetKey(int transition_number);
-  inline Map GetTarget(int transition_number);
-  static inline PropertyDetails GetTargetDetails(Name name, Map target);
+  Name GetKey(int transition_number);
+  Map GetTarget(int transition_number);
+  static PropertyDetails GetTargetDetails(Name name, Map target);
 
   static bool IsMatchingMap(Map target, Name name, PropertyKind kind,
                             PropertyAttributes attributes);
@@ -141,24 +140,24 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
     kFullTransitionArray,
   };
 
-  inline void Reload();
+  void Reload();
 
   inline Encoding encoding() {
     DCHECK(!needs_reload_);
     return encoding_;
   }
 
-  inline int Capacity();
+  int Capacity();
 
  private:
   friend class MarkCompactCollector;  // For HasSimpleTransitionTo.
   friend class TransitionArray;
 
-  inline PropertyDetails GetSimpleTargetDetails(Map transition);
+  PropertyDetails GetSimpleTargetDetails(Map transition);
 
-  static inline Name GetSimpleTransitionKey(Map transition);
+  static Name GetSimpleTransitionKey(Map transition);
 
-  static inline Map GetTargetFromRaw(MaybeObject raw);
+  static Map GetTargetFromRaw(MaybeObject raw);
 
   void MarkNeedsReload() {
 #if DEBUG
@@ -166,14 +165,14 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
 #endif
   }
 
-  inline void Initialize();
+  void Initialize();
 
-  inline Map GetSimpleTransition();
+  Map GetSimpleTransition();
   bool HasSimpleTransitionTo(Map map);
 
   void ReplaceTransitions(MaybeObject new_transitions);
 
-  inline Map GetTargetMapFromWeakRef();
+  Map GetTargetMapFromWeakRef();
 
   void EnsureHasFullTransitionArray();
   void SetPrototypeTransitions(Handle<WeakFixedArray> proto_transitions);
@@ -182,7 +181,7 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   void TraverseTransitionTreeInternal(TraverseCallback callback, void* data,
                                       DisallowHeapAllocation* no_gc);
 
-  inline TransitionArray transitions();
+  TransitionArray transitions();
 
   Isolate* isolate_;
   Handle<Map> map_handle_;
@@ -211,30 +210,30 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
 // [3 + number of transitions * kTransitionSize]: start of slack
 class TransitionArray : public WeakFixedArray {
  public:
-  DECL_CAST(TransitionArray)
+  DECL_CAST_NONINLINE(TransitionArray)
 
-  inline WeakFixedArray GetPrototypeTransitions();
-  inline bool HasPrototypeTransitions();
+  WeakFixedArray GetPrototypeTransitions();
+  bool HasPrototypeTransitions();
 
   // Accessors for fetching instance transition at transition number.
-  inline void SetKey(int transition_number, Name value);
-  inline Name GetKey(int transition_number);
-  inline HeapObjectSlot GetKeySlot(int transition_number);
+  void SetKey(int transition_number, Name value);
+  Name GetKey(int transition_number);
+  HeapObjectSlot GetKeySlot(int transition_number);
 
-  inline Map GetTarget(int transition_number);
-  inline void SetRawTarget(int transition_number, MaybeObject target);
-  inline MaybeObject GetRawTarget(int transition_number);
-  inline HeapObjectSlot GetTargetSlot(int transition_number);
-  inline bool GetTargetIfExists(int transition_number, Isolate* isolate,
+  Map GetTarget(int transition_number);
+  void SetRawTarget(int transition_number, MaybeObject target);
+  MaybeObject GetRawTarget(int transition_number);
+  HeapObjectSlot GetTargetSlot(int transition_number);
+  bool GetTargetIfExists(int transition_number, Isolate* isolate,
                                 Map* target);
 
   // Required for templatized Search interface.
-  inline Name GetKey(InternalIndex index);
+  Name GetKey(InternalIndex index);
   static constexpr int kNotFound = -1;
 
-  inline Name GetSortedKey(int transition_number);
+  Name GetSortedKey(int transition_number);
   int GetSortedKeyIndex(int transition_number) { return transition_number; }
-  inline int number_of_entries() const;
+  int number_of_entries() const;
 #ifdef DEBUG
   V8_EXPORT_PRIVATE bool IsSortedNoDuplicates();
 #endif
@@ -265,7 +264,7 @@ class TransitionArray : public WeakFixedArray {
     return kFirstIndex + (transition_number * kEntrySize) + kEntryTargetIndex;
   }
 
-  inline int SearchNameForTesting(Name name,
+  int SearchNameForTesting(Name name,
                                   int* out_insertion_index = nullptr);
 
  private:
@@ -273,9 +272,9 @@ class TransitionArray : public WeakFixedArray {
   friend class MarkCompactCollector;
   friend class TransitionsAccessor;
 
-  inline void SetNumberOfTransitions(int number_of_transitions);
+  void SetNumberOfTransitions(int number_of_transitions);
 
-  inline int Capacity();
+  int Capacity();
 
   // ===== PROTOTYPE TRANSITIONS =====
   // Cache format:
@@ -284,9 +283,9 @@ class TransitionArray : public WeakFixedArray {
   static const int kProtoTransitionHeaderSize = 1;
   static const int kMaxCachedPrototypeTransitions = 256;
 
-  inline void SetPrototypeTransitions(WeakFixedArray prototype_transitions);
+  void SetPrototypeTransitions(WeakFixedArray prototype_transitions);
 
-  static inline int NumberOfPrototypeTransitions(
+  static int NumberOfPrototypeTransitions(
       WeakFixedArray proto_transitions);
   static void SetNumberOfPrototypeTransitions(WeakFixedArray proto_transitions,
                                               int value);
@@ -309,15 +308,15 @@ class TransitionArray : public WeakFixedArray {
 
   // Search a non-property transition (like elements kind, observe or frozen
   // transitions).
-  inline int SearchSpecial(Symbol symbol, int* out_insertion_index = nullptr);
+  int SearchSpecial(Symbol symbol, int* out_insertion_index = nullptr);
   // Search a first transition for a given property name.
-  inline int SearchName(Name name, int* out_insertion_index = nullptr);
+  int SearchName(Name name, int* out_insertion_index = nullptr);
   int SearchDetails(int transition, PropertyKind kind,
                     PropertyAttributes attributes, int* out_insertion_index);
   Map SearchDetailsAndGetTarget(int transition, PropertyKind kind,
                                 PropertyAttributes attributes);
 
-  inline int number_of_transitions() const;
+  int number_of_transitions() const;
 
   static bool CompactPrototypeTransitionArray(Isolate* isolate,
                                               WeakFixedArray array);
@@ -327,26 +326,26 @@ class TransitionArray : public WeakFixedArray {
 
   // Compares two tuples <key, kind, attributes>, returns -1 if
   // tuple1 is "less" than tuple2, 0 if tuple1 equal to tuple2 and 1 otherwise.
-  static inline int CompareKeys(Name key1, uint32_t hash1, PropertyKind kind1,
+  static int CompareKeys(Name key1, uint32_t hash1, PropertyKind kind1,
                                 PropertyAttributes attributes1, Name key2,
                                 uint32_t hash2, PropertyKind kind2,
                                 PropertyAttributes attributes2);
 
   // Compares keys, returns -1 if key1 is "less" than key2,
   // 0 if key1 equal to key2 and 1 otherwise.
-  static inline int CompareNames(Name key1, uint32_t hash1, Name key2,
+  static int CompareNames(Name key1, uint32_t hash1, Name key2,
                                  uint32_t hash2);
 
   // Compares two details, returns -1 if details1 is "less" than details2,
   // 0 if details1 equal to details2 and 1 otherwise.
-  static inline int CompareDetails(PropertyKind kind1,
+  static int CompareDetails(PropertyKind kind1,
                                    PropertyAttributes attributes1,
                                    PropertyKind kind2,
                                    PropertyAttributes attributes2);
 
-  inline void Set(int transition_number, Name key, MaybeObject target);
+  void Set(int transition_number, Name key, MaybeObject target);
 
-  OBJECT_CONSTRUCTORS(TransitionArray, WeakFixedArray);
+  OBJECT_CONSTRUCTORS_NONINLINE(TransitionArray, WeakFixedArray);
 };
 
 }  // namespace internal

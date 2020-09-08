@@ -7,7 +7,7 @@
 #include "src/api/api.h"
 #include "src/debug/debug.h"
 #include "src/execution/execution.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/visitors.h"
 #include "src/regexp/regexp-stack.h"

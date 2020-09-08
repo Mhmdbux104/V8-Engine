@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/compiler/control-equivalence.h"
+
 #include "src/compiler/node-properties.h"
 
 #define TRACE(...)                                 \

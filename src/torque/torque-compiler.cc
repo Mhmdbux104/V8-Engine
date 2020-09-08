@@ -5,6 +5,7 @@
 #include "src/torque/torque-compiler.h"
 
 #include <fstream>
+
 #include "src/torque/declarable.h"
 #include "src/torque/declaration-visitor.h"
 #include "src/torque/global-context.h"

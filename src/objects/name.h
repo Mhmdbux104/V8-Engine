@@ -9,7 +9,6 @@
 #include "src/objects/objects.h"
 #include "src/objects/primitive-heap-object.h"
 #include "torque-generated/bit-fields-tq.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -21,41 +20,41 @@ namespace internal {
 class Name : public TorqueGeneratedName<Name, PrimitiveHeapObject> {
  public:
   // Tells whether the hash code has been computed.
-  inline bool HasHashCode();
+  bool HasHashCode();
 
   // Returns a hash value used for the property table
-  inline uint32_t Hash();
+  uint32_t Hash();
 
   // Equality operations.
-  inline bool Equals(Name other);
-  inline static bool Equals(Isolate* isolate, Handle<Name> one,
+  bool Equals(Name other);
+  static bool Equals(Isolate* isolate, Handle<Name> one,
                             Handle<Name> two);
 
   // Conversion.
-  inline bool AsArrayIndex(uint32_t* index);
-  inline bool AsIntegerIndex(size_t* index);
+  bool AsArrayIndex(uint32_t* index);
+  bool AsIntegerIndex(size_t* index);
 
   // An "interesting symbol" is a well-known symbol, like @@toStringTag,
   // that's often looked up on random objects but is usually not present.
   // We optimize this by setting a flag on the object's map when such
   // symbol properties are added, so we can optimize lookups on objects
   // that don't have the flag.
-  DECL_GETTER(IsInterestingSymbol, bool)
+  DECL_GETTER_NONINLINE(IsInterestingSymbol, bool)
 
   // If the name is private, it can only name own properties.
-  DECL_GETTER(IsPrivate, bool)
+  DECL_GETTER_NONINLINE(IsPrivate, bool)
 
   // If the name is a private name, it should behave like a private
   // symbol but also throw on property access miss.
-  DECL_GETTER(IsPrivateName, bool)
+  DECL_GETTER_NONINLINE(IsPrivateName, bool)
 
   // If the name is a private brand, it should behave like a private name
   // symbol but is filtered out when generating list of private fields.
-  DECL_GETTER(IsPrivateBrand, bool)
+  DECL_GETTER_NONINLINE(IsPrivateBrand, bool)
 
-  DECL_GETTER(IsUniqueName, bool)
+  DECL_GETTER_NONINLINE(IsUniqueName, bool)
 
-  static inline bool ContainsCachedArrayIndex(uint32_t hash);
+  static bool ContainsCachedArrayIndex(uint32_t hash);
 
   // Return a string version of this name that is converted according to the
   // rules described in ES6 section 9.2.11.
@@ -132,9 +131,9 @@ class Name : public TorqueGeneratedName<Name, PrimitiveHeapObject> {
       kIsNotIntegerIndexMask | kHashNotComputedMask;
 
  protected:
-  static inline bool IsHashFieldComputed(uint32_t field);
+  static bool IsHashFieldComputed(uint32_t field);
 
-  TQ_OBJECT_CONSTRUCTORS(Name)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(Name)
 };
 
 // ES6 symbols.
@@ -144,39 +143,39 @@ class Symbol : public TorqueGeneratedSymbol<Symbol, Name> {
 
   // [is_private]: Whether this is a private symbol.  Private symbols can only
   // be used to designate own properties of objects.
-  DECL_BOOLEAN_ACCESSORS(is_private)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_private)
 
   // [is_well_known_symbol]: Whether this is a spec-defined well-known symbol,
   // or not. Well-known symbols do not throw when an access check fails during
   // a load.
-  DECL_BOOLEAN_ACCESSORS(is_well_known_symbol)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_well_known_symbol)
 
   // [is_interesting_symbol]: Whether this is an "interesting symbol", which
   // is a well-known symbol like @@toStringTag that's often looked up on
   // random objects but is usually not present. See Name::IsInterestingSymbol()
   // for a detailed description.
-  DECL_BOOLEAN_ACCESSORS(is_interesting_symbol)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_interesting_symbol)
 
   // [is_in_public_symbol_table]: Whether this is a symbol created by
   // Symbol.for. Calling Symbol.keyFor on such a symbol simply needs
   // to return the attached name.
-  DECL_BOOLEAN_ACCESSORS(is_in_public_symbol_table)
+  DECL_BOOLEAN_ACCESSORS_NONINLINE(is_in_public_symbol_table)
 
   // [is_private_name]: Whether this is a private name.  Private names
   // are the same as private symbols except they throw on missing
   // property access.
   //
   // This also sets the is_private bit.
-  inline bool is_private_name() const;
-  inline void set_is_private_name();
+  bool is_private_name() const;
+  void set_is_private_name();
 
   // [is_private_name]: Whether this is a brand symbol.  Brand symbols are
   // private name symbols that are used for validating access to
   // private methods and storing information about the private methods.
   //
   // This also sets the is_private bit.
-  inline bool is_private_brand() const;
-  inline void set_is_private_brand();
+  bool is_private_brand() const;
+  void set_is_private_brand();
 
   // Dispatched behavior.
   DECL_PRINTER(Symbol)
@@ -192,7 +191,7 @@ class Symbol : public TorqueGeneratedSymbol<Symbol, Name> {
   // TODO(cbruni): remove once the new maptracer is in place.
   friend class Name;  // For PrivateSymbolToName.
 
-  TQ_OBJECT_CONSTRUCTORS(Symbol)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(Symbol)
 };
 
 }  // namespace internal

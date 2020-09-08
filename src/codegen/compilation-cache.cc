@@ -5,14 +5,20 @@
 #include "src/codegen/compilation-cache.h"
 
 #include "src/common/globals.h"
+#include "src/handles/handles-inl.h"
 #include "src/heap/factory.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
-#include "src/objects/compilation-cache-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/compilation-cache.h"
+#include "src/objects/objects.h"
+#include "src/objects/oddball.h"
 #include "src/objects/slots.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/objects/visitors.h"
+#include "src/utils/memcopy.h"
 #include "src/utils/ostreams.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

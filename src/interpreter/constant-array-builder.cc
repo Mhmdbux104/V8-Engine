@@ -13,8 +13,15 @@
 #include "src/ast/scopes.h"
 #include "src/base/functional.h"
 #include "src/execution/isolate.h"
-#include "src/heap/local-factory-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
+#include "src/heap/local-factory.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/objects.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

@@ -11,9 +11,7 @@
 #include <mach-o/getsect.h>
 #include <sys/mman.h>
 #include <unistd.h>
-
 #include <AvailabilityMacros.h>
-
 #include <errno.h>
 #include <libkern/OSAtomic.h>
 #include <mach/mach.h>
@@ -30,11 +28,9 @@
 #include <sys/sysctl.h>
 #include <sys/time.h>
 #include <sys/types.h>
-
 #include <cmath>
 
 #undef MAP_TYPE
-
 #include "src/base/macros.h"
 #include "src/base/platform/platform-posix-time.h"
 #include "src/base/platform/platform-posix.h"

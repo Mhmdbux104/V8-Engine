@@ -11,7 +11,8 @@
 #include "src/execution/simulator.h"
 #include "src/logging/counters.h"
 #include "src/objects/backing-store.h"
-#include "src/roots/roots-inl.h"
+#include "src/objects/oddball.h"
+#include "src/roots/roots.h"
 #include "src/utils/memcopy.h"
 #include "src/wasm/wasm-engine.h"
 

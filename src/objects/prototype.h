@@ -27,23 +27,23 @@ class PrototypeIterator {
  public:
   enum WhereToEnd { END_AT_NULL, END_AT_NON_HIDDEN };
 
-  inline PrototypeIterator(Isolate* isolate, Handle<JSReceiver> receiver,
+  PrototypeIterator(Isolate* isolate, Handle<JSReceiver> receiver,
                            WhereToStart where_to_start = kStartAtPrototype,
                            WhereToEnd where_to_end = END_AT_NULL);
 
-  inline PrototypeIterator(Isolate* isolate, JSReceiver receiver,
+  PrototypeIterator(Isolate* isolate, JSReceiver receiver,
                            WhereToStart where_to_start = kStartAtPrototype,
                            WhereToEnd where_to_end = END_AT_NULL);
 
-  inline explicit PrototypeIterator(Isolate* isolate, Map receiver_map,
+  explicit PrototypeIterator(Isolate* isolate, Map receiver_map,
                                     WhereToEnd where_to_end = END_AT_NULL);
 
-  inline explicit PrototypeIterator(Isolate* isolate, Handle<Map> receiver_map,
+  explicit PrototypeIterator(Isolate* isolate, Handle<Map> receiver_map,
                                     WhereToEnd where_to_end = END_AT_NULL);
 
   ~PrototypeIterator() = default;
 
-  inline bool HasAccess() const;
+  bool HasAccess() const;
 
   template <typename T = HeapObject>
   T GetCurrent() const {
@@ -58,14 +58,14 @@ class PrototypeIterator {
     return Handle<T>::cast(iterator.handle_);
   }
 
-  inline void Advance();
+  void Advance();
 
-  inline void AdvanceIgnoringProxies();
+  void AdvanceIgnoringProxies();
 
   // Returns false iff a call to JSProxy::GetPrototype throws.
-  V8_WARN_UNUSED_RESULT inline bool AdvanceFollowingProxies();
+  V8_WARN_UNUSED_RESULT bool AdvanceFollowingProxies();
 
-  V8_WARN_UNUSED_RESULT inline bool
+  V8_WARN_UNUSED_RESULT bool
   AdvanceFollowingProxiesIgnoringAccessChecks();
 
   bool IsAtEnd() const { return is_at_end_; }

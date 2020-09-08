@@ -59,10 +59,10 @@ class BuiltinArguments : public JavaScriptArguments {
   static constexpr int kArgsOffset = 0;
 #endif
 
-  inline Handle<Object> atOrUndefined(Isolate* isolate, int index) const;
-  inline Handle<Object> receiver() const;
-  inline Handle<JSFunction> target() const;
-  inline Handle<HeapObject> new_target() const;
+  Handle<Object> atOrUndefined(Isolate* isolate, int index) const;
+  Handle<Object> receiver() const;
+  Handle<JSFunction> target() const;
+  Handle<HeapObject> new_target() const;
 
   // Gets the total number of arguments including the receiver (but
   // excluding extra arguments).

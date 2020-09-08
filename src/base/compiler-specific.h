@@ -6,7 +6,6 @@
 #define V8_BASE_COMPILER_SPECIFIC_H_
 
 #include "include/v8config.h"
-
 // Annotate a  using ALLOW_UNUSED_TYPE = or function indicating it's ok if it's
 // not used. Use like:
 //    using Bar = Foo;
@@ -15,7 +14,6 @@
 #else
 #define ALLOW_UNUSED_TYPE
 #endif
-
 // Tell the compiler a function is using a printf-style format string.
 // |format_param| is the one-based index of the format string parameter;
 // |dots_param| is the one-based index of the "..." parameter.
@@ -27,7 +25,6 @@
 #else
 #define PRINTF_FORMAT(format_param, dots_param)
 #endif
-
 // The C++ standard requires that static const members have an out-of-class
 // definition (in a single compilation unit), but MSVC chokes on this (when
 // language extensions, which are required, are enabled). (You're only likely to
@@ -49,11 +46,8 @@
 #else
 #define STATIC_CONST_MEMBER_DEFINITION
 #endif
-
 #if V8_CC_MSVC
-
 #include <sal.h>
-
 // Macros for suppressing and disabling warnings on MSVC.
 //
 // Warning numbers are enumerated at:
@@ -64,11 +58,9 @@
 //
 // Using __pragma instead of #pragma inside macros:
 // http://msdn.microsoft.com/en-us/library/d9x1s805.aspx
-
 // MSVC_SUPPRESS_WARNING disables warning |n| for the remainder of the line and
 // for the next line of the source file.
 #define MSVC_SUPPRESS_WARNING(n) __pragma(warning(suppress : n))
-
 // Allows exporting a class that inherits from a non-exported base class.
 // This uses suppress instead of push/pop because the delimiter after the
 // declaration (either "," or "{") has to be placed before the pop macro.
@@ -84,14 +76,10 @@
 #define NON_EXPORTED_BASE(code) \
   MSVC_SUPPRESS_WARNING(4275)   \
   code
-
 #else  // Not MSVC
-
 #define MSVC_SUPPRESS_WARNING(n)
 #define NON_EXPORTED_BASE(code) code
-
 #endif  // V8_CC_MSVC
-
 // Allowing the use of noexcept by removing the keyword on older compilers that
 // do not support adding noexcept to default members.
 // Disabled on MSVC because constructors of standard containers are not noexcept
@@ -104,7 +92,6 @@
 #else
 #define V8_NOEXCEPT
 #endif
-
 // Specify memory alignment for structs, classes, etc.
 // Use like:
 //   class ALIGNAS(16) MyClass { ... }
@@ -131,5 +118,4 @@
 #else
 #define ALIGNAS(byte_alignment) __attribute__((aligned(byte_alignment)))
 #endif
-
 #endif  // V8_BASE_COMPILER_SPECIFIC_H_

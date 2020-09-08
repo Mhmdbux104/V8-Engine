@@ -5,8 +5,9 @@
 #ifndef V8_COMMON_PTR_COMPR_INL_H_
 #define V8_COMMON_PTR_COMPR_INL_H_
 
-#include "include/v8-internal.h"
 #include "src/common/ptr-compr.h"
+
+#include "include/v8-internal.h"
 #include "src/execution/isolate.h"
 
 namespace v8 {

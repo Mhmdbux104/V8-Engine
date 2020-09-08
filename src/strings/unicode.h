@@ -6,6 +6,7 @@
 #define V8_STRINGS_UNICODE_H_
 
 #include <sys/types.h>
+
 #include "src/base/bit-field.h"
 #include "src/common/globals.h"
 #include "src/third_party/utf8-decoder/utf8-decoder.h"
@@ -29,8 +30,8 @@ const int kMaxMappingSize = 4;
 template <class T, int size = 256>
 class Predicate {
  public:
-  inline Predicate() = default;
-  inline bool get(uchar c);
+  Predicate() = default;
+  bool get(uchar c);
 
  private:
   friend class Test;
@@ -68,8 +69,8 @@ class Predicate {
 template <class T, int size = 256>
 class Mapping {
  public:
-  inline Mapping() = default;
-  inline int get(uchar c, uchar n, uchar* result);
+  Mapping() = default;
+  int get(uchar c, uchar n, uchar* result);
 
  private:
   friend class Test;
@@ -153,9 +154,9 @@ class V8_EXPORT_PRIVATE Utf8 {
  public:
   using State = Utf8DfaDecoder::State;
 
-  static inline uchar Length(uchar chr, int previous);
-  static inline unsigned EncodeOneByte(char* out, uint8_t c);
-  static inline unsigned Encode(char* out, uchar c, int previous,
+  static uchar Length(uchar chr, int previous);
+  static unsigned EncodeOneByte(char* out, uint8_t c);
+  static unsigned Encode(char* out, uchar c, int previous,
                                 bool replace_invalid = false);
   static uchar CalculateValue(const byte* str, size_t length, size_t* cursor);
 
@@ -177,15 +178,15 @@ class V8_EXPORT_PRIVATE Utf8 {
   // The maximum size a single UTF-16 code unit may take up when encoded as
   // UTF-8.
   static const unsigned kMax16BitCodeUnitSize = 3;
-  static inline uchar ValueOf(const byte* str, size_t length, size_t* cursor);
+  static uchar ValueOf(const byte* str, size_t length, size_t* cursor);
 
   using Utf8IncrementalBuffer = uint32_t;
-  static inline uchar ValueOfIncremental(const byte** cursor, State* state,
+  static uchar ValueOfIncremental(const byte** cursor, State* state,
                                          Utf8IncrementalBuffer* buffer);
   static uchar ValueOfIncrementalFinish(State* state);
 
   // Excludes non-characters from the set of valid code points.
-  static inline bool IsValidCharacter(uchar c);
+  static bool IsValidCharacter(uchar c);
 
   // Validate if the input has a valid utf-8 encoding. Unlike JS source code
   // this validation function will accept any unicode code point, including

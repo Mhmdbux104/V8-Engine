@@ -7,6 +7,7 @@
 
 #include "src/heap/factory-base.h"
 
+#include "src/handles/handles-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/smi.h"

@@ -4,22 +4,30 @@
 
 #include "src/builtins/accessors.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
+#include "src/api/from-cdata-inl.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/execution/messages.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory-base-inl.h"
 #include "src/heap/factory.h"
 #include "src/logging/counters.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/contexts.h"
-#include "src/objects/field-index-inl.h"
-#include "src/objects/js-array-inl.h"
-#include "src/objects/js-regexp-inl.h"
-#include "src/objects/module-inl.h"
+#include "src/objects/field-index.h"
+#include "src/objects/js-array.h"
+#include "src/objects/js-regexp.h"
+#include "src/objects/lookup.h"
+#include "src/objects/module.h"
+#include "src/objects/oddball.h"
 #include "src/objects/property-details.h"
 #include "src/objects/prototype.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

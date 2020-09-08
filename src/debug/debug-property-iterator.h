@@ -9,7 +9,6 @@
 #include "src/execution/isolate.h"
 #include "src/handles/handles.h"
 #include "src/objects/prototype.h"
-
 #include "include/v8.h"
 
 namespace v8 {

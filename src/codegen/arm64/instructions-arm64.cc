@@ -5,7 +5,8 @@
 #if V8_TARGET_ARCH_ARM64
 
 #include "src/codegen/arm64/instructions-arm64.h"
-#include "src/codegen/arm64/assembler-arm64-inl.h"
+
+#include "src/codegen/arm64/assembler-arm64.h"
 
 namespace v8 {
 namespace internal {

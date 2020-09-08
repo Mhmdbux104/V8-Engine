@@ -4,8 +4,13 @@
 
 #include "src/snapshot/serializer-deserializer.h"
 
-#include "src/objects/foreign-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/execution/isolate.h"
+#include "src/objects/api-callbacks.h"
+#include "src/objects/foreign.h"
+#include "src/objects/objects.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/tagged-field-inl.h"
 
 namespace v8 {
 namespace internal {

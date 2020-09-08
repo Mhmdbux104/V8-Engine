@@ -3,19 +3,15 @@
 // found in the LICENSE file.
 
 #include "src/libsampler/sampler.h"
-
 #ifdef USE_SIGNALS
-
 #include <errno.h>
 #include <pthread.h>
 #include <signal.h>
 #include <sys/time.h>
 #include <atomic>
-
 #if !V8_OS_QNX && !V8_OS_AIX
 #include <sys/syscall.h>  // NOLINT
 #endif
-
 #if V8_OS_MACOSX
 #include <mach/mach.h>
 // OpenBSD doesn't have <ucontext.h>. ucontext_t lives in <signal.h>
@@ -23,20 +19,14 @@
 #elif !V8_OS_OPENBSD
 #include <ucontext.h>
 #endif
-
 #include <unistd.h>
-
 #elif V8_OS_WIN || V8_OS_CYGWIN
-
 #include "src/base/win32-headers.h"
-
 #elif V8_OS_FUCHSIA
-
 #include <zircon/process.h>
 #include <zircon/syscalls.h>
 #include <zircon/syscalls/debug.h>
 #include <zircon/types.h>
-
 // TODO(wez): Remove this once the Fuchsia SDK has rolled.
 #if defined(ZX_THREAD_STATE_REGSET0)
 #define ZX_THREAD_STATE_GENERAL_REGS ZX_THREAD_STATE_REGSET0
@@ -51,28 +41,20 @@ using zx_thread_state_general_regs_t = zx_x86_64_general_regs_t;
 using zx_thread_state_general_regs_t = zx_arm64_general_regs_t;
 #endif
 #endif  // !defined(ZX_THREAD_STATE_GENERAL_REGS)
-
 #endif
-
 #include <algorithm>
 #include <vector>
-
 #include "src/base/atomic-utils.h"
 #include "src/base/platform/platform.h"
-
 #if V8_OS_ANDROID && !defined(__BIONIC_HAVE_UCONTEXT_T)
-
 // Not all versions of Android's C library provide ucontext_t.
 // Detect this and provide custom but compatible definitions. Note that these
 // follow the GLibc naming convention to access register values from
 // mcontext_t.
 //
 // See http://code.google.com/p/android/issues/detail?id=34784
-
 #if defined(__arm__)
-
 using mcontext_t = struct sigcontext;
-
 struct ucontext_t {
   uint32_t uc_flags;
   struct ucontext* uc_link;
@@ -80,11 +62,8 @@ struct ucontext_t {
   mcontext_t uc_mcontext;
   // Other fields are not used by V8, don't define them here.
 };
-
 #elif defined(__aarch64__)
-
 using mcontext_t = struct sigcontext;
-
 struct ucontext_t {
   uint64_t uc_flags;
   struct ucontext *uc_link;
@@ -92,7 +71,6 @@ struct ucontext_t {
   mcontext_t uc_mcontext;
   // Other fields are not used by V8, don't define them here.
 };
-
 #elif defined(__mips__)
 // MIPS version of sigcontext, for Android bionic.
 struct mcontext_t {
@@ -115,7 +93,6 @@ struct mcontext_t {
   uint32_t hi3;
   uint32_t lo3;
 };
-
 struct ucontext_t {
   uint32_t uc_flags;
   struct ucontext* uc_link;
@@ -123,7 +100,6 @@ struct ucontext_t {
   mcontext_t uc_mcontext;
   // Other fields are not used by V8, don't define them here.
 };
-
 #elif defined(__i386__)
 // x86 version for Android.
 struct mcontext_t {
@@ -132,7 +108,6 @@ struct mcontext_t {
   uint32_t oldmask;
   uint32_t cr2;
 };
-
 using kernel_sigset_t = uint32_t[2];  // x86 kernel uses 64-bit signal masks
 struct ucontext_t {
   uint32_t uc_flags;
@@ -142,7 +117,6 @@ struct ucontext_t {
   // Other fields are not used by V8, don't define them here.
 };
 enum { REG_EBP = 6, REG_ESP = 7, REG_EIP = 14 };
-
 #elif defined(__x86_64__)
 // x64 version for Android.
 struct mcontext_t {
@@ -150,7 +124,6 @@ struct mcontext_t {
   void* fpregs;
   uint64_t __reserved1[8];
 };
-
 struct ucontext_t {
   uint64_t uc_flags;
   struct ucontext *uc_link;
@@ -160,7 +133,6 @@ struct ucontext_t {
 };
 enum { REG_RBP = 10, REG_RSP = 15, REG_RIP = 16 };
 #endif
-
 #endif  // V8_OS_ANDROID && !defined(__BIONIC_HAVE_UCONTEXT_T)
 
 

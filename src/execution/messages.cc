@@ -6,27 +6,34 @@
 
 #include <memory>
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/ast/ast.h"
 #include "src/ast/prettyprinter.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/frames.h"
-#include "src/execution/isolate-inl.h"
+#include "src/execution/isolate.h"
 #include "src/logging/counters.h"
-#include "src/objects/foreign-inl.h"
-#include "src/objects/frame-array-inl.h"
-#include "src/objects/js-array-inl.h"
+#include "src/objects/foreign.h"
+#include "src/objects/frame-array.h"
+#include "src/objects/js-array.h"
 #include "src/objects/keys.h"
-#include "src/objects/stack-frame-info-inl.h"
-#include "src/objects/struct-inl.h"
+#include "src/objects/lookup.h"
+#include "src/objects/managed.h"
+#include "src/objects/oddball.h"
+#include "src/objects/prototype.h"
+#include "src/objects/stack-frame-info.h"
+#include "src/objects/struct.h"
+#include "src/objects/tagged-field-inl.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parsing.h"
 #include "src/roots/roots.h"
 #include "src/strings/string-builder-inl.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-objects.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

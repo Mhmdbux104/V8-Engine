@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/torque/utils.h"
+
 #include <algorithm>
 #include <fstream>
 #include <iostream>
@@ -12,7 +14,6 @@
 #include "src/torque/ast.h"
 #include "src/torque/constants.h"
 #include "src/torque/declarable.h"
-#include "src/torque/utils.h"
 
 namespace v8 {
 namespace internal {

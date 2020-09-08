@@ -69,7 +69,7 @@ class Operand {
       : rm_(no_reg), rmode_(RelocInfo::EXTERNAL_REFERENCE) {
     value_.immediate = static_cast<int64_t>(f.address());
   }
-  V8_INLINE explicit Operand(const char* s);
+   explicit Operand(const char* s);
   explicit Operand(Handle<HeapObject> handle);
   V8_INLINE explicit Operand(Smi value) : rm_(no_reg), rmode_(RelocInfo::NONE) {
     value_.immediate = static_cast<intptr_t>(value.ptr());
@@ -82,9 +82,9 @@ class Operand {
   V8_INLINE explicit Operand(Register rm) : rm_(rm) {}
 
   // Return true if this is a register operand.
-  V8_INLINE bool is_reg() const;
+   bool is_reg() const;
 
-  inline int64_t immediate() const;
+  int64_t immediate() const;
 
   bool IsImmediate() const { return !rm_.is_valid(); }
 
@@ -289,15 +289,15 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // This sets the branch destination (which gets loaded at the call address).
   // This is for calls and branches within generated code.  The serializer
   // has already deserialized the lui/ori instructions etc.
-  inline static void deserialization_set_special_target_at(
+  static void deserialization_set_special_target_at(
       Address instruction_payload, Code code, Address target);
 
   // Get the size of the special target encoded at 'instruction_payload'.
-  inline static int deserialization_special_target_size(
+  static int deserialization_special_target_size(
       Address instruction_payload);
 
   // This sets the internal reference at the pc.
-  inline static void deserialization_set_target_internal_reference_at(
+  static void deserialization_set_target_internal_reference_at(
       Address pc, Address target,
       RelocInfo::Mode mode = RelocInfo::INTERNAL_REFERENCE);
 
@@ -1593,7 +1593,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
       OffsetAccessType access_type = OffsetAccessType::SINGLE_ACCESS,
       int second_access_add_to_offset = 4);
 
-  inline static void set_target_internal_reference_encoded_at(Address pc,
+  static void set_target_internal_reference_encoded_at(Address pc,
                                                               Address target);
 
   int64_t buffer_space() const { return reloc_info_writer.pos() - pc_; }
@@ -1707,15 +1707,15 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   enum class CompactBranchType : bool { NO = false, COMPACT_BRANCH = true };
 
   // Code emission.
-  inline void CheckBuffer();
+  void CheckBuffer();
   void GrowBuffer();
-  inline void emit(Instr x,
+  void emit(Instr x,
                    CompactBranchType is_compact_branch = CompactBranchType::NO);
-  inline void emit(uint64_t x);
-  inline void CheckForEmitInForbiddenSlot();
+  void emit(uint64_t x);
+  void CheckForEmitInForbiddenSlot();
   template <typename T>
-  inline void EmitHelper(T x);
-  inline void EmitHelper(Instr x, CompactBranchType is_compact_branch);
+  void EmitHelper(T x);
+  void EmitHelper(Instr x, CompactBranchType is_compact_branch);
 
   // Instruction generation.
   // We have 3 different kind of encoding layout on MIPS.
@@ -1933,7 +1933,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
 class EnsureSpace {
  public:
-  explicit inline EnsureSpace(Assembler* assembler);
+  explicit EnsureSpace(Assembler* assembler);
 };
 
 class V8_EXPORT_PRIVATE UseScratchRegisterScope {

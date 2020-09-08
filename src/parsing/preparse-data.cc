@@ -8,8 +8,9 @@
 
 #include "src/ast/scopes.h"
 #include "src/ast/variables.h"
+#include "src/handles/handles-inl.h"
 #include "src/handles/handles.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/shared-function-info.h"
 #include "src/parsing/parser.h"
 #include "src/parsing/preparse-data-impl.h"
@@ -17,6 +18,8 @@
 #include "src/roots/roots.h"
 #include "src/zone/zone-list-inl.h"  // crbug.com/v8/8816
 #include "src/zone/zone-utils.h"
+
+#include "torque-generated/class-definitions-tq-inl.h"
 
 namespace v8 {
 namespace internal {

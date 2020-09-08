@@ -16,7 +16,6 @@
 #include "src/heap/factory.h"
 #include "src/objects/managed.h"
 #include "src/objects/objects.h"
-
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -53,8 +52,8 @@ class JSDisplayNames
     kShort,  // Abbreviations used when possible.
     kNarrow  // Use the shortest possible form.
   };
-  inline void set_style(Style style);
-  inline Style style() const;
+  void set_style(Style style);
+  Style style() const;
 
   // Type: identifying the fallback of the display names.
   //
@@ -63,8 +62,8 @@ class JSDisplayNames
     kCode,
     kNone,
   };
-  inline void set_fallback(Fallback fallback);
-  inline Fallback fallback() const;
+  void set_fallback(Fallback fallback);
+  Fallback fallback() const;
 
   // Bit positions in |flags|.
   DEFINE_TORQUE_GENERATED_JS_DISPLAY_NAMES_FLAGS()
@@ -75,11 +74,11 @@ class JSDisplayNames
   STATIC_ASSERT(Fallback::kCode <= FallbackBit::kMax);
   STATIC_ASSERT(Fallback::kNone <= FallbackBit::kMax);
 
-  DECL_ACCESSORS(internal, Managed<DisplayNamesInternal>)
+  DECL_ACCESSORS_NONINLINE(internal, Managed<DisplayNamesInternal>)
 
   DECL_PRINTER(JSDisplayNames)
 
-  TQ_OBJECT_CONSTRUCTORS(JSDisplayNames)
+  TQ_OBJECT_CONSTRUCTORS_NONINLINE(JSDisplayNames)
 };
 
 }  // namespace internal

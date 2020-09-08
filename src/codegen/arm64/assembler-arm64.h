@@ -19,13 +19,11 @@
 #include "src/codegen/constant-pool.h"
 #include "src/common/globals.h"
 #include "src/utils/utils.h"
-
 // Windows arm64 SDK defines mvn to NEON intrinsic neon_not which will not
 // be used here.
 #if defined(V8_OS_WIN) && defined(mvn)
 #undef mvn
 #endif
-
 #if defined(V8_OS_WIN)
 #include "src/diagnostics/unwinding-info-win64.h"
 #endif  // V8_OS_WIN
@@ -40,16 +38,16 @@ class SafepointTableBuilder;
 class Immediate {
  public:
   template <typename T>
-  inline explicit Immediate(
+  explicit Immediate(
       Handle<T> handle, RelocInfo::Mode mode = RelocInfo::FULL_EMBEDDED_OBJECT);
 
   // This is allowed to be an implicit constructor because Immediate is
   // a wrapper class that doesn't normally perform any type conversion.
   template <typename T>
-  inline Immediate(T value);  // NOLINT(runtime/explicit)
+  Immediate(T value);  // NOLINT(runtime/explicit)
 
   template <typename T>
-  inline Immediate(T value, RelocInfo::Mode rmode);
+  Immediate(T value, RelocInfo::Mode rmode);
 
   int64_t value() const { return value_; }
   RelocInfo::Mode rmode() const { return rmode_; }
@@ -80,42 +78,42 @@ class Operand {
   // rm, <extend> {#<shift_amount>}
   // where <extend> is one of {UXTB, UXTH, UXTW, UXTX, SXTB, SXTH, SXTW, SXTX}.
   //       <shift_amount> is uint2_t.
-  inline Operand(Register reg, Extend extend, unsigned shift_amount = 0);
+  Operand(Register reg, Extend extend, unsigned shift_amount = 0);
 
   static Operand EmbeddedNumber(double number);  // Smi or HeapNumber.
   static Operand EmbeddedStringConstant(const StringConstantBase* str);
 
-  inline bool IsHeapObjectRequest() const;
-  inline HeapObjectRequest heap_object_request() const;
-  inline Immediate immediate_for_heap_object_request() const;
+  bool IsHeapObjectRequest() const;
+  HeapObjectRequest heap_object_request() const;
+  Immediate immediate_for_heap_object_request() const;
 
   // Implicit constructor for all int types, ExternalReference, and Smi.
   template <typename T>
-  inline Operand(T t);  // NOLINT(runtime/explicit)
+  Operand(T t);  // NOLINT(runtime/explicit)
 
   // Implicit constructor for int types.
   template <typename T>
-  inline Operand(T t, RelocInfo::Mode rmode);
+  Operand(T t, RelocInfo::Mode rmode);
 
-  inline bool IsImmediate() const;
-  inline bool IsShiftedRegister() const;
-  inline bool IsExtendedRegister() const;
-  inline bool IsZero() const;
+  bool IsImmediate() const;
+  bool IsShiftedRegister() const;
+  bool IsExtendedRegister() const;
+  bool IsZero() const;
 
   // This returns an LSL shift (<= 4) operand as an equivalent extend operand,
   // which helps in the encoding of instructions that use the stack pointer.
-  inline Operand ToExtendedRegister() const;
+  Operand ToExtendedRegister() const;
 
   // Returns new Operand adapted for using with W registers.
-  inline Operand ToW() const;
+  Operand ToW() const;
 
-  inline Immediate immediate() const;
-  inline int64_t ImmediateValue() const;
-  inline RelocInfo::Mode ImmediateRMode() const;
-  inline Register reg() const;
-  inline Shift shift() const;
-  inline Extend extend() const;
-  inline unsigned shift_amount() const;
+  Immediate immediate() const;
+  int64_t ImmediateValue() const;
+  RelocInfo::Mode ImmediateRMode() const;
+  Register reg() const;
+  Shift shift() const;
+  Extend extend() const;
+  unsigned shift_amount() const;
 
   // Relocation information.
   bool NeedsRelocation(const Assembler* assembler) const;
@@ -132,14 +130,14 @@ class Operand {
 // MemOperand represents a memory operand in a load or store instruction.
 class MemOperand {
  public:
-  inline MemOperand();
-  inline explicit MemOperand(Register base, int64_t offset = 0,
+  MemOperand();
+  explicit MemOperand(Register base, int64_t offset = 0,
                              AddrMode addrmode = Offset);
-  inline explicit MemOperand(Register base, Register regoffset,
+  explicit MemOperand(Register base, Register regoffset,
                              Shift shift = LSL, unsigned shift_amount = 0);
-  inline explicit MemOperand(Register base, Register regoffset, Extend extend,
+  explicit MemOperand(Register base, Register regoffset, Extend extend,
                              unsigned shift_amount = 0);
-  inline explicit MemOperand(Register base, const Operand& offset,
+  explicit MemOperand(Register base, const Operand& offset,
                              AddrMode addrmode = Offset);
 
   const Register& base() const { return base_; }
@@ -149,10 +147,10 @@ class MemOperand {
   Shift shift() const { return shift_; }
   Extend extend() const { return extend_; }
   unsigned shift_amount() const { return shift_amount_; }
-  inline bool IsImmediateOffset() const;
-  inline bool IsRegisterOffset() const;
-  inline bool IsPreIndex() const;
-  inline bool IsPostIndex() const;
+  bool IsImmediateOffset() const;
+  bool IsRegisterOffset() const;
+  bool IsPreIndex() const;
+  bool IsPostIndex() const;
 
  private:
   Register base_;
@@ -213,7 +211,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Aligns code to something that's optimal for a jump target for the platform.
   void CodeTargetAlign();
 
-  inline void Unreachable();
+  void Unreachable();
 
   // Label --------------------------------------------------------------------
   // Bind a label to the current pc. Note that labels can only be bound once,
@@ -243,31 +241,31 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // Return the address in the constant pool of the code target address used by
   // the branch/call instruction at pc.
-  inline static Address target_pointer_address_at(Address pc);
+  static Address target_pointer_address_at(Address pc);
 
   // Read/Modify the code target address in the branch/call instruction at pc.
   // The isolate argument is unused (and may be nullptr) when skipping flushing.
-  inline static Address target_address_at(Address pc, Address constant_pool);
+  static Address target_address_at(Address pc, Address constant_pool);
 
   // Read/Modify the code target address in the branch/call instruction at pc.
-  inline static Tagged_t target_compressed_address_at(Address pc,
+  static Tagged_t target_compressed_address_at(Address pc,
                                                       Address constant_pool);
-  inline static void set_target_address_at(
+  static void set_target_address_at(
       Address pc, Address constant_pool, Address target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
-  inline static void set_target_compressed_address_at(
+  static void set_target_compressed_address_at(
       Address pc, Address constant_pool, Tagged_t target,
       ICacheFlushMode icache_flush_mode = FLUSH_ICACHE_IF_NEEDED);
 
   // Returns the handle for the code object called at 'pc'.
   // This might need to be temporarily encoded as an offset into code_targets_.
-  inline Handle<Code> code_target_object_handle_at(Address pc);
-  inline EmbeddedObjectIndex embedded_object_index_referenced_from(Address pc);
-  inline void set_embedded_object_index_referenced_from(
+  Handle<Code> code_target_object_handle_at(Address pc);
+  EmbeddedObjectIndex embedded_object_index_referenced_from(Address pc);
+  void set_embedded_object_index_referenced_from(
       Address p, EmbeddedObjectIndex index);
   // Returns the handle for the heap object referenced at 'pc'.
-  inline Handle<HeapObject> target_object_handle_at(Address pc);
+  Handle<HeapObject> target_object_handle_at(Address pc);
 
   // Returns the target address for a runtime function for the call encoded
   // at 'pc'.
@@ -275,20 +273,20 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // runtime function entrypoint and the code range start (stored in the
   // code_range_start field), in order to be encodable as we generate the code,
   // before it is moved into the code space.
-  inline Address runtime_entry_at(Address pc);
+  Address runtime_entry_at(Address pc);
 
   // This sets the branch destination. 'location' here can be either the pc of
   // an immediate branch or the address of an entry in the constant pool.
   // This is for calls and branches within generated code.
-  inline static void deserialization_set_special_target_at(Address location,
+  static void deserialization_set_special_target_at(Address location,
                                                            Code code,
                                                            Address target);
 
   // Get the size of the special target encoded at 'location'.
-  inline static int deserialization_special_target_size(Address location);
+  static int deserialization_special_target_size(Address location);
 
   // This sets the internal reference at the pc.
-  inline static void deserialization_set_target_internal_reference_at(
+  static void deserialization_set_target_internal_reference_at(
       Address pc, Address target,
       RelocInfo::Mode mode = RelocInfo::INTERNAL_REFERENCE);
 
@@ -2134,50 +2132,50 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   }
 
   // Flags encoding.
-  inline static Instr Flags(FlagsUpdate S);
-  inline static Instr Cond(Condition cond);
+  static Instr Flags(FlagsUpdate S);
+  static Instr Cond(Condition cond);
 
   // PC-relative address encoding.
-  inline static Instr ImmPCRelAddress(int imm21);
+  static Instr ImmPCRelAddress(int imm21);
 
   // Branch encoding.
-  inline static Instr ImmUncondBranch(int imm26);
-  inline static Instr ImmCondBranch(int imm19);
-  inline static Instr ImmCmpBranch(int imm19);
-  inline static Instr ImmTestBranch(int imm14);
-  inline static Instr ImmTestBranchBit(unsigned bit_pos);
+  static Instr ImmUncondBranch(int imm26);
+  static Instr ImmCondBranch(int imm19);
+  static Instr ImmCmpBranch(int imm19);
+  static Instr ImmTestBranch(int imm14);
+  static Instr ImmTestBranchBit(unsigned bit_pos);
 
   // Data Processing encoding.
-  inline static Instr SF(Register rd);
-  inline static Instr ImmAddSub(int imm);
-  inline static Instr ImmS(unsigned imms, unsigned reg_size);
-  inline static Instr ImmR(unsigned immr, unsigned reg_size);
-  inline static Instr ImmSetBits(unsigned imms, unsigned reg_size);
-  inline static Instr ImmRotate(unsigned immr, unsigned reg_size);
-  inline static Instr ImmLLiteral(int imm19);
-  inline static Instr BitN(unsigned bitn, unsigned reg_size);
-  inline static Instr ShiftDP(Shift shift);
-  inline static Instr ImmDPShift(unsigned amount);
-  inline static Instr ExtendMode(Extend extend);
-  inline static Instr ImmExtendShift(unsigned left_shift);
-  inline static Instr ImmCondCmp(unsigned imm);
-  inline static Instr Nzcv(StatusFlags nzcv);
+  static Instr SF(Register rd);
+  static Instr ImmAddSub(int imm);
+  static Instr ImmS(unsigned imms, unsigned reg_size);
+  static Instr ImmR(unsigned immr, unsigned reg_size);
+  static Instr ImmSetBits(unsigned imms, unsigned reg_size);
+  static Instr ImmRotate(unsigned immr, unsigned reg_size);
+  static Instr ImmLLiteral(int imm19);
+  static Instr BitN(unsigned bitn, unsigned reg_size);
+  static Instr ShiftDP(Shift shift);
+  static Instr ImmDPShift(unsigned amount);
+  static Instr ExtendMode(Extend extend);
+  static Instr ImmExtendShift(unsigned left_shift);
+  static Instr ImmCondCmp(unsigned imm);
+  static Instr Nzcv(StatusFlags nzcv);
 
   static bool IsImmAddSub(int64_t immediate);
   static bool IsImmLogical(uint64_t value, unsigned width, unsigned* n,
                            unsigned* imm_s, unsigned* imm_r);
 
   // MemOperand offset encoding.
-  inline static Instr ImmLSUnsigned(int imm12);
-  inline static Instr ImmLS(int imm9);
-  inline static Instr ImmLSPair(int imm7, unsigned size);
-  inline static Instr ImmShiftLS(unsigned shift_amount);
-  inline static Instr ImmException(int imm16);
-  inline static Instr ImmSystemRegister(int imm15);
-  inline static Instr ImmHint(int imm7);
-  inline static Instr ImmBarrierDomain(int imm2);
-  inline static Instr ImmBarrierType(int imm2);
-  inline static unsigned CalcLSDataSize(LoadStoreOp op);
+  static Instr ImmLSUnsigned(int imm12);
+  static Instr ImmLS(int imm9);
+  static Instr ImmLSPair(int imm7, unsigned size);
+  static Instr ImmShiftLS(unsigned shift_amount);
+  static Instr ImmException(int imm16);
+  static Instr ImmSystemRegister(int imm15);
+  static Instr ImmHint(int imm7);
+  static Instr ImmBarrierDomain(int imm2);
+  static Instr ImmBarrierType(int imm2);
+  static unsigned CalcLSDataSize(LoadStoreOp op);
 
   // Instruction bits for vector format in data processing operations.
   static Instr VFormat(VRegister vd) {
@@ -2341,16 +2339,16 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   static bool IsImmLLiteral(int64_t offset);
 
   // Move immediates encoding.
-  inline static Instr ImmMoveWide(int imm);
-  inline static Instr ShiftMoveWide(int shift);
+  static Instr ImmMoveWide(int imm);
+  static Instr ShiftMoveWide(int shift);
 
   // FP Immediates.
   static Instr ImmFP(double imm);
   static Instr ImmNEONFP(double imm);
-  inline static Instr FPScale(unsigned scale);
+  static Instr FPScale(unsigned scale);
 
   // FP register type.
-  inline static Instr FPType(VRegister fd);
+  static Instr FPType(VRegister fd);
 
   // Unused on this architecture.
   void MaybeEmitOutOfLineConstantPool() {}
@@ -2425,7 +2423,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 #endif
 
  protected:
-  inline const Register& AppropriateZeroRegFor(const CPURegister& reg) const;
+  const Register& AppropriateZeroRegFor(const CPURegister& reg) const;
 
   void LoadStore(const CPURegister& rt, const MemOperand& addr, LoadStoreOp op);
   void LoadStorePair(const CPURegister& rt, const CPURegister& rt2,
@@ -2475,13 +2473,13 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Find an appropriate LoadStoreOp or LoadStorePairOp for the specified
   // registers. Only simple loads are supported; sign- and zero-extension (such
   // as in LDPSW_x or LDRB_w) are not supported.
-  static inline LoadStoreOp LoadOpFor(const CPURegister& rt);
-  static inline LoadStorePairOp LoadPairOpFor(const CPURegister& rt,
+  static LoadStoreOp LoadOpFor(const CPURegister& rt);
+  static LoadStorePairOp LoadPairOpFor(const CPURegister& rt,
                                               const CPURegister& rt2);
-  static inline LoadStoreOp StoreOpFor(const CPURegister& rt);
-  static inline LoadStorePairOp StorePairOpFor(const CPURegister& rt,
+  static LoadStoreOp StoreOpFor(const CPURegister& rt);
+  static LoadStorePairOp StorePairOpFor(const CPURegister& rt,
                                                const CPURegister& rt2);
-  static inline LoadLiteralOp LoadLiteralOpFor(const CPURegister& rt);
+  static LoadLiteralOp LoadLiteralOpFor(const CPURegister& rt);
 
   // Remove the specified branch from the unbound label link chain.
   // If available, a veneer for this label can be used for other branches in the
@@ -2576,7 +2574,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // This is the same as LinkAndGetByteOffsetTo, but return an offset
   // suitable for fields that take instruction offsets.
-  inline int LinkAndGetInstructionOffsetTo(Label* label);
+  int LinkAndGetInstructionOffsetTo(Label* label);
 
   static constexpr int kStartOfLabelLinkChain = 0;
 

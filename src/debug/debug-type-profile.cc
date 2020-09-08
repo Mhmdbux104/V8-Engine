@@ -5,9 +5,13 @@
 #include "src/debug/debug-type-profile.h"
 
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
 #include "src/objects/feedback-vector.h"
-#include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
+#include "src/objects/script.h"
+#include "src/objects/shared-function-info.h"
+
+#include "src/objects/oddball.h"
 
 namespace v8 {
 namespace internal {

@@ -4,7 +4,8 @@
 
 #include "src/debug/debug-stack-trace-iterator.h"
 
-#include "src/api/api-inl.h"
+#include "src/api/api.h"
+#include "src/api/convert-inl.h"
 #include "src/debug/debug-evaluate.h"
 #include "src/debug/debug-interface.h"
 #include "src/debug/debug-scope-iterator.h"
@@ -13,6 +14,8 @@
 #include "src/execution/frames-inl.h"
 #include "src/execution/frames.h"
 #include "src/execution/isolate.h"
+#include "src/handles/handles-inl.h"
+#include "src/objects/scope-info.h"
 #include "src/wasm/wasm-debug-evaluate.h"
 #include "src/wasm/wasm-debug.h"
 

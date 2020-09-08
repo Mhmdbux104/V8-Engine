@@ -7,7 +7,7 @@
 #include "src/base/logging.h"
 #include "src/heap/gc-tracer.h"
 #include "src/objects/embedder-data-slot.h"
-#include "src/objects/js-objects-inl.h"
+#include "src/objects/js-objects.h"
 
 namespace v8 {
 namespace internal {

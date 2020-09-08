@@ -12,7 +12,6 @@
 #include "src/common/globals.h"
 #include "src/utils/boxed-float.h"
 #include "src/utils/utils.h"
-
 // ARM EABI is required.
 #if defined(__arm__) && !defined(__ARM_EABI__)
 #error ARM EABI support is required.

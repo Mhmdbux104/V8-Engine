@@ -5,9 +5,10 @@
 #include "src/objects/property.h"
 
 #include "src/handles/handles-inl.h"
+#include "src/handles/maybe-handles-inl.h"
 #include "src/objects/field-type.h"
-#include "src/objects/name-inl.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/name.h"
+#include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/utils/ostreams.h"
 

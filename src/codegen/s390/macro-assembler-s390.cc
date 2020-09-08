@@ -4,9 +4,7 @@
 
 #include <assert.h>  // For assert
 #include <limits.h>  // For LONG_MIN, LONG_MAX.
-
 #if V8_TARGET_ARCH_S390
-
 #include "src/base/bits.h"
 #include "src/base/division-by-constant.h"
 #include "src/codegen/callable.h"
@@ -24,7 +22,6 @@
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/snapshot/snapshot.h"
 #include "src/wasm/wasm-code-manager.h"
-
 // Satisfy cpplint check, but don't include platform-specific header. It is
 // included recursively via macro-assembler.h.
 #if 0

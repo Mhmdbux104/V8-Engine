@@ -8,7 +8,7 @@
 
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
-#include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/regexp/property-sequences.h"
 #include "src/regexp/regexp-macro-assembler.h"
 #include "src/regexp/regexp.h"
@@ -16,7 +16,6 @@
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 #include "src/zone/zone-list-inl.h"
-
 #ifdef V8_INTL_SUPPORT
 #include "unicode/uniset.h"
 #endif  // V8_INTL_SUPPORT

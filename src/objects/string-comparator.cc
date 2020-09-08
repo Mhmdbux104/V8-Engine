@@ -4,10 +4,79 @@
 
 #include "src/objects/string-comparator.h"
 
-#include "src/objects/string-inl.h"
+#include "src/common/external-pointer.h"
+#include "src/common/globals.h"
+#include "src/handles/handles-inl.h"
+#include "src/heap/factory.h"
+#include "src/numbers/conversions.h"
+#include "src/objects/name.h"
+#include "src/objects/smi.h"
+#include "src/objects/string.h"
+#include "src/objects/tagged-field-inl.h"
+#include "torque-generated/class-definitions-tq-inl.h"
+
+#include "src/objects/string.h"
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
 
 namespace v8 {
 namespace internal {
+template <class Visitor>
+ConsString String::VisitFlat(Visitor* visitor, String string,
+                             const int offset) {
+  DisallowHeapAllocation no_gc;
+  int slice_offset = offset;
+  const int length = string.length();
+  DCHECK(offset <= length);
+  while (true) {
+    int32_t type = string.map().instance_type();
+    switch (type & (kStringRepresentationMask | kStringEncodingMask)) {
+      case kSeqStringTag | kOneByteStringTag:
+        visitor->VisitOneByteString(
+            SeqOneByteString::cast(string).GetChars(no_gc) + slice_offset,
+            length - offset);
+        return ConsString();
+
+      case kSeqStringTag | kTwoByteStringTag:
+        visitor->VisitTwoByteString(
+            SeqTwoByteString::cast(string).GetChars(no_gc) + slice_offset,
+            length - offset);
+        return ConsString();
+
+      case kExternalStringTag | kOneByteStringTag:
+        visitor->VisitOneByteString(
+            ExternalOneByteString::cast(string).GetChars() + slice_offset,
+            length - offset);
+        return ConsString();
+
+      case kExternalStringTag | kTwoByteStringTag:
+        visitor->VisitTwoByteString(
+            ExternalTwoByteString::cast(string).GetChars() + slice_offset,
+            length - offset);
+        return ConsString();
+
+      case kSlicedStringTag | kOneByteStringTag:
+      case kSlicedStringTag | kTwoByteStringTag: {
+        SlicedString slicedString = SlicedString::cast(string);
+        slice_offset += slicedString.offset();
+        string = slicedString.parent();
+        continue;
+      }
+
+      case kConsStringTag | kOneByteStringTag:
+      case kConsStringTag | kTwoByteStringTag:
+        return ConsString::cast(string);
+
+      case kThinStringTag | kOneByteStringTag:
+      case kThinStringTag | kTwoByteStringTag:
+        string = ThinString::cast(string).actual();
+        continue;
+
+      default:
+        UNREACHABLE();
+    }
+  }
+}
 
 void StringComparator::State::Init(String string) {
   ConsString cons_string = String::VisitFlat(this, string);

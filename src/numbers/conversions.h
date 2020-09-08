@@ -41,7 +41,7 @@ inline int FastD2I(double x) {
   return static_cast<int32_t>(x);
 }
 
-inline unsigned int FastD2UI(double x);
+unsigned int FastD2UI(double x);
 
 inline double FastI2D(int x) {
   // There is no rounding involved in converting an integer to a
@@ -58,16 +58,16 @@ inline double FastUI2D(unsigned x) {
 }
 
 // This function should match the exact semantics of ECMA-262 20.2.2.17.
-inline float DoubleToFloat32(double x);
+float DoubleToFloat32(double x);
 
 // This function should match the exact semantics of ECMA-262 9.4.
-inline double DoubleToInteger(double x);
+double DoubleToInteger(double x);
 
 // This function should match the exact semantics of ECMA-262 9.5.
-inline int32_t DoubleToInt32(double x);
+int32_t DoubleToInt32(double x);
 
 // This function should match the exact semantics of ECMA-262 9.6.
-inline uint32_t DoubleToUint32(double x);
+uint32_t DoubleToUint32(double x);
 
 // Enumeration for allowing octals and ignoring junk when converting
 // strings to numbers.
@@ -129,41 +129,41 @@ static inline bool IsMinusZero(double value) {
 
 // Returns true if value can be converted to a SMI, and returns the resulting
 // integer value of the SMI in |smi_int_value|.
-inline bool DoubleToSmiInteger(double value, int* smi_int_value);
+bool DoubleToSmiInteger(double value, int* smi_int_value);
 
-inline bool IsSmiDouble(double value);
+bool IsSmiDouble(double value);
 
 // Integer32 is an integer that can be represented as a signed 32-bit
 // integer. It has to be in the range [-2^31, 2^31 - 1].
 // We also have to check for negative 0 as it is not an Integer32.
-inline bool IsInt32Double(double value);
+bool IsInt32Double(double value);
 
 // UInteger32 is an integer that can be represented as an unsigned 32-bit
 // integer. It has to be in the range [0, 2^32 - 1].
 // We also have to check for negative 0 as it is not a UInteger32.
-inline bool IsUint32Double(double value);
+bool IsUint32Double(double value);
 
 // Tries to convert |value| to a uint32, setting the result in |uint32_value|.
 // If the output does not compare equal to the input, returns false and the
 // value in |uint32_value| is left unspecified.
 // Used for conversions such as in ECMA-262 15.4.2.2, which check "ToUint32(len)
 // is equal to len".
-inline bool DoubleToUint32IfEqualToSelf(double value, uint32_t* uint32_value);
+bool DoubleToUint32IfEqualToSelf(double value, uint32_t* uint32_value);
 
 // Convert from Number object to C integer.
-inline uint32_t PositiveNumberToUint32(Object number);
-inline int32_t NumberToInt32(Object number);
-inline uint32_t NumberToUint32(Object number);
-inline int64_t NumberToInt64(Object number);
-inline uint64_t PositiveNumberToUint64(Object number);
+uint32_t PositiveNumberToUint32(Object number);
+int32_t NumberToInt32(Object number);
+uint32_t NumberToUint32(Object number);
+int64_t NumberToInt64(Object number);
+uint64_t PositiveNumberToUint64(Object number);
 
 double StringToDouble(Isolate* isolate, Handle<String> string, int flags,
                       double empty_string_val = 0.0);
 
-inline bool TryNumberToSize(Object number, size_t* result);
+bool TryNumberToSize(Object number, size_t* result);
 
 // Converts a number into size_t.
-inline size_t NumberToSize(Object number);
+size_t NumberToSize(Object number);
 
 // returns DoubleToString(StringToDouble(string)) == string
 V8_EXPORT_PRIVATE bool IsSpecialIndex(String string);
