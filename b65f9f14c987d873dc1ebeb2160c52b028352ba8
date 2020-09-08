@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "054968ee_bf996a6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-08T05:06:11Z",
+      "side": 1,
+      "message": "Perhaps such checks could be part of the TF_BUILTIN macro. We could also check IsJSAny on all args for JS-linkage builtins (including all TFJ builtins) in general.",
+      "parentUuid": "8432eb72_153eab43",
+      "revId": "b65f9f14c987d873dc1ebeb2160c52b028352ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70d86059_5a1cb700",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 10
