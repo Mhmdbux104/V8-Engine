@@ -13,13 +13,6 @@ namespace internal {
 
 class ExperimentalRegExpInterpreter final : public AllStatic {
  public:
-  // A half-open range in an a string denoting a (sub)match.  Used to access
-  // output registers of regexp execution grouped by [begin, end) pairs.
-  struct MatchRange {
-    int32_t begin;  // inclusive
-    int32_t end;    // exclusive
-  };
-
   // Executes a bytecode program in breadth-first NFA mode, without
   // backtracking, to find matching substrings.  Trys to find up to
   // `max_match_num` matches in `input`, starting at `start_index`.  Returns
@@ -28,10 +21,12 @@ class ExperimentalRegExpInterpreter final : public AllStatic {
   // two-byte strings.
   static int FindMatchesNfaOneByte(Vector<const RegExpInstruction> bytecode,
                                    Vector<const uint8_t> input, int start_index,
-                                   MatchRange* matches_out, int max_match_num);
+                                   int32_t* output_registers,
+                                   int output_register_count);
   static int FindMatchesNfaTwoByte(Vector<const RegExpInstruction> bytecode,
                                    Vector<const uc16> input, int start_index,
-                                   MatchRange* matches_out, int max_match_num);
+                                   int32_t* output_registers,
+                                   int output_register_count);
 };
 
 }  // namespace internal
