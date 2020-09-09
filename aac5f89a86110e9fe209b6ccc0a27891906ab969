@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db19a2c3_042f4a3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T14:04:11Z",
+      "side": 1,
+      "message": "Thanks! lgtm.\n\nIgor, PTAL as well. This doesn\u0027t change any existing behaviour. This just cleans up the code in preparation for ordering the maps.",
+      "revId": "aac5f89a86110e9fe209b6ccc0a27891906ab969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

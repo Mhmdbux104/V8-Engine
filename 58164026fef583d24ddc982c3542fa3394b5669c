@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75fe85dd_9564289d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T14:04:11Z",
+      "side": 0,
+      "message": "Why was this check needed? Wouldn\u0027t it be safe to always overwrite it with map. I am just curious.",
+      "revId": "58164026fef583d24ddc982c3542fa3394b5669c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
