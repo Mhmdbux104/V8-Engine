@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63d16314_34342855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-09T11:46:12Z",
+      "side": 1,
+      "message": "PTAL. PS1 is the original patch set, PS2 includes the fix.",
+      "revId": "cb8f4334ecfbe65e0d941659fbadda1373e44eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
