@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfa831d8_bd14f260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-09T18:17:03Z",
+      "side": 1,
+      "message": "PTAL. All tests (in jitless) succeed! 😊",
+      "revId": "51377e0df635d2abd2353d12ab5ac6c83e472dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
