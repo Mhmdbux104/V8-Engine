@@ -16,6 +16,29 @@
       "revId": "5fb25cf07c1bf07c0a6add3ce442595367f74d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8be167cc_96255aa1",
+        "filename": "src/heap/base/worklist.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-09T18:16:59Z",
+      "side": 1,
+      "message": "I think this is UB. You are sometimes casting the fake SegmentBase to Segment and operating on Segment.\n\nThe alignas() helper mitigates the issue but you probably want your emptiness checks to be performed on SegmentBase and only Push() on the real Segment in case it is non-empty.",
+      "range": {
+        "startLine": 367,
+        "startChar": 35,
+        "endLine": 367,
+        "endChar": 39
+      },
+      "revId": "5fb25cf07c1bf07c0a6add3ce442595367f74d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
