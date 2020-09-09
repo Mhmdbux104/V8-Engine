@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8602ab74_73bb5e52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T11:51:24Z",
+      "side": 1,
+      "message": "Thanks, this pseudo-code section helps a lot.",
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbb4c469_5fcacc43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T11:51:24Z",
+      "side": 1,
+      "message": "nice, thanks! lgtm. once comments addressed.",
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "133d97f4_bd717bd0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T11:51:24Z",
+      "side": 1,
+      "message": "Could you please clarify name, feedback_slot (and value_map) is a bit generic. Clearer could be: \n\nvalue_map -\u003e actual_map\nhandler -\u003e actual_handler\nfeedback_slot -\u003e maybe_expected_map_and_handler_array, and rename to expected_map_and_handler_array after the map check in line 1894",
+      "range": {
+        "startLine": 1885,
+        "startChar": 53,
+        "endLine": 1885,
+        "endChar": 66
+      },
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7a48d2_862e9800",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T11:51:24Z",
+      "side": 1,
+      "message": "Is there some reason to make this \u003e\u003d rather than \u003d\u003d? If not, please change this to Word32Equal and let the \u003e4 case run into the unreachable below.",
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cdcdeb8_acf96f29",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T11:51:24Z",
+      "side": 1,
+      "message": "nit: number_of_entries or so?",
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d45e5312_d4bb1ce7",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T11:51:24Z",
+      "side": 1,
+      "message": "Can there be size 0 iterators?",
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42ee52a_87b55efc",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T11:51:24Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
