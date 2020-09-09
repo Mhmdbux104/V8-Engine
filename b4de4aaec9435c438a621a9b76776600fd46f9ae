@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "f5408c41_d579961c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T05:45:10Z",
+      "side": 1,
+      "message": "I see. In that case 👍",
+      "parentUuid": "ddb9a712_8ad15238",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "333adec0_98950ab5",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 5
@@ -141,6 +159,24 @@
       "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3472d5f_4d01fa33",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T05:45:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41169434_198990f7",
+      "revId": "b4de4aaec9435c438a621a9b76776600fd46f9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
