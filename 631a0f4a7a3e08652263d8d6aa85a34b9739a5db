@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "937f1717_ff53c3a9",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-09T14:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a743a012_03f67682",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "631a0f4a7a3e08652263d8d6aa85a34b9739a5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41e3db0b_0e55765a",
         "filename": "src/wasm/wasm-subtyping.cc",
         "patchSetId": 6
@@ -88,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "a31fe738_ef0313b9",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-09T14:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e23ade2_7fa9f59e",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "631a0f4a7a3e08652263d8d6aa85a34b9739a5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8f87174_494a55d9",
         "filename": "src/wasm/wasm-subtyping.cc",
         "patchSetId": 6
@@ -111,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "84b39f3c_3c3179de",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-09T14:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8f87174_494a55d9",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "631a0f4a7a3e08652263d8d6aa85a34b9739a5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d506be9_5260c83e",
         "filename": "src/wasm/wasm-subtyping.cc",
         "patchSetId": 6
@@ -131,6 +203,30 @@
       "revId": "631a0f4a7a3e08652263d8d6aa85a34b9739a5db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30019f01_a76874bb",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-09T14:27:07Z",
+      "side": 1,
+      "message": "Actually it is guaranteed that type1.has_depth() implies type2.has_depth() due to l.347. I\u0027m adding a DCHECK to make it explicit.",
+      "parentUuid": "8d506be9_5260c83e",
+      "range": {
+        "startLine": 352,
+        "startChar": 44,
+        "endLine": 352,
+        "endChar": 57
+      },
+      "revId": "631a0f4a7a3e08652263d8d6aa85a34b9739a5db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
