@@ -16,6 +16,23 @@
       "revId": "884103f38f3ded437af8ac79f160e8517df2ec9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe2d5da1_2d93d5ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-09T15:06:06Z",
+      "side": 1,
+      "message": "PTAL, since clemensb is OOO",
+      "revId": "884103f38f3ded437af8ac79f160e8517df2ec9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
