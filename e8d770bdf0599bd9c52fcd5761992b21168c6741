@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3b2cf456_f00f767e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-09T14:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88c75422_4a3f4323",
+      "revId": "e8d770bdf0599bd9c52fcd5761992b21168c6741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b4113dd_fd43c3f1",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 16
@@ -50,6 +68,24 @@
       "revId": "e8d770bdf0599bd9c52fcd5761992b21168c6741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e74aa6f_eaf7bb56",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-09T14:05:43Z",
+      "side": 1,
+      "message": "In this case I have a compile time flag but that\u0027s a runtime flag so I wouldn\u0027t be swap them.. but I can see use cases for being able to toggle them separately like if we decide to include checking for deprecated maps in minimorphic without changing valid polymorphic flag count.\n\nI\u0027d like to leave this as such for now. We can revisit this if it turns out to be a problem.",
+      "parentUuid": "6b4113dd_fd43c3f1",
+      "revId": "e8d770bdf0599bd9c52fcd5761992b21168c6741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
