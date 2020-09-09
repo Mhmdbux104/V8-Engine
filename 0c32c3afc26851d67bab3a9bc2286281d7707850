@@ -34,6 +34,24 @@
       "revId": "0c32c3afc26851d67bab3a9bc2286281d7707850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e8d0a9_d65e4f3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-09T14:33:28Z",
+      "side": 1,
+      "message": "No, but I haven\u0027t really tried. I\u0027ll look through how the Irregexp interpreter handles this and see whether I can adapt it (on a separate CL).",
+      "parentUuid": "da778e99_0b2e9f7b",
+      "revId": "0c32c3afc26851d67bab3a9bc2286281d7707850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
