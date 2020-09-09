@@ -52,6 +52,24 @@
       "revId": "0c32c3afc26851d67bab3a9bc2286281d7707850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eaa019e_63e5a18e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-09T19:17:45Z",
+      "side": 1,
+      "message": "Ok I\u0027ve tried now, still doesn\u0027t work. I get a SIGSEV in some function that doesn\u0027t seem to be directly related to the experimental engine. Maybe we should have a chat about this.",
+      "parentUuid": "36e8d0a9_d65e4f3f",
+      "revId": "0c32c3afc26851d67bab3a9bc2286281d7707850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
