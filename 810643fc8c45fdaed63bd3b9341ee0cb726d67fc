@@ -16,6 +16,40 @@
       "revId": "810643fc8c45fdaed63bd3b9341ee0cb726d67fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5bd617b_f30ff6a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-09T15:02:18Z",
+      "side": 1,
+      "message": "LGTM with question",
+      "revId": "810643fc8c45fdaed63bd3b9341ee0cb726d67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e689ae3b_c47344a5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-09T15:02:18Z",
+      "side": 1,
+      "message": "Can the compilation state fail concurrently? Would that matter?",
+      "revId": "810643fc8c45fdaed63bd3b9341ee0cb726d67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
