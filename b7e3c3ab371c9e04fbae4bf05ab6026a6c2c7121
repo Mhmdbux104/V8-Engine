@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f2f4da9_7144b808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T06:17:56Z",
+      "side": 1,
+      "message": "Setting -1 just to clarify this is not for landing right now.",
+      "revId": "b7e3c3ab371c9e04fbae4bf05ab6026a6c2c7121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
