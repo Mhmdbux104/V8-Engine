@@ -86,6 +86,24 @@
       "revId": "e8d770bdf0599bd9c52fcd5761992b21168c6741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a814e519_0495b8e2",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T15:10:28Z",
+      "side": 1,
+      "message": "Why is this a compile time flag? Then maybe we can add an assert that FLAG_max_minimorphioc_map_checks \u003e\u003d FLAG_max_valid_polymorphic_map_count? These deopt loops are hard to detect, so just making sure somehow they are in sync.",
+      "parentUuid": "0e74aa6f_eaf7bb56",
+      "revId": "e8d770bdf0599bd9c52fcd5761992b21168c6741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
