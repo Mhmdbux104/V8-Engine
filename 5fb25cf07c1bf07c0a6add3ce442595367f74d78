@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf90ec74_8b9b149d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-09T16:43:31Z",
+      "side": 1,
+      "message": "The CL was reverted because SegmentBase had a different alignment then Segment.\nForcing alignment of size_t on SegmentBase fixes that (see patchset 3).\nA static_assert in the Segment ctor also confirms that the alignment matches.",
+      "revId": "5fb25cf07c1bf07c0a6add3ce442595367f74d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
