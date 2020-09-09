@@ -12,6 +12,7 @@
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/regexp/experimental/experimental.h"
 #include "src/regexp/regexp-utils.h"
 #include "src/regexp/regexp.h"
 #include "src/runtime/runtime-utils.h"
@@ -322,7 +323,8 @@ bool CompiledReplacement::Compile(Isolate* isolate, Handle<JSRegExp> regexp,
 
     FixedArray capture_name_map;
     if (capture_count > 0) {
-      DCHECK_EQ(regexp->TypeTag(), JSRegExp::IRREGEXP);
+      DCHECK(regexp->TypeTag() == JSRegExp::IRREGEXP ||
+             regexp->TypeTag() == JSRegExp::EXPERIMENTAL);
       Object maybe_capture_name_map = regexp->CaptureNameMap();
       if (maybe_capture_name_map.IsFixedArray()) {
         capture_name_map = FixedArray::cast(maybe_capture_name_map);
@@ -611,13 +613,25 @@ V8_WARN_UNUSED_RESULT static Object StringReplaceGlobalRegExpWithString(
   int capture_count = regexp->CaptureCount();
   int subject_length = subject->length();
 
+  // Ensure that regexp is compiled so that we can access the capture-name-map.
   JSRegExp::Type typeTag = regexp->TypeTag();
-  if (typeTag == JSRegExp::IRREGEXP) {
-    // Ensure the RegExp is compiled so we can access the capture-name map.
-    if (RegExp::IrregexpPrepare(isolate, regexp, subject) == -1) {
-      DCHECK(isolate->has_pending_exception());
-      return ReadOnlyRoots(isolate).exception();
-    }
+  switch (regexp->TypeTag()) {
+    case JSRegExp::NOT_COMPILED:
+      UNREACHABLE();
+    case JSRegExp::ATOM:
+      // Always compiled.
+      break;
+    case JSRegExp::IRREGEXP:
+      if (RegExp::IrregexpPrepare(isolate, regexp, subject) == -1) {
+        DCHECK(isolate->has_pending_exception());
+        return ReadOnlyRoots(isolate).exception();
+      }
+      break;
+    case JSRegExp::EXPERIMENTAL:
+      if (!ExperimentalRegExp::IsCompiled(regexp, isolate)) {
+        ExperimentalRegExp::Compile(isolate, regexp);
+      }
+      break;
   }
 
   // CompiledReplacement uses zone allocation.
@@ -1460,8 +1474,9 @@ RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
   bool has_named_captures = false;
   Handle<FixedArray> capture_map;
   if (m > 1) {
-    // The existence of capture groups implies IRREGEXP kind.
-    DCHECK_EQ(regexp->TypeTag(), JSRegExp::IRREGEXP);
+    // The existence of capture groups implies IRREGEXP or EXPERIMENTAL kind.
+    DCHECK(regexp->TypeTag() == JSRegExp::IRREGEXP ||
+           regexp->TypeTag() == JSRegExp::EXPERIMENTAL);
 
     Object maybe_capture_map = regexp->CaptureNameMap();
     if (maybe_capture_map.IsFixedArray()) {
