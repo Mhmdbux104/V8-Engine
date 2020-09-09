@@ -1285,7 +1285,14 @@ Object JavaScriptFrame::GetParameter(int index) const {
 int JavaScriptFrame::ComputeParametersCount() const {
   DCHECK(can_access_heap_objects() &&
          isolate()->heap()->gc_state() == Heap::NOT_IN_GC);
-  return function().shared().internal_formal_parameter_count();
+  int formal_count = function().shared().internal_formal_parameter_count();
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+  int actual_argc = static_cast<int>(
+      Memory<intptr_t>(fp() + StandardFrameConstants::kArgCOffset));
+  return std::max(formal_count, actual_argc);
+#else
+  return formal_count;
+#endif
 }
 
 Handle<FixedArray> JavaScriptFrame::GetParameters() const {

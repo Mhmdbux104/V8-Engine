@@ -132,6 +132,11 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ Push(rsi);
     __ Push(rcx);
 
+    // TODO(victorgomes): When the arguments adaptor is completely removed, we
+    // should get the formal parameter count and copy the arguments in its
+    // correct position (including any undefined), instead of delaying this to
+    // InvokeFunction.
+
 #ifdef V8_REVERSE_JSARGS
     // Set up pointer to first argument (skip receiver).
     __ leaq(rbx, Operand(rbp, StandardFrameConstants::kCallerSPOffset +
@@ -287,6 +292,11 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
     __ int3();
 
     __ bind(&enough_stack_space);
+
+    // TODO(victorgomes): When the arguments adaptor is completely removed, we
+    // should get the formal parameter count and copy the arguments in its
+    // correct position (including any undefined), instead of delaying this to
+    // InvokeFunction.
 
     // Copy arguments to the expression stack.
     __ PushArray(rbx, rax, rcx);
@@ -913,21 +923,35 @@ static void ReplaceClosureCodeWithOptimizedCode(MacroAssembler* masm,
 
 static void LeaveInterpreterFrame(MacroAssembler* masm, Register scratch1,
                                   Register scratch2) {
-  Register args_count = scratch1;
-  Register return_pc = scratch2;
+  Register displ = scratch1;
+  // Get the formal parameter + receiver count.
+  __ movq(displ, Operand(rbp, InterpreterFrameConstants::kBytecodeArrayFromFp));
+  __ movl(displ, FieldOperand(displ, BytecodeArray::kParameterSizeOffset));
 
-  // Get the arguments + receiver count.
-  __ movq(args_count,
-          Operand(rbp, InterpreterFrameConstants::kBytecodeArrayFromFp));
-  __ movl(args_count,
-          FieldOperand(args_count, BytecodeArray::kParameterSizeOffset));
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+  Register actual_args_count = scratch2;
+  // Get the actual arguments + receiver count.
+  __ movq(actual_args_count, Operand(rbp, StandardFrameConstants::kArgCOffset));
+  __ leaq(actual_args_count,
+          Operand(actual_args_count, times_system_pointer_size,
+                  kSystemPointerSize));
+
+  // If actual is bigger than formal, then we should use it to free up the stack
+  // arguments.
+  Label corrected_args_count;
+  __ cmpq(displ, actual_args_count);
+  __ j(greater_equal, &corrected_args_count, Label::kNear);
+  __ movq(displ, actual_args_count);
+  __ bind(&corrected_args_count);
+#endif
 
   // Leave the frame (also dropping the register file).
   __ leave();
 
   // Drop receiver + arguments.
+  Register return_pc = scratch2;
   __ PopReturnAddressTo(return_pc);
-  __ addq(rsp, args_count);
+  __ addq(rsp, displ);
   __ PushReturnAddressFrom(return_pc);
 }
 
