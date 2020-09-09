@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39bceb3a_73600726",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-09T15:56:41Z",
+      "side": 1,
+      "message": "It looks like you could remove the task_id here.",
+      "revId": "da26367b9f3e1064767b58d986c6ba33fb7d00cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
