@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1ab16382_a1ab41e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-09T11:24:04Z",
+      "side": 1,
+      "message": "Added the trybots.\n\nRegarding handle creation, let\u0027s make a different CL please, it has nothing to do with the cast issue.",
+      "parentUuid": "fc502059_c4e0de84",
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aafe140d_3903c9ac",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -111,6 +129,30 @@
     },
     {
       "key": {
+        "uuid": "b8392c46_701d1968",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-09T11:24:04Z",
+      "side": 1,
+      "message": "Right, not all contexts in the chain need be of kind kSerializedHeapObject (i.e. ContextData).",
+      "parentUuid": "afeb1135_b3103b87",
+      "range": {
+        "startLine": 2355,
+        "startChar": 0,
+        "endLine": 2362,
+        "endChar": 69
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20969711_d7031f54",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
@@ -168,6 +210,30 @@
       "writtenOn": "2020-09-09T09:31:01Z",
       "side": 1,
       "message": "Working on a CL of my own I bumped into this case where we checked for kUnserializedHeapObject and kUnserializedReadOnlyHeapObject, but not really for kNeverSerialized or should_access_heap.\n\nThis is more of an FYI to let you know that there might be more cases but we are just not bumping into them.",
+      "range": {
+        "startLine": 3887,
+        "startChar": 0,
+        "endLine": 3893,
+        "endChar": 3
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36304ef9_acb02183",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3893,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-09T11:24:04Z",
+      "side": 1,
+      "message": "Right. Will look into that as followup.",
+      "parentUuid": "7a6c6348_f1f7ce68",
       "range": {
         "startLine": 3887,
         "startChar": 0,
