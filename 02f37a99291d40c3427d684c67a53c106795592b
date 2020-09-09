@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "c5566642_dfbf0383",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-09T14:11:19Z",
+      "side": 1,
+      "message": "That wasn\u0027t the check I was considering. I was thinking:\n  if (marker \u003d\u003d \u003cweak ref to current code constant\u003e) fallthough;\n  if (marker \u003d\u003d queued) fallthrough;\n  tail IET;\n\nWe don\u0027t need to check for none or any other markers since it shouldn\u0027t be none if it is holding the NCI (or mid-tier) code.\n\nMy opinion is if we are treating NCI like a mid-tier for testing purposes, then it should be as similar as possible to TurboProp in tier-up approach so we don\u0027t have multiple different ways of dealing with this logic, which is complicated enough as it is.\n\nEither way, I don\u0027t like how this looks generic but is actually very specific to a testing mode for NCI. If you need to keep this as clearing the optimized code cache can you please make the check very specifically for NCI code.",
+      "parentUuid": "b1993cb4_da52e5b7",
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08b49d68_2360ecc2",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 8
