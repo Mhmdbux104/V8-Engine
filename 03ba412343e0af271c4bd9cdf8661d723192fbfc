@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19ee9d42_3c89e962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T13:11:19Z",
+      "side": 1,
+      "message": "Thanks! lgtm with a couple of minor suggestions.\n",
+      "revId": "03ba412343e0af271c4bd9cdf8661d723192fbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b81a8293_05d8cfdb",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T13:11:19Z",
+      "side": 1,
+      "message": "We don\u0027t need this here. We can just declare it on line 618.",
+      "revId": "03ba412343e0af271c4bd9cdf8661d723192fbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0235cf55_e738d98f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T13:11:19Z",
+      "side": 1,
+      "message": "Should we just record in deprecated_maps_and_handlers here and continue?",
+      "revId": "03ba412343e0af271c4bd9cdf8661d723192fbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8712709b_3c6d78fc",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T13:11:19Z",
+      "side": 1,
+      "message": "declare number_of_valid_maps here.",
+      "revId": "03ba412343e0af271c4bd9cdf8661d723192fbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
