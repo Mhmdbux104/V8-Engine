@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a99641a_b5dfd390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T13:25:09Z",
+      "side": 1,
+      "message": "Thanks! lgtm with one suggestion.",
+      "revId": "e8d770bdf0599bd9c52fcd5761992b21168c6741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88c75422_4a3f4323",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T13:25:09Z",
+      "side": 1,
+      "message": "Just a word of caution here, if we hold weak maps across runtime calls and spill weak map it may cause problems with GC. We aren\u0027t calling any runtime functions here. Not sure if we should add a comment or if that makes it more confusing.",
+      "revId": "e8d770bdf0599bd9c52fcd5761992b21168c6741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4113dd_fd43c3f1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-09T13:25:09Z",
+      "side": 1,
+      "message": "Maybe it is better to simply use FLAG_max_valid_polymorphic_map_count here so we always check for all valid maps? I know if that changes the code size would increase here but with out that we may deopt more often and maybe even introduce a deopt loop.",
+      "revId": "e8d770bdf0599bd9c52fcd5761992b21168c6741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
