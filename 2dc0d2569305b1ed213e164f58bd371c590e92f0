@@ -16,6 +16,46 @@
       "revId": "2dc0d2569305b1ed213e164f58bd371c590e92f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd82940e_15dddae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-09T12:25:54Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "2dc0d2569305b1ed213e164f58bd371c590e92f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3401d406_1d1051fc",
+        "filename": "src/heap/base/worklist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-09T12:25:54Z",
+      "side": 1,
+      "message": "To be future-proof: let\u0027s static_assert that kSize doesn\u0027t overflow uint16_t.",
+      "range": {
+        "startLine": 213,
+        "startChar": 21,
+        "endLine": 213,
+        "endChar": 26
+      },
+      "revId": "2dc0d2569305b1ed213e164f58bd371c590e92f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
