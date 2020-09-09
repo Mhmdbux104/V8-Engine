@@ -76,13 +76,14 @@ uint8_t DefaultJobState::AcquireTaskId() {
     task_id = v8::base::bits::CountTrailingZeros32(~assigned_task_ids);
     new_assigned_task_ids = assigned_task_ids | (uint32_t(1) << task_id);
   } while (!assigned_task_ids_.compare_exchange_weak(
-      assigned_task_ids, new_assigned_task_ids, std::memory_order_relaxed));
+      assigned_task_ids, new_assigned_task_ids, std::memory_order_release,
+      std::memory_order_relaxed));
   return task_id;
 }
 
 void DefaultJobState::ReleaseTaskId(uint8_t task_id) {
-  uint32_t previous_task_ids =
-      assigned_task_ids_.fetch_and(~(uint32_t(1) << task_id));
+  uint32_t previous_task_ids = assigned_task_ids_.fetch_and(
+      ~(uint32_t(1) << task_id), std::memory_order_acquire);
   DCHECK(previous_task_ids & (uint32_t(1) << task_id));
   USE(previous_task_ids);
 }
