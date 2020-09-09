@@ -266,6 +266,8 @@ class CompactProgressIndicator(ProgressIndicator):
       elif output.HasTimedOut():
         self.printFormatted('failure', "--- TIMEOUT ---")
       else:
+        if (test.expected_failure_reason != None):
+          print(test.expected_failure_reason)
         if test.is_fail:
           self.printFormatted('failure', "--- UNEXPECTED PASS ---")
         else:
