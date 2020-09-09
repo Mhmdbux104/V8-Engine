@@ -16,6 +16,24 @@
       "revId": "0c32c3afc26851d67bab3a9bc2286281d7707850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da778e99_0b2e9f7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T13:11:54Z",
+      "side": 1,
+      "message": "Any ideas how to address those?",
+      "parentUuid": "84a3caf0_ff393217",
+      "revId": "0c32c3afc26851d67bab3a9bc2286281d7707850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
