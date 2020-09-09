@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e86394cc_c7c300f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-09T22:48:37Z",
+      "side": 1,
+      "message": "Making a note here, the last couple of changes are all in the status file. Having discussed with Ben, we would like to get this in, and not have the scalar lowering implementation be blocking this. As I continue to work on scalar lowering, we will slowly enable these skipped tests.",
+      "revId": "a32db173a101d4c2bb98d1397bc79afcf4999101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
