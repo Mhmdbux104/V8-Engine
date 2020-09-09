@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1048926_82923182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T07:42:13Z",
+      "side": 1,
+      "message": "Nico PTAL\nGeorg FYI",
+      "revId": "d5a24b8a0c2baeef3ff7a33eef37131e02bbecdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a9e2823_fa49eebb",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T07:42:13Z",
+      "side": 1,
+      "message": "Not special casing here for kNeverSerialized since we talked offline with Georg to rework the AllowHandleDereferenceIf class to not create the scope for kNeverSerialized.",
+      "range": {
+        "startLine": 3206,
+        "startChar": 2,
+        "endLine": 3206,
+        "endChar": 36
+      },
+      "revId": "d5a24b8a0c2baeef3ff7a33eef37131e02bbecdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

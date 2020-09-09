@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e7dd527_e0d96449",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T07:42:13Z",
+      "side": 0,
+      "message": "drive-by: made this method into the macro",
+      "range": {
+        "startLine": 3210,
+        "startChar": 0,
+        "endLine": 3210,
+        "endChar": 3
+      },
+      "revId": "cc138679c171e58ac9617c7cd4af7685aaa6be32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
