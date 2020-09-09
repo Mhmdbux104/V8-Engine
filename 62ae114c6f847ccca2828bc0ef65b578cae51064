@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "41ef571c_dbc5a1b9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-09T12:58:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "133d97f4_bd717bd0",
+      "range": {
+        "startLine": 1885,
+        "startChar": 53,
+        "endLine": 1885,
+        "endChar": 66
+      },
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de7a48d2_862e9800",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 13
@@ -73,6 +97,24 @@
       "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d59f22e_36c6ea92",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-09T12:58:35Z",
+      "side": 1,
+      "message": "The length of the feedback can be greater than 4 (but we ignore the feedback that\u0027s stored at offset \u003e 4 for this case) so we need to check this.",
+      "parentUuid": "de7a48d2_862e9800",
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +135,24 @@
     },
     {
       "key": {
+        "uuid": "9e297b6b_9c12c48d",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-09T12:58:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cdcdeb8_acf96f29",
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d45e5312_d4bb1ce7",
         "filename": "src/objects/feedback-vector.h",
         "patchSetId": 13
@@ -107,6 +167,24 @@
       "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7e9f61_c7a5d354",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-09T12:58:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d45e5312_d4bb1ce7",
+      "revId": "62ae114c6f847ccca2828bc0ef65b578cae51064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
