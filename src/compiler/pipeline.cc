@@ -1512,6 +1512,9 @@ struct TyperPhase {
     LoopVariableOptimizer induction_vars(data->jsgraph()->graph(),
                                          data->common(), temp_zone);
     if (FLAG_turbo_loop_variable) induction_vars.Run();
+
+    // We need to unpark due to the Typer using refs.
+    UnparkedScopeIfNeeded scope(data->broker());
     typer->Run(roots, &induction_vars);
   }
 };
@@ -1873,6 +1876,9 @@ struct LoadEliminationPhase {
     AddReducer(data, &graph_reducer, &checkpoint_elimination);
     AddReducer(data, &graph_reducer, &common_reducer);
     AddReducer(data, &graph_reducer, &value_numbering);
+
+    // We need to unpark due to TypedOptimization.
+    UnparkedScopeIfNeeded scope(data->broker());
     graph_reducer.ReduceGraph();
   }
 };
