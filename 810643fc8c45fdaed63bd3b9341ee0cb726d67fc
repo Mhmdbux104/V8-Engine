@@ -50,6 +50,24 @@
       "revId": "810643fc8c45fdaed63bd3b9341ee0cb726d67fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "649b4668_d51b8b29",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-09T16:09:55Z",
+      "side": 1,
+      "message": "It could, but I don\u0027t think it matters. The semaphore in WaitForCompilationEvent was signaled either by a kFailedCompilation or a kFinishedExportWrappers event.\n- In the first case there is no concurrency issue, we catch the failure and return immediately to avoid finalizing unfinished wrappers. This is the only purpose of this check.\n- In the second case the wrappers are ready to be finalized, so it does not matter if we read the failed() state now and return immediately, or if we finalize the wrappers and catch the failure later.",
+      "parentUuid": "e689ae3b_c47344a5",
+      "revId": "810643fc8c45fdaed63bd3b9341ee0cb726d67fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
