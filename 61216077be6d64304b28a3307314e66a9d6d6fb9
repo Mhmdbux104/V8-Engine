@@ -16,6 +16,23 @@
       "revId": "61216077be6d64304b28a3307314e66a9d6d6fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d75a115b_82233fe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316851
+      },
+      "writtenOn": "2020-09-09T13:38:38Z",
+      "side": 1,
+      "message": "This just turns off all the type checks. The real fix:\n\nCastCheck\u003c\n  std::is_base_of\u003cData, T\u003e::value \u0026\u0026 \n  !std::is_same\u003cData, typename std::remove_cv\u003cT\u003e::type\u003e::value\n\u003e::Perform(data);",
+      "revId": "61216077be6d64304b28a3307314e66a9d6d6fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
