@@ -100,6 +100,7 @@ namespace internal {
   V(WasmFloat64ToNumber)                 \
   V(WasmI32AtomicWait32)                 \
   V(WasmI64AtomicWait32)                 \
+  V(DynamicMapChecks)                    \
   BUILTIN_LIST_TFS(V)                    \
   TORQUE_BUILTIN_LIST_TFC(V)
 
@@ -919,6 +920,16 @@ class TypeofDescriptor : public CallInterfaceDescriptor {
   DEFINE_PARAMETERS(kObject)
   DEFINE_PARAMETER_TYPES(MachineType::AnyTagged())
   DECLARE_DESCRIPTOR(TypeofDescriptor, CallInterfaceDescriptor)
+};
+
+class DynamicMapChecksDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kFeedback, kMap, kHandler)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::IntPtr(),         // result
+                                    MachineType::TaggedPointer(),  // kFeedback
+                                    MachineType::TaggedPointer(),  // kMap
+                                    MachineType::AnyTagged())      // kHandler
+  DECLARE_DESCRIPTOR(DynamicMapChecksDescriptor, CallInterfaceDescriptor)
 };
 
 class CallTrampolineDescriptor : public CallInterfaceDescriptor {
