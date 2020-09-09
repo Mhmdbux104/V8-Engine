@@ -546,6 +546,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void Nop(int bytes = 1);
   // Aligns code to something that's optimal for a jump target for the platform.
   void CodeTargetAlign();
+  // Preferred alignment of jump targets on x64.
+  static constexpr int kCodeTargetAlignmentSize = 16;
 
   // Stack
   void pushfq();

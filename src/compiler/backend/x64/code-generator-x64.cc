@@ -4333,6 +4333,14 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
     __ movl(reg, Immediate(1));
     __ jmp(&done, Label::kNear);
   }
+
+  constexpr int kNextInstructionSize = 4;  // Maximum size of setcc
+  // If the next instruction would not fit in this chunk, aligning it is better.
+  if ((tasm()->pc_offset() & (TurboAssembler::kCodeTargetAlignmentSize - 1)) >
+      TurboAssembler::kCodeTargetAlignmentSize - kNextInstructionSize) {
+    __ CodeTargetAlign();
+  }
+
   __ bind(&check);
   __ setcc(FlagsConditionToCondition(condition), reg);
   __ movzxbl(reg, reg);
