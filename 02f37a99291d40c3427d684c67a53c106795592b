@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "b1993cb4_da52e5b7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T08:29:07Z",
+      "side": 1,
+      "message": "Checking the code kind would make the nci prologue a lot more complex; instead of the current form\n\n if (marker \u003d\u003d none) fallthrough;\n if (marker \u003d\u003d queued) fallthrough;\n tail IET;\n\nwe\u0027d have\n\n if (marker \u003d\u003d none) fallthrough;\n if (marker \u003d\u003d queued) fallthrough;\n if (marker is Smi) fallthrough;\n let code \u003d weak_to_strong(marker) otherwise fallthrough;\n let kind \u003d code.kind;\n if (kind \u003d\u003d NCI) fallthrough;\n tail IET;\n\nGiven that this path is currently relevant only for a testing config anyways, I don\u0027t think this makes sense at the moment. It\u0027s also unclear whether TP will use the same marker slot, or something else (to avoid losing cached code while tiering up). \n\nSo let\u0027s please handle this once it becomes relevant for TP and we\u0027ve settled on a design. I\u0027m happy to leave comments explaining potential future approaches though.",
+      "parentUuid": "0bf354f6_4b89372e",
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08b49d68_2360ecc2",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 8
@@ -81,6 +99,30 @@
       "writtenOn": "2020-09-08T09:59:43Z",
       "side": 1,
       "message": "Again, it would be good if we could just use the entry in the optimized code-cache here without having to check for tiers (if we do the suggestion above).",
+      "range": {
+        "startLine": 1006,
+        "startChar": 6,
+        "endLine": 1008,
+        "endChar": 36
+      },
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d2b6d6_7af2019f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T08:29:07Z",
+      "side": 1,
+      "message": "See the comment above.",
+      "parentUuid": "08b49d68_2360ecc2",
       "range": {
         "startLine": 1006,
         "startChar": 6,
@@ -116,6 +158,30 @@
     },
     {
       "key": {
+        "uuid": "6272d057_8fd679bd",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T08:29:07Z",
+      "side": 1,
+      "message": "Done (note the change was extracted out to https://chromium-review.googlesource.com/c/v8/v8/+/2388117/3/src/compiler/bytecode-graph-builder.cc, but applying the rename here).",
+      "parentUuid": "64f3493d_6da07c79",
+      "range": {
+        "startLine": 1163,
+        "startChar": 6,
+        "endLine": 1163,
+        "endChar": 28
+      },
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59fb0d22_a1d562b4",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 8
@@ -127,6 +193,24 @@
       "writtenOn": "2020-09-08T09:59:43Z",
       "side": 1,
       "message": "This shouldn\u0027t happen if the non-fallthrough blocks are marked deferred, the spills should only happen in the deferred blocks if the register allocator is doing its job.",
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc74108e_1cafc207",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3693,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T08:29:07Z",
+      "side": 1,
+      "message": "I agree, it does happen though :) The generated code is:\n\n// The initial spills and the first marker check against \u0027None\u0027:\n0x206900084f3e    7e  48897de0       REX.W movq [rbp-0x20],rdi\n0x206900084f42    82  488975d0       REX.W movq [rbp-0x30],rsi\n0x206900084f46    86  4c8945d8       REX.W movq [rbp-0x28],r8\n0x206900084f4a    8a  48895dc8       REX.W movq [rbp-0x38],rbx\n0x206900084f4e    8e  4c8b1dd6ffffff REX.W movq r11,[rip+0xffffffd6]\n0x206900084f55    95  453bd9         cmpl r11,r9\n0x206900084f58    98  0f855c050000   jnz 0x2069000854ba  \u003c+0x5fa\u003e\n[...]\n// The deferred blocks, containing check against \u0027Queued\u0027 and the final tailcall:\n0x2069000854ba   5fa  49bb0800000000000000 REX.W movq r11,0x8\n0x2069000854c4   604  453bd9         cmpl r11,r9\n0x2069000854c7   607  0f8491faffff   jz 0x206900084f5e  \u003c+0x9e\u003e\n0x2069000854cd   60d  488b6d00       REX.W movq rbp,[rbp+0x0]\n0x2069000854d1   611  488b742428     REX.W movq rsi,[rsp+0x28]\n0x2069000854d6   616  4883c460       REX.W addq rsp,0x60\n0x2069000854da   61a  49ba60da52c8e57f0000 REX.W movq r10,0x7fe5c852da60  (InterpreterEntryTrampoline)    ;; off heap target\n0x2069000854e4   624  41ffe2         jmp r10\n\nI will look into why this happens / how to fix it after landing this CL.",
+      "parentUuid": "59fb0d22_a1d562b4",
       "revId": "02f37a99291d40c3427d684c67a53c106795592b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -156,6 +240,30 @@
     },
     {
       "key": {
+        "uuid": "59fd5725_1166508c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T08:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7690397a_05c97fa3",
+      "range": {
+        "startLine": 3714,
+        "startChar": 11,
+        "endLine": 3714,
+        "endChar": 52
+      },
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b191b6b4_6632c8c8",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 8
@@ -176,6 +284,30 @@
       "revId": "02f37a99291d40c3427d684c67a53c106795592b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ee897a_ba507d38",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3755,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T08:29:07Z",
+      "side": 1,
+      "message": "Done, also for LowerUpdateInterruptBudget.",
+      "parentUuid": "b191b6b4_6632c8c8",
+      "range": {
+        "startLine": 3755,
+        "startChar": 2,
+        "endLine": 3755,
+        "endChar": 17
+      },
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
