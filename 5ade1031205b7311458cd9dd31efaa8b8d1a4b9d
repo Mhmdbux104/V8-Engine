@@ -33,6 +33,29 @@
       "revId": "5ade1031205b7311458cd9dd31efaa8b8d1a4b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc3e3300_c88dbd4f",
+        "filename": "src/d8/async-hooks-wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-09-09T15:47:00Z",
+      "side": 1,
+      "message": "This overload calls ToLocalChecked on the result of NewFromUtf8, whereas NewFromUtf8Literal avoids that since it checks it statically. What about adding a version that forwards to NewFromUtf8Literal?",
+      "range": {
+        "startLine": 198,
+        "startChar": 35,
+        "endLine": 199,
+        "endChar": 71
+      },
+      "revId": "5ade1031205b7311458cd9dd31efaa8b8d1a4b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
