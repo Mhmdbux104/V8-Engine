@@ -33,6 +33,46 @@
       "revId": "66aae0ac0b508df956d64240bcc273af5b42c762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2c544b7_9e9bbd6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-09T10:57:37Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "66aae0ac0b508df956d64240bcc273af5b42c762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a00ad78_47018d29",
+        "filename": "test/unittests/heap/cppgc/worklist-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-09T10:57:37Z",
+      "side": 1,
+      "message": "nit: Can that test go to test/unittests/heap/base/ ? Maybe we should have a different unit test target for those. (Not necessarily in this CL.)",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "66aae0ac0b508df956d64240bcc273af5b42c762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
