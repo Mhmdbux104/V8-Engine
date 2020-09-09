@@ -567,21 +567,23 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   Handle<Map> map = receiver_map();
 
   std::vector<MapAndHandler> maps_and_handlers;
-  int deprecated_maps = 0;
+  int number_of_valid_maps = 0;
   bool handler_updated = false;
 
   {
     DisallowHeapAllocation no_gc;
+    std::vector<MapAndHandler> deprecated_maps_and_handlers;
     for (FeedbackIterator it(nexus()); !it.done(); it.Advance()) {
       if (it.handler()->IsCleared()) continue;
       MaybeObjectHandle existing_handler = handle(it.handler(), isolate());
       Handle<Map> existing_map = handle(it.map(), isolate());
 
       bool should_overwrite_entry = false;
+      bool is_deprecated_map = false;
 
       if (existing_map->is_deprecated()) {
         // Filter out deprecated maps to ensure their instances get migrated.
-        ++deprecated_maps;
+        is_deprecated_map = true;
       } else if (map.is_identical_to(existing_map)) {
         // If both map and handler stayed the same (and the name is also the
         // same as checked above, for keyed accesses), we're not progressing
@@ -604,19 +606,32 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
       if (should_overwrite_entry && !handler_updated) {
         maps_and_handlers.push_back(MapAndHandler(map, handler));
         handler_updated = true;
+      } else if (is_deprecated_map) {
+        deprecated_maps_and_handlers.push_back(
+            MapAndHandler(existing_map, existing_handler));
       } else {
         maps_and_handlers.push_back(
             MapAndHandler(existing_map, existing_handler));
       }
     }
-  }
 
-  int number_of_maps = static_cast<int>(maps_and_handlers.size());
-  int number_of_valid_maps = number_of_maps - deprecated_maps;
+    number_of_valid_maps = static_cast<int>(maps_and_handlers.size());
+
+    // Reorder the deprecated maps to be at the end, so that
+    // minimorphic ICs have the best chance of succeeding as they only
+    // check the first FLAG_max_minimorphic_map_checks maps.
+    if (deprecated_maps_and_handlers.size() > 0) {
+      maps_and_handlers.insert(maps_and_handlers.end(),
+                               deprecated_maps_and_handlers.begin(),
+                               deprecated_maps_and_handlers.end());
+    }
+  }
 
   if (number_of_valid_maps >= FLAG_max_valid_polymorphic_map_count)
     return false;
-  if (number_of_maps == 0 && state() != MONOMORPHIC && state() != POLYMORPHIC) {
+
+  if (maps_and_handlers.size() == 0 && state() != MONOMORPHIC &&
+      state() != POLYMORPHIC) {
     return false;
   }
 
