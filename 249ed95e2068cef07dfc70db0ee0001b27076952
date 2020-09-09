@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce380350_222db010",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-09T14:34:45Z",
+      "side": 1,
+      "message": "PTAL\nSince TSAN is not happy, I\u0027ll split off all parts :P",
+      "revId": "249ed95e2068cef07dfc70db0ee0001b27076952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
