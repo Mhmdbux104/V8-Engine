@@ -11,7 +11,7 @@ namespace base {
 
 class SomeObject {};
 
-using TestWorklist = Worklist<SomeObject*, 64>;
+using TestWorklist = heap::base::Worklist<SomeObject*, 64>;
 
 TEST(CppgcWorkListTest, SegmentCreate) {
   TestWorklist::Segment segment;
