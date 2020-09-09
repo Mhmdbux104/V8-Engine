@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d028cdeb_1c58d538",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5892,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-09T05:47:01Z",
+      "side": 1,
+      "message": "Soo, if we call Next() 2^32 times.. Just kidding, lgtm :p",
+      "revId": "be88d04b6d9d9e58cfad87bd6fafe537aeff5755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
