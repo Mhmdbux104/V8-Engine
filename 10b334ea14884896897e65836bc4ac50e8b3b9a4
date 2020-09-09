@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc502059_c4e0de84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "Overall looks good to me. I have a couple of comments, mostly suggestions to use broker-\u003eCanonicalPersistentHandle instead of handle where I saw them in this CL (maybe a different cleanup CL to change all of them would be nice)\n\nAlso, can you run the luci.v8 TSAN trybots? I don\u0027t think any of this would trigger them but I got the habit of running them just in case before merging to the tree",
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aafe140d_3903c9ac",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "broker-\u003eCanonicalPersistentHandle, or simply broker-\u003eGetOrCreateData(Handle\u003cSharedFunctionInfo\u003e::cast(object())-\u003efunction_data()) which should do the broker-\u003eCanonicalPersistentHandle internally",
+      "range": {
+        "startLine": 1794,
+        "startChar": 6,
+        "endLine": 1794,
+        "endChar": 12
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d47f5c6f_e63710fc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2155,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "broker-\u003eGetOrCreateData(obj)",
+      "range": {
+        "startLine": 2155,
+        "startChar": 14,
+        "endLine": 2155,
+        "endChar": 70
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d32a63ca_b04758fa",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2353,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "broker-\u003eCanonicalPersistentHandle",
+      "range": {
+        "startLine": 2353,
+        "startChar": 32,
+        "endLine": 2353,
+        "endChar": 38
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afeb1135_b3103b87",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "Correct me if I am wrong, but the reason that we can\u0027t use a loop here (and we rely on recursion) is because a Context down the line could have data_-\u003eshould_access_heap() as true, right?\n\nHowever, we can have the loop above since once a Context can access the heap, all previous ones can too.",
+      "range": {
+        "startLine": 2355,
+        "startChar": 0,
+        "endLine": 2362,
+        "endChar": 69
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20969711_d7031f54",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "broker-\u003eCanonicalPersistentHandle",
+      "range": {
+        "startLine": 3465,
+        "startChar": 18,
+        "endLine": 3465,
+        "endChar": 24
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eda86bb_0583a269",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3617,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "broker-\u003eCanonicalPersistentHandle",
+      "range": {
+        "startLine": 3617,
+        "startChar": 28,
+        "endLine": 3617,
+        "endChar": 34
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf3814f_cf31d079",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3947,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "broker-\u003eCanonicalPersistentHandle",
+      "range": {
+        "startLine": 3947,
+        "startChar": 19,
+        "endLine": 3947,
+        "endChar": 25
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4706e25f_4e584572",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4056,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "broker-\u003eCanonicalPersistentHandle",
+      "range": {
+        "startLine": 4056,
+        "startChar": 23,
+        "endLine": 4056,
+        "endChar": 29
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba1192a_83f2ee55",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4078,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "broker-\u003eCanonicalPersistentHandle",
+      "range": {
+        "startLine": 4078,
+        "startChar": 29,
+        "endLine": 4078,
+        "endChar": 35
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3a1cee2_bd2f59c4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4330,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-09T09:11:30Z",
+      "side": 1,
+      "message": "broker-\u003eCanonicalPersistentHandle",
+      "range": {
+        "startLine": 4330,
+        "startChar": 20,
+        "endLine": 4330,
+        "endChar": 26
+      },
+      "revId": "10b334ea14884896897e65836bc4ac50e8b3b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
