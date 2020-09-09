@@ -338,7 +338,7 @@ UNINITIALIZED_TEST(LogCallbacks) {
     obj->SetClassName(v8_str("Obj"));
     v8::Local<v8::ObjectTemplate> proto = obj->PrototypeTemplate();
     v8::Local<v8::Signature> signature = v8::Signature::New(isolate, obj);
-    proto->Set(v8_str("method1"),
+    proto->Set(isolate, "method1",
                v8::FunctionTemplate::New(isolate, ObjMethod1,
                                          v8::Local<v8::Value>(), signature),
                static_cast<v8::PropertyAttribute>(v8::DontDelete));
