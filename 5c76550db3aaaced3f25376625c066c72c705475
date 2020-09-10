@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad80f619_b935cc5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-10T07:45:51Z",
+      "side": 1,
+      "message": "This is once more ready for a review, PTAL.\n\nRegarding the currently supported/tested configurations, see the table here: https://docs.google.com/document/d/1SAHn7d8M7CoazTd1laVF8gduFC_ikZWiYuytrR9c4Oc/edit#bookmark\u003did.afok98wqwune",
+      "revId": "5c76550db3aaaced3f25376625c066c72c705475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
