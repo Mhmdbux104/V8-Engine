@@ -46,6 +46,30 @@
       "revId": "187ccc8289ea65a5a63b16503c4e046fffa2ac49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba10b0e7_4530820f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T08:33:01Z",
+      "side": 1,
+      "message": "The way to read this line here is:\nIf \u0027previous\u0027 isn\u0027t serialized or if it\u0027s not a context (we reached the end of the chain), give up, i.e. return the current context but keep depth at its original value.",
+      "parentUuid": "8b6a0286_0173aeb6",
+      "range": {
+        "startLine": 2359,
+        "startChar": 2,
+        "endLine": 2359,
+        "endChar": 63
+      },
+      "revId": "187ccc8289ea65a5a63b16503c4e046fffa2ac49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
