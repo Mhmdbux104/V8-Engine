@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a879445_5c3679b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-10T11:19:43Z",
+      "side": 1,
+      "message": "FYI Andrew. As this is added it affects our builders for arm32 and arm64. Does that matter? We run the arm64 build on newer Android versions only, so we wouldn\u0027t need the flag there, but I also assume it doesn\u0027t hurt?",
+      "revId": "5e6096b6b4481a5221f959514f1c09d46483f744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
