@@ -16,6 +16,29 @@
       "revId": "4711bfeb76cfbbaf24eeb9a5afa95498d7cefe3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "188a2590_5b060bd6",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-10T09:13:31Z",
+      "side": 1,
+      "message": "I missed it in the initial review.\n\nWe need to emit different metrics for the main thread and background threads.\nOtherwise the existing metrics will break (there is one test failing because of this).\n\nIs it possible to expose \"IsMainThread\" via JobDelegate?",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 73
+      },
+      "revId": "4711bfeb76cfbbaf24eeb9a5afa95498d7cefe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
