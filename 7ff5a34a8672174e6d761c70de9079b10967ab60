@@ -34,6 +34,92 @@
       "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db78270_2f440711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-10T18:04:01Z",
+      "side": 1,
+      "message": "1. I like the current version. Maybe for symmetry it would be better to also have the RestoreAfterBuiltinCall helper.\n2. I think the current version with the likely Smi case in the loop and the unlikely builtin call case outside the loop is good. I don\u0027t think it makes much difference in terms of performance anyway.\n3. I think such helper functions are only useful if it helps factorize duplicate code. Otherwise good comments are enough for readability.",
+      "parentUuid": "6c272cf8_77e9dcd5",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3578f044_b70ad732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-10T18:04:01Z",
+      "side": 1,
+      "message": "Thanks for adding comments, it really helps to follow the high-level flow of the code. Just a few comments.",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e0e49d9_a240702f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3259,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-10T18:04:01Z",
+      "side": 1,
+      "message": "Please make the function \"static\" or put it in an anonymous namespace, since it is only used inside this cc file.",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e887d51b_f510ff29",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3269,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-10T18:04:01Z",
+      "side": 1,
+      "message": "I think this value is not used after the builtin, so we don\u0027t have to save and restore it.",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61f76a4_3f8c5774",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3353,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-10T18:04:01Z",
+      "side": 1,
+      "message": "Do we really need to spill this value? It seems that we never reload it. We already save and restore the register with the push/pop pairs.",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
