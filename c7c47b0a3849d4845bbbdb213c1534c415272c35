@@ -16,6 +16,41 @@
       "revId": "c7c47b0a3849d4845bbbdb213c1534c415272c35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60bde9cd_09a5a7c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-10T11:59:43Z",
+      "side": 1,
+      "message": "Thanks, Pierre. Good catch!\n\nRelaxing CHECK seems reasonable to me.",
+      "parentUuid": "ae752311_4c303a4c",
+      "revId": "c7c47b0a3849d4845bbbdb213c1534c415272c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dbe7c7a_bb934012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-10T11:59:43Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "c7c47b0a3849d4845bbbdb213c1534c415272c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
