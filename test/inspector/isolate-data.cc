@@ -22,16 +22,15 @@ v8::internal::Vector<uint16_t> ToVector(v8::Isolate* isolate,
 
 v8::Local<v8::String> ToString(v8::Isolate* isolate,
                                const v8_inspector::StringView& string) {
-  if (string.is8Bit())
-    return v8::String::NewFromOneByte(isolate, string.characters8(),
-                                      v8::NewStringType::kNormal,
-                                      static_cast<int>(string.length()))
-        .ToLocalChecked();
-  else
-    return v8::String::NewFromTwoByte(isolate, string.characters16(),
-                                      v8::NewStringType::kNormal,
-                                      static_cast<int>(string.length()))
-        .ToLocalChecked();
+  if (string.is8Bit()) {
+    return v8::String::FromOneByte(isolate, string.characters8(),
+                                   v8::NewStringType::kNormal,
+                                   static_cast<int>(string.length()));
+  } else {
+    return v8::String::FromTwoByte(isolate, string.characters16(),
+                                   v8::NewStringType::kNormal,
+                                   static_cast<int>(string.length()));
+  }
 }
 
 void Print(v8::Isolate* isolate, const v8_inspector::StringView& string) {

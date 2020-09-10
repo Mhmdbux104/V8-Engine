@@ -129,15 +129,14 @@ v8::Local<v8::String> toV8String(v8::Isolate* isolate,
                                  const StringView& string) {
   if (!string.length()) return v8::String::Empty(isolate);
   DCHECK_GT(v8::String::kMaxLength, string.length());
-  if (string.is8Bit())
-    return v8::String::NewFromOneByte(
-               isolate, reinterpret_cast<const uint8_t*>(string.characters8()),
-               v8::NewStringType::kNormal, static_cast<int>(string.length()))
-        .ToLocalChecked();
-  return v8::String::NewFromTwoByte(
-             isolate, reinterpret_cast<const uint16_t*>(string.characters16()),
-             v8::NewStringType::kNormal, static_cast<int>(string.length()))
-      .ToLocalChecked();
+  if (string.is8Bit()) {
+    return v8::String::FromOneByte(
+        isolate, reinterpret_cast<const uint8_t*>(string.characters8()),
+        v8::NewStringType::kNormal, static_cast<int>(string.length()));
+  }
+  return v8::String::FromTwoByte(
+      isolate, reinterpret_cast<const uint16_t*>(string.characters16()),
+      v8::NewStringType::kNormal, static_cast<int>(string.length()));
 }
 
 String16 toProtocolString(v8::Isolate* isolate, v8::Local<v8::String> value) {

@@ -2498,10 +2498,9 @@ class ValueSerializerTestWithWasm : public ValueSerializerTest {
    public:
     Maybe<uint32_t> GetWasmModuleTransferId(
         Isolate* isolate, Local<WasmModuleObject> module) override {
-      isolate->ThrowException(Exception::Error(
-          String::NewFromOneByte(isolate, reinterpret_cast<const uint8_t*>(
-                                              kUnsupportedSerialization))
-              .ToLocalChecked()));
+      isolate->ThrowException(Exception::Error(String::FromOneByte(
+          isolate,
+          reinterpret_cast<const uint8_t*>(kUnsupportedSerialization))));
       return Nothing<uint32_t>();
     }
 
