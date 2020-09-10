@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "fe4a82bc_dbf9be36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-09-10T12:11:42Z",
+      "side": 1,
+      "message": "Thanks for taking a look, I\u0027ve made the change now.",
+      "revId": "e500150fce675a71ba4ce098978d23817cca6a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f501838_bdaef019",
         "filename": "test/cctest/cctest.cc",
         "patchSetId": 1
@@ -33,6 +50,24 @@
       "revId": "e500150fce675a71ba4ce098978d23817cca6a86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20a5e9a_b23a0863",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-09-10T12:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f501838_bdaef019",
+      "revId": "e500150fce675a71ba4ce098978d23817cca6a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
