@@ -34,6 +34,24 @@
       "revId": "58164026fef583d24ddc982c3542fa3394b5669c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce4049e9_6e1cadf7",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-10T09:44:02Z",
+      "side": 0,
+      "message": "My guess is that we probably didn\u0027t want to execute unnecessary writes when the maps and handlers were stored in two separate vectors.",
+      "parentUuid": "f2282ec8_74c9be61",
+      "revId": "58164026fef583d24ddc982c3542fa3394b5669c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

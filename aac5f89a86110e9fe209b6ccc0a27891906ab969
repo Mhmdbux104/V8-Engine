@@ -16,6 +16,91 @@
       "revId": "aac5f89a86110e9fe209b6ccc0a27891906ab969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48ca1765_4322fdab",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-10T09:44:02Z",
+      "side": 1,
+      "message": "How about\n  maps_and_handlers.reserve(FLAG_max_valid_polymorphic_map_count);",
+      "revId": "aac5f89a86110e9fe209b6ccc0a27891906ab969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64a9745_0d633b17",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-10T09:44:02Z",
+      "side": 1,
+      "message": "Interesting... It seems we are not actually filtering deprecated maps here - we just don\u0027t count them as \"valid\" ones.",
+      "revId": "aac5f89a86110e9fe209b6ccc0a27891906ab969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ad208c_33d08c27",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-10T09:44:02Z",
+      "side": 1,
+      "message": "It might be simpler to just do\n  existing_map \u003d map;\n  existing_handler \u003d handler;\n  handler_updated \u003d true;\nhere ...",
+      "revId": "aac5f89a86110e9fe209b6ccc0a27891906ab969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a730ee63_79f7c90b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-10T09:44:02Z",
+      "side": 1,
+      "message": "... and here and after this if/else chain just always\n  maps_and_handlers.push_back(\n      MapAndHandler(existing_map, existing_handler));\n\nAs a result we\u0027ll have less branches and less condition checks.",
+      "revId": "aac5f89a86110e9fe209b6ccc0a27891906ab969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218af898_cdefee52",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-10T09:44:02Z",
+      "side": 1,
+      "message": "I think you are changing logic here by not adding\n  - (handler_updated ? 1 : 0);\n\notherwise the next if() might trigger \"earlier\" for the case when number_of_valid_maps\u003d\u003dFLAG_max_valid_polymorphic_map_count \u0026\u0026 handler_updated.\n\nAlternatively, you can move the \n  if (!handler_updated) {\n    number_of_valid_maps++;\n  }\nhere and change the condition below to \u003e instead of \u003e\u003d.\n\nThird option and probably the most simple one would be just to add this\n  if (!handler_updated) {\n    maps_and_handlers.push_back(MapAndHandler(map, handler));\n  }\nbefore the\n  int number_of_maps \u003d static_cast\u003cint\u003e(maps_and_handlers.size());\nand you\u0027ll no longer need to correct the number_of_valid_maps computation. You\u0027ll also have to change the condition below to \u003e instead of \u003e\u003d.",
+      "revId": "aac5f89a86110e9fe209b6ccc0a27891906ab969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
