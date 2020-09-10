@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec2cdb6_23740f6f",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-09-10T20:53:18Z",
+      "side": 1,
+      "message": "nit: was it intentional to add a newline here?",
+      "revId": "0e7dd11810451e26ecd6c3db6831bf056f0ca84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
