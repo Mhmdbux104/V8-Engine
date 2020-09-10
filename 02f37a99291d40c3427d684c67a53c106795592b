@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "6a617961_56808941",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T11:27:17Z",
+      "side": 1,
+      "message": "Done. I moved the predicate to compiler.cc and added a big comment explaining why we currently need it, and why we won\u0027t need it in the future. I kept the predicate itself since that is the logical spot to put the comment, and it ties all related use-sites together. LMK if that is not what you\u0027d intended.\n\nDocumenting offline chat: we think the None marker canreappear due to the code cache being cleared when function-context-specialization is enabled. Not a big deal though since we can combine the None/Queued checks.",
+      "parentUuid": "43caf869_0c9c4ad9",
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08b49d68_2360ecc2",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 8
