@@ -16,6 +16,40 @@
       "revId": "6ab0fb78ba97f89820b33ed107a391863bac6a13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca9b14bc_294a8d72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T11:00:05Z",
+      "side": 1,
+      "message": "So Turboprop does inline JS functions now?",
+      "revId": "6ab0fb78ba97f89820b33ed107a391863bac6a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a564348_36d5e4ab",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5298,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T11:00:05Z",
+      "side": 1,
+      "message": "There\u0027s operator\u003c\u003c on FeedbackSource. Could you use that and change it to (short)print the vector too (currently it only prints the slot)?",
+      "revId": "6ab0fb78ba97f89820b33ed107a391863bac6a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
