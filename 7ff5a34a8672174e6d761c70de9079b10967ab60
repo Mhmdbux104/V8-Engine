@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c272cf8_77e9dcd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-10T17:10:34Z",
+      "side": 1,
+      "message": "Thanks for the comments!\n\nAbout this new patchset:\nWhen I handle params I jump to the deferred code only if I need a builtin for the conversion.\nHowever, I have to push some values onto the stack before. So I created a helper function, PrepareForBuiltinCall, for this that\u0027s called before each builtin.\n1. What do you think about using a function like this PrepareForBuiltinCall? \n(other option I was thinking about: When I have to call a builtin I just jump to the deferred code, push those values and do another comparison to decide which builtin I should call)\n2. I was wondering about not putting these builtin calls into the deferred code, just put it to the normal flow. \nI would create a function similar to PrepareForBuiltinCall for the pops like RestoreAfterBuiltinCall. What do you think about it?\n3. I think I could use functions like this PrepareForBuiltinCall for example for:\n- RestoreAfterBuiltinCall I mentioned before\n- loading the wasm exported function data and the wasm instance in the beginning\n- loading the fields from the signature\n- popping into the 5 param register before the Wasm call\n- ...\n",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

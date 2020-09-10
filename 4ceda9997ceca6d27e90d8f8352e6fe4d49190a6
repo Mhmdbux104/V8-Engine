@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "e9e99600_fd5251d7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3416,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-10T17:10:34Z",
+      "side": 1,
+      "message": "Ok, sure.",
+      "parentUuid": "4bb15173_32f528ac",
+      "range": {
+        "startLine": 3416,
+        "startChar": 32,
+        "endLine": 3416,
+        "endChar": 44
+      },
+      "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc62e923_c048c623",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "181ca78a_55263d7e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3566,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-10T17:10:34Z",
+      "side": 1,
+      "message": "Yes, I should have used a jmp(equals,...). I changed it.",
+      "parentUuid": "bc62e923_c048c623",
+      "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c8a451a_73649bdd",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
@@ -73,6 +115,24 @@
       "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01e1253_6a6e594d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-10T17:10:34Z",
+      "side": 1,
+      "message": "Ok, I put it back.",
+      "parentUuid": "8c8a451a_73649bdd",
+      "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
