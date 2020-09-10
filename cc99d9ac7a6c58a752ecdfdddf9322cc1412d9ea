@@ -16,6 +16,109 @@
       "revId": "cc99d9ac7a6c58a752ecdfdddf9322cc1412d9ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5eb4c42d_a1722d57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T05:34:44Z",
+      "side": 1,
+      "message": "Thanks! lgtm with minor comments.",
+      "revId": "cc99d9ac7a6c58a752ecdfdddf9322cc1412d9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e7a54e5_75915040",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T05:34:44Z",
+      "side": 1,
+      "message": "fyi there\u0027s already kCodeAlignment in globals.h :)",
+      "revId": "cc99d9ac7a6c58a752ecdfdddf9322cc1412d9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c098a2_b2075775",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T05:34:44Z",
+      "side": 1,
+      "message": "Suggestion: kMaximumSetCCSize and move this entire block to just before the __ setcc call below.",
+      "range": {
+        "startLine": 4337,
+        "startChar": 16,
+        "endLine": 4337,
+        "endChar": 36
+      },
+      "revId": "cc99d9ac7a6c58a752ecdfdddf9322cc1412d9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67cde60_99ac2f63",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4338,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T05:34:44Z",
+      "side": 1,
+      "message": "better how?",
+      "range": {
+        "startLine": 4338,
+        "startChar": 73,
+        "endLine": 4338,
+        "endChar": 79
+      },
+      "revId": "cc99d9ac7a6c58a752ecdfdddf9322cc1412d9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb627b2_07d4fb76",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T05:34:44Z",
+      "side": 1,
+      "message": "kCodeAlignmentMask (globals.h)",
+      "range": {
+        "startLine": 4339,
+        "startChar": 30,
+        "endLine": 4339,
+        "endChar": 74
+      },
+      "revId": "cc99d9ac7a6c58a752ecdfdddf9322cc1412d9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
