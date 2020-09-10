@@ -46,6 +46,30 @@
       "revId": "7aee7a4bb3b714db059d4e58b38609ed83b96d3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ed48828_6dc5baa0",
+        "filename": "src/heap/base/worklist.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-10T09:46:08Z",
+      "side": 1,
+      "message": "We check for emptiness on Push() itself, so that caller does not enter with an empty (non-fake) segment. \n\nThe only other call to Push() here is Publish(), no? We call Publish() at arbitrary times during incremental marking. I think we should leave empty segments in place there as we are marking at this point and have either a fake (empty) segment or a non-empty segment (that can be pushed).\n\nIf we put that emptiness check back into Publish() (and don\u0027t delete there), then we are guaranteed here that we have either a fake segment or a real segment that is full.\n\nDid I miss any other callers to PublishPushSegment()?",
+      "parentUuid": "1ceceb35_9b24559a",
+      "range": {
+        "startLine": 408,
+        "startChar": 46,
+        "endLine": 408,
+        "endChar": 64
+      },
+      "revId": "7aee7a4bb3b714db059d4e58b38609ed83b96d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
