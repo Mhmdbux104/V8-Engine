@@ -50,6 +50,24 @@
       "revId": "ddd10e933e3f09ffdc8c6f33918b1273f1a0a162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c53e9b_217e7698",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-10T10:49:41Z",
+      "side": 1,
+      "message": "I think it is safe in this function since we don\u0027t read or modify the protected fields. But now I realize that the caller holds the mutex and might rely on it being locked for the whole scope. I don\u0027t think it is the case currently, but it is a bad design. I will try to find a better fix.",
+      "parentUuid": "a950e011_96ede928",
+      "revId": "ddd10e933e3f09ffdc8c6f33918b1273f1a0a162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
