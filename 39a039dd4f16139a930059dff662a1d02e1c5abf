@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28a963b3_b38e14ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-10T13:33:07Z",
+      "side": 1,
+      "message": "Dominik, PTAL\nToon, Ulan, FYI",
+      "revId": "39a039dd4f16139a930059dff662a1d02e1c5abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
