@@ -133,6 +133,7 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
       typename TSlot::TObject object = *slot;
       HeapObject heap_object;
       if (object.GetHeapObject(&heap_object)) {
+        DCHECK(!Internals::IsMapWord(object.ptr()));
         HandleSlot(host, THeapObjectSlot(slot), heap_object);
       }
     }
@@ -712,6 +713,7 @@ void Scavenger::AddEphemeronHashTable(EphemeronHashTable table) {
 void RootScavengeVisitor::VisitRootPointer(Root root, const char* description,
                                            FullObjectSlot p) {
   DCHECK(!HasWeakHeapObjectTag(*p));
+  DCHECK(!Internals::IsMapWord((*p).ptr()));
   ScavengePointer(p);
 }
 
@@ -719,12 +721,15 @@ void RootScavengeVisitor::VisitRootPointers(Root root, const char* description,
                                             FullObjectSlot start,
                                             FullObjectSlot end) {
   // Copy all HeapObject pointers in [start, end)
-  for (FullObjectSlot p = start; p < end; ++p) ScavengePointer(p);
+  for (FullObjectSlot p = start; p < end; ++p) {
+    ScavengePointer(p);
+  }
 }
 
 void RootScavengeVisitor::ScavengePointer(FullObjectSlot p) {
   Object object = *p;
   DCHECK(!HasWeakHeapObjectTag(object));
+  DCHECK(!Internals::IsMapWord(object.ptr()));
   if (Heap::InYoungGeneration(object)) {
     scavenger_->ScavengeObject(FullHeapObjectSlot(p), HeapObject::cast(object));
   }
