@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1143880b_fa29df89",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2566,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T07:58:07Z",
+      "side": 0,
+      "message": "This was used only in a few places, most other places did the CHECK_EQ directly. I also got confused about the difference several times, so I think it\u0027s better to remove this function.",
+      "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
