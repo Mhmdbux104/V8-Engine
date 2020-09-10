@@ -16,6 +16,24 @@
       "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a38b725_37244556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-10T17:12:28Z",
+      "side": 1,
+      "message": "To 3.: I want to do it in a different CL.",
+      "parentUuid": "6c272cf8_77e9dcd5",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
