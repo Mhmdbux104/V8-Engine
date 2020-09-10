@@ -230,5 +230,26 @@ MaybeHandle<Object> RegExpUtils::SetAdvancedStringIndex(
   return SetLastIndex(isolate, regexp, new_last_index);
 }
 
+MaybeHandle<Object> RegExpUtils::ThrowRegExpException(Isolate* isolate,
+                                                      Handle<JSRegExp> re,
+                                                      Handle<String> pattern,
+                                                      RegExpError error) {
+  Vector<const char> error_data = CStrVector(RegExpErrorString(error));
+  Handle<String> error_text =
+      isolate->factory()
+          ->NewStringFromOneByte(Vector<const uint8_t>::cast(error_data))
+          .ToHandleChecked();
+  THROW_NEW_ERROR(
+      isolate,
+      NewSyntaxError(MessageTemplate::kMalformedRegExp, pattern, error_text),
+      Object);
+}
+
+void RegExpUtils::ThrowRegExpException(Isolate* isolate, Handle<JSRegExp> re,
+                                       RegExpError error_text) {
+  USE(ThrowRegExpException(isolate, re, Handle<String>(re->Pattern(), isolate),
+                           error_text));
+}
+
 }  // namespace internal
 }  // namespace v8
