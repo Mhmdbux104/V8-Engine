@@ -26,6 +26,7 @@
 #include "src/compiler/property-access-builder.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
+#include "src/execution/simulator.h"
 #include "src/ic/call-optimization.h"
 #include "src/logging/counters.h"
 #include "src/objects/arguments-inl.h"
@@ -942,6 +943,15 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     ApiFunction api_function(call_handler_info.callback());
     ExternalReference function_reference = ExternalReference::Create(
         &api_function, ExternalReference::DIRECT_API_CALL);
+
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    Simulator::EncodedCSignature sig =
+        Simulator::EncodeSignature(call_descriptor);
+    isolate()
+        ->CurrentPerIsolateThreadData()
+        ->simulator()
+        ->AddSignatureForTarget(c_function_, sig);
+#endif
 
     Node* continuation_frame_state =
         CreateGenericLazyDeoptContinuationFrameState(

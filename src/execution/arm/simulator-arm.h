@@ -29,6 +29,10 @@
 namespace v8 {
 namespace internal {
 
+namespace compiler {
+class CallDescriptor;
+}
+
 class CachePage {
  public:
   static const int LINE_VALID = 0;
@@ -278,6 +282,10 @@ class Simulator : public SimulatorBase {
     return false;
 #endif
   }
+
+  void AddSignatureForTarget(Address target,
+                             compiler::CallDescriptor* signature);
+  compiler::CallDescriptor* GetSignatureForTarget(Address target);
 
  private:
   enum special_values {

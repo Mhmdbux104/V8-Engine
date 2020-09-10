@@ -1618,7 +1618,7 @@ void Simulator::SoftwareInterrupt(Instruction* instr) {
       int32_t arg7 = stack_pointer[3];
       int32_t arg8 = stack_pointer[4];
       int32_t arg9 = stack_pointer[5];
-      STATIC_ASSERT(kMaxCParameters == 10);
+      STATIC_ASSERT(kMaxCParameters == 20);
 
       bool fp_call =
           (redirection->type() == ExternalReference::BUILTIN_FP_FP_CALL) ||
@@ -6379,6 +6379,16 @@ void Simulator::GlobalMonitor::RemoveProcessor(Processor* processor) {
   }
   processor->prev_ = nullptr;
   processor->next_ = nullptr;
+}
+
+// The following two methods are no-ops, because the 32-bit arm simulator is
+// only supported on x86, where we don't plan to implement float arguments
+// support (for which those are used).
+void Simulator::AddSignatureForTarget(Address target,
+                                      compiler::CallDescriptor* signature) {}
+
+compiler::CallDescriptor* Simulator::GetSignatureForTarget(Address target) {
+  return nullptr;
 }
 
 #undef SScanF
