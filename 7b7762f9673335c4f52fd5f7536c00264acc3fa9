@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5141cea_e065062d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-10T12:31:41Z",
+      "side": 1,
+      "message": "This seems to make more sense now.",
+      "revId": "7b7762f9673335c4f52fd5f7536c00264acc3fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cabb3f8_9f0738af",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-10T12:31:41Z",
+      "side": 1,
+      "message": "Does this comment still make sense?",
+      "revId": "7b7762f9673335c4f52fd5f7536c00264acc3fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8efffd11_02bb804a",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-10T12:31:41Z",
+      "side": 1,
+      "message": "Could you use {debug_side_table.reset()} here instead of std::move? It would make it more clear what is happening here.",
+      "revId": "7b7762f9673335c4f52fd5f7536c00264acc3fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
