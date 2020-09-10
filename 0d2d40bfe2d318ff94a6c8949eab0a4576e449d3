@@ -16,6 +16,23 @@
       "revId": "0d2d40bfe2d318ff94a6c8949eab0a4576e449d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1ca28e6_ed274a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-10T08:41:37Z",
+      "side": 1,
+      "message": "Nice! You will need someone for the src/ic again.",
+      "revId": "0d2d40bfe2d318ff94a6c8949eab0a4576e449d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
