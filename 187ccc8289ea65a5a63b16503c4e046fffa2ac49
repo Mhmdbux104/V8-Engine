@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bd66ab5_2932098c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:23:41Z",
+      "side": 1,
+      "message": "Are you familiar with the loop above (in data_-\u003eshould_access_heap())? Why can we not ask for nullptr there and just assume that it won\u0027t be null and that previous will always be a context?",
+      "range": {
+        "startLine": 2359,
+        "startChar": 2,
+        "endLine": 2359,
+        "endChar": 63
+      },
+      "revId": "187ccc8289ea65a5a63b16503c4e046fffa2ac49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
