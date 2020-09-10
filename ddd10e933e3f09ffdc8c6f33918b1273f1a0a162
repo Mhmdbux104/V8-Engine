@@ -16,6 +16,40 @@
       "revId": "ddd10e933e3f09ffdc8c6f33918b1273f1a0a162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39e5867f_fd525a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-10T09:42:58Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "ddd10e933e3f09ffdc8c6f33918b1273f1a0a162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a950e011_96ede928",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-10T09:42:58Z",
+      "side": 1,
+      "message": "Can you add some reasoning here why it is okay to release the lock for some time, and why nothing bad can happen when we release the lock? It\u0027s hard for me to understand the implications of this change, and I guess a future reader would also struggle here.",
+      "revId": "ddd10e933e3f09ffdc8c6f33918b1273f1a0a162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
