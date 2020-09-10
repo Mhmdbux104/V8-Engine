@@ -104,6 +104,30 @@
       "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3878067_c380f8a6",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T09:07:40Z",
+      "side": 0,
+      "message": "That it is data_-\u003ekind() though. If I understood correctly this is the data kind of the member object i.e ObjectRef::data()-\u003eAs##holder()-\u003ename()-\u003ekind(). Can we ensure that they are always going to be the same?",
+      "parentUuid": "f9bac3cd_86af5798",
+      "range": {
+        "startLine": 3355,
+        "startChar": 4,
+        "endLine": 3355,
+        "endChar": 77
+      },
+      "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
