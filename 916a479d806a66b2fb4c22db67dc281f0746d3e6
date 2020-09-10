@@ -120,6 +120,24 @@
       "revId": "916a479d806a66b2fb4c22db67dc281f0746d3e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df97d39a_0c9f8504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-10T17:06:56Z",
+      "side": 1,
+      "message": "Hi,\n\nWe might have somebody for this project (but it\u0027s not 100% confirmed yet). I suggest you don\u0027t start working on this right now.\n\nI\u0027ll start an e-mail thread, and if you\u0027re interested in doing this project, then ping that thread if this becomes available again.\n\nThanks for your understanding!",
+      "parentUuid": "38f0150b_1ada35f7",
+      "revId": "916a479d806a66b2fb4c22db67dc281f0746d3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
