@@ -80,6 +80,30 @@
       "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9bac3cd_86af5798",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T09:04:40Z",
+      "side": 0,
+      "message": "A bit up in the file I\u0027m changing IF_ACCESS_FROM_HEAP to consult should_access_heap().",
+      "parentUuid": "59fc96ef_0385ddb9",
+      "range": {
+        "startLine": 3355,
+        "startChar": 4,
+        "endLine": 3355,
+        "endChar": 77
+      },
+      "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

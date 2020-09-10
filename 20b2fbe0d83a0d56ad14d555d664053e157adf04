@@ -131,6 +131,30 @@
       "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d81745e5_578b8191",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3841,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T09:04:40Z",
+      "side": 1,
+      "message": "element can still be nullptr in the JSObject and String cases (namely when we didn\u0027t serialize the information).",
+      "parentUuid": "f254bae4_2ca4c11e",
+      "range": {
+        "startLine": 3841,
+        "startChar": 2,
+        "endLine": 3841,
+        "endChar": 47
+      },
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
