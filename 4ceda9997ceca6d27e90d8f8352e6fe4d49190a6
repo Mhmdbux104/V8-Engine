@@ -16,6 +16,63 @@
       "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb15173_32f528ac",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3416,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-10T14:34:35Z",
+      "side": 1,
+      "message": "I think you should reset the return_count variable after this. {Return count does not contain the value anymore that one would expect, because you change that value one line above.",
+      "range": {
+        "startLine": 3416,
+        "startChar": 32,
+        "endLine": 3416,
+        "endChar": 44
+      },
+      "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc62e923_c048c623",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3566,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-10T14:34:35Z",
+      "side": 1,
+      "message": "You compare the valuetype with the I32 bitfield, but you don\u0027t use the result of this comparison. {JumpIfNotSmi} does it\u0027s own comparison as well.\n\nI think the case that you don\u0027t cover right now is when the function expects an I64 value, but you provide a Smi value (e.g. 17). In that you would just convert the Smi to an I64 and continue. This is, however, incorrect.It would be correct to call the builtin, because that builtin would throw an error (I think).",
+      "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c8a451a_73649bdd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-10T14:34:35Z",
+      "side": 1,
+      "message": "I think the comparisons for the type should not be in deferred code. Deferred code is for \"slow path\" code, e.g. code that is not executed normally but only in a corner case. These type comparisons, however, are absolutely the normal case.",
+      "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
