@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82345d25_0bbf013e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T06:29:18Z",
+      "side": 1,
+      "message": "Just a quick skim so far, haven\u0027t had a look at the main impl yet.",
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c7b222_13dac538",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T06:29:18Z",
+      "side": 1,
+      "message": "Word32Or",
+      "range": {
+        "startLine": 263,
+        "startChar": 30,
+        "endLine": 263,
+        "endChar": 54
+      },
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8226ab23_606e996d",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T06:29:18Z",
+      "side": 1,
+      "message": "Perhaps also check \u003e\u003d 0.",
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218bda84_d8b53f39",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T06:29:18Z",
+      "side": 1,
+      "message": "-1?",
+      "range": {
+        "startLine": 898,
+        "startChar": 23,
+        "endLine": 898,
+        "endChar": 24
+      },
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c00b12d_25f45a26",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T06:29:18Z",
+      "side": 1,
+      "message": "Given this condition is used in multiple spots, wdyt of adding a TypeSupportsCaptures() predicate or so?",
+      "range": {
+        "startLine": 326,
+        "startChar": 13,
+        "endLine": 327,
+        "endChar": 56
+      },
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1709189_d40845ad",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T06:29:18Z",
+      "side": 1,
+      "message": "How are exceptions handled in this case?",
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
