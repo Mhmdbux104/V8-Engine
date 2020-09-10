@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bbd8251_820e4581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2020-09-10T15:42:14Z",
+      "side": 1,
+      "message": "Adding Paolo.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
