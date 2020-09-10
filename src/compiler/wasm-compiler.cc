@@ -6057,14 +6057,12 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         return BuildChangeFloat64ToNumber(node);
       case wasm::ValueType::kRef:
       case wasm::ValueType::kOptRef: {
-        uint32_t representation = type.heap_representation();
-        if (representation == wasm::HeapType::kExtern ||
-            representation == wasm::HeapType::kExn ||
-            representation == wasm::HeapType::kFunc) {
-          return node;
-        }
-        if (representation == wasm::HeapType::kEq) {
+        wasm::HeapType heap_type = type.heap_type();
+        if (heap_type.representation() == wasm::HeapType::kEq) {
           return BuildAllocateObjectWrapper(node);
+        }
+        if (heap_type.is_generic()) {
+          return node;
         }
         // TODO(7748): Figure out a JS interop story for arrays and structs.
         // If this is reached, then IsJSCompatibleSignature() is too permissive.
@@ -6158,6 +6156,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         switch (type.heap_representation()) {
           case wasm::HeapType::kExtern:
           case wasm::HeapType::kExn:
+          case wasm::HeapType::kI31:
             return input;
           case wasm::HeapType::kFunc: {
             Node* check =
