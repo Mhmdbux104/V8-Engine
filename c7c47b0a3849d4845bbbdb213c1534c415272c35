@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae752311_4c303a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-09-10T10:14:56Z",
+      "side": 1,
+      "message": "Hi Ulan,\n\nIt looks like my recent patch to fix the full-page simulation code for when we have observers on the page doesn\u0027t quite work https://chromium-review.googlesource.com/c/v8/v8/+/2372545 . It breaks a cctest that expects the page to actually be filled, and not just up to the limit (which could be the scavenger trigger limit) https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/heap/test-heap.cc;l\u003d7147;drc\u003dc06d24b915d514f2d9c2b449359cc7062793a9ea . It turns out it also breaks with the `--stress-marking` flag of course, as found by the fuzzer here: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1122848\n\nSo here, we just fix the original issue by relaxing the CHECK that triggers when we\u0027re filling the page beyond the limit.\n\nWDTY?\n\nThanks,\nPierre",
+      "revId": "c7c47b0a3849d4845bbbdb213c1534c415272c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
