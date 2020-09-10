@@ -16,6 +16,24 @@
       "revId": "d2993d57e63129de16ada4702803d20c24153cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ba5173_96f7a5f5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-10T11:38:01Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4f133334_35cdd620",
+      "revId": "d2993d57e63129de16ada4702803d20c24153cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
