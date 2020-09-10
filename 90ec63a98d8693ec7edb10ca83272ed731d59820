@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "9c8daec0_ae1c2987",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3321,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T11:15:10Z",
+      "side": 0,
+      "message": "Right, we had talked about that but I had forgotten to do it here. Done now. I also renamed these Allow*If to Allow*IfNeeded.",
+      "parentUuid": "4a5258e8_d0e24dbd",
+      "range": {
+        "startLine": 3321,
+        "startChar": 0,
+        "endLine": 3321,
+        "endChar": 74
+      },
+      "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59fc96ef_0385ddb9",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3

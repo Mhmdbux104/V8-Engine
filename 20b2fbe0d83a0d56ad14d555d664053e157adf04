@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "df6913ae_2f518f7f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T11:15:10Z",
+      "side": 1,
+      "message": "It\u0027s still needed in heap-refs.h.",
+      "parentUuid": "3963918e_24969f25",
+      "range": {
+        "startLine": 770,
+        "startChar": 22,
+        "endLine": 770,
+        "endChar": 26
+      },
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b327e4cf_28af5851",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
@@ -88,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "c42fef94_166b8574",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2728,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T11:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92a1e984_225c0ce2",
+      "range": {
+        "startLine": 2728,
+        "startChar": 40,
+        "endLine": 2728,
+        "endChar": 41
+      },
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f91c0def_2ea38f77",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 3
@@ -108,6 +156,30 @@
       "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62167d6_214c90a5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T11:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91c0def_2ea38f77",
+      "range": {
+        "startLine": 2737,
+        "startChar": 38,
+        "endLine": 2737,
+        "endChar": 39
+      },
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
