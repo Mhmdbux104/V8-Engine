@@ -39,6 +39,30 @@
       "revId": "5fb25cf07c1bf07c0a6add3ce442595367f74d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee70bc28_6f28812a",
+        "filename": "src/heap/base/worklist.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-10T07:43:59Z",
+      "side": 1,
+      "message": "Good point. It would have worked with alignas but, as you mentioned, it would just hide the UB.\nI refactored the push/pop code to only cast when it\u0027s safe (see patchset 4).",
+      "parentUuid": "8be167cc_96255aa1",
+      "range": {
+        "startLine": 367,
+        "startChar": 35,
+        "endLine": 367,
+        "endChar": 39
+      },
+      "revId": "5fb25cf07c1bf07c0a6add3ce442595367f74d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
