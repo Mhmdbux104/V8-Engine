@@ -103,8 +103,7 @@ transitioning builtin CreateObjectWithoutProperties(implicit context: Context)(
       }
       case (prototype: JSReceiver): {
         properties = kEmptyFixedArray;
-        const objectFunction =
-            *NativeContextSlot(ContextSlot::OBJECT_FUNCTION_INDEX);
+        const objectFunction = GetObjectFunction();
         map = UnsafeCast<Map>(objectFunction.prototype_or_initial_map);
         if (prototype != map.prototype) {
           const prototypeInfo = prototype.map.PrototypeInfo() otherwise Runtime;
