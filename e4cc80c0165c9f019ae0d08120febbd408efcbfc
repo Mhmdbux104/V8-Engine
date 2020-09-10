@@ -84,6 +84,23 @@
       "revId": "e4cc80c0165c9f019ae0d08120febbd408efcbfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046d0ea0_1817dc68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-09-10T12:11:03Z",
+      "side": 1,
+      "message": "Hi there!\n\nJust driving-by to mention I\u0027ve also been working on fixing this issue. There\u0027s a bug open to track it: https://bugs.chromium.org/p/v8/issues/detail?id\u003d10808\n\nThanks!\nPierre",
+      "revId": "e4cc80c0165c9f019ae0d08120febbd408efcbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
