@@ -283,9 +283,13 @@ class EffectControlLinearizer {
                               DeoptimizeReason reason);
 
   // Helper functions used in LowerDynamicCheckMaps
-  void CheckPolymorphic(Node* expected_polymorphic_array, Node* actual_map,
-                        Node* actual_handler, GraphAssemblerLabel<0>* done,
-                        Node* frame_state);
+  void BuildPolymorphicCheck(Node* expected_polymorphic_array, Node* actual_map,
+                             Node* actual_handler, GraphAssemblerLabel<0>* done,
+                             Node* frame_state);
+  void PerformPolymorphicCheckInBuiltin(Node* expected_polymorphic_array,
+                                        Node* actual_map, Node* actual_handler,
+                                        GraphAssemblerLabel<0>* done,
+                                        Node* frame_state);
   void ProcessMonomorphic(Node* handler, GraphAssemblerLabel<0>* done,
                           Node* frame_state, int slot, Node* vector);
   void BranchOnICState(int slot_index, Node* vector, Node* value_map,
@@ -1883,11 +1887,26 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
   }
 }
 
-void EffectControlLinearizer::CheckPolymorphic(Node* expected_polymorphic_array,
-                                               Node* actual_map,
-                                               Node* actual_handler,
-                                               GraphAssemblerLabel<0>* done,
-                                               Node* frame_state) {
+void EffectControlLinearizer::PerformPolymorphicCheckInBuiltin(
+    Node* expected_polymorphic_array, Node* actual_map, Node* actual_handler,
+    GraphAssemblerLabel<0>* done, Node* frame_state) {
+  Operator::Properties properties = Operator::kNoDeopt | Operator::kNoThrow;
+  Node* result =
+      CallBuiltin(Builtins::kDynamicMapChecks, properties,
+                  expected_polymorphic_array, actual_map, actual_handler);
+  __ GotoIf(__ WordEqual(result, __ IntPtrConstant(0)), done);
+  __ DeoptimizeIf(DeoptimizeKind::kBailout, DeoptimizeReason::kMissingMap,
+                  FeedbackSource(), __ WordEqual(result, __ IntPtrConstant(1)),
+                  frame_state, IsSafetyCheck::kCriticalSafetyCheck);
+  __ DeoptimizeIf(DeoptimizeReason::kWrongHandler, FeedbackSource(),
+                  __ WordEqual(result, __ IntPtrConstant(2)), frame_state,
+                  IsSafetyCheck::kCriticalSafetyCheck);
+  __ Unreachable(done);
+}
+
+void EffectControlLinearizer::BuildPolymorphicCheck(
+    Node* expected_polymorphic_array, Node* actual_map, Node* actual_handler,
+    GraphAssemblerLabel<0>* done, Node* frame_state) {
   Node* expected_polymorphic_array_map =
       __ LoadField(AccessBuilder::ForMap(), expected_polymorphic_array);
   Node* is_weak_fixed_array = __ TaggedEqual(expected_polymorphic_array_map,
@@ -2092,7 +2111,8 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
     // So it is not equired to migrate the instance for polymorphic case.
     // When we change dynamic map checks to check only four maps re-evaluate
     // if this is required.
-    CheckPolymorphic(poly_array, value_map, handler, &done, frame_state);
+    PerformPolymorphicCheckInBuiltin(poly_array, value_map, handler, &done,
+                                     frame_state);
   } else {
     DCHECK_EQ(p.state(), DynamicCheckMapsParameters::kPolymorphic);
     Node* feedback_slot = __ LoadField(
@@ -2105,7 +2125,8 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
     __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMonomorphicIC,
                        FeedbackSource(), is_poly_or_megamorphic, frame_state,
                        IsSafetyCheck::kCriticalSafetyCheck);
-    CheckPolymorphic(feedback_slot, value_map, handler, &done, frame_state);
+    BuildPolymorphicCheck(feedback_slot, value_map, handler, &done,
+                          frame_state);
   }
   __ Bind(&done);
 }
