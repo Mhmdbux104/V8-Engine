@@ -33,6 +33,24 @@
       "revId": "51377e0df635d2abd2353d12ab5ac6c83e472dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c807052a_15fcee66",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-10T07:35:42Z",
+      "side": 1,
+      "message": "The sentinel is actually the largest possible 16bit number (0xffff). So this is equivalent to a check of equality, I wanted to use Int32Equal but it does not exist in the macro-assembler. One could also do Int32LessThan and swap the labels.",
+      "parentUuid": "ed82bbe3_399b5493",
+      "revId": "51377e0df635d2abd2353d12ab5ac6c83e472dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
