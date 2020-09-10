@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b51393_f5594f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:48:49Z",
+      "side": 1,
+      "message": "Thanks for the cleanup!",
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3963918e_24969f25",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:48:49Z",
+      "side": 1,
+      "message": "{type} is unused now. Can it be removed? Skimming through the CL it seems like the other uses also got unused {type} now.\n\nI would be fine with a follow-up CL regarding this.",
+      "range": {
+        "startLine": 770,
+        "startChar": 22,
+        "endLine": 770,
+        "endChar": 26
+      },
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b327e4cf_28af5851",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:48:49Z",
+      "side": 1,
+      "message": "e.g this is one of the other unused {type}s",
+      "range": {
+        "startLine": 791,
+        "startChar": 20,
+        "endLine": 791,
+        "endChar": 24
+      },
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92a1e984_225c0ce2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2728,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:48:49Z",
+      "side": 1,
+      "message": "nit: add spaces so that \\ are aligned",
+      "range": {
+        "startLine": 2728,
+        "startChar": 40,
+        "endLine": 2728,
+        "endChar": 41
+      },
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f91c0def_2ea38f77",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:48:49Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 2737,
+        "startChar": 38,
+        "endLine": 2737,
+        "endChar": 39
+      },
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f254bae4_2ca4c11e",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3841,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:48:49Z",
+      "side": 1,
+      "message": "This can be eliminated since we have:\n\u003e   if (!(IsJSObject() || IsString())) return base::nullopt;\nat the top.\n\nFor theif else above we could do\n\u003e if (IsJSObject()) { ... } else { DCHECK(IsString()); ... }",
+      "range": {
+        "startLine": 3841,
+        "startChar": 2,
+        "endLine": 3841,
+        "endChar": 47
+      },
+      "revId": "20b2fbe0d83a0d56ad14d555d664053e157adf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

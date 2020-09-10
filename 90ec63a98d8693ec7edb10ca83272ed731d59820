@@ -16,6 +16,70 @@
       "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c606adb_79b9bcec",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2566,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:48:49Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "1143880b_fa29df89",
+      "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a5258e8_d0e24dbd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3321,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:48:49Z",
+      "side": 0,
+      "message": "If we remove this case, we would be creating AllowHandleDereference scopes for kNeverSerializedHeapObject (AllowHandleAllocation scopes would *not* since we do that only for kUnserializedHeapObject). Can we have a follow-up CL that doesn\u0027t create the AllowHandleDereference scopes for kNeverSerializedHeapObject?\n\nMy concern it would be that we think that a handle deref is safe (i.e we are using proper PersistentHandles) but it is not and we are masking it with an AllowHandleAllocationIf scope",
+      "range": {
+        "startLine": 3321,
+        "startChar": 0,
+        "endLine": 3321,
+        "endChar": 74
+      },
+      "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fc96ef_0385ddb9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:48:49Z",
+      "side": 0,
+      "message": "Why can we eliminate this case? If I understand correctly, we are looking into the kind of name(). Why can we be sure that it will *not* be kUnserializedHeapObject? Or kNeverSerializedHeapObject for that matter.",
+      "range": {
+        "startLine": 3355,
+        "startChar": 4,
+        "endLine": 3355,
+        "endChar": 77
+      },
+      "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
