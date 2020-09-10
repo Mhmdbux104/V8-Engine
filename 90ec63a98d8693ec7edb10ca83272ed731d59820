@@ -128,6 +128,30 @@
       "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee9b616_9fdbfac0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-10T09:19:48Z",
+      "side": 0,
+      "message": "Oh sorry, I misread the code when answering your question.\n\nYou are right that it could be any kind, but the FooRef constructor that takes ObjectData* can deal with any of them. I don\u0027t know why the code was so strange before.",
+      "parentUuid": "d3878067_c380f8a6",
+      "range": {
+        "startLine": 3355,
+        "startChar": 4,
+        "endLine": 3355,
+        "endChar": 77
+      },
+      "revId": "90ec63a98d8693ec7edb10ca83272ed731d59820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
