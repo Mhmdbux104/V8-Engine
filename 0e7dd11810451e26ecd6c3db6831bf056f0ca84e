@@ -16,6 +16,24 @@
       "revId": "0e7dd11810451e26ecd6c3db6831bf056f0ca84e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "576a150a_a87b3aaa",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-10T20:56:46Z",
+      "side": 1,
+      "message": "Not intentional, thanks for catching. I\u0027ll clean this up.",
+      "parentUuid": "3ec2cdb6_23740f6f",
+      "revId": "0e7dd11810451e26ecd6c3db6831bf056f0ca84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
