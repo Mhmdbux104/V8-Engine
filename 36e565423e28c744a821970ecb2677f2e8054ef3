@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "546fe289_a9fe6b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-10T16:56:17Z",
+      "side": 1,
+      "message": "Thanks Georg! I updated \u003c\u003c operator in FeedbackSource. Just added one question in feedback-source.cc.",
+      "revId": "36e565423e28c744a821970ecb2677f2e8054ef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e3a4aac_d87e5cbc",
+        "filename": "src/compiler/feedback-source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-10T16:56:17Z",
+      "side": 1,
+      "message": "Just wanted to double check if it is safe to call Print here given that we may also call this operator from background thread? There is no ShortPrint for FeedbackVector, so just used Print. Without v8_enable_object_print, it just prints address and size (for ex: 0x1dbb08212921 \u003cFeedbackVector[6]\u003e) so I thought maybe it\u0027s fine.",
+      "revId": "36e565423e28c744a821970ecb2677f2e8054ef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

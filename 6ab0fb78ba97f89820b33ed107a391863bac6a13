@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "502b95b0_aba485e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-10T16:56:17Z",
+      "side": 1,
+      "message": "No, TurboProp still doesn\u0027t inline JS functions. This was a clusterfuzz issue which used --dynamic-map-checks flag without --turboprop. There is no implication preventing this from using --dynamic-map-checks without turboprop too. Since in future we may want to use some variant of this for NCI or others, I thought it would be good to get coverage without TurboProp too.",
+      "parentUuid": "ca9b14bc_294a8d72",
+      "revId": "6ab0fb78ba97f89820b33ed107a391863bac6a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a564348_36d5e4ab",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -50,6 +68,24 @@
       "revId": "6ab0fb78ba97f89820b33ed107a391863bac6a13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d634487_89e50a76",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5298,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-10T16:56:17Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2a564348_36d5e4ab",
+      "revId": "6ab0fb78ba97f89820b33ed107a391863bac6a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
