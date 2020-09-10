@@ -16,6 +16,23 @@
       "revId": "aa2a4a394d6dadb70c66833e606f3b234fe86149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "851b2181_852a5549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-10T11:47:22Z",
+      "side": 1,
+      "message": "PS7 lgtm!",
+      "revId": "aa2a4a394d6dadb70c66833e606f3b234fe86149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
