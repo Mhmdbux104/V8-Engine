@@ -229,7 +229,7 @@ class PropertyCellData : public HeapObjectData {
 
 // TODO(mslekova): Once we have real-world usage data, we might want to
 // reimplement this as sorted vector instead, to reduce the memory overhead.
-typedef ZoneMap<MapData*, HolderLookupResult> KnownReceiversMap;
+typedef ZoneMap<ObjectData*, HolderLookupResult> KnownReceiversMap;
 
 class FunctionTemplateInfoData : public HeapObjectData {
  public:
@@ -465,7 +465,8 @@ base::Optional<ObjectRef> GetOwnElementFromHeap(JSHeapBroker* broker,
   LookupIterator it(broker->isolate(), receiver, index, LookupIterator::OWN);
   if (it.state() == LookupIterator::DATA &&
       (!constant_only || (it.IsReadOnly() && !it.IsConfigurable()))) {
-    return ObjectRef(broker, it.GetDataValue());
+    return ObjectRef(broker,
+                     broker->CanonicalPersistentHandle(it.GetDataValue()));
   }
   return base::nullopt;
 }
@@ -767,11 +768,11 @@ ObjectData* ContextData::GetSlot(JSHeapBroker* broker, int index,
 class NativeContextData : public ContextData {
  public:
 #define DECL_ACCESSOR(type, name) \
-  type##Data* name() const { return name##_; }
+  ObjectData* name() const { return name##_; }
   BROKER_NATIVE_CONTEXT_FIELDS(DECL_ACCESSOR)
 #undef DECL_ACCESSOR
 
-  const ZoneVector<MapData*>& function_maps() const {
+  const ZoneVector<ObjectData*>& function_maps() const {
     CHECK(serialized_);
     return function_maps_;
   }
@@ -787,10 +788,10 @@ class NativeContextData : public ContextData {
 
  private:
   bool serialized_ = false;
-#define DECL_MEMBER(type, name) type##Data* name##_ = nullptr;
+#define DECL_MEMBER(type, name) ObjectData* name##_ = nullptr;
   BROKER_NATIVE_CONTEXT_FIELDS(DECL_MEMBER)
 #undef DECL_MEMBER
-  ZoneVector<MapData*> function_maps_;
+  ZoneVector<ObjectData*> function_maps_;
   ObjectData* scope_info_ = nullptr;
 };
 
@@ -1032,7 +1033,7 @@ struct PropertyDescriptor {
   ObjectData* value = nullptr;
   PropertyDetails details = PropertyDetails::Empty();
   FieldIndex field_index;
-  MapData* field_owner = nullptr;
+  ObjectData* field_owner = nullptr;
   ObjectData* field_type = nullptr;
   bool is_unboxed_double_field = false;
 };
@@ -1207,7 +1208,7 @@ HeapObjectData::HeapObjectData(JSHeapBroker* broker, ObjectData** storage,
       // meta map (whose map is itself), this member has not yet been
       // initialized.
       map_(broker->GetOrCreateData(object->map())) {
-  CHECK(broker->SerializingAllowed());
+  CHECK_EQ(broker->mode(), JSHeapBroker::kSerializing);
 }
 
 InstanceType HeapObjectData::GetMapInstanceType() const {
@@ -1736,14 +1737,14 @@ class SharedFunctionInfoData : public HeapObjectData {
   ObjectData* scope_info() const { return scope_info_; }
   void SerializeScopeInfoChain(JSHeapBroker* broker);
   ObjectData* function_template_info() const { return function_template_info_; }
-  JSArrayData* GetTemplateObject(FeedbackSlot slot) const {
+  ObjectData* GetTemplateObject(FeedbackSlot slot) const {
     auto lookup_it = template_objects_.find(slot.ToInt());
     if (lookup_it != template_objects_.cend()) {
       return lookup_it->second;
     }
     return nullptr;
   }
-  void SetTemplateObject(FeedbackSlot slot, JSArrayData* object) {
+  void SetTemplateObject(FeedbackSlot slot, ObjectData* object) {
     CHECK(
         template_objects_.insert(std::make_pair(slot.ToInt(), object)).second);
   }
@@ -1761,7 +1762,7 @@ class SharedFunctionInfoData : public HeapObjectData {
   BROKER_SFI_FIELDS(DECL_MEMBER)
 #undef DECL_MEMBER
   ObjectData* function_template_info_;
-  ZoneMap<int, JSArrayData*> template_objects_;
+  ZoneMap<int, ObjectData*> template_objects_;
   ObjectData* scope_info_;
 };
 
@@ -1791,8 +1792,7 @@ void SharedFunctionInfoData::SerializeFunctionTemplateInfo(
     JSHeapBroker* broker) {
   if (function_template_info_) return;
   function_template_info_ = broker->GetOrCreateData(
-      handle(Handle<SharedFunctionInfo>::cast(object())->function_data(),
-             broker->isolate()));
+      Handle<SharedFunctionInfo>::cast(object())->function_data());
 }
 
 void SharedFunctionInfoData::SerializeScopeInfoChain(JSHeapBroker* broker) {
@@ -2152,23 +2152,22 @@ void MapData::SerializeOwnDescriptor(JSHeapBroker* broker,
   MaybeObject value = descriptors->GetValue(descriptor_index);
   HeapObject obj;
   if (value.GetHeapObjectIfStrong(&obj)) {
-    d.value = broker->GetOrCreateData(handle(obj, broker->isolate()));
+    d.value = broker->GetOrCreateData(obj);
   }
   d.details = descriptors->GetDetails(descriptor_index);
   if (d.details.location() == kField) {
     d.field_index = FieldIndex::ForDescriptor(*map, descriptor_index);
     d.field_owner =
-        broker->GetOrCreateData(map->FindFieldOwner(isolate, descriptor_index))
-            ->AsMap();
+        broker->GetOrCreateData(map->FindFieldOwner(isolate, descriptor_index));
     d.field_type =
         broker->GetOrCreateData(descriptors->GetFieldType(descriptor_index));
     d.is_unboxed_double_field = map->IsUnboxedDoubleField(d.field_index);
   }
   contents[descriptor_index.as_int()] = d;
 
-  if (d.details.location() == kField) {
+  if (d.details.location() == kField && !d.field_owner->should_access_heap()) {
     // Recurse on the owner map.
-    d.field_owner->SerializeOwnDescriptor(broker, descriptor_index);
+    d.field_owner->AsMap()->SerializeOwnDescriptor(broker, descriptor_index);
   }
 
   TRACE(broker, "Copied descriptor " << descriptor_index.as_int() << " into "
@@ -2241,8 +2240,10 @@ void JSObjectData::SerializeRecursiveAsBoilerplate(JSHeapBroker* broker,
       Handle<Object> value(fast_elements->get(i), isolate);
       if (value->IsJSObject()) {
         ObjectData* value_data = broker->GetOrCreateData(value);
-        value_data->AsJSObject()->SerializeRecursiveAsBoilerplate(broker,
-                                                                  depth - 1);
+        if (!value_data->should_access_heap()) {
+          value_data->AsJSObject()->SerializeRecursiveAsBoilerplate(broker,
+                                                                    depth - 1);
+        }
       }
     }
   } else {
@@ -2563,8 +2564,6 @@ void JSHeapBroker::Retire() {
 #endif  // DEBUG
 }
 
-bool JSHeapBroker::SerializingAllowed() const { return mode() == kSerializing; }
-
 void JSHeapBroker::SetTargetNativeContextRef(
     Handle<NativeContext> native_context) {
   // The MapData constructor uses {target_native_context_}. This creates a
@@ -2675,37 +2674,29 @@ void JSHeapBroker::InitializeAndStartSerializing(
 
   CollectArrayAndObjectPrototypes();
 
-  // Serialize Cells
   Factory* const f = isolate()->factory();
-  GetOrCreateData(f->array_buffer_detaching_protector())
-      ->AsPropertyCell()
-      ->Serialize(this);
-  GetOrCreateData(f->array_constructor_protector())
-      ->AsPropertyCell()
-      ->Serialize(this);
-  GetOrCreateData(f->array_iterator_protector())
-      ->AsPropertyCell()
-      ->Serialize(this);
-  GetOrCreateData(f->array_species_protector())
-      ->AsPropertyCell()
-      ->Serialize(this);
-  GetOrCreateData(f->many_closures_cell())->AsFeedbackCell();
-  GetOrCreateData(f->no_elements_protector())
-      ->AsPropertyCell()
-      ->Serialize(this);
-  GetOrCreateData(f->promise_hook_protector())
-      ->AsPropertyCell()
-      ->Serialize(this);
-  GetOrCreateData(f->promise_species_protector())
-      ->AsPropertyCell()
-      ->Serialize(this);
-  GetOrCreateData(f->promise_then_protector())
-      ->AsPropertyCell()
-      ->Serialize(this);
-  GetOrCreateData(f->string_length_protector())
-      ->AsPropertyCell()
-      ->Serialize(this);
-  // - CEntry stub
+  {
+    ObjectData* data;
+    data = GetOrCreateData(f->array_buffer_detaching_protector());
+    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    data = GetOrCreateData(f->array_constructor_protector());
+    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    data = GetOrCreateData(f->array_iterator_protector());
+    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    data = GetOrCreateData(f->array_species_protector());
+    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    data = GetOrCreateData(f->no_elements_protector());
+    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    data = GetOrCreateData(f->promise_hook_protector());
+    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    data = GetOrCreateData(f->promise_species_protector());
+    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    data = GetOrCreateData(f->promise_then_protector());
+    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    data = GetOrCreateData(f->string_length_protector());
+    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+  }
+  GetOrCreateData(f->many_closures_cell());
   GetOrCreateData(
       CodeFactory::CEntry(isolate(), 1, kDontSaveFPRegs, kArgvOnStack, true));
 
@@ -2734,7 +2725,7 @@ ObjectData* JSHeapBroker::GetOrCreateData(Handle<Object> object) {
         object_data = zone()->New<ObjectData>(                             \
           this, data_storage, object, kNeverSerializedHeapObject);         \
       } else {                                                             \
-        CHECK(SerializingAllowed());                                       \
+        CHECK_EQ(mode(), kSerializing); \
         AllowHandleAllocation handle_allocation;                           \
         object_data = zone()->New<name##Data>(this, data_storage,          \
                                               Handle<name>::cast(object)); \
@@ -2743,7 +2734,7 @@ ObjectData* JSHeapBroker::GetOrCreateData(Handle<Object> object) {
 #undef CREATE_DATA_FOR_DIRECT_READ
 #define CREATE_DATA_FOR_SERIALIZATION(name)                     \
     } else if (object->Is##name()) {                            \
-      CHECK(SerializingAllowed());                              \
+      CHECK_EQ(mode(), kSerializing); \
       AllowHandleAllocation handle_allocation;                  \
       object_data = zone()->New<name##Data>(this, data_storage, \
                                             Handle<name>::cast(object));
@@ -2784,7 +2775,6 @@ int ObjectRef::AsSmi() const {
 
 base::Optional<MapRef> JSObjectRef::GetObjectCreateMap() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -2836,14 +2826,14 @@ base::Optional<MapRef> MapRef::AsElementsKind(ElementsKind kind) const {
 }
 
 void MapRef::SerializeForElementLoad() {
+  if (data()->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  if (data()->kind() == ObjectDataKind::kUnserializedReadOnlyHeapObject) return;
   data()->AsMap()->SerializeForElementLoad(broker());
 }
 
 void MapRef::SerializeForElementStore() {
+  if (data()->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  if (data()->kind() == ObjectDataKind::kUnserializedReadOnlyHeapObject) return;
   data()->AsMap()->SerializeForElementStore(broker());
 }
 
@@ -2923,7 +2913,6 @@ bool MapRef::supports_fast_array_resize() const {
 
 int JSFunctionRef::InitialMapInstanceSizeWithMinSlack() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
                                                       broker()->mode());
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
@@ -2962,7 +2951,6 @@ OddballType MapRef::oddball_type() const {
 
 FeedbackCellRef FeedbackVectorRef::GetClosureFeedbackCell(int index) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -2977,7 +2965,6 @@ FeedbackCellRef FeedbackVectorRef::GetClosureFeedbackCell(int index) const {
 
 double JSObjectRef::RawFastDoublePropertyAt(FieldIndex index) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
                                                       broker()->mode());
     return object()->RawFastDoublePropertyAt(index);
@@ -2989,7 +2976,6 @@ double JSObjectRef::RawFastDoublePropertyAt(FieldIndex index) const {
 
 uint64_t JSObjectRef::RawFastDoublePropertyAsBitsAt(FieldIndex index) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
                                                       broker()->mode());
     return object()->RawFastDoublePropertyAsBitsAt(index);
@@ -3001,7 +2987,6 @@ uint64_t JSObjectRef::RawFastDoublePropertyAsBitsAt(FieldIndex index) const {
 
 ObjectRef JSObjectRef::RawFastPropertyAt(FieldIndex index) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -3018,7 +3003,6 @@ ObjectRef JSObjectRef::RawFastPropertyAt(FieldIndex index) const {
 
 bool AllocationSiteRef::IsFastLiteral() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHeapAllocationIf allow_heap_allocation(
         data()->kind(), broker()->mode());  // For TryMigrateInstance.
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
@@ -3032,18 +3016,19 @@ bool AllocationSiteRef::IsFastLiteral() const {
 }
 
 void AllocationSiteRef::SerializeBoilerplate() {
+  if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsAllocationSite()->SerializeBoilerplate(broker());
 }
 
 void JSObjectRef::SerializeElements() {
+  if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsJSObject()->SerializeElements(broker());
 }
 
 void JSObjectRef::EnsureElementsTenured() {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -3254,7 +3239,6 @@ Address BytecodeArrayRef::GetFirstBytecodeAddress() const {
 
 Handle<Object> BytecodeArrayRef::GetConstantAtIndex(int index) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -3267,7 +3251,6 @@ Handle<Object> BytecodeArrayRef::GetConstantAtIndex(int index) const {
 
 bool BytecodeArrayRef::IsConstantAtIndexSmi(int index) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -3279,7 +3262,6 @@ bool BytecodeArrayRef::IsConstantAtIndexSmi(int index) const {
 
 Smi BytecodeArrayRef::GetConstantAtIndexAsSmi(int index) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -3290,7 +3272,6 @@ Smi BytecodeArrayRef::GetConstantAtIndexAsSmi(int index) const {
 }
 
 void BytecodeArrayRef::SerializeForCompilation() {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return;
   data()->AsBytecodeArray()->SerializeForCompilation(broker());
 }
@@ -3308,19 +3289,8 @@ int BytecodeArrayRef::handler_table_size() const {
   return object()->handler_table().length();
 }
 
-Handle<Object> JSHeapBroker::GetRootHandle(Object object) {
-  RootIndex root_index;
-  CHECK(root_index_map().Lookup(object.ptr(), &root_index));
-  return Handle<Object>(isolate()->root_handle(root_index).location());
-}
-
-// We can special case kNeverSerializedHeapObject (which is included in
-// data_->should_access_heap()) to avoid the Allow scopes that we need for the
-// other kinds accepted in should_access_heap().
 #define IF_ACCESS_FROM_HEAP_C(name)                                      \
-  if (data_->kind() == ObjectDataKind::kNeverSerializedHeapObject) {     \
-    return object()->name();                                             \
-  } else if (data_->should_access_heap()) {                              \
+  if (data_->should_access_heap()) {                                     \
     AllowHandleAllocationIf handle_allocation(data_->kind(),             \
                                               broker()->mode());         \
     AllowHandleDereferenceIf allow_handle_dereference(data_->kind(),     \
@@ -3329,34 +3299,21 @@ Handle<Object> JSHeapBroker::GetRootHandle(Object object) {
   }
 
 #define IF_ACCESS_FROM_HEAP(result, name)                                      \
-  if (data_->kind() == ObjectDataKind::kUnserializedHeapObject) {              \
+  if (data_->should_access_heap()) {                                           \
     AllowHandleAllocationIf handle_allocation(data_->kind(),                   \
                                               broker()->mode());               \
     AllowHandleDereferenceIf handle_dereference(data_->kind(),                 \
                                                 broker()->mode());             \
     return result##Ref(broker(),                                               \
-                       handle(object()->name(), broker()->isolate()));         \
-  } else if (data_->kind() ==                                                  \
-             ObjectDataKind::kUnserializedReadOnlyHeapObject) {                \
-    AllowHandleDereferenceIf handle_dereference(data_->kind(),                 \
-                                                broker()->mode());             \
-    return result##Ref(broker(), broker()->GetRootHandle(object()->name()));   \
-  } else if (data_->kind() == ObjectDataKind::kNeverSerializedHeapObject) {    \
-    return result##Ref(broker(),                                               \
                        broker()->CanonicalPersistentHandle(object()->name())); \
   }
 
-// Macros for definining a const getter that, depending on the broker mode,
-// either looks into the handle or into the serialized data.
-#define BIMODAL_ACCESSOR(holder, result, name)                               \
-  result##Ref holder##Ref::name() const {                                    \
-    IF_ACCESS_FROM_HEAP(result, name);                                       \
-    ObjectData* data = ObjectRef::data()->As##holder()->name();              \
-    if (data->kind() == ObjectDataKind::kUnserializedHeapObject) {           \
-      return result##Ref(broker(), data->object());                          \
-    } else {                                                                 \
-      return result##Ref(broker(), ObjectRef::data()->As##holder()->name()); \
-    }                                                                        \
+// Macros for definining a const getter that, depending on the data kind,
+// either looks into the heap or into the serialized data.
+#define BIMODAL_ACCESSOR(holder, result, name)                             \
+  result##Ref holder##Ref::name() const {                                  \
+    IF_ACCESS_FROM_HEAP(result, name);                                     \
+    return result##Ref(broker(), ObjectRef::data()->As##holder()->name()); \
   }
 
 // Like above except that the result type is not an XYZRef.
@@ -3460,7 +3417,6 @@ BIMODAL_ACCESSOR_C(PropertyCell, PropertyDetails, property_details)
 
 base::Optional<CallHandlerInfoRef> FunctionTemplateInfoRef::call_code() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     return CallHandlerInfoRef(
         broker(), handle(object()->call_code(), broker()->isolate()));
   }
@@ -3471,7 +3427,6 @@ base::Optional<CallHandlerInfoRef> FunctionTemplateInfoRef::call_code() const {
 
 bool FunctionTemplateInfoRef::is_signature_undefined() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
                                                       broker()->mode());
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
@@ -3484,7 +3439,6 @@ bool FunctionTemplateInfoRef::is_signature_undefined() const {
 
 bool FunctionTemplateInfoRef::has_call_code() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
                                                       broker()->mode());
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
@@ -3503,7 +3457,6 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
   const HolderLookupResult not_found;
 
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
                                                       broker()->mode());
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
@@ -3534,7 +3487,7 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
 
   FunctionTemplateInfoData* fti_data = data()->AsFunctionTemplateInfo();
   KnownReceiversMap::iterator lookup_it =
-      fti_data->known_receivers().find(receiver_map.data()->AsMap());
+      fti_data->known_receivers().find(receiver_map.data());
   if (lookup_it != fti_data->known_receivers().cend()) {
     return lookup_it->second;
   }
@@ -3545,8 +3498,7 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
   }
   if (!receiver_map.IsJSReceiverMap() ||
       (receiver_map.is_access_check_needed() && !accept_any_receiver())) {
-    fti_data->known_receivers().insert(
-        {receiver_map.data()->AsMap(), not_found});
+    fti_data->known_receivers().insert({receiver_map.data(), not_found});
     return not_found;
   }
 
@@ -3558,14 +3510,12 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
   switch (result.lookup) {
     case CallOptimization::kHolderFound: {
       result.holder = JSObjectRef(broker(), holder);
-      fti_data->known_receivers().insert(
-          {receiver_map.data()->AsMap(), result});
+      fti_data->known_receivers().insert({receiver_map.data(), result});
       break;
     }
     default: {
       DCHECK_EQ(result.holder, base::nullopt);
-      fti_data->known_receivers().insert(
-          {receiver_map.data()->AsMap(), result});
+      fti_data->known_receivers().insert({receiver_map.data(), result});
     }
   }
   return result;
@@ -3611,15 +3561,10 @@ void MapRef::SerializeRootMap() {
 }
 
 base::Optional<MapRef> MapRef::FindRootMap() const {
-  if (data_->kind() == ObjectDataKind::kUnserializedHeapObject) {
+  if (data_->should_access_heap()) {
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
                                                       broker()->mode());
-    return MapRef(broker(), handle(object()->FindRootMap(broker()->isolate()),
-                                   broker()->isolate()));
-  } else if (data_->kind() == ObjectDataKind::kUnserializedReadOnlyHeapObject) {
-    AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
-                                                      broker()->mode());
-    return MapRef(broker(), broker()->GetRootHandle(
+    return MapRef(broker(), broker()->CanonicalPersistentHandle(
                                 object()->FindRootMap(broker()->isolate())));
   }
   ObjectData* map_data = data()->AsMap()->FindRootMap();
@@ -3698,7 +3643,6 @@ bool ScopeInfoRef::HasOuterScopeInfo() const {
 
 ScopeInfoRef ScopeInfoRef::OuterScopeInfo() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -3710,6 +3654,7 @@ ScopeInfoRef ScopeInfoRef::OuterScopeInfo() const {
 }
 
 void ScopeInfoRef::SerializeScopeInfoChain() {
+  if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsScopeInfo()->SerializeScopeInfoChain(broker());
 }
@@ -3727,14 +3672,14 @@ Address CallHandlerInfoRef::callback() const {
 }
 
 Address FunctionTemplateInfoRef::c_function() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data_->should_access_heap()) {
     return v8::ToCData<Address>(object()->GetCFunction());
   }
   return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_function();
 }
 
 const CFunctionInfo* FunctionTemplateInfoRef::c_signature() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data_->should_access_heap()) {
     return v8::ToCData<CFunctionInfo*>(object()->GetCSignature());
   }
   return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_signature();
@@ -3747,7 +3692,6 @@ bool StringRef::IsSeqString() const {
 
 ScopeInfoRef NativeContextRef::scope_info() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -3760,7 +3704,6 @@ ScopeInfoRef NativeContextRef::scope_info() const {
 
 SharedFunctionInfoRef FeedbackVectorRef::shared_function_info() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -3871,18 +3814,22 @@ Maybe<double> ObjectRef::OddballToNumber() const {
 
 base::Optional<ObjectRef> ObjectRef::GetOwnConstantElement(
     uint32_t index, SerializationPolicy policy) const {
-  if (data_->kind() == ObjectDataKind::kUnserializedHeapObject) {
-    return (IsJSObject() || IsString())
-               ? GetOwnElementFromHeap(broker(), object(), index, true)
-               : base::nullopt;
-  } else if (data_->kind() == ObjectDataKind::kUnserializedReadOnlyHeapObject) {
-    DCHECK(!IsJSObject());
-    // TODO(mythria): For ReadOnly strings, currently we cannot access data from
-    // heap without creating handles since we use LookupIterator. We should have
-    // a custom implementation for read only strings that doesn't create
-    // handles. Till then it is OK to disable this optimization since this only
-    // impacts keyed accesses on read only strings.
-    return base::nullopt;
+  if (!(IsJSObject() || IsString())) return base::nullopt;
+  if (data_->should_access_heap()) {
+    // TODO(neis): Once the CHECK_NE below is eliminated, i.e. once we can
+    // safely read from the background thread, the special branch for read-only
+    // objects can be removed as well.
+    if (data_->kind() == ObjectDataKind::kUnserializedReadOnlyHeapObject) {
+      DCHECK(IsString());
+      // TODO(mythria): For ReadOnly strings, currently we cannot access data
+      // from heap without creating handles since we use LookupIterator. We
+      // should have a custom implementation for read only strings that doesn't
+      // create handles. Till then it is OK to disable this optimization since
+      // this only impacts keyed accesses on read only strings.
+      return base::nullopt;
+    }
+    CHECK_NE(data_->kind(), ObjectDataKind::kNeverSerializedHeapObject);
+    return GetOwnElementFromHeap(broker(), object(), index, true);
   }
   ObjectData* element = nullptr;
   if (IsJSObject()) {
@@ -3899,7 +3846,6 @@ base::Optional<ObjectRef> JSObjectRef::GetOwnDataProperty(
     Representation field_representation, FieldIndex index,
     SerializationPolicy policy) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     return GetOwnDataPropertyFromHeap(broker(),
                                       Handle<JSObject>::cast(object()),
                                       field_representation, index);
@@ -3938,7 +3884,6 @@ uint64_t BigIntRef::AsUint64() const {
 
 base::Optional<CellRef> SourceTextModuleRef::GetCell(int cell_index) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -3954,7 +3899,6 @@ base::Optional<CellRef> SourceTextModuleRef::GetCell(int cell_index) const {
 
 ObjectRef SourceTextModuleRef::import_meta() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -4047,7 +3991,6 @@ HeapObjectType HeapObjectRef::GetHeapObjectType() const {
 }
 base::Optional<JSObjectRef> AllocationSiteRef::boilerplate() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -4069,7 +4012,6 @@ ElementsKind JSObjectRef::GetElementsKind() const {
 
 FixedArrayBaseRef JSObjectRef::elements() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -4108,11 +4050,12 @@ base::Optional<SharedFunctionInfoRef> FeedbackCellRef::shared_function_info()
 }
 
 void FeedbackVectorRef::Serialize() {
+  if (data_->should_access_heap()) return;
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsFeedbackVector()->Serialize(broker());
 }
 
 bool FeedbackVectorRef::serialized() const {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return true;
   return data()->AsFeedbackVector()->serialized();
 }
@@ -4149,6 +4092,7 @@ ObjectRef JSRegExpRef::source() const {
 }
 
 void JSRegExpRef::SerializeAsRegExpBoilerplate() {
+  if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   JSObjectRef::data()->AsJSRegExp()->SerializeAsRegExpBoilerplate(broker());
 }
@@ -4221,13 +4165,15 @@ void NativeContextData::Serialize(JSHeapBroker* broker) {
   TraceScope tracer(broker, this, "NativeContextData::Serialize");
   Handle<NativeContext> context = Handle<NativeContext>::cast(object());
 
-#define SERIALIZE_MEMBER(type, name)                                        \
-  DCHECK_NULL(name##_);                                                     \
-  name##_ = broker->GetOrCreateData(context->name())->As##type();           \
-  if (name##_->IsJSFunction()) name##_->AsJSFunction()->Serialize(broker);  \
-  if (name##_->IsMap() &&                                                   \
-      !InstanceTypeChecker::IsContext(name##_->AsMap()->instance_type())) { \
-    name##_->AsMap()->SerializeConstructor(broker);                         \
+#define SERIALIZE_MEMBER(type, name)                                          \
+  DCHECK_NULL(name##_);                                                       \
+  name##_ = broker->GetOrCreateData(context->name());                         \
+  if (!name##_->should_access_heap()) {                                       \
+    if (name##_->IsJSFunction()) name##_->AsJSFunction()->Serialize(broker);  \
+    if (name##_->IsMap() &&                                                   \
+        !InstanceTypeChecker::IsContext(name##_->AsMap()->instance_type())) { \
+      name##_->AsMap()->SerializeConstructor(broker);                         \
+    }                                                                         \
   }
   BROKER_COMPULSORY_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)
   if (!broker->isolate()->bootstrapper()->IsActive()) {
@@ -4235,35 +4181,37 @@ void NativeContextData::Serialize(JSHeapBroker* broker) {
   }
 #undef SERIALIZE_MEMBER
 
-  bound_function_with_constructor_map_->SerializePrototype(broker);
-  bound_function_without_constructor_map_->SerializePrototype(broker);
+  if (!bound_function_with_constructor_map_->should_access_heap()) {
+    bound_function_with_constructor_map_->AsMap()->SerializePrototype(broker);
+  }
+  if (!bound_function_without_constructor_map_->should_access_heap()) {
+    bound_function_without_constructor_map_->AsMap()->SerializePrototype(
+        broker);
+  }
 
   DCHECK(function_maps_.empty());
   int const first = Context::FIRST_FUNCTION_MAP_INDEX;
   int const last = Context::LAST_FUNCTION_MAP_INDEX;
   function_maps_.reserve(last + 1 - first);
   for (int i = first; i <= last; ++i) {
-    function_maps_.push_back(broker->GetOrCreateData(context->get(i))->AsMap());
+    function_maps_.push_back(broker->GetOrCreateData(context->get(i)));
   }
 
   scope_info_ = broker->GetOrCreateData(context->scope_info());
 }
 
 void JSFunctionRef::Serialize() {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsJSFunction()->Serialize(broker());
 }
 
 bool JSBoundFunctionRef::serialized() const {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return true;
   return data()->AsJSBoundFunction()->serialized();
 }
 
 bool JSFunctionRef::serialized() const {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return true;
   return data()->AsJSFunction()->serialized();
 }
@@ -4283,7 +4231,6 @@ JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
   }
 
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -4295,28 +4242,30 @@ JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
     return JSArrayRef(broker(), template_object);
   }
 
-  JSArrayData* array =
+  ObjectData* array =
       data()->AsSharedFunctionInfo()->GetTemplateObject(source.slot);
   if (array != nullptr) return JSArrayRef(broker(), array);
 
   CHECK_EQ(policy, SerializationPolicy::kSerializeIfNeeded);
-  CHECK(broker()->SerializingAllowed());
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
 
   Handle<JSArray> template_object =
       TemplateObjectDescription::GetTemplateObject(
           broker()->isolate(), broker()->target_native_context().object(),
           description.object(), object(), source.slot.ToInt());
-  array = broker()->GetOrCreateData(template_object)->AsJSArray();
+  array = broker()->GetOrCreateData(template_object);
   data()->AsSharedFunctionInfo()->SetTemplateObject(source.slot, array);
   return JSArrayRef(broker(), array);
 }
 
 void SharedFunctionInfoRef::SerializeFunctionTemplateInfo() {
+  if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsSharedFunctionInfo()->SerializeFunctionTemplateInfo(broker());
 }
 
 void SharedFunctionInfoRef::SerializeScopeInfoChain() {
+  if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsSharedFunctionInfo()->SerializeScopeInfoChain(broker());
 }
@@ -4324,7 +4273,6 @@ void SharedFunctionInfoRef::SerializeScopeInfoChain() {
 base::Optional<FunctionTemplateInfoRef>
 SharedFunctionInfoRef::function_template_info() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     if (object()->IsApiFunction()) {
       return FunctionTemplateInfoRef(
           broker(), handle(object()->function_data(), broker()->isolate()));
@@ -4344,7 +4292,6 @@ int SharedFunctionInfoRef::context_header_size() const {
 
 ScopeInfoRef SharedFunctionInfoRef::scope_info() const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     AllowHandleAllocationIf allow_handle_allocation(data()->kind(),
                                                     broker()->mode());
     AllowHandleDereferenceIf allow_handle_dereference(data()->kind(),
@@ -4356,7 +4303,6 @@ ScopeInfoRef SharedFunctionInfoRef::scope_info() const {
 }
 
 void JSObjectRef::SerializeObjectCreateMap() {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsJSObject()->SerializeObjectCreateMap(broker());
@@ -4403,14 +4349,12 @@ bool MapRef::serialized_prototype() const {
 }
 
 void SourceTextModuleRef::Serialize() {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsSourceTextModule()->Serialize(broker());
 }
 
 void NativeContextRef::Serialize() {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsNativeContext()->Serialize(broker());
@@ -4428,21 +4372,18 @@ bool JSTypedArrayRef::serialized() const {
 }
 
 void JSBoundFunctionRef::Serialize() {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsJSBoundFunction()->Serialize(broker());
 }
 
 void PropertyCellRef::Serialize() {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsPropertyCell()->Serialize(broker());
 }
 
 void FunctionTemplateInfoRef::SerializeCallCode() {
-  DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsFunctionTemplateInfo()->SerializeCallCode(broker());
@@ -4451,7 +4392,6 @@ void FunctionTemplateInfoRef::SerializeCallCode() {
 base::Optional<PropertyCellRef> JSGlobalObjectRef::GetPropertyCell(
     NameRef const& name, SerializationPolicy policy) const {
   if (data_->should_access_heap()) {
-    DCHECK(data_->kind() != ObjectDataKind::kUnserializedReadOnlyHeapObject);
     return GetPropertyCellFromHeap(broker(), name.object());
   }
   ObjectData* property_cell_data = data()->AsJSGlobalObject()->GetPropertyCell(
@@ -5225,13 +5165,11 @@ void ElementAccessFeedback::AddGroup(TransitionGroup&& group) {
 }
 
 std::ostream& operator<<(std::ostream& os, const ObjectRef& ref) {
-  if (ref.data_->kind() == ObjectDataKind::kUnserializedHeapObject ||
-      !FLAG_concurrent_recompilation) {
+  if (!FLAG_concurrent_recompilation) {
     // We cannot be in a background thread so it's safe to read the heap.
     AllowHandleDereference allow_handle_dereference;
     return os << ref.data() << " {" << ref.object() << "}";
-  } else if (ref.data_->kind() ==
-             ObjectDataKind::kUnserializedReadOnlyHeapObject) {
+  } else if (ref.data_->should_access_heap()) {
     AllowHandleDereferenceIf allow_handle_dereference(ref.data()->kind(),
                                                       ref.broker()->mode());
     return os << ref.data() << " {" << ref.object() << "}";
@@ -5266,7 +5204,7 @@ PropertyAccessInfo JSHeapBroker::GetPropertyAccessInfo(
   PropertyAccessInfo access_info = factory.ComputePropertyAccessInfo(
       map.object(), name.object(), access_mode);
   if (is_concurrent_inlining_) {
-    CHECK(SerializingAllowed());
+    CHECK_EQ(mode(), kSerializing);
     TRACE(this, "Storing PropertyAccessInfo for "
                     << access_mode << " of property " << name << " on map "
                     << map);
