@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "282e685b_e703d0a4",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-10T13:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c7b222_13dac538",
+      "range": {
+        "startLine": 263,
+        "startChar": 30,
+        "endLine": 263,
+        "endChar": 54
+      },
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8226ab23_606e996d",
         "filename": "src/diagnostics/objects-debug.cc",
         "patchSetId": 14
@@ -53,6 +77,41 @@
       "writtenOn": "2020-09-10T06:29:18Z",
       "side": 1,
       "message": "Perhaps also check \u003e\u003d 0.",
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9048e544_711a9a41",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-10T13:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8226ab23_606e996d",
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1b515c9_61f30379",
+        "filename": "src/regexp/regexp-utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-10T13:48:19Z",
+      "side": 1,
+      "message": "Do you think this belongs here? I also thought about moving it to regexp-error.h. It used to be in regexp.cc, but now it\u0027s also needed in experimental.cc.",
       "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -82,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "0448f52b_0d4b52f4",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-10T13:48:19Z",
+      "side": 1,
+      "message": "Nice catch, looks that that\u0027s what caused those two remaining test failures.",
+      "parentUuid": "218bda84_d8b53f39",
+      "range": {
+        "startLine": 898,
+        "startChar": 23,
+        "endLine": 898,
+        "endChar": 24
+      },
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c00b12d_25f45a26",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 14
@@ -105,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "a8bd9cac_2050d9dd",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-10T13:48:19Z",
+      "side": 1,
+      "message": "Yep, good idea.",
+      "parentUuid": "2c00b12d_25f45a26",
+      "range": {
+        "startLine": 326,
+        "startChar": 13,
+        "endLine": 327,
+        "endChar": 56
+      },
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1709189_d40845ad",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 14
@@ -119,6 +226,24 @@
       "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ed20e9_8dd61c4a",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-10T13:48:19Z",
+      "side": 1,
+      "message": "They weren\u0027t; should be fixed now. I\u0027ve also declared Compile as V8_WARN_UNUSED_RESULT.",
+      "parentUuid": "d1709189_d40845ad",
+      "revId": "8218d7190ce0ad8b08633ecb2032e27191f52ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
