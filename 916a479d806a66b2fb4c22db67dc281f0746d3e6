@@ -102,6 +102,24 @@
       "revId": "916a479d806a66b2fb4c22db67dc281f0746d3e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38f0150b_1ada35f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-10T08:07:08Z",
+      "side": 1,
+      "message": "It\u0027s a bit of an undertaking, but you\u0027re welcome to it. The best thing to do would be to write a short design doc for how you imagine it could be refactored, and send it to v8-dev+design@googlegroups.com. There we could discuss that design overall before going too deep into implementation details.",
+      "parentUuid": "eaa043dc_466616ec",
+      "revId": "916a479d806a66b2fb4c22db67dc281f0746d3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
