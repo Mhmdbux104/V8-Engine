@@ -155,6 +155,24 @@
       "revId": "e4cc80c0165c9f019ae0d08120febbd408efcbfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b2c0dee_fc56620b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-09-10T16:07:12Z",
+      "side": 1,
+      "message": "+1 on landing the fix that Ulan suggested first. It\u0027ll take me a little longer to  fix the root issue so it\u0027s great if we can at least fix this crash first!\n\nFixing the root issue involves potentially changing the V8 heap page size which has performance implications and make AArch64 linux quite different from Android/ChromeOS. So I\u0027m also looking into alternative ways to fix this to see if we can avoid it.\n\nCould you add \"Bug: v8:10808\" at the end of the commit message just before the ChangeID? That way we can track this commit as part of the work to make V8 happy with AArch64 system with 64k OS pages.\n\nThanks a lot!",
+      "parentUuid": "5620ec2c_6c102424",
+      "revId": "e4cc80c0165c9f019ae0d08120febbd408efcbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
