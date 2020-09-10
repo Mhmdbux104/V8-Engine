@@ -137,6 +137,24 @@
       "revId": "e4cc80c0165c9f019ae0d08120febbd408efcbfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5620ec2c_6c102424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-10T13:06:14Z",
+      "side": 1,
+      "message": "I think we can land the fix for the large_object flag in any case, so that it is consistent throughout the function.\n\nPierre\u0027s fix will make the code_space branch for large_object_threshold a no-op and then we can remove it.",
+      "parentUuid": "d12c81b9_ad1c8f83",
+      "revId": "e4cc80c0165c9f019ae0d08120febbd408efcbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
