@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "94179b20_6c8a610b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:52:06Z",
+      "side": 1,
+      "message": "LGTM, thanks.\n\nThere is some ASAN redness but it seems to be related to wasm. If the second run comes red too maybe a rebase would solve it ",
+      "revId": "187ccc8289ea65a5a63b16503c4e046fffa2ac49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bd66ab5_2932098c",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -70,6 +87,30 @@
       "revId": "187ccc8289ea65a5a63b16503c4e046fffa2ac49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2843139a_f443875a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-10T08:52:06Z",
+      "side": 1,
+      "message": "Ack. So the loop above loops through Objects and here we are looping through ObjectData and if it is a data that we care about, we continue looping.",
+      "parentUuid": "ba10b0e7_4530820f",
+      "range": {
+        "startLine": 2359,
+        "startChar": 2,
+        "endLine": 2359,
+        "endChar": 63
+      },
+      "revId": "187ccc8289ea65a5a63b16503c4e046fffa2ac49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
