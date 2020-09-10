@@ -16,6 +16,23 @@
       "revId": "39a039dd4f16139a930059dff662a1d02e1c5abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6469931_6cc7b703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-10T13:38:36Z",
+      "side": 1,
+      "message": "lgtm \\o/\n\nLooking forward to finch results.",
+      "revId": "39a039dd4f16139a930059dff662a1d02e1c5abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
