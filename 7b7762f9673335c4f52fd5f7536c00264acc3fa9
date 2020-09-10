@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "48f37783_0f815ceb",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-10T12:52:59Z",
+      "side": 1,
+      "message": "I think it applies to all mutexes of DebugInfo, to prevent lock inversions with the NativeModule. Maybe the name of the mutex makes it more obvious that it is not meant to be held during compilation, but having the comment does not hurt IMO.",
+      "parentUuid": "2cabb3f8_9f0738af",
+      "revId": "7b7762f9673335c4f52fd5f7536c00264acc3fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8efffd11_02bb804a",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 3
@@ -50,6 +68,24 @@
       "revId": "7b7762f9673335c4f52fd5f7536c00264acc3fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b931830c_9e37588e",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-10T12:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8efffd11_02bb804a",
+      "revId": "7b7762f9673335c4f52fd5f7536c00264acc3fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
