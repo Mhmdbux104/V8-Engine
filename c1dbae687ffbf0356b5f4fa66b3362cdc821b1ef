@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86544d04_f62fddaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-10T10:08:47Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "c1dbae687ffbf0356b5f4fa66b3362cdc821b1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f7a4a4f_b5c7172c",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-10T10:08:47Z",
+      "side": 1,
+      "message": "Given that the alternative is UNREACHABLE, this could be a DCHECK: \n\n    DCHECK(!prop.empty());\n    THROW_NEW_ERROR(...);\n\nBy the same reasoning, line 1759 could be replaced with:\n\n    if (prop.empty()) {\n      DCHECK_NE(skeleton.find(\"S\"), std::string::npos);\n      prop.assign(\"fractionalSecondDigits\");\n    }",
+      "range": {
+        "startLine": 1762,
+        "startChar": 6,
+        "endLine": 1762,
+        "endChar": 26
+      },
+      "revId": "c1dbae687ffbf0356b5f4fa66b3362cdc821b1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
