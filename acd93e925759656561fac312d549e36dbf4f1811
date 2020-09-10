@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f054d8e5_19ad8747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-10T19:03:56Z",
+      "side": 1,
+      "message": "Looks like the CL is no longer relevant. Removing myself from the reviewers to clean up my review queue.",
+      "revId": "acd93e925759656561fac312d549e36dbf4f1811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
