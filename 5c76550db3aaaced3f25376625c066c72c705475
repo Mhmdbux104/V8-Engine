@@ -16,6 +16,23 @@
       "revId": "5c76550db3aaaced3f25376625c066c72c705475",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c882e209_ec1c1a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-10T07:47:25Z",
+      "side": 1,
+      "message": "Dear Tom, can you PTAL at this CL, especially the part about arm/arm64 support for Windows? Here\u0027s the general design doc: https://docs.google.com/document/d/1SAHn7d8M7CoazTd1laVF8gduFC_ikZWiYuytrR9c4Oc/edit#",
+      "revId": "5c76550db3aaaced3f25376625c066c72c705475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
