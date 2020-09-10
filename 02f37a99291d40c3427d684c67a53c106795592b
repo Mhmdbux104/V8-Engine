@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "43caf869_0c9c4ad9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-10T09:06:03Z",
+      "side": 1,
+      "message": "The plan sounds good. \n\nWith regards to the None marker check, if the optimized code slot was cleared that would be a bug (it would mean new JSFunctions for the SFI wouldnt use the tiered up code), and it would be easier to spot if it caused mid-tier code to bailout here, so I\u0027d prefer we didn\u0027t add this check if we go down this route.\n\nAs I said, happy for this to be the approach right now, but please make the check very specific to NCI (i.e. remove the new CodeKindCompilationUsesOptimizationMarker function and just check for the code being NCI here) and add a comment as to why we need to do this for NCI mid-tier code right now.",
+      "parentUuid": "0d4b6f38_5db243cb",
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08b49d68_2360ecc2",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 8
