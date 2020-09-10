@@ -67,6 +67,23 @@
       "revId": "e4cc80c0165c9f019ae0d08120febbd408efcbfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58181aa7_efa4d490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-10T11:56:02Z",
+      "side": 1,
+      "message": "Thanks for the patch!\n\nRegisterNewlyAllocatedCodeObject should never be called for a large object.\n\nI see a bug in Heap::AllocateRaw where the large_object flag is not set properly for code objects:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/heap-inl.h;l\u003d219;drc\u003d5f6aa2e5bfd9f346d1c08df94a40d3c8518b1ec3\n\nSo the guard of RegisterNewlyAllocatedCodeObject later on does not work:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/heap-inl.h;l\u003d243;drc\u003d5f6aa2e5bfd9f346d1c08df94a40d3c8518b1ec3\n\nA fix would be to set the large_object flag correctly for code objects:\n\nsize_t large_object_threshold \u003d kMaxRegularHeapObjectSize;\nif (AllocationType::kCode \u003d\u003d type) large_object_threshold \u003d std::min(large_object_threshold,  code_space()-\u003eAreaSize());\nbool large_object \u003d size_in_bytes \u003e large_object_threshold;\n",
+      "revId": "e4cc80c0165c9f019ae0d08120febbd408efcbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
