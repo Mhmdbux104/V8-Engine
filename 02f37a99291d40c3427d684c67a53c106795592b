@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "0d4b6f38_5db243cb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-10T05:28:46Z",
+      "side": 1,
+      "message": "\u003e That wasn\u0027t the check I was considering. I was thinking:\n\u003e   if (marker \u003d\u003d \u003cweak ref to current code constant\u003e) fallthough;\n\u003e   if (marker \u003d\u003d queued) fallthrough;\n\u003e   tail IET;\n\nYes that version is also possible, just embedding a self-reference from graph phases is not currently implemented (it shouldn\u0027t be too hard since we already do it in macro assembler). I also don\u0027t know if there\u0027s complications about embedding weak constants. One could embed strong, but then the check also needs to do the weak-to-strong conversion.\n\nJust to clarify, I do agree these kinds of checks make sense (and will be needed for TP), I just don\u0027t want to prop them on top of this CL.\n\n\u003e \n\u003e We don\u0027t need to check for none or any other markers since it shouldn\u0027t be none if it is holding the NCI (or mid-tier) code.\n\nPossibly, but with the amount of complication going on in OptimizationMarker, I\u0027m not sure that something couldn\u0027t clear the cache at some point, causing None to appear. Would need to investigate.\n\n\u003e My opinion is if we are treating NCI like a mid-tier for testing purposes, then it should be as similar as possible to TurboProp in tier-up approach so we don\u0027t have multiple different ways of dealing with this logic, which is complicated enough as it is.\n\u003e \n\nAgreed, multiple ways don\u0027t make sense and are not the plan. The plan is, \n\n1. land this tier-up logic and use it for NCI, \n2. improve it in follow-up CLs (e.g.: not using the IET, investigating spills), and \n3. later extend it once there is a design for how TP tiers up+caches. \n\nBetween steps 1 and 3, the tier-up logic can already be used for TP, with the limitation that cached code is lost while a job is queued. After step 3, that limitation is fixed.\n\nWdyt? We can also chat offline if that helps.\n\n\u003e Either way, I don\u0027t like how this looks generic but is actually very specific to a testing mode for NCI. If you need to keep this as clearing the optimized code cache can you please make the check very specifically for NCI code.",
+      "parentUuid": "c5566642_dfbf0383",
+      "revId": "02f37a99291d40c3427d684c67a53c106795592b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08b49d68_2360ecc2",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 8
