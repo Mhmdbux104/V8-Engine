@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "01603331_dc3b07ad",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T13:48:04Z",
+      "side": 1,
+      "message": "Ok, I deleted it.",
+      "parentUuid": "40325df2_3f541e31",
+      "range": {
+        "startLine": 3276,
+        "startChar": 34,
+        "endLine": 3276,
+        "endChar": 38
+      },
+      "revId": "d1292ffe3dec4d7dd1f9f8b12cfcf4dca34b2054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2902634a_0ade3664",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 5
@@ -53,6 +77,30 @@
       "writtenOn": "2020-09-11T13:26:41Z",
       "side": 1,
       "message": "this is also constrexpr.",
+      "range": {
+        "startLine": 3452,
+        "startChar": 2,
+        "endLine": 3452,
+        "endChar": 10
+      },
+      "revId": "d1292ffe3dec4d7dd1f9f8b12cfcf4dca34b2054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9060d0_c67139b8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3452,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T13:48:04Z",
+      "side": 1,
+      "message": "It says that Non-constexpr function \u0027log2\u003cint\u003e\u0027 cannot be used in a constant expression",
+      "parentUuid": "2902634a_0ade3664",
       "range": {
         "startLine": 3452,
         "startChar": 2,
@@ -82,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "693ef62d_5d05135a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3492,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T13:48:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3077183c_92cf0dc3",
+      "revId": "d1292ffe3dec4d7dd1f9f8b12cfcf4dca34b2054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "243d4a14_0c01463c",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 5
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "16abcd8d_5c0b8311",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T13:48:04Z",
+      "side": 1,
+      "message": "Ok, I deleted %SimulateNewspaceFull then.",
+      "parentUuid": "243d4a14_0c01463c",
+      "range": {
+        "startLine": 304,
+        "startChar": 11,
+        "endLine": 304,
+        "endChar": 17
+      },
+      "revId": "d1292ffe3dec4d7dd1f9f8b12cfcf4dca34b2054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "422d500b_0b4be21a",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 5
@@ -125,6 +215,30 @@
       "revId": "d1292ffe3dec4d7dd1f9f8b12cfcf4dca34b2054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe27ff2_56a851ea",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T13:48:04Z",
+      "side": 1,
+      "message": "I deleted this too.",
+      "parentUuid": "422d500b_0b4be21a",
+      "range": {
+        "startLine": 341,
+        "startChar": 5,
+        "endLine": 341,
+        "endChar": 25
+      },
+      "revId": "d1292ffe3dec4d7dd1f9f8b12cfcf4dca34b2054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
