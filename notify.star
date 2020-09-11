@@ -2,21 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-FAILED_STEPS_EXCLUDE = [
-    "bot_update",
-    "isolate tests",
-    "package build",
-    "extract build",
-    "cleanup_temp",
-    "gsutil upload",
-    "taskkill",
-    "Failure reason",
-    "steps",
-    ".* \\(flakes\\)",
-    ".* \\(retry shards with patch\\)",
-    ".* \\(with patch\\)",
-    ".* \\(without patch\\)",
-]
+load("//lib/lib.star", "FAILED_STEPS_EXCLUDE")
 
 BRANCH_BUIDLERS = [
     "V8 Linux - builder",
@@ -104,14 +90,4 @@ luci.notifier(
         "v8-waterfall-sheriff@grotations.appspotmail.com",
     ],
     notified_by = ["ci.br.beta/%s" % b for b in BRANCH_BUIDLERS] + ["ci.br.stable/%s" % b for b in BRANCH_BUIDLERS],
-)
-
-luci.notifier(
-    name = "notify victor",
-    on_occurrence = ["FAILURE"],
-    failed_step_regexp_exclude = FAILED_STEPS_EXCLUDE,
-    notify_emails = [
-        "victorgomes@chromium.org",
-    ],
-    notified_by = ["V8 Linux64 - reverse jsargs"],
 )
