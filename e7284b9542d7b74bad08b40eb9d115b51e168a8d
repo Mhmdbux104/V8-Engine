@@ -33,6 +33,23 @@
       "revId": "e7284b9542d7b74bad08b40eb9d115b51e168a8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0670cd9b_0e94e3fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:53:24Z",
+      "side": 1,
+      "message": "lgtm modulo unexpected redness",
+      "revId": "e7284b9542d7b74bad08b40eb9d115b51e168a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
