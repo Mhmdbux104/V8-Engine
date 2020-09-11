@@ -34,6 +34,24 @@
       "revId": "44ccf0586e38a9fb4bc0e0dc752a669ccb11f5c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e811dc89_464bd031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T14:46:00Z",
+      "side": 1,
+      "message": "I think Garrett did, but you can double check. They should all support both the mastername and builder_group property and they should have equal effect.",
+      "parentUuid": "b8bdbfcc_df25b9a0",
+      "revId": "44ccf0586e38a9fb4bc0e0dc752a669ccb11f5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
