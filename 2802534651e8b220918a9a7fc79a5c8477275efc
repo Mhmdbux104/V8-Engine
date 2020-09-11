@@ -39,6 +39,30 @@
       "revId": "2802534651e8b220918a9a7fc79a5c8477275efc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e9b7f3_9655f51b",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-09-11T11:56:36Z",
+      "side": 1,
+      "message": "Done, it takes around 90 mins so I added 3 shards",
+      "parentUuid": "83728148_9e4c22e2",
+      "range": {
+        "startLine": 669,
+        "startChar": 16,
+        "endLine": 669,
+        "endChar": 25
+      },
+      "revId": "2802534651e8b220918a9a7fc79a5c8477275efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
