@@ -16,6 +16,29 @@
       "revId": "2802534651e8b220918a9a7fc79a5c8477275efc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83728148_9e4c22e2",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T08:25:09Z",
+      "side": 1,
+      "message": "You investigated a bit the runtime of these when running manually, right? Could you add some shards so that the overall estimated runtime of each of the builders goes below 30 min?",
+      "range": {
+        "startLine": 669,
+        "startChar": 16,
+        "endLine": 669,
+        "endChar": 25
+      },
+      "revId": "2802534651e8b220918a9a7fc79a5c8477275efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
