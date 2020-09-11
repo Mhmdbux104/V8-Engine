@@ -6,6 +6,7 @@
 
 #include "src/base/small-vector.h"
 #include "src/compiler/js-graph.h"
+#include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/simplified-operator.h"
 
@@ -297,12 +298,84 @@ bool BranchElimination::ControlPathConditions::LookupCondition(
       return true;
     }
   }
+  if (condition->opcode() == IrOpcode::kInt32LessThan ||
+      condition->opcode() == IrOpcode::kInt32LessThanOrEqual) {
+    // Find min and max of left and right nodes.
+    double min_left = -V8_INFINITY;
+    double max_left = V8_INFINITY;
+    double min_right = -V8_INFINITY;
+    double max_right = V8_INFINITY;
+    Int32BinopMatcher m(condition);
+    if (m.left().HasValue()) {
+      min_left = m.left().Value();
+      max_left = m.left().Value();
+    }
+    if (m.right().HasValue()) {
+      min_right = m.right().Value();
+      max_right = m.right().Value();
+    }
+    for (BranchCondition element : *this) {
+      Node* known_condition = element.condition;
+      if (!known_condition) continue;
+      if (known_condition->opcode() == IrOpcode::kInt32LessThan ||
+          known_condition->opcode() == IrOpcode::kInt32LessThanOrEqual) {
+        Int32BinopMatcher n(known_condition);
+        if (n.left().HasValue() && n.right().HasValue()) continue;
+        // If left < K.
+        if (m.left().node() == n.left().node() && n.right().HasValue()) {
+          double value = n.right().Value();
+          if (element.is_true) {
+            max_left = std::min(max_left, value);
+          } else {
+            min_left = std::max(min_left, value);
+          }
+          // If right < K.
+        } else if (m.right().node() == n.left().node() &&
+                   n.right().HasValue()) {
+          double value = n.right().Value();
+          if (element.is_true) {
+            max_right = std::min(max_right, value);
+          } else {
+            min_right = std::max(max_right, value);
+          }
+          // If K < left.
+        } else if (m.left().node() == n.right().node() && n.left().HasValue()) {
+          double value = n.left().Value();
+          if (element.is_true) {
+            min_left = std::max(min_left, value);
+          } else {
+            max_left = std::min(max_left, value);
+          }
+          // If K < right.
+        } else if (m.right().node() == n.right().node() &&
+                   n.left().HasValue()) {
+          double value = n.left().Value();
+          if (element.is_true) {
+            min_right = std::max(min_right, value);
+          } else {
+            max_right = std::min(max_right, value);
+          }
+        }
+      }
+    }
+    // Check if condition can be inferred.
+    if (max_left < min_right) {
+      *is_true = true;
+      *branch = nullptr;
+      return true;
+    }
+    if (min_left > max_right) {
+      *is_true = false;
+      *branch = nullptr;
+      return true;
+    }
+  }
   return false;
 }
 
 void BranchElimination::MarkAsSafetyCheckIfNeeded(Node* branch, Node* node) {
   // Check if {branch} is dead because we might have a stale side-table entry.
-  if (!branch->IsDead() && branch->opcode() != IrOpcode::kDead) {
+  if (branch && !branch->IsDead() && branch->opcode() != IrOpcode::kDead) {
     IsSafetyCheck branch_safety = IsSafetyCheckOf(branch->op());
     IsSafetyCheck combined_safety =
         CombineSafetyChecks(branch_safety, IsSafetyCheckOf(node->op()));
