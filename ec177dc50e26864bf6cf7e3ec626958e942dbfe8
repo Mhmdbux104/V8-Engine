@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b008255_8cbac08b",
+        "filename": "tools/system-analyzer/ic-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "nit: directly return value",
+      "range": {
+        "startLine": 133,
+        "startChar": 12,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce455f0c_f6ed72c8",
+        "filename": "tools/system-analyzer/index.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a8bda70_088ab7f8",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "You should not create new SourcePositions on the fly.\nEither there is already one coming from log-parsing, or there is nothing to click.",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d7aaea5_15635b0f",
+        "filename": "tools/system-analyzer/map-panel/map-details.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "misleading function name",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84141996_95eef66c",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "nit: move to initializeScriptDropdown",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 9
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d4f771_72e47a25",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "use arrow functions",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "051cf52e_975e08d1",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "this should be part of renderSourcePanel",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 16
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f282ff_2e40a4e3",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "only iterate over the source positions of the selected script",
+      "range": {
+        "startLine": 81,
+        "startChar": 35,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98bfb37d_5a7673e5",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "sourcePosition",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3708beb_7e44a053",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "only read from the script source directly.",
+      "range": {
+        "startLine": 85,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 56
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39115ceb_c12b3114",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "not necessary, build the final source from scratch.\nThis should also help with readability:\n\n  let sourceNode \u003d \u003cdiv\u003e...\u003c/div\u003e;\n  let sourceText \u003d this.script.source.split(...);\n  let lineNode \u003d createLineNode()\n  let currentRow \u003d 0;\n  let currentCol \u003d 0\n  for (const sourcePosition of this.script.sourcePositions) {\n    1. create newLine node if we\u0027re no longer on the same one\n    2. add textNode with lastCol to current sourcePosition col\n    3. add marker\n    4. increment currentCol  \n}",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49de6d72_82eefb58",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "this seems to re-add all markers if we highlight a source position, this seems wrong (Maybe I misread it).",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a34151_3701cbfe",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-11T10:07:31Z",
+      "side": 1,
+      "message": "I think we should only be able to highlight source positions that do exist in the original log.\nThis should simplify this code a lot.",
+      "range": {
+        "startLine": 127,
+        "startChar": 41,
+        "endLine": 128,
+        "endChar": 42
+      },
+      "revId": "ec177dc50e26864bf6cf7e3ec626958e942dbfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
