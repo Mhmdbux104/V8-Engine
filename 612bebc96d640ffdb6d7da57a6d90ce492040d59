@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbb33331_fed92293",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-09-11T21:54:52Z",
+      "side": 1,
+      "message": "Couldn\u0027t we implement these using the existing min/max? Or is that handled further up?",
+      "range": {
+        "startLine": 2360,
+        "startChar": 0,
+        "endLine": 2368,
+        "endChar": 1
+      },
+      "revId": "612bebc96d640ffdb6d7da57a6d90ce492040d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
