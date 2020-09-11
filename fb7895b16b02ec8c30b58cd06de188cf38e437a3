@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "752e308a_759a48bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-11T03:44:45Z",
+      "side": 1,
+      "message": "Hey Georg, \n\nThis is ugly prototype but early feedback is really helpful to me 😊 Still very new to Turbofan.\n\nI also have some questions:\n1. At branch elimination pass, I saw graph with nodes of 32bits representation (e.g. Int32LessThan) but the inputs are of 64bits representation (e.g. Int64Constants). How should I make sense of it?\nExample:\nfunction f(n) {\n  if (n \u003e 5) {\n    if (n \u003c 3) return true;\n  }\n  return false;\n}\n\n2. ",
+      "revId": "fb7895b16b02ec8c30b58cd06de188cf38e437a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
