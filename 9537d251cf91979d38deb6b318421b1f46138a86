@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "72d210b0_1d049894",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-11T08:39:48Z",
+      "side": 1,
+      "message": "UNREACHABLE()",
+      "range": {
+        "startLine": 2376,
+        "startChar": 6,
+        "endLine": 2376,
+        "endChar": 19
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b34a8151_11b74809",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 5
@@ -157,6 +180,29 @@
     },
     {
       "key": {
+        "uuid": "a821587b_a81585b4",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3753,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-11T08:39:48Z",
+      "side": 1,
+      "message": "You can just put this below a\ncase IrOpcode::kJSWasmCall:",
+      "range": {
+        "startLine": 3751,
+        "startChar": 10,
+        "endLine": 3753,
+        "endChar": 47
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7f07c54_3d3e9c89",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 5
@@ -180,6 +226,29 @@
     },
     {
       "key": {
+        "uuid": "bf517387_6979565a",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4745,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-11T08:39:48Z",
+      "side": 1,
+      "message": "Typically, when nodes are visited in SL, the output representation of the inputs is not inspected (I think there is no guarantee that it has reached a fixpoint yet), but instead when a node is visited, it tells the RC how it expects every single one of its inputs with the help of UseInfo (there are a few exceptions, e.g. for FrameStates).\n\nThis could do the right thing here, as long as VisitNode(input) is not doing anything crazy during LOWER itself. But it is still somewhat contrary to the strategy and I\u0027m afraid these sorts of exceptions to the rules makes SL/RC not easier to understand and maintain.",
+      "range": {
+        "startLine": 4744,
+        "startChar": 4,
+        "endLine": 4745,
+        "endChar": 67
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ee67a15_1aa0aef6",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 5
@@ -196,6 +265,52 @@
         "startChar": 5,
         "endLine": 4792,
         "endChar": 23
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86d13a5_fe0dc40c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4792,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-11T08:39:48Z",
+      "side": 1,
+      "message": "The loop ends before first_effect_index, so how can it do Effect and Control?",
+      "range": {
+        "startLine": 4792,
+        "startChar": 2,
+        "endLine": 4792,
+        "endChar": 24
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d29ff684_bf5fda75",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4794,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-11T08:39:48Z",
+      "side": 1,
+      "message": "Is this correct? What is at FirstContextIndex - 1?",
+      "range": {
+        "startLine": 4794,
+        "startChar": 15,
+        "endLine": 4794,
+        "endChar": 58
       },
       "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
