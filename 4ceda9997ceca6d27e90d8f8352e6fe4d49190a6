@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "2780a99d_647422d6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3416,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-11T14:16:13Z",
+      "side": 1,
+      "message": "Just saw that you reset the actual register. Andreas is this what you meant? I interpreted your comment as resetting the C++ return_count variable to \"no_reg\" which makes more sense to me.",
+      "parentUuid": "e9e99600_fd5251d7",
+      "range": {
+        "startLine": 3416,
+        "startChar": 32,
+        "endLine": 3416,
+        "endChar": 44
+      },
+      "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc62e923_c048c623",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3

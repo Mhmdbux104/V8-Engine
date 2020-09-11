@@ -33,6 +33,23 @@
       "revId": "bd487ea610de34c06541c8748556ce240e751684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eea405a7_c25e246c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3634,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-11T14:16:13Z",
+      "side": 1,
+      "message": "We could add a \"__ int3()\" here, this way if an unhandled type is passed we would fail explicitly instead of silently falling through to the \"i32\" case.",
+      "revId": "bd487ea610de34c06541c8748556ce240e751684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
