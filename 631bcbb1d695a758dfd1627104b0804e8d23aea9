@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe4ae2aa_e362feaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T14:44:09Z",
+      "side": 1,
+      "message": "nit: dimensions\n\nAlso since this is on master branch be more generic in the title. E.g.:\n[test] Prepare presubmit for mac-on-arm configs",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "631bcbb1d695a758dfd1627104b0804e8d23aea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ebc839_15207773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T14:44:09Z",
+      "side": 1,
+      "message": "Belated comment...",
+      "revId": "631bcbb1d695a758dfd1627104b0804e8d23aea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
