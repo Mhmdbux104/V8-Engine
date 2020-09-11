@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30c066e7_741dd60f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115919
+      },
+      "writtenOn": "2020-09-11T08:13:51Z",
+      "side": 1,
+      "message": "Could you take a look?\nI\u0027m new to edit v8, so if I\u0027m missing something please let me know.\n\nThank you for your help and review in advance,\n- hidehiko",
+      "revId": "e165ed807791ede04e514b83de5628ae1aa4a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
