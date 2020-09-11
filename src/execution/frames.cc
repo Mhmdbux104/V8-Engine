@@ -1288,6 +1288,15 @@ int JavaScriptFrame::ComputeParametersCount() const {
   return function().shared().internal_formal_parameter_count();
 }
 
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+int JavaScriptFrame::ComputeActualArgumentCount() const {
+  DCHECK(can_access_heap_objects() &&
+         isolate()->heap()->gc_state() == Heap::NOT_IN_GC);
+  return static_cast<int>(
+      Memory<intptr_t>(fp() + StandardFrameConstants::kArgCOffset));
+}
+#endif
+
 Handle<FixedArray> JavaScriptFrame::GetParameters() const {
   if (V8_LIKELY(!FLAG_detailed_error_stack_trace)) {
     return isolate()->factory()->empty_fixed_array();
