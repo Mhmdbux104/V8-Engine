@@ -16,6 +16,29 @@
       "revId": "a9db64c1d944228c7817ab2f9f34a043738656eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07927369_3036d77d",
+        "filename": "builders/branch_coverage/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T13:27:18Z",
+      "side": 1,
+      "message": "nit: Maybe we can find a less ambiguous name. Since there is the concept of code coverage and there are code-coverage builder in Chromium, this is a bit confusing.\n\nFeel free to think about it in a different CL. Otherwise I\u0027m happy to see the line count going down.",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "a9db64c1d944228c7817ab2f9f34a043738656eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
