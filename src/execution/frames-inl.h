@@ -321,6 +321,14 @@ inline StandardFrame* StackTraceFrameIterator::frame() const {
   return static_cast<StandardFrame*>(frame);
 }
 
+inline int StackTraceFrameIterator::frameFunctionCount() const {
+  DCHECK(!done());
+  if (!iterator_.frame()->is_optimized()) return 1;
+  std::vector<SharedFunctionInfo> infos;
+  OptimizedFrame::cast(iterator_.frame())->GetFunctions(&infos);
+  return infos.size();
+}
+
 bool StackTraceFrameIterator::is_javascript() const {
   return frame()->is_java_script();
 }
