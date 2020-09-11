@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "878d1f42_5e6382cb",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-11T12:21:59Z",
+      "side": 1,
+      "message": "We only care if the length is bigger than element_size (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-call-reducer.cc;l\u003d7335;drc\u003df8061c6c662dc7df162a4f88d5590d988816419c). If it gets set to 0 that shouldn\u0027t cause issues because it would be smaller than element_size.\n\nIn any case, I changed it to read the value only once.",
+      "parentUuid": "9d40c3fb_da658816",
+      "revId": "d7960d4da4146f61df1187dd14f277f450ae4fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3c35936_166aded3",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
@@ -68,6 +86,24 @@
       "revId": "d7960d4da4146f61df1187dd14f277f450ae4fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048c6cfb_4d6deffd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-11T12:21:59Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "a3c35936_166aded3",
+      "revId": "d7960d4da4146f61df1187dd14f277f450ae4fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
