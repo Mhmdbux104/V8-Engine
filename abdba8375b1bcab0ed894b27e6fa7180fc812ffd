@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8244c87_9c401c43",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-11T14:43:42Z",
+      "side": 1,
+      "message": "I think doing it for the right side is not necessary but I prefer to keep it for clarity.",
+      "revId": "abdba8375b1bcab0ed894b27e6fa7180fc812ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
