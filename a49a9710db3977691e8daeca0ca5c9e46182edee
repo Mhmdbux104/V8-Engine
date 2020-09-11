@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fd6ce75_ead39b6b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 0,
+      "message": "Please keep these asserts. They are about ArgumentsAdaptorTrampoline calling convention which is unrelated to your CL.",
+      "revId": "a49a9710db3977691e8daeca0ca5c9e46182edee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5e560d7_e0cd1a5b",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "While you are here, please:\n  \u003d LoadJSFunctionContext(target);",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff833be5_42e72a0b",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "LoadJSFunctionSharedFunctionInfo(target)\n\nI also think you can drop const as we are not using them widely in CSA code.",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4dfd1a4_0d62357a",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "LoadSharedFunctionInfoFormalParameterCount(shared)",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0598af1c_06888906",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these changes be V8_NO_ARGUMENTS_ADAPTOR-dependent?",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "652c304c_64ee88cb",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "Maybe something like params_size?",
+      "range": {
+        "startLine": 926,
+        "startChar": 11,
+        "endLine": 926,
+        "endChar": 16
+      },
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9476df_11e8aca0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "// Get the size of the formal parameters + receiver (in bytes).",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5cd0ee2_e05f57eb",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "Maybe actual_params_size or actual_args_size?",
+      "range": {
+        "startLine": 932,
+        "startChar": 11,
+        "endLine": 932,
+        "endChar": 28
+      },
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd7f62be_4e3a2545",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "count (not including receiver)",
+      "range": {
+        "startLine": 933,
+        "startChar": 30,
+        "endLine": 933,
+        "endChar": 46
+      },
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f327f137_91f7611d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "// Compute the size of the actual parameters + receiver (in bytes).",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0521f89_5315ee66",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "cmpl would be enough here.",
+      "range": {
+        "startLine": 2373,
+        "startChar": 4,
+        "endLine": 2373,
+        "endChar": 8
+      },
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d69cfa59_084533a9",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "Random thought: it would be so much simpler if both formal and actual parameter counts included receiver. This would allow us to define kDontAdaptArgumentsSentinel as 0 and thus this last check would cover both \"don\u0027t adapt\" and \"overapplication\" cases.",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7ffb3b_3a8d1e2b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "This jmp is not necessary:\n// Fall-through to the loop body because there are non-zero words to copy.",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a4f283a_8decccd1",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T11:47:11Z",
+      "side": 1,
+      "message": "I have a feeling this should be \n  return actual_argc;\n\nSee GetFrameArguments and GetCallerArguments (didn\u0027t check the other use cases).",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
