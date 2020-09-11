@@ -2,9 +2,10 @@
 Use of this source code is governed by a BSD-style license that can be
 found in the LICENSE file. -->
 
+<head>
+  <link href="./index.css" rel="stylesheet">
+</head>
 <style>
-  @import "./index.css";
-
   pre.scriptNode {
     white-space: pre-wrap;
   }
@@ -28,6 +29,10 @@ found in the LICENSE file. -->
 </style>
 <div class="panel">
   <h2>Source Panel</h2>
+  <div class="script-dropdown">
+    <label for="scripts-label">Scripts:</label>
+    <select id="script-dropdown"></select>
+  </div>
   <div id="script">
     <pre class="scripNode"></pre>
   </div>

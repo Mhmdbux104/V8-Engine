@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 import { V8CustomElement, defineCustomElement } from "../helper.mjs";
 import { FocusEvent } from "../events.mjs";
-import { SourcePositionLogEvent } from "../log/sourcePosition.mjs";
+import { SourcePosition } from "../log/sourcePosition.mjs";
 
 defineCustomElement(
   "./map-panel/map-details",
@@ -39,25 +39,24 @@ defineCustomElement(
         }
         this.#filePositionNode.innerText = clickableDetails;
         this.#filePositionNode.classList.add("clickable");
+        this.#filePositionNode.entry = map;
         this.mapDetails.innerText = details;
       }
 
-      handleFilePositionClick() {
+      handleFilePositionClick(e) {
         let filePosition =
-          this.createSourcePositionLogEvent(
-            this.selectedMap.type, this.selectedMap.time,
-            this.selectedMap.filePosition, this.selectedMap.script);
+          this.createSourcePositionLogEvent(this.selectedMap.filePosition,
+            this.selectedMap.script, e.target.entry);
         this.dispatchEvent(new FocusEvent(filePosition));
       }
 
-      createSourcePositionLogEvent(type, time, filePositionLine, script) {
+      createSourcePositionLogEvent(filePositionLine, script, map) {
         // remove token
         if (!(/\s/.test(filePositionLine))) return;
         filePositionLine = filePositionLine.split(' ');
-        let [file, line, col] = filePositionLine[1].split(':');
-        let filePosition = new SourcePositionLogEvent(type, time,
-          file, line, col, script);
-        return filePosition
+        let [_, line, col] = filePositionLine[1].split(':');
+        let filePosition = new SourcePosition(script, line, col, [map]);
+        return filePosition;
       }
     }
 );

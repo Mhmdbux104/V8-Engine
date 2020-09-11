@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import { MapLogEvent, Edge } from "./log/map.mjs";
+import { SourcePosition } from "./log/sourcePosition.mjs";
 import { IcLogEvent } from "./log/ic.mjs";
 import { Timeline } from './timeline.mjs';
 
@@ -14,6 +15,7 @@ class Processor extends LogReader {
   #profile = new Profile();
   #mapTimeline = new Timeline();
   #icTimeline = new Timeline();
+  #sourcePositions = [];
   #formatPCRegexp = /(.*):[0-9]+:[0-9]+$/;
   MAJOR_VERSION = 7;
   MINOR_VERSION = 6;
@@ -52,7 +54,7 @@ class Processor extends LogReader {
       'map': {
         parsers: [
           parseString, parseInt, parseString, parseString, parseInt, parseInt,
-          parseString, parseString, parseString
+          parseInt, parseString, parseString
         ],
         processor: this.processMap
       },
@@ -154,10 +156,6 @@ class Processor extends LogReader {
     });
   }
 
-  addEntry(entry) {
-    this.entries.push(entry);
-  }
-
   /**
    * Parser for dynamic code optimization state.
    */
@@ -220,6 +218,19 @@ class Processor extends LogReader {
     return entry.getState() + array[1];
   }
 
+  processSourcePosition(script, line, column, entry) {
+    if (!script) return;
+    let sourcePosition = script.getSourcePosition(line, column);
+    if (!sourcePosition) {
+      sourcePosition =
+        new SourcePosition(script, line, column, [entry]);
+      script.addSourcePosition(line, column, sourcePosition);
+      this.#sourcePositions.push(sourcePosition);
+    } else {
+      sourcePosition.addEntry(entry);
+    }
+  }
+
   processPropertyIC(
     type, pc, time, line, column, old_state, new_state, map, key, modifier,
     slow_reason) {
@@ -230,8 +241,13 @@ class Processor extends LogReader {
     let entry = new IcLogEvent(
       type, fnName, time, line, column, key, old_state, new_state, map,
       slow_reason, script);
-    //TODO(zcankara) Process sourcePosition
+    this.processSourcePosition(script, line, column, entry);
     this.#icTimeline.push(entry);
+  }
+
+
+  get sourcePositions() {
+    return this.#sourcePositions;
   }
 
   functionName(pc) {
@@ -266,11 +282,14 @@ class Processor extends LogReader {
     if (type === 'Deprecate') return this.deprecateMap(type, time_, from);
     let from_ = this.getExistingMap(from, time_);
     let to_ = this.getExistingMap(to, time_);
-    //TODO(zcankara) Process sourcePosition
     let edge = new Edge(type, name, reason, time, from_, to_);
     to_.filePosition = this.formatPC(pc, line, column);
     let fileName = this.processFileName(to_.filePosition);
-    to_.script = this.getScript(fileName);
+    let script = this.getScript(fileName);
+    to_.script = script;
+    if (fileName) {
+      this.processSourcePosition(script, line, column, to_);
+    }
     edge.finishSetup();
   }
 
@@ -292,7 +311,6 @@ class Processor extends LogReader {
 
   createMap(id, time) {
     let map = new MapLogEvent(id, time);
-    //TODO(zcankara) Process sourcePosition
     this.#mapTimeline.push(map);
     return map;
   }
