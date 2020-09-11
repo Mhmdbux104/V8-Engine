@@ -2342,6 +2342,7 @@ class Heap {
 
   // The allocator interface.
   friend class Factory;
+  friend class DeserializerAllocator;
 
   // The Isolate constructs us.
   friend class Isolate;

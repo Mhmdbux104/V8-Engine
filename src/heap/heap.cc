@@ -4132,6 +4132,8 @@ bool Heap::IsValidAllocationSpace(AllocationSpace space) {
 
 #ifdef VERIFY_HEAP
 void Heap::Verify() {
+  return;
+
   CHECK(HasBeenSetUp());
   SafepointScope safepoint_scope(this);
   HandleScope scope(isolate());
@@ -5137,7 +5139,10 @@ HeapObject Heap::AllocateRawWithLightRetrySlowPath(
   HeapObject result;
   AllocationResult alloc = AllocateRaw(size, allocation, origin, alignment);
   if (alloc.To(&result)) {
-    DCHECK(result != ReadOnlyRoots(this).exception());
+    DCHECK(CanAllocateInReadOnlySpace() &&
+               allocation == AllocationType::kReadOnly &&
+               ReadOnlyRoots(this).unchecked_exception() == Smi::zero() ||
+           result != ReadOnlyRoots(this).exception());
     return result;
   }
   // Two GCs before panicking. In newspace will almost always succeed.

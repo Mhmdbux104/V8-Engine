@@ -27,13 +27,11 @@ class SerializerDeserializer : public RootVisitor {
     HotObjectsList() = default;
 
     void Add(HeapObject object) {
-      DCHECK(!AllowHeapAllocation::IsAllowed());
       circular_queue_[index_] = object;
       index_ = (index_ + 1) & kSizeMask;
     }
 
     HeapObject Get(int index) {
-      DCHECK(!AllowHeapAllocation::IsAllowed());
       DCHECK(!circular_queue_[index].is_null());
       return circular_queue_[index];
     }
@@ -72,8 +70,8 @@ class SerializerDeserializer : public RootVisitor {
 // clang-format off
 #define UNUSED_SERIALIZER_BYTE_CODES(V)                           \
   V(0x05) V(0x06) V(0x07) V(0x0d) V(0x0e) V(0x0f)                 \
-  /* Free range 0x2a..0x2f */                                     \
-  V(0x2a) V(0x2b) V(0x2c) V(0x2d) V(0x2e) V(0x2f)                 \
+  /* Free range 0x29..0x2f */                                     \
+  V(0x29) V(0x2a) V(0x2b) V(0x2c) V(0x2d) V(0x2e) V(0x2f)         \
   /* Free range 0x30..0x3f */                                     \
   V(0x30) V(0x31) V(0x32) V(0x33) V(0x34) V(0x35) V(0x36) V(0x37) \
   V(0x38) V(0x39) V(0x3a) V(0x3b) V(0x3c) V(0x3d) V(0x3e) V(0x3f) \
@@ -126,8 +124,10 @@ class SerializerDeserializer : public RootVisitor {
 
     // 0x00..0x04  Allocate new object, in specified space.
     kNewObject = 0x00,
-    // 0x08..0x0c  Reference to previous object from specified space.
+    // Reference to previously allocated object.
     kBackref = 0x08,
+    // Reference to an object in the read only heap.
+    kReadOnlyHeapRef,
 
     //
     // ---------- byte code range 0x10..0x27 ----------
@@ -143,16 +143,14 @@ class SerializerDeserializer : public RootVisitor {
     kReadOnlyObjectCache,
     // Do nothing, used for padding.
     kNop,
-    // Move to next reserved chunk.
-    kNextChunk,
-    // 3 alignment prefixes 0x16..0x18
-    kAlignmentPrefix = 0x16,
+    // 3 alignment prefixes 0x15..0x17
+    kAlignmentPrefix = 0x15,
     // A tag emitted at strategic points in the snapshot to delineate sections.
     // If the deserializer does not find these at the expected moments then it
     // is an indication that the snapshot and the VM do not fit together.
     // Examine the build process for architecture, version or configuration
     // mismatches.
-    kSynchronize = 0x19,
+    kSynchronize = 0x18,
     // Repeats of variable length.
     kVariableRepeat,
     // Used for embedder-allocated backing stores for TypedArrays.

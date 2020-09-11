@@ -74,7 +74,6 @@ ContextSerializer::ContextSerializer(
       serialize_embedder_fields_(callback),
       can_be_rehashed_(true) {
   InitializeCodeAddressMap();
-  allocator()->UseCustomChunkSize(FLAG_serialization_chunk_size);
 }
 
 ContextSerializer::~ContextSerializer() {
@@ -216,7 +215,6 @@ bool ContextSerializer::SerializeJSObjectWithEmbedderFields(Object obj) {
   DisallowJavascriptExecution no_js(isolate());
   DisallowCompilation no_compile(isolate());
 
-  HandleScope scope(isolate());
   Handle<JSObject> obj_handle(js_obj, isolate());
   v8::Local<v8::Object> api_obj = v8::Utils::ToLocal(obj_handle);
 
@@ -278,11 +276,8 @@ bool ContextSerializer::SerializeJSObjectWithEmbedderFields(Object obj) {
     // Restore original values from cleared fields.
     EmbedderDataSlot(js_obj, i).store_raw(isolate(),
                                           original_embedder_values[i], no_gc);
-    embedder_fields_sink_.Put(kNewObject + static_cast<int>(reference.space()),
-                              "embedder field holder");
-    embedder_fields_sink_.PutInt(reference.chunk_index(), "BackRefChunkIndex");
-    embedder_fields_sink_.PutInt(reference.chunk_offset(),
-                                 "BackRefChunkOffset");
+    embedder_fields_sink_.Put(kNewObject, "embedder field holder");
+    embedder_fields_sink_.PutInt(reference.back_ref_index(), "BackRefIndex");
     embedder_fields_sink_.PutInt(i, "embedder field index");
     embedder_fields_sink_.PutInt(data.raw_size, "embedder fields data size");
     embedder_fields_sink_.PutRaw(reinterpret_cast<const byte*>(data.data),

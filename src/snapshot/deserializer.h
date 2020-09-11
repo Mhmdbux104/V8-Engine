@@ -54,7 +54,6 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
         magic_number_(data->GetMagicNumber()),
         deserializing_user_code_(deserializing_user_code),
         can_rehash_(false) {
-    allocator()->DecodeReservation(data->Reservations());
     // We start the indices here at 1, so that we can distinguish between an
     // actual index and a nullptr in a deserialized object requiring fix-up.
     backing_stores_.push_back({});
@@ -69,8 +68,8 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
   void LogNewMapEvents();
 
   // This returns the address of an object that has been described in the
-  // snapshot by chunk index and offset.
-  HeapObject GetBackReferencedObject(SnapshotSpace space);
+  // snapshot by object vector index.
+  HeapObject GetBackReferencedObject();
 
   // Add an object to back an attached reference. The order to add objects must
   // mirror the order they are added in the serializer.
@@ -194,6 +193,8 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
   std::vector<Handle<Script>> new_scripts_;
   std::vector<Handle<JSArrayBuffer>> new_off_heap_array_buffers_;
   std::vector<std::shared_ptr<BackingStore>> backing_stores_;
+
+  std::vector<Handle<HeapObject>> back_refs_;
 
   // Unresolved forward references (registered with kRegisterPendingForwardRef)
   // are collected in order as (object, field offset) pairs. The subsequent

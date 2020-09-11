@@ -24,8 +24,7 @@ Serializer::Serializer(Isolate* isolate, Snapshot::SerializerFlags flags)
     : isolate_(isolate),
       external_reference_encoder_(isolate),
       root_index_map_(isolate),
-      flags_(flags),
-      allocator_(this) {
+      flags_(flags) {
 #ifdef OBJECT_PRINT
   if (FLAG_serialization_statistics) {
     for (int space = 0; space < kNumberOfSpaces; ++space) {
@@ -50,7 +49,6 @@ void Serializer::OutputStatistics(const char* name) {
   if (!FLAG_serialization_statistics) return;
 
   PrintF("%s:\n", name);
-  allocator()->OutputStatistics();
 
 #ifdef OBJECT_PRINT
   PrintF("  Instance types (count and bytes):\n");
@@ -160,8 +158,7 @@ bool Serializer::SerializeBackReference(HeapObject obj) {
     }
 
     PutAlignmentPrefix(obj);
-    SnapshotSpace space = reference.space();
-    sink_.Put(BackRef::Encode(space), "BackRef");
+    sink_.Put(kBackref, "Backref");
     PutBackReference(obj, reference);
   }
   return true;
@@ -224,22 +221,8 @@ void Serializer::PutSmiRoot(FullObjectSlot slot) {
 
 void Serializer::PutBackReference(HeapObject object,
                                   SerializerReference reference) {
-  DCHECK(allocator()->BackReferenceIsAlreadyAllocated(reference));
-  switch (reference.space()) {
-    case SnapshotSpace::kMap:
-      sink_.PutInt(reference.map_index(), "BackRefMapIndex");
-      break;
-
-    case SnapshotSpace::kLargeObject:
-      sink_.PutInt(reference.large_object_index(), "BackRefLargeObjectIndex");
-      break;
-
-    default:
-      sink_.PutInt(reference.chunk_index(), "BackRefChunkIndex");
-      sink_.PutInt(reference.chunk_offset(), "BackRefChunkOffset");
-      break;
-  }
-
+  DCHECK_EQ(object, *back_refs_[reference.back_ref_index()]);
+  sink_.PutInt(reference.back_ref_index(), "BackRefIndex");
   hot_objects_.Add(object);
 }
 
@@ -258,11 +241,6 @@ int Serializer::PutAlignmentPrefix(HeapObject object) {
     return Heap::GetMaximumFillToAlign(alignment);
   }
   return 0;
-}
-
-void Serializer::PutNextChunk(SnapshotSpace space) {
-  sink_.Put(kNextChunk, "NextChunk");
-  sink_.Put(static_cast<byte>(space), "NextChunkSpace");
 }
 
 void Serializer::PutRepeat(int repeat_count) {
@@ -356,14 +334,12 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
         CodeNameEvent(object_.address(), sink_->Position(), code_name));
   }
 
-  SerializerReference back_reference;
   if (map == object_) {
     DCHECK_EQ(object_, ReadOnlyRoots(serializer_->isolate()).meta_map());
     DCHECK_EQ(space, SnapshotSpace::kReadOnlyHeap);
     sink_->Put(kNewMetaMap, "NewMetaMap");
 
     DCHECK_EQ(size, Map::kSize);
-    back_reference = serializer_->allocator()->Allocate(space, size);
   } else {
     sink_->Put(NewObject::Encode(space), "NewObject");
 
@@ -386,17 +362,7 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
                 ->LookupReference(reinterpret_cast<void*>(object_.ptr()))
                 .is_valid());
 
-    // Allocate the object after the map is serialized.
-    if (space == SnapshotSpace::kLargeObject) {
-      CHECK(!object_.IsCode());
-      back_reference = serializer_->allocator()->AllocateLargeObject(size);
-    } else if (space == SnapshotSpace::kMap) {
-      back_reference = serializer_->allocator()->AllocateMap();
-      DCHECK_EQ(Map::kSize, size);
-    } else {
-      int fill = serializer_->PutAlignmentPrefix(object_);
-      back_reference = serializer_->allocator()->Allocate(space, size + fill);
-    }
+    serializer_->PutAlignmentPrefix(object_);
 
     // Now that the object is allocated, we can resolve pending references to
     // it.
@@ -410,8 +376,16 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
 #endif  // OBJECT_PRINT
 
   // Mark this object as already serialized.
+  serializer_->back_refs_.push_back(handle(object_, serializer_->isolate()));
+  SerializerReference back_reference = SerializerReference::BackReference(
+      static_cast<int>(serializer_->back_refs_.size()) - 1);
   serializer_->reference_map()->Add(reinterpret_cast<void*>(object_.ptr()),
                                     back_reference);
+  DCHECK_EQ(object_, *serializer_->back_refs_[back_reference.back_ref_index()]);
+  DCHECK_EQ(back_reference.back_ref_index(),
+            serializer_->reference_map()
+                ->LookupReference(reinterpret_cast<void*>(object_.ptr()))
+                .back_ref_index());
 }
 
 uint32_t Serializer::ObjectSerializer::SerializeBackingStore(
@@ -425,7 +399,9 @@ uint32_t Serializer::ObjectSerializer::SerializeBackingStore(
     sink_->PutInt(byte_length, "length");
     sink_->PutRaw(static_cast<byte*>(backing_store), byte_length,
                   "BackingStore");
-    reference = serializer_->allocator()->AllocateOffHeapBackingStore();
+    DCHECK_NE(0, serializer_->seen_backing_stores_index_);
+    reference = SerializerReference::OffHeapBackingStoreReference(
+        serializer_->seen_backing_stores_index_++);
     // Mark this backing store as already serialized.
     serializer_->reference_map()->Add(backing_store, reference);
   }
