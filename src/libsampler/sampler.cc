@@ -324,13 +324,19 @@ class SignalHandler {
 
  private:
   static void Install() {
+    alt_signal_stack_ = new char[SIGSTKSZ];
+    stack_t alt_stack;
+    alt_stack.ss_sp = alt_signal_stack_;
+    alt_stack.ss_size = SIGSTKSZ;
+    sigaltstack(&alt_stack, nullptr);
+
     struct sigaction sa;
     sa.sa_sigaction = &HandleProfilerSignal;
     sigemptyset(&sa.sa_mask);
 #if V8_OS_QNX
-    sa.sa_flags = SA_SIGINFO;
+    sa.sa_flags = SA_SIGINFO | SA_ONSTACK;
 #else
-    sa.sa_flags = SA_RESTART | SA_SIGINFO;
+    sa.sa_flags = SA_RESTART | SA_SIGINFO | SA_ONSTACK;
 #endif
     signal_handler_installed_ =
         (sigaction(SIGPROF, &sa, &old_signal_handler_) == 0);
@@ -341,6 +347,12 @@ class SignalHandler {
       sigaction(SIGPROF, &old_signal_handler_, nullptr);
       signal_handler_installed_ = false;
     }
+    delete[] alt_signal_stack_;
+    alt_signal_stack_ = nullptr;
+
+    stack_t disable_stack;
+    disable_stack.ss_flags = SS_DISABLE;
+    sigaltstack(&disable_stack, nullptr);
   }
 
   static void FillRegisterState(void* context, RegisterState* regs);
@@ -351,13 +363,14 @@ class SignalHandler {
   static int client_count_;
   static bool signal_handler_installed_;
   static struct sigaction old_signal_handler_;
+  static char* alt_signal_stack_;
 };
 
 base::LazyMutex SignalHandler::mutex_ = LAZY_MUTEX_INITIALIZER;
 int SignalHandler::client_count_ = 0;
 struct sigaction SignalHandler::old_signal_handler_;
 bool SignalHandler::signal_handler_installed_ = false;
-
+char* SignalHandler::alt_signal_stack_ = nullptr;
 
 void SignalHandler::HandleProfilerSignal(int signal, siginfo_t* info,
                                          void* context) {
