@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f94ed4e4_6b4e2a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-09-11T20:47:27Z",
+      "side": 1,
+      "message": "Hey Peter, PTAL. This CL removes context filtering support for the CPU profiler now that we can depend on COOP/COEP for isolation. Any context argument passed in is changed to be ignored.\n\nI\u0027m not sure if any non-blink embedders are using it (it seems unlikely), but please let me know if you think that an alternate deprecation path would be preferable.\n\nThanks!",
+      "revId": "6eb56f5032a8bdb8f5270e0db47e846812511e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
