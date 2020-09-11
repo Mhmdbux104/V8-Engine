@@ -16,6 +16,24 @@
       "revId": "87fa03f5602e9c102858204d8bbcccc72474f4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "469a613e_4c19f611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-09-11T13:56:42Z",
+      "side": 1,
+      "message": "`When adding new bots and dont change existing behavior, you can add notry.` \u003d\u003e Done\n\n`As commented on the other CL, one needs to fix PRESUBMIT, whichever lands first.` \u003d\u003e Done here https://crrev.com/c/2404449",
+      "parentUuid": "ae2c458c_902cf5b4",
+      "revId": "87fa03f5602e9c102858204d8bbcccc72474f4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
