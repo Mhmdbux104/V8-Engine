@@ -52,6 +52,24 @@
       "revId": "44ccf0586e38a9fb4bc0e0dc752a669ccb11f5c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b23c5684_31929b7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2020-09-11T17:17:52Z",
+      "side": 1,
+      "message": "All of the recipe code in the chromium/tools/build repo *should* be updated.",
+      "parentUuid": "e811dc89_464bd031",
+      "revId": "44ccf0586e38a9fb4bc0e0dc752a669ccb11f5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
