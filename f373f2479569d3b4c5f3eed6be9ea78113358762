@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bb8659c_b658a8b6",
+        "filename": "test/cctest/test-concurrent-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-11T12:43:31Z",
+      "side": 1,
+      "message": "This creates a context, not the isolate.\n\nTo set the flag before isolate construction we would need an UNINITIALIZED_TEST that manually creates and disposes the isolate.",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "f373f2479569d3b4c5f3eed6be9ea78113358762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
