@@ -16,6 +16,52 @@
       "revId": "228d721dc42d513bb1961b0ae7f9a8e4dfafc945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73537559_60f632d5",
+        "filename": "definitions.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T09:12:04Z",
+      "side": 1,
+      "message": "nit: Could you maybe \"hide\" this below? E.g. have a section up here with the user facing things that can be changed, and a line, below which rather internal stuff follows (indicated by a comment).\n\nE.g. call it beta_re or similar below and only expose beta_re and stable_re to the other files:\nbeta_re \u003d beta_version.replace(\".\", \"\\\\.\")",
+      "range": {
+        "startLine": 5,
+        "startChar": 20,
+        "endLine": 5,
+        "endChar": 40
+      },
+      "revId": "228d721dc42d513bb1961b0ae7f9a8e4dfafc945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e83ff46_2058ba2b",
+        "filename": "definitions.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T09:12:04Z",
+      "side": 1,
+      "message": "nit: add space # master\nOtherwise it looks like a hashtag and not like a comment. I\u0027ve seen this in some other comment lines as well.",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "228d721dc42d513bb1961b0ae7f9a8e4dfafc945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
