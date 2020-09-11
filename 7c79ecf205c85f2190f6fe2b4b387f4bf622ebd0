@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b0d6c0f_8bb755e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T11:40:32Z",
+      "side": 1,
+      "message": "I\u0027ve tried to implement the Permission::kJit suggestion. I think it wouldn\u0027t really be a new value of the Permission enum, because it\u0027s an orthogonal dimension: code could reserve memory with kNoAccess and commit it later (by setting kReadWrite or whatever), or it could allocate with kReadWrite access immediately. Either way, MAP_JIT must be passed to the original mmap() call (IIUC), so it\u0027s an additional parameter (unless we want to add several new values to the existing enum).\n\nI\u0027m not very happy with how this approach turned out: so many changes, including the public Platform API! And all that for a mitigation that I hope will be temporary (only until we implement full w^x exclusion on all platforms, at which point we likely won\u0027t need the MacOS 11 specific functions for permission management any more). WDYT? Should we do it this way? Is there a better approach?\n\nFWIW, I haven\u0027t tested this on a Mac device yet; just looking for general feedback on the overall approach for now.",
+      "revId": "7c79ecf205c85f2190f6fe2b4b387f4bf622ebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
