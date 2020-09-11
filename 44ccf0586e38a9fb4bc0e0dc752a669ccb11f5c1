@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9a5dc0d_8bac281e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T12:59:05Z",
+      "side": 1,
+      "message": "Liviu, could you review this and maybe piggyback on it and land it during our daytime?\n\nThese files are very much in flux right now, so it\u0027s probably easiest if one of us fixes the conflicts and lands.\n\nAdditional, we could investigate where the property is superfluous by now. V8 and Chromium recipe need it, the rest might not.",
+      "revId": "44ccf0586e38a9fb4bc0e0dc752a669ccb11f5c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
