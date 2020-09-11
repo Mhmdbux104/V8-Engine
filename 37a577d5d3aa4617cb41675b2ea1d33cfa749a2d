@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ae6ae92_3d2851d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-11T12:26:09Z",
+      "side": 1,
+      "message": "PTAL, PS1 is the original CL, PS2 contains the fix.\n\nThibaud, can you take a look at the whole CL?\nUlan, can you take a look at the write barrier implementation in liftoff-assembler-ia32.h\n\nThanks!",
+      "revId": "37a577d5d3aa4617cb41675b2ea1d33cfa749a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
