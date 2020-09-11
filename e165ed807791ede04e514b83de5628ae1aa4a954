@@ -16,6 +16,23 @@
       "revId": "e165ed807791ede04e514b83de5628ae1aa4a954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98c47784_a10e364d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-11T08:39:35Z",
+      "side": 1,
+      "message": "There\u0027s a couple more is_linux uses in BUILD.gn, what about them?",
+      "revId": "e165ed807791ede04e514b83de5628ae1aa4a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
