@@ -33,6 +33,24 @@
       "revId": "36e565423e28c744a821970ecb2677f2e8054ef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34995cc5_3424793e",
+        "filename": "src/compiler/feedback-source.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-11T06:40:52Z",
+      "side": 1,
+      "message": "My bad, we can\u0027t print the handle. We could print the ObjectData or ObjectRef but here we have only the handle and no way to access the broker. So I suggest for simplicity to go back to what you had before, but print the ref instead of the handle. Something like this:\n\nTRACE_BROKER_MISSING(this, \"MinimorphicLoadPropertyAccessInfo for slot \"\n     \u003c\u003c source.index() \u003c\u003c \"  \" \u003c\u003c ObjectRef(this, source.vector));\n\noperator\u003c\u003c on ObjectRef will look into the heap whenever it can:\nhttps://github.com/v8/v8/blob/master/src/compiler/js-heap-broker.cc#L5171\n\nBtw, ShortPrint is a method on Object, equivalent to ... \u003c\u003c Brief(...).",
+      "parentUuid": "4e3a4aac_d87e5cbc",
+      "revId": "36e565423e28c744a821970ecb2677f2e8054ef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
