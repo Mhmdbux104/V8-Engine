@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58305b08_8f6ff301",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e560d7_e0cd1a5b",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff833be5_42e72a0b",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b659f33b_8528f9d6",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff833be5_42e72a0b",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "28ef7248_dc65f572",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4dfd1a4_0d62357a",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0598af1c_06888906",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2020-09-11T11:47:11Z",
       "side": 1,
       "message": "Shouldn\u0027t these changes be V8_NO_ARGUMENTS_ADAPTOR-dependent?",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17a6a929_b41b9cbc",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Yes, it is only really important for V8_NO_ARGUMENTS_ADAPTOR. But this actually holds for non-V8_NO_ARGUMENTS_ADAPTOR code as well. Except that it is a strong invariant: actual_count \u003c\u003d formal_count. So it will always skip the second branch, i.e. pushed_argc \u003d actual_argc.\n\nI was trying to avoid to have many #ifdef, but I could included it here if you think it is clearer.",
+      "parentUuid": "0598af1c_06888906",
       "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "11e01c7f_f6f538c0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "652c304c_64ee88cb",
+      "range": {
+        "startLine": 926,
+        "startChar": 11,
+        "endLine": 926,
+        "endChar": 16
+      },
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef9476df_11e8aca0",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
@@ -107,6 +203,24 @@
       "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e315826_75ed0ed6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9476df_11e8aca0",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "494e0767_48d2f72e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5cd0ee2_e05f57eb",
+      "range": {
+        "startLine": 932,
+        "startChar": 11,
+        "endLine": 932,
+        "endChar": 28
+      },
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd7f62be_4e3a2545",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "e0b2e833_15ce03d9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd7f62be_4e3a2545",
+      "range": {
+        "startLine": 933,
+        "startChar": 30,
+        "endLine": 933,
+        "endChar": 46
+      },
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f327f137_91f7611d",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
@@ -170,6 +332,24 @@
       "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e41976e7_440516ca",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f327f137_91f7611d",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +376,30 @@
     },
     {
       "key": {
+        "uuid": "4f473ccf_12fe4931",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0521f89_5315ee66",
+      "range": {
+        "startLine": 2373,
+        "startChar": 4,
+        "endLine": 2373,
+        "endChar": 8
+      },
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d69cfa59_084533a9",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 3
@@ -210,6 +414,24 @@
       "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f3573f_8d71e514",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Yes, I actually though about this before. I\u0027ve added in my random notes as a possible follow up CL. Note that even if actual_parameters does not include the receiver, it is also safe to jump if expected_parameter_count is equal to zero.",
+      "parentUuid": "d69cfa59_084533a9",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +452,24 @@
     },
     {
       "key": {
+        "uuid": "6c4cc0d7_1089138f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe7ffb3b_3a8d1e2b",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a4f283a_8decccd1",
         "filename": "src/execution/frames.cc",
         "patchSetId": 3
@@ -241,6 +481,24 @@
       "writtenOn": "2020-09-11T11:47:11Z",
       "side": 1,
       "message": "I have a feeling this should be \n  return actual_argc;\n\nSee GetFrameArguments and GetCallerArguments (didn\u0027t check the other use cases).",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad2bcc86_8e98f8cb",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 1,
+      "message": "I am not 100% sure. I will need to investigate a bit more. If I do as you suggested, the cctest DetailedErrorStackTrace fail.",
+      "parentUuid": "8a4f283a_8decccd1",
       "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

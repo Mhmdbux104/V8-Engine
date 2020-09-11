@@ -16,6 +16,24 @@
       "revId": "a49a9710db3977691e8daeca0ca5c9e46182edee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "933fcadc_1e596ca4",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-11T12:53:02Z",
+      "side": 0,
+      "message": "I had moved the asserts up to be part of both branches of #ifdef, but I am moving them back here then.",
+      "parentUuid": "9fd6ce75_ead39b6b",
+      "revId": "a49a9710db3977691e8daeca0ca5c9e46182edee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
