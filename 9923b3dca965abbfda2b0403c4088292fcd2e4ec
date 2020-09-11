@@ -22,6 +22,30 @@
       "revId": "9923b3dca965abbfda2b0403c4088292fcd2e4ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d68c11ff_c2b35bf0",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-09-11T14:01:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "718f4b20_cd7fdcaf",
+      "range": {
+        "startLine": 681,
+        "startChar": 20,
+        "endLine": 681,
+        "endChar": 28
+      },
+      "revId": "9923b3dca965abbfda2b0403c4088292fcd2e4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
