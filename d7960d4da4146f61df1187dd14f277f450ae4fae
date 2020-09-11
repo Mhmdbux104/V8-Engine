@@ -16,6 +16,40 @@
       "revId": "d7960d4da4146f61df1187dd14f277f450ae4fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d40c3fb_da658816",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-11T11:52:57Z",
+      "side": 1,
+      "message": "I believe the byte_length() on JSArrayBuffer is not constant, it can get set to 0 when the array buffer is detached. Did you check that it\u0027s constant for JSDataView or, if not, that a possible inconsistency of first reading non-zero but then reading zero doesn\u0027t cause trouble?",
+      "revId": "d7960d4da4146f61df1187dd14f277f450ae4fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c35936_166aded3",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-11T11:52:57Z",
+      "side": 1,
+      "message": "The byte_offset() getter seems to be unused, so we can remove it and the member here.",
+      "revId": "d7960d4da4146f61df1187dd14f277f450ae4fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
