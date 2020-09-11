@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0781599b_2d2ca23c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "I would have preferred to see those changes as a separate CL.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df78c8cd_6cb0679d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "Looks good, with mostly minor comments. However, I\u0027m really not convinced that we should expose i31refs as JS numbers.",
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2d0eef4_555b8eed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6064,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "nit: I\u0027d like to keep a DCHECK(representation \u003d\u003d ...::kExtern || ... ::kExn || ...) inside this block, to be explicit about what we currently intend to support here.",
+      "range": {
+        "startLine": 6064,
+        "startChar": 22,
+        "endLine": 6064,
+        "endChar": 32
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068123be_5db90b3d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6159,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t the i31 case need a type check? What if JS gives us some random object?",
+      "range": {
+        "startLine": 6159,
+        "startChar": 31,
+        "endLine": 6159,
+        "endChar": 35
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f7ff82_e787518e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "This check is almost but not entirely accurate: if V8_31BIT_SMIS_ON_64BIT_ARCH is not defined, then Smis are 32 bits on 64-bit platforms. That\u0027s not the default configuration these days, but it\u0027s supported.\n\n(I\u0027m also not sure whether it makes sense to expose i31ref objects directly as Smis or not. That\u0027s part of what the WasmGC-JS-API will have to specify, and before there\u0027s at least a proposal for that, I\u0027m not sure we should implement anything. We run the risk of users starting to rely on that when we might have to change it or take it away in the future. As a low-risk alternative, you could re-use the boxing mechanism used for structs/arrays for now.)",
+      "range": {
+        "startLine": 2035,
+        "startChar": 15,
+        "endLine": 2035,
+        "endChar": 29
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd6bccc0_f6c93b44",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "nit: s/we //",
+      "range": {
+        "startLine": 2048,
+        "startChar": 40,
+        "endLine": 2048,
+        "endChar": 42
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2995d3a8_a8e93996",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "This and the other UNIMPLEMENTEDs below: Is this reachable, for fuzzers or users? If so, it should handle that case without crashing (instead e.g. by producing an error).",
+      "range": {
+        "startLine": 2050,
+        "startChar": 10,
+        "endLine": 2050,
+        "endChar": 23
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d861bb23_cb9c9ba0",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "This creates an interesting case: the Google C++ style guide recently abolished the rule that we should use either `const ref\u0026` or `ref*` (i.e. mutable pointer), so a mutable reference is fine by the current version of the style guide, but to my knowledge, inside V8 we still consistently follow the old rule. I don\u0027t feel strongly about it: I suppose sooner or later we\u0027ll adopt the new rules, so this just means you\u0027re (one of) the first to do it :-)\n\n(On second look, I see \"const WasmModule*\" above, so I guess we\u0027re not all that consistent anyway.)",
+      "range": {
+        "startLine": 962,
+        "startChar": 25,
+        "endLine": 962,
+        "endChar": 37
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cdff762_c5dd7c27",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "Here, too, I\u0027d prefer to keep an explicit list, at least as a DCHECK.",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b258190b_f1f4e105",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-11T15:35:54Z",
+      "side": 1,
+      "message": "nit: fits on previous line?",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
