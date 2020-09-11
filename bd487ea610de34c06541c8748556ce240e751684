@@ -50,6 +50,24 @@
       "revId": "bd487ea610de34c06541c8748556ce240e751684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b03f3c2_3346c857",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3634,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T14:32:35Z",
+      "side": 1,
+      "message": "Ok, thanks.",
+      "parentUuid": "eea405a7_c25e246c",
+      "revId": "bd487ea610de34c06541c8748556ce240e751684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

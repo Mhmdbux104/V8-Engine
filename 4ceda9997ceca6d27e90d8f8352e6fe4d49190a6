@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "19f2c9a1_e9ec7c92",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3416,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T14:32:35Z",
+      "side": 1,
+      "message": "If I set return_count to \"no_reg\", I get an error Debug check failed: is_valid().\nIt happens when I want to use the same register below in the code.",
+      "parentUuid": "2780a99d_647422d6",
+      "range": {
+        "startLine": 3416,
+        "startChar": 32,
+        "endLine": 3416,
+        "endChar": 44
+      },
+      "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc62e923_c048c623",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
