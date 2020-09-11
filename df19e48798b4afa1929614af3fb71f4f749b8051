@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dac5b662_dc38dfb1",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T09:46:10Z",
+      "side": 1,
+      "message": "Let\u0027s check back on the naming when the other CL relands.",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "df19e48798b4afa1929614af3fb71f4f749b8051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdbef437_944e89e7",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T09:46:10Z",
+      "side": 1,
+      "message": "We have to verify that these bots exist. I can\u0027t find them with these dimensions.",
+      "range": {
+        "startLine": 1219,
+        "startChar": 4,
+        "endLine": 1220,
+        "endChar": 21
+      },
+      "revId": "df19e48798b4afa1929614af3fb71f4f749b8051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10e175a9_1428e2c2",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T09:46:10Z",
+      "side": 1,
+      "message": "Only use default variant and d8 testing for this one, as the rest might be too expensive for now.",
+      "range": {
+        "startLine": 1228,
+        "startChar": 7,
+        "endLine": 1228,
+        "endChar": 26
+      },
+      "revId": "df19e48798b4afa1929614af3fb71f4f749b8051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
