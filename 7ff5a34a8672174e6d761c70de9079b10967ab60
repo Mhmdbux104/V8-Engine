@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b45430ef_9714fe98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T07:44:34Z",
+      "side": 1,
+      "message": "Ok, thanks! I\u0027ll just create that RestoreAfterBuiltinCall then.",
+      "parentUuid": "8db78270_2f440711",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e0e49d9_a240702f",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
@@ -86,6 +104,24 @@
       "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67cc6ae9_c56b2c07",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3259,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T07:44:34Z",
+      "side": 1,
+      "message": "Ok, I put it in an anonymous namespace.",
+      "parentUuid": "6e0e49d9_a240702f",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "4609b5c0_2f262dab",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3269,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T07:44:34Z",
+      "side": 1,
+      "message": "Yes, I see, thanks!",
+      "parentUuid": "e887d51b_f510ff29",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61f76a4_3f8c5774",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 4
@@ -120,6 +174,24 @@
       "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543d025b_23b0fff6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3353,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-11T07:44:34Z",
+      "side": 1,
+      "message": "Ok, I delete it for now. \nFirst, I wanted to make my wrapper work for i64 return too in this CL, and then I\u0027ll need it to check its type. But yes, for now it\u0027s unnecessary.",
+      "parentUuid": "f61f76a4_3f8c5774",
+      "revId": "7ff5a34a8672174e6d761c70de9079b10967ab60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
