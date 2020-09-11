@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5621b5c0_84fb01c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T14:35:55Z",
+      "side": 1,
+      "message": "Here these two tags make now sense as this is not the MB nor the test config change...\n\nOn infra/config branch I\u0027m generally less worried though about CL descriptions. But on master, more people read it and follow it.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "f16c6ab54f9c60d34e626e2a999fc180f18dfa49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28f6900c_7189e0f3",
+        "filename": "builders/experiments.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T14:35:55Z",
+      "side": 1,
+      "message": "This should use the same properties the building trybot is using, e.g. 10.15 and the xcode beta. Doesn\u0027t need pool dimension.",
+      "range": {
+        "startLine": 120,
+        "startChar": 17,
+        "endLine": 120,
+        "endChar": 48
+      },
+      "revId": "f16c6ab54f9c60d34e626e2a999fc180f18dfa49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e5f7f3c_2efe1621",
+        "filename": "builders/experiments.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T14:35:55Z",
+      "side": 1,
+      "message": "Please check any other triggered builder in CI for the properties, e.g. line 94 above...",
+      "range": {
+        "startLine": 128,
+        "startChar": 17,
+        "endLine": 128,
+        "endChar": 85
+      },
+      "revId": "f16c6ab54f9c60d34e626e2a999fc180f18dfa49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
