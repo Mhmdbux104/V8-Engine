@@ -22,6 +22,30 @@
       "revId": "f373f2479569d3b4c5f3eed6be9ea78113358762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a681f3e_d54abb66",
+        "filename": "test/cctest/test-concurrent-descriptor-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-11T13:12:26Z",
+      "side": 1,
+      "message": "Oops, right. I\u0027ve updated the commit message accordingly.",
+      "parentUuid": "5bb8659c_b658a8b6",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "f373f2479569d3b4c5f3eed6be9ea78113358762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

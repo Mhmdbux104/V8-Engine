@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d757cf6_42c284b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-11T13:12:26Z",
+      "side": 1,
+      "message": "I\u0027ve updated the commit message, the fix stays the same. PTALA",
+      "revId": "af558381de1c7d1f7dbba593ec9901e5a2ad9894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
