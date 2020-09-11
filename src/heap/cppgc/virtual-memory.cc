@@ -17,9 +17,9 @@ VirtualMemory::VirtualMemory(PageAllocator* page_allocator, size_t size,
   DCHECK(IsAligned(size, page_allocator->CommitPageSize()));
 
   const size_t page_size = page_allocator_->AllocatePageSize();
-  start_ = page_allocator->AllocatePages(hint, RoundUp(size, page_size),
-                                         RoundUp(alignment, page_size),
-                                         PageAllocator::kNoAccess);
+  start_ = page_allocator->AllocatePages(
+      hint, RoundUp(size, page_size), RoundUp(alignment, page_size),
+      PageAllocator::kNoAccess, PageAllocator::kNoJit);
   if (start_) {
     size_ = RoundUp(size, page_size);
   }

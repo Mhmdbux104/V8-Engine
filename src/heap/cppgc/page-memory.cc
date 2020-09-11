@@ -50,9 +50,9 @@ void Protect(PageAllocator* allocator, const PageMemory& page_memory) {
 
 MemoryRegion ReserveMemoryRegion(PageAllocator* allocator,
                                  size_t allocation_size) {
-  void* region_memory =
-      allocator->AllocatePages(nullptr, allocation_size, kPageSize,
-                               PageAllocator::Permission::kNoAccess);
+  void* region_memory = allocator->AllocatePages(
+      nullptr, allocation_size, kPageSize, PageAllocator::Permission::kNoAccess,
+      PageAllocator::JitPermission::kNoJit);
   const MemoryRegion reserved_region(static_cast<Address>(region_memory),
                                      allocation_size);
   DCHECK_EQ(reserved_region.base() + allocation_size, reserved_region.end());

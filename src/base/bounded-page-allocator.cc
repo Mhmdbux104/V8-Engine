@@ -27,7 +27,8 @@ size_t BoundedPageAllocator::size() const { return region_allocator_.size(); }
 
 void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
                                           size_t alignment,
-                                          PageAllocator::Permission access) {
+                                          PageAllocator::Permission access,
+                                          JitPermission jit) {
   MutexGuard guard(&mutex_);
   CHECK(IsAligned(alignment, region_allocator_.page_size()));
 

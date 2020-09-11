@@ -46,7 +46,7 @@ GCInfoTable::GCInfoTable(PageAllocator* page_allocator)
     : page_allocator_(page_allocator),
       table_(static_cast<decltype(table_)>(page_allocator_->AllocatePages(
           nullptr, MaxTableSize(), page_allocator_->AllocatePageSize(),
-          PageAllocator::kNoAccess))),
+          PageAllocator::kNoAccess, PageAllocator::kNoJit))),
       read_only_table_end_(reinterpret_cast<uint8_t*>(table_)) {
   CHECK(table_);
   Resize();

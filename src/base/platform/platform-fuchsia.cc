@@ -39,7 +39,7 @@ TimezoneCache* OS::CreateTimezoneCache() {
 
 // static
 void* OS::Allocate(void* address, size_t size, size_t alignment,
-                   OS::MemoryPermission access) {
+                   OS::MemoryPermission access, OS::MemoryJitPermission jit) {
   size_t page_size = OS::AllocatePageSize();
   DCHECK_EQ(0, size % page_size);
   DCHECK_EQ(0, alignment % page_size);
