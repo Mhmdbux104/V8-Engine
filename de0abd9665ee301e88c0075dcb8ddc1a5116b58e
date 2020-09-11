@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e043f0ec_f0977a47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T12:45:52Z",
+      "side": 1,
+      "message": "nit: Ideally we line break manually after 80 chars.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 109
+      },
+      "revId": "de0abd9665ee301e88c0075dcb8ddc1a5116b58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b77f2f_fc1938cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T12:45:52Z",
+      "side": 1,
+      "message": "nit: jgruber",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "de0abd9665ee301e88c0075dcb8ddc1a5116b58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9948ace8_32412ad0",
+        "filename": "builders/experiments.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T12:45:52Z",
+      "side": 1,
+      "message": "I assume notification for particular step failures only doesnt exist right?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 13
+      },
+      "revId": "de0abd9665ee301e88c0075dcb8ddc1a5116b58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9393981_f2f56f39",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-11T12:45:52Z",
+      "side": 1,
+      "message": "Are this and the following all bugs, i.e. missing in the old list?",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 28
+      },
+      "revId": "de0abd9665ee301e88c0075dcb8ddc1a5116b58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
