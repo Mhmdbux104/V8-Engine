@@ -68,6 +68,41 @@
       "revId": "e165ed807791ede04e514b83de5628ae1aa4a954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bac51cf8_149bf0b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-11T08:59:00Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "e165ed807791ede04e514b83de5628ae1aa4a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d0084a8_c924ae9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-11T08:59:00Z",
+      "side": 1,
+      "message": "Whoops, didn\u0027t see a couple of place the first time I checked. Seems indeed all good.",
+      "parentUuid": "5c7f0132_0590e018",
+      "revId": "e165ed807791ede04e514b83de5628ae1aa4a954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
