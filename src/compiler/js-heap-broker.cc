@@ -1485,7 +1485,9 @@ JSDataViewData::JSDataViewData(JSHeapBroker* broker, ObjectData** storage,
                                Handle<JSDataView> object)
     : JSObjectData(broker, storage, object),
       byte_length_(object->byte_length()),
-      byte_offset_(object->byte_offset()) {}
+      byte_offset_(object->byte_offset()) {
+  DCHECK(!FLAG_turbo_direct_heap_access);
+}
 
 JSBoundFunctionData::JSBoundFunctionData(JSHeapBroker* broker,
                                          ObjectData** storage,
