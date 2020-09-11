@@ -16,6 +16,23 @@
       "revId": "4a2b39da5f3abb4d69f7cc8d1ca87379f260316b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c2fbe8_8eb25627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-11T08:36:33Z",
+      "side": 1,
+      "message": "lgtm modulo the compile error",
+      "revId": "4a2b39da5f3abb4d69f7cc8d1ca87379f260316b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
