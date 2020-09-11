@@ -114,6 +114,30 @@
     },
     {
       "key": {
+        "uuid": "9ba97c5e_2c8f6b58",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3416,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-11T14:41:03Z",
+      "side": 1,
+      "message": "Ah, right. But you only use it as a destination so you don\u0027t really need it to hold the correct value. You could just re-assign the register before you need it again.",
+      "parentUuid": "19f2c9a1_e9ec7c92",
+      "range": {
+        "startLine": 3416,
+        "startChar": 32,
+        "endLine": 3416,
+        "endChar": 44
+      },
+      "revId": "4ceda9997ceca6d27e90d8f8352e6fe4d49190a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc62e923_c048c623",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 3
