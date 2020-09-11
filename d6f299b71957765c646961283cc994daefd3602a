@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0c14492_5d2d73f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-11T15:15:02Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d6f299b71957765c646961283cc994daefd3602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fbb116c_fa763ec0",
+        "filename": "test/mjsunit/wasm/externref-globals.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-11T15:15:02Z",
+      "side": 1,
+      "message": "instance",
+      "range": {
+        "startLine": 610,
+        "startChar": 39,
+        "endLine": 610,
+        "endChar": 46
+      },
+      "revId": "d6f299b71957765c646961283cc994daefd3602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
