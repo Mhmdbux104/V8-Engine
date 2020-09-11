@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "c6ce0e5f_eff9de54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-11T16:00:21Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "d6f299b71957765c646961283cc994daefd3602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e8ac6cf_3f4641ee",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
         "patchSetId": 3
@@ -30,6 +47,24 @@
       "writtenOn": "2020-09-11T15:25:59Z",
       "side": 1,
       "message": "Hi Ulan,\nSimilar code to this one here exists in MacroAssembler::RecordWriteField. However, here in Liftoff we don\u0027t have access to the MacroAssembler, only to the TurboAssembler. Do you think it\u0027s worth moving RecordWriteField to the TurboAssembler?",
+      "revId": "d6f299b71957765c646961283cc994daefd3602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b3e398_136762dd",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-11T16:00:21Z",
+      "side": 1,
+      "message": "+1 to moving the function to TurboAssembler.",
+      "parentUuid": "4e8ac6cf_3f4641ee",
       "revId": "d6f299b71957765c646961283cc994daefd3602a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
