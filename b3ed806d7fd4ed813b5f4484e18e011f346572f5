@@ -502,6 +502,24 @@
       "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f2fe192_1ddda61c",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-11T14:33:06Z",
+      "side": 1,
+      "message": "Indeed. It seems we should just\na) introduce StandardFrame::GetActualArgumentsCount() returning argc from the frame \nb) Update GetFrameArguments and GetCallerArguments to use GetActualArgumentsCount(), see has_adapted_arguments() usages.",
+      "parentUuid": "ad2bcc86_8e98f8cb",
+      "revId": "b3ed806d7fd4ed813b5f4484e18e011f346572f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
