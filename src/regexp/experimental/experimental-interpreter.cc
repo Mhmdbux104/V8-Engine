@@ -229,13 +229,6 @@ class NfaInterpreter {
       uc16 input_char = input_[input_index_];
       ++input_index_;
 
-      // If we haven't found a match yet, we add a thread with least priority
-      // that attempts a match starting after `input_char`.
-      if (!best_match_registers_begin_.has_value()) {
-        active_threads_.emplace_back(
-            InterpreterThread{0, NewRegisterArray(-1)});
-      }
-
       // We unblock all blocked_threads_ by feeding them the input char.
       FlushBlockedThreads(input_char);
 
