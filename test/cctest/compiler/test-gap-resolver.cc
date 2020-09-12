@@ -198,6 +198,14 @@ class MoveInterpreter : public GapResolver::Assembler {
     state_.ExecuteInParallel(moves);
   }
 
+  bool AssembleReserveFrom(InstructionOperand* source) override {
+    return false;
+  }
+
+  bool AssembleReserveTo(InstructionOperand* destination) override {
+    return false;
+  }
+
   void AssembleParallelMove(const ParallelMove* moves) {
     state_.ExecuteInParallel(moves);
   }

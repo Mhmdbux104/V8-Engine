@@ -3269,6 +3269,14 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
   UNREACHABLE();
 }
 
+bool CodeGenerator::AssembleReserveFrom(InstructionOperand* source) {
+  return false;
+}
+
+bool CodeGenerator::AssembleReserveTo(InstructionOperand* destination) {
+  return false;
+}
+
 void CodeGenerator::AssembleSwap(InstructionOperand* source,
                                  InstructionOperand* destination) {
   Arm64OperandConverter g(this, nullptr);

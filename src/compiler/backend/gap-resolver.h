@@ -24,6 +24,12 @@ class GapResolver final {
     // Assemble swap.
     virtual void AssembleSwap(InstructionOperand* source,
                               InstructionOperand* destination) = 0;
+
+    // Assemble reserve from source to scratch register.
+    virtual bool AssembleReserveFrom(InstructionOperand* source) = 0;
+
+    // Assemble move reserved source to destination.
+    virtual bool AssembleReserveTo(InstructionOperand* destination) = 0;
   };
 
   explicit GapResolver(Assembler* assembler)

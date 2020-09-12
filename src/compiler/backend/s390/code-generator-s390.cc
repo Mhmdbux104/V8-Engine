@@ -4914,6 +4914,14 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
   }
 }
 
+bool CodeGenerator::AssembleReserveFrom(InstructionOperand* source) {
+  return false;
+}
+
+bool CodeGenerator::AssembleReserveTo(InstructionOperand* destination) {
+  return false;
+}
+
 // Swaping contents in source and destination.
 // source and destination could be:
 //   Register,

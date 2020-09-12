@@ -722,6 +722,13 @@ class V8_EXPORT_PRIVATE MoveOperands final
   }
   void SetPending() { destination_ = InstructionOperand(); }
 
+  // The gap resolver reserve blocked source to scratch register by clearing
+  // source (but not the destination).
+  bool IsReserved() const {
+    return !destination_.IsInvalid() && source_.IsInvalid();
+  }
+  void SetReserved() { source_ = InstructionOperand(); }
+
   // A move is redundant if it's been eliminated or if its source and
   // destination are the same.
   bool IsRedundant() const {

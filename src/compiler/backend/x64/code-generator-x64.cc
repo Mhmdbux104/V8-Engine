@@ -4750,21 +4750,52 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     case MoveType::kStackToStack: {
       Operand src = g.ToOperand(source);
       Operand dst = g.ToOperand(destination);
-      if (source->IsStackSlot()) {
-        // Spill on demand to use a temporary register for memory-to-memory
-        // moves.
-        __ movq(kScratchRegister, src);
-        __ movq(dst, kScratchRegister);
+      if (!scratch_reserved) {
+        if (source->IsStackSlot()) {
+          // Spill on demand to use a temporary register for memory-to-memory
+          // moves.
+          __ movq(kScratchRegister, src);
+          __ movq(dst, kScratchRegister);
+        } else {
+          MachineRepresentation rep =
+              LocationOperand::cast(source)->representation();
+          if (rep != MachineRepresentation::kSimd128) {
+            __ Movsd(kScratchDoubleReg, src);
+            __ Movsd(dst, kScratchDoubleReg);
+          } else {
+            DCHECK(source->IsSimd128StackSlot());
+            __ Movups(kScratchDoubleReg, src);
+            __ Movups(dst, kScratchDoubleReg);
+          }
+        }
       } else {
+        // Without scratch register, use stack to copy src to destination.
+        Operand src = g.ToOperand(source);
+        Operand dst = g.ToOperand(destination);
         MachineRepresentation rep =
             LocationOperand::cast(source)->representation();
         if (rep != MachineRepresentation::kSimd128) {
-          __ Movsd(kScratchDoubleReg, src);
-          __ Movsd(dst, kScratchDoubleReg);
+          __ pushq(src);
+          unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
+                                                           kSystemPointerSize);
+          __ popq(dst);
+          unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
+                                                           -kSystemPointerSize);
         } else {
-          DCHECK(source->IsSimd128StackSlot());
-          __ Movups(kScratchDoubleReg, src);
-          __ Movups(dst, kScratchDoubleReg);
+          // Without AVX, misaligned reads and writes will trap. Move using the
+          // stack, in two parts.
+          __ pushq(src);  // Then use stack to copy src to destination.
+          unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
+                                                           kSystemPointerSize);
+          __ popq(dst);
+          unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
+                                                           -kSystemPointerSize);
+          __ pushq(g.ToOperand(source, kSystemPointerSize));
+          unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
+                                                           kSystemPointerSize);
+          __ popq(g.ToOperand(destination, kSystemPointerSize));
+          unwinding_info_writer_.MaybeIncreaseBaseOffsetAt(__ pc_offset(),
+                                                           -kSystemPointerSize);
         }
       }
       return;
@@ -4805,6 +4836,69 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
     }
   }
   UNREACHABLE();
+}
+
+bool CodeGenerator::AssembleReserveFrom(InstructionOperand* source) {
+  DCHECK(!scratch_reserved);
+  X64OperandConverter g(this, nullptr);
+
+  if (source->IsRegister()) {
+    Register src = g.ToRegister(source);
+    __ movq(kScratchRegister, src);
+  } else if (source->IsFPRegister()) {
+    XMMRegister src = g.ToDoubleRegister(source);
+    __ movapd(kScratchDoubleReg, src);
+  } else {
+    Operand src = g.ToOperand(source);
+    MachineRepresentation rep = LocationOperand::cast(source)->representation();
+
+    if (rep != MachineRepresentation::kSimd128) {
+      if (source->IsStackSlot()) {
+        __ movq(kScratchRegister, src);
+      } else {
+        DCHECK(source->IsFPStackSlot());
+        __ movsd(kScratchDoubleReg, src);
+      }
+    } else {
+      // Without AVX, misaligned reads and writes will trap.
+      __ movups(kScratchDoubleReg, src);
+    }
+  }
+
+  scratch_reserved = true;
+  return true;
+}
+
+bool CodeGenerator::AssembleReserveTo(InstructionOperand* destination) {
+  DCHECK(scratch_reserved);
+  X64OperandConverter g(this, nullptr);
+
+  if (destination->IsRegister()) {
+    Register dst = g.ToRegister(destination);
+    __ movq(dst, kScratchRegister);
+  } else if (destination->IsFPRegister()) {
+    XMMRegister dst = g.ToDoubleRegister(destination);
+    __ movapd(dst, kScratchDoubleReg);
+  } else {
+    Operand dst = g.ToOperand(destination);
+    MachineRepresentation rep =
+        LocationOperand::cast(destination)->representation();
+
+    if (rep != MachineRepresentation::kSimd128) {
+      if (destination->IsStackSlot()) {
+        __ movq(dst, kScratchRegister);
+      } else {
+        DCHECK(destination->IsFPStackSlot());
+        __ movsd(dst, kScratchDoubleReg);
+      }
+    } else {
+      // Without AVX, misaligned reads and writes will trap.
+      __ movups(dst, kScratchDoubleReg);
+    }
+  }
+
+  scratch_reserved = false;
+  return true;
 }
 
 void CodeGenerator::AssembleSwap(InstructionOperand* source,
