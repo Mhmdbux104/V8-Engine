@@ -367,6 +367,8 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
                     InstructionOperand* destination) final;
   void AssembleSwap(InstructionOperand* source,
                     InstructionOperand* destination) final;
+  bool AssembleReserveFrom(InstructionOperand* source) final;
+  bool AssembleReserveTo(InstructionOperand* destination) final;
 
   // ===========================================================================
   // =================== Jump table construction methods. ======================
@@ -478,6 +480,7 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   ZoneVector<TurbolizerInstructionStartInfo> instr_starts_;
 
   const char* debug_name_ = nullptr;
+  bool scratch_reserved = false;
 };
 
 }  // namespace compiler

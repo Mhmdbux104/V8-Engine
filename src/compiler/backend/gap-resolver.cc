@@ -212,6 +212,12 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
   // restore its destination.
   move->set_destination(destination);
 
+  if (move->IsReserved()) {
+    assembler_->AssembleReserveTo(&destination);
+    move->Eliminate();
+    return;
+  }
+
   // The move may be blocked on a (at most one) pending move, in which case we
   // have a cycle.  Search for such a blocking move and perform a swap to
   // resolve it.
@@ -224,6 +230,16 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
     // The easy case: This move is not blocked.
     assembler_->AssembleMove(&source, &destination);
     move->Eliminate();
+    return;
+  }
+
+  // When the cycle contains multiple moves, try reserve destination to the
+  // scratch register if possible. So that we can avoid to insert swaps for
+  // each move on the cycle.
+  if (assembler_->AssembleReserveFrom(&destination)) {
+    assembler_->AssembleMove(&source, &destination);
+    move->Eliminate();
+    (*blocker)->SetReserved();
     return;
   }
 

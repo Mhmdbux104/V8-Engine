@@ -4508,6 +4508,14 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
   }
 }
 
+bool CodeGenerator::AssembleReserveFrom(InstructionOperand* source) {
+  return false;
+}
+
+bool CodeGenerator::AssembleReserveTo(InstructionOperand* destination) {
+  return false;
+}
+
 void CodeGenerator::AssembleSwap(InstructionOperand* source,
                                  InstructionOperand* destination) {
   MipsOperandConverter g(this, nullptr);
