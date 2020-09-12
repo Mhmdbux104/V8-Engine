@@ -133,17 +133,21 @@ int32_t ExperimentalRegExp::ExecRaw(JSRegExp regexp, String subject,
   int register_count_per_match =
       JSRegExp::RegistersForCaptureCount(regexp.CaptureCount());
 
+  bool is_unicode_regexp = (regexp.GetFlags() & JSRegExp::kUnicode) != 0;
+
   DCHECK(subject.IsFlat());
   String::FlatContent subject_content = subject.GetFlatContent(no_gc);
 
   if (subject_content.IsOneByte()) {
     return ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
-        bytecode, register_count_per_match, subject_content.ToOneByteVector(),
-        subject_index, output_registers, output_register_count);
+        bytecode, register_count_per_match, is_unicode_regexp,
+        subject_content.ToOneByteVector(), subject_index, output_registers,
+        output_register_count);
   } else {
     return ExperimentalRegExpInterpreter::FindMatchesNfaTwoByte(
-        bytecode, register_count_per_match, subject_content.ToUC16Vector(),
-        subject_index, output_registers, output_register_count);
+        bytecode, register_count_per_match, is_unicode_regexp,
+        subject_content.ToUC16Vector(), subject_index, output_registers,
+        output_register_count);
   }
 }
 

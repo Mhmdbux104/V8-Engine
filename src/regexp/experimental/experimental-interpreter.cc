@@ -100,10 +100,11 @@ class NfaInterpreter {
   // ACCEPTing thread with highest priority.
  public:
   NfaInterpreter(Vector<const RegExpInstruction> bytecode,
-                 int register_count_per_match, Vector<const Character> input,
-                 int32_t input_index)
+                 int register_count_per_match, bool is_unicode_regexp,
+                 Vector<const Character> input, int32_t input_index)
       : bytecode_(bytecode),
         register_count_per_match_(register_count_per_match),
+        is_unicode_regexp_(is_unicode_regexp),
         input_(input),
         input_index_(input_index),
         pc_last_input_index_(bytecode.size()),
@@ -149,12 +150,17 @@ class NfaInterpreter {
       } else {
         // Zero-length match, more input.  We don't want to report more matches
         // here endlessly, so we advance by 1.
-        SetInputIndex(match_end + 1);
-
-        // TODO(mbid,v8:10765): If we're in unicode mode, we have to advance to
-        // the next codepoint, not to the next code unit. See also
-        // `RegExpUtils::AdvanceStringIndex`.
-        STATIC_ASSERT(!ExperimentalRegExp::kSupportsUnicode);
+        if (!is_unicode_regexp_) {
+          SetInputIndex(match_end + 1);
+        } else if (match_end + 1 == input_.length()) {
+          SetInputIndex(match_end + 1);
+        } else if (0xD800 <= input_[match_end] && input_[match_end] <= 0xDBFF &&
+                   0xDC00 <= input_[match_end + 1] &&
+                   input_[match_end + 1] <= 0xDFFF) {
+          SetInputIndex(match_end + 2);
+        } else {
+          SetInputIndex(match_end + 1);
+        }
       }
     }
 
@@ -419,6 +425,8 @@ class NfaInterpreter {
   // Number of registers used per thread.
   int register_count_per_match_;
 
+  bool is_unicode_regexp_;
+
   Vector<const Character> input_;
   int input_index_;
 
@@ -464,19 +472,19 @@ class NfaInterpreter {
 
 int ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
     Vector<const RegExpInstruction> bytecode, int register_count_per_match,
-    Vector<const uint8_t> input, int start_index, int32_t* output_registers,
-    int output_register_count) {
-  NfaInterpreter<uint8_t> interpreter(bytecode, register_count_per_match, input,
-                                      start_index);
+    bool is_unicode_regexp, Vector<const uint8_t> input, int start_index,
+    int32_t* output_registers, int output_register_count) {
+  NfaInterpreter<uint8_t> interpreter(bytecode, register_count_per_match,
+                                      is_unicode_regexp, input, start_index);
   return interpreter.FindMatches(output_registers, output_register_count);
 }
 
 int ExperimentalRegExpInterpreter::FindMatchesNfaTwoByte(
     Vector<const RegExpInstruction> bytecode, int register_count_per_match,
-    Vector<const uc16> input, int start_index, int32_t* output_registers,
-    int output_register_count) {
-  NfaInterpreter<uc16> interpreter(bytecode, register_count_per_match, input,
-                                   start_index);
+    bool is_unicode_regexp, Vector<const uc16> input, int start_index,
+    int32_t* output_registers, int output_register_count) {
+  NfaInterpreter<uc16> interpreter(bytecode, register_count_per_match,
+                                   is_unicode_regexp, input, start_index);
   return interpreter.FindMatches(output_registers, output_register_count);
 }
 

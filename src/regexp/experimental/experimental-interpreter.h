@@ -20,13 +20,14 @@ class ExperimentalRegExpInterpreter final : public AllStatic {
   // are written to `matches_out`.  Provided in variants for one-byte and
   // two-byte strings.
   static int FindMatchesNfaOneByte(Vector<const RegExpInstruction> bytecode,
-                                   int capture_count,
+                                   int capture_count, bool is_unicode_regexp,
                                    Vector<const uint8_t> input, int start_index,
                                    int32_t* output_registers,
                                    int output_register_count);
   static int FindMatchesNfaTwoByte(Vector<const RegExpInstruction> bytecode,
-                                   int capture_count, Vector<const uc16> input,
-                                   int start_index, int32_t* output_registers,
+                                   int capture_count, bool is_unicode_regexp,
+                                   Vector<const uc16> input, int start_index,
+                                   int32_t* output_registers,
                                    int output_register_count);
 };
 

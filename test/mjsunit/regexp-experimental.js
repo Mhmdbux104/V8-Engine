@@ -89,3 +89,6 @@ Test(r, "fjasdfkkasdf", ["asdf"], 6);
 
 // The dotall flag.
 Test(/asdf.xyz/s,  "asdf\nxyz", ["asdf\nxyz"], 0);
+
+// The unicode flag.
+Test(/[💪💩💬]/u, "f💩", ["💩"], 0);
