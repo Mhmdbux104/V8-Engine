@@ -93,3 +93,6 @@ Test(/x$/m, "x\na", ["x"], 0);
 
 // The dotall flag.
 Test(/asdf.xyz/s,  "asdf\nxyz", ["asdf\nxyz"], 0);
+
+// The unicode flag.
+Test(/[💪💩💬]/u, "f💩", ["💩"], 0);
