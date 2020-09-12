@@ -3008,6 +3008,104 @@ TEST(CrashReusedProfiler) {
   profiler->StopProfiling("2");
 }
 
+class ProfilerContainer {
+ public:
+  v8::CpuProfiler* profiler;
+  v8::Local<v8::String> name;
+  ProfilerContainer() : profiler(nullptr) {}
+  ~ProfilerContainer() {
+    if (profiler) profiler->Dispose();
+  }
+};
+
+void ProfileSomeOsrCode(v8::Isolate* isolate,
+                        ProfilerContainer* profilerContainer) {
+  LocalContext context(isolate);
+  context.AddGlobalFunction(
+      "startProfiling",
+      [](const v8::FunctionCallbackInfo<v8::Value>& info) {
+        v8::Local<v8::Value> value = info.Data();
+        CHECK(value->IsExternal());
+        auto profilerContainer = static_cast<ProfilerContainer*>(
+            v8::Local<v8::External>::Cast(value)->Value());
+        CHECK(profilerContainer->profiler == nullptr);
+        profilerContainer->profiler = v8::CpuProfiler::New(info.GetIsolate());
+        profilerContainer->profiler->StartProfiling(profilerContainer->name);
+      },
+      profilerContainer);
+
+  const char* source = R"(
+      function profileMe(pass) {
+        // 40ms should be enough time to have OSR optimized
+        if (pass == 40) startProfiling();
+      }
+      function hot() {
+        add = (x, y) => x + y;
+        const startTime = Date.now();
+        for (let pass = 0; pass <= 150; pass++) {
+          profileMe(pass);
+          if (pass == 100) add = (x, y) => x * y; // Force deoptimization
+          let x = 0;
+          for (let i = 0; i < 1e5; i++) {
+            for (let j = 0; j < 1000; j++) {
+              x = add(i, j);
+            }
+            if ((Date.now() - startTime) > pass) break;
+          }
+        }
+      }
+      function notHot() {
+        hot();
+      }
+      notHot();
+    )";
+
+  CompileRun(source);
+}
+
+static int CountForName(const v8::CpuProfileNode* node, const char* name) {
+  int hitCount = 0;
+  if (strcmp(node->GetFunctionNameStr(), name) == 0) {
+    hitCount = node->GetHitCount();
+  }
+  for (int i = 0, count = node->GetChildrenCount(); i < count; ++i) {
+    hitCount += CountForName(node->GetChild(i), name);
+  }
+  return hitCount;
+}
+
+// Testing profiling of OSR code, including when OSR code is deoptimized
+// after some number of samples and then reoptimized. Currently the
+// behavior is not quite right so we're currently testing a deopt event
+// being sent to the sampling thread for a function it knows nothing about.
+TEST(ProfileOSR) {
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+  {
+    v8::Isolate::Scope isolate_scope(isolate);
+    v8::HandleScope scope(isolate);
+    ProfilerContainer profilerContainer;
+    profilerContainer.name = v8_str("1");
+    ProfileSomeOsrCode(isolate, &profilerContainer);
+    v8::CpuProfile* cpuProfile =
+        profilerContainer.profiler->StopProfiling(profilerContainer.name);
+    const CpuProfileNode* node = cpuProfile->GetTopDownRoot();
+    // Currently, a function that was OSR optimized before we started
+    // profiling will get no samples until hot gets deoptimized because
+    // EnumerateCompiledFunctions knows nothing about OSR functions so
+    // samples that should have been in add and hot end up in notHot.
+    //
+    // If/when this is fixed the following CHECK_GT could/should be
+    // uncommented and the node = node line deleted.
+
+    node = node;  // Avoid unused variable warning
+    // CHECK_GT(CountForName(node, "hot") + CountForName(node, "add"),
+    //          CountForName(node, "notHot"));
+  }
+  isolate->Dispose();
+}
+
 // Tests that samples from different profilers on the same isolate do not leak
 // samples to each other. See crbug.com/v8/8835.
 TEST(MultipleProfilersSampleIndependently) {
