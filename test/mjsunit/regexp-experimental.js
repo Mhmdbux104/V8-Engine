@@ -81,3 +81,11 @@ Test(/asd[fg]$/, "asdf asdg", ["asdg"], 0);
 
 // The global flag.
 Test(/asdf/g, "fjasdfkkasdf", ["asdf"], 6);
+
+// The sticky flag.
+var r = /asdf/y;
+r.lastIndex = 2;
+Test(r, "fjasdfkkasdf", ["asdf"], 6);
+
+// The dotall flag.
+Test(/asdf.xyz/s,  "asdf\nxyz", ["asdf\nxyz"], 0);
