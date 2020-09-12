@@ -12,10 +12,6 @@ namespace internal {
 
 namespace {
 
-// TODO(mbid, v8:10765): Currently the experimental engine doesn't support
-// UTF-16, but this shouldn't be too hard to implement.
-constexpr uc32 kMaxSupportedCodepoint = 0xFFFFu;
-
 class CanBeHandledVisitor final : private RegExpVisitor {
   // Visitor to implement `ExperimentalRegExp::CanBeHandled`.
  public:
@@ -37,10 +33,7 @@ class CanBeHandledVisitor final : private RegExpVisitor {
     // future.
     static constexpr JSRegExp::Flags kAllowedFlags =
         JSRegExp::kGlobal | JSRegExp::kSticky | JSRegExp::kMultiline |
-        JSRegExp::kDotAll;
-    // We support Unicode iff kUnicode is among the supported flags.
-    STATIC_ASSERT(ExperimentalRegExp::kSupportsUnicode ==
-                  ((kAllowedFlags & JSRegExp::kUnicode) != 0));
+        JSRegExp::kDotAll | JSRegExp::kUnicode;
     return (flags & ~kAllowedFlags) == 0;
   }
 
@@ -268,6 +261,96 @@ struct DeferredLabel {
   DISALLOW_COPY_AND_ASSIGN(DeferredLabel);
 };
 
+using Uc16Range = RegExpInstruction::Uc16Range;
+
+constexpr Uc16Range kLeadingSurrogates = {0xD800, 0xDBFF};
+constexpr Uc16Range kTrailingSurrogates = {0xDC00, 0xDFFF};
+
+struct SurrogatePair {
+  uc16 leading;
+  uc16 trailing;
+};
+
+SurrogatePair SupplementaryPlaneCodepointToUtf16(uc32 code_point) {
+  DCHECK_GE(code_point, 0x10000);
+  DCHECK_LE(code_point, 0x10FFFF);
+
+  const uc32 supp_num = code_point - 0x10000;
+  DCHECK_LE(supp_num, 0xFFFFF);
+  const uc32 high_10_bits = supp_num >> 10;
+  DCHECK_LE(high_10_bits, 0x3FF);
+  const uc32 low_10_bits = supp_num & 0x3FF;
+  DCHECK_LE(low_10_bits, 0x3FF);
+
+  const uc32 leading_surrogate0 = kLeadingSurrogates.min + high_10_bits;
+  DCHECK_GE(leading_surrogate0, kLeadingSurrogates.min);
+  DCHECK_LE(leading_surrogate0, kLeadingSurrogates.max);
+  const uc16 leading_surrogate = static_cast<uc16>(leading_surrogate0);
+
+  const uc32 trailing_surrogate0 = kTrailingSurrogates.min + low_10_bits;
+  DCHECK_GE(trailing_surrogate0, kTrailingSurrogates.min);
+  DCHECK_LE(trailing_surrogate0, kTrailingSurrogates.max);
+  const uc16 trailing_surrogate = static_cast<uc16>(trailing_surrogate0);
+
+  return SurrogatePair{leading_surrogate, trailing_surrogate};
+}
+
+// TODO(mbid): Better name for this? This can't encode all ranges.
+struct Utf16CharacterRange {
+  Uc16Range leading;
+  base::Optional<Uc16Range> trailing;
+};
+
+ZoneList<Utf16CharacterRange> ToUtf16CharacterSet(
+    const ZoneList<CharacterRange>& ranges, Zone* zone) {
+  ZoneList<Utf16CharacterRange> result(0, zone);
+
+  for (CharacterRange r : ranges) {
+    // First deal with ranges containing code points that fit in one code unit.
+    if (r.from() <= 0xFFFF) {
+      uc16 min_uc16 = static_cast<uc16>(r.from());
+      if (r.to() <= 0xFFFF) {
+        uc16 max_uc16 = static_cast<uc16>(r.to());
+        result.Add({Uc16Range{min_uc16, max_uc16}, base::nullopt}, zone);
+        continue;
+      }
+      result.Add({Uc16Range{min_uc16, 0xFFFF}, base::nullopt}, zone);
+      r = CharacterRange::Range(0x10000, r.to());
+    }
+    DCHECK_GT(r.from(), 0xFFFF);
+    DCHECK_LE(r.from(), r.to());
+
+    SurrogatePair min_surrogates = SupplementaryPlaneCodepointToUtf16(r.from());
+    SurrogatePair max_surrogates = SupplementaryPlaneCodepointToUtf16(r.to());
+    if (min_surrogates.leading == max_surrogates.leading) {
+      Uc16Range leading =
+          Uc16Range{min_surrogates.leading, min_surrogates.leading};
+      Uc16Range trailing{min_surrogates.trailing, max_surrogates.trailing};
+      result.Add({leading, trailing}, zone);
+      continue;
+    }
+
+    DCHECK_LT(min_surrogates.leading, max_surrogates.leading);
+    Uc16Range min_leading =
+        Uc16Range{min_surrogates.leading, min_surrogates.leading};
+    Uc16Range min_trailing =
+        Uc16Range{min_surrogates.trailing, kTrailingSurrogates.max};
+    result.Add({min_leading, min_trailing}, zone);
+    if (min_surrogates.leading + 1 < max_surrogates.leading) {
+      Uc16Range between_leading =
+          Uc16Range{min_surrogates.leading + 1, max_surrogates.leading - 1};
+      result.Add({between_leading, kTrailingSurrogates}, zone);
+    }
+    Uc16Range max_leading =
+        Uc16Range{max_surrogates.leading, max_surrogates.leading};
+    Uc16Range max_trailing =
+        Uc16Range{kTrailingSurrogates.min, max_surrogates.trailing};
+    result.Add({max_leading, max_trailing}, zone);
+  }
+
+  return result;
+}
+
 class CompileVisitor : private RegExpVisitor {
  public:
   static ZoneList<RegExpInstruction> Compile(RegExpTree* tree,
@@ -361,8 +444,36 @@ class CompileVisitor : private RegExpVisitor {
     return nullptr;
   }
 
+  void CompileCharacterSetNoUnicode(const ZoneList<CharacterRange>& ranges) {
+    CompileDisjunction(ranges.length(), [&](int i) {
+      uc32 from = ranges[i].from();
+      DCHECK_LE(from, 0xFFFF);
+      uc16 from_uc16 = static_cast<uc16>(from);
+
+      uc32 to = ranges[i].to();
+      DCHECK_IMPLIES(to > 0xFFFF, to == String::kMaxCodePoint);
+      uc16 to_uc16 = static_cast<uc16>(std::min<uc32>(to, 0xFFFF));
+
+      RegExpInstruction::Uc16Range range{from_uc16, to_uc16};
+      code_.Add(RegExpInstruction::ConsumeRange(range), zone_);
+    });
+  }
+
+  void CompileCharacterSetUnicode(const ZoneList<Utf16CharacterRange>& ranges) {
+    CompileDisjunction(ranges.length(), [&](int i) {
+      Uc16Range leading = ranges[i].leading;
+      base::Optional<Uc16Range> trailing = ranges[i].trailing;
+
+      code_.Add(RegExpInstruction::ConsumeRange(leading), zone_);
+      if (trailing.has_value()) {
+        code_.Add(RegExpInstruction::ConsumeRange(*trailing), zone_);
+      }
+    });
+  }
+
   void* VisitCharacterClass(RegExpCharacterClass* node, void*) override {
-    // A character class is compiled as Disjunction over its `CharacterRange`s.
+    // A character class is compiled as Disjunction over its character ranges.
+
     ZoneList<CharacterRange>* ranges = node->ranges(zone_);
     CharacterRange::Canonicalize(ranges);
     if (node->is_negated()) {
@@ -375,22 +486,14 @@ class CompileVisitor : private RegExpVisitor {
       ranges = negated;
     }
 
-    CompileDisjunction(ranges->length(), [&](int i) {
-      // We don't support utf16 for now, so only ranges that can be specified
-      // by (complements of) ranges with uc16 bounds.
-      STATIC_ASSERT(kMaxSupportedCodepoint <= std::numeric_limits<uc16>::max());
+    if ((node->flags() & JSRegExp::kUnicode) == 0) {
+      CompileCharacterSetNoUnicode(*ranges);
+    } else {
+      ZoneList<Utf16CharacterRange> utf16_ranges =
+          ToUtf16CharacterSet(*ranges, zone_);
+      CompileCharacterSetUnicode(utf16_ranges);
+    }
 
-      uc32 from = (*ranges)[i].from();
-      DCHECK_LE(from, kMaxSupportedCodepoint);
-      uc16 from_uc16 = static_cast<uc16>(from);
-
-      uc32 to = (*ranges)[i].to();
-      DCHECK_IMPLIES(to > kMaxSupportedCodepoint, to == String::kMaxCodePoint);
-      uc16 to_uc16 = static_cast<uc16>(std::min(to, kMaxSupportedCodepoint));
-
-      RegExpInstruction::Uc16Range range{from_uc16, to_uc16};
-      code_.Add(RegExpInstruction::ConsumeRange(range), zone_);
-    });
     return nullptr;
   }
 
