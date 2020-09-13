@@ -33,6 +33,24 @@
       "revId": "9d1e11dc2635a96374645898dc515112f01fe0c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67e14a4b_d7626618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-13T15:04:00Z",
+      "side": 1,
+      "message": "I filed https://crbug.com/v8/10909 for the flaky timeouts, but those are unrelated.\n\nIt looks like gcmole is not where it should be. It misses lua52, which it expects at the gcmole-tools directory.\n\nHere is the output where it get\u0027s unpacked on the builder, which looks ok I think:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8869439062141315296/+/steps/initialization/0/steps/gclient_runhooks/0/stdout\n\nHere is the isolated data that ends up on the bots:\nhttps://isolateserver.appspot.com/browse?namespace\u003ddefault-gzip\u0026hash\u003d7c3e83289871e04899c20298ffeb1754e1bb0a7a\n\nA lot of stuff is in the tar files...",
+      "parentUuid": "9c58234a_d9e18514",
+      "revId": "9d1e11dc2635a96374645898dc515112f01fe0c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
