@@ -274,6 +274,9 @@ declare_args() {
   # Experimental feature for collecting per-class zone memory stats.
   # Requires use_rtti = true
   v8_enable_precise_zone_stats = false
+
+  # Enable map packing & unpacking (sets -dV8_MAP_PACKING).
+  v8_enable_map_packing = true
 }
 
 # Derived defaults.
@@ -303,8 +306,10 @@ if (v8_enable_snapshot_native_code_counters == "") {
   v8_enable_snapshot_native_code_counters = v8_enable_debugging_features
 }
 if (v8_enable_pointer_compression == "") {
+  # TODO(v8:v7703): temporarily enable pointer compression on arm64 and on x64
+  # TODO(wenyuzhao): turn pointer compression off on x64, for mapword packing/unpacking support
   v8_enable_pointer_compression =
-      v8_current_cpu == "arm64" || v8_current_cpu == "x64"
+      v8_current_cpu == "arm64"  # || v8_current_cpu == "x64"
 }
 if (v8_enable_fast_torque == "") {
   v8_enable_fast_torque = v8_enable_fast_mksnapshot
@@ -494,6 +499,9 @@ config("v8_header_features") {
 
   defines = []
 
+  if (v8_enable_map_packing) {
+    defines += [ "V8_MAP_PACKING" ]
+  }
   if (v8_enable_v8_checks) {
     defines += [ "V8_ENABLE_CHECKS" ]  # Used in "include/v8.h".
   }
@@ -1303,9 +1311,9 @@ template("run_torque") {
   action("run_torque" + suffix) {
     visibility = [
       ":*",
+      "test/cctest/:*",
       "tools/debug_helper/:*",
       "tools/gcmole/:*",
-      "test/cctest/:*",
     ]
 
     deps = [ ":torque($toolchain)" ]
