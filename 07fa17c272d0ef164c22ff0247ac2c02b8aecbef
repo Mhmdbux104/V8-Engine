@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "b04856a6_75dd658a",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-14T07:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4f5fc33_5644778b",
+      "range": {
+        "startLine": 1034,
+        "startChar": 8,
+        "endLine": 1034,
+        "endChar": 15
+      },
+      "revId": "07fa17c272d0ef164c22ff0247ac2c02b8aecbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7549cbf_61289f1f",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 3
@@ -62,6 +86,30 @@
       "revId": "07fa17c272d0ef164c22ff0247ac2c02b8aecbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663051c7_ac6ecc71",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2523,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-14T07:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7549cbf_61289f1f",
+      "range": {
+        "startLine": 2523,
+        "startChar": 50,
+        "endLine": 2523,
+        "endChar": 57
+      },
+      "revId": "07fa17c272d0ef164c22ff0247ac2c02b8aecbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "f7eccf9b_1cc281ce",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2524,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-14T07:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "518cb9e7_a91877d4",
+      "range": {
+        "startLine": 2524,
+        "startChar": 8,
+        "endLine": 2524,
+        "endChar": 18
+      },
+      "revId": "07fa17c272d0ef164c22ff0247ac2c02b8aecbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2bf63d_a0388446",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 3
@@ -108,6 +180,30 @@
       "revId": "07fa17c272d0ef164c22ff0247ac2c02b8aecbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d4a24f_b131d290",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2526,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-14T07:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2bf63d_a0388446",
+      "range": {
+        "startLine": 2526,
+        "startChar": 9,
+        "endLine": 2526,
+        "endChar": 29
+      },
+      "revId": "07fa17c272d0ef164c22ff0247ac2c02b8aecbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "1aae151d_20007630",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-14T07:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5020681a_d106a01e",
+      "range": {
+        "startLine": 2530,
+        "startChar": 30,
+        "endLine": 2530,
+        "endChar": 60
+      },
+      "revId": "07fa17c272d0ef164c22ff0247ac2c02b8aecbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fdd18d5_75b8cede",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 3
@@ -154,6 +274,30 @@
       "revId": "07fa17c272d0ef164c22ff0247ac2c02b8aecbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de6d724e_cb37e2a5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-14T07:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fdd18d5_75b8cede",
+      "range": {
+        "startLine": 2531,
+        "startChar": 10,
+        "endLine": 2531,
+        "endChar": 17
+      },
+      "revId": "07fa17c272d0ef164c22ff0247ac2c02b8aecbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
