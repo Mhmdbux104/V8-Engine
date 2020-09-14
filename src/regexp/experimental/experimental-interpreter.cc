@@ -18,6 +18,12 @@ bool IsWordCharacter(uc16 c) {
          ('0' <= c && c <= '9') || c == '_';
 }
 
+bool IsLineBreakCharacter(uc16 c) {
+  static constexpr uc16 kLineSep = 0x2028;
+  static constexpr uc16 kParagraphSep = 0x2029;
+  return c == '\n' || c == '\r' || c == kLineSep || c == kParagraphSep;
+}
+
 template <class Character>
 bool SatisfiesAssertion(RegExpAssertion::AssertionType type,
                         Vector<const Character> context, int position) {
@@ -39,9 +45,12 @@ bool SatisfiesAssertion(RegExpAssertion::AssertionType type,
     case RegExpAssertion::END_OF_INPUT:
       return position == context.length();
     case RegExpAssertion::START_OF_LINE:
-      return position == 0 || context[position - 1] == '\n';
-    case RegExpAssertion::END_OF_LINE:
-      return position == context.length() || context[position] == '\n';
+      if (position == 0) return true;  // Start of input.
+      return IsLineBreakCharacter(context[position - 1]);
+    case RegExpAssertion::END_OF_LINE: {
+      if (position == context.length()) return true;  // End of input.
+      return IsLineBreakCharacter(context[position]);
+    }
     case RegExpAssertion::BOUNDARY:
       return is_boundary;
     case RegExpAssertion::NON_BOUNDARY:
@@ -228,13 +237,6 @@ class NfaInterpreter {
       DCHECK(active_threads_.empty());
       uc16 input_char = input_[input_index_];
       ++input_index_;
-
-      // If we haven't found a match yet, we add a thread with least priority
-      // that attempts a match starting after `input_char`.
-      if (!best_match_registers_begin_.has_value()) {
-        active_threads_.emplace_back(
-            InterpreterThread{0, NewRegisterArray(-1)});
-      }
 
       // We unblock all blocked_threads_ by feeding them the input char.
       FlushBlockedThreads(input_char);
