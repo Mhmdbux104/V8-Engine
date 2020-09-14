@@ -87,10 +87,11 @@ class V8_EXPORT_PRIVATE StringTable {
   void NotifyElementsRemoved(int count);
 
  private:
-  void EnsureCapacity(const Isolate* isolate, int additional_elements);
-
   class Data;
-  std::unique_ptr<Data> data_;
+
+  Data* EnsureCapacity(const Isolate* isolate, int additional_elements);
+
+  std::atomic<Data*> data_;
   base::Mutex write_mutex_;
 };
 
