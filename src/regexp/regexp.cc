@@ -17,6 +17,7 @@
 #include "src/regexp/regexp-macro-assembler-arch.h"
 #include "src/regexp/regexp-macro-assembler-tracer.h"
 #include "src/regexp/regexp-parser.h"
+#include "src/regexp/regexp-utils.h"
 #include "src/strings/string-search.h"
 #include "src/utils/ostreams.h"
 
@@ -90,28 +91,6 @@ class RegExpImpl final : public AllStatic {
   static Code IrregexpNativeCode(FixedArray re, bool is_one_byte);
 };
 
-V8_WARN_UNUSED_RESULT
-static inline MaybeHandle<Object> ThrowRegExpException(Isolate* isolate,
-                                                       Handle<JSRegExp> re,
-                                                       Handle<String> pattern,
-                                                       RegExpError error) {
-  Vector<const char> error_data = CStrVector(RegExpErrorString(error));
-  Handle<String> error_text =
-      isolate->factory()
-          ->NewStringFromOneByte(Vector<const uint8_t>::cast(error_data))
-          .ToHandleChecked();
-  THROW_NEW_ERROR(
-      isolate,
-      NewSyntaxError(MessageTemplate::kMalformedRegExp, pattern, error_text),
-      Object);
-}
-
-inline void ThrowRegExpException(Isolate* isolate, Handle<JSRegExp> re,
-                                 RegExpError error_text) {
-  USE(ThrowRegExpException(isolate, re, Handle<String>(re->Pattern(), isolate),
-                           error_text));
-}
-
 // Identifies the sort of regexps where the regexp engine is faster
 // than the code used for atom matches.
 static bool HasFewDifferentCharacters(Handle<String> pattern) {
@@ -169,7 +148,8 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
   if (!RegExpParser::ParseRegExp(isolate, &zone, &reader, flags,
                                  &parse_result)) {
     // Throw an exception if we fail to parse the pattern.
-    return ThrowRegExpException(isolate, re, pattern, parse_result.error);
+    return RegExpUtils::ThrowRegExpException(isolate, re, pattern,
+                                             parse_result.error);
   }
 
   bool has_been_compiled = false;
@@ -407,7 +387,8 @@ bool RegExpImpl::CompileIrregexp(Isolate* isolate, Handle<JSRegExp> re,
                                  &compile_data)) {
     // Throw an exception if we fail to parse the pattern.
     // THIS SHOULD NOT HAPPEN. We already pre-parsed it successfully once.
-    USE(ThrowRegExpException(isolate, re, pattern, compile_data.error));
+    USE(RegExpUtils::ThrowRegExpException(isolate, re, pattern,
+                                          compile_data.error));
     return false;
   }
   // The compilation target is a kBytecode if we're interpreting all regexp
@@ -423,7 +404,7 @@ bool RegExpImpl::CompileIrregexp(Isolate* isolate, Handle<JSRegExp> re,
               is_one_byte, re->BacktrackLimit());
   if (!compilation_succeeded) {
     DCHECK(compile_data.error != RegExpError::kNone);
-    ThrowRegExpException(isolate, re, compile_data.error);
+    RegExpUtils::ThrowRegExpException(isolate, re, compile_data.error);
     return false;
   }
 
@@ -879,43 +860,53 @@ RegExpGlobalCache::RegExpGlobalCache(Handle<JSRegExp> regexp,
       regexp_(regexp),
       subject_(subject),
       isolate_(isolate) {
-  bool interpreted = regexp->ShouldProduceBytecode();
+  DCHECK(IsGlobal(regexp->GetFlags()));
 
   switch (regexp_->TypeTag()) {
     case JSRegExp::NOT_COMPILED:
       UNREACHABLE();
-    case JSRegExp::EXPERIMENTAL:
-      // TODO(mbid,v8:10765): At the moment experimental regexps can't deal with
-      // captures; this should change in the future.
     case JSRegExp::ATOM: {
+      // ATOM regexps do not have a global loop, so we search for one match at
+      // a time.
       static const int kAtomRegistersPerMatch = 2;
       registers_per_match_ = kAtomRegistersPerMatch;
-      // There is no distinction between interpreted and native for atom
-      // regexps.
-      interpreted = false;
+      register_array_size_ = registers_per_match_;
       break;
     }
-    case JSRegExp::IRREGEXP:
+    case JSRegExp::IRREGEXP: {
       registers_per_match_ =
           RegExp::IrregexpPrepare(isolate_, regexp_, subject_);
       if (registers_per_match_ < 0) {
         num_matches_ = -1;  // Signal exception.
         return;
       }
+      if (regexp->ShouldProduceBytecode()) {
+        // Global loop in interpreted regexp is not implemented.  We choose the
+        // size of the offsets vector so that it can only store one match.
+        register_array_size_ = registers_per_match_;
+        max_matches_ = 1;
+      } else {
+        register_array_size_ = Max(registers_per_match_,
+                                   Isolate::kJSRegexpStaticOffsetsVectorSize);
+      }
       break;
+    }
+    case JSRegExp::EXPERIMENTAL: {
+      if (!ExperimentalRegExp::IsCompiled(regexp, isolate_) &&
+          !ExperimentalRegExp::Compile(isolate_, regexp)) {
+        DCHECK(isolate->has_pending_exception());
+        num_matches_ = -1;  // Signal exception.
+        return;
+      }
+      registers_per_match_ =
+          JSRegExp::RegistersForCaptureCount(regexp->CaptureCount());
+      register_array_size_ =
+          Max(registers_per_match_, Isolate::kJSRegexpStaticOffsetsVectorSize);
+      break;
+    }
   }
 
-  DCHECK(IsGlobal(regexp->GetFlags()));
-  if (!interpreted) {
-    register_array_size_ =
-        Max(registers_per_match_, Isolate::kJSRegexpStaticOffsetsVectorSize);
-    max_matches_ = register_array_size_ / registers_per_match_;
-  } else {
-    // Global loop in interpreted regexp is not implemented.  We choose
-    // the size of the offsets vector so that it can only store one match.
-    register_array_size_ = registers_per_match_;
-    max_matches_ = 1;
-  }
+  max_matches_ = register_array_size_ / registers_per_match_;
 
   if (register_array_size_ > Isolate::kJSRegexpStaticOffsetsVectorSize) {
     register_array_ = NewArray<int32_t>(register_array_size_);
@@ -977,13 +968,11 @@ int32_t* RegExpGlobalCache::FetchNext() {
                                     register_array_, register_array_size_);
         break;
       case JSRegExp::EXPERIMENTAL: {
-        if (!ExperimentalRegExp::IsCompiled(regexp_, isolate_)) {
-          ExperimentalRegExp::Compile(isolate_, regexp_);
-        }
+        DCHECK(ExperimentalRegExp::IsCompiled(regexp_, isolate_));
         DisallowHeapAllocation no_gc;
-        num_matches_ =
-            ExperimentalRegExp::ExecRaw(*regexp_, *subject_, register_array_,
-                                        register_array_size_, last_end_index);
+        num_matches_ = ExperimentalRegExp::ExecRaw(
+            isolate_, *regexp_, *subject_, register_array_,
+            register_array_size_, last_end_index);
         break;
       }
       case JSRegExp::IRREGEXP: {
