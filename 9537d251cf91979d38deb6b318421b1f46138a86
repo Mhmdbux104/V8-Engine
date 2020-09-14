@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "7c4b144a_4584517c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d210b0_1d049894",
+      "range": {
+        "startLine": 2376,
+        "startChar": 6,
+        "endLine": 2376,
+        "endChar": 19
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b34a8151_11b74809",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 5
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "824e9bae_2057a3fe",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34a8151_11b74809",
+      "range": {
+        "startLine": 1005,
+        "startChar": 23,
+        "endLine": 1005,
+        "endChar": 54
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67d533a8_16e06e7c",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 5
@@ -76,6 +124,30 @@
       "writtenOn": "2020-09-11T08:01:50Z",
       "side": 1,
       "message": "What about the frame state input, should it be added to this comment?",
+      "range": {
+        "startLine": 1012,
+        "startChar": 26,
+        "endLine": 1012,
+        "endChar": 33
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03691977_22029c0a",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Changed, but this function, and comment, is copied from JSInliner::InlineCall (not great, I know...)",
+      "parentUuid": "67d533a8_16e06e7c",
       "range": {
         "startLine": 1012,
         "startChar": 26,
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "38c30601_e44aa5ec",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7755e1fe_61a1cfb4",
+      "range": {
+        "startLine": 1120,
+        "startChar": 67,
+        "endLine": 1120,
+        "endChar": 74
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe1a73f3_cb814919",
         "filename": "src/compiler/pipeline.h",
         "patchSetId": 5
@@ -122,6 +218,30 @@
       "writtenOn": "2020-09-11T08:01:50Z",
       "side": 1,
       "message": "nit: could this map live in the compilation zone, i.e. turn it into a ZoneUnorderedMap and the whole WasmPipelineData into a ZoneObject? A couple of other members of PipelineData are already  allocated in the compilation zone. And possibly turn the JSWasmCallData into a ZoneObject.",
+      "range": {
+        "startLine": 63,
+        "startChar": 7,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b3eb48_dce8f0c6",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Moved this away from PipelineData and into class RepresentationSelector. Should I still try to allocate it in the compilation zone?",
+      "parentUuid": "fe1a73f3_cb814919",
       "range": {
         "startLine": 63,
         "startChar": 7,
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "6e9abde0_903c7e3d",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "True!",
+      "parentUuid": "6154a012_9b3859fb",
+      "range": {
+        "startLine": 697,
+        "startChar": 15,
+        "endLine": 697,
+        "endChar": 71
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a301244_524e9682",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 5
@@ -177,6 +321,30 @@
       "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59bcba4_a672a393",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3752,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "No, it was called once per call Node, but I\u0027ve now added a specific  IrOpcode::kJSWasmCall.",
+      "parentUuid": "8a301244_524e9682",
+      "range": {
+        "startLine": 3752,
+        "startChar": 10,
+        "endLine": 3752,
+        "endChar": 25
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +371,30 @@
     },
     {
       "key": {
+        "uuid": "455b1d2a_141266e1",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3753,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a821587b_a81585b4",
+      "range": {
+        "startLine": 3751,
+        "startChar": 10,
+        "endLine": 3753,
+        "endChar": 47
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7f07c54_3d3e9c89",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 5
@@ -223,6 +415,30 @@
       "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e4021b0_863cde78",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4741,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Refactored.",
+      "parentUuid": "f7f07c54_3d3e9c89",
+      "range": {
+        "startLine": 4741,
+        "startChar": 22,
+        "endLine": 4741,
+        "endChar": 65
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -295,6 +511,54 @@
     },
     {
       "key": {
+        "uuid": "45a444b0_431a92d9",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4792,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Right! Bad code...",
+      "parentUuid": "3ee67a15_1aa0aef6",
+      "range": {
+        "startLine": 4792,
+        "startChar": 5,
+        "endLine": 4792,
+        "endChar": 23
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901e341f_a6095f0d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4792,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86d13a5_fe0dc40c",
+      "range": {
+        "startLine": 4792,
+        "startChar": 2,
+        "endLine": 4792,
+        "endChar": 24
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d29ff684_bf5fda75",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 5
@@ -318,6 +582,30 @@
     },
     {
       "key": {
+        "uuid": "33fdb243_55906e9b",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4794,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Refactored.",
+      "parentUuid": "d29ff684_bf5fda75",
+      "range": {
+        "startLine": 4794,
+        "startChar": 15,
+        "endLine": 4794,
+        "endChar": 58
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92cfbc5e_0f3bebd0",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 5
@@ -329,6 +617,30 @@
       "writtenOn": "2020-09-11T08:01:50Z",
       "side": 1,
       "message": "nit: should this be a CHECK instead?",
+      "range": {
+        "startLine": 679,
+        "startChar": 2,
+        "endLine": 679,
+        "endChar": 4
+      },
+      "revId": "9537d251cf91979d38deb6b318421b1f46138a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eeccf3b_98481404",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "This is called also when HasWasmExportedFunctionData() is false, to construct a SharedFunctionInfoData, through this macro:\n\n#define INIT_MEMBER(type, name) , name##_(object-\u003ename())\n          BROKER_SFI_FIELDS(INIT_MEMBER)\n#undef INIT_MEMBER\n\nv8.dll!v8::internal::SharedFunctionInfo::wasm_function_signature() \nv8.dll!v8::internal::compiler::SharedFunctionInfoData::SharedFunctionInfoData(..)\n...\nv8.dll!v8::internal::compiler::JSHeapBroker::GetOrCreateData(...)\nv8.dll!v8::internal::compiler::JSFunctionData::Serialize(...)\n...\nv8.dll!v8::internal::compiler::HeapBrokerInitializationPhase::Run(...)",
+      "parentUuid": "92cfbc5e_0f3bebd0",
       "range": {
         "startLine": 679,
         "startChar": 2,

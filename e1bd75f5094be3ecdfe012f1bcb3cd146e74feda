@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "999612a5_eb489061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-14T05:30:48Z",
+      "side": 1,
+      "message": "Moved JSWasmCall inlining all in the SimplifiedLowering phase.",
+      "revId": "e1bd75f5094be3ecdfe012f1bcb3cd146e74feda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
