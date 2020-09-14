@@ -16,6 +16,23 @@
       "revId": "162d243c672d18884786aa59dc702eac7d54dadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17697e97_c972e432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-14T09:23:21Z",
+      "side": 1,
+      "message": "To fix the compile errors, please add V8_EXPORT_PRIVATE to the functions used in tests:\n\nvoid V8_EXPORT_PRIVATE AddHeapObjectAllocationTracker(HeapObjectAllocationTracker* tracker);\nvoid V8_EXPORT_PRIVATE RemoveHeapObjectAllocationTracker(HeapObjectAllocationTracker* tracker);",
+      "revId": "162d243c672d18884786aa59dc702eac7d54dadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
