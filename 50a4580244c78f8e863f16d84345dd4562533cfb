@@ -67,6 +67,24 @@
       "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd80c4d7_37f35e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-14T11:37:28Z",
+      "side": 1,
+      "message": "1) We will have a bot for --no-local-heap which also means --no-turbo-direct-heap-access\n\n2) No, --concurrent-inlining requires --turbo-direct-heap-access. But we might want to test --turbo-direct-heap-access and --no-concurrent-inlining. Note that the CL doesn\u0027t change the supported configurations. It merely applies contraposition to the existing flag implications.",
+      "parentUuid": "cc6d2fe5_2297dff2",
+      "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
