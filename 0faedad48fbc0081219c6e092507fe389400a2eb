@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5dd50d42_b22f5b15",
+        "filename": "src/objects/arguments.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-09-14T15:42:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5589898_7eeaabaf",
+      "range": {
+        "startLine": 278,
+        "startChar": 6,
+        "endLine": 278,
+        "endChar": 32
+      },
+      "revId": "0faedad48fbc0081219c6e092507fe389400a2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cb9ca84_1ac5cd55",
         "filename": "src/objects/arguments.tq",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "be14b226_569e41f3",
+        "filename": "src/objects/arguments.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-09-14T15:42:10Z",
+      "side": 1,
+      "message": "Sort of... the core routine has to be \u0026Object based because it accesses Contexts and other internal data structures that don\u0027t have the JSAny rigor. Push this through as much as made sense.",
+      "parentUuid": "3cb9ca84_1ac5cd55",
+      "range": {
+        "startLine": 345,
+        "startChar": 50,
+        "endLine": 345,
+        "endChar": 56
+      },
+      "revId": "0faedad48fbc0081219c6e092507fe389400a2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68cd8087_471a599f",
         "filename": "src/objects/arguments.tq",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "0faedad48fbc0081219c6e092507fe389400a2eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab3075b4_266d8400",
+        "filename": "src/objects/arguments.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2020-09-14T15:42:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68cd8087_471a599f",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 3
+      },
+      "revId": "0faedad48fbc0081219c6e092507fe389400a2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
