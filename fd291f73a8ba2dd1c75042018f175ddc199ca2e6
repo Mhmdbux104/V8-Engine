@@ -16,6 +16,159 @@
       "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "140619c7_f4fb67b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T13:13:38Z",
+      "side": 1,
+      "message": "A few initial comments, will continue tomorrow morning.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02f7fab1_1ed2edb6",
+        "filename": "src/DEPS",
+        "patchSetId": 43
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T13:13:38Z",
+      "side": 1,
+      "message": "What would be necessary for us to not expose this additional header?",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53c0ecf_e73098dd",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T13:13:38Z",
+      "side": 1,
+      "message": "We should change this only on platforms where it matches actual behavior.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41093aa8_b0e3e689",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T13:13:38Z",
+      "side": 1,
+      "message": "nit: imo these comments can be removed now that we have the define.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddfb739_83086994",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T13:13:38Z",
+      "side": 1,
+      "message": "Is it valid to have a FP return value in addition to GP returns? \n\nAnd a general q, do we test FP returns anywhere? We should make sure to get all the interesting cases there as well.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e24446db_b0fce684",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T13:13:38Z",
+      "side": 1,
+      "message": "For readability imo the windows/all-others logic should be separated into two dedicated functions, together with a comment that explains how locations are assigned.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9088a3_7c89f357",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T13:13:38Z",
+      "side": 1,
+      "message": "But we still only pass on 10 args to the C function?",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba2fbe9_024b4f02",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 6384,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T13:13:38Z",
+      "side": 1,
+      "message": "I guess this is still outdated? Like discussed, I think arm simulator support shouldn\u0027t be a problem.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb409e4d_76770fbf",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 6459,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T13:13:38Z",
+      "side": 1,
+      "message": "q: How do tests in this file differ from the ones in test-run-calls-to-external-references.cc? If it\u0027s just addition / testing various float values, imo we could just remove all of them and only rely on the calling-convention tests.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
