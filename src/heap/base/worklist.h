@@ -19,7 +19,7 @@ namespace base {
 namespace internal {
 class V8_EXPORT_PRIVATE SegmentBase {
  public:
-  static SegmentBase kSentinelSegment;
+  static SegmentBase* GetSentinelSegmentAddress();
 
   explicit SegmentBase(uint16_t capacity) : capacity_(capacity) {}
 
@@ -288,7 +288,7 @@ class Worklist<EntryType, SegmentSize>::Local {
     return new Segment();
   }
   void DeleteSegment(Segment* segment) const {
-    if (segment == &internal::SegmentBase::kSentinelSegment) return;
+    if (segment == internal::SegmentBase::GetSentinelSegmentAddress()) return;
     delete segment;
   }
 
@@ -313,8 +313,8 @@ template <typename EntryType, uint16_t SegmentSize>
 Worklist<EntryType, SegmentSize>::Local::Local(
     Worklist<EntryType, SegmentSize>* worklist)
     : worklist_(worklist),
-      push_segment_(&internal::SegmentBase::kSentinelSegment),
-      pop_segment_(&internal::SegmentBase::kSentinelSegment) {}
+      push_segment_(internal::SegmentBase::GetSentinelSegmentAddress()),
+      pop_segment_(internal::SegmentBase::GetSentinelSegmentAddress()) {}
 
 template <typename EntryType, uint16_t SegmentSize>
 Worklist<EntryType, SegmentSize>::Local::~Local() {
