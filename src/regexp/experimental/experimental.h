@@ -25,7 +25,8 @@ class ExperimentalRegExp final : public AllStatic {
                          Handle<String> pattern, JSRegExp::Flags flags,
                          int capture_count);
   static bool IsCompiled(Handle<JSRegExp> re, Isolate* isolate);
-  static void Compile(Isolate* isolate, Handle<JSRegExp> re);
+  V8_WARN_UNUSED_RESULT
+  static bool Compile(Isolate* isolate, Handle<JSRegExp> re);
 
   // Execution:
   static int32_t MatchForCallFromJs(Address subject, int32_t start_position,
