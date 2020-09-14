@@ -11,7 +11,11 @@
 #define V8_MAJOR_VERSION 8
 #define V8_MINOR_VERSION 7
 #define V8_BUILD_NUMBER 77
+<<<<<<< HEAD   (1f3a54 Version 8.7.77)
 #define V8_PATCH_LEVEL 0
+=======
+#define V8_PATCH_LEVEL 1
+>>>>>>> CHANGE (7036cb Version 8.7.77.1 (cherry-pick))
 
 // Use 1 for candidates and 0 otherwise.
 // (Boolean macro values are not supported by all preprocessors.)
