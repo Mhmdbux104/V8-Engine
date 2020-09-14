@@ -227,6 +227,24 @@
       "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9c50a88_b33733ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-14T15:49:43Z",
+      "side": 1,
+      "message": "My (unlanded) CL already adds fixed-point iteration. We already got several iterations in Chrome by accident, so the current behavior is already a fixed-point for short implication chains... :)",
+      "parentUuid": "9df615ed_ad253bb9",
+      "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
