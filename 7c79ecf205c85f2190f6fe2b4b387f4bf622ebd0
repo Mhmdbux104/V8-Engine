@@ -16,6 +16,64 @@
       "revId": "7c79ecf205c85f2190f6fe2b4b387f4bf622ebd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1465a3cb_7de2576d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-14T07:46:35Z",
+      "side": 1,
+      "message": "I\u0027ve lost track of the W^X project(s): What\u0027s missing right now?",
+      "revId": "7c79ecf205c85f2190f6fe2b4b387f4bf622ebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2602d02_8583e43f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-14T07:46:35Z",
+      "side": 1,
+      "message": "Since it has to be passed to the initial mmap() call, I don\u0027t see a better way than adding a second parameter. I agree that it seems orthogonal to existing page protection flags. (It also cannot be changed using mprotected.)",
+      "parentUuid": "6b0d6c0f_8bb755e8",
+      "revId": "7c79ecf205c85f2190f6fe2b4b387f4bf622ebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f94d7c6_136a016f",
+        "filename": "src/base/bounded-page-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-14T07:46:35Z",
+      "side": 1,
+      "message": "Q: We do not make use of the flag here as we either have to allocate the whole cage as JIT before, or not all all (because V8 has W^X), right? If so, please add a comment.",
+      "range": {
+        "startLine": 31,
+        "startChar": 56,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "7c79ecf205c85f2190f6fe2b4b387f4bf622ebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
