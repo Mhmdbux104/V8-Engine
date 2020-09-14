@@ -1,0 +1,311 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cb49b26_b32183d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "I like it. The main comment is that I think we could simplify a lot by not implementing register array allocation by hand.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "928e4450_4aa85add",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "Given that these instructions operate on registers and not on captures (\u003d register pairs), please change the name to reflect that. As an example, the corresponding bytecode in regexp-bytecodes.h is SET_REGISTER_TO_CP.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42fc8a5_0e65049d",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "Please comment here why it\u0027s okay to clear only the start register of the capture.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a12adb_2f805bd3",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "nit: const",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d941962_1067b7f5",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "q: Could FindNextMatch write into output_registers directly or is this nicer for some reason?",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b09dd43_7a5f8988",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "DCHECK_GE(end, begin)",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb451ded_607c0b0e",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "Please use a constant for this -1, also below and perhaps in other spots.",
+      "range": {
+        "startLine": 177,
+        "startChar": 71,
+        "endLine": 177,
+        "endChar": 73
+      },
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af563809_89d8e99f",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "Suggestion: FoundMatch() or similar.",
+      "range": {
+        "startLine": 190,
+        "startChar": 13,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "987a5304_65a1f13e",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "Inline GetRegisterArray here to stay consistent with above.",
+      "range": {
+        "startLine": 273,
+        "startChar": 10,
+        "endLine": 273,
+        "endChar": 24
+      },
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35ab12f_b35cfa94",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "q: Would it make sense to abstract this behind a DestroyThread helper or so? That\u0027d clarify thread lifecycle.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c741a904_829f7446",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "management; Also these header-style comments are bound to go out of date, I would just remove it.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33899e00_fe9bf227",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "nit: const please.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f1a864_c4920181",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "This class is getting very large for stack allocation.. How much could we reduce the static sizes while still staying in static memory for most patterns? If that\u0027s not reasonably possible, we should consider other alternatives like Zone allocation.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9687f635_66576d75",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "This also feels like we\u0027re implementing support for basic things we already have; see e.g. RecyclingZoneAllocator.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf0951e_32e64f12",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fe1b6c0_9d9d9475",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "Hm this duplicates SetIrregexpCaptureNameMap.. Please either refactor to use the same helper in all spots, or alternately let\u0027s remove the helper and define a kNoCaptureNameMap constant on JSRegExp and use that in both spots.",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782ceb81_63ef3a40",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T08:44:55Z",
+      "side": 1,
+      "message": "RegistersForCaptureCount?",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
