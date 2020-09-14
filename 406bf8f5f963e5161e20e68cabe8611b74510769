@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a4418b3_1cc950a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-14T06:51:23Z",
+      "side": 1,
+      "message": "I\u0027ve marked 2 more spots where the variant should be added for trybots/CI bots to stay in sync.",
+      "revId": "406bf8f5f963e5161e20e68cabe8611b74510769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55258f50_78cde491",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-14T06:51:23Z",
+      "side": 1,
+      "message": "Please add the variant here, too.",
+      "revId": "406bf8f5f963e5161e20e68cabe8611b74510769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e9deda_cb7e4f3e",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-14T06:51:23Z",
+      "side": 1,
+      "message": "Please add the variant here, too.",
+      "revId": "406bf8f5f963e5161e20e68cabe8611b74510769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
