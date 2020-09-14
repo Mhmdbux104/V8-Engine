@@ -74,6 +74,30 @@
       "revId": "abdba8375b1bcab0ed894b27e6fa7180fc812ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a02fe636_50fe551e",
+        "filename": "test/mjsunit/compiler/regress-1126249.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-14T11:47:27Z",
+      "side": 1,
+      "message": "We no longer have any premonomorphic states.",
+      "parentUuid": "1ceceeb9_227b409b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "abdba8375b1bcab0ed894b27e6fa7180fc812ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
