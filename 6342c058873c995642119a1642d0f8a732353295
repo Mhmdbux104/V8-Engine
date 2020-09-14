@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1456e19_abcf320e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-09-14T11:19:33Z",
+      "side": 1,
+      "message": "Thanks for the info around this and the instructions for running the test. I\u0027ve updated and I\u0027m not seeing the test failure anymore. ",
+      "revId": "6342c058873c995642119a1642d0f8a732353295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
