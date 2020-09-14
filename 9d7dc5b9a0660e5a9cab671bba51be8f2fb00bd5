@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f7f6929_b592c7a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-14T07:00:33Z",
+      "side": 1,
+      "message": "LGTM. To ease review, please re-run lucicfg in every patchset where you make changes...\n\nBtw: we have now all mac bots upgraded to 10.15, so that\u0027s not blocking this anymore.",
+      "revId": "9d7dc5b9a0660e5a9cab671bba51be8f2fb00bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa239cf5_c7ccc138",
+        "filename": "builders/experiments.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-14T07:00:33Z",
+      "side": 1,
+      "message": "Please add back \"cpu\": \"x86-64\" like on other mac builders for consistency. Or let\u0027s remove it everywhere in a follow up, since there are only x64 macs in our pool.",
+      "revId": "9d7dc5b9a0660e5a9cab671bba51be8f2fb00bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
