@@ -721,7 +721,7 @@ class V8_EXPORT EmbedderGraph {
      * graph.
      */
     enum class Detachedness : uint8_t {
-      kUnkown = 0,
+      kUnknown = 0,
       kAttached = 1,
       kDetached = 2,
     };
