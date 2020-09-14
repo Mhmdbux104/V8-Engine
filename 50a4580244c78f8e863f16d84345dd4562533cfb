@@ -157,6 +157,23 @@
       "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1774c44_4141233c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-14T12:29:34Z",
+      "side": 1,
+      "message": "LGTM. There are a couple of indirect implications that were removed (i.e instead of having A-\u003eB, A-\u003eC, B-\u003eC we now have A-\u003eB, B-\u003eC). It looks to be correct but we will have to keep that in mind if we change the implications.",
+      "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
