@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acddfc1a_6180b5d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-14T08:50:09Z",
+      "side": 1,
+      "message": "This feels like a very basic flaw and has been around for a long time. It\u0027s harder to trigger than I thought though and I gave up to minimize the repro.",
+      "revId": "b8c9dc77c235b2a5753baabea4a2136532a05228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
