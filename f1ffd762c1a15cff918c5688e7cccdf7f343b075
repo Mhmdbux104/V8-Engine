@@ -16,6 +16,23 @@
       "revId": "f1ffd762c1a15cff918c5688e7cccdf7f343b075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a48481b3_60d5a80c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-14T08:47:11Z",
+      "side": 1,
+      "message": "Thanks Jakob! Sorry for missing this earlier.",
+      "revId": "f1ffd762c1a15cff918c5688e7cccdf7f343b075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
