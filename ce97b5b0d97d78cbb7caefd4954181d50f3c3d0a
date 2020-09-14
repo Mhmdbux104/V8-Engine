@@ -22,6 +22,30 @@
       "revId": "ce97b5b0d97d78cbb7caefd4954181d50f3c3d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb4755ef_3d638838",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-14T18:43:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0409c0_b13b5522",
+      "range": {
+        "startLine": 2061,
+        "startChar": 0,
+        "endLine": 2061,
+        "endChar": 59
+      },
+      "revId": "ce97b5b0d97d78cbb7caefd4954181d50f3c3d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
