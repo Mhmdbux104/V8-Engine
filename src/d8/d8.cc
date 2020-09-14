@@ -1196,16 +1196,15 @@ size_t PerIsolateData::GetUnhandledPromiseCount() {
 
 int PerIsolateData::HandleUnhandledPromiseRejections() {
   v8::HandleScope scope(isolate_);
-  // Ignore promises that get added during error reporting.
-  size_t i = 0;
-  for (; i < unhandled_promises_.size(); i++) {
-    const auto& tuple = unhandled_promises_[i];
+  int count = 0;
+  while (!unhandled_promises_.empty()) {
+    count++;
+    const auto& tuple = unhandled_promises_.back();
     Local<v8::Message> message = std::get<1>(tuple).Get(isolate_);
     Local<v8::Value> value = std::get<2>(tuple).Get(isolate_);
     Shell::ReportException(isolate_, message, value);
   }
-  unhandled_promises_.clear();
-  return static_cast<int>(i);
+  return count;
 }
 
 PerIsolateData::RealmScope::RealmScope(PerIsolateData* data) : data_(data) {
@@ -3666,6 +3665,8 @@ void Shell::PostBlockingBackgroundTask(std::unique_ptr<Task> task) {
 
 bool Shell::HandleUnhandledPromiseRejections(Isolate* isolate) {
   if (options.ignore_unhandled_promises) return true;
+  // Disabling recursive rejected Promise handling.
+  options.ignore_unhandled_promises = true;
   PerIsolateData* data = PerIsolateData::Get(isolate);
   int count = data->HandleUnhandledPromiseRejections();
   Shell::unhandled_promise_rejections_.store(
