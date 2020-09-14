@@ -16,6 +16,23 @@
       "revId": "8958a3905e24b389bd541beca249f234f4866293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d1852e8_ea3bf9ec",
+        "filename": "src/objects/internal-index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-14T05:49:36Z",
+      "side": 1,
+      "message": "With this static cast the dcheck cannot fail. You could cast numeric_limits\u003cint\u003e::max() to size_t instead.",
+      "revId": "8958a3905e24b389bd541beca249f234f4866293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
