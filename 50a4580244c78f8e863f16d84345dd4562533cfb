@@ -50,6 +50,23 @@
       "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae08d5a_23721c8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-14T11:36:48Z",
+      "side": 1,
+      "message": "meta question -- could we make IMPLICATION also imply NEG_NEG_IMPLICATION if combined with Tobias\u0027s flag consistency checking? After all, (a ⇒ b) ⇔ (¬b ⇒ ¬a)",
+      "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
