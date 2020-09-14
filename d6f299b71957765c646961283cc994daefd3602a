@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "da29244a_f723f61c",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-14T15:29:26Z",
+      "side": 1,
+      "message": "I looked into MacroAssembler::RecordWriteField now. It is not trivial to use it, even when I move it to the TurboAssembler. First problem: this function generates a call to a builtin, and calls to builtins work differently in WebAssembly. This means we would need to add a flag that we call RecordWriteField for WebAssembly. Second, which is a bigger issue: RecordWriteField expects an untagged pointer to an object. However, as we use it for generic JavaScript objects determined at runtime, we have tagged pointers to objects. The untagging happens implicitly by adjusting the offset accordingly. This means we would have to add another flag to RecordWriteField to say if the object pointer comes as a tagged or untagged pointer. I tried this a bit, but could not make it work. Overall I think with these adjustments to RecordWriteField, it is not worth using it here. wdyt?",
+      "parentUuid": "84b3e398_136762dd",
+      "revId": "d6f299b71957765c646961283cc994daefd3602a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fbb116c_fa763ec0",
         "filename": "test/mjsunit/wasm/externref-globals.js",
         "patchSetId": 3
