@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a53a6dd3_8b7eb8a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-14T17:15:29Z",
+      "side": 1,
+      "message": "PTAL. Let me know if you still have concerns about the memory ordering.",
+      "revId": "8742084101b022fae14468a28fda51c97e8a9232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
