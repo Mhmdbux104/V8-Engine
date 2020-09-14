@@ -41,7 +41,9 @@ bool SatisfiesAssertion(RegExpAssertion::AssertionType type,
     case RegExpAssertion::START_OF_LINE:
       return position == 0 || context[position - 1] == '\n';
     case RegExpAssertion::END_OF_LINE:
-      return position == context.length() || context[position] == '\n';
+      return position == context.length() || context[position] == '\n' ||
+             (position + 1 < context.length() && context[position] == '\r' &&
+              context[position + 1] == '\n');
     case RegExpAssertion::BOUNDARY:
       return is_boundary;
     case RegExpAssertion::NON_BOUNDARY:
@@ -228,13 +230,6 @@ class NfaInterpreter {
       DCHECK(active_threads_.empty());
       uc16 input_char = input_[input_index_];
       ++input_index_;
-
-      // If we haven't found a match yet, we add a thread with least priority
-      // that attempts a match starting after `input_char`.
-      if (!best_match_registers_begin_.has_value()) {
-        active_threads_.emplace_back(
-            InterpreterThread{0, NewRegisterArray(-1)});
-      }
 
       // We unblock all blocked_threads_ by feeding them the input char.
       FlushBlockedThreads(input_char);
