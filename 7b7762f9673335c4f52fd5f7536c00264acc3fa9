@@ -86,6 +86,24 @@
       "revId": "7b7762f9673335c4f52fd5f7536c00264acc3fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d857c6a2_65f824b3",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-14T16:12:51Z",
+      "side": 1,
+      "message": "Reverted, the std::move is actually needed here, see failures in PS4.",
+      "parentUuid": "b931830c_9e37588e",
+      "revId": "7b7762f9673335c4f52fd5f7536c00264acc3fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
