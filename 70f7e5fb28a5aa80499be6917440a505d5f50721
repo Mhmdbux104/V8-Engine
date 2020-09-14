@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff06111d_cdfccc89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-14T07:32:53Z",
+      "side": 1,
+      "message": "PTAL, sorry for the separate CL. Too eager to land the other one :P",
+      "revId": "70f7e5fb28a5aa80499be6917440a505d5f50721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
