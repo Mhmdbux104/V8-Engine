@@ -16,6 +16,41 @@
       "revId": "6eb56f5032a8bdb8f5270e0db47e846812511e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41c81d8a_e5b4f4ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-09-14T07:10:13Z",
+      "side": 1,
+      "message": "Agreed I don\u0027t think non-blink embedders are using this, so this deprecation seems fine to me.",
+      "parentUuid": "f94ed4e4_6b4e2a71",
+      "revId": "6eb56f5032a8bdb8f5270e0db47e846812511e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbad06f6_99c82b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-09-14T07:10:13Z",
+      "side": 1,
+      "message": "LGTM! Thanks.\nYang PTAL for the API",
+      "revId": "6eb56f5032a8bdb8f5270e0db47e846812511e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

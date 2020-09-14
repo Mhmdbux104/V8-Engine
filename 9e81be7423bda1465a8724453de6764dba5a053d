@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b19bfa5f_c1e159b5",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3524,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-09-14T07:10:13Z",
+      "side": 0,
+      "message": "Can you remove the entries for these tests in cctest.status too?",
+      "range": {
+        "startLine": 3524,
+        "startChar": 5,
+        "endLine": 3524,
+        "endChar": 36
+      },
+      "revId": "9e81be7423bda1465a8724453de6764dba5a053d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
