@@ -139,6 +139,24 @@
       "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b723273_d096bfb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-14T11:56:36Z",
+      "side": 1,
+      "message": "This would also need a change in semantics, which my CL doesn\u0027t include so far. If we add ¬b ⇒ ¬a, then we need to avoid triggering implications from flags that have their default value. Otherwise, ¬b ⇒ ¬a could overwrite a just because b defaulted to false.\n\nI guess the difference to what we have now (plus my CL) would be:\nSay we only have a ⇒ b and a, b default to false and the user specifies --no-b. Then currently, the implication a ⇒ b would overwrite the user flag, which would trigger an error with my CL. So if we change the semantics as described, then this situation wouldn\u0027t produce an error, and if we then add ¬b ⇒ ¬a, then it would even work correctly 😊",
+      "parentUuid": "b795040d_9a3948a5",
+      "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
