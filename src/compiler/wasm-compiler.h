@@ -144,6 +144,18 @@ enum CWasmEntryParameters {
 V8_EXPORT_PRIVATE Handle<Code> CompileCWasmEntry(Isolate*,
                                                  const wasm::FunctionSig*);
 
+class JSWasmCallData {
+ public:
+  void set_need_conversion(size_t index, bool value) {
+    if (index >= need_conversion_.size()) need_conversion_.resize(index + 1);
+    need_conversion_[index] = value;
+  }
+  bool need_conversion(size_t index) const { return need_conversion_[index]; }
+
+ private:
+  std::vector<bool> need_conversion_;
+};
+
 // Values from the instance object are cached between Wasm-level function calls.
 // This struct allows the SSA environment handling this cache to be defined
 // and manipulated in wasm-compiler.{h,cc} instead of inside the Wasm decoder.
@@ -662,6 +674,11 @@ class WasmGraphBuilder {
 };
 
 enum WasmCallKind { kWasmFunction, kWasmImportWrapper, kWasmCapiFunction };
+
+V8_EXPORT_PRIVATE void BuildInlinedJSToWasmWrapper(
+    Zone* zone, MachineGraph* mcgraph, const wasm::FunctionSig* signature,
+    compiler::SourcePositionTable* spt, StubCallMode stub_mode,
+    wasm::WasmFeatures features, const JSWasmCallData* js_wasm_call_data);
 
 V8_EXPORT_PRIVATE CallDescriptor* GetWasmCallDescriptor(
     Zone* zone, const wasm::FunctionSig* signature,
