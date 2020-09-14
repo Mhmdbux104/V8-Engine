@@ -87,6 +87,24 @@
       "revId": "9d1e11dc2635a96374645898dc515112f01fe0c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac4942ce_2614a832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-14T10:58:14Z",
+      "side": 1,
+      "message": "I think gcmole fails to run at all because of this error:\n\"version `GLIBC_2.29\u0027 not found\"",
+      "parentUuid": "2938a48e_c200e03f",
+      "revId": "9d1e11dc2635a96374645898dc515112f01fe0c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
