@@ -100,7 +100,7 @@ Reduction JSInliner::InlineCall(Node* call, Node* new_target, Node* context,
       static_cast<int>(start->op()->ValueOutputCount()) - 1;
 
   // {inliner_inputs} counts the target, receiver/new_target, and arguments; but
-  // not feedback vector, context, effect or control.
+  // not feedback vector, context, effect, frame state or control.
   const int inliner_inputs = c.argument_count() +
                              JSCallOrConstructNode::kExtraInputCount -
                              JSCallOrConstructNode::kFeedbackVectorInputCount;

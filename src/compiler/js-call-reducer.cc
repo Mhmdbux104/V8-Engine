@@ -3458,6 +3458,27 @@ Reduction JSCallReducer::ReduceArraySome(Node* node,
   return ReplaceWithSubgraph(&a, subgraph);
 }
 
+Reduction JSCallReducer::ReduceCallWasmFunction(
+    Node* node, const SharedFunctionInfoRef& shared) {
+  if (FLAG_experimental_inline_js_wasm_calls) {
+    DisallowHeapAccessIf no_heap_access(should_disallow_heap_access());
+
+    const Signature<wasm::ValueType>* wasm_signature =
+        shared.wasm_function_signature();
+    CallParameters const& p = CallParametersOf(node->op());
+    JSWasmCallParameters parameters(wasm_signature, p.feedback());
+    Operator* op = graph()->zone()->New<Operator1<JSWasmCallParameters>>(
+        IrOpcode::kJSWasmCall, Operator::kNoProperties,  // opcode
+        "JSWasmCall",                                    // name
+        parameters.arity(), 1, 1, 1, 1, 2,               // inputs/outputs
+        parameters);                                     // parameter
+    NodeProperties::ChangeOp(node, op);
+
+    return Changed(node);
+  }
+  return NoChange();
+}
+
 Reduction JSCallReducer::ReduceCallApiFunction(
     Node* node, const SharedFunctionInfoRef& shared) {
   DisallowHeapAccessIf no_heap_access(should_disallow_heap_access());
@@ -4518,6 +4539,11 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
   if (shared.function_template_info().has_value()) {
     return ReduceCallApiFunction(node, shared);
   }
+
+  if (shared.wasm_function_signature()) {
+    return ReduceCallWasmFunction(node, shared);
+  }
+
   return NoChange();
 }
 
