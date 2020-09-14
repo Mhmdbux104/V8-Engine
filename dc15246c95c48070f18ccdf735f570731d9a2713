@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "56a1c00c_9d4e9400",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0781599b_2d2ca23c",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df78c8cd_6cb0679d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "8e9c2f6f_f5cf4d29",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6064,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d0eef4_555b8eed",
+      "range": {
+        "startLine": 6064,
+        "startChar": 22,
+        "endLine": 6064,
+        "endChar": 32
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "068123be_5db90b3d",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -85,6 +133,30 @@
       "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a115e69_edde78f2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6159,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068123be_5db90b3d",
+      "range": {
+        "startLine": 6159,
+        "startChar": 31,
+        "endLine": 6159,
+        "endChar": 35
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "5acab23c_3dec1d6a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f7ff82_e787518e",
+      "range": {
+        "startLine": 2035,
+        "startChar": 15,
+        "endLine": 2035,
+        "endChar": 29
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd6bccc0_f6c93b44",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 4
@@ -131,6 +227,30 @@
       "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba9dc371_27fe649e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd6bccc0_f6c93b44",
+      "range": {
+        "startLine": 2048,
+        "startChar": 40,
+        "endLine": 2048,
+        "endChar": 42
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "c775344f_cce8009e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2995d3a8_a8e93996",
+      "range": {
+        "startLine": 2050,
+        "startChar": 10,
+        "endLine": 2050,
+        "endChar": 23
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d861bb23_cb9c9ba0",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 4
@@ -168,6 +312,30 @@
       "writtenOn": "2020-09-11T15:35:54Z",
       "side": 1,
       "message": "This creates an interesting case: the Google C++ style guide recently abolished the rule that we should use either `const ref\u0026` or `ref*` (i.e. mutable pointer), so a mutable reference is fine by the current version of the style guide, but to my knowledge, inside V8 we still consistently follow the old rule. I don\u0027t feel strongly about it: I suppose sooner or later we\u0027ll adopt the new rules, so this just means you\u0027re (one of) the first to do it :-)\n\n(On second look, I see \"const WasmModule*\" above, so I guess we\u0027re not all that consistent anyway.)",
+      "range": {
+        "startLine": 962,
+        "startChar": 25,
+        "endLine": 962,
+        "endChar": 37
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "400fa3c6_4ccf1eb9",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "I changed it into a pointer anyway.",
+      "parentUuid": "d861bb23_cb9c9ba0",
       "range": {
         "startLine": 962,
         "startChar": 25,
@@ -203,6 +371,30 @@
     },
     {
       "key": {
+        "uuid": "f49f0e96_db6aafec",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cdff762_c5dd7c27",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b258190b_f1f4e105",
         "filename": "test/mjsunit/wasm/reference-globals.js",
         "patchSetId": 4
@@ -223,6 +415,30 @@
       "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd4acc8_257acd42",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b258190b_f1f4e105",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "dc15246c95c48070f18ccdf735f570731d9a2713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

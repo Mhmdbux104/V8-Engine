@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bb93ea4_c6317d23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-14T08:09:21Z",
+      "side": 1,
+      "message": "Thanks for the review. As discussed, I removed changes related to i31.",
+      "revId": "7c742bf3d939df875c339917c24c4a4346735fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
