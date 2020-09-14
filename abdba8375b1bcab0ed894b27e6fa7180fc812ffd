@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "791aa885_a70507e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-14T11:41:05Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "abdba8375b1bcab0ed894b27e6fa7180fc812ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8244c87_9c401c43",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 2
@@ -13,6 +30,47 @@
       "writtenOn": "2020-09-11T14:43:42Z",
       "side": 1,
       "message": "I think doing it for the right side is not necessary but I prefer to keep it for clarity.",
+      "revId": "abdba8375b1bcab0ed894b27e6fa7180fc812ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02b9177f_c4ec4ce4",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-14T11:41:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b8244c87_9c401c43",
+      "revId": "abdba8375b1bcab0ed894b27e6fa7180fc812ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ceceeb9_227b409b",
+        "filename": "test/mjsunit/compiler/regress-1126249.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-14T11:41:05Z",
+      "side": 1,
+      "message": "Only one call? I thought we usually do 2 because of pre-monomorphic.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 23
+      },
       "revId": "abdba8375b1bcab0ed894b27e6fa7180fc812ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
