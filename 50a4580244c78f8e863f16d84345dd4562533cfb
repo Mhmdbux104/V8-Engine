@@ -174,6 +174,59 @@
       "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9df615ed_ad253bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-14T13:20:20Z",
+      "side": 1,
+      "message": "That would probably require fix-point iteration for propagating the flag changes?\n\nCurrently we rely on the order if implications, but that would no longer work if we have edges in both direction.",
+      "parentUuid": "7b723273_d096bfb8",
+      "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dc7aef3_7398b785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-14T13:20:20Z",
+      "side": 1,
+      "message": "Yes, I removed indirect implications to keep it simple.",
+      "parentUuid": "f1774c44_4141233c",
+      "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d64dc70e_6c7b23e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-14T13:20:20Z",
+      "side": 1,
+      "message": "Leszek, is this change okay for --finalize_streaming_on_background?\n",
+      "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
