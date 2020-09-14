@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21965587_e249ebd3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-14T15:15:08Z",
+      "side": 0,
+      "message": "if we don\u0027t keep this, then won\u0027t setting --finalize_streaming_on_background fail to set --concurrent_allocation",
+      "range": {
+        "startLine": 1178,
+        "startChar": 0,
+        "endLine": 1178,
+        "endChar": 75
+      },
+      "revId": "8a41a70638e173f4ebe9cb3df9f0a265da88767d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
