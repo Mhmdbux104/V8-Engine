@@ -442,6 +442,7 @@ class Context : public HeapObject {
   V8_INLINE void set(int index, Object value);
   // Setter with explicit barrier mode.
   V8_INLINE void set(int index, Object value, WriteBarrierMode mode);
+
   // Setter and getter with synchronization semantics.
   V8_INLINE Object synchronized_get(int index) const;
   V8_INLINE Object synchronized_get(const Isolate* isolate, int index) const;
