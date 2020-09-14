@@ -51,6 +51,47 @@
       "revId": "162d243c672d18884786aa59dc702eac7d54dadb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "975ad914_bfbd5e4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-14T10:04:40Z",
+      "side": 1,
+      "message": "That\u0027s okay. There are many configurations and bots. We don\u0027t expect the contributors to test all of them locally.\n\nTo reproduce the compile error: build cctest with the following gn arg:\nis_component_build \u003d true\n\nTo reproduce the test check failure in stress-incremental-marking configuration, run cctest with the following flags:\nout/x64.optdebug/cctest test-heap/CodeLargeObjectSpace --random-seed\u003d768076620 --stress-incremental-marking --nohard-abort --testing-d8-test-runner",
+      "parentUuid": "e442ca8d_36c8a86f",
+      "revId": "162d243c672d18884786aa59dc702eac7d54dadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b7aa5c6_77d6c4b2",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7222,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-14T10:04:40Z",
+      "side": 1,
+      "message": "I see another test failure with --stress-incremental-marking.\nWe need to initialized the allocated region so that subsequent GC can visit it.\n\nThe simplest way is to create a filler object:\nheap-\u003eCreateFillerObjectAt(allocation.ToAddress(), size_in_bytes, ClearRecordedSlots::kNo);",
+      "range": {
+        "startLine": 7222,
+        "startChar": 40,
+        "endLine": 7222,
+        "endChar": 41
+      },
+      "revId": "162d243c672d18884786aa59dc702eac7d54dadb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
