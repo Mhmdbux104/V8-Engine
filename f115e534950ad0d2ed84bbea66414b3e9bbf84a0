@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "11419de7_6249d0c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-15T06:43:15Z",
+      "side": 1,
+      "message": "Yes. Some of them are not needed at the moment but might be later.",
+      "parentUuid": "57b67e29_0a07a3ed",
+      "revId": "f115e534950ad0d2ed84bbea66414b3e9bbf84a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5596b6d_2fe149a3",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2020-09-14T16:09:35Z",
       "side": 1,
       "message": "Why do we have this CHECK? Is it because of AllowHeapAllocationIfNeeded? If so, should we add it in the other cases where we do AllowHeapAllocationIfNeeded?",
+      "range": {
+        "startLine": 3017,
+        "startChar": 0,
+        "endLine": 3017,
+        "endChar": 72
+      },
+      "revId": "f115e534950ad0d2ed84bbea66414b3e9bbf84a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe29d36_15631910",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-15T06:43:15Z",
+      "side": 1,
+      "message": "The CHECK guards the ordinary handle creation.\n\nCreating a canonical persistent handle here instead would create the impression that this code can already deal with NeverSerializedHeapObject but that\u0027s not true since IsInlinableFastLiteral does crazy things.",
+      "parentUuid": "e5596b6d_2fe149a3",
       "range": {
         "startLine": 3017,
         "startChar": 0,
