@@ -33,6 +33,46 @@
       "revId": "2c379b8c8dc5505668f34f7e28a3ea86b5515969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bba01bbc_3b56cc9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-15T09:38:28Z",
+      "side": 1,
+      "message": "Thanks for working on this!",
+      "revId": "2c379b8c8dc5505668f34f7e28a3ea86b5515969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f1bd064_5f5c03da",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-15T09:38:28Z",
+      "side": 1,
+      "message": "IIUC you\u0027re allowing more things here than before. Can you add a test case which would\u0027ve failed with this error, and now doesn\u0027t?\n\nCamillo discovered some bugs in other places where we still check is_async_function() even though we should check is_await_allowed. But those bugs are there with or without this CL, so nobody objects landing this B-)",
+      "range": {
+        "startLine": 910,
+        "startChar": 55,
+        "endLine": 910,
+        "endChar": 71
+      },
+      "revId": "2c379b8c8dc5505668f34f7e28a3ea86b5515969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
