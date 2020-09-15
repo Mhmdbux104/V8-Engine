@@ -69,6 +69,24 @@
       "revId": "fb7895b16b02ec8c30b58cd06de188cf38e437a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa446993_b8c73008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-15T18:03:08Z",
+      "side": 1,
+      "message": "It is helpful. Thanks Georg.\n\nre 2) My bad. You are right!",
+      "parentUuid": "d1b1d537_06ae5316",
+      "revId": "fb7895b16b02ec8c30b58cd06de188cf38e437a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
