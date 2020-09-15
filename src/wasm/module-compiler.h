@@ -139,8 +139,9 @@ class AsyncCompileJob {
   class DecodeModule;            // Step 1  (async)
   class DecodeFail;              // Step 1b (sync)
   class PrepareAndStartCompile;  // Step 2  (sync)
-  class CompileFailed;           // Step 3a (sync)
-  class CompileFinished;         // Step 3b (sync)
+  class FinalizeExportWrappers;  // Step 3  (sync)
+  class CompileFailed;           // Step 4a (sync)
+  class CompileFinished;         // Step 4b (sync)
 
   friend class AsyncStreamingProcessor;
 
@@ -200,6 +201,8 @@ class AsyncCompileJob {
   template <typename Step, typename... Args>
   void NextStep(Args&&... args);
 
+  void SetExportWrappers(Handle<FixedArray> export_wrappers);
+
   Isolate* const isolate_;
   const char* const api_method_name_;
   const WasmFeatures enabled_features_;
@@ -214,10 +217,12 @@ class AsyncCompileJob {
   Handle<NativeContext> native_context_;
   v8::metrics::Recorder::ContextId context_id_;
   const std::shared_ptr<CompilationResultResolver> resolver_;
+  Handle<FixedArray> export_wrappers_;
 
   Handle<WasmModuleObject> module_object_;
   std::shared_ptr<NativeModule> native_module_;
 
+  base::Mutex step_mutex_;
   std::unique_ptr<CompileStep> step_;
   CancelableTaskManager background_task_manager_;
 

@@ -631,7 +631,7 @@ class CompilationStateImpl {
 
   int GetFreeCompileTaskId();
   int GetUnpublishedUnitsLimits(int task_id);
-  void OnCompilationStopped(int task_id, const WasmFeatures& detected);
+  void OnCompilationStopped(const WasmFeatures& detected);
   void PublishDetectedFeatures(Isolate*);
   // Ensure that a compilation job is running, and increase its concurrency if
   // needed.
@@ -1271,10 +1271,8 @@ CompilationExecutionResult ExecuteCompilationUnits(
 
   WasmFeatures detected_features = WasmFeatures::None();
 
-  auto stop = [&detected_features,
-               task_id](BackgroundCompileScope& compile_scope) {
-    compile_scope.compilation_state()->OnCompilationStopped(task_id,
-                                                            detected_features);
+  auto stop = [&detected_features](BackgroundCompileScope& compile_scope) {
+    compile_scope.compilation_state()->OnCompilationStopped(detected_features);
   };
 
   // Preparation (synchronized): Initialize the fields above and get the first
@@ -1878,6 +1876,9 @@ AsyncCompileJob::~AsyncCompileJob() {
   if (!module_object_.is_null()) {
     isolate_->global_handles()->Destroy(module_object_.location());
   }
+  if (!export_wrappers_.is_null()) {
+    isolate_->global_handles()->Destroy(export_wrappers_.location());
+  }
 }
 
 void AsyncCompileJob::CreateNativeModule(
@@ -1985,11 +1986,13 @@ void AsyncCompileJob::FinishCompile(bool is_after_cache_hit) {
     if (is_after_cache_hit) {
       // TODO(thibaudm): Look into sharing wrappers.
       CompileJsToWasmWrappers(isolate_, module, &export_wrappers);
-    } else {
+      SetExportWrappers(export_wrappers);
+    } else if (export_wrappers_.is_null()) {
       compilation_state->FinalizeJSToWasmWrappers(isolate_, module,
                                                   &export_wrappers);
+      SetExportWrappers(export_wrappers);
     }
-    module_object_->set_export_wrappers(*export_wrappers);
+    module_object_->set_export_wrappers(*export_wrappers_);
   }
   // We can only update the feature counts once the entire compile is done.
   compilation_state->PublishDetectedFeatures(isolate_);
@@ -2037,6 +2040,7 @@ class AsyncCompileJob::CompilationStateCallback {
         // Even if baseline compilation units finish first, we trigger the
         // "kFinishedExportWrappers" event first.
         DCHECK(!last_event_.has_value());
+        job_->DoSync<FinalizeExportWrappers>();
         break;
       case CompilationEvent::kFinishedBaselineCompilation:
         DCHECK_EQ(CompilationEvent::kFinishedExportWrappers, last_event_);
@@ -2049,8 +2053,11 @@ class AsyncCompileJob::CompilationStateCallback {
               !job_->isolate_->wasm_engine()->UpdateNativeModuleCache(
                   false, &native_module, job_->isolate_);
           DCHECK_EQ(cache_hit, native_module != job_->native_module_);
-          job_->DoSync<CompileFinished>(cache_hit ? std::move(native_module)
-                                                  : nullptr);
+          // This can happen before the {FinalizeExportWrappers} task
+          // starts running. Replace the current {step_} anyway,
+          // {CompileFinished} will finalize the wrappers.
+          job_->DoSync<CompileFinished, kUseExistingForegroundTask>(
+              cache_hit ? std::move(native_module) : nullptr);
         }
         break;
       case CompilationEvent::kFinishedTopTierCompilation:
@@ -2067,7 +2074,8 @@ class AsyncCompileJob::CompilationStateCallback {
           std::shared_ptr<NativeModule> native_module = job_->native_module_;
           job_->isolate_->wasm_engine()->UpdateNativeModuleCache(
               true, &native_module, job_->isolate_);
-          job_->DoSync<CompileFailed>();
+          job_->DoSync<CompileFailed,
+                       AsyncCompileJob::kUseExistingForegroundTask>();
         }
         break;
       case CompilationEvent::kFinishedRecompilation:
@@ -2129,7 +2137,12 @@ class AsyncCompileJob::CompileTask : public CancelableTask {
   void RunInternal() final {
     if (!job_) return;
     if (on_foreground_) ResetPendingForegroundTask();
-    job_->step_->Run(job_, on_foreground_);
+    std::unique_ptr<CompileStep> step;
+    {
+      base::MutexGuard guard(&job_->step_mutex_);
+      step = std::move(job_->step_);
+    }
+    step->Run(job_, on_foreground_);
     // After execution, reset {job_} such that we don't try to reset the pending
     // foreground task when the task is deleted.
     job_ = nullptr;
@@ -2208,7 +2221,9 @@ void AsyncCompileJob::DoAsync(Args&&... args) {
 
 template <typename Step, typename... Args>
 void AsyncCompileJob::NextStep(Args&&... args) {
-  step_.reset(new Step(std::forward<Args>(args)...));
+  auto step = std::make_unique<Step>(std::forward<Args>(args)...);
+  base::MutexGuard guard(&step_mutex_);
+  step_ = std::move(step);
 }
 
 //==========================================================================
@@ -2362,13 +2377,35 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
   }
 };
 
+void AsyncCompileJob::SetExportWrappers(Handle<FixedArray> export_wrappers) {
+  export_wrappers_ = isolate_->global_handles()->Create(*export_wrappers);
+}
+
 //==========================================================================
-// Step 3a (sync): Compilation failed.
+// Step 3 (sync): Finalize export wrappers
+//==========================================================================
+class AsyncCompileJob::FinalizeExportWrappers : public CompileStep {
+ private:
+  void RunInForeground(AsyncCompileJob* job) override {
+    TRACE_COMPILE("(3) Finalize export wrappers...\n");
+
+    CompilationStateImpl* compilation_state =
+        Impl(job->native_module_->compilation_state());
+    const WasmModule* module = job->native_module_->module();
+    Handle<FixedArray> export_wrappers;
+    compilation_state->FinalizeJSToWasmWrappers(job->isolate(), module,
+                                                &export_wrappers);
+    job->SetExportWrappers(export_wrappers);
+  }
+};
+
+//==========================================================================
+// Step 4a (sync): Compilation failed.
 //==========================================================================
 class AsyncCompileJob::CompileFailed : public CompileStep {
  private:
   void RunInForeground(AsyncCompileJob* job) override {
-    TRACE_COMPILE("(3a) Compilation failed\n");
+    TRACE_COMPILE("(4a) Compilation failed\n");
     DCHECK(job->native_module_->compilation_state()->failed());
 
     // {job_} is deleted in AsyncCompileFailed, therefore the {return}.
@@ -2397,7 +2434,7 @@ class SampleTopTierCodeSizeCallback {
 }  // namespace
 
 //==========================================================================
-// Step 3b (sync): Compilation finished.
+// Step 4b (sync): Compilation finished.
 //==========================================================================
 class AsyncCompileJob::CompileFinished : public CompileStep {
  public:
@@ -2406,7 +2443,7 @@ class AsyncCompileJob::CompileFinished : public CompileStep {
 
  private:
   void RunInForeground(AsyncCompileJob* job) override {
-    TRACE_COMPILE("(3b) Compilation finished\n");
+    TRACE_COMPILE("(4b) Compilation finished\n");
     if (cached_native_module_) {
       job->native_module_ = cached_native_module_;
     } else {
@@ -3199,9 +3236,7 @@ int CompilationStateImpl::GetUnpublishedUnitsLimits(int task_id) {
   return std::max(10, min + (min * task_id / max_compile_concurrency_));
 }
 
-void CompilationStateImpl::OnCompilationStopped(int task_id,
-                                                const WasmFeatures& detected) {
-  DCHECK_GE(max_compile_concurrency_, task_id);
+void CompilationStateImpl::OnCompilationStopped(const WasmFeatures& detected) {
   base::MutexGuard guard(&mutex_);
   detected_features_.Add(detected);
 }
