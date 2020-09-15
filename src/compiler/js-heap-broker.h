@@ -103,6 +103,12 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   bool is_native_context_independent() const {
     return is_native_context_independent_;
   }
+  bool ShouldCollectFullFeedback() const {
+    // NCI code currently collects full feedback.
+    DCHECK_IMPLIES(is_native_context_independent(),
+                   CollectFeedbackInGenericLowering());
+    return is_native_context_independent();
+  }
 
   enum BrokerMode { kDisabled, kSerializing, kSerialized, kRetired };
   BrokerMode mode() const { return mode_; }
