@@ -18,32 +18,36 @@ namespace internal {
 
 ReadOnlySerializer::ReadOnlySerializer(Isolate* isolate,
                                        Snapshot::SerializerFlags flags)
-    : RootsSerializer(isolate, flags, RootIndex::kFirstReadOnlyRoot) {
+    : RootsSerializer(isolate, flags, RootIndex::kFirstReadOnlyRoot)
+#ifdef DEBUG
+      ,
+      serialized_objects_(isolate->heap())
+#endif
+{
   STATIC_ASSERT(RootIndex::kFirstReadOnlyRoot == RootIndex::kFirstRoot);
-  allocator()->UseCustomChunkSize(FLAG_serialization_chunk_size);
 }
 
 ReadOnlySerializer::~ReadOnlySerializer() {
   OutputStatistics("ReadOnlySerializer");
 }
 
-void ReadOnlySerializer::SerializeObject(HeapObject obj) {
-  CHECK(ReadOnlyHeap::Contains(obj));
-  CHECK_IMPLIES(obj.IsString(), obj.IsInternalizedString());
+void ReadOnlySerializer::SerializeObject(Handle<HeapObject> obj) {
+  CHECK(ReadOnlyHeap::Contains(*obj));
+  CHECK_IMPLIES(obj->IsString(), obj->IsInternalizedString());
 
   if (SerializeHotObject(obj)) return;
-  if (IsRootAndHasBeenSerialized(obj) && SerializeRoot(obj)) {
+  if (IsRootAndHasBeenSerialized(*obj) && SerializeRoot(obj)) {
     return;
   }
   if (SerializeBackReference(obj)) return;
 
-  CheckRehashability(obj);
+  CheckRehashability(*obj);
 
   // Object has not yet been serialized.  Serialize it here.
   ObjectSerializer object_serializer(this, obj, &sink_);
   object_serializer.Serialize();
 #ifdef DEBUG
-  serialized_objects_.insert(obj);
+  serialized_objects_.Set(obj, 0);
 #endif
 }
 
@@ -73,7 +77,7 @@ void ReadOnlySerializer::FinalizeSerialization() {
   ReadOnlyHeapObjectIterator iterator(isolate()->read_only_heap());
   for (HeapObject object = iterator.Next(); !object.is_null();
        object = iterator.Next()) {
-    CHECK(serialized_objects_.count(object));
+    CHECK(serialized_objects_.Find(object) != nullptr);
   }
 #endif
 }
@@ -92,8 +96,8 @@ bool ReadOnlySerializer::MustBeDeferred(HeapObject object) {
 }
 
 bool ReadOnlySerializer::SerializeUsingReadOnlyObjectCache(
-    SnapshotByteSink* sink, HeapObject obj) {
-  if (!ReadOnlyHeap::Contains(obj)) return false;
+    SnapshotByteSink* sink, Handle<HeapObject> obj) {
+  if (!ReadOnlyHeap::Contains(*obj)) return false;
 
   // Get the cache index and serialize it into the read-only snapshot if
   // necessary.

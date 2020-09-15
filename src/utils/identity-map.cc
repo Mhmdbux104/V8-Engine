@@ -21,6 +21,8 @@ IdentityMapBase::~IdentityMapBase() {
   DCHECK_NULL(keys_);
 }
 
+static constexpr Address kNotMappedAddress = kNullAddress + kHeapObjectTag;
+
 void IdentityMapBase::Clear() {
   if (keys_) {
     DCHECK(!is_iterable());
@@ -49,27 +51,25 @@ void IdentityMapBase::DisableIteration() {
 
 int IdentityMapBase::ScanKeysFor(Address address) const {
   int start = Hash(address) & mask_;
-  Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
   for (int index = start; index < capacity_; index++) {
     if (keys_[index] == address) return index;  // Found.
-    if (keys_[index] == not_mapped) return -1;  // Not found.
+    if (keys_[index] == kNotMappedAddress) return -1;  // Not found.
   }
   for (int index = 0; index < start; index++) {
     if (keys_[index] == address) return index;  // Found.
-    if (keys_[index] == not_mapped) return -1;  // Not found.
+    if (keys_[index] == kNotMappedAddress) return -1;  // Not found.
   }
   return -1;
 }
 
 int IdentityMapBase::InsertKey(Address address) {
-  Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
   while (true) {
     int start = Hash(address) & mask_;
     int limit = capacity_ / 2;
     // Search up to {limit} entries.
     for (int index = start; --limit > 0; index = (index + 1) & mask_) {
       if (keys_[index] == address) return index;  // Found.
-      if (keys_[index] == not_mapped) {           // Free entry.
+      if (keys_[index] == kNotMappedAddress) {    // Free entry.
         size_++;
         DCHECK_LE(size_, capacity_);
         keys_[index] = address;
@@ -84,9 +84,8 @@ int IdentityMapBase::InsertKey(Address address) {
 
 bool IdentityMapBase::DeleteIndex(int index, void** deleted_value) {
   if (deleted_value != nullptr) *deleted_value = values_[index];
-  Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
-  DCHECK_NE(keys_[index], not_mapped);
-  keys_[index] = not_mapped;
+  DCHECK_NE(keys_[index], kNotMappedAddress);
+  keys_[index] = kNotMappedAddress;
   values_[index] = nullptr;
   size_--;
   DCHECK_GE(size_, 0);
@@ -102,7 +101,7 @@ bool IdentityMapBase::DeleteIndex(int index, void** deleted_value) {
   for (;;) {
     next_index = (next_index + 1) & mask_;
     Address key = keys_[next_index];
-    if (key == not_mapped) break;
+    if (key == kNotMappedAddress) break;
 
     int expected_index = Hash(key) & mask_;
     if (index < next_index) {
@@ -112,7 +111,7 @@ bool IdentityMapBase::DeleteIndex(int index, void** deleted_value) {
       if (index < expected_index || expected_index <= next_index) continue;
     }
 
-    DCHECK_EQ(not_mapped, keys_[index]);
+    DCHECK_EQ(kNotMappedAddress, keys_[index]);
     DCHECK_NULL(values_[index]);
     std::swap(keys_[index], keys_[next_index]);
     std::swap(values_[index], values_[next_index]);
@@ -145,7 +144,7 @@ int IdentityMapBase::LookupOrInsert(Address key) {
 }
 
 int IdentityMapBase::Hash(Address address) const {
-  CHECK_NE(address, ReadOnlyRoots(heap_).not_mapped_symbol().ptr());
+  CHECK_NE(address, kNotMappedAddress);
   return static_cast<int>(hasher_(address));
 }
 
@@ -162,8 +161,7 @@ IdentityMapBase::RawEntry IdentityMapBase::GetEntry(Address key) {
     gc_counter_ = heap_->gc_count();
 
     keys_ = reinterpret_cast<Address*>(NewPointerArray(capacity_));
-    Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
-    for (int i = 0; i < capacity_; i++) keys_[i] = not_mapped;
+    for (int i = 0; i < capacity_; i++) keys_[i] = kNotMappedAddress;
     values_ = NewPointerArray(capacity_);
     memset(values_, 0, sizeof(void*) * capacity_);
 
@@ -201,7 +199,7 @@ bool IdentityMapBase::DeleteEntry(Address key, void** deleted_value) {
 Address IdentityMapBase::KeyAtIndex(int index) const {
   DCHECK_LE(0, index);
   DCHECK_LT(index, capacity_);
-  DCHECK_NE(keys_[index], ReadOnlyRoots(heap_).not_mapped_symbol().ptr());
+  DCHECK_NE(keys_[index], kNotMappedAddress);
   CHECK(is_iterable());  // Must be iterable to access by index;
   return keys_[index];
 }
@@ -209,7 +207,7 @@ Address IdentityMapBase::KeyAtIndex(int index) const {
 IdentityMapBase::RawEntry IdentityMapBase::EntryAtIndex(int index) const {
   DCHECK_LE(0, index);
   DCHECK_LT(index, capacity_);
-  DCHECK_NE(keys_[index], ReadOnlyRoots(heap_).not_mapped_symbol().ptr());
+  DCHECK_NE(keys_[index], kNotMappedAddress);
   CHECK(is_iterable());  // Must be iterable to access by index;
   return &values_[index];
 }
@@ -218,9 +216,8 @@ int IdentityMapBase::NextIndex(int index) const {
   DCHECK_LE(-1, index);
   DCHECK_LE(index, capacity_);
   CHECK(is_iterable());  // Must be iterable to access by index;
-  Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
   for (++index; index < capacity_; ++index) {
-    if (keys_[index] != not_mapped) {
+    if (keys_[index] != kNotMappedAddress) {
       return index;
     }
   }
@@ -236,16 +233,15 @@ void IdentityMapBase::Rehash() {
   // Search the table looking for keys that wouldn't be found with their
   // current hashcode and evacuate them.
   int last_empty = -1;
-  Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
   for (int i = 0; i < capacity_; i++) {
-    if (keys_[i] == not_mapped) {
+    if (keys_[i] == kNotMappedAddress) {
       last_empty = i;
     } else {
       int pos = Hash(keys_[i]) & mask_;
       if (pos <= last_empty || pos > i) {
         // Evacuate an entry that is in the wrong place.
         reinsert.push_back(std::pair<Address, void*>(keys_[i], values_[i]));
-        keys_[i] = not_mapped;
+        keys_[i] = kNotMappedAddress;
         values_[i] = nullptr;
         last_empty = i;
         size_--;
@@ -274,13 +270,12 @@ void IdentityMapBase::Resize(int new_capacity) {
   size_ = 0;
 
   keys_ = reinterpret_cast<Address*>(NewPointerArray(capacity_));
-  Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
-  for (int i = 0; i < capacity_; i++) keys_[i] = not_mapped;
+  for (int i = 0; i < capacity_; i++) keys_[i] = kNotMappedAddress;
   values_ = NewPointerArray(capacity_);
   memset(values_, 0, sizeof(void*) * capacity_);
 
   for (int i = 0; i < old_capacity; i++) {
-    if (old_keys[i] == not_mapped) continue;
+    if (old_keys[i] == kNotMappedAddress) continue;
     int index = InsertKey(old_keys[i]);
     DCHECK_GE(index, 0);
     values_[index] = old_values[i];

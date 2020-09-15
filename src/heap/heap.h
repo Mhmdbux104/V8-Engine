@@ -666,9 +666,6 @@ class Heap {
   template <FindMementoMode mode>
   inline AllocationMemento FindAllocationMemento(Map map, HeapObject object);
 
-  // Returns false if not able to reserve.
-  bool ReserveSpace(Reservation* reservations, std::vector<Address>* maps);
-
   void RequestAndWaitForCollection();
 
   //
@@ -2344,6 +2341,7 @@ class Heap {
 
   // The allocator interface.
   friend class Factory;
+  friend class DeserializerAllocator;
 
   // The Isolate constructs us.
   friend class Isolate;

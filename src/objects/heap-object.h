@@ -98,7 +98,7 @@ class HeapObject : public Object {
 #undef DECL_STRUCT_PREDICATE
 
   // Converts an address to a HeapObject pointer.
-  static inline HeapObject FromAddress(Address address) {
+  static constexpr inline HeapObject FromAddress(Address address) {
     DCHECK_TAG_ALIGNED(address);
     return HeapObject(address + kHeapObjectTag);
   }

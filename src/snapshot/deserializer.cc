@@ -83,8 +83,8 @@ void Deserializer::Initialize(Isolate* isolate) {
 
 void Deserializer::Rehash() {
   DCHECK(can_rehash() || deserializing_user_code());
-  for (HeapObject item : to_rehash_) {
-    item.RehashBasedOnMap(isolate());
+  for (Handle<HeapObject> item : to_rehash_) {
+    item->RehashBasedOnMap(isolate());
   }
 }
 
@@ -94,8 +94,9 @@ Deserializer::~Deserializer() {
   if (source_.position() == 0) return;
   // Check that we only have padding bytes remaining.
   while (source_.HasMore()) DCHECK_EQ(kNop, source_.Get());
-  // Check that we've fully used all reserved space.
-  DCHECK(allocator()->ReservationsAreFullyUsed());
+  // Check that there are no remaining forward refs.
+  DCHECK_EQ(num_unresolved_forward_refs_, 0);
+  DCHECK(unresolved_forward_refs_.empty());
 #endif  // DEBUG
 }
 
@@ -112,8 +113,6 @@ void Deserializer::Synchronize(VisitorSynchronization::SyncTag tag) {
 }
 
 void Deserializer::DeserializeDeferredObjects() {
-  DisallowHeapAllocation no_gc;
-
   for (int code = source_.Get(); code != kSynchronize; code = source_.Get()) {
     SnapshotSpace space = NewObject::Decode(code);
     ReadObject(space);
@@ -122,10 +121,10 @@ void Deserializer::DeserializeDeferredObjects() {
 
 void Deserializer::LogNewMapEvents() {
   DisallowHeapAllocation no_gc;
-  for (Map map : new_maps_) {
+  for (Handle<Map> map : new_maps_) {
     DCHECK(FLAG_trace_maps);
-    LOG(isolate(), MapCreate(map));
-    LOG(isolate(), MapDetails(map));
+    LOG(isolate(), MapCreate(*map));
+    LOG(isolate(), MapDetails(*map));
   }
 }
 
@@ -169,10 +168,10 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
       // Rehash strings before read-only space is sealed. Strings outside
       // read-only space are rehashed lazily. (e.g. when rehashing dictionaries)
       if (space == SnapshotSpace::kReadOnlyHeap) {
-        to_rehash_.push_back(obj);
+        to_rehash_.push_back(handle(obj, isolate()));
       }
     } else if (obj.NeedsRehashing()) {
-      to_rehash_.push_back(obj);
+      to_rehash_.push_back(handle(obj, isolate()));
     }
   }
 
@@ -202,7 +201,8 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
       // because |AllocationSite::HasWeakNext()| internally accesses
       // |Heap::roots_| that may not have been initialized yet. So defer this to
       // |ObjectDeserializer::CommitPostProcessedObjects()|.
-      new_allocation_sites_.push_back(AllocationSite::cast(obj));
+      new_allocation_sites_.push_back(
+          handle(AllocationSite::cast(obj), isolate()));
     } else {
       DCHECK(CanBeDeferred(obj));
     }
@@ -213,13 +213,13 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
     // We flush all code pages after deserializing the startup snapshot.
     // Hence we only remember each individual code object when deserializing
     // user code.
-    if (deserializing_user_code() || space == SnapshotSpace::kLargeObject) {
-      new_code_objects_.push_back(Code::cast(obj));
+    if (deserializing_user_code()) {
+      new_code_objects_.push_back(handle(Code::cast(obj), isolate()));
     }
   } else if (FLAG_trace_maps && obj.IsMap()) {
     // Keep track of all seen Maps to log them later since they might be only
     // partially initialized at this point.
-    new_maps_.push_back(Map::cast(obj));
+    new_maps_.push_back(handle(Map::cast(obj), isolate()));
   } else if (obj.IsAccessorInfo()) {
 #ifdef USE_SIMULATOR
     accessor_infos_.push_back(AccessorInfo::cast(obj));
@@ -302,42 +302,17 @@ HeapObjectReferenceType Deserializer::GetAndResetNextReferenceType() {
   return type;
 }
 
-HeapObject Deserializer::GetBackReferencedObject(SnapshotSpace space) {
-  HeapObject obj;
-  switch (space) {
-    case SnapshotSpace::kLargeObject:
-      obj = allocator()->GetLargeObject(source_.GetInt());
-      break;
-    case SnapshotSpace::kMap:
-      obj = allocator()->GetMap(source_.GetInt());
-      break;
-    case SnapshotSpace::kReadOnlyHeap: {
-      uint32_t chunk_index = source_.GetInt();
-      uint32_t chunk_offset = source_.GetInt();
-      if (isolate()->heap()->deserialization_complete()) {
-        ReadOnlySpace* read_only_space = isolate()->heap()->read_only_space();
-        ReadOnlyPage* page = read_only_space->pages()[chunk_index];
-        Address address = page->OffsetToAddress(chunk_offset);
-        obj = HeapObject::FromAddress(address);
-      } else {
-        obj = allocator()->GetObject(space, chunk_index, chunk_offset);
-      }
-      break;
-    }
-    default: {
-      uint32_t chunk_index = source_.GetInt();
-      uint32_t chunk_offset = source_.GetInt();
-      obj = allocator()->GetObject(space, chunk_index, chunk_offset);
-      break;
-    }
-  }
+Handle<HeapObject> Deserializer::GetBackReferencedObject() {
+  Handle<HeapObject> obj = back_refs_[source_.GetInt()];
 
-  if (deserializing_user_code() && obj.IsThinString()) {
-    obj = ThinString::cast(obj).actual();
+  DCHECK(!obj->IsThinString());
+  if (deserializing_user_code() && obj->IsThinString()) {
+    // Patch the handle in-place to refer to the actual string.
+    *obj.location() = Handle<ThinString>::cast(obj)->actual().ptr();
   }
 
   hot_objects_.Add(obj);
-  DCHECK(!HasWeakHeapObjectTag(obj));
+  DCHECK(!HasWeakHeapObjectTag(*obj));
   return obj;
 }
 
@@ -349,8 +324,6 @@ HeapObject Deserializer::ReadObject() {
 }
 
 HeapObject Deserializer::ReadObject(SnapshotSpace space) {
-  DisallowHeapAllocation no_gc;
-
   const int size = source_.GetInt() << kObjectAlignmentBits;
 
   // The map can't be a forward ref. If you want the map to be a forward ref,
@@ -366,18 +339,10 @@ HeapObject Deserializer::ReadObject(SnapshotSpace space) {
     int alignment = source()->Get() - (kAlignmentPrefix - 1);
     allocator()->SetAlignment(static_cast<AllocationAlignment>(alignment));
   }
-  if (source()->Peek() == kNextChunk) {
-    source()->Advance(1);
-    // The next byte is the space for the next chunk -- it should match the
-    // current space.
-    // TODO(leszeks): Remove the next chunk space entirely.
-    DCHECK_EQ(static_cast<SnapshotSpace>(source()->Peek()), space);
-    source()->Advance(1);
-    allocator()->MoveToNextChunk(space);
-  }
 
   Address address = allocator()->Allocate(space, size);
   HeapObject obj = HeapObject::FromAddress(address);
+  back_refs_.push_back(handle(obj, isolate()));
 
   isolate()->heap()->OnAllocationEvent(obj, size);
   MaybeObjectSlot current(address);
@@ -395,17 +360,17 @@ HeapObject Deserializer::ReadObject(SnapshotSpace space) {
     DCHECK_NE(space, SnapshotSpace::kCode);
   }
 #endif  // DEBUG
+
   return obj;
 }
 
 HeapObject Deserializer::ReadMetaMap() {
-  DisallowHeapAllocation no_gc;
-
   const SnapshotSpace space = SnapshotSpace::kReadOnlyHeap;
   const int size = Map::kSize;
 
   Address address = allocator()->Allocate(space, size);
   HeapObject obj = HeapObject::FromAddress(address);
+  back_refs_.push_back(handle(obj, isolate()));
 
   isolate()->heap()->OnAllocationEvent(obj, size);
   MaybeObjectSlot current(address);
@@ -555,7 +520,6 @@ constexpr byte VerifyBytecodeCount(byte bytecode) {
   SpaceEncoder<bytecode>::Encode(SnapshotSpace::kOld)                    \
       : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kCode)        \
       : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kMap)         \
-      : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kLargeObject) \
       : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kReadOnlyHeap)
 
 template <typename TSlot>
@@ -585,10 +549,23 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
 
     // Find a recently deserialized object using its offset from the current
     // allocation point and write a pointer to it to the current object.
-    case CASE_RANGE_ALL_SPACES(kBackref): {
-      SnapshotSpace space = BackRef::Decode(data);
-      HeapObject heap_object = GetBackReferencedObject(space);
-      DCHECK(!Heap::InYoungGeneration(heap_object));
+    case kBackref: {
+      Handle<HeapObject> heap_object = GetBackReferencedObject();
+      DCHECK(!Heap::InYoungGeneration(*heap_object));
+      return Write(current, HeapObjectReference::From(
+                                *heap_object, GetAndResetNextReferenceType()));
+    }
+
+    case kReadOnlyHeapRef: {
+      DCHECK(isolate()->heap()->deserialization_complete());
+      uint32_t chunk_index = source_.GetInt();
+      uint32_t chunk_offset = source_.GetInt();
+
+      ReadOnlySpace* read_only_space = isolate()->heap()->read_only_space();
+      ReadOnlyPage* page = read_only_space->pages()[chunk_index];
+      Address address = page->OffsetToAddress(chunk_offset);
+      HeapObject heap_object = HeapObject::FromAddress(address);
+
       return Write(current, HeapObjectReference::From(
                                 heap_object, GetAndResetNextReferenceType()));
     }
@@ -598,11 +575,12 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
     case kRootArray: {
       int id = source_.GetInt();
       RootIndex root_index = static_cast<RootIndex>(id);
-      HeapObject heap_object = HeapObject::cast(isolate()->root(root_index));
-      DCHECK(!Heap::InYoungGeneration(heap_object));
+      Handle<HeapObject> heap_object =
+          Handle<HeapObject>::cast(isolate()->root_handle(root_index));
+      DCHECK(!Heap::InYoungGeneration(*heap_object));
       hot_objects_.Add(heap_object);
       return Write(current, HeapObjectReference::From(
-                                heap_object, GetAndResetNextReferenceType()));
+                                *heap_object, GetAndResetNextReferenceType()));
     }
 
     // Find an object in the startup object cache and write a pointer to it to
@@ -675,15 +653,11 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
     case kNop:
       return current;
 
-    // NextChunk should only be seen during object allocation.
-    case kNextChunk:
-      UNREACHABLE();
-
     case kRegisterPendingForwardRef: {
       DCHECK_NE(current_object_address, kNullAddress);
       HeapObject obj = HeapObject::FromAddress(current_object_address);
       unresolved_forward_refs_.emplace_back(
-          obj, current.address() - current_object_address);
+          handle(obj, isolate()), current.address() - current_object_address);
       num_unresolved_forward_refs_++;
       return current + 1;
     }
@@ -696,7 +670,7 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
       HeapObject obj = HeapObject::FromAddress(current_object_address);
       int index = source_.GetInt();
       auto& forward_ref = unresolved_forward_refs_[index];
-      TaggedField<HeapObject>::store(forward_ref.first, forward_ref.second,
+      TaggedField<HeapObject>::store(*forward_ref.first, forward_ref.second,
                                      obj);
       num_unresolved_forward_refs_--;
       if (num_unresolved_forward_refs_ == 0) {
@@ -705,7 +679,7 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
         unresolved_forward_refs_.clear();
       } else {
         // Otherwise, at least clear the pending field.
-        forward_ref.first = HeapObject();
+        forward_ref.first = Handle<HeapObject>();
       }
       return current;
     }
@@ -810,10 +784,10 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
 
     case CASE_RANGE(kHotObject, 8): {
       int index = HotObject::Decode(data);
-      HeapObject hot_object = hot_objects_.Get(index);
-      DCHECK(!Heap::InYoungGeneration(hot_object));
+      Handle<HeapObject> hot_object = hot_objects_.Get(index);
+      DCHECK(!Heap::InYoungGeneration(*hot_object));
       return Write(current, HeapObjectReference::From(
-                                hot_object, GetAndResetNextReferenceType()));
+                                *hot_object, GetAndResetNextReferenceType()));
     }
 
     case CASE_RANGE(kFixedRawData, 32): {
