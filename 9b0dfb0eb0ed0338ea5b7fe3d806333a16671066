@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aada7ab0_87ff0aa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-15T15:43:27Z",
+      "side": 1,
+      "message": "Looking good to me already, a couple of nits for now. Will read more thoroughly tomorrow, thanks!",
+      "revId": "9b0dfb0eb0ed0338ea5b7fe3d806333a16671066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "870a6b33_3e39bf8c",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-15T15:43:27Z",
+      "side": 1,
+      "message": "Should this be AnyTagged to match what the comment says?",
+      "range": {
+        "startLine": 1895,
+        "startChar": 40,
+        "endLine": 1895,
+        "endChar": 43
+      },
+      "revId": "9b0dfb0eb0ed0338ea5b7fe3d806333a16671066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c9cbcc8_97f5e928",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-15T15:43:27Z",
+      "side": 1,
+      "message": "Probably you can check at least the value_count.",
+      "range": {
+        "startLine": 1629,
+        "startChar": 32,
+        "endLine": 1629,
+        "endChar": 37
+      },
+      "revId": "9b0dfb0eb0ed0338ea5b7fe3d806333a16671066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
