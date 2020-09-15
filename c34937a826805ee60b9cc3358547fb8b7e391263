@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fdf8977_e7312cfa",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-15T09:17:52Z",
+      "side": 1,
+      "message": "As discussed offline: How about replacing is_native_context_independent() with a (for now) synonymous function on HeapBroker that expresses the relationship more clearly, like generate_full_feedback_collection().",
+      "range": {
+        "startLine": 2410,
+        "startChar": 16,
+        "endLine": 2410,
+        "endChar": 45
+      },
+      "revId": "c34937a826805ee60b9cc3358547fb8b7e391263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
