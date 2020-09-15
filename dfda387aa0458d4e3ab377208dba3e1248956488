@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18a076fa_c6ed3224",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T05:51:36Z",
+      "side": 1,
+      "message": "nit: remove this 😊",
+      "revId": "dfda387aa0458d4e3ab377208dba3e1248956488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f0a920_e02531b1",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T05:51:36Z",
+      "side": 1,
+      "message": "reuse",
+      "range": {
+        "startLine": 388,
+        "startChar": 9,
+        "endLine": 388,
+        "endChar": 14
+      },
+      "revId": "dfda387aa0458d4e3ab377208dba3e1248956488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c732adb9_3fdc4c2e",
+        "filename": "src/regexp/experimental/experimental-interpreter.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T05:51:36Z",
+      "side": 1,
+      "message": "nit: Zone could be forward-declared instead.",
+      "revId": "dfda387aa0458d4e3ab377208dba3e1248956488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
