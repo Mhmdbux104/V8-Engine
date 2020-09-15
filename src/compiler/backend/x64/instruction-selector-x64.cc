@@ -56,7 +56,8 @@ class X64OperandGenerator final : public OperandGenerator {
 
   bool CanBeMemoryOperand(InstructionCode opcode, Node* node, Node* input,
                           int effect_level) {
-    if (input->opcode() != IrOpcode::kLoad ||
+    if ((input->opcode() != IrOpcode::kLoad &&
+         input->opcode() != IrOpcode::kProtectedLoad) ||
         !selector()->CanCover(node, input)) {
       return false;
     }
@@ -65,6 +66,7 @@ class X64OperandGenerator final : public OperandGenerator {
     }
     MachineRepresentation rep =
         LoadRepresentationOf(input->op()).representation();
+    // std::cout << "MachineRepresentation " << rep << std::endl;
     switch (opcode) {
       case kX64And:
       case kX64Or:
@@ -74,9 +76,14 @@ class X64OperandGenerator final : public OperandGenerator {
       case kX64Push:
       case kX64Cmp:
       case kX64Test:
+      // plan to add more floating point opcode
+      case kAVXFloat64Add:
+      case kAVXFloat64Sub:
+      case kAVXFloat64Mul:
         // When pointer compression is enabled 64-bit memory operands can't be
         // used for tagged values.
         return rep == MachineRepresentation::kWord64 ||
+               rep == MachineRepresentation::kFloat64 ||
                (!COMPRESS_POINTERS_BOOL && IsAnyTagged(rep));
       case kX64And32:
       case kX64Or32:
@@ -85,9 +92,14 @@ class X64OperandGenerator final : public OperandGenerator {
       case kX64Sub32:
       case kX64Cmp32:
       case kX64Test32:
+      // plan to add more floating point opcode
+      case kAVXFloat32Add:
+      case kAVXFloat32Sub:
+      case kAVXFloat32Mul:
         // When pointer compression is enabled 32-bit memory operands can be
         // used for tagged values.
         return rep == MachineRepresentation::kWord32 ||
+               rep == MachineRepresentation::kFloat32 ||
                (COMPRESS_POINTERS_BOOL &&
                 (IsAnyTagged(rep) || IsAnyCompressed(rep)));
       case kX64Cmp16:
@@ -1394,14 +1406,75 @@ void VisitRRO(InstructionSelector* selector, Node* node,
 }
 
 void VisitFloatBinop(InstructionSelector* selector, Node* node,
-                     ArchOpcode avx_opcode, ArchOpcode sse_opcode) {
+                     InstructionCode avx_opcode, ArchOpcode sse_opcode) {
   X64OperandGenerator g(selector);
-  InstructionOperand operand0 = g.UseRegister(node->InputAt(0));
-  InstructionOperand operand1 = g.Use(node->InputAt(1));
+  Int32BinopMatcher m(
+      node);  // necessary to change with opeand type??? consider VisitBinop
+  Node* left = m.left().node();
+  Node* right = m.right().node();
+  InstructionOperand inputs[8];  // does 8 fit avx instruction??
+  size_t input_count = 0;
+  InstructionOperand outputs[1];
+  size_t output_count = 0;
+  InstructionOperand temps[1];
+  size_t temp_count = 0;
+
+  if (false) {
+    // If both inputs refer to the same operand, enforce allocating a register
+    // for both of them to ensure that we don't end up generating code like
+    // this:
+    //
+    //   mov rax, [rbp-0x10]
+    //   add rax, [rbp-0x10]
+    //   jo label
+    std::cout << "left == right" << std::endl;
+    InstructionOperand const input = g.UseRegister(left);
+    inputs[input_count++] = input;
+    inputs[input_count++] = input;
+  } else {  // make use of 3 operand avx instruction??? maybe todo
+    int effect_level = selector->GetEffectLevel(node);
+    if (node->op()->HasProperty(Operator::kCommutative) &&
+        (g.CanBeBetterLeftOperand(right) ||
+         g.CanBeMemoryOperand(avx_opcode, node, left, effect_level)) &&
+        (!g.CanBeBetterLeftOperand(left) ||
+         !g.CanBeMemoryOperand(avx_opcode, node, right, effect_level))) {
+      std::cout << "swap operand" << std::endl;
+      std::swap(left, right);
+    }
+    if (g.CanBeMemoryOperand(avx_opcode, node, right, effect_level)) {
+      std::cout << "can be memory operand! opcode = " << avx_opcode
+                << std::endl;
+      inputs[input_count++] = g.UseRegister(left);
+      AddressingMode addressing_mode =
+          g.GetEffectiveAddressMemoryOperand(right, inputs, &input_count);
+      // std::cout << "Addressing Mode: " << addressing_mode;
+      avx_opcode |= AddressingModeField::encode(addressing_mode);
+      // deal with protectedload??? not sure if protectedload can be
+      // eliminatable if (right->opcode() == IrOpcode::kProtectedLoad) {
+      //   avx_opcode |= MiscField::encode(kMemoryAccessProtected);
+      // }
+    } else {
+      std::cout << "cannot be memory operand! opcode = " << avx_opcode
+                << std::endl;
+      inputs[input_count++] = g.UseRegister(left);
+      inputs[input_count++] = g.Use(right);
+    }
+  }
+
+  DCHECK_NE(0u, input_count);
+  DCHECK_EQ(1u, output_count);
+  DCHECK_GE(arraysize(inputs), input_count);
+  DCHECK_GE(arraysize(outputs), output_count);
+
   if (selector->IsSupported(AVX)) {
-    selector->Emit(avx_opcode, g.DefineAsRegister(node), operand0, operand1);
+    // std::cout << "support AVX! opcode = " << avx_opcode << std::endl;
+    outputs[output_count++] = g.DefineAsRegister(node);
+    selector->Emit(avx_opcode, output_count, outputs, input_count, inputs,
+                   temp_count, temps);
   } else {
-    selector->Emit(sse_opcode, g.DefineSameAsFirst(node), operand0, operand1);
+    outputs[output_count++] = g.DefineSameAsFirst(node);
+    selector->Emit(sse_opcode, output_count, outputs, input_count, inputs,
+                   temp_count, temps);
   }
 }
 

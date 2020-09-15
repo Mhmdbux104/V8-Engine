@@ -4060,7 +4060,7 @@ Node* WasmGraphBuilder::LoadMem(wasm::ValueType type, MachineType memtype,
   if (memtype.representation() == MachineRepresentation::kWord8 ||
       mcgraph()->machine()->UnalignedLoadSupported(memtype.representation())) {
     if (use_trap_handler()) {
-      load = graph()->NewNode(mcgraph()->machine()->ProtectedLoad(memtype),
+      load = graph()->NewNode(mcgraph()->machine()->Load(memtype),
                               MemBuffer(offset), index, effect(), control());
       SetSourcePosition(load, position);
     } else {
