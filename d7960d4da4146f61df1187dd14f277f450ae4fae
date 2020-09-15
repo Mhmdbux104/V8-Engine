@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "93b44494_5202618a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-15T07:45:38Z",
+      "side": 1,
+      "message": "I checked the code and in fact DataView (actually ArrayBufferView) has a constant byte length, it does not change when the underlying array buffer\u0027s byte length changes.",
+      "parentUuid": "878d1f42_5e6382cb",
+      "revId": "d7960d4da4146f61df1187dd14f277f450ae4fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3c35936_166aded3",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
