@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7270ef3f_c8ca4ef0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-15T10:49:37Z",
+      "side": 1,
+      "message": "Is it possible to directly write this?\n\nstatic constexpr JSTypeHintLowering::LoweringResult kNoChange \u003d JSTypeHintLowering::LoweringResult::NoChange();",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "c34937a826805ee60b9cc3358547fb8b7e391263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fdf8977_e7312cfa",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 4
@@ -18,6 +41,29 @@
         "startChar": 16,
         "endLine": 2410,
         "endChar": 45
+      },
+      "revId": "c34937a826805ee60b9cc3358547fb8b7e391263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "764dee95_9be32bd5",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-15T10:49:37Z",
+      "side": 1,
+      "message": "Why is this overload necessary?",
+      "range": {
+        "startLine": 1117,
+        "startChar": 0,
+        "endLine": 1120,
+        "endChar": 3
       },
       "revId": "c34937a826805ee60b9cc3358547fb8b7e391263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
