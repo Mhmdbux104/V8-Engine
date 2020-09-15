@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7c6b66_9407aca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-15T12:40:21Z",
+      "side": 1,
+      "message": "Georg PTAL at this revert\n\nNotes:\nThere is no need to re-add byte_offset method\nI tested locally the fuzzer and it seems like we triggered a GetOrCreateData for a Map for which we are not skipping serialization yet",
+      "revId": "05733670dc995a4f94dede70617bc7f59542d187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
