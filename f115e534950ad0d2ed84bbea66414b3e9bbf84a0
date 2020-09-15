@@ -170,6 +170,30 @@
       "revId": "f115e534950ad0d2ed84bbea66414b3e9bbf84a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca1c2ba_89e4f73d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-15T13:23:28Z",
+      "side": 1,
+      "message": "Yes, I think that would work as well.",
+      "parentUuid": "814a589f_c13536cc",
+      "range": {
+        "startLine": 3017,
+        "startChar": 0,
+        "endLine": 3017,
+        "endChar": 72
+      },
+      "revId": "f115e534950ad0d2ed84bbea66414b3e9bbf84a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
