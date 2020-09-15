@@ -81,6 +81,30 @@
       "revId": "f115e534950ad0d2ed84bbea66414b3e9bbf84a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56fafce_70e0e021",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-15T08:41:19Z",
+      "side": 1,
+      "message": "Ack. We are not creating a canonical persistent handle though. In line 3025 we are using handle(...)",
+      "parentUuid": "abe29d36_15631910",
+      "range": {
+        "startLine": 3017,
+        "startChar": 0,
+        "endLine": 3017,
+        "endChar": 72
+      },
+      "revId": "f115e534950ad0d2ed84bbea66414b3e9bbf84a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
