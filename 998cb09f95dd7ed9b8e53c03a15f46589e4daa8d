@@ -16,6 +16,40 @@
       "revId": "998cb09f95dd7ed9b8e53c03a15f46589e4daa8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd4b8e1c_809c6870",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-15T15:38:47Z",
+      "side": 1,
+      "message": "Can we DCHECK(export_wrappers_.is_null()) here?",
+      "revId": "998cb09f95dd7ed9b8e53c03a15f46589e4daa8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e603004_76e4e5ea",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2385,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-15T15:38:47Z",
+      "side": 1,
+      "message": "nit: Comments below have a period.",
+      "revId": "998cb09f95dd7ed9b8e53c03a15f46589e4daa8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
