@@ -69,6 +69,7 @@ enum class OddballType : uint8_t {
   V(BigInt)                                         \
   V(Cell)                                           \
   V(HeapNumber)                                     \
+  V(SourceTextModule)                               \
   V(TemplateObjectDescription)
 
 // This list is sorted such that subtypes appear before their supertypes.
@@ -110,7 +111,6 @@ enum class OddballType : uint8_t {
   V(Name)                                     \
   V(PropertyCell)                             \
   V(SharedFunctionInfo)                       \
-  V(SourceTextModule)                         \
   /* Subtypes of Object */                    \
   V(HeapObject)
 

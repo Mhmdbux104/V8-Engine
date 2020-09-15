@@ -1836,7 +1836,9 @@ SourceTextModuleData::SourceTextModuleData(JSHeapBroker* broker,
     : HeapObjectData(broker, storage, object),
       imports_(broker->zone()),
       exports_(broker->zone()),
-      import_meta_(nullptr) {}
+      import_meta_(nullptr) {
+  DCHECK(!FLAG_turbo_direct_heap_access);
+}
 
 ObjectData* SourceTextModuleData::GetCell(JSHeapBroker* broker,
                                           int cell_index) const {
