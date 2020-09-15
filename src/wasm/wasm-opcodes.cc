@@ -8,6 +8,7 @@
 
 #include "src/codegen/signature.h"
 #include "src/wasm/wasm-features.h"
+#include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-opcodes-inl.h"
 
 namespace v8 {
@@ -27,7 +28,7 @@ std::ostream& operator<<(std::ostream& os, const FunctionSig& sig) {
   return os;
 }
 
-bool IsJSCompatibleSignature(const FunctionSig* sig,
+bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmModule* module,
                              const WasmFeatures& enabled_features) {
   if (!enabled_features.has_mv() && sig->return_count() > 1) {
     return false;
@@ -39,17 +40,12 @@ bool IsJSCompatibleSignature(const FunctionSig* sig,
 
     if (type == kWasmS128) return false;
 
-    if (type.is_object_reference_type()) {
-      uint32_t representation = type.heap_representation();
-      // TODO(7748): Once there's a story for JS interop for struct/array types,
-      // allow them here.
-      if (!(representation == HeapType::kExtern ||
-            representation == HeapType::kExn ||
-            representation == HeapType::kFunc ||
-            representation == HeapType::kEq)) {
-        return false;
-      }
+    if (type.is_reference_to(HeapType::kI31)) return false;
+    if (type.has_index() && !module->has_signature(type.ref_index())) {
+      return false;
     }
+    // TODO(7748): Allow structs, arrays, i31ref when their JS-interaction is
+    // decided on.
   }
   return true;
 }
