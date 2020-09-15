@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "f9de62a6_d367c4d4",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T19:04:03Z",
+      "side": 1,
+      "message": "Ha, should\u0027ve thought of that. I changed the comment of the instruction accordingly.",
+      "parentUuid": "ab0dee3a_b8faad88",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e42fc8a5_0e65049d",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 16
@@ -363,6 +381,30 @@
       "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803ad22f_af68372d",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T19:04:03Z",
+      "side": 1,
+      "message": "Ok, I\u0027ve added a helper. It\u0027s only used where we\u0027re logically testing whether there is a match though, not if we want to explicitly check whether best_match_registers_ contains a value (e.g. to free the register array).",
+      "parentUuid": "2969b4b3_1401145e",
+      "range": {
+        "startLine": 190,
+        "startChar": 13,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

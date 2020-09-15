@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "89d8b480_0e2fa683",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T19:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b15b8291_d07d0a0b",
+      "revId": "3de7392e464a73de1b0a23c62d8d86e757f8a839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bc29976_c5b06d29",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 20
@@ -50,6 +68,24 @@
       "revId": "3de7392e464a73de1b0a23c62d8d86e757f8a839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f275aaa_88335fd3",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T19:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc29976_c5b06d29",
+      "revId": "3de7392e464a73de1b0a23c62d8d86e757f8a839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "f2c20056_37c2cae3",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T19:04:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d64736_088689dc",
+      "revId": "3de7392e464a73de1b0a23c62d8d86e757f8a839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae691053_26422032",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 20
@@ -84,6 +138,24 @@
       "revId": "3de7392e464a73de1b0a23c62d8d86e757f8a839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f81f67c4_7c30af84",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T19:04:03Z",
+      "side": 1,
+      "message": "Done. I\u0027ve also taken the liberty of not exposing IrregexpPrepare anymore since it was only used in that place.",
+      "parentUuid": "ae691053_26422032",
+      "revId": "3de7392e464a73de1b0a23c62d8d86e757f8a839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
