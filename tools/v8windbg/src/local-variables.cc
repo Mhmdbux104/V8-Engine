@@ -5,6 +5,7 @@
 #include "tools/v8windbg/src/local-variables.h"
 
 #include "tools/v8windbg/base/utilities.h"
+#include "tools/v8windbg/src/object-inspection.h"
 #include "tools/v8windbg/src/v8windbg-extension.h"
 
 V8LocalVariables::V8LocalVariables(WRL::ComPtr<IModelPropertyAccessor> original,
@@ -109,6 +110,41 @@ IFACEMETHODIMP V8LocalVariables::GetValue(PCWSTR key, IModelObject* context,
       host_context.Get(), stack_offset, object_array_type.Get(), &array));
   RETURN_IF_FAIL(
       result->SetKey(L"memory interpreted as Objects", array.Get(), nullptr));
+
+  WRL::ComPtr<IModelObject> context_or_frame_type;
+  ULONG64 context_or_frame_type_offset = frame_offset - object_size;
+  RETURN_IF_FAIL(sp_data_model_manager->CreateTypedObject(
+      host_context.Get(), context_or_frame_type_offset, object_type.Get(),
+      &context_or_frame_type));
+  RETURN_IF_FAIL(result->SetKey(L"context_or_frame_type",
+                                context_or_frame_type.Get(), nullptr));
+
+  // If the last item is context, not frame_type then this is Javascript Frame.
+  // We can display currently executing JS function.
+  WRL::ComPtr<IModelObject> sp_ptr;
+  RETURN_IF_FAIL(context_or_frame_type->GetRawValue(SymbolKind::Symbol, L"ptr_",
+                                                    RawSearchNone, &sp_ptr));
+
+  uint64_t ptr_value;
+  RETURN_IF_FAIL(UnboxULong64(sp_ptr.Get(), &ptr_value, true /*convert*/));
+
+  const int kSmiTag = 0;
+  const int kSmiTagSize = 1;
+  const intptr_t kSmiTagMask = (1 << kSmiTagSize) - 1;
+  bool is_frame_type =
+      (static_cast<intptr_t>(ptr_value) & kSmiTagMask) == kSmiTag;
+
+  if (!is_frame_type) {
+    WRL::ComPtr<IModelObject> currently_executing_jsfunction;
+    ULONG64 currently_executing_jsfunction_offset =
+        context_or_frame_type_offset - object_size;
+    RETURN_IF_FAIL(sp_data_model_manager->CreateTypedObject(
+        host_context.Get(), currently_executing_jsfunction_offset,
+        object_type.Get(), &currently_executing_jsfunction));
+    RETURN_IF_FAIL(result->SetKey(L"currently_executing_jsfunction",
+                                  currently_executing_jsfunction.Get(),
+                                  nullptr));
+  }
 
   *value = result.Detach();
   return S_OK;
