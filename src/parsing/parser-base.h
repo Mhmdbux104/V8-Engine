@@ -907,9 +907,11 @@ class ParserBase {
       return;
     }
 
-    if (scanner()->current_token() == Token::AWAIT && !is_async_function()) {
+    if (scanner()->current_token() == Token::AWAIT && !is_await_allowed()) {
       ReportMessageAt(scanner()->location(),
-                      MessageTemplate::kAwaitNotInAsyncFunction);
+                      flags().allow_harmony_top_level_await()
+                          ? MessageTemplate::kAwaitNotInAsyncContext
+                          : MessageTemplate::kAwaitNotInAsyncFunction);
       return;
     }
 
