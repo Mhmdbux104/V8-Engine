@@ -7,6 +7,7 @@
 
 #include <ios>
 
+#include "src/regexp/regexp-ast.h"
 #include "src/utils/vector.h"
 
 // ----------------------------------------------------------------------------
@@ -46,6 +47,10 @@
 // - JMP: Instead of incrementing the PC value after execution of this
 //   instruction by 1, set PC of this thread to the value specified in the
 //   instruction payload and continue there.
+// - CAPTURE: Write the current input position to the register specified in the
+//   payload, then continue with the next instruction.
+// - CLEAR_CAPTURE: Clear the register specified in the payload by resetting it
+//   to the initial value -1.
 //
 // Special care must be exercised with respect to thread priority.  It is
 // possible that more than one thread executes an ACCEPT statement.  The output
@@ -88,9 +93,12 @@ namespace internal {
 struct RegExpInstruction {
   enum Opcode : int32_t {
     CONSUME_RANGE,
+    ASSERTION,
     FORK,
     JMP,
     ACCEPT,
+    CAPTURE,
+    CLEAR_CAPTURE,
   };
 
   struct Uc16Range {
@@ -125,12 +133,37 @@ struct RegExpInstruction {
     return result;
   }
 
+  static RegExpInstruction Capture(int32_t register_index) {
+    RegExpInstruction result;
+    result.opcode = CAPTURE;
+    result.payload.register_index = register_index;
+    return result;
+  }
+
+  static RegExpInstruction ClearCapture(int32_t register_index) {
+    RegExpInstruction result;
+    result.opcode = CLEAR_CAPTURE;
+    result.payload.register_index = register_index;
+    return result;
+  }
+
+  static RegExpInstruction Assertion(RegExpAssertion::AssertionType t) {
+    RegExpInstruction result;
+    result.opcode = ASSERTION;
+    result.payload.assertion_type = t;
+    return result;
+  }
+
   Opcode opcode;
   union {
     // Payload of CONSUME_RANGE:
     Uc16Range consume_range;
     // Payload of FORK and JMP, the next/forked program counter (pc):
     int32_t pc;
+    // Payload of CAPTURE and CLEAR_CAPTURE:
+    int32_t register_index;
+    // Payload of ASSERTION:
+    RegExpAssertion::AssertionType assertion_type;
   } payload;
   STATIC_ASSERT(sizeof(payload) == 4);
 };

@@ -32,6 +32,29 @@ std::ostream& operator<<(std::ostream& os, const RegExpInstruction& inst) {
       os << "]";
       break;
     }
+    case RegExpInstruction::ASSERTION:
+      os << "ASSERTION ";
+      switch (inst.payload.assertion_type) {
+        case RegExpAssertion::START_OF_INPUT:
+          os << "START_OF_INPUT";
+          break;
+        case RegExpAssertion::END_OF_INPUT:
+          os << "END_OF_INPUT";
+          break;
+        case RegExpAssertion::START_OF_LINE:
+          os << "START_OF_LINE";
+          break;
+        case RegExpAssertion::END_OF_LINE:
+          os << "END_OF_LINE";
+          break;
+        case RegExpAssertion::BOUNDARY:
+          os << "BOUNDARY";
+          break;
+        case RegExpAssertion::NON_BOUNDARY:
+          os << "NON_BOUNDARY";
+          break;
+      }
+      break;
     case RegExpInstruction::FORK:
       os << "FORK " << inst.payload.pc;
       break;
@@ -40,6 +63,12 @@ std::ostream& operator<<(std::ostream& os, const RegExpInstruction& inst) {
       break;
     case RegExpInstruction::ACCEPT:
       os << "ACCEPT";
+      break;
+    case RegExpInstruction::CAPTURE:
+      os << "CAPTURE " << inst.payload.register_index;
+      break;
+    case RegExpInstruction::CLEAR_CAPTURE:
+      os << "CLEAR_CAPTURE " << inst.payload.register_index;
       break;
   }
   return os;
