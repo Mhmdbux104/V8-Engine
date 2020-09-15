@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5f1fc581_80defd83",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Agreed, and done. What\u0027s CP short for though? I couldn\u0027t find a comment explaining it.",
+      "parentUuid": "928e4450_4aa85add",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e42fc8a5_0e65049d",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 16
@@ -50,6 +68,42 @@
       "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea8bb534_e4a1cd64",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e42fc8a5_0e65049d",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cac5aa2_53318ed4",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e42fc8a5_0e65049d",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "1f53a108_6c217ea2",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a12adb_2f805bd3",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d941962_1067b7f5",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 16
@@ -81,6 +153,24 @@
       "writtenOn": "2020-09-14T08:44:55Z",
       "side": 1,
       "message": "q: Could FindNextMatch write into output_registers directly or is this nicer for some reason?",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de6095b_c578ae0f",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "We could pass a `Vector\u003cint32_t\u003e` to `FindNextMatch`, make it copy the register values of the match into it and then return a boolean to indicate whether there was a match.  IMHO not really nicer because we\u0027d introduce an \"out\" param.\n\nPS: Now the function returns void, and the result is in the base::Optional `best_match_registers_` class member instead.",
+      "parentUuid": "7d941962_1067b7f5",
       "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -101,6 +191,24 @@
       "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cfedea_3a699154",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b09dd43_7a5f8988",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "75331674_0436440c",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb451ded_607c0b0e",
+      "range": {
+        "startLine": 177,
+        "startChar": 71,
+        "endLine": 177,
+        "endChar": 73
+      },
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af563809_89d8e99f",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 16
@@ -138,6 +270,30 @@
       "writtenOn": "2020-09-14T08:44:55Z",
       "side": 1,
       "message": "Suggestion: FoundMatch() or similar.",
+      "range": {
+        "startLine": 190,
+        "startChar": 13,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b51956b2_79f5db5a",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "I agree that the condition is a little long. However, the condition only works at this particular point in the algorithm. In the middle of the loop it can happen that `best_match_registers_begin_.has_value()` and there are no blocked threads, but we should continue because there are still active threads. (We know at this point that there are no active threads.)\n\nOr do you mean to extract just `best_match_registers_begin_.has_value()` into a helper, so without `blocked_threads_.empty()`?",
+      "parentUuid": "af563809_89d8e99f",
       "range": {
         "startLine": 190,
         "startChar": 13,
@@ -173,6 +329,54 @@
     },
     {
       "key": {
+        "uuid": "3f8c8f65_829a1c3c",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987a5304_65a1f13e",
+      "range": {
+        "startLine": 273,
+        "startChar": 10,
+        "endLine": 273,
+        "endChar": 24
+      },
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80b4cd39_1b71fc34",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987a5304_65a1f13e",
+      "range": {
+        "startLine": 273,
+        "startChar": 10,
+        "endLine": 273,
+        "endChar": 24
+      },
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f35ab12f_b35cfa94",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 16
@@ -187,6 +391,24 @@
       "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d13d7d_677f2c30",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35ab12f_b35cfa94",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +429,24 @@
     },
     {
       "key": {
+        "uuid": "299f2f8b_bf1e1137",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c741a904_829f7446",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33899e00_fe9bf227",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 16
@@ -221,6 +461,42 @@
       "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc007bf3_5bc3b14a",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33899e00_fe9bf227",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00617cee_9f6fb430",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33899e00_fe9bf227",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -241,6 +517,24 @@
     },
     {
       "key": {
+        "uuid": "5859ce5e_52adb5cf",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to use zone allocation now.",
+      "parentUuid": "32f1a864_c4920181",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9687f635_66576d75",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 16
@@ -255,6 +549,24 @@
       "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdf9d013_6ce4fafc",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "I expect RecyclingZoneAllocator to be slightly slower because a) it has some logic to deal with non-fixed sized allocations and b) we can\u0027t drop all register memory after an execution to FindNext. Issue b) could perhaps be solved by using a separate Zone for register memory.  I\u0027ve changed it to use the RecyclingZoneAllocator for now.",
+      "parentUuid": "9687f635_66576d75",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -275,6 +587,24 @@
     },
     {
       "key": {
+        "uuid": "85860c88_7ec9b34a",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf0951e_32e64f12",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fe1b6c0_9d9d9475",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 16
@@ -292,6 +622,24 @@
     },
     {
       "key": {
+        "uuid": "a9e02935_2f655512",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "I\u0027ve decided to define a constant; not sure where the helper should\u0027ve lived.",
+      "parentUuid": "4fe1b6c0_9d9d9475",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "782ceb81_63ef3a40",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 16
@@ -306,6 +654,24 @@
       "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90dd6a31_6d082f44",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-15T08:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782ceb81_63ef3a40",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
