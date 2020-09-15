@@ -68,6 +68,7 @@ enum class OddballType : uint8_t {
   V(ArrayBoilerplateDescription)                    \
   V(BigInt)                                         \
   V(Cell)                                           \
+  V(Code)                                           \
   V(HeapNumber)                                     \
   V(TemplateObjectDescription)
 
@@ -99,7 +100,6 @@ enum class OddballType : uint8_t {
   /* Subtypes of HeapObject */                \
   V(AllocationSite)                           \
   V(CallHandlerInfo)                          \
-  V(Code)                                     \
   V(DescriptorArray)                          \
   V(FeedbackCell)                             \
   V(FeedbackVector)                           \
