@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "f385fe1d_2429f5b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "Also looked at the arm64 simulator impl now. Given the complexity, I\u0027d suggest splitting out simulator support into a separate CL. Also consider using a library to impl these calls in simulators. And IMO we should merge existing simulator mechanisms for various C target fn signatures into the new, more general mechanism you are introducing.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02f7fab1_1ed2edb6",
         "filename": "src/DEPS",
         "patchSetId": 43
@@ -64,6 +81,23 @@
       "writtenOn": "2020-09-14T13:13:38Z",
       "side": 1,
       "message": "We should change this only on platforms where it matches actual behavior.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e427783c_e41aeb48",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "nit: please define only for architectures that are implemented (x64,arm64)",
       "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -149,6 +183,199 @@
       "writtenOn": "2020-09-14T13:13:38Z",
       "side": 1,
       "message": "I guess this is still outdated? Like discussed, I think arm simulator support shouldn\u0027t be a problem.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e132543d_979b6ace",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "I think the only elegant way of solving this problem (\u003d calling a function with a runtime-dynamic signature) is to use a library such as https://github.com/libffi/libffi or https://www.dyncall.org/index. Did you consider doing that?\n\n(Passing floats by-pointer would also be an alternative..)",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a8231bc_d9fd83a7",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "I\u0027d vote for changing these condition checks to use the equality operator on EncodedCSignature. We already have 2 ints in there that we can compare. So each branch would then be simple:\n\n int64_t result;\n if (signature \u003d\u003d expected_signature_for_this_branch_ {\n   // define fn ptr type\n   // call fn ptr\n } else if (...) {\n   ...\n } else if (#fp_args \u003e 0) {\n   // Explanatory comment of what to do on failure.\n   FATAL(...);\n } else {\n   return false;\n }\n\n #ifdef DEBUG\n CorruptAllCallerSavedCPURegisters();\n #endif\n set_xreg(0, result);\n return true;",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97a8b4e_1b8f1035",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "That path doesn\u0027t handle fp args though, or #args \u003e 10. We should CHECK those conditions here and crash if a new, unexpected signature comes in (together with a big explanatory comment of what to do then).",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16977ec4_59ca3ab1",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "nit: in general, please do full-sentence-style comments, i.e. capitalized first word and period at the end.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaa1ec66_def70f5e",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "Let\u0027s also support these 20 args in the regular path if we\u0027re changing the constant.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed30caa0_4c9cf74a",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "All these specialized call types could now be folded into the signature mechanism. That way we\u0027d be simplifying/unifying here instead of bolting an addtl mechanism on top.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81797b9_899a99e6",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 6359,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "IsFloatingPoint(representation)",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dcafaa5_799b5e29",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 6379,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "nit: You could also inline the ctor here to avoid the static var.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96305b7d_066964c0",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "q: Why not -1 (given it\u0027s a signed type), and using a named constant like kInvalidSignature?",
+      "range": {
+        "startLine": 1439,
+        "startChar": 58,
+        "endLine": 1440,
+        "endChar": 8
+      },
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d03c06_48ac648b",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "I would inline this method into the only use at EncodeSignature.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19969fd0_33ade7bf",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T06:52:31Z",
+      "side": 1,
+      "message": "q: could this be combined into AddSignatureForTarget? Then call-reducer only has to call a single function.",
       "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
