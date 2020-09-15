@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f51fd5c9_9a800c52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-15T16:00:46Z",
+      "side": 1,
+      "message": "Is this line correct? Gerrit does not turn it into a link. According to the chat (on Sep 3), it should be \"Fixed\".",
+      "revId": "693d71cd5152068462ded354e00ad574154eb5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
