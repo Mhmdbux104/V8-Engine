@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ab0dee3a_b8faad88",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T10:05:03Z",
+      "side": 1,
+      "message": "afaik \u0027current position\u0027",
+      "parentUuid": "5f1fc581_80defd83",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e42fc8a5_0e65049d",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 16
@@ -177,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "c95b1480_83fcea33",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T10:05:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0de6095b_c578ae0f",
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b09dd43_7a5f8988",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 16
@@ -294,6 +330,30 @@
       "side": 1,
       "message": "I agree that the condition is a little long. However, the condition only works at this particular point in the algorithm. In the middle of the loop it can happen that `best_match_registers_begin_.has_value()` and there are no blocked threads, but we should continue because there are still active threads. (We know at this point that there are no active threads.)\n\nOr do you mean to extract just `best_match_registers_begin_.has_value()` into a helper, so without `blocked_threads_.empty()`?",
       "parentUuid": "af563809_89d8e99f",
+      "range": {
+        "startLine": 190,
+        "startChar": 13,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "81d60069b8469200bd8e2a0ec6c25e56193eb36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2969b4b3_1401145e",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-15T10:05:03Z",
+      "side": 1,
+      "message": "Yes, the latter; it\u0027s repeated in a few spots and would be a bit more readable wrapped in a well-named helper.",
+      "parentUuid": "b51956b2_79f5db5a",
       "range": {
         "startLine": 190,
         "startChar": 13,
