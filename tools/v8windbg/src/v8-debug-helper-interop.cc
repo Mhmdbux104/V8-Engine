@@ -157,3 +157,4 @@ std::vector<std::u16string> ListObjectClasses() {
 }
 
 const char* BitsetName(uint64_t payload) { return d::BitsetName(payload); }
+bool IsTypeMarker(uint64_t payload) { return d::IsTypeMarker(payload); }

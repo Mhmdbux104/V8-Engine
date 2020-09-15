@@ -83,6 +83,7 @@ v8_component("v8_debug_helper") {
     "debug-helper-internal.cc",
     "debug-helper-internal.h",
     "debug-helper.h",
+    "execution-frames.cc",
     "get-object-properties.cc",
     "heap-constants.cc",
     "heap-constants.h",

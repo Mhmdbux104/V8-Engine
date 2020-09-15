@@ -197,6 +197,7 @@ V8_DEBUG_HELPER_EXPORT const v8::debug_helper::ClassList*
 _v8_debug_helper_ListObjectClasses();
 V8_DEBUG_HELPER_EXPORT const char* _v8_debug_helper_BitsetName(
     uint64_t payload);
+V8_DEBUG_HELPER_EXPORT bool _v8_debug_helper_IsTypeMarker(uint64_t payload);
 }
 
 namespace v8 {
@@ -235,6 +236,12 @@ inline const ClassList* ListObjectClasses() {
 // if the payload is not a bitset.
 inline const char* BitsetName(uint64_t payload) {
   return _v8_debug_helper_BitsetName(payload);
+}
+
+// Return a bitset name for a v8::internal::compiler::Type with payload or null
+// if the payload is not a bitset.
+inline bool IsTypeMarker(uint64_t payload) {
+  return _v8_debug_helper_IsTypeMarker(payload);
 }
 
 }  // namespace debug_helper
