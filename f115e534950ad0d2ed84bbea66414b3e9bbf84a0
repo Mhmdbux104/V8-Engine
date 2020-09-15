@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "e2cba067_e660fe8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-15T08:53:36Z",
+      "side": 1,
+      "message": "LGTM.\n\nI have a question but it doesn\u0027t block submission",
+      "revId": "f115e534950ad0d2ed84bbea66414b3e9bbf84a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5596b6d_2fe149a3",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 4
@@ -120,6 +137,30 @@
       "side": 1,
       "message": "Exactly, that\u0027s the point.",
       "parentUuid": "c56fafce_70e0e021",
+      "range": {
+        "startLine": 3017,
+        "startChar": 0,
+        "endLine": 3017,
+        "endChar": 72
+      },
+      "revId": "f115e534950ad0d2ed84bbea66414b3e9bbf84a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "814a589f_c13536cc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-15T08:53:36Z",
+      "side": 1,
+      "message": "Okay. We could also do canonical persistent handle + CHECK right? That should be safe for the other data_-\u003eshould_access_heap() kinds",
+      "parentUuid": "1092f5c4_9de1c38f",
       "range": {
         "startLine": 3017,
         "startChar": 0,
