@@ -678,7 +678,7 @@ AllocationResult ReadOnlySpace::AllocateRaw(int size_in_bytes,
                                 ? AllocateRawAligned(size_in_bytes, alignment)
                                 : AllocateRawUnaligned(size_in_bytes);
 #else
-  AllocationResult result = AllocateRawUnaligned(size_in_bytes);
+  AllocationResult result = AllocateRawAligned(size_in_bytes, alignment);
 #endif
   HeapObject heap_obj;
   if (!result.IsRetry() && result.To(&heap_obj)) {
