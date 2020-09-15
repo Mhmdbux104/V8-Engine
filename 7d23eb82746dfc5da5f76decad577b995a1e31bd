@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d1630a2_362ac7ba",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-15T17:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38772c82_3db4f869",
+      "revId": "7d23eb82746dfc5da5f76decad577b995a1e31bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "184d073c_ec258cee",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fc4e2353_1616dc24",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-15T17:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "184d073c_ec258cee",
+      "revId": "7d23eb82746dfc5da5f76decad577b995a1e31bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76db828d_40ca7a4c",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2020-09-15T17:13:15Z",
       "side": 1,
       "message": "Just wondering: If we can load in a single instruction, can\u0027t we also store in a single instruction above?",
+      "revId": "7d23eb82746dfc5da5f76decad577b995a1e31bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebdd4e40_e7187c39",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3693,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-15T17:35:06Z",
+      "side": 1,
+      "message": "We can\u0027t store in a single instruction because we need arg_bytes offset for the store, and the vst1 instruction does not support immediate offset addressing. (e.g. see line 296, we have to call CalculateActualAddress and use and add + a temp register)",
+      "parentUuid": "76db828d_40ca7a4c",
       "revId": "7d23eb82746dfc5da5f76decad577b995a1e31bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -73,6 +127,30 @@
       "revId": "7d23eb82746dfc5da5f76decad577b995a1e31bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17924bed_4453661e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-15T17:35:06Z",
+      "side": 1,
+      "message": "Copy-pasta error :) And leftover from my attempt to return via simd register, which doesn\u0027t work. Thanks!",
+      "parentUuid": "cf43f336_26340d02",
+      "range": {
+        "startLine": 2466,
+        "startChar": 0,
+        "endLine": 2467,
+        "endChar": 46
+      },
+      "revId": "7d23eb82746dfc5da5f76decad577b995a1e31bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
