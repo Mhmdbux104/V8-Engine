@@ -340,9 +340,10 @@ class TranslatedState {
 
   Isolate* isolate() { return isolate_; }
 
-  void Init(Isolate* isolate, Address input_frame_pointer,
+  void Init(Isolate* isolate, Address input_frame_pointer, Address stack_fp,
             TranslationIterator* iterator, FixedArray literal_array,
-            RegisterValues* registers, FILE* trace_file, int parameter_count);
+            RegisterValues* registers, FILE* trace_file, int parameter_count,
+            int actual_argument_count);
 
   void VerifyMaterializedObjects();
   bool DoUpdateFeedback();
@@ -355,11 +356,13 @@ class TranslatedState {
                                             Address fp, FILE* trace_file);
   int CreateNextTranslatedValue(int frame_index, TranslationIterator* iterator,
                                 FixedArray literal_array, Address fp,
-                                RegisterValues* registers, FILE* trace_file);
+                                Address stack_fp, RegisterValues* registers,
+                                FILE* trace_file);
   Address DecompressIfNeeded(intptr_t value);
   Address ComputeArgumentsPosition(Address input_frame_pointer, int* length);
   void CreateArgumentsElementsTranslatedValues(int frame_index,
                                                Address input_frame_pointer,
+                                               Address stack_fp,
                                                CreateArgumentsType type,
                                                FILE* trace_file);
 
@@ -410,6 +413,7 @@ class TranslatedState {
   Isolate* isolate_ = nullptr;
   Address stack_frame_pointer_ = kNullAddress;
   int formal_parameter_count_;
+  int actual_argument_count_;
 
   struct ObjectPosition {
     int frame_index_;

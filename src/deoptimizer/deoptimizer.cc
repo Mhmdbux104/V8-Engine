@@ -803,13 +803,26 @@ void Deoptimizer::DoComputeOutputFrames() {
   unsigned translation_index = input_data.TranslationIndex(bailout_id_).value();
 
   TranslationIterator state_iterator(translations, translation_index);
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
   translated_state_.Init(
-      isolate_, input_->GetFramePointerAddress(), &state_iterator,
+      isolate_, input_->GetFramePointerAddress(), stack_fp_, &state_iterator,
       input_data.LiteralArray(), input_->GetRegisterValues(),
       trace_scope_ == nullptr ? nullptr : trace_scope_->file(),
       function_.IsHeapObject()
           ? function_.shared().internal_formal_parameter_count()
-          : 0);
+          : 0,
+      static_cast<int>(actual_argument_count_));
+#else
+  translated_state_.Init(
+      isolate_, input_->GetFramePointerAddress(),
+      input_->GetFramePointerAddress(), &state_iterator,
+      input_data.LiteralArray(), input_->GetRegisterValues(),
+      trace_scope_ == nullptr ? nullptr : trace_scope_->file(),
+      function_.IsHeapObject()
+          ? function_.shared().internal_formal_parameter_count()
+          : 0,
+      static_cast<int>(actual_argument_count_));
+#endif
 
   // Do the input frame to output frame(s) translation.
   size_t count = translated_state_.frames().size();
@@ -3004,13 +3017,17 @@ Address TranslatedState::ComputeArgumentsPosition(Address input_frame_pointer,
 // objects for the fields are not read from the TranslationIterator, but instead
 // created on-the-fly based on dynamic information in the optimized frame.
 void TranslatedState::CreateArgumentsElementsTranslatedValues(
-    int frame_index, Address input_frame_pointer, CreateArgumentsType type,
-    FILE* trace_file) {
+    int frame_index, Address input_frame_pointer, Address stack_fp,
+    CreateArgumentsType type, FILE* trace_file) {
   TranslatedFrame& frame = frames_[frame_index];
 
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+  int arguments_length = actual_argument_count_;
+#else
   int arguments_length;
   Address arguments_frame =
       ComputeArgumentsPosition(input_frame_pointer, &arguments_length);
+#endif
 
   int length = type == CreateArgumentsType::kRestParameter
                    ? std::max(0, arguments_length - formal_parameter_count_)
@@ -3054,9 +3071,14 @@ void TranslatedState::CreateArgumentsElementsTranslatedValues(
 #else
     int offset = argc - i - 1;
 #endif
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+    Address arguments_frame =
+        offset > formal_parameter_count_ ? stack_fp : input_frame_pointer;
+#endif
     Address argument_slot = arguments_frame +
                             CommonFrameConstants::kFixedFrameSizeAboveFp +
                             offset * kSystemPointerSize;
+
     frame.Add(TranslatedValue::NewTagged(this, *FullObjectSlot(argument_slot)));
   }
 }
@@ -3072,7 +3094,7 @@ void TranslatedState::CreateArgumentsElementsTranslatedValues(
 // TranslationIterator.
 int TranslatedState::CreateNextTranslatedValue(
     int frame_index, TranslationIterator* iterator, FixedArray literal_array,
-    Address fp, RegisterValues* registers, FILE* trace_file) {
+    Address fp, Address stack_fp, RegisterValues* registers, FILE* trace_file) {
   disasm::NameConverter converter;
 
   TranslatedFrame& frame = frames_[frame_index];
@@ -3107,14 +3129,18 @@ int TranslatedState::CreateNextTranslatedValue(
     case Translation::ARGUMENTS_ELEMENTS: {
       CreateArgumentsType arguments_type =
           static_cast<CreateArgumentsType>(iterator->Next());
-      CreateArgumentsElementsTranslatedValues(frame_index, fp, arguments_type,
-                                              trace_file);
+      CreateArgumentsElementsTranslatedValues(frame_index, fp, stack_fp,
+                                              arguments_type, trace_file);
       return 0;
     }
 
     case Translation::ARGUMENTS_LENGTH: {
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+      int arguments_length = actual_argument_count_;
+#else
       int arguments_length;
       ComputeArgumentsPosition(fp, &arguments_length);
+#endif
       if (trace_file != nullptr) {
         PrintF(trace_file, "arguments length field (length = %d)",
                arguments_length);
@@ -3399,18 +3425,27 @@ TranslatedState::TranslatedState(const JavaScriptFrame* frame) {
   DCHECK(!data.is_null() && deopt_index != Safepoint::kNoDeoptimizationIndex);
   TranslationIterator it(data.TranslationByteArray(),
                          data.TranslationIndex(deopt_index).value());
-  Init(frame->isolate(), frame->fp(), &it, data.LiteralArray(),
+#ifdef V8_NO_ARGUMENT_ADAPTOR
+  Init(frame->isolate(), frame->fp(), frame->fp(), &it, data.LiteralArray(),
        nullptr /* registers */, nullptr /* trace file */,
-       frame->function().shared().internal_formal_parameter_count());
+       frame->function().shared().internal_formal_parameter_count(),
+       frame->GetActualArgumentCount());
+#else
+  Init(frame->isolate(), frame->fp(), frame->fp(), &it, data.LiteralArray(),
+       nullptr /* registers */, nullptr /* trace file */,
+       frame->function().shared().internal_formal_parameter_count(), 0);
+#endif
 }
 
 void TranslatedState::Init(Isolate* isolate, Address input_frame_pointer,
-                           TranslationIterator* iterator,
+                           Address stack_fp, TranslationIterator* iterator,
                            FixedArray literal_array, RegisterValues* registers,
-                           FILE* trace_file, int formal_parameter_count) {
+                           FILE* trace_file, int formal_parameter_count,
+                           int actual_argument_count) {
   DCHECK(frames_.empty());
 
   formal_parameter_count_ = formal_parameter_count;
+  actual_argument_count_ = actual_argument_count;
   isolate_ = isolate;
 
   // Read out the 'header' translation.
@@ -3455,9 +3490,9 @@ void TranslatedState::Init(Isolate* isolate, Address input_frame_pointer,
         }
       }
 
-      int nested_count =
-          CreateNextTranslatedValue(frame_index, iterator, literal_array,
-                                    input_frame_pointer, registers, trace_file);
+      int nested_count = CreateNextTranslatedValue(
+          frame_index, iterator, literal_array, input_frame_pointer, stack_fp,
+          registers, trace_file);
 
       if (trace_file != nullptr) {
         PrintF(trace_file, "\n");
