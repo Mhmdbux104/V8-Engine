@@ -49,9 +49,9 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
       name_(name),
       transition_(transition_map),
       receiver_(receiver),
-      initial_holder_(GetRoot(isolate, receiver)),
+      lookup_start_object_(GetRoot(isolate, receiver)),
       index_(kInvalidIndex) {
-  holder_ = initial_holder_;
+  holder_ = lookup_start_object_;
 }
 
 template <bool is_element>
@@ -60,7 +60,7 @@ void LookupIterator::Start() {
 
   has_property_ = false;
   state_ = NOT_FOUND;
-  holder_ = initial_holder_;
+  holder_ = lookup_start_object_;
 
   JSReceiver holder = *holder_;
   Map map = holder.map(isolate_);

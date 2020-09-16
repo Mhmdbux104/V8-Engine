@@ -70,26 +70,28 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                         Handle<Name> name,
                         Configuration configuration = DEFAULT);
   inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                        Handle<Name> name, Handle<JSReceiver> holder,
+                        Handle<Name> name,
+                        Handle<JSReceiver> lookup_start_object,
                         Configuration configuration = DEFAULT);
 
   inline LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
                         Configuration configuration = DEFAULT);
   inline LookupIterator(Isolate* isolate, Handle<Object> receiver, size_t index,
-                        Handle<JSReceiver> holder,
+                        Handle<JSReceiver> lookup_start_object,
                         Configuration configuration = DEFAULT);
 
   inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
                         const Key& key, Configuration configuration = DEFAULT);
   inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
-                        const Key& key, Handle<JSReceiver> holder,
+                        const Key& key, Handle<JSReceiver> lookup_start_object,
                         Configuration configuration = DEFAULT);
 
-  // Usable for cases where "holder" is not necessarily a JSReceiver (a separate
-  // overloaded constructor is not possible).
+  // Usable for cases where "lookup_start_object" is not necessarily a
+  // JSReceiver (a separate overloaded constructor is not possible).
   static inline LookupIterator LookupWithReceiver(
       Isolate* isolate, Handle<Object> receiver, const Key& key,
-      Handle<Object> holder, Configuration configuration = DEFAULT);
+      Handle<Object> lookup_start_object,
+      Configuration configuration = DEFAULT);
 
   void Restart() {
     InterceptorState state = InterceptorState::kUninitialized;
@@ -133,6 +135,8 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   inline Handle<PropertyCell> transition_cell() const;
   template <class T>
   inline Handle<T> GetHolder() const;
+
+  Handle<Object> lookup_start_object() const { return lookup_start_object_; }
 
   bool HolderIsReceiver() const;
   bool HolderIsReceiverOrHiddenPrototype() const;
@@ -202,7 +206,8 @@ class V8_EXPORT_PRIVATE LookupIterator final {
 
   inline LookupIterator(Isolate* isolate, Handle<Object> receiver,
                         Handle<Name> name, size_t index,
-                        Handle<JSReceiver> holder, Configuration configuration);
+                        Handle<JSReceiver> lookup_start_object,
+                        Configuration configuration);
 
   // For |ForTransitionHandler|.
   LookupIterator(Isolate* isolate, Handle<Object> receiver, Handle<Name> name,
@@ -286,7 +291,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
   Handle<Object> transition_;
   const Handle<Object> receiver_;
   Handle<JSReceiver> holder_;
-  const Handle<JSReceiver> initial_holder_;
+  const Handle<JSReceiver> lookup_start_object_;
   const size_t index_;
   InternalIndex number_ = InternalIndex::NotFound();
 };
