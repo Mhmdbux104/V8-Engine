@@ -1,16 +1,17 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-import { Event } from './log.mjs';
 
-class SourcePositionLogEvent extends Event {
-  constructor(type, time, file, line, col, script) {
-    super(type, time);
-    this.file = file;
+class SourcePosition {
+  constructor(script, line, col, entries = []) {
+    this.script = script;
     this.line = line;
     this.col = col;
-    this.script = script;
+    this.entries = entries;
+  }
+  addEntry(entry) {
+    this.entries.push(entry);
   }
 }
 
-export { SourcePositionLogEvent };
+export { SourcePosition };

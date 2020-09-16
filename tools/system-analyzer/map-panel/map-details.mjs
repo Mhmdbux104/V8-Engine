@@ -3,12 +3,12 @@
 // found in the LICENSE file.
 import { V8CustomElement, defineCustomElement } from "../helper.mjs";
 import { FocusEvent } from "../events.mjs";
-import { SourcePositionLogEvent } from "../log/sourcePosition.mjs";
 
 defineCustomElement(
   "./map-panel/map-details",
   (templateText) =>
     class MapDetails extends V8CustomElement {
+      #sourcePositions;
       constructor() {
         super(templateText);
         this.#filePositionNode.addEventListener("click", e =>
@@ -28,6 +28,10 @@ defineCustomElement(
         this.selectedMap = value;
       }
 
+      set sourcePositions(value) {
+        this.#sourcePositions = value;
+      }
+
       set mapDetails(map) {
         let details = "";
         let clickableDetails = "";
@@ -39,25 +43,28 @@ defineCustomElement(
         }
         this.#filePositionNode.innerText = clickableDetails;
         this.#filePositionNode.classList.add("clickable");
+        this.#filePositionNode.entry = map;
         this.mapDetails.innerText = details;
       }
 
-      handleFilePositionClick() {
+      handleFilePositionClick(e) {
         let filePosition =
-          this.createSourcePositionLogEvent(
-            this.selectedMap.type, this.selectedMap.time,
-            this.selectedMap.filePosition, this.selectedMap.script);
+          this.findSourcePosition(this.selectedMap.filePosition,
+            this.selectedMap.script);
         this.dispatchEvent(new FocusEvent(filePosition));
       }
 
-      createSourcePositionLogEvent(type, time, filePositionLine, script) {
+      findSourcePosition(filePositionLine, script) {
         // remove token
         if (!(/\s/.test(filePositionLine))) return;
         filePositionLine = filePositionLine.split(' ');
-        let [file, line, col] = filePositionLine[1].split(':');
-        let filePosition = new SourcePositionLogEvent(type, time,
-          file, line, col, script);
-        return filePosition
+        let [_, line, col] = filePositionLine[1].split(':');
+        for (const sourcePosition of this.#sourcePositions) {
+          if (script.name == sourcePosition.script.name &&
+            sourcePosition.line == line && sourcePosition.col == col) {
+            return sourcePosition;
+          }
+        }
       }
     }
 );

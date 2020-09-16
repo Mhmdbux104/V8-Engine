@@ -62,6 +62,10 @@ defineCustomElement('map-panel', (templateText) =>
       this.statsPanel.transitions = value;
     }
 
+    set sourcePositions(value) {
+      this.mapDetailsPanel.sourcePositions = value;
+    }
+
     set map(value) {
       this.#map = value;
       this.mapTransitionsPanel.map = this.#map;

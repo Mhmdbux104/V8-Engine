@@ -4,7 +4,7 @@
 
 import { Group } from './ic-model.mjs';
 import Processor from "./processor.mjs";
-import { SourcePositionLogEvent } from "./log/sourcePosition.mjs";
+import { SourcePosition } from "./log/sourcePosition.mjs";
 import { MapLogEvent } from "./log/map.mjs";
 import { FocusEvent, SelectTimeEvent, SelectionEvent } from './events.mjs';
 import { defineCustomElement, V8CustomElement } from './helper.mjs';
@@ -123,17 +123,14 @@ defineCustomElement('ic-panel', (templateText) =>
     handleFilePositionClick(e) {
       const entry = e.target.parentNode.entry;
       const filePosition =
-        this.createSourcePositionLogEvent(
-          entry.entries[0].type, entry.entries[0].time, entry.key,
-          entry.entries[0].script);
+        this.createSourcePosition(entry.key,
+          entry.entries[0].script, e.target.parentNode.entry.entries);
       this.dispatchEvent(new FocusEvent(filePosition));
     }
 
-    createSourcePositionLogEvent(type, time, filePositionLine, script) {
-      const [file, line, col] = filePositionLine.split(':');
-      const filePosition = new SourcePositionLogEvent(type, time,
-        file, line, col, script);
-      return filePosition
+    createSourcePosition(filePositionLine, script, entries) {
+      const [_, line, col] = filePositionLine.split(':');
+      return new SourcePosition(script, line, col, entries);
     }
 
     render(entries, parent) {
