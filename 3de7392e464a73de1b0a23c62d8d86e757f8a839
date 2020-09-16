@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "efc5d0f9_225b750e",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-16T05:27:07Z",
+      "side": 1,
+      "message": "Did you try constexpr? \n\n static constexpr Smi kXyz \u003d Smi::FromInt(0);\n\nBut the helper approach also lgtm.",
+      "parentUuid": "1c8f2c50_e54cc0b0",
+      "revId": "3de7392e464a73de1b0a23c62d8d86e757f8a839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bc29976_c5b06d29",
         "filename": "src/regexp/regexp.cc",
         "patchSetId": 20
