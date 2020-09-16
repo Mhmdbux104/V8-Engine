@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3573fe6_7bbcc927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-16T16:33:08Z",
+      "side": 1,
+      "message": "Thanks! This will be super beneficial.",
+      "revId": "3e32c967ad8367d226eb4a1e84b081984b04f27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16da7742_18c3072d",
+        "filename": "tools/v8windbg/src/local-variables.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-16T16:33:08Z",
+      "side": 1,
+      "message": "I would prefer to do more of this logic in debug_helper, because it\u0027s cross-platform, more testable, and has a direct source dependency on V8 code (meaning we could use constants like CommonFrameConstants::kContextOrFrameTypeOffset rather than requiring this code to know that frame_offset - object_size gives the context pointer). Roughly, I\u0027d hope for debug_helper to expose something like this:\n\n  struct StackFrameResult {\n    size_t num_properties;\n    ObjectProperty** properties;\n  };\n  \n  // omitted: define raw C exported function, and StackFrameResultPtr\n  // as a wrapper like ObjectPropertiesResultPtr\n  \n  inline StackFrameResultPtr GetStackFrame(\n      uintptr_t stack_pointer, uintptr_t frame_pointer,\n      v8::debug_helper::MemoryAccessor memory_accessor) {\n    return StackFrameResultPtr(_v8_debug_helper_GetStackFrame(\n        stack_pointer, frame_pointer, memory_accessor));\n  }\n\nThe implementation for GetStackFrame would use the provided memory_accessor to read the data at frame_pointer - kContextOrFrameTypeOffset, and then decide whether to add a property for the currently_executing_jsfunction.\n\nThen the extension code here would just iterate through whatever GetStackFrame returned and add the keys for those fields. There\u0027s already code in the extension to iterate data provided as ObjectProperty** and create the right data model objects for it (this is how we show fields in V8 objects), so I hope that we can mostly reuse existing code for this part. It might require some refactoring.",
+      "revId": "3e32c967ad8367d226eb4a1e84b081984b04f27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
