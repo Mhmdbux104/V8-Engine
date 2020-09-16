@@ -1,0 +1,5 @@
+*%(basename)s:6: TypeError: #<Object> is not iterable
+[a] = x;
+    ^
+TypeError: #<Object> is not iterable
+    at *%(basename)s:6:5

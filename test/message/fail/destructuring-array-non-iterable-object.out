@@ -1,5 +1,5 @@
-*%(basename)s:6: TypeError: x is not iterable
+*%(basename)s:6: TypeError: #<Object> is not iterable
 var [a] = x;
           ^
-TypeError: x is not iterable
+TypeError: #<Object> is not iterable
     at *%(basename)s:6:11

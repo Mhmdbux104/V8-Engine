@@ -2829,8 +2829,8 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
   }
 
   Consume(op);
-  int op_position = position();
 
+  int assignment_position = peek_position();
   ExpressionT right = ParseAssignmentExpression();
 
   // Anonymous function name inference applies to =, ||=, &&=, and ??=.
@@ -2864,7 +2864,7 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
         MessageTemplate::kInvalidDestructuringTarget);
   }
 
-  return factory()->NewAssignment(op, expression, right, op_position);
+  return factory()->NewAssignment(op, expression, right, assignment_position);
 }
 
 template <typename Impl>

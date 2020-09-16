@@ -80,7 +80,8 @@ transitioning builtin CallIteratorWithFeedback(
   const callSlotUnTagged: uintptr = Unsigned(SmiUntag(callSlot));
   ic::CollectCallFeedback(iteratorMethod, context, feedback, callSlotUnTagged);
   const iteratorCallable: Callable = Cast<Callable>(iteratorMethod)
-      otherwise ThrowCalledNonCallable(iteratorMethod);
+      otherwise ThrowTypeError(
+        MessageTemplate::kNotIterable, receiver);
   return Call(context, iteratorCallable, receiver);
 }
 
