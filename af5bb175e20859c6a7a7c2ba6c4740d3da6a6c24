@@ -33,6 +33,24 @@
       "revId": "af5bb175e20859c6a7a7c2ba6c4740d3da6a6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbc3b24b_90297c6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-16T08:08:05Z",
+      "side": 1,
+      "message": "Nevermind, bot turned green on retry. Landing.",
+      "parentUuid": "5acf6451_bac23a1b",
+      "revId": "af5bb175e20859c6a7a7c2ba6c4740d3da6a6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
