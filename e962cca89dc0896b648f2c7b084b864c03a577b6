@@ -98,6 +98,24 @@
       "revId": "e962cca89dc0896b648f2c7b084b864c03a577b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f92eb1e0_db422d0d",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-16T08:24:17Z",
+      "side": 1,
+      "message": "I see, thanks. +1 for updating/extending documentation in the safepoint header.",
+      "parentUuid": "335ad57c_b9e07b87",
+      "revId": "e962cca89dc0896b648f2c7b084b864c03a577b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
