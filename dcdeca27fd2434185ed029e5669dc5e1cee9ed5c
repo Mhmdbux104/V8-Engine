@@ -33,6 +33,42 @@
       "revId": "dcdeca27fd2434185ed029e5669dc5e1cee9ed5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f4aacde_5bcb1f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T09:15:35Z",
+      "side": 1,
+      "message": "You could have just merged the updated master branch into the branch of this CL :).\n\nPlease mark this CL as abandoned",
+      "parentUuid": "f737151f_7677034f",
+      "revId": "dcdeca27fd2434185ed029e5669dc5e1cee9ed5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ed91fca_70ce642b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T09:15:35Z",
+      "side": 1,
+      "message": "sorry didn\u0027t see your comment",
+      "parentUuid": "eced7c50_bf881f62",
+      "revId": "dcdeca27fd2434185ed029e5669dc5e1cee9ed5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
