@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "f25fcd78_6fe853f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-16T09:18:09Z",
+      "side": 1,
+      "message": "Thanks Jakob! lgtm with a suggestion.",
+      "revId": "413f5e62b1706e6937da3b73838d2d95e9334b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57355e7f_ecaca781",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-16T09:18:09Z",
+      "side": 1,
+      "message": "I find deopt reason useful when looking at the deopt output. Maybe we could include deopt reason in the non-verbose output too?",
+      "revId": "413f5e62b1706e6937da3b73838d2d95e9334b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec007672_446c7008",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 3
@@ -16,6 +50,24 @@
       "revId": "413f5e62b1706e6937da3b73838d2d95e9334b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e2b9ca6_293f78b3",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-16T09:18:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec007672_446c7008",
+      "revId": "413f5e62b1706e6937da3b73838d2d95e9334b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
