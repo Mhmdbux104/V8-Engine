@@ -16,6 +16,24 @@
       "revId": "7564d3cce824057aeb8a966c6741aa65fe839489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95987771_6a021674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-16T08:44:49Z",
+      "side": 1,
+      "message": "There was a race on {pending_foreground_task_}, I added another mutex to protect it. Not super happy about all these mutexes, but I don\u0027t see a much better way for now.",
+      "parentUuid": "afeb9fb4_5d4c0460",
+      "revId": "7564d3cce824057aeb8a966c6741aa65fe839489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
