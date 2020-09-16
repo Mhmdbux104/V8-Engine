@@ -16,6 +16,46 @@
       "revId": "e962cca89dc0896b648f2c7b084b864c03a577b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1355b34b_4b68d2c7",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-16T05:20:02Z",
+      "side": 1,
+      "message": "held",
+      "range": {
+        "startLine": 545,
+        "startChar": 17,
+        "endLine": 545,
+        "endChar": 21
+      },
+      "revId": "e962cca89dc0896b648f2c7b084b864c03a577b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b247087_967bfab6",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-16T05:20:02Z",
+      "side": 1,
+      "message": "What is a safepoint scope, how and when should it be used? It\u0027s a bit tricky to tell since the header file has very few comments. During serialization, currently nothing should be freed or moved, right?\n\nWhat is the connection to the acq/rel part of the CL?\n\nAlso, the header says \"Use these methods now instead of the more intrusive SafepointScope\" next to Start/End, that doesn\u0027t apply here?",
+      "revId": "e962cca89dc0896b648f2c7b084b864c03a577b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
