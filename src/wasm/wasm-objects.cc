@@ -1397,7 +1397,7 @@ WasmInstanceObject::GetOrCreateWasmExternalFunction(
     // this signature. We compile it and store the wrapper in the module for
     // later use.
     wrapper = wasm::JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
-        isolate, function.sig, function.imported);
+        isolate, function.sig, instance->module(), function.imported);
     module_object->export_wrappers().set(wrapper_index, *wrapper);
   }
   result = Handle<WasmExternalFunction>::cast(WasmExportedFunction::New(
@@ -1445,7 +1445,8 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
         instance->module_object().native_module();
     // TODO(wasm): Cache and reuse wrapper code.
     const wasm::WasmFeatures enabled = native_module->enabled_features();
-    auto resolved = compiler::ResolveWasmImportCall(callable, sig, enabled);
+    auto resolved = compiler::ResolveWasmImportCall(
+        callable, sig, instance->module(), enabled);
     compiler::WasmImportCallKind kind = resolved.first;
     callable = resolved.second;  // Update to ultimate target.
     DCHECK_NE(compiler::WasmImportCallKind::kLinkError, kind);
@@ -1914,7 +1915,7 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   // TODO(wasm): Think about caching and sharing the JS-to-JS wrappers per
   // signature instead of compiling a new one for every instantiation.
   Handle<Code> wrapper_code =
-      compiler::CompileJSToJSWrapper(isolate, sig).ToHandleChecked();
+      compiler::CompileJSToJSWrapper(isolate, sig, nullptr).ToHandleChecked();
   Handle<WasmJSFunctionData> function_data =
       Handle<WasmJSFunctionData>::cast(isolate->factory()->NewStruct(
           WASM_JS_FUNCTION_DATA_TYPE, AllocationType::kOld));
@@ -2023,7 +2024,7 @@ bool DynamicTypeCheckRef(Isolate* isolate, const WasmModule* module,
     case ValueType::kRef:
       switch (expected.heap_representation()) {
         case HeapType::kFunc: {
-          if (!WasmExportedFunction::IsWasmExportedFunction(*value)) {
+          if (!WasmExternalFunction::IsWasmExternalFunction(*value)) {
             *error_message =
                 "function-typed object must be null (if nullable) or an "
                 "exported function";
@@ -2034,12 +2035,25 @@ bool DynamicTypeCheckRef(Isolate* isolate, const WasmModule* module,
         case HeapType::kExtern:
         case HeapType::kExn:
           return true;
-        case HeapType::kEq:
+        case HeapType::kEq: {
+          // TODO(7748): Change this when we have a decision on the JS API for
+          // structs/arrays.
+          MaybeHandle<Object> wasm_wrapper_property = Object::GetProperty(
+              isolate, value,
+              handle(Name::cast(
+                         isolate->root(RootIndex::kwasm_wrapped_object_symbol)),
+                     isolate));
+          if (wasm_wrapper_property.is_null()) {
+            *error_message =
+                "eqref object must be null (if nullable) or wrapped with wasm "
+                "object wrapper";
+            return false;
+          }
+          return true;
+        }
         case HeapType::kI31:
-          // TODO(7748): Implement when the JS API for structs/arrays/i31ref is
-          // decided on.
-          *error_message =
-              "Assigning to eqref/i31ref globals not supported yet.";
+          // TODO(7748): Implement when the JS API for i31ref is decided on.
+          *error_message = "Assigning JS objects to i31ref not supported yet.";
           return false;
         default:
           // Tables defined outside a module can't refer to user-defined types.
@@ -2056,20 +2070,29 @@ bool DynamicTypeCheckRef(Isolate* isolate, const WasmModule* module,
                   kNonNullable);
               if (!IsSubtypeOf(real_type, expected, exporting_module, module)) {
                 *error_message =
-                    "exported function object must be a subtype of the "
-                    "global's formal type";
+                    "assigned exported function has to be a subtype of the "
+                    "expected type";
                 return false;
               }
               return true;
             }
 
             if (WasmJSFunction::IsWasmJSFunction(*value)) {
-              // TODO(9495): Implement when we are confident about the type
-              // reflection proposal.
-              *error_message =
-                  "Assigning WasmJSFunction objects to globals not supported "
-                  "yet.";
-              return false;
+              WasmJSFunction function = WasmJSFunction::cast(*value);
+              Zone zone(new AccountingAllocator,
+                        "signature in DynamicTypeCheckRef");
+              const FunctionSig* real_sig = function.GetSignature(&zone);
+              const FunctionSig* formal_sig =
+                  module->signature(expected.heap_representation());
+              // Since a WasmJSFunction cannot refer to indexed types (definable
+              // in a module), it's enough to compare signatures with '=='.
+              if (*real_sig != *formal_sig) {
+                *error_message =
+                    "assigned WasmJSFunction has to be a subtype of the "
+                    "expected type";
+                return false;
+              }
+              return true;
             }
 
             *error_message =
