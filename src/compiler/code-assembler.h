@@ -547,6 +547,9 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     return value ? Int32TrueConstant() : Int32FalseConstant();
   }
 
+  bool IsMapOffsetConstant(Node* node);
+  bool IsMapOffsetConstantMinusTag(Node* node);
+
   bool ToInt32Constant(Node* node, int32_t* out_value);
   bool ToInt64Constant(Node* node, int64_t* out_value);
   bool ToIntPtrConstant(Node* node, intptr_t* out_value);
@@ -716,7 +719,12 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   Node* LoadFromObject(MachineType type, TNode<HeapObject> object,
                        TNode<IntPtrT> offset);
 
+#ifdef V8_MAP_PACKING
+  Node* PackMapWord(Node* value);
+#endif
+
   // Load a value from the root array.
+  Node* LoadFiller(RootIndex root_index);
   TNode<Object> LoadRoot(RootIndex root_index);
 
   // Store value to raw memory location.
@@ -1171,6 +1179,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 
   bool IsJSFunctionCall() const;
 
+  RawMachineAssembler* raw_assembler() const;
+
  private:
   void HandleException(Node* result);
 
@@ -1216,7 +1226,6 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<Int32T> Signed(TNode<Int32T> x);
   TNode<Uint32T> Unsigned(TNode<Uint32T> x);
 
-  RawMachineAssembler* raw_assembler() const;
   JSGraph* jsgraph() const;
 
   // Calls respective callback registered in the state.
