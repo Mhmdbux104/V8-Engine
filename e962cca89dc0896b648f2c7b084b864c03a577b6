@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "1c857872_1f57038f",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-16T08:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1355b34b_4b68d2c7",
+      "range": {
+        "startLine": 545,
+        "startChar": 17,
+        "endLine": 545,
+        "endChar": 21
+      },
+      "revId": "e962cca89dc0896b648f2c7b084b864c03a577b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b247087_967bfab6",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 5
@@ -56,6 +80,24 @@
       "revId": "e962cca89dc0896b648f2c7b084b864c03a577b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "335ad57c_b9e07b87",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-16T08:19:17Z",
+      "side": 1,
+      "message": "Added a comment; at the moment this is specifically so that no other thread can mutate the concurrent string table (which doesn\u0027t necessarily require allocation). Speaking to dinfuehr@, SafepointScope is preferred to Start/End, and the comment in the header is wrong.",
+      "parentUuid": "2b247087_967bfab6",
+      "revId": "e962cca89dc0896b648f2c7b084b864c03a577b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
