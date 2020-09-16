@@ -1,5 +1,5 @@
-*%(basename)s:5: TypeError: {(intermediate value)} is not iterable
+*%(basename)s:5: TypeError: #<Object> is not iterable
 var [a] = {a: 1};
           ^
-TypeError: {(intermediate value)} is not iterable
+TypeError: #<Object> is not iterable
     at *%(basename)s:5:11

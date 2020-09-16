@@ -68,6 +68,7 @@ transitioning builtin GetIteratorWithFeedback(
           context, receiver, IteratorSymbolConstant(), loadSlot, feedback);
     }
   }
+
   // TODO(v8:10047): Use TaggedIndex here once TurboFan supports it.
   const callSlotSmi: Smi = TaggedIndexToSmi(callSlot);
   return CallIteratorWithFeedback(
@@ -80,7 +81,8 @@ transitioning builtin CallIteratorWithFeedback(
   const callSlotUnTagged: uintptr = Unsigned(SmiUntag(callSlot));
   ic::CollectCallFeedback(iteratorMethod, context, feedback, callSlotUnTagged);
   const iteratorCallable: Callable = Cast<Callable>(iteratorMethod)
-      otherwise ThrowCalledNonCallable(iteratorMethod);
+      otherwise ThrowTypeError(
+        MessageTemplate::kNotIterable, receiver);
   return Call(context, iteratorCallable, receiver);
 }
 

@@ -1,5 +1,5 @@
-*%(basename)s:5: TypeError: {} is not iterable
+*%(basename)s:5: TypeError: #<Object> is not iterable
 for ([a] of {}) {}
             ^
-TypeError: {} is not iterable
+TypeError: #<Object> is not iterable
     at *%(basename)s:5:13

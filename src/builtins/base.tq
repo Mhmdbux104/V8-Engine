@@ -274,6 +274,7 @@ extern enum MessageTemplate {
   kIteratorSymbolNonCallable,
   kIteratorValueNotAnObject,
   kNotIterable,
+  kNotIterableNoSymbolLoad,
   kReduceNoInitial,
   kFirstArgumentNotRegExp,
   kBigIntMixedTypes,
