@@ -46,7 +46,8 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
   }
   if (sfi->may_have_cached_code()) {
     Handle<Code> code;
-    if (sfi->TryGetCachedCode(isolate).ToHandle(&code)) {
+    if (sfi->TryGetCachedCode(isolate).ToHandle(&code) &&
+        code->builtin_index() != Builtins::kCompileLazy) {
       function->set_code(*code);
       JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
       if (FLAG_trace_turbo_nci) CompilationCacheCode::TraceHit(sfi, code);

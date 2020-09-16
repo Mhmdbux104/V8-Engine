@@ -1090,10 +1090,29 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
       osr_offset == BailoutId::None()) {
     // Don't generate NCI code when we've already done so in the past.
     Handle<Code> cached_code;
-    if (GetCodeFromCompilationCache(isolate, shared).ToHandle(&cached_code)) {
-      if (FLAG_trace_turbo_nci)
+    const bool have_cached_code =
+        GetCodeFromCompilationCache(isolate, shared).ToHandle(&cached_code);
+    if (!have_cached_code) {
+      if (!FLAG_turbo_nci_as_midtier) {
+        // Insert a sentinel on the first compilation request.
+        if (FLAG_trace_turbo_nci) {
+          PrintF("Inserting sentinel into cache\n");
+        }
+        CompilationCache* cache = isolate->compilation_cache();
+        cache->PutCode(shared, BUILTIN_CODE(isolate, CompileLazy));
+        shared->set_may_have_cached_code(true);
+        return {};
+      }
+    } else if (cached_code->builtin_index() != Builtins::kCompileLazy) {
+      CHECK(cached_code->kind() == CodeKind::NATIVE_CONTEXT_INDEPENDENT);
+      if (FLAG_trace_turbo_nci) {
         CompilationCacheCode::TraceHit(shared, cached_code);
+      }
       return cached_code;
+    } else {
+      // Found a cached sentinel, meaning we are now optimizing the second time.
+      // This time, trigger NCI compilation.
+      CHECK(cached_code->builtin_index() == Builtins::kCompileLazy);
     }
   }
 
