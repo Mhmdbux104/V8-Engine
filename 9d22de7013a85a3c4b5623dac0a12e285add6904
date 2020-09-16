@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24b5badf_c45aca40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-16T10:40:40Z",
+      "side": 1,
+      "message": "Georg PTAL\nNico, Michael FYI\n\nIn patchset 1 I uploaded the original commit. Looking at the diff 1..5 we can see that JSDataView is now still on the Serialized list even though we allow it to do a direct heap access. This is similar to what we did for BytecodeArray with the exception that we now also keep a fallback case for when --turbo-direct-heap-access is turned off.",
+      "revId": "9d22de7013a85a3c4b5623dac0a12e285add6904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
