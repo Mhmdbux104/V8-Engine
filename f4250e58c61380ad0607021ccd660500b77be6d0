@@ -33,6 +33,47 @@
       "revId": "f4250e58c61380ad0607021ccd660500b77be6d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54efbdf_8f476e2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-09-16T11:53:31Z",
+      "side": 1,
+      "message": "Exactly, we avoid looking at the heap for the reasons you describe. Even looking at the stack is difficult when the interrupt can fire between any two arbitrary instructions, as we might be setting up the stack frame currently which would cause us to e.g. try and read the wrong type marker from the stack.\n\nI think the mode you describe makes sense, but yes I would definitely have it as an option and not the default. I see both modes could be useful depending what information you want to get out.\n\nThanks again for working on this, great stuff!",
+      "parentUuid": "b69a46d4_63305b5c",
+      "revId": "f4250e58c61380ad0607021ccd660500b77be6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adff97e3_8aab7084",
+        "filename": "src/profiler/profiler-stats.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-09-16T11:53:31Z",
+      "side": 1,
+      "message": "Looks like you need to handle this in the switch in the .cc file",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "f4250e58c61380ad0607021ccd660500b77be6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
