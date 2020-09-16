@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "494ee548_935dae52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-16T16:09:19Z",
+      "side": 1,
+      "message": "Some more (mostly minor) comments from my side. I\u0027d like to hear Nico\u0027s thoughts too, on whether the current approach in SimplifiedLowering is more typical and doesn\u0027t make it too complex.",
+      "revId": "9b0dfb0eb0ed0338ea5b7fe3d806333a16671066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "870a6b33_3e39bf8c",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 7
@@ -35,6 +52,29 @@
         "startChar": 40,
         "endLine": 1895,
         "endChar": 43
+      },
+      "revId": "9b0dfb0eb0ed0338ea5b7fe3d806333a16671066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c3461e_de21204e",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4005,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-16T16:09:19Z",
+      "side": 1,
+      "message": "Why is this commented out?",
+      "range": {
+        "startLine": 4005,
+        "startChar": 27,
+        "endLine": 4005,
+        "endChar": 52
       },
       "revId": "9b0dfb0eb0ed0338ea5b7fe3d806333a16671066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
