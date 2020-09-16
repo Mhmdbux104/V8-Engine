@@ -55,8 +55,12 @@ enum class OddballType : uint8_t {
 // Classes on this list will skip serialization when
 // FLAG_turbo_direct_heap_access is on. Otherwise, they might get serialized.
 #define HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(V) \
+  /* Subtypes of Context */                         \
+  V(NativeContext)                                  \
   /* Subtypes of FixedArray */                      \
+  V(Context)                                        \
   V(ObjectBoilerplateDescription)                   \
+  V(ScriptContextTable)                             \
   /* Subtypes of FixedArrayBase */                  \
   V(FixedDoubleArray)                               \
   /* Subtypes of Name */                            \
@@ -79,12 +83,8 @@ enum class OddballType : uint8_t {
   V(JSGlobalProxy)                            \
   V(JSRegExp)                                 \
   V(JSTypedArray)                             \
-  /* Subtypes of Context */                   \
-  V(NativeContext)                            \
   /* Subtypes of FixedArray */                \
-  V(Context)                                  \
   V(ScopeInfo)                                \
-  V(ScriptContextTable)                       \
   /* Subtypes of FixedArrayBase */            \
   V(BytecodeArray)                            \
   V(FixedArray)                               \

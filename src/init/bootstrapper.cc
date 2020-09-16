@@ -725,6 +725,7 @@ void Genesis::CreateStrictModeFunctionMaps(Handle<JSFunction> empty) {
 
 void Genesis::CreateObjectFunction(Handle<JSFunction> empty_function) {
   Factory* factory = isolate_->factory();
+  NativeContext::Builder native_context_builder(native_context());
 
   // --- O b j e c t ---
   int inobject_properties = JSObject::kInitialGlobalObjectUnusedPropertiesCount;
@@ -770,7 +771,7 @@ void Genesis::CreateObjectFunction(Handle<JSFunction> empty_function) {
     Handle<Map> map(object_fun->initial_map(), isolate_);
     map = Map::CopyInitialMapNormalized(isolate(), map);
     Map::SetPrototype(isolate(), map, factory->null_value());
-    native_context()->set_slow_object_with_null_prototype_map(*map);
+    native_context_builder.set_slow_object_with_null_prototype_map(*map);
 
     // Set up slow map for literals with too many properties.
     map = Map::Copy(isolate(), map, "slow_object_with_object_prototype_map");
@@ -1401,28 +1402,29 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   native_context()->set_security_token(*global_object);
 
   Factory* factory = isolate_->factory();
+  NativeContext::Builder native_context_builder(native_context());
 
   {  // -- C o n t e x t
     Handle<Map> map =
         factory->NewMap(FUNCTION_CONTEXT_TYPE, kVariableSizeSentinel);
-    map->set_native_context(*native_context());
-    native_context()->set_function_context_map(*map);
+    map->set_native_context(*native_context_builder.object());
+    native_context_builder.set_function_context_map(*map);
 
     map = factory->NewMap(CATCH_CONTEXT_TYPE, kVariableSizeSentinel);
-    map->set_native_context(*native_context());
-    native_context()->set_catch_context_map(*map);
+    map->set_native_context(*native_context_builder.object());
+    native_context_builder.set_catch_context_map(*map);
 
     map = factory->NewMap(WITH_CONTEXT_TYPE, kVariableSizeSentinel);
     map->set_native_context(*native_context());
-    native_context()->set_with_context_map(*map);
+    native_context_builder.set_with_context_map(*map);
 
     map = factory->NewMap(DEBUG_EVALUATE_CONTEXT_TYPE, kVariableSizeSentinel);
     map->set_native_context(*native_context());
     native_context()->set_debug_evaluate_context_map(*map);
 
     map = factory->NewMap(BLOCK_CONTEXT_TYPE, kVariableSizeSentinel);
-    map->set_native_context(*native_context());
-    native_context()->set_block_context_map(*map);
+    map->set_native_context(*native_context_builder.object());
+    native_context_builder.set_block_context_map(*map);
 
     map = factory->NewMap(MODULE_CONTEXT_TYPE, kVariableSizeSentinel);
     map->set_native_context(*native_context());
@@ -1437,8 +1439,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     native_context()->set_script_context_map(*map);
 
     map = factory->NewMap(EVAL_CONTEXT_TYPE, kVariableSizeSentinel);
-    map->set_native_context(*native_context());
-    native_context()->set_eval_context_map(*map);
+    map->set_native_context(*native_context_builder.object());
+    native_context_builder.set_eval_context_map(*map);
 
     Handle<ScriptContextTable> script_context_table =
         factory->NewScriptContextTable();
@@ -1771,7 +1773,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                        array_iterator_prototype, Builtins::kIllegal);
     array_iterator_function->shared().set_native(false);
 
-    native_context()->set_initial_array_iterator_map(
+    native_context_builder.set_initial_array_iterator_map(
         array_iterator_function->initial_map());
     native_context()->set_initial_array_iterator_prototype(
         *array_iterator_prototype);
@@ -2079,7 +2081,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         JS_STRING_ITERATOR_TYPE, JSStringIterator::kHeaderSize, 0,
         string_iterator_prototype, Builtins::kIllegal);
     string_iterator_function->shared().set_native(false);
-    native_context()->set_initial_string_iterator_map(
+    native_context_builder.set_initial_string_iterator_map(
         string_iterator_function->initial_map());
     native_context()->set_initial_string_iterator_prototype(
         *string_iterator_prototype);
@@ -3506,7 +3508,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                              Representation::Tagged(), INSERT_TRANSITION)
               .ToHandleChecked();
 
-    native_context()->set_iterator_result_map(*map);
+    native_context_builder.set_iterator_result_map(*map);
   }
 
   {  // -- W e a k M a p
@@ -3673,11 +3675,11 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
           roc_attribs);
       map->AppendDescriptor(isolate(), &d);
     }
-    native_context()->set_bound_function_without_constructor_map(*map);
+    native_context_builder.set_bound_function_without_constructor_map(*map);
 
     map = Map::Copy(isolate_, map, "IsConstructor");
     map->set_is_constructor(true);
-    native_context()->set_bound_function_with_constructor_map(*map);
+    native_context_builder.set_bound_function_with_constructor_map(*map);
   }
 
   {  // --- sloppy arguments map
@@ -3708,7 +3710,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     }
     // @@iterator method is added later.
 
-    native_context()->set_sloppy_arguments_map(*map);
+    native_context_builder.set_sloppy_arguments_map(*map);
 
     DCHECK(!map->is_dictionary_map());
     DCHECK(IsObjectElementsKind(map->elements_kind()));
@@ -3719,7 +3721,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     map = Map::Copy(isolate_, map, "FastAliasedArguments");
     map->set_elements_kind(FAST_SLOPPY_ARGUMENTS_ELEMENTS);
     DCHECK_EQ(2, map->GetInObjectProperties());
-    native_context()->set_fast_aliased_arguments_map(*map);
+    native_context_builder.set_fast_aliased_arguments_map(*map);
 
     map = Map::Copy(isolate_, map, "SlowAliasedArguments");
     map->set_elements_kind(SLOW_SLOPPY_ARGUMENTS_ELEMENTS);
@@ -3769,7 +3771,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     map->SetConstructor(
         native_context()->sloppy_arguments_map().GetConstructor());
 
-    native_context()->set_strict_arguments_map(*map);
+    native_context_builder.set_strict_arguments_map(*map);
 
     DCHECK(!map->is_dictionary_map());
     DCHECK(IsObjectElementsKind(map->elements_kind()));

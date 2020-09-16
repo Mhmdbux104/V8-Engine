@@ -93,6 +93,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
     return target_native_context_.value();
   }
   void SetTargetNativeContextRef(Handle<NativeContext> native_context);
+  void SerializeNativeContext(Handle<NativeContext> native_context);
 
   void InitializeAndStartSerializing(Handle<NativeContext> native_context);
 
