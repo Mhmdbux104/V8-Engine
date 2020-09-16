@@ -16,6 +16,23 @@
       "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98298f90_f667f900",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-16T11:54:18Z",
+      "side": 1,
+      "message": "Numfuzz needs to select one ore more of its stress flags. If you want no-local-heaps to be passed on those fuzzers in combination with everything else, the best option is to add it as a trial here:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/tools/testrunner/testproc/fuzzer.py;l\u003d13?q\u003dtestproc%2Ffuzzer",
+      "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
