@@ -74,9 +74,7 @@ class CanBeHandledVisitor final : private RegExpVisitor {
   }
 
   void* VisitAssertion(RegExpAssertion* node, void*) override {
-    // TODO(mbid, v8:10765): We should be able to support at least some
-    // assertions. re2 does, too.
-    result_ = false;
+    result_ = result_ && AreSuitableFlags(node->flags());
     return nullptr;
   }
 
@@ -357,8 +355,8 @@ class CompileVisitor : private RegExpVisitor {
   }
 
   void* VisitAssertion(RegExpAssertion* node, void*) override {
-    // TODO(mbid,v8:10765): Support this case.
-    UNREACHABLE();
+    code_.Add(RegExpInstruction::Assertion(node->assertion_type()), zone_);
+    return nullptr;
   }
 
   void* VisitCharacterClass(RegExpCharacterClass* node, void*) override {
