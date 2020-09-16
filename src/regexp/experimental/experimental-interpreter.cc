@@ -16,6 +16,47 @@ namespace {
 
 constexpr int kUndefinedRegisterValue = -1;
 
+bool IsWordCharacter(uc16 c) {
+  return ('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z') ||
+         ('0' <= c && c <= '9') || c == '_';
+}
+
+bool IsLineBreakCharacter(uc16 c) {
+  static constexpr uc16 kLineSep = 0x2028;
+  static constexpr uc16 kParagraphSep = 0x2029;
+  return c == '\n' || c == '\r' || c == kLineSep || c == kParagraphSep;
+}
+
+template <class Character>
+bool SatisfiesAssertion(RegExpAssertion::AssertionType type,
+                        Vector<const Character> context, int position) {
+  switch (type) {
+    case RegExpAssertion::START_OF_INPUT:
+      return position == 0;
+    case RegExpAssertion::END_OF_INPUT:
+      return position == context.length();
+    case RegExpAssertion::START_OF_LINE:
+      if (position == 0) return true;
+      return IsLineBreakCharacter(context[position - 1]);
+    case RegExpAssertion::END_OF_LINE:
+      if (position == context.length()) return true;
+      return IsLineBreakCharacter(context[position]);
+    case RegExpAssertion::BOUNDARY:
+      if (context.length() == 0) {
+        return false;
+      } else if (position == 0) {
+        return IsWordCharacter(context[position]);
+      } else if (position == context.length()) {
+        return IsWordCharacter(context[position - 1]);
+      } else {
+        return IsWordCharacter(context[position - 1]) !=
+               IsWordCharacter(context[position]);
+      }
+    case RegExpAssertion::NON_BOUNDARY:
+      return !SatisfiesAssertion(RegExpAssertion::BOUNDARY, context, position);
+  }
+}
+
 template <class Character>
 class NfaInterpreter {
   // Executes a bytecode program in breadth-first mode, without backtracking.
@@ -239,6 +280,13 @@ class NfaInterpreter {
           blocked_threads_.Add(t, zone_);
           return;
         }
+        case RegExpInstruction::ASSERTION:
+          if (!SatisfiesAssertion(inst.payload.assertion_type, input_,
+                                  input_index_)) {
+            return;
+          }
+          ++t.pc;
+          break;
         case RegExpInstruction::FORK: {
           InterpreterThread fork{inst.payload.pc,
                                  NewRegisterArrayUninitialized()};
