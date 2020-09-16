@@ -16,6 +16,24 @@
       "revId": "2000aea58aed517a755178ebb4712c18acb0c88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3885827_c50b6e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-16T20:34:03Z",
+      "side": 1,
+      "message": "I\u0027d prefer another revert. We don\u0027t pass --fuzzing on numfuzz (https://crbug.com/v8/10755#c20) due to another incompatibility. So maybe we need a separate flag for numfuzz for now?",
+      "parentUuid": "0e4a5386_58664868",
+      "revId": "2000aea58aed517a755178ebb4712c18acb0c88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
