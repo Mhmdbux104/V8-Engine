@@ -105,7 +105,9 @@ void Context::synchronized_set(int index, Object value) {
   WRITE_BARRIER(*this, offset, value);
 }
 
-Object Context::unchecked_previous() { return get(PREVIOUS_INDEX); }
+Object Context::synchronized_unchecked_previous() {
+  return synchronized_get(PREVIOUS_INDEX);
+}
 
 Context Context::previous() {
   Object result = get(PREVIOUS_INDEX);
@@ -175,21 +177,31 @@ bool Context::HasSameSecurityTokenAs(Context that) const {
          that.native_context().security_token();
 }
 
+#define NATIVE_CONTEXT_FIELD_GETTERS(index, type, name) \
+  bool Context::is_##name(type value) const {           \
+    DCHECK(IsNativeContext());                          \
+    return type::cast(get(index)) == value;             \
+  }                                                     \
+  type Context::name() const {                          \
+    DCHECK(IsNativeContext());                          \
+    return type::cast(get(index));                      \
+  }
 #define NATIVE_CONTEXT_FIELD_ACCESSORS(index, type, name) \
+  NATIVE_CONTEXT_FIELD_GETTERS(index, type, name)         \
   void Context::set_##name(type value) {                  \
     DCHECK(IsNativeContext());                            \
     set(index, value);                                    \
-  }                                                       \
-  bool Context::is_##name(type value) const {             \
-    DCHECK(IsNativeContext());                            \
-    return type::cast(get(index)) == value;               \
-  }                                                       \
-  type Context::name() const {                            \
-    DCHECK(IsNativeContext());                            \
-    return type::cast(get(index));                        \
   }
 NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSORS)
+NATIVE_CONTEXT_IMMUTABLE_FIELDS(NATIVE_CONTEXT_FIELD_GETTERS)
 #undef NATIVE_CONTEXT_FIELD_ACCESSORS
+
+#define NATIVE_CONTEXT_IMMUTABLE_FIELD_SETTERS(index, type, name) \
+  void NativeContext::Builder::set_##name(type value) {           \
+    object_->set(NativeContext::index, value);                    \
+  }
+NATIVE_CONTEXT_IMMUTABLE_FIELDS(NATIVE_CONTEXT_IMMUTABLE_FIELD_SETTERS)
+#undef NATIVE_CONTEXT_IMMUTABLE_FIELD_SETTERS
 
 #define CHECK_FOLLOWS2(v1, v2) STATIC_ASSERT((v1 + 1) == (v2))
 #define CHECK_FOLLOWS4(v1, v2, v3, v4) \

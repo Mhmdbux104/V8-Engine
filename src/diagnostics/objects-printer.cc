@@ -794,7 +794,7 @@ void PrintContextWithHeader(std::ostream& os, Context context,
   context.PrintHeader(os, type);
   os << "\n - length: " << context.length();
   os << "\n - scope_info: " << Brief(context.scope_info());
-  os << "\n - previous: " << Brief(context.unchecked_previous());
+  os << "\n - previous: " << Brief(context.synchronized_unchecked_previous());
   os << "\n - native_context: " << Brief(context.native_context());
   PrintFixedArrayElements(os, context);
   os << "\n";

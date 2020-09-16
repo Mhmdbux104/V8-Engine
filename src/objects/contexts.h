@@ -80,10 +80,6 @@ enum ContextLookupFlags {
   V(BIGINT64_ARRAY_FUN_INDEX, JSFunction, bigint64_array_fun)                  \
   V(BIGUINT64_ARRAY_FUN_INDEX, JSFunction, biguint64_array_fun)                \
   V(BOOLEAN_FUNCTION_INDEX, JSFunction, boolean_function)                      \
-  V(BOUND_FUNCTION_WITH_CONSTRUCTOR_MAP_INDEX, Map,                            \
-    bound_function_with_constructor_map)                                       \
-  V(BOUND_FUNCTION_WITHOUT_CONSTRUCTOR_MAP_INDEX, Map,                         \
-    bound_function_without_constructor_map)                                    \
   V(CALL_AS_CONSTRUCTOR_DELEGATE_INDEX, JSFunction,                            \
     call_as_constructor_delegate)                                              \
   V(CALL_AS_FUNCTION_DELEGATE_INDEX, JSFunction, call_as_function_delegate)    \
@@ -100,7 +96,6 @@ enum ContextLookupFlags {
     error_message_for_code_gen_from_strings)                                   \
   V(ERRORS_THROWN_INDEX, Smi, errors_thrown)                                   \
   V(EXTRAS_BINDING_OBJECT_INDEX, JSObject, extras_binding_object)              \
-  V(FAST_ALIASED_ARGUMENTS_MAP_INDEX, Map, fast_aliased_arguments_map)         \
   V(FAST_TEMPLATE_INSTANTIATIONS_CACHE_INDEX, FixedArray,                      \
     fast_template_instantiations_cache)                                        \
   V(FLOAT32_ARRAY_FUN_INDEX, JSFunction, float32_array_fun)                    \
@@ -111,7 +106,6 @@ enum ContextLookupFlags {
   V(GENERATOR_OBJECT_PROTOTYPE_MAP_INDEX, Map, generator_object_prototype_map) \
   V(ASYNC_GENERATOR_OBJECT_PROTOTYPE_MAP_INDEX, Map,                           \
     async_generator_object_prototype_map)                                      \
-  V(INITIAL_ARRAY_ITERATOR_MAP_INDEX, Map, initial_array_iterator_map)         \
   V(INITIAL_ARRAY_ITERATOR_PROTOTYPE_INDEX, JSObject,                          \
     initial_array_iterator_prototype)                                          \
   V(INITIAL_ARRAY_PROTOTYPE_INDEX, JSObject, initial_array_prototype)          \
@@ -130,7 +124,6 @@ enum ContextLookupFlags {
     initial_set_iterator_prototype)                                            \
   V(INITIAL_SET_PROTOTYPE_INDEX, JSObject, initial_set_prototype)              \
   V(INITIAL_SET_PROTOTYPE_MAP_INDEX, Map, initial_set_prototype_map)           \
-  V(INITIAL_STRING_ITERATOR_MAP_INDEX, Map, initial_string_iterator_map)       \
   V(INITIAL_STRING_ITERATOR_PROTOTYPE_INDEX, JSObject,                         \
     initial_string_iterator_prototype)                                         \
   V(INITIAL_STRING_PROTOTYPE_INDEX, JSObject, initial_string_prototype)        \
@@ -154,7 +147,6 @@ enum ContextLookupFlags {
   V(INTL_SEGMENTER_FUNCTION_INDEX, JSFunction, intl_segmenter_function)        \
   V(INTL_SEGMENTS_MAP_INDEX, Map, intl_segments_map)                           \
   V(INTL_SEGMENT_ITERATOR_MAP_INDEX, Map, intl_segment_iterator_map)           \
-  V(ITERATOR_RESULT_MAP_INDEX, Map, iterator_result_map)                       \
   V(JS_ARRAY_PACKED_SMI_ELEMENTS_MAP_INDEX, Map,                               \
     js_array_packed_smi_elements_map)                                          \
   V(JS_ARRAY_HOLEY_SMI_ELEMENTS_MAP_INDEX, Map,                                \
@@ -177,14 +169,9 @@ enum ContextLookupFlags {
     js_finalization_registry_fun)                                              \
   /* Context maps */                                                           \
   V(NATIVE_CONTEXT_MAP_INDEX, Map, native_context_map)                         \
-  V(FUNCTION_CONTEXT_MAP_INDEX, Map, function_context_map)                     \
   V(MODULE_CONTEXT_MAP_INDEX, Map, module_context_map)                         \
-  V(EVAL_CONTEXT_MAP_INDEX, Map, eval_context_map)                             \
   V(SCRIPT_CONTEXT_MAP_INDEX, Map, script_context_map)                         \
   V(AWAIT_CONTEXT_MAP_INDEX, Map, await_context_map)                           \
-  V(BLOCK_CONTEXT_MAP_INDEX, Map, block_context_map)                           \
-  V(CATCH_CONTEXT_MAP_INDEX, Map, catch_context_map)                           \
-  V(WITH_CONTEXT_MAP_INDEX, Map, with_context_map)                             \
   V(DEBUG_EVALUATE_CONTEXT_MAP_INDEX, Map, debug_evaluate_context_map)         \
   V(MAP_CACHE_INDEX, Object, map_cache)                                        \
   V(MAP_KEY_ITERATOR_MAP_INDEX, Map, map_key_iterator_map)                     \
@@ -226,11 +213,7 @@ enum ContextLookupFlags {
   V(SET_VALUE_ITERATOR_MAP_INDEX, Map, set_value_iterator_map)                 \
   V(SET_KEY_VALUE_ITERATOR_MAP_INDEX, Map, set_key_value_iterator_map)         \
   V(SHARED_ARRAY_BUFFER_FUN_INDEX, JSFunction, shared_array_buffer_fun)        \
-  V(SLOPPY_ARGUMENTS_MAP_INDEX, Map, sloppy_arguments_map)                     \
   V(SLOW_ALIASED_ARGUMENTS_MAP_INDEX, Map, slow_aliased_arguments_map)         \
-  V(STRICT_ARGUMENTS_MAP_INDEX, Map, strict_arguments_map)                     \
-  V(SLOW_OBJECT_WITH_NULL_PROTOTYPE_MAP, Map,                                  \
-    slow_object_with_null_prototype_map)                                       \
   V(SLOW_OBJECT_WITH_OBJECT_PROTOTYPE_MAP, Map,                                \
     slow_object_with_object_prototype_map)                                     \
   V(SLOW_TEMPLATE_INSTANTIATIONS_CACHE_INDEX, SimpleNumberDictionary,          \
@@ -335,6 +318,25 @@ enum ContextLookupFlags {
   V(WEAKSET_ADD_INDEX, JSFunction, weakset_add)                                \
   V(RETAINED_MAPS, WeakArrayList, retained_maps)                               \
   V(OSR_CODE_CACHE_INDEX, WeakFixedArray, osr_code_cache)
+
+#define NATIVE_CONTEXT_IMMUTABLE_FIELDS(V)                               \
+  V(BLOCK_CONTEXT_MAP_INDEX, Map, block_context_map)                     \
+  V(BOUND_FUNCTION_WITH_CONSTRUCTOR_MAP_INDEX, Map,                      \
+    bound_function_with_constructor_map)                                 \
+  V(BOUND_FUNCTION_WITHOUT_CONSTRUCTOR_MAP_INDEX, Map,                   \
+    bound_function_without_constructor_map)                              \
+  V(CATCH_CONTEXT_MAP_INDEX, Map, catch_context_map)                     \
+  V(EVAL_CONTEXT_MAP_INDEX, Map, eval_context_map)                       \
+  V(FAST_ALIASED_ARGUMENTS_MAP_INDEX, Map, fast_aliased_arguments_map)   \
+  V(FUNCTION_CONTEXT_MAP_INDEX, Map, function_context_map)               \
+  V(INITIAL_ARRAY_ITERATOR_MAP_INDEX, Map, initial_array_iterator_map)   \
+  V(INITIAL_STRING_ITERATOR_MAP_INDEX, Map, initial_string_iterator_map) \
+  V(ITERATOR_RESULT_MAP_INDEX, Map, iterator_result_map)                 \
+  V(SLOPPY_ARGUMENTS_MAP_INDEX, Map, sloppy_arguments_map)               \
+  V(SLOW_OBJECT_WITH_NULL_PROTOTYPE_MAP, Map,                            \
+    slow_object_with_null_prototype_map)                                 \
+  V(STRICT_ARGUMENTS_MAP_INDEX, Map, strict_arguments_map)               \
+  V(WITH_CONTEXT_MAP_INDEX, Map, with_context_map)
 
 // A table of all script contexts. Every loaded top-level script with top-level
 // lexical declarations contributes its ScriptContext into this table.
@@ -442,6 +444,7 @@ class Context : public HeapObject {
   V8_INLINE void set(int index, Object value);
   // Setter with explicit barrier mode.
   V8_INLINE void set(int index, Object value, WriteBarrierMode mode);
+
   // Setter and getter with synchronization semantics.
   V8_INLINE Object synchronized_get(int index) const;
   V8_INLINE Object synchronized_get(const Isolate* isolate, int index) const;
@@ -498,6 +501,7 @@ class Context : public HeapObject {
 // These slots are only in native contexts.
 #define NATIVE_CONTEXT_SLOT(index, type, name) index,
     NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_SLOT)
+        NATIVE_CONTEXT_IMMUTABLE_FIELDS(NATIVE_CONTEXT_SLOT)
 #undef NATIVE_CONTEXT_SLOT
 
     // Properties from here are treated as weak references by the full GC.
@@ -538,7 +542,7 @@ class Context : public HeapObject {
   // Direct slot access.
   inline void set_scope_info(ScopeInfo scope_info);
 
-  inline Object unchecked_previous();
+  inline Object synchronized_unchecked_previous();
   inline Context previous();
   inline void set_previous(Context context);
 
@@ -601,6 +605,12 @@ class Context : public HeapObject {
   NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSORS)
 #undef NATIVE_CONTEXT_FIELD_ACCESSORS
 
+#define NATIVE_CONTEXT_IMMUTABLE_FIELD_ACCESSORS(index, type, name) \
+  inline bool is_##name(type value) const;                          \
+  inline type name() const;
+  NATIVE_CONTEXT_IMMUTABLE_FIELDS(NATIVE_CONTEXT_IMMUTABLE_FIELD_ACCESSORS)
+#undef NATIVE_CONTEXT_IMMUTABLE_FIELD_ACCESSORS
+
   // Lookup the slot called name, starting with the current context.
   // There are three possibilities:
   //
@@ -659,6 +669,27 @@ class Context : public HeapObject {
 
 class NativeContext : public Context {
  public:
+  // The Builder class encapsulates write access to the NativeContext's
+  // immutable fields. These fields can be accessed concurrently without
+  // synchronization, as they are expected not to change, once the NativeContext
+  // object is initialized and shared with other threads. For now, the Builder
+  // merely prevents accidentally changing one of the immutable fields, but the
+  // actual context object is neither constructed, nor owned by the Builder.
+  // TODO(nicohartmann@): Change this to an actual builder pattern.
+  class Builder {
+   public:
+    explicit Builder(Handle<NativeContext> object) : object_(object) {}
+#define NATIVE_CONTEXT_IMMUTABLE_FIELD_ACCESSORS(index, type, name) \
+  inline void set_##name(type value);
+    NATIVE_CONTEXT_IMMUTABLE_FIELDS(NATIVE_CONTEXT_IMMUTABLE_FIELD_ACCESSORS)
+#undef NATIVE_CONTEXT_IMMUTABLE_FIELD_ACCESSORS
+
+    Handle<NativeContext> object() { return object_; }
+
+   private:
+    Handle<NativeContext> object_;
+  };
+
   DECL_CAST(NativeContext)
   // TODO(neis): Move some stuff from Context here.
 
