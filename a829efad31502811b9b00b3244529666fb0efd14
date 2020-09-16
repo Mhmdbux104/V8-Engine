@@ -1014,6 +1014,30 @@
     },
     {
       "key": {
+        "uuid": "128f3549_0775171c",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T19:15:56Z",
+      "side": 1,
+      "message": "You can store the source position as as property on the mark element that you create.\nThen you only need to iterate over the marks on the line and see if it matches the sourcePosition you got in.",
+      "parentUuid": "2d4520d8_476ee953",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 37
+      },
+      "revId": "a829efad31502811b9b00b3244529666fb0efd14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78975391_8e52d743",
         "filename": "tools/system-analyzer/source-panel.mjs",
         "patchSetId": 4
