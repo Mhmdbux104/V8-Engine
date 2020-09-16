@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64f39ed2_e38cbb6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2020-09-16T12:07:47Z",
+      "side": 1,
+      "message": "Whoops, yup. Have done so. I guess depending on the plans for these flags maybe they should be maintained with the old trick of a list macro that invoke a macro passed as a parameter. Crazy that C++ doesn\u0027t provide some native toString facility for enums.",
+      "revId": "a6f0770fedd8bafa7b17dfd120d291bf5dbd1d79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
