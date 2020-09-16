@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f737151f_7677034f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433714
+      },
+      "writtenOn": "2020-09-16T08:39:14Z",
+      "side": 1,
+      "message": "While addressing comments I realised the upstream branch for this CL was not set. I set it but then it opened up a new CL. Can I delete this one since I created a new CL with same changes.",
+      "revId": "dcdeca27fd2434185ed029e5669dc5e1cee9ed5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
