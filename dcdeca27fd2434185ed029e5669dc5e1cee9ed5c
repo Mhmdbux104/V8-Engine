@@ -16,6 +16,23 @@
       "revId": "dcdeca27fd2434185ed029e5669dc5e1cee9ed5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eced7c50_bf881f62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T09:13:16Z",
+      "side": 1,
+      "message": "You also uploaded https://crrev.com/c/2413257 which seems to be copy of this CL.\nWas this on purpose?",
+      "revId": "dcdeca27fd2434185ed029e5669dc5e1cee9ed5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
