@@ -16,6 +16,144 @@
       "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d063b3_2343022d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6155,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-16T19:24:26Z",
+      "side": 1,
+      "message": "This is not safe: on most configurations, Smis have 31 bits of payload, but we need the full 32 bits of the raw_bit_field() to be preserved. I see the following options:\n\n(1) Use mcgraph()-\u003ecommon()-\u003eHeapConstant(isolate-\u003efactory()-\u003eNewNumberFromUint32(type.raw_bit_field())), and NumberToUint32() on the other side. That boxes the value as a HeapNumber when Smi range is not sufficient.\n\n(2) Instead of a Runtime function (where you can\u0027t control the ABI), define a Builtin with a custom signature, and pass an unboxed/untagged uint32 directly.\n\n(3) Limit the RTT depth field to 6 bits so type.raw_bit_field() fits into a Smi.\n\n(4) Decide that it\u0027s fine to corrupt types here because we don\u0027t check for RTT depth on the other side. In that case, I\u0027d challenge you to formulate a DCHECK or STATIC_ASSERT that fires when this changes :-)",
+      "range": {
+        "startLine": 6155,
+        "startChar": 23,
+        "endLine": 6155,
+        "endChar": 31
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d172ae0e_feae12a8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-16T19:24:26Z",
+      "side": 1,
+      "message": "shorter: isolate-\u003efactory()-\u003ewasm_wrapped_object_symbol()",
+      "range": {
+        "startLine": 2043,
+        "startChar": 14,
+        "endLine": 2044,
+        "endChar": 79
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65555d2b_9d40a12e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-16T19:24:26Z",
+      "side": 1,
+      "message": "Object::GetProperty has JavaScript semantics, so attempting to load a nonexistent property will return `undefined`. The MaybeHandle would be empty if an exception was thrown, which can only happen when there was a getter or an interceptor. The former is ruled out for this property key, the latter we can rule out here. We also shouldn\u0027t be loading this property from the prototype chain. That leads to:\n\n  Handle\u003cName\u003e key \u003d isolate-\u003efactory()-\u003ewasm_wrapped_object_symbol();\n  LookupIterator it(isolate, value, key, \n                    LookupIterator::OWN_SKIP_INTERCEPTOR);\n  if (it.state() \u003d\u003d LookupIterator::DATA) return true;\n  *error_message \u003d ...;\n  return false;",
+      "range": {
+        "startLine": 2046,
+        "startChar": 36,
+        "endLine": 2046,
+        "endChar": 45
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b098aed_3848e4b3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-16T19:24:26Z",
+      "side": 1,
+      "message": "!function.MatchesSignature(formal_sig)\n\nAnd then you can drop the `zone` and `real_sig` (and the comment right above).",
+      "range": {
+        "startLine": 2089,
+        "startChar": 18,
+        "endLine": 2089,
+        "endChar": 42
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f47bd7_143f08fd",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-16T19:24:26Z",
+      "side": 1,
+      "message": "I guess these changes will disappear when you rebase :-)",
+      "range": {
+        "startLine": 1063,
+        "startChar": 2,
+        "endLine": 1063,
+        "endChar": 31
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8a965f0_eb2f1395",
+        "filename": "test/mjsunit/wasm/call-ref.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-16T19:24:26Z",
+      "side": 1,
+      "message": "I like this test in particular.",
+      "range": {
+        "startLine": 102,
+        "startChar": 11,
+        "endLine": 102,
+        "endChar": 58
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
