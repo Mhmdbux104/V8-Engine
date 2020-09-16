@@ -1914,7 +1914,9 @@ class CellData : public HeapObjectData {
 
 CellData::CellData(JSHeapBroker* broker, ObjectData** storage,
                    Handle<Cell> object)
-    : HeapObjectData(broker, storage, object) {}
+    : HeapObjectData(broker, storage, object) {
+  DCHECK(!FLAG_turbo_direct_heap_access);
+}
 
 void CellData::Serialize(JSHeapBroker* broker) {
   if (value_ != nullptr) return;
