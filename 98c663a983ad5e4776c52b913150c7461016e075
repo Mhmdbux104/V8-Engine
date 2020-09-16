@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88c8dd74_a1e36a7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-16T10:59:42Z",
+      "side": 1,
+      "message": "LGTM. Sorry for the delay.",
+      "revId": "98c663a983ad5e4776c52b913150c7461016e075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c5aadeb_07ea5aba",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-16T10:59:42Z",
+      "side": 1,
+      "message": "nit: \"to\"",
+      "range": {
+        "startLine": 548,
+        "startChar": 18,
+        "endLine": 548,
+        "endChar": 20
+      },
+      "revId": "98c663a983ad5e4776c52b913150c7461016e075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
