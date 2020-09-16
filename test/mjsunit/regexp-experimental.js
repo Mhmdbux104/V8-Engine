@@ -71,5 +71,13 @@ Test(/(123)|(xyz)/, "xyz", ["xyz", undefined, "xyz"], 0);
 Test(/(?:(123)|(xyz))*/, "xyz123", ["xyz123", "123", undefined], 0);
 Test(/((123)|(xyz)*)*/, "xyz123xyz", ["xyz123xyz", "xyz", undefined, "xyz"], 0);
 
+// Assertions.
+// TODO(mbid,v8:10765): Once supported, we should also check ^ and $ with the
+// multiline flag.
+Test(/asdf\b/, "asdf---", ["asdf"], 0);
+Test(/asd[fg]\B/, "asdf asdgg", ["asdg"], 0);
+Test(/^asd[fg]/, "asdf asdgg", ["asdf"], 0);
+Test(/asd[fg]$/, "asdf asdg", ["asdg"], 0);
+
 // The global flag.
 Test(/asdf/g, "fjasdfkkasdf", ["asdf"], 6);
