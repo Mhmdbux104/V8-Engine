@@ -3951,13 +3951,31 @@ class ArchiveRestoreThread : public v8::base::Thread,
     v8::HandleScope scope(isolate_);
     v8::Local<v8::Context> context = v8::Context::New(isolate_);
     v8::Context::Scope context_scope(context);
+    auto callback = [](const v8::FunctionCallbackInfo<v8::Value>& info) {
+      v8::Local<v8::Value> value = info.Data();
+      CHECK(value->IsExternal());
+      auto art = static_cast<ArchiveRestoreThread*>(
+          v8::Local<v8::External>::Cast(value)->Value());
+      art->MaybeSpawnChildThread();
+    };
+    v8::Local<v8::FunctionTemplate> fun = v8::FunctionTemplate::New(
+        isolate_, callback, v8::External::New(isolate_, this));
+    CHECK(context->Global()
+              ->Set(context, v8_str("maybeSpawnChildThread"),
+                    fun->GetFunction(context).ToLocalChecked())
+              .FromJust());
 
-    v8::Local<v8::Function> test = CompileFunction(isolate_,
-                                                   "function test(n) {\n"
-                                                   "  debugger;\n"
-                                                   "  return n + 1;\n"
-                                                   "}\n",
-                                                   "test");
+    v8::Local<v8::Function> test =
+        CompileFunction(isolate_,
+                        "function test(n) {\n"
+                        "  debugger;\n"
+                        "  nest();\n"
+                        "  return n + 1;\n"
+                        "  function nest() {\n"
+                        "    maybeSpawnChildThread();\n"
+                        "  }\n"
+                        "}\n",
+                        "test");
 
     debug_->SetDebugDelegate(this);
     v8::internal::DisableBreak enable_break(debug_, false);
@@ -3987,7 +4005,8 @@ class ArchiveRestoreThread : public v8::base::Thread,
 
       switch (location.GetLineNumber()) {
         case 1:  // debugger;
-          CHECK_EQ(break_count_, 0);
+        case 2:  // nest();
+          CHECK_EQ(break_count_, location.GetLineNumber() - 1);
 
           // Attempt to stop on the next line after the first debugger
           // statement. If debug->{Archive,Restore}Debug() improperly reset
@@ -4003,8 +4022,8 @@ class ArchiveRestoreThread : public v8::base::Thread,
 
           break;
 
-        case 2:  // return n + 1;
-          CHECK_EQ(break_count_, 1);
+        case 3:  // return n + 1;
+          CHECK_EQ(break_count_, 2);
           break;
 
         default:
@@ -4033,8 +4052,8 @@ class ArchiveRestoreThread : public v8::base::Thread,
 
       // This is the most important check in this test, since
       // child.GetBreakCount() will return 1 if the debugger fails to stop
-      // on the `return n + 1` line after the grandchild thread returns.
-      CHECK_EQ(child.GetBreakCount(), 2);
+      // on the `next()` line after the grandchild thread returns.
+      CHECK_EQ(child.GetBreakCount(), 3);
     }
   }
 
@@ -4057,7 +4076,7 @@ TEST(DebugArchiveRestore) {
   // thread.Run() directly, to make sure we exercise archive/restore
   // logic on the *current* thread as well as other threads.
   thread.Run();
-  CHECK_EQ(thread.GetBreakCount(), 2);
+  CHECK_EQ(thread.GetBreakCount(), 3);
 
   isolate->Dispose();
 }
