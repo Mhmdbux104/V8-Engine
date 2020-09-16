@@ -16,6 +16,24 @@
       "revId": "4bfa5dc82723b3c8ce78fd51beb5df1c4ba826f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c4d4cc4_52fd9482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-09-16T15:28:21Z",
+      "side": 1,
+      "message": "You don\u0027t need a respin of Chrome or anything, just that the commit be cherrypicked to 8.6?",
+      "parentUuid": "d35d75d8_abab6bc7",
+      "revId": "4bfa5dc82723b3c8ce78fd51beb5df1c4ba826f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
