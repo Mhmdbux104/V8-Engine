@@ -16,6 +16,23 @@
       "revId": "f4250e58c61380ad0607021ccd660500b77be6d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b69a46d4_63305b5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2020-09-16T04:27:17Z",
+      "side": 1,
+      "message": "This is essentially what I submitted the first time except now the test has been made smarter and takes advantage of some of the things I learned in my other CL.\n\nLet me know if you think I should copy-and-paste comments from the reverted commit (https://chromium-review.googlesource.com/c/v8/v8/+/2377108). \n\nOne interesting little thing I discovered while looking at this is that I misinterpreted the cause of the seg faults while sampling. I had assumed the sampling code was looking at the heap but it does a pretty good job not doing so which makes sense because even if you have the thread with the Isolate lock stopped, the heap could have been in the middle of a delicate change when the thread was stopped. It appears to me that the seg faults are caused by much more pedestrian problems like top \u003d isolate-\u003ethread_local_top() in the SafeStackStackFrameIterator (only safe if you\u0027re iterating your own stack ;-)) and js_entry_sp \u003d isolate-\u003ejs_entry_sp() and scope \u003d isolate-\u003eexternal_callback_scope() in TickSample::GetStackSample which are essentially using the ThreadLocalTop of the thread that currently has the Isolate locked so only our thread if we limit samples to when our thread has the lock.\n\nThis could be fixed by simply putting ThreadLocalTop into ThreadState and then using the correct ThreadState in the sampler. I *think* this would make it possible to safely sample a thread that does not have the Isolate lock which in multi-threading apps (which as you might guess is what I work with) would be a very useful thing, indeed though I think it would be useful to make his a profiler option as in only sampling threads with the Isolate lock is also useful for some things. One tells you what a thread is doing, another tells you what\u0027s using the Isolate. \n\nAnyway, largely idle musings. In my tests, if I ran the MultipleThreadsSingleIsolate cctest after commenting out the check for the Isolate lock in CpuSampler::SampleStack it would seg fault almost every time. With the check, it never does so it solves the issue on all platforms, including Windows and Fuchsia.",
+      "revId": "f4250e58c61380ad0607021ccd660500b77be6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
