@@ -7,6 +7,7 @@
 
 #include <ios>
 
+#include "src/regexp/regexp-ast.h"
 #include "src/utils/vector.h"
 
 // ----------------------------------------------------------------------------
@@ -46,6 +47,10 @@
 // - JMP: Instead of incrementing the PC value after execution of this
 //   instruction by 1, set PC of this thread to the value specified in the
 //   instruction payload and continue there.
+// - SET_REGISTER_TO_CP: Write the current input position to the register
+//   specified in the payload, then continue with the next instruction.
+// - CLEAR_REGISTER: Clear the register specified in the payload by resetting
+//   it to the initial value -1.
 //
 // Special care must be exercised with respect to thread priority.  It is
 // possible that more than one thread executes an ACCEPT statement.  The output
@@ -88,9 +93,12 @@ namespace internal {
 struct RegExpInstruction {
   enum Opcode : int32_t {
     CONSUME_RANGE,
+    ASSERTION,
     FORK,
     JMP,
     ACCEPT,
+    SET_REGISTER_TO_CP,
+    CLEAR_REGISTER,
   };
 
   struct Uc16Range {
@@ -103,6 +111,12 @@ struct RegExpInstruction {
     result.opcode = CONSUME_RANGE;
     result.payload.consume_range = consume_range;
     return result;
+  }
+
+  static RegExpInstruction Fail() {
+    // This is encoded as the empty CONSUME_RANGE of characters 0xFFFF <= c <=
+    // 0x0000.
+    return ConsumeRange(Uc16Range{0xFFFF, 0x0000});
   }
 
   static RegExpInstruction Fork(int32_t alt_index) {
@@ -125,12 +139,37 @@ struct RegExpInstruction {
     return result;
   }
 
+  static RegExpInstruction SetRegisterToCp(int32_t register_index) {
+    RegExpInstruction result;
+    result.opcode = SET_REGISTER_TO_CP;
+    result.payload.register_index = register_index;
+    return result;
+  }
+
+  static RegExpInstruction ClearRegister(int32_t register_index) {
+    RegExpInstruction result;
+    result.opcode = CLEAR_REGISTER;
+    result.payload.register_index = register_index;
+    return result;
+  }
+
+  static RegExpInstruction Assertion(RegExpAssertion::AssertionType t) {
+    RegExpInstruction result;
+    result.opcode = ASSERTION;
+    result.payload.assertion_type = t;
+    return result;
+  }
+
   Opcode opcode;
   union {
     // Payload of CONSUME_RANGE:
     Uc16Range consume_range;
     // Payload of FORK and JMP, the next/forked program counter (pc):
     int32_t pc;
+    // Payload of SET_REGISTER_TO_CP and CLEAR_REGISTER:
+    int32_t register_index;
+    // Payload of ASSERTION:
+    RegExpAssertion::AssertionType assertion_type;
   } payload;
   STATIC_ASSERT(sizeof(payload) == 4);
 };

@@ -89,9 +89,16 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   void MarkTierUpForNextExec();
 
   inline Type TypeTag() const;
+  static bool TypeSupportsCaptures(Type t) {
+    return t == IRREGEXP || t == EXPERIMENTAL;
+  }
 
   // Maximum number of captures allowed.
   static constexpr int kMaxCaptures = 1 << 16;
+
+  // The value at `kIrregexpCaptureNameMapIndex` that indicates that there is
+  // no capture map.
+  static constexpr int kNoCaptureNameMap = 0;
 
   // Number of captures (without the match itself).
   inline int CaptureCount() const;
