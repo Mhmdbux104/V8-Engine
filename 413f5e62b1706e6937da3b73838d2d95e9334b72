@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a46d2850_2c6e6087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-16T09:45:36Z",
+      "side": 1,
+      "message": "The main output differences are: one-line non-verbose output, reason moved to beginning of the first line, and \u0027opt id, node id, bailout id; spelled out explicitly.\n\nNew:\n\n--trace-deopt:\n\n[bailout (kind: deopt-eager, reason: wrong map): begin. deoptimizing 0x2e55082d5de9 \u003cJSFunction foo (sfi \u003d 0x2e55082d599d)\u003e, opt id 0, node id 0, bailout id 1, FP to SP delta 64, caller SP 0x7ffd275355b0, pc 0x2e5500085294]\n\n--trace-deopt-verbose:\n\n[bailout (kind: deopt-eager, reason: wrong map): begin. deoptimizing 0x2e55082d5de9 \u003cJSFunction foo (sfi \u003d 0x2e55082d599d)\u003e, opt id 0, node id 0, bailout id 1, FP to SP delta 64, caller SP 0x7ffeaca32b60, pc 0x2e5500085294]\n            ;;; deoptimize at \u003c/usr/local/google/home/jgruber/src/v8/test/mjsunit/compiler/deopt-bool2.js:8:25\u003e\n  reading input frame foo \u003d\u003e bytecode_offset\u003d0, args\u003d3, height\u003d4, retval\u003d0(#0); inputs:\n      0: 0x2e55082d5de9 ;  [fp -  16]  0x2e55082d5de9 \u003cJSFunction foo (sfi \u003d 0x2e55082d599d)\u003e\n      1: 0x2e55082c3051 ;  [fp +  16]  0x2e55082c3051 \u003cJSGlobal Object\u003e\n      2: 0x2e5508150ad9 ; r8 0x2e5508150ad9 \u003cJSArray[2]\u003e\n      3: 0x2e5508150ae9 ;  [fp +  32]  0x2e5508150ae9 \u003cJSArray[2]\u003e\n      4: 0x2e55082c3061 ;  [fp -  40]  0x2e55082c3061 \u003cNativeContext[243]\u003e\n      5: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n      6: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n      7: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n      8: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n      9: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n  translating interpreted frame foo \u003d\u003e bytecode_offset\u003d0, variable_frame_size\u003d40, frame_size\u003d120\n    0x7ffeaca32b58: [top + 112] \u003c- 0x2e5508150ae9 \u003cJSArray[2]\u003e ;  stack parameter (input #3)\n    0x7ffeaca32b50: [top + 104] \u003c- 0x2e5508150ad9 \u003cJSArray[2]\u003e ;  stack parameter (input #2)\n    0x7ffeaca32b48: [top +  96] \u003c- 0x2e55082c3051 \u003cJSGlobal Object\u003e ;  stack parameter (input #1)\n    -------------------------\n    0x7ffeaca32b40: [top +  88] \u003c- 0x7f9bd040de38 ;  bottommost caller\u0027s pc\n    0x7ffeaca32b38: [top +  80] \u003c- 0x7ffeaca32bb0 ;  caller\u0027s fp\n    0x7ffeaca32b30: [top +  72] \u003c- 0x2e55082c3061 \u003cNativeContext[243]\u003e ;  context (input #4)\n    0x7ffeaca32b28: [top +  64] \u003c- 0x2e55082d5de9 \u003cJSFunction foo (sfi \u003d 0x2e55082d599d)\u003e ;  function (input #0)\n    0x7ffeaca32b20: [top +  56] \u003c- 0x000000000002 ;  actual argument count\n    0x7ffeaca32b18: [top +  48] \u003c- 0x2e55082d5e69 \u003cBytecodeArray[114]\u003e ;  bytecode array\n    0x7ffeaca32b10: [top +  40] \u003c- 0x000000000042 \u003cSmi 33\u003e ;  bytecode offset\n    -------------------------\n    0x7ffeaca32b08: [top +  32] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  stack parameter (input #5)\n    0x7ffeaca32b00: [top +  24] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  stack parameter (input #6)\n    0x7ffeaca32af8: [top +  16] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  stack parameter (input #7)\n    0x7ffeaca32af0: [top +   8] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  stack parameter (input #8)\n    0x7ffeaca32ae8: [top +   0] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  accumulator (input #9)\n[bailout end. took 0.552 ms]\n\nbefore this CL --trace-deopt:\n\n[bailout (kind: deopt-eager): begin 0x2e5508215d89 \u003cJSFunction foo (sfi \u003d 0x2e5508215941)\u003e (opt #0) @1, FP to SP delta: 64, caller sp: 0x7ffe6a1a24e0]\n            ;;; deoptimize at \u003c/usr/local/google/home/jgruber/src/v8/test/mjsunit/compiler/deopt-bool2.js:8:25\u003e, wrong map\n  reading input frame foo \u003d\u003e bytecode_offset\u003d0, args\u003d3, height\u003d4, retval\u003d0(#0); inputs:\n      0: 0x2e5508215d89 ;  [fp -  16]  0x2e5508215d89 \u003cJSFunction foo (sfi \u003d 0x2e5508215941)\u003e\n      1: 0x2e5508203051 ;  [fp +  16]  0x2e5508203051 \u003cJSGlobal Object\u003e\n      2: 0x2e55080909d1 ; r8 0x2e55080909d1 \u003cJSArray[2]\u003e\n      3: 0x2e55080909e1 ;  [fp +  32]  0x2e55080909e1 \u003cJSArray[2]\u003e\n      4: 0x2e5508203061 ;  [fp -  40]  0x2e5508203061 \u003cNativeContext[243]\u003e\n      5: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n      6: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n      7: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n      8: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n      9: 0x2e5508042889 ; (literal  2) 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e\n  translating interpreted frame foo \u003d\u003e bytecode_offset\u003d0, variable_frame_size\u003d40, frame_size\u003d120\n    0x7ffe6a1a24d8: [top + 112] \u003c- 0x2e55080909e1 \u003cJSArray[2]\u003e ;  stack parameter (input #3)\n    0x7ffe6a1a24d0: [top + 104] \u003c- 0x2e55080909d1 \u003cJSArray[2]\u003e ;  stack parameter (input #2)\n    0x7ffe6a1a24c8: [top +  96] \u003c- 0x2e5508203051 \u003cJSGlobal Object\u003e ;  stack parameter (input #1)\n    -------------------------\n    0x7ffe6a1a24c0: [top +  88] \u003c- 0x7ff9f55f7b38 ;  bottommost caller\u0027s pc\n    0x7ffe6a1a24b8: [top +  80] \u003c- 0x7ffe6a1a2530 ;  caller\u0027s fp\n    0x7ffe6a1a24b0: [top +  72] \u003c- 0x2e5508203061 \u003cNativeContext[243]\u003e ;  context (input #4)\n    0x7ffe6a1a24a8: [top +  64] \u003c- 0x2e5508215d89 \u003cJSFunction foo (sfi \u003d 0x2e5508215941)\u003e ;  function (input #0)\n    0x7ffe6a1a24a0: [top +  56] \u003c- 0x000000000002 ;  actual argument count\n    0x7ffe6a1a2498: [top +  48] \u003c- 0x2e5508215e09 \u003cBytecodeArray[114]\u003e ;  bytecode array\n    0x7ffe6a1a2490: [top +  40] \u003c- 0x000000000042 \u003cSmi 33\u003e ;  bytecode offset\n    -------------------------\n    0x7ffe6a1a2488: [top +  32] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  stack parameter (input #5)\n    0x7ffe6a1a2480: [top +  24] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  stack parameter (input #6)\n    0x7ffe6a1a2478: [top +  16] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  stack parameter (input #7)\n    0x7ffe6a1a2470: [top +   8] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  stack parameter (input #8)\n    0x7ffe6a1a2468: [top +   0] \u003c- 0x2e5508042889 \u003cOdd Oddball: optimized_out\u003e ;  accumulator (input #9)\n[bailout (kind: deopt-eager): end 0x2e5508215d89 \u003cJSFunction foo (sfi \u003d 0x2e5508215941)\u003e @1 \u003d\u003e node\u003d0, pc\u003d0x7ff9f55f8180 (unsigned), caller sp\u003d0x7ffe6a1a24e0, took 0.139 ms]",
+      "parentUuid": "1b2fc175_a2020df6",
+      "revId": "413f5e62b1706e6937da3b73838d2d95e9334b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57355e7f_ecaca781",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 3
@@ -68,6 +86,24 @@
       "revId": "413f5e62b1706e6937da3b73838d2d95e9334b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b0b94c9_fcd6836e",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-16T09:45:36Z",
+      "side": 1,
+      "message": "Ah yes I still wanted to that, I agree the reason is probably the most interesting bit here. Done.",
+      "parentUuid": "57355e7f_ecaca781",
+      "revId": "413f5e62b1706e6937da3b73838d2d95e9334b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
