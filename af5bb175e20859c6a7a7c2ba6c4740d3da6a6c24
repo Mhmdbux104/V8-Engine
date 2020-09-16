@@ -51,6 +51,24 @@
       "revId": "af5bb175e20859c6a7a7c2ba6c4740d3da6a6c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39fa0888_58b9508d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-16T08:56:45Z",
+      "side": 1,
+      "message": "It ran into the overall timeout. The next turned green because it reused the underlying tasks of the first build, which were done by then.\n\nFor making this relyable, we\u0027d need to bump the shards on the slow tests a bit more.",
+      "parentUuid": "dbc3b24b_90297c6b",
+      "revId": "af5bb175e20859c6a7a7c2ba6c4740d3da6a6c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
