@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15509c98_25c1da56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145459
+      },
+      "writtenOn": "2020-09-16T01:01:25Z",
+      "side": 1,
+      "message": "Hey Peter,\n\nSo this is a rework of the original bug fix that led me into the weeds. Now that I\u0027m out, giving it another go. I haven\u0027t submitted a reverted CL before so after some hacking around I get the sense that I have to start a new one. Sorry if I did this wrong. Comments about the actual changes to follow.",
+      "revId": "f4250e58c61380ad0607021ccd660500b77be6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
