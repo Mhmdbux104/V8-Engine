@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5ebee62_8d6e7e7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-16T09:47:53Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "e549bacd0735129b214b770a5e03ee6922326fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c748a25_29b20285",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-16T09:47:53Z",
+      "side": 1,
+      "message": "We don\u0027t expect multiple occurrences of the same map in the feedback, so this could be just a\n  DCHECK(!handler_updated);\nright after \n  } else if (map.is_identical_to(existing_map)) {",
+      "revId": "e549bacd0735129b214b770a5e03ee6922326fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
