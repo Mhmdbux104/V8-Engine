@@ -16,6 +16,23 @@
       "revId": "6b291bcecb606eba6aea6bd3b5ee5a2751316766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5850d503_b8c06f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2020-09-16T09:57:47Z",
+      "side": 1,
+      "message": "Presumably you meant to CQ +1 this rather CR +1 😊",
+      "revId": "6b291bcecb606eba6aea6bd3b5ee5a2751316766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
