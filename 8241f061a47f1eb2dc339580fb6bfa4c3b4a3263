@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b82a2116_9c20d0ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T09:27:25Z",
+      "side": 1,
+      "message": "Could you rephrase this, I\u0027m not sure what you mean exactly here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "8241f061a47f1eb2dc339580fb6bfa4c3b4a3263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5f0e864_bcaecaa7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -16,6 +39,121 @@
       "revId": "8241f061a47f1eb2dc339580fb6bfa4c3b4a3263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca9b222c_a3fe0b62",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T09:27:25Z",
+      "side": 1,
+      "message": "Maybe we can use something more future-proof: \"... to analyse runtime information stored in the v8 log.\"",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 8
+      },
+      "revId": "8241f061a47f1eb2dc339580fb6bfa4c3b4a3263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb5ab998_25391d9d",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T09:27:25Z",
+      "side": 1,
+      "message": "This doesn\u0027t really add any value.\nMaybe remove this and add a link to https://v8.dev/docs/build around \"d8\" below.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 64
+      },
+      "revId": "8241f061a47f1eb2dc339580fb6bfa4c3b4a3263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409f7698_c84221ef",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T09:27:25Z",
+      "side": 1,
+      "message": "How about turning this into a description list that can be easily extended:\n\nLog options:\n--trace-maps:      Log \u003ca href\u003d\"map explainer...\"\u003eMaps\u003c/a\u003e\n--trace-ic:        Log \u003ca href\u003d\"ic explainer\"\u003eIC\u003c/a\u003e events\n--log-source-code: Log source code\n\nAnd simple add an example below (I don\u0027t know what you mean by your_script.js above):\n\nUsage:\n/path/do/d8 --trace-maps --log-source-code $FILE",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 162,
+        "endChar": 11
+      },
+      "revId": "8241f061a47f1eb2dc339580fb6bfa4c3b4a3263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9d9d55_f92f5351",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T09:27:25Z",
+      "side": 1,
+      "message": "\"... a log file...\"",
+      "range": {
+        "startLine": 164,
+        "startChar": 19,
+        "endLine": 164,
+        "endChar": 22
+      },
+      "revId": "8241f061a47f1eb2dc339580fb6bfa4c3b4a3263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0d6e46_90bca7c9",
+        "filename": "tools/system-analyzer/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-16T09:27:25Z",
+      "side": 1,
+      "message": "this is mac specific, use use a placeholder, like above: \"path/to/chrome\"",
+      "range": {
+        "startLine": 166,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "8241f061a47f1eb2dc339580fb6bfa4c3b4a3263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
