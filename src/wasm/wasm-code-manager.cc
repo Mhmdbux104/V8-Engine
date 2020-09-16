@@ -513,7 +513,8 @@ WasmCodeAllocator::~WasmCodeAllocator() {
 
 void WasmCodeAllocator::Init(NativeModule* native_module) {
   DCHECK_EQ(1, owned_code_space_.size());
-  native_module->AddCodeSpace(owned_code_space_[0].region(), {});
+  native_module->AddCodeSpace(owned_code_space_[0].region(), {},
+                              ExecutionTier::kNone, kNoDebugging);
 }
 
 namespace {
@@ -604,14 +605,17 @@ size_t ReservationSize(size_t code_size_estimate, int num_declared_functions,
 }  // namespace
 
 Vector<byte> WasmCodeAllocator::AllocateForCode(NativeModule* native_module,
-                                                size_t size) {
+                                                size_t size, ExecutionTier tier,
+                                                ForDebugging for_debugging) {
   return AllocateForCodeInRegion(native_module, size, kUnrestrictedRegion,
-                                 WasmCodeAllocator::OptionalLock{});
+                                 WasmCodeAllocator::OptionalLock{}, tier,
+                                 for_debugging);
 }
 
 Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
     NativeModule* native_module, size_t size, base::AddressRegion region,
-    const WasmCodeAllocator::OptionalLock& optional_lock) {
+    const WasmCodeAllocator::OptionalLock& optional_lock, ExecutionTier tier,
+    ForDebugging for_debugging) {
   OptionalLock new_lock;
   if (!optional_lock.is_locked()) new_lock.Lock(this);
   const auto& locked_lock =
@@ -647,7 +651,7 @@ Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
     code_manager_->AssignRange(new_region, native_module);
     free_code_space_.Merge(new_region);
     owned_code_space_.emplace_back(std::move(new_mem));
-    native_module->AddCodeSpace(new_region, locked_lock);
+    native_module->AddCodeSpace(new_region, locked_lock, tier, for_debugging);
 
     code_space = free_code_space_.Allocate(size);
     DCHECK(!code_space.is_empty());
@@ -677,6 +681,19 @@ Vector<byte> WasmCodeAllocator::AllocateForCodeInRegion(
   DCHECK(IsAligned(code_space.begin(), kCodeAlignment));
   allocated_code_space_.Merge(code_space);
   generated_code_size_.fetch_add(code_space.size(), std::memory_order_relaxed);
+  if (for_debugging == ForDebugging::kNoDebugging) {
+    if (tier == ExecutionTier::kLiftoff) {
+      printf("%zu bytes for Liftoff\n", code_space.size());
+      native_module->liftoff_code_size_.fetch_add(code_space.size());
+    } else if (tier == ExecutionTier::kTurbofan) {
+      printf("%zu bytes for Turbofan\n", code_space.size());
+      native_module->turbofan_code_size_.fetch_add(code_space.size());
+    } else {
+      printf("%zu bytes for both\n", code_space.size());
+      native_module->liftoff_code_size_.fetch_add(code_space.size());
+      native_module->turbofan_code_size_.fetch_add(code_space.size());
+    }
+  }
 
   TRACE_HEAP("Code alloc for %p: 0x%" PRIxPTR ",+%zu\n", this,
              code_space.begin(), size);
@@ -823,7 +840,8 @@ void NativeModule::ReserveCodeTableForTesting(uint32_t max_functions) {
   // Re-allocate jump table.
   main_jump_table_ = CreateEmptyJumpTableInRegion(
       JumpTableAssembler::SizeForNumberOfSlots(max_functions),
-      single_code_space_region, WasmCodeAllocator::OptionalLock{});
+      single_code_space_region, WasmCodeAllocator::OptionalLock{},
+      ExecutionTier::kNone, kNoDebugging);
   base::MutexGuard guard(&allocation_mutex_);
   code_space_data_[0].jump_table = main_jump_table_;
 }
@@ -879,8 +897,8 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
   const int constant_pool_offset = code->constant_pool_offset();
   const int code_comments_offset = code->code_comments_offset();
 
-  Vector<uint8_t> dst_code_bytes =
-      code_allocator_.AllocateForCode(this, instructions.size());
+  Vector<uint8_t> dst_code_bytes = code_allocator_.AllocateForCode(
+      this, instructions.size(), ExecutionTier::kNone, kNoDebugging);
   memcpy(dst_code_bytes.begin(), instructions.begin(), instructions.size());
 
   // Apply the relocation delta by iterating over the RelocInfo.
@@ -950,7 +968,8 @@ void NativeModule::UseLazyStub(uint32_t func_index) {
     }
     lazy_compile_table_ = CreateEmptyJumpTableInRegion(
         JumpTableAssembler::SizeForNumberOfLazyFunctions(num_slots),
-        single_code_space_region, WasmCodeAllocator::OptionalLock{});
+        single_code_space_region, WasmCodeAllocator::OptionalLock{},
+        ExecutionTier::kNone, kNoDebugging);
     JumpTableAssembler::GenerateLazyCompileTable(
         lazy_compile_table_->instruction_start(), num_slots,
         module_->num_imported_functions,
@@ -974,8 +993,8 @@ std::unique_ptr<WasmCode> NativeModule::AddCode(
     int tagged_parameter_slots, Vector<const byte> protected_instructions_data,
     Vector<const byte> source_position_table, WasmCode::Kind kind,
     ExecutionTier tier, ForDebugging for_debugging) {
-  Vector<byte> code_space =
-      code_allocator_.AllocateForCode(this, desc.instr_size);
+  Vector<byte> code_space = code_allocator_.AllocateForCode(
+      this, desc.instr_size, tier, for_debugging);
   auto jump_table_ref =
       FindJumpTablesForRegion(base::AddressRegionOf(code_space));
   return AddCodeWithCodeSpace(index, desc, stack_slots, tagged_parameter_slots,
@@ -1138,8 +1157,8 @@ WasmCode* NativeModule::AddDeserializedCode(
     Vector<const byte> protected_instructions_data,
     Vector<const byte> reloc_info, Vector<const byte> source_position_table,
     WasmCode::Kind kind, ExecutionTier tier) {
-  Vector<uint8_t> dst_code_bytes =
-      code_allocator_.AllocateForCode(this, instructions.size());
+  Vector<uint8_t> dst_code_bytes = code_allocator_.AllocateForCode(
+      this, instructions.size(), tier, kNoDebugging);
   memcpy(dst_code_bytes.begin(), instructions.begin(), instructions.size());
 
   std::unique_ptr<WasmCode> code{new WasmCode{
@@ -1147,6 +1166,7 @@ WasmCode* NativeModule::AddDeserializedCode(
       safepoint_table_offset, handler_table_offset, constant_pool_offset,
       code_comments_offset, unpadded_binary_size, protected_instructions_data,
       reloc_info, source_position_table, kind, tier, kNoDebugging}};
+  turbofan_code_size_.fetch_add(dst_code_bytes.size());
 
   // Note: we do not flush the i-cache here, since the code needs to be
   // relocated anyway. The caller is responsible for flushing the i-cache later.
@@ -1190,11 +1210,12 @@ WasmModuleSourceMap* NativeModule::GetWasmSourceMap() const {
 
 WasmCode* NativeModule::CreateEmptyJumpTableInRegion(
     int jump_table_size, base::AddressRegion region,
-    const WasmCodeAllocator::OptionalLock& allocator_lock) {
+    const WasmCodeAllocator::OptionalLock& allocator_lock, ExecutionTier tier,
+    ForDebugging for_debugging) {
   // Only call this if we really need a jump table.
   DCHECK_LT(0, jump_table_size);
   Vector<uint8_t> code_space = code_allocator_.AllocateForCodeInRegion(
-      this, jump_table_size, region, allocator_lock);
+      this, jump_table_size, region, allocator_lock, tier, for_debugging);
   DCHECK(!code_space.empty());
   ZapCode(reinterpret_cast<Address>(code_space.begin()), code_space.size());
   std::unique_ptr<WasmCode> code{
@@ -1212,8 +1233,8 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegion(
                    {},                    // reloc_info
                    {},                    // source_pos
                    WasmCode::kJumpTable,  // kind
-                   ExecutionTier::kNone,  // tier
-                   kNoDebugging}};        // for_debugging
+                   tier,                  // tier
+                   for_debugging}};       // for_debugging
   return PublishCode(std::move(code));
 }
 
@@ -1258,7 +1279,8 @@ void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
 
 void NativeModule::AddCodeSpace(
     base::AddressRegion region,
-    const WasmCodeAllocator::OptionalLock& allocator_lock) {
+    const WasmCodeAllocator::OptionalLock& allocator_lock, ExecutionTier tier,
+    ForDebugging for_debugging) {
   // Each code space must be at least twice as large as the overhead per code
   // space. Otherwise, we are wasting too much memory.
   DCHECK_GE(region.size(),
@@ -1275,7 +1297,7 @@ void NativeModule::AddCodeSpace(
     size_t size = Heap::GetCodeRangeReservedAreaSize();
     DCHECK_LT(0, size);
     Vector<byte> padding = code_allocator_.AllocateForCodeInRegion(
-        this, size, region, allocator_lock);
+        this, size, region, allocator_lock, tier, for_debugging);
     CHECK_EQ(reinterpret_cast<Address>(padding.begin()), region.begin());
     win64_unwindinfo::RegisterNonABICompliantCodeRange(
         reinterpret_cast<void*>(region.begin()), region.size());
@@ -1294,7 +1316,7 @@ void NativeModule::AddCodeSpace(
   if (needs_jump_table) {
     jump_table = CreateEmptyJumpTableInRegion(
         JumpTableAssembler::SizeForNumberOfSlots(num_wasm_functions), region,
-        allocator_lock);
+        allocator_lock, tier, for_debugging);
     CHECK(region.contains(jump_table->instruction_start()));
   }
 
@@ -1304,7 +1326,7 @@ void NativeModule::AddCodeSpace(
         JumpTableAssembler::SizeForNumberOfFarJumpSlots(
             WasmCode::kRuntimeStubCount,
             NumWasmFunctionsInFarJumpTable(num_function_slots)),
-        region, allocator_lock);
+        region, allocator_lock, tier, for_debugging);
     CHECK(region.contains(far_jump_table->instruction_start()));
     EmbeddedData embedded_data = EmbeddedData::FromBlob();
 #define RUNTIME_STUB(Name) Builtins::k##Name,
@@ -1833,10 +1855,13 @@ std::vector<std::unique_ptr<WasmCode>> NativeModule::AddCompiledCode(
   size_t total_code_space = 0;
   for (auto& result : results) {
     DCHECK(result.succeeded());
+    DCHECK_EQ(results.begin()->result_tier, result.result_tier);
+    DCHECK_EQ(results.begin()->for_debugging, result.for_debugging);
     total_code_space += RoundUp<kCodeAlignment>(result.code_desc.instr_size);
   }
-  Vector<byte> code_space =
-      code_allocator_.AllocateForCode(this, total_code_space);
+  Vector<byte> code_space = code_allocator_.AllocateForCode(
+      this, total_code_space, results.begin()->result_tier,
+      results.begin()->for_debugging);
   // Lookup the jump tables to use once, then use for all code objects.
   auto jump_tables = FindJumpTablesForRegion(base::AddressRegionOf(code_space));
 
