@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fabc4a0_ace51cfa",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-16T09:36:42Z",
+      "side": 1,
+      "message": "Let\u0027s keep testing on 10.13 like with our other mac testers. In simulator it won\u0027t matter. I don\u0027t know how maybe 10.13 and how many 10.15 are in the testing pool.",
+      "range": {
+        "startLine": 1262,
+        "startChar": 20,
+        "endLine": 1262,
+        "endChar": 22
+      },
+      "revId": "bbbaac3da67bfe7a134b9a8977ee771bd758c672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9205d041_3ac63483",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-16T09:36:42Z",
+      "side": 1,
+      "message": "Did you come up with this number by running a test tryjob on the debug trybot?",
+      "range": {
+        "startLine": 1270,
+        "startChar": 38,
+        "endLine": 1270,
+        "endChar": 39
+      },
+      "revId": "bbbaac3da67bfe7a134b9a8977ee771bd758c672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
