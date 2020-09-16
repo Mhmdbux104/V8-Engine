@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39b7afc_0c54c85c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-16T13:10:20Z",
+      "side": 1,
+      "message": "PTAL\n\nCouldn\u0027t resist to plug this very low hanging fruit...",
+      "revId": "d78fbc5fc53db42bc679227a39c358a564bd2fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
