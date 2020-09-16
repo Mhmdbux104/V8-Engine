@@ -34,6 +34,24 @@
       "revId": "7564d3cce824057aeb8a966c6741aa65fe839489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97236521_661f26ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-16T10:47:25Z",
+      "side": 1,
+      "message": "Agreed, not super nice with all the mutexes. It\u0027s super easy to either take too many or too few mutexes, or take then in the wrong order.\nFor now this LGTM. If you have any idea how to simplify the mutex situation, feel free to try it. I am afraid that we pile up technical dept here that we eventually have to pay back.",
+      "parentUuid": "95987771_6a021674",
+      "revId": "7564d3cce824057aeb8a966c6741aa65fe839489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
