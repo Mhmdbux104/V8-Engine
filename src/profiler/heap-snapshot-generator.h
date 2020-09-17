@@ -468,6 +468,7 @@ class NativeObjectsExplorer {
 
  private:
   HeapEntry* EntryForEmbedderGraphNode(EmbedderGraph::Node* node);
+  HeapEntry* EntryForNode(EmbedderGraph::Node* node);
 
   Isolate* isolate_;
   HeapSnapshot* snapshot_;
