@@ -7,7 +7,11 @@
 function Test(regexp, subject, expectedResult, expectedLastIndex) {
   assertEquals(%RegexpTypeTag(regexp), "EXPERIMENTAL");
   var result = regexp.exec(subject);
-  assertArrayEquals(expectedResult, result);
+  if (result instanceof Array && expectedResult instanceof Array) {
+    assertArrayEquals(expectedResult, result);
+  } else {
+    assertEquals(expectedResult, result);
+  }
   assertEquals(expectedLastIndex, regexp.lastIndex);
 }
 
@@ -71,5 +75,24 @@ Test(/(123)|(xyz)/, "xyz", ["xyz", undefined, "xyz"], 0);
 Test(/(?:(123)|(xyz))*/, "xyz123", ["xyz123", "123", undefined], 0);
 Test(/((123)|(xyz)*)*/, "xyz123xyz", ["xyz123xyz", "xyz", undefined, "xyz"], 0);
 
+// Assertions.
+Test(/asdf\b/, "asdf---", ["asdf"], 0);
+Test(/asdf\b/, "asdfg", null, 0);
+Test(/asd[fg]\B/, "asdf asdgg", ["asdg"], 0);
+Test(/^asd[fg]/, "asdf asdgg", ["asdf"], 0);
+Test(/asd[fg]$/, "asdf asdg", ["asdg"], 0);
+
 // The global flag.
 Test(/asdf/g, "fjasdfkkasdf", ["asdf"], 6);
+
+// The sticky flag.
+var r = /asdf/y;
+r.lastIndex = 2;
+Test(r, "fjasdfkkasdf", ["asdf"], 6);
+
+// The multiline flag.
+Test(/^a/m, "x\na", ["a"], 0);
+Test(/x$/m, "x\na", ["x"], 0);
+
+// The dotall flag.
+Test(/asdf.xyz/s,  "asdf\nxyz", ["asdf\nxyz"], 0);

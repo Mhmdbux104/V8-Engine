@@ -1443,7 +1443,7 @@ DEFINE_BOOL(trace_regexp_assembler, false,
 DEFINE_BOOL(trace_regexp_parser, false, "trace regexp parsing")
 DEFINE_BOOL(trace_regexp_tier_up, false, "trace regexp tiering up execution")
 
-DEFINE_BOOL(enable_experimental_regexp_engine, false,
+DEFINE_BOOL(enable_experimental_regexp_engine, true,
             "enable experimental linear time regexp engine")
 DEFINE_BOOL(trace_experimental_regexp_engine, false,
             "trace execution of experimental regexp engine")
