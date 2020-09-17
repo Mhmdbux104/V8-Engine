@@ -675,6 +675,31 @@ size_t hash_value(FastApiCallParameters const&);
 
 bool operator==(FastApiCallParameters const&, FastApiCallParameters const&);
 
+class JSWasmCallParameters {
+ public:
+  explicit JSWasmCallParameters(const Signature<wasm::ValueType>* signature,
+                                FeedbackSource const& feedback)
+      : signature_(signature), feedback_(feedback) {}
+
+  const Signature<wasm::ValueType>* signature() const { return signature_; }
+  FeedbackSource const& feedback() const { return feedback_; }
+  size_t arity() const;
+
+ private:
+  const Signature<wasm::ValueType>* signature_;
+  const FeedbackSource feedback_;
+};
+
+JSWasmCallParameters const& JSWasmCallParametersOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&,
+                                           JSWasmCallParameters const&);
+
+size_t hash_value(JSWasmCallParameters const&);
+
+bool operator==(JSWasmCallParameters const&, JSWasmCallParameters const&);
+
 // Interface for building simplified operators, which represent the
 // medium-level operations of V8, including adding numbers, allocating objects,
 // indexing into objects and arrays, etc.
@@ -1037,6 +1062,10 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* FastApiCall(const CFunctionInfo* signature,
                               FeedbackSource const& feedback,
                               CallDescriptor* descriptor);
+
+  const Operator* JSWasmCall(const Signature<wasm::ValueType>* signature,
+                             FeedbackSource const& feedback,
+                             CallDescriptor* descriptor);
 
  private:
   Zone* zone() const { return zone_; }

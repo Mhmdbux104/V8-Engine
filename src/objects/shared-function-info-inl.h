@@ -14,6 +14,7 @@
 #include "src/objects/scope-info.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/templates.h"
+#include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -672,6 +673,17 @@ bool SharedFunctionInfo::HasWasmExportedFunctionData() const {
 
 bool SharedFunctionInfo::HasWasmJSFunctionData() const {
   return function_data().IsWasmJSFunctionData();
+}
+
+const Signature<wasm::ValueType>* SharedFunctionInfo::wasm_function_signature()
+    const {
+  if (!HasWasmExportedFunctionData()) return {};
+  const WasmExportedFunctionData& function_data = wasm_exported_function_data();
+  const WasmInstanceObject& wasm_instance = function_data.instance();
+  const WasmModuleObject& wasm_module_object = wasm_instance.module_object();
+  const wasm::WasmModule* wasm_module = wasm_module_object.module();
+
+  return wasm_module->functions[function_data.function_index()].sig;
 }
 
 bool SharedFunctionInfo::HasWasmCapiFunctionData() const {
