@@ -16,6 +16,23 @@
       "revId": "710655e8c6c5dcdd8e2c564d7311db02917540c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6aafd85b_19130839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-17T08:16:08Z",
+      "side": 1,
+      "message": "Nice cleanup! lgtm",
+      "revId": "710655e8c6c5dcdd8e2c564d7311db02917540c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
