@@ -132,6 +132,8 @@ class HeapEntry {
   V8_INLINE void add_child(HeapGraphEdge* edge);
   V8_INLINE HeapGraphEdge* child(int i);
   V8_INLINE Isolate* isolate() const;
+  bool merged() const { return merged_; }
+  void set_merged() { merged_ = true; }
 
   void set_detachedness(v8::EmbedderGraph::Node::Detachedness value) {
     detachedness_ = static_cast<uint8_t>(value);
@@ -171,7 +173,8 @@ class HeapEntry {
 #else   // !V8_TARGET_ARCH_64_BIT
   size_t self_size_;
 #endif  // !V8_TARGET_ARCH_64_BIT
-  uint8_t detachedness_ = 0;
+  bool merged_ : 1;
+  uint8_t detachedness_ : 7;
   HeapSnapshot* snapshot_;
   const char* name_;
   SnapshotObjectId id_;
