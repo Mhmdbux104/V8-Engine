@@ -118,6 +118,30 @@
       "revId": "c436607b3cca8b73ec63f4be5a7f5c9372c7abfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55080f63_079c8259",
+        "filename": "src/wasm/baseline/ppc/liftoff-assembler-ppc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-17T17:16:00Z",
+      "side": 1,
+      "message": "Yup, then the current implementation is correct. Thanks for clarifying!",
+      "parentUuid": "1b10de60_05e4fb18",
+      "range": {
+        "startLine": 707,
+        "startChar": 9,
+        "endLine": 707,
+        "endChar": 13
+      },
+      "revId": "c436607b3cca8b73ec63f4be5a7f5c9372c7abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
