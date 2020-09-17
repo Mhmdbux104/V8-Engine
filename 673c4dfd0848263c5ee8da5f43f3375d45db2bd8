@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c80e4e6b_6721a7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-17T15:42:48Z",
+      "side": 1,
+      "message": "Peter, PTAL.\nEva or Andreas, I already rebased https://crrev.com/c/2404825 on this CL, but the test still needs adjustment (because we now see \"GenericJSToWasmWrapper\" in the profile).",
+      "revId": "673c4dfd0848263c5ee8da5f43f3375d45db2bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
