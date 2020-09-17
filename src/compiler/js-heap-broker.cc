@@ -1705,7 +1705,9 @@ class ScopeInfoData : public HeapObjectData {
 
   int context_length() const { return context_length_; }
   bool has_outer_scope_info() const { return has_outer_scope_info_; }
-  int flags() const { return flags_; }
+  bool has_context_extension_slot() const {
+    return has_context_extension_slot_;
+  }
 
   ObjectData* outer_scope_info() const { return outer_scope_info_; }
   void SerializeScopeInfoChain(JSHeapBroker* broker);
@@ -1713,7 +1715,7 @@ class ScopeInfoData : public HeapObjectData {
  private:
   int const context_length_;
   bool const has_outer_scope_info_;
-  int const flags_;
+  bool const has_context_extension_slot_;
 
   // Only serialized via SerializeScopeInfoChain.
   ObjectData* outer_scope_info_;
@@ -1724,7 +1726,7 @@ ScopeInfoData::ScopeInfoData(JSHeapBroker* broker, ObjectData** storage,
     : HeapObjectData(broker, storage, object),
       context_length_(object->ContextLength()),
       has_outer_scope_info_(object->HasOuterScopeInfo()),
-      flags_(object->Flags()),
+      has_context_extension_slot_(object->HasContextExtensionSlot()),
       outer_scope_info_(nullptr) {}
 
 void ScopeInfoData::SerializeScopeInfoChain(JSHeapBroker* broker) {
@@ -1810,7 +1812,7 @@ void SharedFunctionInfoData::SerializeFunctionTemplateInfo(
 void SharedFunctionInfoData::SerializeScopeInfoChain(JSHeapBroker* broker) {
   if (scope_info_) return;
   scope_info_ = broker->GetOrCreateData(
-      Handle<SharedFunctionInfo>::cast(object())->scope_info());
+      Handle<SharedFunctionInfo>::cast(object())->synchronized_scope_info());
   if (!scope_info_->should_access_heap()) {
     scope_info_->AsScopeInfo()->SerializeScopeInfoChain(broker);
   }
@@ -3638,13 +3640,9 @@ int ScopeInfoRef::ContextLength() const {
   return data()->AsScopeInfo()->context_length();
 }
 
-int ScopeInfoRef::Flags() const {
-  IF_ACCESS_FROM_HEAP_C(Flags);
-  return data()->AsScopeInfo()->flags();
-}
-
-bool ScopeInfoRef::HasContextExtension() const {
-  return ScopeInfo::HasContextExtensionSlotBit::decode(Flags());
+bool ScopeInfoRef::HasContextExtensionSlot() const {
+  IF_ACCESS_FROM_HEAP_C(HasContextExtensionSlot);
+  return data()->AsScopeInfo()->has_context_extension_slot();
 }
 
 bool ScopeInfoRef::HasOuterScopeInfo() const {

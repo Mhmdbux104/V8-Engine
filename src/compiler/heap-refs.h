@@ -56,7 +56,7 @@ enum class OddballType : uint8_t {
 // FLAG_turbo_direct_heap_access is on. Otherwise, they might get serialized.
 #define HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(V) \
   /* Subtypes of FixedArray */                      \
-  V(ObjectBoilerplateDescription)                   \
+  V(ScopeInfo)                                      \
   /* Subtypes of FixedArrayBase */                  \
   V(FixedDoubleArray)                               \
   /* Subtypes of Name */                            \
@@ -67,6 +67,7 @@ enum class OddballType : uint8_t {
   V(BigInt)                                         \
   V(Cell)                                           \
   V(HeapNumber)                                     \
+  V(ObjectBoilerplateDescription)                   \
   V(TemplateObjectDescription)
 
 // This list is sorted such that subtypes appear before their supertypes.
@@ -85,7 +86,6 @@ enum class OddballType : uint8_t {
   V(NativeContext)                            \
   /* Subtypes of FixedArray */                \
   V(Context)                                  \
-  V(ScopeInfo)                                \
   V(ScriptContextTable)                       \
   /* Subtypes of FixedArrayBase */            \
   V(BytecodeArray)                            \
@@ -774,8 +774,7 @@ class ScopeInfoRef : public HeapObjectRef {
 
   int ContextLength() const;
   bool HasOuterScopeInfo() const;
-  int Flags() const;
-  bool HasContextExtension() const;
+  bool HasContextExtensionSlot() const;
 
   // Only serialized via SerializeScopeInfoChain.
   ScopeInfoRef OuterScopeInfo() const;
