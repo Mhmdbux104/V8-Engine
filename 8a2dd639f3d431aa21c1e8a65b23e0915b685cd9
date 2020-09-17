@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fe78dab_18d1f67a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2020-09-17T10:19:27Z",
+      "side": 1,
+      "message": "Hi Michael, Ulan,\n\nCan you see if this is a good place to put the wrappers? Since Starboard might be the only platform to make use of the wrappers, I wonder if it is better to just define the implementation here instead of introducing more code to base/platform/.\n\nIf it looks OK, I\u0027ll add more memory wrappers to this CL.\n\nThanks.",
+      "revId": "8a2dd639f3d431aa21c1e8a65b23e0915b685cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
