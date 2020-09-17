@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "de2e6b15_39c2b766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-17T13:52:46Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "f7a06003f7ba97e9bb85561aadda32cbbcf09a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "001c0548_4e2a1050",
         "filename": "src/logging/log.cc",
         "patchSetId": 4
@@ -56,6 +73,30 @@
       "revId": "f7a06003f7ba97e9bb85561aadda32cbbcf09a01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98edb968_c40506e0",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-17T13:52:46Z",
+      "side": 1,
+      "message": "It seems is_listening_to_code_events() already invokes is_logging() internally.",
+      "parentUuid": "001c0548_4e2a1050",
+      "range": {
+        "startLine": 1434,
+        "startChar": 7,
+        "endLine": 1434,
+        "endChar": 19
+      },
+      "revId": "f7a06003f7ba97e9bb85561aadda32cbbcf09a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
