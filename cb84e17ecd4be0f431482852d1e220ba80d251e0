@@ -16,6 +16,46 @@
       "revId": "cb84e17ecd4be0f431482852d1e220ba80d251e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "575ce1d6_eeeecf97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-17T15:58:50Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "cb84e17ecd4be0f431482852d1e220ba80d251e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f2502ec_9ce0d2e2",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-17T15:58:50Z",
+      "side": 1,
+      "message": "nit: \"kFoo\" naming is for constants. This thing is conceptionally a constant, so here\u0027s an idea: define it directly here as `static constexpr int kLastUsedBit \u003d 31`, and put a STATIC_ASSERT(kLastUsedBit \u003d\u003d DepthField::kLastUsedBit); after line 420 below.",
+      "range": {
+        "startLine": 401,
+        "startChar": 23,
+        "endLine": 401,
+        "endChar": 35
+      },
+      "revId": "cb84e17ecd4be0f431482852d1e220ba80d251e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
