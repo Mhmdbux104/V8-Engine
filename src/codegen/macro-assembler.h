@@ -61,7 +61,11 @@ namespace v8 {
 namespace internal {
 
 // Simulators only support C calls with up to kMaxCParameters parameters.
+#ifdef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+static constexpr int kMaxCParameters = 20;
+#else
 static constexpr int kMaxCParameters = 10;
+#endif
 
 class FrameScope {
  public:

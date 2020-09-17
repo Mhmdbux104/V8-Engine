@@ -31,6 +31,7 @@ namespace {
 // == x64 windows ============================================================
 #define STACK_SHADOW_WORDS 4
 #define PARAM_REGISTERS rcx, rdx, r8, r9
+#define FP_PARAM_REGISTERS xmm0, xmm1, xmm2, xmm3
 #define CALLEE_SAVE_REGISTERS                                             \
   rbx.bit() | rdi.bit() | rsi.bit() | r12.bit() | r13.bit() | r14.bit() | \
       r15.bit()
@@ -42,6 +43,7 @@ namespace {
 #else  // V8_TARGET_OS_WIN
 // == x64 other ==============================================================
 #define PARAM_REGISTERS rdi, rsi, rdx, rcx, r8, r9
+#define FP_PARAM_REGISTERS xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7
 #define CALLEE_SAVE_REGISTERS \
   rbx.bit() | r12.bit() | r13.bit() | r14.bit() | r15.bit()
 #endif  // V8_TARGET_OS_WIN
@@ -146,6 +148,8 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
 
   LocationSignature::Builder locations(zone, msig->return_count(),
                                        msig->parameter_count());
+
+#ifndef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
   // Check the types of the signature.
   // Currently no floating point parameters or returns are allowed because
   // on ia32, the FP top of stack is involved.
@@ -159,6 +163,7 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
     CHECK_NE(MachineRepresentation::kFloat32, rep);
     CHECK_NE(MachineRepresentation::kFloat64, rep);
   }
+#endif
 
 #ifdef UNSUPPORTED_C_LINKAGE
   // This method should not be called on unknown architectures.
@@ -166,9 +171,13 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
   return nullptr;
 #endif
 
-  // Add return location(s).
-  CHECK_GE(2, locations.return_count_);
+  // Add return location(s). We don't support FP returns for now.
+  for (size_t i = 0; i < locations.return_count_; i++) {
+    MachineType type = msig->GetReturn(i);
+    CHECK(!IsFloatingPoint(type.representation()));
+  }
 
+  CHECK_GE(2, locations.return_count_);
   if (locations.return_count_ > 0) {
     locations.AddReturn(LinkageLocation::ForRegister(kReturnRegister0.code(),
                                                      msig->GetReturn(0)));
@@ -177,7 +186,6 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
     locations.AddReturn(LinkageLocation::ForRegister(kReturnRegister1.code(),
                                                      msig->GetReturn(1)));
   }
-
   const int parameter_count = static_cast<int>(msig->parameter_count());
 
 #ifdef PARAM_REGISTERS
@@ -188,19 +196,52 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(Zone* zone,
   const int kParamRegisterCount = 0;
 #endif
 
+#ifdef FP_PARAM_REGISTERS
+  const DoubleRegister kFPParamRegisters[] = {FP_PARAM_REGISTERS};
+  const size_t kFPParamRegisterCount = arraysize(kFPParamRegisters);
+#else
+  const DoubleRegister* kFPParamRegisters = nullptr;
+  const size_t kFPParamRegisterCount = 0;
+#endif
+
 #ifdef STACK_SHADOW_WORDS
   int stack_offset = STACK_SHADOW_WORDS;
 #else
   int stack_offset = 0;
 #endif
   // Add register and/or stack parameter(s).
+  size_t num_params = 0;
+#ifndef V8_TARGET_OS_WIN
+  size_t num_fp_params = 0;
+#endif
   for (int i = 0; i < parameter_count; i++) {
-    if (i < kParamRegisterCount) {
-      locations.AddParam(LinkageLocation::ForRegister(kParamRegisters[i].code(),
-                                                      msig->GetParam(i)));
+    MachineType type = msig->GetParam(i);
+    bool dont_spill = IsFloatingPoint(type.representation())
+#ifndef V8_TARGET_OS_WIN
+                          ? (num_fp_params < kFPParamRegisterCount)
+#else
+                          ? (num_params < kFPParamRegisterCount)
+#endif
+                          : (num_params < kParamRegisterCount);
+    if (dont_spill) {
+      if (IsFloatingPoint(type.representation())) {
+#ifndef V8_TARGET_OS_WIN
+        locations.AddParam(LinkageLocation::ForRegister(
+            kFPParamRegisters[num_fp_params].code(), type));
+        ++num_fp_params;
+#else
+        locations.AddParam(LinkageLocation::ForRegister(
+            kFPParamRegisters[num_params].code(), type));
+        ++num_params;
+#endif
+      } else {
+        locations.AddParam(LinkageLocation::ForRegister(
+            kParamRegisters[num_params].code(), type));
+        ++num_params;
+      }
     } else {
-      locations.AddParam(LinkageLocation::ForCallerFrameSlot(
-          -1 - stack_offset, msig->GetParam(i)));
+      locations.AddParam(
+          LinkageLocation::ForCallerFrameSlot(-1 - stack_offset, type));
       stack_offset++;
     }
   }
