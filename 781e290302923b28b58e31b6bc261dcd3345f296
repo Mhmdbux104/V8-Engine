@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ab8e5819_c2e67adf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6155,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-17T08:40:01Z",
+      "side": 1,
+      "message": "If I use a builtin, will I not eventually have to call a runtime function anyway so I can invoke DynamicTypeCheckRef? I am taking the easy way (3) for now, but we can change it if we need all 32 bits in the future.",
+      "parentUuid": "79d063b3_2343022d",
+      "range": {
+        "startLine": 6155,
+        "startChar": 23,
+        "endLine": 6155,
+        "endChar": 31
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d172ae0e_feae12a8",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 9
@@ -62,6 +86,30 @@
       "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0acc446_fef83694",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-17T08:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d172ae0e_feae12a8",
+      "range": {
+        "startLine": 2043,
+        "startChar": 14,
+        "endLine": 2044,
+        "endChar": 79
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "97ff59a1_22094d76",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-17T08:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65555d2b_9d40a12e",
+      "range": {
+        "startLine": 2046,
+        "startChar": 36,
+        "endLine": 2046,
+        "endChar": 45
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b098aed_3848e4b3",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 9
@@ -108,6 +180,30 @@
       "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e4ab4b_167df710",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-17T08:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b098aed_3848e4b3",
+      "range": {
+        "startLine": 2089,
+        "startChar": 18,
+        "endLine": 2089,
+        "endChar": 42
+      },
+      "revId": "781e290302923b28b58e31b6bc261dcd3345f296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
