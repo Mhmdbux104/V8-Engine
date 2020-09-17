@@ -51,7 +51,6 @@ class SimulatorBase {
   template <typename T>
   static typename std::enable_if<std::is_integral<T>::value, T>::type
   ConvertReturn(intptr_t ret) {
-    static_assert(sizeof(T) <= sizeof(intptr_t), "type bigger than ptrsize");
     return static_cast<T>(ret);
   }
 
@@ -87,7 +86,6 @@ class SimulatorBase {
   template <typename T>
   static typename std::enable_if<std::is_integral<T>::value, intptr_t>::type
   ConvertArg(T arg) {
-    static_assert(sizeof(T) <= sizeof(intptr_t), "type bigger than ptrsize");
 #if V8_TARGET_ARCH_MIPS64
     // The MIPS64 calling convention is to sign extend all values, even unsigned
     // ones.
@@ -105,6 +103,13 @@ class SimulatorBase {
   static typename std::enable_if<std::is_pointer<T>::value, intptr_t>::type
   ConvertArg(T arg) {
     return reinterpret_cast<intptr_t>(arg);
+  }
+
+  template <typename T>
+  static
+      typename std::enable_if<std::is_floating_point<T>::value, intptr_t>::type
+      ConvertArg(T arg) {
+    UNREACHABLE();
   }
 };
 

@@ -8,6 +8,7 @@
 
 #include <stdarg.h>
 #include <stdlib.h>
+
 #include <cmath>
 
 #include "src/base/bits.h"
@@ -17,6 +18,7 @@
 #include "src/codegen/arm/constants-arm.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
+#include "src/compiler/linkage.h"
 #include "src/diagnostics/disasm.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/heap-inl.h"  // For CodeSpaceMemoryModificationScope.
@@ -1618,7 +1620,7 @@ void Simulator::SoftwareInterrupt(Instruction* instr) {
       int32_t arg7 = stack_pointer[3];
       int32_t arg8 = stack_pointer[4];
       int32_t arg9 = stack_pointer[5];
-      STATIC_ASSERT(kMaxCParameters == 10);
+      STATIC_ASSERT(kMaxCParameters == 20);
 
       bool fp_call =
           (redirection->type() == ExternalReference::BUILTIN_FP_FP_CALL) ||
@@ -1630,7 +1632,97 @@ void Simulator::SoftwareInterrupt(Instruction* instr) {
       int32_t saved_lr = get_register(lr);
       intptr_t external =
           reinterpret_cast<intptr_t>(redirection->external_function());
-      if (fp_call) {
+      EncodedCSignature signature = GetSignatureForTarget(external);
+      if (signature.IsValid()) {
+        double darg0 = get_double_from_d_register(0).get_scalar();
+        double darg1 = get_double_from_d_register(1).get_scalar();
+        double darg2 = get_double_from_d_register(2).get_scalar();
+        double darg3 = get_double_from_d_register(3).get_scalar();
+        double darg4 = get_double_from_d_register(4).get_scalar();
+        double darg5 = get_double_from_d_register(5).get_scalar();
+        double darg6 = get_double_from_d_register(6).get_scalar();
+        double darg7 = get_double_from_d_register(7).get_scalar();
+        double* double_stack_pointer =
+            reinterpret_cast<double*>(get_register(sp));
+        double darg8 = double_stack_pointer[0];
+        double darg9 = double_stack_pointer[1];
+        int64_t result = 0;
+
+        if (signature.parameter_count == 3) {
+          CHECK(!signature.IsFloat(0));
+          CHECK(signature.IsFloat(1));
+          CHECK(!signature.IsFloat(2));
+
+          using SimulatorRuntimeCall_ReturnPtr =
+              int64_t (*)(int arg0, double arg1, int arg2);
+          SimulatorRuntimeCall_ReturnPtr target =
+              reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+          result = target(arg0, darg0, arg1);
+        } else if (signature.parameter_count == 10) {
+        } else if (signature.parameter_count == 11) {
+          CHECK(!signature.IsFloat(0));
+          CHECK(signature.IsFloat(1));
+          CHECK(!signature.IsFloat(2));
+          CHECK(signature.IsFloat(3));
+          CHECK(!signature.IsFloat(4));
+          CHECK(signature.IsFloat(5));
+          CHECK(!signature.IsFloat(6));
+          CHECK(signature.IsFloat(7));
+          CHECK(!signature.IsFloat(8));
+          CHECK(signature.IsFloat(9));
+          CHECK(!signature.IsFloat(10));
+
+          using SimulatorRuntimeCall_ReturnPtr =
+              int64_t (*)(int arg0, double arg1, int arg2, double arg3,
+                          int arg4, double arg5, int arg6, double arg7,
+                          int arg8, double arg9, int arg10);
+          SimulatorRuntimeCall_ReturnPtr target =
+              reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+          result = target(arg0, darg0, arg1, darg1, arg2, darg2, arg3, darg3,
+                          arg4, darg4, arg5);
+        } else if (signature.parameter_count == 20) {
+          if (signature.IsFloat(0) && signature.IsFloat(1) &&
+              !signature.IsFloat(10)) {
+            for (int i = 0; i < 10; ++i) {
+              CHECK(signature.IsFloat(i));
+            }
+            for (int i = 10; i < 20; ++i) {
+              CHECK(!signature.IsFloat(i));
+            }
+
+            using SimulatorRuntimeCall_ReturnPtr = int64_t (*)(
+                double darg0, double darg1, double darg2, double darg3,
+                double darg4, double darg5, double darg6, double darg7,
+                double darg8, double darg9, int arg0, int arg1, int arg2,
+                int arg3, int arg4, int arg5, int arg6, int arg7, int arg8,
+                int arg9);
+            SimulatorRuntimeCall_ReturnPtr target =
+                reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+            // Each double on the stack takes space for 2 32-bit ints,
+            // so we skip two doubles and re-read the GP args from the stack.
+            arg4 = stack_pointer[4];
+            arg5 = stack_pointer[5];
+            arg6 = stack_pointer[6];
+            arg7 = stack_pointer[7];
+            arg8 = stack_pointer[8];
+            arg9 = stack_pointer[9];
+
+            result = target(darg0, darg1, darg2, darg3, darg4, darg5, darg6,
+                            darg7, darg8, darg9, arg0, arg1, arg2, arg3, arg4,
+                            arg5, arg6, arg7, arg8, arg9);
+          }
+        }
+        int32_t lo_res = static_cast<int32_t>(result);
+        int32_t hi_res = static_cast<int32_t>(result >> 32);
+        if (::v8::internal::FLAG_trace_sim) {
+          PrintF("Returned %08x\n", lo_res);
+        }
+        set_register(r0, lo_res);
+        set_register(r1, hi_res);
+      } else if (fp_call) {
         double dval0, dval1;  // one or two double parameters
         int32_t ival;         // zero or one integer parameters
         int64_t iresult = 0;  // integer return value
@@ -6166,6 +6258,65 @@ intptr_t Simulator::CallFPImpl(Address entry, double d0, double d1) {
   return get_register(r0);
 }
 
+intptr_t Simulator::CallGenericImpl(Address entry, int gp_arguments_count,
+                                    int fp_arguments_count,
+                                    const ArgValue* arguments) {
+  // Set up arguments
+
+  // First four GP and first eight FP arguments are passed in registers.
+  int gp_reg_arg_count = std::min(4, gp_arguments_count);
+  int fp_reg_arg_count = std::min(8, fp_arguments_count);
+  int gp_regs[] = {r0, r1, r2, r3};
+  int next_gp_reg_idx = 0, next_fp_reg_idx = 0;
+
+  int gp_stack_slots = (gp_arguments_count - gp_reg_arg_count);
+  int fp_stack_slots = (fp_arguments_count - fp_reg_arg_count);
+  // Remaining arguments passed on stack.
+  int original_stack = get_register(sp);
+  // Compute position of stack on entry to generated code.
+  int entry_stack = original_stack - (fp_stack_slots * sizeof(double) +
+                                      gp_stack_slots * sizeof(int));
+  if (base::OS::ActivationFrameAlignment() != 0) {
+    entry_stack &= -base::OS::ActivationFrameAlignment();
+  }
+
+  for (int i = 0; i < gp_arguments_count + fp_arguments_count; ++i) {
+    if (arguments[i].isFP) {
+      if (next_fp_reg_idx < fp_reg_arg_count) {
+        set_d_register_from_double(next_fp_reg_idx, arguments[i].GetDouble());
+      } else {
+        double* fp_entry = reinterpret_cast<double*>(entry_stack);
+        *fp_entry = arguments[i].GetDouble();
+        entry_stack += sizeof(double);
+      }
+      ++next_fp_reg_idx;
+    } else {
+      if (next_gp_reg_idx < gp_reg_arg_count) {
+        set_register(gp_regs[next_gp_reg_idx], arguments[i].GetInt());
+      } else {
+        int* gp_entry = reinterpret_cast<int*>(entry_stack);
+        *gp_entry = arguments[i].GetInt();
+        entry_stack += sizeof(int);
+      }
+      ++next_gp_reg_idx;
+    }
+  }
+  CHECK_EQ(next_fp_reg_idx, fp_arguments_count);
+  CHECK_EQ(next_gp_reg_idx, gp_arguments_count);
+
+  entry_stack = original_stack - (fp_stack_slots * sizeof(double) +
+                                  gp_stack_slots * sizeof(int));
+  set_register(sp, entry_stack);
+
+  CallInternal(entry);
+
+  // Pop stack passed arguments.
+  CHECK_EQ(entry_stack, get_register(sp));
+  set_register(sp, original_stack);
+
+  return get_register(r0);
+}
+
 uintptr_t Simulator::PushAddress(uintptr_t address) {
   int new_sp = get_register(sp) - sizeof(uintptr_t);
   uintptr_t* stack_slot = reinterpret_cast<uintptr_t*>(new_sp);
@@ -6379,6 +6530,44 @@ void Simulator::GlobalMonitor::RemoveProcessor(Processor* processor) {
   }
   processor->prev_ = nullptr;
   processor->next_ = nullptr;
+}
+
+Simulator::EncodedCSignature Simulator::EncodedCSignature::kInvalid = {0, 255};
+
+bool Simulator::EncodedCSignature::IsFloat(int index) const {
+  return (bitfield & (static_cast<uint32_t>(1) << index)) != 0;
+}
+
+void Simulator::EncodedCSignature::SetFloat(int index) {
+  bitfield |= (static_cast<uint32_t>(1) << index);
+}
+
+Simulator::EncodedCSignature Simulator::EncodeSignature(
+    compiler::CallDescriptor* desc) {
+  Simulator::EncodedCSignature ret;
+  ret.parameter_count = static_cast<int>(desc->ParameterCount());
+  for (int i = 0; i < ret.parameter_count; ++i) {
+    if (desc->GetParameterType(i).representation() ==
+            MachineRepresentation::kFloat64 ||
+        desc->GetParameterType(i).representation() ==
+            MachineRepresentation::kFloat32) {
+      ret.SetFloat(i);
+    }
+  }
+  return ret;
+}
+
+void Simulator::AddSignatureForTarget(Address target,
+                                      EncodedCSignature signature) {
+  target_to_signature_table_[target] = signature;
+}
+
+Simulator::EncodedCSignature Simulator::GetSignatureForTarget(Address target) {
+  auto entry = target_to_signature_table_.find(target);
+  if (entry != target_to_signature_table_.end()) {
+    return entry->second;
+  }
+  return EncodedCSignature::kInvalid;
 }
 
 #undef SScanF
