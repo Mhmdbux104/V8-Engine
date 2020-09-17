@@ -1236,6 +1236,7 @@ class V8_EXPORT_PRIVATE StackTraceFrameIterator {
 
   inline StandardFrame* frame() const;
 
+  inline int frameFunctionCount() const;
   inline bool is_javascript() const;
   inline bool is_wasm() const;
   inline JavaScriptFrame* javascript_frame() const;

@@ -373,7 +373,8 @@ char* Debug::RestoreDebug(char* storage) {
 
   if (thread_local_.last_step_action_ != StepNone) {
     // Reset the previous step action for this thread.
-    PrepareStep(thread_local_.last_step_action_);
+    PrepareStep(thread_local_.last_step_action_,
+                thread_local_.target_frame_count_);
   }
 
   return storage + ArchiveSpacePerThread();
@@ -1011,7 +1012,7 @@ void Debug::PrepareStepOnThrow() {
   }
 }
 
-void Debug::PrepareStep(StepAction step_action) {
+void Debug::PrepareStep(StepAction step_action, int target_frame_count) {
   HandleScope scope(isolate_);
 
   DCHECK(in_debug_scope());
@@ -1033,7 +1034,17 @@ void Debug::PrepareStep(StepAction step_action) {
 
   BreakLocation location = BreakLocation::Invalid();
   Handle<SharedFunctionInfo> shared;
+
   int current_frame_count = CurrentFrameCount();
+  if (target_frame_count > 0) {
+    DCHECK(current_frame_count >= target_frame_count);
+    while (current_frame_count > target_frame_count) {
+      current_frame_count -= frames_it.frameFunctionCount();
+      frames_it.Advance();
+    }
+    DCHECK(current_frame_count == target_frame_count);
+    frame = frames_it.frame();
+  }
 
   if (frame->is_java_script()) {
     JavaScriptFrame* js_frame = JavaScriptFrame::cast(frame);
@@ -2041,13 +2052,7 @@ int Debug::CurrentFrameCount() {
   }
   int counter = 0;
   while (!it.done()) {
-    if (it.frame()->is_optimized()) {
-      std::vector<SharedFunctionInfo> infos;
-      OptimizedFrame::cast(it.frame())->GetFunctions(&infos);
-      counter += infos.size();
-    } else {
-      counter++;
-    }
+    counter += it.frameFunctionCount();
     it.Advance();
   }
   return counter;
