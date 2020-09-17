@@ -1961,34 +1961,18 @@ NativeObjectsExplorer::NativeObjectsExplorer(
 
 HeapEntry* NativeObjectsExplorer::EntryForEmbedderGraphNode(
     EmbedderGraphImpl::Node* node) {
-  EmbedderGraphImpl::Node* wrapper = node->WrapperNode();
-  NativeObject native_object = node->GetNativeObject();
-  v8::EmbedderGraph::Node::Detachedness detachedness =
-      v8::EmbedderGraph::Node::Detachedness::kUnknown;
-  if (wrapper) {
-    detachedness = node->GetDetachedness();
-    node = wrapper;
-  }
-  if (node->IsEmbedderNode()) {
+  CHECK(node->IsEmbedderNode());
+  if (!node->WrapperNode()) {
     return generator_->FindOrAddEntry(node,
                                       embedder_graph_entries_allocator_.get());
-  } else {
-    EmbedderGraphImpl::V8NodeImpl* v8_node =
-        static_cast<EmbedderGraphImpl::V8NodeImpl*>(node);
-    Object object = v8_node->GetObject();
-    if (object.IsSmi()) return nullptr;
-    HeapEntry* entry = generator_->FindEntry(
-        reinterpret_cast<void*>(Object::cast(object).ptr()));
-    entry->set_detachedness(detachedness);
-    if (native_object) {
-      HeapObject heap_object = HeapObject::cast(object);
-      heap_object_map_->AddMergedNativeEntry(native_object,
-                                             heap_object.address());
-      DCHECK_EQ(entry->id(),
-                heap_object_map_->FindMergedNativeEntry(native_object));
-    }
-    return entry;
   }
+  // Wrapper node.
+  EmbedderGraphImpl::V8NodeImpl* v8_node =
+      static_cast<EmbedderGraphImpl::V8NodeImpl*>(node->WrapperNode());
+  Object object = v8_node->GetObject();
+  if (object.IsSmi()) return nullptr;
+  return generator_->FindEntry(
+      reinterpret_cast<void*>(Object::cast(object).ptr()));
 }
 
 bool NativeObjectsExplorer::IterateAndExtractReferences(
@@ -2002,18 +1986,33 @@ bool NativeObjectsExplorer::IterateAndExtractReferences(
     EmbedderGraphImpl graph;
     snapshot_->profiler()->BuildEmbedderGraph(isolate_, &graph);
     for (const auto& node : graph.nodes()) {
-      if (node->IsRootNode()) {
-        snapshot_->root()->SetIndexedAutoIndexReference(
-            HeapGraphEdge::kElement, EntryForEmbedderGraphNode(node.get()));
-      }
-      // Adjust the name and the type of the V8 wrapper node.
-      auto wrapper = node->WrapperNode();
-      if (wrapper) {
-        HeapEntry* wrapper_entry = EntryForEmbedderGraphNode(wrapper);
-        wrapper_entry->set_name(
-            MergeNames(names_, EmbedderGraphNodeName(names_, node.get()),
-                       wrapper_entry->name()));
-        wrapper_entry->set_type(EmbedderGraphNodeType(node.get()));
+      if (!node->IsEmbedderNode()) continue;
+      if (auto* entry = EntryForEmbedderGraphNode(node.get())) {
+        if (!entry) continue;
+        if (node->IsRootNode()) {
+          snapshot_->root()->SetIndexedAutoIndexReference(
+              HeapGraphEdge::kElement, entry);
+        }
+        if (node->WrapperNode()) {
+          // At this point entry represents the V8 node and requires updating
+          // with the embedder state.
+          EmbedderGraphImpl::V8NodeImpl* v8_node =
+              static_cast<EmbedderGraphImpl::V8NodeImpl*>(node->WrapperNode());
+          Object object = v8_node->GetObject();
+          DCHECK(!object.IsSmi());
+          if (node->GetNativeObject()) {
+            HeapObject heap_object = HeapObject::cast(object);
+            heap_object_map_->AddMergedNativeEntry(node->GetNativeObject(),
+                                                   heap_object.address());
+            DCHECK_EQ(entry->id(), heap_object_map_->FindMergedNativeEntry(
+                                       node->GetNativeObject()));
+          }
+          entry->set_detachedness(node->GetDetachedness());
+          entry->set_name(MergeNames(names_,
+                                     EmbedderGraphNodeName(names_, node.get()),
+                                     entry->name()));
+          entry->set_type(EmbedderGraphNodeType(node.get()));
+        }
       }
     }
     // Fill edges of the graph.
@@ -2022,7 +2021,19 @@ bool NativeObjectsExplorer::IterateAndExtractReferences(
       // |from| and |to| can be nullptr if the corresponding node is a V8 node
       // pointing to a Smi.
       if (!from) continue;
-      HeapEntry* to = EntryForEmbedderGraphNode(edge.to);
+
+      HeapEntry* to = nullptr;
+      if (edge.to->IsEmbedderNode()) {
+        to = EntryForEmbedderGraphNode(edge.to);
+      } else {
+        EmbedderGraphImpl::V8NodeImpl* v8_node =
+            static_cast<EmbedderGraphImpl::V8NodeImpl*>(edge.to);
+        Object object = v8_node->GetObject();
+        if (!object.IsSmi()) {
+          to = generator_->FindEntry(
+              reinterpret_cast<void*>(Object::cast(object).ptr()));
+        }
+      }
       if (!to) continue;
       if (edge.name == nullptr) {
         from->SetIndexedAutoIndexReference(HeapGraphEdge::kElement, to);
