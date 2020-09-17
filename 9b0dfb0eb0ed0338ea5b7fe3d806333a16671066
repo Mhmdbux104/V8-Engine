@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "459ec398_b82ba1b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-17T09:04:56Z",
+      "side": 1,
+      "message": "You could try something similar to what I\u0027ve done for fast API calls - look at FastApiCalls test here: https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/test-api.cc;l\u003d27863?q\u003dtest-api.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\nIt\u0027s using a helper which calls CompileRun from cctest.h. The rest of the setup is mostly API-specific, so you\u0027ll need something for Wasm instead.\n\nMaybe you could also make use of the %TurbofanStaticAssert intrinsic, which checks whether a given condition is true during compilation time.",
+      "parentUuid": "34d8eeee_cb958bf4",
+      "revId": "9b0dfb0eb0ed0338ea5b7fe3d806333a16671066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "870a6b33_3e39bf8c",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 7
