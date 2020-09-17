@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24914d1f_bcc90043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-17T21:14:59Z",
+      "side": 1,
+      "message": "After some more debugging I discovered that the only bug was around detachedness.\n\nI reworked the extraction to split lookup and merging which should make this more readable.",
+      "revId": "9500dffcb8cc7c65f5d7272708d17dce1d0a005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

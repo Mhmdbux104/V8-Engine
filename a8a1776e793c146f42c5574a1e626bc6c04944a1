@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a9c2375_5124137e",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1969,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-17T21:14:59Z",
+      "side": 0,
+      "message": "I think this was the only bug: We would take the detachedness of the wrapper in some cases which would generally override the state with unknown.",
+      "range": {
+        "startLine": 1969,
+        "startChar": 4,
+        "endLine": 1969,
+        "endChar": 16
+      },
+      "revId": "a8a1776e793c146f42c5574a1e626bc6c04944a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
