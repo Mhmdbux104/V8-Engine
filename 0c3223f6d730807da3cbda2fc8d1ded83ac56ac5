@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e5fd1ed_8f9000c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-17T16:48:07Z",
+      "side": 1,
+      "message": "Georg PTAL",
+      "revId": "0c3223f6d730807da3cbda2fc8d1ded83ac56ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1855595_ce35145c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-17T16:48:07Z",
+      "side": 1,
+      "message": "We weren\u0027t hitting TSAN issues but I think that set here needs to be synchronized as well as the getters in js-inlining-heuristic.cc. Otherwise, we don\u0027t have any guarantee that they will happen in the expected order.",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 48
+      },
+      "revId": "0c3223f6d730807da3cbda2fc8d1ded83ac56ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
