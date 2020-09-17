@@ -9,30 +9,43 @@
 
 #include "src/base/logging.h"
 #include "src/base/page-allocator.h"
+#include "src/heap/cppgc/default-job.h"
 
 namespace cppgc {
 
-namespace {
+namespace internal {
 
-// Simple implementation of JobTask based on std::thread.
-class DefaultJobHandle : public JobHandle {
+// Default implementation of Jobs based on std::thread.
+class DefaultJobThread : public std::thread {
  public:
-  explicit DefaultJobHandle(std::shared_ptr<std::thread> thread)
-      : thread_(std::move(thread)) {}
+  template <typename Function>
+  DefaultJobThread(uint8_t id, Function function)
+      : std::thread(function), job_thread_id_(id) {}
 
-  void NotifyConcurrencyIncrease() override {}
-  void Join() override {
-    if (thread_->joinable()) thread_->join();
-  }
-  void Cancel() override { Join(); }
-  bool IsCompleted() override { return !IsRunning(); }
-  bool IsRunning() override { return thread_->joinable(); }
+  uint8_t job_thread_id() const { return job_thread_id_; }
 
  private:
-  std::shared_ptr<std::thread> thread_;
+  const uint8_t job_thread_id_;
 };
 
-}  // namespace
+class DefaultJob final : public DefaultJobImpl<DefaultJobThread> {
+ public:
+  explicit DefaultJob(Key key, std::unique_ptr<cppgc::JobTask> job_task)
+      : DefaultJobImpl(key, std::move(job_task)) {}
+
+  std::shared_ptr<DefaultJobThread> CreateThread(DefaultJobImpl* job,
+                                                 uint8_t job_thread_id) final {
+    return std::make_shared<DefaultJobThread>(
+        job_thread_id, [job = this, job_thread_id] {
+          JobDelegate delegate(job, job_thread_id);
+          DCHECK_NOT_NULL(job);
+          DCHECK_NOT_NULL(job->job_task_);
+          job->job_task_->Run(&delegate);
+        });
+  }
+};
+
+}  // namespace internal
 
 void DefaultTaskRunner::PostTask(std::unique_ptr<cppgc::Task> task) {
   tasks_.push_back(std::move(task));
@@ -108,18 +121,11 @@ std::shared_ptr<cppgc::TaskRunner> DefaultPlatform::GetForegroundTaskRunner() {
 
 std::unique_ptr<cppgc::JobHandle> DefaultPlatform::PostJob(
     cppgc::TaskPriority priority, std::unique_ptr<cppgc::JobTask> job_task) {
-  auto thread = std::make_shared<std::thread>([task = std::move(job_task)] {
-    class SimpleDelegate final : public cppgc::JobDelegate {
-     public:
-      bool ShouldYield() override { return false; }
-      void NotifyConcurrencyIncrease() override {}
-      uint8_t GetTaskId() override { return 0; }
-    } delegate;
-
-    if (task) task->Run(&delegate);
-  });
-  job_threads_.push_back(thread);
-  return std::make_unique<DefaultJobHandle>(std::move(thread));
+  std::shared_ptr<internal::DefaultJob> job =
+      internal::DefaultJobFactory<internal::DefaultJob>::Create(
+          std::move(job_task));
+  jobs_.push_back(job);
+  return std::make_unique<internal::DefaultJob::JobHandle>(std::move(job));
 }
 
 void DefaultPlatform::WaitAllForegroundTasks() {
@@ -127,10 +133,10 @@ void DefaultPlatform::WaitAllForegroundTasks() {
 }
 
 void DefaultPlatform::WaitAllBackgroundTasks() {
-  for (auto& thread : job_threads_) {
-    thread->join();
+  for (auto& job : jobs_) {
+    job->Join();
   }
-  job_threads_.clear();
+  jobs_.clear();
 }
 
 }  // namespace cppgc
