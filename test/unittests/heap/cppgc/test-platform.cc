@@ -6,10 +6,61 @@
 
 #include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
+#include "src/heap/cppgc/default-job.h"
 
 namespace cppgc {
 namespace internal {
 namespace testing {
+
+class TestJobThread : public v8::base::Thread {
+ public:
+  using id = uint8_t;
+
+  explicit TestJobThread(TestJob* job, uint8_t id)
+      : Thread(Options("job")), job_(job), job_thread_id_(id) {}
+
+  void Run() override;
+
+  uint8_t job_thread_id() const { return job_thread_id_; }
+
+  bool joinable() const { return is_running; }
+  void join() { Join(); }
+
+  static size_t GetMaxSupportedConcurrency() { return 4u; }
+
+ private:
+  TestJob* const job_;
+  const uint8_t job_thread_id_;
+  bool is_running = true;
+};
+
+// Default implementation of Jobs based on std::thread.
+class TestJob final : public DefaultJobImpl<TestJobThread> {
+ public:
+  explicit TestJob(Key key, std::unique_ptr<cppgc::JobTask> job_task)
+      : DefaultJobImpl(key, std::move(job_task)) {}
+
+  std::shared_ptr<TestJobThread> CreateThread(DefaultJobImpl* job,
+                                              uint8_t job_thread_id) final {
+    std::shared_ptr<TestJobThread> thread =
+        std::make_shared<TestJobThread>(this, job_thread_id);
+    const bool thread_started = thread->Start();
+    USE(thread_started);
+    DCHECK(thread_started);
+    return thread;
+  }
+
+ private:
+  friend class TestJobThread;
+};
+
+void TestJobThread::Run() {
+  TestJob::JobDelegate delegate(job_, job_thread_id_);
+  DCHECK_NOT_NULL(job_);
+  DCHECK_NOT_NULL(job_->job_task_);
+  job_->job_task_->Run(&delegate);
+  is_running = false;
+}
 
 void TestTaskRunner::PostTask(std::unique_ptr<v8::Task> task) {
   tasks_.push_back(std::move(task));
@@ -62,24 +113,6 @@ void TestTaskRunner::RunUntilIdle() {
   idle_tasks_.clear();
 }
 
-class TestPlatform::TestJobHandle : public v8::JobHandle {
- public:
-  explicit TestJobHandle(const std::shared_ptr<JobThread>& thread)
-      : thread_(thread) {
-    const bool success = thread_->Start();
-    USE(success);
-  }
-
-  void NotifyConcurrencyIncrease() override {}
-  void Join() override { thread_->Join(); }
-  void Cancel() override { Join(); }
-  bool IsCompleted() override { return true; }
-  bool IsRunning() override { return true; }
-
- private:
-  std::shared_ptr<JobThread> thread_;
-};
-
 TestPlatform::TestPlatform()
     : foreground_task_runner_(std::make_unique<TestTaskRunner>()) {}
 
@@ -89,9 +122,10 @@ std::unique_ptr<v8::JobHandle> TestPlatform::PostJob(
     v8::TaskPriority, std::unique_ptr<v8::JobTask> job_task) {
   if (AreBackgroundTasksDisabled()) return {};
 
-  auto thread = std::make_shared<JobThread>(std::move(job_task));
-  job_threads_.push_back(thread);
-  return std::make_unique<TestJobHandle>(std::move(thread));
+  std::shared_ptr<TestJob> job =
+      DefaultJobFactory<TestJob>::Create(std::move(job_task));
+  jobs_.push_back(job);
+  return std::make_unique<TestJob::JobHandle>(std::move(job));
 }
 
 double TestPlatform::MonotonicallyIncreasingTime() {
@@ -104,10 +138,10 @@ void TestPlatform::WaitAllForegroundTasks() {
 }
 
 void TestPlatform::WaitAllBackgroundTasks() {
-  for (auto& thread : job_threads_) {
-    thread->Join();
+  for (auto& job : jobs_) {
+    job->Join();
   }
-  job_threads_.clear();
+  jobs_.clear();
 }
 
 TestPlatform::DisableBackgroundTasksScope::DisableBackgroundTasksScope(
