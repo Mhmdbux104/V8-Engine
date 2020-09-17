@@ -52,6 +52,24 @@
       "revId": "4bfa5dc82723b3c8ce78fd51beb5df1c4ba826f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad1e8d0_af623311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-09-17T16:02:25Z",
+      "side": 1,
+      "message": "This CL has been cherry-picked to 8.6: https://chromium-review.googlesource.com/c/v8/v8/+/2416889",
+      "parentUuid": "5254253d_36ea0153",
+      "revId": "4bfa5dc82723b3c8ce78fd51beb5df1c4ba826f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
