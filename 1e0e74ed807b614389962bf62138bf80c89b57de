@@ -16,6 +16,29 @@
       "revId": "1e0e74ed807b614389962bf62138bf80c89b57de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f85871b_32c7e73c",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-17T16:46:43Z",
+      "side": 1,
+      "message": "Is the intention here:\n1. bail out to TurboFan for this function?\n2. or would you like to let the caller (in liftoff-compiler) generate a runtime call to handle this operation? \n\nIf 1. this is fine.\nIf 2. you can remove the bailout, and return false. (the caller checks the return value, if false it will generate runtime call).",
+      "range": {
+        "startLine": 2219,
+        "startChar": 2,
+        "endLine": 2219,
+        "endChar": 9
+      },
+      "revId": "1e0e74ed807b614389962bf62138bf80c89b57de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
