@@ -33,6 +33,24 @@
       "revId": "e549bacd0735129b214b770a5e03ee6922326fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f7bda77_48723f92",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-17T15:00:55Z",
+      "side": 1,
+      "message": "The handler_updated could become true because of the IsTransitionOfMonomorphicTarget() below and then we could see the same map later in the loop causing the DCHECK to fail. I don\u0027t think this is safe.",
+      "parentUuid": "0c748a25_29b20285",
+      "revId": "e549bacd0735129b214b770a5e03ee6922326fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
