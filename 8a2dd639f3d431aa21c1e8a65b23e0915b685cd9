@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9e5adca_88a60551",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-17T10:53:51Z",
+      "side": 1,
+      "message": "I filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d10927\n\nPlease add the following line for tracking CLs:\nBug: v8:10927",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "8a2dd639f3d431aa21c1e8a65b23e0915b685cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fe78dab_18d1f67a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -13,6 +36,23 @@
       "writtenOn": "2020-09-17T10:19:27Z",
       "side": 1,
       "message": "Hi Michael, Ulan,\n\nCan you see if this is a good place to put the wrappers? Since Starboard might be the only platform to make use of the wrappers, I wonder if it is better to just define the implementation here instead of introducing more code to base/platform/.\n\nIf it looks OK, I\u0027ll add more memory wrappers to this CL.\n\nThanks.",
+      "revId": "8a2dd639f3d431aa21c1e8a65b23e0915b685cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30c7f600_32d791d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-17T10:53:51Z",
+      "side": 1,
+      "message": "I wonder if we should introduce \"base/wrappers.h\" to hold all wrappers?\nOtherwise, we would need to scatter the wrappers in different headers files because \"fopen\" doesn\u0027t seem to fit memory.h.\n\nMichael, wdyt?",
       "revId": "8a2dd639f3d431aa21c1e8a65b23e0915b685cd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
