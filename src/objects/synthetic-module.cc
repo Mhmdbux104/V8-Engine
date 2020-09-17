@@ -116,7 +116,7 @@ MaybeHandle<Object> SyntheticModule::Evaluate(Isolate* isolate,
            Utils::ToLocal(Handle<Module>::cast(module)))
            .ToLocal(&result)) {
     isolate->PromoteScheduledException();
-    module->RecordErrorUsingPendingException(isolate);
+    Module::RecordErrorUsingPendingException(isolate, module);
     return MaybeHandle<Object>();
   }
 
