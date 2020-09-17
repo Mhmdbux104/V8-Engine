@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d74a7ac_c4f652c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-17T12:41:59Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f3cd5b0b9c6abf6c865336759c305b2cfc0f8239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8c9ab06_efd2cc95",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-17T12:41:59Z",
+      "side": 1,
+      "message": "I would like to make this code symmetric with TearDownAndGetLogFile(), but I can\u0027t lock the mutex here because of potential deadlocks reported by TSAN. That\u0027s why the mutex is only locked at the very end.\n\nThe problem being that AddCodeEventListener uses a Mutex inside. In this function we would then first lock log_-\u003emutex() and then the mutex in AddCodeEventListener. CodeCreateEvent locks them in reversed order.",
+      "revId": "f3cd5b0b9c6abf6c865336759c305b2cfc0f8239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
