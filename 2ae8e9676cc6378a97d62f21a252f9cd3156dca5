@@ -39,6 +39,30 @@
       "revId": "2ae8e9676cc6378a97d62f21a252f9cd3156dca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "339a2940_e1d14296",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3912,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-17T06:54:51Z",
+      "side": 1,
+      "message": "Yep. This is either the hole or a JSObject.",
+      "parentUuid": "d236656f_0e1b50b1",
+      "range": {
+        "startLine": 3912,
+        "startChar": 0,
+        "endLine": 3912,
+        "endChar": 21
+      },
+      "revId": "2ae8e9676cc6378a97d62f21a252f9cd3156dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
