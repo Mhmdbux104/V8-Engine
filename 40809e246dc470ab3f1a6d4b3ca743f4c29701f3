@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebb376fe_35ab6164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-17T13:33:41Z",
+      "side": 1,
+      "message": "Hi folks, PTAL at this stripped down version of the double parameters support - it\u0027s only about x64. The rest of the platforms will come later.",
+      "revId": "40809e246dc470ab3f1a6d4b3ca743f4c29701f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
