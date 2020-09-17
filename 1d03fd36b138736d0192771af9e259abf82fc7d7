@@ -73,6 +73,30 @@
       "revId": "1d03fd36b138736d0192771af9e259abf82fc7d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e4f1d44_08e36719",
+        "filename": "src/builtins/builtins-async-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-17T08:52:05Z",
+      "side": 1,
+      "message": "I just double checked, it recursively sets properties on the module tree and resolves a promise, same for AsyncModuleExecutionRejected.",
+      "parentUuid": "863f6b0b_f25afec9",
+      "range": {
+        "startLine": 15,
+        "startChar": 59,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "1d03fd36b138736d0192771af9e259abf82fc7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
