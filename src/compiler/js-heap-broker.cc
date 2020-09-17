@@ -2002,12 +2002,14 @@ class CodeData : public HeapObjectData {
  public:
   CodeData(JSHeapBroker* broker, ObjectData** storage, Handle<Code> object)
       : HeapObjectData(broker, storage, object),
-        inlined_bytecode_size_(object->inlined_bytecode_size()) {}
+        inlined_bytecode_size_(object->synchronized_inlined_bytecode_size()) {
+    DCHECK(!FLAG_turbo_direct_heap_access);
+  }
 
-  unsigned inlined_bytecode_size() const { return inlined_bytecode_size_; }
+  uint32_t inlined_bytecode_size() const { return inlined_bytecode_size_; }
 
  private:
-  unsigned const inlined_bytecode_size_;
+  uint32_t const inlined_bytecode_size_;
 };
 
 #define DEFINE_IS(Name)                                                 \
@@ -3414,8 +3416,6 @@ BIMODAL_ACCESSOR(Map, Object, GetConstructor)
 BIMODAL_ACCESSOR(Map, HeapObject, GetBackPointer)
 BIMODAL_ACCESSOR_C(Map, bool, is_abandoned_prototype_map)
 
-BIMODAL_ACCESSOR_C(Code, unsigned, inlined_bytecode_size)
-
 #define DEF_NATIVE_CONTEXT_ACCESSOR(type, name) \
   BIMODAL_ACCESSOR(NativeContext, type, name)
 BROKER_NATIVE_CONTEXT_FIELDS(DEF_NATIVE_CONTEXT_ACCESSOR)
@@ -4405,6 +4405,13 @@ base::Optional<PropertyCellRef> JSGlobalObjectRef::GetPropertyCell(
       broker(), name.data(), policy);
   if (property_cell_data == nullptr) return base::nullopt;
   return PropertyCellRef(broker(), property_cell_data);
+}
+
+uint32_t CodeRef::synchronized_inlined_bytecode_size() const {
+  IF_ACCESS_FROM_HEAP_C(synchronized_inlined_bytecode_size);
+  // After serialization, inlined_bytecode_size is const so there is no need to
+  // have synchronization.
+  return ObjectRef::data()->AsCode()->inlined_bytecode_size();
 }
 
 bool CanInlineElementAccess(MapRef const& map) {

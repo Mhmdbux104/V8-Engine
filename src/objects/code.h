@@ -159,8 +159,7 @@ class Code : public HeapObject {
   inline void set_builtin_index(int id);
   inline bool is_builtin() const;
 
-  inline unsigned inlined_bytecode_size() const;
-  inline void set_inlined_bytecode_size(unsigned size);
+  DECL_SYNCHRONIZED_PRIMITIVE_ACCESSORS(inlined_bytecode_size, uint32_t)
 
   inline bool has_safepoint_info() const;
 

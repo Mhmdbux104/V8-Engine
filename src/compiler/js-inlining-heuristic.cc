@@ -201,11 +201,12 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
       can_inline_candidate = true;
       BytecodeArrayRef bytecode = candidate.bytecode[i].value();
       candidate.total_size += bytecode.length();
-      unsigned inlined_bytecode_size = 0;
+      uint32_t inlined_bytecode_size = 0;
       if (candidate.functions[i].has_value()) {
         JSFunctionRef function = candidate.functions[i].value();
         if (function.HasAttachedOptimizedCode()) {
-          inlined_bytecode_size = function.code().inlined_bytecode_size();
+          inlined_bytecode_size =
+              function.code().synchronized_inlined_bytecode_size();
           candidate.total_size += inlined_bytecode_size;
         }
       }
@@ -794,7 +795,7 @@ void JSInliningHeuristic::PrintCandidates() {
           JSFunctionRef function = candidate.functions[i].value();
           if (function.HasAttachedOptimizedCode()) {
             os << ", existing opt code's inlined bytecode size: "
-               << function.code().inlined_bytecode_size();
+               << function.code().synchronized_inlined_bytecode_size();
           }
         }
       } else {

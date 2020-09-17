@@ -448,15 +448,16 @@ void Code::set_builtin_index(int index) {
 
 bool Code::is_builtin() const { return builtin_index() != -1; }
 
-unsigned Code::inlined_bytecode_size() const {
-  DCHECK(CodeKindIsOptimizedJSFunction(kind()) ||
-         ReadField<unsigned>(kInlinedBytecodeSizeOffset) == 0);
-  return ReadField<unsigned>(kInlinedBytecodeSizeOffset);
+uint32_t Code::synchronized_inlined_bytecode_size() const {
+  uint32_t result =
+      ACQUIRE_READ_UINT32_FIELD(*this, kInlinedBytecodeSizeOffset);
+  DCHECK(CodeKindIsOptimizedJSFunction(kind()) || result == 0);
+  return result;
 }
 
-void Code::set_inlined_bytecode_size(unsigned size) {
-  DCHECK(CodeKindIsOptimizedJSFunction(kind()) || size == 0);
-  WriteField<unsigned>(kInlinedBytecodeSizeOffset, size);
+void Code::synchronized_set_inlined_bytecode_size(uint32_t value) {
+  DCHECK(CodeKindIsOptimizedJSFunction(kind()) || value == 0);
+  RELEASE_WRITE_UINT32_FIELD(*this, kInlinedBytecodeSizeOffset, value)
 }
 
 bool Code::has_safepoint_info() const {

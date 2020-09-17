@@ -66,6 +66,7 @@ enum class OddballType : uint8_t {
   V(ArrayBoilerplateDescription)                    \
   V(BigInt)                                         \
   V(Cell)                                           \
+  V(Code)                                           \
   V(HeapNumber)                                     \
   V(TemplateObjectDescription)
 
@@ -98,7 +99,6 @@ enum class OddballType : uint8_t {
   /* Subtypes of HeapObject */                \
   V(AllocationSite)                           \
   V(CallHandlerInfo)                          \
-  V(Code)                                     \
   V(DescriptorArray)                          \
   V(FeedbackCell)                             \
   V(FeedbackVector)                           \
@@ -928,7 +928,7 @@ class CodeRef : public HeapObjectRef {
 
   Handle<Code> object() const;
 
-  unsigned inlined_bytecode_size() const;
+  uint32_t synchronized_inlined_bytecode_size() const;
 };
 
 class InternalizedStringRef : public StringRef {
