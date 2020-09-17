@@ -39,6 +39,30 @@
       "revId": "0c3223f6d730807da3cbda2fc8d1ded83ac56ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e756f43f_3c65a745",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-17T17:24:02Z",
+      "side": 1,
+      "message": "I\u0027m not following, could you explain? What is the expected order?\n\nI\u0027d think that we might need to synchronize on the store of a Code object into a JSFunction. We might have missed something in the previous CLs. Let\u0027s chat tomorrow.",
+      "parentUuid": "d1855595_ce35145c",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 48
+      },
+      "revId": "0c3223f6d730807da3cbda2fc8d1ded83ac56ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
