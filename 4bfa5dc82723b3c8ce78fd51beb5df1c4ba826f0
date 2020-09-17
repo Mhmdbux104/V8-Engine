@@ -34,6 +34,24 @@
       "revId": "4bfa5dc82723b3c8ce78fd51beb5df1c4ba826f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5254253d_36ea0153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-09-17T01:23:07Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with chrome\u0027s release process, wont\u0027t chrome86 always get latest v8-8.6? If so, I think just cherrypick this CL to v8-8.6 is okay. Thanks!",
+      "parentUuid": "3c4d4cc4_52fd9482",
+      "revId": "4bfa5dc82723b3c8ce78fd51beb5df1c4ba826f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
