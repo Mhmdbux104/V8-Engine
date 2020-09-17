@@ -67,6 +67,24 @@
       "revId": "1517bfb77e67d6913d1d67f70d9d95c4f8e366c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a205d196_7bd381bd",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-17T14:34:07Z",
+      "side": 1,
+      "message": "Yes, the reason is that FuncData is just in c-api.cc and not exposed in any header.",
+      "parentUuid": "c3979cda_fc31ffaa",
+      "revId": "1517bfb77e67d6913d1d67f70d9d95c4f8e366c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
