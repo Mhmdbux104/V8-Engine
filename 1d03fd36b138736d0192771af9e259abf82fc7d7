@@ -33,6 +33,46 @@
       "revId": "1d03fd36b138736d0192771af9e259abf82fc7d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f0d36a9_a92dda4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-17T07:56:39Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "1d03fd36b138736d0192771af9e259abf82fc7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "863f6b0b_f25afec9",
+        "filename": "src/builtins/builtins-async-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-17T07:56:39Z",
+      "side": 1,
+      "message": "To double check since it was a global handle before: AsyncModuleExecutionFulfilled does not store |module| in a data-structure that outlives HandleScope, right?",
+      "range": {
+        "startLine": 15,
+        "startChar": 59,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "1d03fd36b138736d0192771af9e259abf82fc7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
