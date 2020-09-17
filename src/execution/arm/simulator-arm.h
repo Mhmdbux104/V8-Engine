@@ -29,6 +29,10 @@
 namespace v8 {
 namespace internal {
 
+namespace compiler {
+class CallDescriptor;
+}
+
 class CachePage {
  public:
   static const int LINE_VALID = 0;
@@ -242,6 +246,63 @@ class Simulator : public SimulatorBase {
     return VariadicCall<Return>(this, &Simulator::CallImpl, entry, args...);
   }
 
+  struct ArgValue {
+    union Storage {
+      int i_value;
+      double d_value;
+    };
+
+    int GetInt() const {
+      DCHECK(!isFP);
+      return value.i_value;
+    }
+    double GetDouble() const {
+      DCHECK(isFP);
+      return value.d_value;
+    }
+
+    Storage value;
+    bool isFP = false;
+  };
+
+  template <typename T>
+  ArgValue CreateValue(T raw_value) {
+    UNREACHABLE();
+  }
+
+  template <>
+  ArgValue CreateValue(int raw_value) {
+    ArgValue ret;
+    ret.value.i_value = raw_value;
+    ret.isFP = false;
+    return ret;
+  }
+
+  template <>
+  ArgValue CreateValue(double raw_value) {
+    ArgValue ret;
+    ret.value.d_value = raw_value;
+    ret.isFP = true;
+    return ret;
+  }
+
+  template <typename Return, typename... Args>
+  Return CallGeneric(Address entry, Args... args) {
+    // EncodedCSignature signature = GetSignatureForTarget(entry);
+    std::array<ArgValue, sizeof...(args)> args_arr{{CreateValue(args)...}};
+    int num_FP_params = 0;
+    for (ArgValue arg : args_arr) {
+      num_FP_params += (arg.isFP ? 1 : 0);
+    }
+    if (num_FP_params > 0) {
+      return ConvertReturn<Return>(
+          CallGenericImpl(entry, args_arr.size() - num_FP_params, num_FP_params,
+                          args_arr.data()));
+    } else {
+      return VariadicCall<Return>(this, &Simulator::CallImpl, entry, args...);
+    }
+  }
+
   // Alternative: call a 2-argument double function.
   template <typename Return>
   Return CallFP(Address entry, double d0, double d1) {
@@ -279,6 +340,31 @@ class Simulator : public SimulatorBase {
 #endif
   }
 
+  // This structure represents whether the parameters for a given function
+  // should be read from general purpose or FP registers. parameter_count =
+  // 255 represents "invalid" signature, a placeholder for non-existing
+  // elements in the mapping.
+  struct EncodedCSignature {
+    uint32_t bitfield = 0;  // Bit i is set if floating point, unset if not.
+    int parameter_count = 255;
+
+    bool IsFloat(int index) const;
+    void SetFloat(int index);
+    bool IsValid() const { return parameter_count < 255; }
+
+    static EncodedCSignature kInvalid;
+  };
+
+  static EncodedCSignature EncodeSignature(compiler::CallDescriptor* desc);
+
+  // The following 2 methods are used to add/query the signature for a given
+  // target function. Adding is supposed to happen whenever one compiles a
+  // builtin function and the query is used by the simulator itself. It comes
+  // with a predefined set of supported signatures, which correspond to
+  // functions from tests (see uses of {AddSignatureForTarget}).
+  void AddSignatureForTarget(Address target, EncodedCSignature signature);
+  EncodedCSignature GetSignatureForTarget(Address target);
+
  private:
   enum special_values {
     // Known bad pc value to ensure that the simulator does not execute
@@ -294,6 +380,9 @@ class Simulator : public SimulatorBase {
   V8_EXPORT_PRIVATE intptr_t CallImpl(Address entry, int argument_count,
                                       const intptr_t* arguments);
   intptr_t CallFPImpl(Address entry, double d0, double d1);
+
+  intptr_t CallGenericImpl(Address entry, int gp_arguments_count,
+                           int fp_arguments_count, const ArgValue* arguments);
 
   // Unsupported instructions use Format to print an error and stop execution.
   void Format(Instruction* instr, const char* format);
@@ -570,6 +659,9 @@ class Simulator : public SimulatorBase {
 
   LocalMonitor local_monitor_;
   GlobalMonitor::Processor global_monitor_processor_;
+
+  typedef std::unordered_map<Address, EncodedCSignature> TargetToSignatureTable;
+  TargetToSignatureTable target_to_signature_table_;
 };
 
 }  // namespace internal

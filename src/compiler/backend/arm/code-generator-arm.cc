@@ -894,7 +894,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       if (instr->InputAt(0)->IsImmediate()) {
         ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_parameters);
+        if (linkage() && linkage()->GetIncomingDescriptor() &&
+            linkage()->GetIncomingDescriptor()->IsCFunctionCall()) {
+          MachineSignature* signature =
+              linkage()->GetIncomingDescriptor()->GetMachineSignature(zone());
+          CHECK(signature);
+          int num_gp_params = 0, num_fp_params = 0;
+          for (int i = 0; i < static_cast<int>(signature->parameter_count());
+               ++i) {
+            MachineType type =
+                linkage()->GetIncomingDescriptor()->GetParameterType(i);
+            if (IsFloatingPoint(type.representation())) {
+              ++num_fp_params;
+            } else {
+              ++num_gp_params;
+            }
+          }
+          CHECK_EQ(num_gp_params + num_fp_params, num_parameters);
+          __ CallCFunction(ref, num_gp_params, num_fp_params);
+        } else {
+          __ CallCFunction(ref, num_parameters, 0);
+        }
       } else {
         Register func = i.InputRegister(0);
         __ CallCFunction(func, num_parameters);
@@ -1823,7 +1843,19 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kArmPoke: {
       int const slot = MiscField::decode(instr->opcode());
-      __ str(i.InputRegister(0), MemOperand(sp, slot * kSystemPointerSize));
+      if (instr->InputAt(0)->IsFPRegister()) {
+        LocationOperand* op = LocationOperand::cast(instr->InputAt(0));
+        if (op->representation() == MachineRepresentation::kFloat64) {
+          __ vstr(i.InputDoubleRegister(0),
+                  MemOperand(sp, slot * kSystemPointerSize));
+        } else {
+          DCHECK_EQ(MachineRepresentation::kFloat32, op->representation());
+          __ vstr(i.InputFloatRegister(0),
+                  MemOperand(sp, slot * kSystemPointerSize));
+        }
+      } else {
+        __ str(i.InputRegister(0), MemOperand(sp, slot * kSystemPointerSize));
+      }
       DCHECK_EQ(LeaveCC, i.OutputSBit());
       break;
     }
