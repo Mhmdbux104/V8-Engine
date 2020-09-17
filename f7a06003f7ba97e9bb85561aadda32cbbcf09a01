@@ -16,6 +16,46 @@
       "revId": "f7a06003f7ba97e9bb85561aadda32cbbcf09a01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ece0c3a_986aab8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-17T13:24:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f7a06003f7ba97e9bb85561aadda32cbbcf09a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "001c0548_4e2a1050",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-17T13:24:10Z",
+      "side": 1,
+      "message": "Do we need to check is_logging here?",
+      "range": {
+        "startLine": 1434,
+        "startChar": 7,
+        "endLine": 1434,
+        "endChar": 19
+      },
+      "revId": "f7a06003f7ba97e9bb85561aadda32cbbcf09a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
