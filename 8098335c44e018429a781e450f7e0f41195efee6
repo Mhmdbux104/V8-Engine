@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9503005e_378245dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-17T21:43:53Z",
+      "side": 1,
+      "message": "Awesome! Now that it\u0027s implemented in debug_helper, could you please add a test? We have a file test-debug-helper.cc for testing the things exported by debug-helper; a new case could go there. Unfortunately, writing a stack frame analysis test requires rather a lot of work to get the stack set up, but eventually we\u0027ll be happy that it exists. Roughly speaking, we want to get the stack into a state where our test C++ code called into a JS function which called into another C++ function, and then this second C++ function can:\n\n1. Iterate the stack to get the stack pointer and frame pointer of the first JS frame it finds\n2. Call the new debug_helper function to get info about the frame\n3. Verify that the returned JSFunction value matches the function we know to be running (or maybe just remember the value of the running function, which can then get checked by the first C++ function after exiting from JS if that\u0027s easier)\n\nI see that THREADED_TEST(StackIteration) in test-accessors.cc does most of these steps; it might be a useful starting point.",
+      "revId": "8098335c44e018429a781e450f7e0f41195efee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b20d3a8_6e3a4541",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-17T21:43:53Z",
+      "side": 1,
+      "message": "Why do we need the value to be non-zero here? I think `if (validity \u003d\u003d d::MemoryAccessResult::kOk)` would be plenty.",
+      "range": {
+        "startLine": 644,
+        "startChar": 6,
+        "endLine": 644,
+        "endChar": 15
+      },
+      "revId": "8098335c44e018429a781e450f7e0f41195efee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25c888f2_a2e0e8fc",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-17T21:43:53Z",
+      "side": 1,
+      "message": "Can we remove this, and just call it context_or_frame_type from the beginning (rather than value)?",
+      "revId": "8098335c44e018429a781e450f7e0f41195efee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
