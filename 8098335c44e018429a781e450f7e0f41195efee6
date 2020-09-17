@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "13f9f84e_ca1924d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-17T23:37:16Z",
+      "side": 1,
+      "message": "thanks Seth! Please let me know if the cctest is good enough 😊",
+      "parentUuid": "9503005e_378245dd",
+      "revId": "8098335c44e018429a781e450f7e0f41195efee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b20d3a8_6e3a4541",
         "filename": "tools/debug_helper/get-object-properties.cc",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "95ee8d32_5785d8d2",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-17T23:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b20d3a8_6e3a4541",
+      "range": {
+        "startLine": 644,
+        "startChar": 6,
+        "endLine": 644,
+        "endChar": 15
+      },
+      "revId": "8098335c44e018429a781e450f7e0f41195efee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25c888f2_a2e0e8fc",
         "filename": "tools/debug_helper/get-object-properties.cc",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "8098335c44e018429a781e450f7e0f41195efee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5054dda_c2740366",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-17T23:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25c888f2_a2e0e8fc",
+      "revId": "8098335c44e018429a781e450f7e0f41195efee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
