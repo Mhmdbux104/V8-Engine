@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8ea6ca3_28b3b57b",
+        "filename": "src/wasm/baseline/ppc/liftoff-assembler-ppc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-17T16:39:13Z",
+      "side": 1,
+      "message": "return true indicates that this is handled, so there will be no runtime support code generated, is that the intention?",
+      "range": {
+        "startLine": 707,
+        "startChar": 9,
+        "endLine": 707,
+        "endChar": 13
+      },
+      "revId": "c436607b3cca8b73ec63f4be5a7f5c9372c7abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
