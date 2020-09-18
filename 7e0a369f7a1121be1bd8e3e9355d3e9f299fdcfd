@@ -16,6 +16,23 @@
       "revId": "7e0a369f7a1121be1bd8e3e9355d3e9f299fdcfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fb5d380_9590b7d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-18T06:51:12Z",
+      "side": 1,
+      "message": "Hey, I gave the +1 but apparently forgot to reply, apologies. LGTM.",
+      "revId": "7e0a369f7a1121be1bd8e3e9355d3e9f299fdcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
