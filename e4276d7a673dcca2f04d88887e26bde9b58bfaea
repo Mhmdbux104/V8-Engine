@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a3b1a8e_e7599228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-18T14:54:32Z",
+      "side": 1,
+      "message": "Thanks! this looks even better. lgtm with a small suggestion.",
+      "revId": "e4276d7a673dcca2f04d88887e26bde9b58bfaea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8670d065_85913aae",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-18T14:54:32Z",
+      "side": 1,
+      "message": "Maybe a DCHECK here that i is less than maps_and_handlers.size().",
+      "revId": "e4276d7a673dcca2f04d88887e26bde9b58bfaea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
