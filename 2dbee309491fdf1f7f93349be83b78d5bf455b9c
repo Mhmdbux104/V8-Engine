@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "f94001bf_8e52776f",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-18T07:17:08Z",
+      "side": 1,
+      "message": "corrected:\nif (!module-\u003eIsSourceTextModule()) {\n  DCHECK(module-\u003eIsSyntheticModule());\n  return;\n}",
+      "parentUuid": "2bb64f01_66b83abb",
+      "revId": "2dbee309491fdf1f7f93349be83b78d5bf455b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85a7327a_c7f5eed6",
         "filename": "src/objects/module.cc",
         "patchSetId": 5
