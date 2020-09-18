@@ -51,6 +51,24 @@
       "revId": "e549bacd0735129b214b770a5e03ee6922326fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a283e0_fb92a942",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-18T09:22:03Z",
+      "side": 1,
+      "message": "Interesting! Indeed this could happen.\nIt seems that in the old code we would update the \"IsTransitionOfMonomorphicTarget()\" entry ONLY if we didn\u0027t see the exact map. While in the new code we are going to update only one of them or both.\n\nProbably we should push map and handler at line 580 and keep the handler_to_overwrite logic.",
+      "parentUuid": "4f7bda77_48723f92",
+      "revId": "e549bacd0735129b214b770a5e03ee6922326fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
