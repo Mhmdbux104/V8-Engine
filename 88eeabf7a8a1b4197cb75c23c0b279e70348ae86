@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "110535bc_c3764ac7",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-18T13:58:49Z",
+      "side": 1,
+      "message": "We are type checking an external table declaration here, and the tested type is the one parsed just above. Later, we may only import correct tables, but this declaration should still not be allowed.",
+      "parentUuid": "f8f5d6da_02d72beb",
+      "range": {
+        "startLine": 641,
+        "startChar": 10,
+        "endLine": 641,
+        "endChar": 64
+      },
+      "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50a1c1de_77dba530",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 4
@@ -79,6 +103,30 @@
       "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd2b379_8a70c167",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-18T13:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a1c1de_77dba530",
+      "range": {
+        "startLine": 1920,
+        "startChar": 10,
+        "endLine": 1920,
+        "endChar": 14
+      },
+      "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +173,30 @@
       "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c33027db_93e6ae12",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-18T13:58:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d11bf1e_8a0afa15",
+      "range": {
+        "startLine": 221,
+        "startChar": 37,
+        "endLine": 221,
+        "endChar": 48
+      },
+      "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
