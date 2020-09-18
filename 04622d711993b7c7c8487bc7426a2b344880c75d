@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3fdbca3_0decbb4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-18T15:43:41Z",
+      "side": 1,
+      "message": "Hello Jakob,\n\nIn https://crrev.com/c/2388742 , you indicated that you expected my CR +1 to be sufficient for landing a change to tools/debug_helper. In that case, would you like me to be listed as an owner?",
+      "revId": "04622d711993b7c7c8487bc7426a2b344880c75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
