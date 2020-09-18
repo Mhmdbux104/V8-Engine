@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "bf672a65_ea01a2e4",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-18T16:12:22Z",
+      "side": 1,
+      "message": "I made flushing weak_objects conditional. This way only Pause() will trigger it and not yielding because of scheduling.\nDo you think it\u0027s worth splitting Pause()? I\u0027m not sure which cases require flushing of weak_objects.",
+      "parentUuid": "f3f8c656_45b05b10",
+      "range": {
+        "startLine": 488,
+        "startChar": 4,
+        "endLine": 500,
+        "endChar": 76
+      },
+      "revId": "2697cf1414e1228cb70d3f9c860243081c5309ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b9d7219_1dfd486c",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 9
@@ -175,6 +199,30 @@
       "revId": "2697cf1414e1228cb70d3f9c860243081c5309ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ab6cab_5b390cf9",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-18T16:12:22Z",
+      "side": 1,
+      "message": "Concurrent marking is never Join()ed, but IncrementalMarking::Step() would make progress on the main thread, so it should be good.",
+      "parentUuid": "4544d2fe_87643ac6",
+      "range": {
+        "startLine": 516,
+        "startChar": 52,
+        "endLine": 516,
+        "endChar": 60
+      },
+      "revId": "2697cf1414e1228cb70d3f9c860243081c5309ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
