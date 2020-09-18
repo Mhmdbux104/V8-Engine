@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "f3f8c656_45b05b10",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-18T15:08:52Z",
+      "side": 1,
+      "message": "They are not important for progress.\n\nWhen Scavenger pauses concurrent markers, all their local worklists need to be flushed because scavenger is going to fix-up pointers there.\n\nSo we will probably need different types of Pause()",
+      "parentUuid": "13a694f4_55fde709",
+      "range": {
+        "startLine": 488,
+        "startChar": 4,
+        "endLine": 500,
+        "endChar": 76
+      },
+      "revId": "2697cf1414e1228cb70d3f9c860243081c5309ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b9d7219_1dfd486c",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 9
@@ -130,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "4544d2fe_87643ac6",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-18T15:08:52Z",
+      "side": 1,
+      "message": "That could happen in theory, but is unlikely.\n\nEven if we think that job is completed, the main thread will discover the objects when it does Join(), right? So this will not affect correctness, but may increase the main thread time?\n\nIf so, then doing it in a separate CL should be okay.",
+      "parentUuid": "ec5bc787_a50f16aa",
+      "range": {
+        "startLine": 516,
+        "startChar": 52,
+        "endLine": 516,
+        "endChar": 60
+      },
+      "revId": "2697cf1414e1228cb70d3f9c860243081c5309ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7df5f8cc_ce0451e1",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 9
@@ -165,6 +213,30 @@
       "side": 1,
       "message": "It was originally 2 but clemensb@ changed it to NumberOfWorkerThreads() to avoid regressions.\nThat\u0027s in default-platform. Meanwhile, Chrome will use as many thread as there are available.",
       "parentUuid": "7df5f8cc_ce0451e1",
+      "range": {
+        "startLine": 527,
+        "startChar": 20,
+        "endLine": 527,
+        "endChar": 32
+      },
+      "revId": "2697cf1414e1228cb70d3f9c860243081c5309ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "390e690d_2b6a7d12",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-18T15:08:52Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "aae0a303_88f65802",
       "range": {
         "startLine": 527,
         "startChar": 20,
