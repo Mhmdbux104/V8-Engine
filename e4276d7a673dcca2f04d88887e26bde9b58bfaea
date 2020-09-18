@@ -33,6 +33,24 @@
       "revId": "e4276d7a673dcca2f04d88887e26bde9b58bfaea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5f06ab_7490a549",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-18T15:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8670d065_85913aae",
+      "revId": "e4276d7a673dcca2f04d88887e26bde9b58bfaea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
