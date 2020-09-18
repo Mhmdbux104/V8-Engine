@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4779496_434533af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-18T01:09:05Z",
+      "side": 1,
+      "message": "Looking great! Just two more small comments.",
+      "revId": "78c520912c1b517fb1f2a013403d69838b46ed19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f49b931a_252b115c",
+        "filename": "test/cctest/test-debug-helper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-18T01:09:05Z",
+      "side": 1,
+      "message": "Rather than passing in props-\u003eproperties[0]-\u003eaddress as the expected value, could we pass something from the StackFrame? I don\u0027t have the code open right now, but I hope we could do something like `frame-\u003eas_java_script_frame()-\u003ejs_function().ptr()`. That way, we\u0027re comparing the result from the StackFrameIterator (which is used and tested elsewhere) with the result from debug_helper.",
+      "revId": "78c520912c1b517fb1f2a013403d69838b46ed19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a126777_3c51f7bd",
+        "filename": "test/cctest/test-debug-helper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-18T01:09:05Z",
+      "side": 1,
+      "message": "nit: we probably don\u0027t need to run it 100 times",
+      "revId": "78c520912c1b517fb1f2a013403d69838b46ed19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

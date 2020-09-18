@@ -33,6 +33,24 @@
       "revId": "3e32c967ad8367d226eb4a1e84b081984b04f27e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd250264_f26e9bfb",
+        "filename": "tools/v8windbg/src/local-variables.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-18T01:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16da7742_18c3072d",
+      "revId": "3e32c967ad8367d226eb4a1e84b081984b04f27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
