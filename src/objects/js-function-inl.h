@@ -119,12 +119,12 @@ AbstractCode JSFunction::abstract_code() {
 int JSFunction::length() { return shared().length(); }
 
 Code JSFunction::code() const {
-  return Code::cast(RELAXED_READ_FIELD(*this, kCodeOffset));
+  return Code::cast(ACQUIRE_READ_FIELD(*this, kCodeOffset));
 }
 
 void JSFunction::set_code(Code value) {
   DCHECK(!ObjectInYoungGeneration(value));
-  RELAXED_WRITE_FIELD(*this, kCodeOffset, value);
+  RELEASE_WRITE_FIELD(*this, kCodeOffset, value);
 #ifndef V8_DISABLE_WRITE_BARRIERS
   WriteBarrier::Marking(*this, RawField(kCodeOffset), value);
 #endif
@@ -132,7 +132,7 @@ void JSFunction::set_code(Code value) {
 
 void JSFunction::set_code_no_write_barrier(Code value) {
   DCHECK(!ObjectInYoungGeneration(value));
-  RELAXED_WRITE_FIELD(*this, kCodeOffset, value);
+  RELEASE_WRITE_FIELD(*this, kCodeOffset, value);
 }
 
 // TODO(ishell): Why relaxed read but release store?
@@ -272,7 +272,7 @@ bool JSFunction::NeedsResetDueToFlushedBytecode() {
   // called on a concurrent thread and the JSFunction might not be fully
   // initialized yet.
   Object maybe_shared = ACQUIRE_READ_FIELD(*this, kSharedFunctionInfoOffset);
-  Object maybe_code = RELAXED_READ_FIELD(*this, kCodeOffset);
+  Object maybe_code = ACQUIRE_READ_FIELD(*this, kCodeOffset);
 
   if (!maybe_shared.IsSharedFunctionInfo() || !maybe_code.IsCode()) {
     return false;
