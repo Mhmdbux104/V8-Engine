@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9028d1d3_b01e618d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-18T12:45:05Z",
+      "side": 1,
+      "message": "PTAL, the change compared to the last reland is tiny (patchset 1 - 2).",
+      "revId": "9cc06557b843c5a1332930b1028f420a2a295e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
