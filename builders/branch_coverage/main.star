@@ -422,6 +422,19 @@ in_category(
         properties = {"builder_group": "client.v8"},
     ),
     branch_coverage_builder(
+        name = "V8 Linux64 TSAN - no concurrent marking - builder",
+        triggered_by_gitiles = True,
+        dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+        properties = {"build_config": "Release", "builder_group": "client.v8", "triggers": ["V8 Linux64 TSAN - no concurrent marking"]},
+        use_goma = GOMA.DEFAULT,
+    ),
+    branch_coverage_builder(
+        name = "V8 Linux64 TSAN - no concurrent marking",
+        triggered_by_gitiles = False,
+        dimensions = {"host_class": "multibot"},
+        properties = {"builder_group": "client.v8"},
+    ),
+    branch_coverage_builder(
         name = "V8 Linux - arm64 - sim - CFI",
         triggered_by_gitiles = True,
         dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
