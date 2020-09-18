@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5138f17_5a3cea6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-18T09:09:50Z",
+      "side": 1,
+      "message": "This also updates the shards to the same as on master. Which doesn\u0027t hurt as it scratches the timeout.\n\nI\u0027ll wait a bit with landing this to not trigger all bots in the same time.",
+      "revId": "187fd9430eaf2f970a5a27dc9c69df4ec916548a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
