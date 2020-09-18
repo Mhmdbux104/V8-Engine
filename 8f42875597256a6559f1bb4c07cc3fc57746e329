@@ -16,6 +16,46 @@
       "revId": "8f42875597256a6559f1bb4c07cc3fc57746e329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fb0f0a3_ee6fa7d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-18T11:40:08Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "8f42875597256a6559f1bb4c07cc3fc57746e329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d58a13d2_5858856c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-18T11:40:08Z",
+      "side": 1,
+      "message": "nit: if you added a constructor that includes value_beg_pos, you could change this to `emplace_back(pattern, value, value_beg_pos)` and skip a Declaration copy.",
+      "range": {
+        "startLine": 3937,
+        "startChar": 33,
+        "endLine": 3937,
+        "endChar": 45
+      },
+      "revId": "8f42875597256a6559f1bb4c07cc3fc57746e329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
