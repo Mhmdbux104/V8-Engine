@@ -16,6 +16,57 @@
       "revId": "2dbee309491fdf1f7f93349be83b78d5bf455b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d85f0e1_ed689c64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-18T07:15:46Z",
+      "side": 1,
+      "message": "lgtm with nits! 😊",
+      "revId": "2dbee309491fdf1f7f93349be83b78d5bf455b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bb64f01_66b83abb",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-18T07:15:46Z",
+      "side": 1,
+      "message": "please keep the check here!\nif (module-\u003eIsSourceTextModule()) {\n  DCHECK(module-\u003eIsSyntheticModule());\n  return;\n}",
+      "revId": "2dbee309491fdf1f7f93349be83b78d5bf455b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85a7327a_c7f5eed6",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-18T07:15:46Z",
+      "side": 1,
+      "message": "q: what is the difference in this change? why is the second one better?",
+      "revId": "2dbee309491fdf1f7f93349be83b78d5bf455b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
