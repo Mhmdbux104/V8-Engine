@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17c2f55d_75a57663",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-09-18T13:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c4520f_effc7520",
+      "range": {
+        "startLine": 1203,
+        "startChar": 21,
+        "endLine": 1203,
+        "endChar": 42
+      },
+      "revId": "8879c544a34b74fad20c6d85c5559615b9d4eee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "017921d1_06094b92",
         "filename": "infra/testing/builders.pyl",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "8879c544a34b74fad20c6d85c5559615b9d4eee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a760ff9c_e6ab8910",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-09-18T13:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "017921d1_06094b92",
+      "range": {
+        "startLine": 1211,
+        "startChar": 16,
+        "endLine": 1211,
+        "endChar": 25
+      },
+      "revId": "8879c544a34b74fad20c6d85c5559615b9d4eee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
