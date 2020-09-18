@@ -63,6 +63,30 @@
       "revId": "0c3223f6d730807da3cbda2fc8d1ded83ac56ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4e8ddd7_0e9a9b50",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-18T09:12:18Z",
+      "side": 1,
+      "message": "After offline discussion, removed this synchronization and added the synchronization on code setters and getters inside JSFunction",
+      "parentUuid": "e756f43f_3c65a745",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 48
+      },
+      "revId": "0c3223f6d730807da3cbda2fc8d1ded83ac56ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
