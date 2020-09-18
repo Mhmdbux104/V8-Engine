@@ -245,6 +245,24 @@
       "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5915a21_c800d77e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-18T11:26:13Z",
+      "side": 1,
+      "message": "If there is a fixed-point iteration, than all sgtm!",
+      "parentUuid": "a9c50a88_b33733ca",
+      "revId": "50a4580244c78f8e863f16d84345dd4562533cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
