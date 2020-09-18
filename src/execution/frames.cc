@@ -2332,8 +2332,12 @@ ArgumentsAdaptorFrameInfo::ArgumentsAdaptorFrameInfo(int translation_height) {
   frame_size_in_bytes_without_fixed_ =
       (parameters_count + ArgumentPaddingSlots(parameters_count)) *
       kSystemPointerSize;
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+  frame_size_in_bytes_ = frame_size_in_bytes_without_fixed_;
+#else
   frame_size_in_bytes_ = frame_size_in_bytes_without_fixed_ +
                          ArgumentsAdaptorFrameConstants::kFixedFrameSize;
+#endif
 }
 
 ConstructStubFrameInfo::ConstructStubFrameInfo(int translation_height,
