@@ -1055,7 +1055,7 @@ class JSNodeWrapperBase : public NodeWrapper {
 class JSUnaryOpNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSUnaryOpNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(JSOperator::IsUnaryWithFeedback(node->opcode()));
+    CONSTEXPR_CHECK(JSOperator::IsUnaryWithFeedback(node->opcode()));
   }
 
 #define INPUTS(V)            \
@@ -1072,7 +1072,7 @@ JS_UNOP_WITH_FEEDBACK(V)
 class JSBinaryOpNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSBinaryOpNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(JSOperator::IsBinaryWithFeedback(node->opcode()));
+    CONSTEXPR_CHECK(JSOperator::IsBinaryWithFeedback(node->opcode()));
   }
 
   const FeedbackParameter& Parameters() const {
@@ -1094,7 +1094,7 @@ JS_BINOP_WITH_FEEDBACK(V)
 class JSGetIteratorNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSGetIteratorNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSGetIterator);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSGetIterator);
   }
 
   const GetIteratorParameters& Parameters() const {
@@ -1111,7 +1111,7 @@ class JSGetIteratorNode final : public JSNodeWrapperBase {
 class JSCloneObjectNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSCloneObjectNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSCloneObject);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSCloneObject);
   }
 
   const CloneObjectParameters& Parameters() const {
@@ -1129,7 +1129,7 @@ class JSGetTemplateObjectNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSGetTemplateObjectNode(Node* node)
       : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSGetTemplateObject);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSGetTemplateObject);
   }
 
   const GetTemplateObjectParameters& Parameters() const {
@@ -1145,9 +1145,9 @@ class JSCreateLiteralOpNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSCreateLiteralOpNode(Node* node)
       : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSCreateLiteralArray ||
-                     node->opcode() == IrOpcode::kJSCreateLiteralObject ||
-                     node->opcode() == IrOpcode::kJSCreateLiteralRegExp);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSCreateLiteralArray ||
+                    node->opcode() == IrOpcode::kJSCreateLiteralObject ||
+                    node->opcode() == IrOpcode::kJSCreateLiteralRegExp);
   }
 
   const CreateLiteralParameters& Parameters() const {
@@ -1166,7 +1166,7 @@ using JSCreateLiteralRegExpNode = JSCreateLiteralOpNode;
 class JSHasPropertyNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSHasPropertyNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSHasProperty);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSHasProperty);
   }
 
   const PropertyAccess& Parameters() const {
@@ -1184,7 +1184,7 @@ class JSHasPropertyNode final : public JSNodeWrapperBase {
 class JSLoadPropertyNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSLoadPropertyNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSLoadProperty);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSLoadProperty);
   }
 
   const PropertyAccess& Parameters() const {
@@ -1202,7 +1202,7 @@ class JSLoadPropertyNode final : public JSNodeWrapperBase {
 class JSStorePropertyNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSStorePropertyNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSStoreProperty);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSStoreProperty);
   }
 
   const PropertyAccess& Parameters() const {
@@ -1312,7 +1312,7 @@ template <int kOpcode>
 class JSCallNodeBase final : public JSCallOrConstructNode {
  public:
   explicit constexpr JSCallNodeBase(Node* node) : JSCallOrConstructNode(node) {
-    CONSTEXPR_DCHECK(node->opcode() == kOpcode);
+    CONSTEXPR_CHECK(node->opcode() == kOpcode);
   }
 
   const CallParameters& Parameters() const {
@@ -1345,7 +1345,7 @@ class JSConstructNodeBase final : public JSCallOrConstructNode {
  public:
   explicit constexpr JSConstructNodeBase(Node* node)
       : JSCallOrConstructNode(node) {
-    CONSTEXPR_DCHECK(node->opcode() == kOpcode);
+    CONSTEXPR_CHECK(node->opcode() == kOpcode);
   }
 
   const ConstructParameters& Parameters() const {
@@ -1362,7 +1362,7 @@ class JSConstructNodeBase final : public JSCallOrConstructNode {
   STATIC_ASSERT(kNewTargetInputCount ==
                 JSCallOrConstructNode::kReceiverOrNewTargetInputCount);
 
-  int ArgumentCount() const {
+  int ArgumentCount() const override {
     // Note: The count reported by this function depends only on the parameter,
     // thus adding/removing inputs will not affect it.
     return Parameters().arity_without_implicit_args();
@@ -1378,7 +1378,7 @@ using JSConstructWithArrayLikeNode =
 class JSLoadNamedNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSLoadNamedNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSLoadNamed);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSLoadNamed);
   }
 
   const NamedAccess& Parameters() const { return NamedAccessOf(node()->op()); }
@@ -1394,7 +1394,7 @@ class JSLoadNamedFromSuperNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSLoadNamedFromSuperNode(Node* node)
       : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSLoadNamedFromSuper);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSLoadNamedFromSuper);
   }
 
   const NamedAccess& Parameters() const { return NamedAccessOf(node()->op()); }
@@ -1409,7 +1409,7 @@ class JSLoadNamedFromSuperNode final : public JSNodeWrapperBase {
 class JSStoreNamedNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSStoreNamedNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSStoreNamed);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSStoreNamed);
   }
 
   const NamedAccess& Parameters() const { return NamedAccessOf(node()->op()); }
@@ -1425,7 +1425,7 @@ class JSStoreNamedNode final : public JSNodeWrapperBase {
 class JSStoreNamedOwnNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSStoreNamedOwnNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSStoreNamedOwn);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSStoreNamedOwn);
   }
 
   const StoreNamedOwnParameters& Parameters() const {
@@ -1443,7 +1443,7 @@ class JSStoreNamedOwnNode final : public JSNodeWrapperBase {
 class JSStoreGlobalNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSStoreGlobalNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSStoreGlobal);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSStoreGlobal);
   }
 
   const StoreGlobalParameters& Parameters() const {
@@ -1460,7 +1460,7 @@ class JSStoreGlobalNode final : public JSNodeWrapperBase {
 class JSLoadGlobalNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSLoadGlobalNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSLoadGlobal);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSLoadGlobal);
   }
 
   const LoadGlobalParameters& Parameters() const {
@@ -1476,7 +1476,7 @@ class JSCreateEmptyLiteralArrayNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSCreateEmptyLiteralArrayNode(Node* node)
       : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSCreateEmptyLiteralArray);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSCreateEmptyLiteralArray);
   }
 
   const FeedbackParameter& Parameters() const {
@@ -1492,7 +1492,7 @@ class JSStoreDataPropertyInLiteralNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSStoreDataPropertyInLiteralNode(Node* node)
       : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSStoreDataPropertyInLiteral);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSStoreDataPropertyInLiteral);
   }
 
   const FeedbackParameter& Parameters() const {
@@ -1513,7 +1513,7 @@ class JSStoreInArrayLiteralNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSStoreInArrayLiteralNode(Node* node)
       : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSStoreInArrayLiteral);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSStoreInArrayLiteral);
   }
 
   const FeedbackParameter& Parameters() const {
@@ -1532,7 +1532,7 @@ class JSStoreInArrayLiteralNode final : public JSNodeWrapperBase {
 class JSCreateClosureNode final : public JSNodeWrapperBase {
  public:
   explicit constexpr JSCreateClosureNode(Node* node) : JSNodeWrapperBase(node) {
-    CONSTEXPR_DCHECK(node->opcode() == IrOpcode::kJSCreateClosure);
+    CONSTEXPR_CHECK(node->opcode() == IrOpcode::kJSCreateClosure);
   }
 
   const CreateClosureParameters& Parameters() const {

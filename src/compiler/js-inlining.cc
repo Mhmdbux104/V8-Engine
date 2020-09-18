@@ -46,8 +46,8 @@ static const int kMaxDepthForInlining = 50;
 class JSCallAccessor {
  public:
   explicit JSCallAccessor(Node* call) : call_(call) {
-    DCHECK(call->opcode() == IrOpcode::kJSCall ||
-           call->opcode() == IrOpcode::kJSConstruct);
+    CHECK(call->opcode() == IrOpcode::kJSCall ||
+          call->opcode() == IrOpcode::kJSConstruct);
   }
 
   Node* target() const {

@@ -140,6 +140,12 @@ V8_BASE_EXPORT void SetDcheckFunction(void (*dcheck_Function)(const char*, int,
 #define CONSTEXPR_DCHECK(cond)
 #endif
 
+#if V8_HAS_CXX14_CONSTEXPR
+#define CONSTEXPR_CHECK(cond) CHECK(cond)
+#else
+#define CONSTEXPR_CHECK(cond)
+#endif
+
 // Define PrintCheckOperand<T> for each T which defines operator<< for ostream.
 template <typename T>
 typename std::enable_if<
