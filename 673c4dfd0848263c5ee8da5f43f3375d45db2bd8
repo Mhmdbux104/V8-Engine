@@ -33,6 +33,24 @@
       "revId": "673c4dfd0848263c5ee8da5f43f3375d45db2bd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02a65de3_82b01969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-09-18T10:15:04Z",
+      "side": 1,
+      "message": "Not sure what\u0027s going on but it looks arm specific? All the ticks get attributed to ignition handlers rather than the JS function calling them",
+      "parentUuid": "8a9a2792_8d118ac2",
+      "revId": "673c4dfd0848263c5ee8da5f43f3375d45db2bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
