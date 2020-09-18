@@ -69,6 +69,24 @@
       "revId": "e549bacd0735129b214b770a5e03ee6922326fab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ab42c0f_d642466e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-18T11:21:52Z",
+      "side": 1,
+      "message": "\u003e It seems that in the old code we would update the \"IsTransitionOfMonomorphicTarget()\" entry ONLY if we didn\u0027t see the exact map. While in the new code we are going to update only one of them or both.\n\nYes, there is a difference. The old code will favor overwriting the exact map case over the IsTransitionOfMonomorphicTarget case. \n\nReverted to old behavior.",
+      "parentUuid": "21a283e0_fb92a942",
+      "revId": "e549bacd0735129b214b770a5e03ee6922326fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
