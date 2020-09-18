@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "815374bd_0408d29c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-18T07:30:19Z",
+      "side": 1,
+      "message": "Thanks! Some random after the fact comments. I\u0027m still catching up..",
+      "revId": "53d54c6bcc2402f59d2b805e9d5706b41af760f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b8a1ce4_d2780148",
+        "filename": "builders/branch_coverage/main.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-18T07:30:19Z",
+      "side": 1,
+      "message": "Let\u0027s think about how to reverse this like chromium does it. E.g. add triggered_by: parent name  to the triggered builder.",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 68
+      },
+      "revId": "53d54c6bcc2402f59d2b805e9d5706b41af760f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30759a1_852129da",
+        "filename": "lib/lib.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-18T07:30:19Z",
+      "side": 1,
+      "message": "nit: What\u0027s the convention in chromium? Maybe better all caps for top-level constants?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "53d54c6bcc2402f59d2b805e9d5706b41af760f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5733ee1_ad6c36d1",
+        "filename": "lib/lib.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-18T07:30:19Z",
+      "side": 1,
+      "message": "Since this is a main entry point from the user to the lib file please add some documentation with list of possible parameters.",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "53d54c6bcc2402f59d2b805e9d5706b41af760f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a06d4c8f_056c503a",
+        "filename": "lib/lib.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-18T07:30:19Z",
+      "side": 1,
+      "message": "Make this a parameter since it\u0027s required and always present? Maybe also name, since name and bucket_name are always passed.\n\nOn the other hand \"defaults\" seems to be optional.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "53d54c6bcc2402f59d2b805e9d5706b41af760f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "057c5c7f_ba123ade",
+        "filename": "lib/lib.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-18T07:30:19Z",
+      "side": 1,
+      "message": "nit: Grammatically correct would be \"split\".\n\nHow about \"parts\"?\n\nOr: Can starlark destructure the array? E.g.\nconsole_name, category_name \u003d in_console.split(\"/\")\n\n(with category_name automatically becoming None if there was only one element? - nvm if that\u0027s not supported)",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "53d54c6bcc2402f59d2b805e9d5706b41af760f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "525d0fb2_a47bd058",
+        "filename": "lib/lib.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-18T07:30:19Z",
+      "side": 1,
+      "message": "nit: Make the kwargs you pop parameters with default?",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "53d54c6bcc2402f59d2b805e9d5706b41af760f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5a07cf_452e31bb",
+        "filename": "lib/lib.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-18T07:30:19Z",
+      "side": 1,
+      "message": "nit: This name is very generic and it\u0027s not clear what the function does from it. Please add docu/comments or refine the name.",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 12
+      },
+      "revId": "53d54c6bcc2402f59d2b805e9d5706b41af760f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
