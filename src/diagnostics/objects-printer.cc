@@ -406,16 +406,25 @@ void PrintTypedArrayElements(std::ostream& os, const ElementType* data_ptr,
   }
 }
 
+namespace {
+template <typename T>
+int GetLength(const T& obj) {
+  return obj.length();
+}
+int GetLength(const Context& context) { return context.synchronized_length(); }
+}  // namespace
+
 template <typename T>
 void PrintFixedArrayElements(std::ostream& os, T array) {
   // Print in array notation for non-sparse arrays.
-  Object previous_value = array.length() > 0 ? array.get(0) : Object();
+  const int length = GetLength(array);
+  Object previous_value = length > 0 ? array.get(0) : Object();
   Object value;
   int previous_index = 0;
   int i;
-  for (i = 1; i <= array.length(); i++) {
-    if (i < array.length()) value = array.get(i);
-    if (previous_value == value && i != array.length()) {
+  for (i = 1; i <= length; i++) {
+    if (i < length) value = array.get(i);
+    if (previous_value == value && i != length) {
       continue;
     }
     os << "\n";
@@ -792,9 +801,9 @@ namespace {
 void PrintContextWithHeader(std::ostream& os, Context context,
                             const char* type) {
   context.PrintHeader(os, type);
-  os << "\n - length: " << context.length();
+  os << "\n - length: " << context.synchronized_length();
   os << "\n - scope_info: " << Brief(context.scope_info());
-  os << "\n - previous: " << Brief(context.unchecked_previous());
+  os << "\n - previous: " << Brief(context.synchronized_unchecked_previous());
   os << "\n - native_context: " << Brief(context.native_context());
   PrintFixedArrayElements(os, context);
   os << "\n";

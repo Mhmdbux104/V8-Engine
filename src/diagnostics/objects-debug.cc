@@ -558,14 +558,14 @@ void FixedDoubleArray::FixedDoubleArrayVerify(Isolate* isolate) {
 
 void Context::ContextVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::ContextVerify(*this, isolate);
-  for (int i = 0; i < length(); i++) {
+  for (int i = 0; i < synchronized_length(); i++) {
     VerifyObjectField(isolate, OffsetOfElementAt(i));
   }
 }
 
 void NativeContext::NativeContextVerify(Isolate* isolate) {
   ContextVerify(isolate);
-  CHECK_EQ(length(), NativeContext::NATIVE_CONTEXT_SLOTS);
+  CHECK_EQ(synchronized_length(), NativeContext::NATIVE_CONTEXT_SLOTS);
   CHECK_EQ(kVariableSizeSentinel, map().instance_size());
 }
 
@@ -673,9 +673,9 @@ void SloppyArgumentsElementsVerify(Isolate* isolate,
     // elements.
     CHECK(!accessor->HasElement(holder, i, arg_elements));
   }
-  CHECK_LE(nofMappedParameters, context_object.length());
+  CHECK_LE(nofMappedParameters, context_object.synchronized_length());
   CHECK_LE(nofMappedParameters, arg_elements.length());
-  CHECK_LE(maxMappedIndex, context_object.length());
+  CHECK_LE(maxMappedIndex, context_object.synchronized_length());
   CHECK_LE(maxMappedIndex, arg_elements.length());
 }
 }  // namespace
