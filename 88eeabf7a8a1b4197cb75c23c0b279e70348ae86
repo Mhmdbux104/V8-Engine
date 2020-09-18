@@ -16,6 +16,138 @@
       "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d6a3bf2_de615b07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-18T12:54:01Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8f5d6da_02d72beb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-18T12:54:01Z",
+      "side": 1,
+      "message": "Is it possible to import a table that hasn\u0027t gone through an IsValidTableType section in the module where it came from? In other words, could this be a DCHECK here?",
+      "range": {
+        "startLine": 641,
+        "startChar": 10,
+        "endLine": 641,
+        "endChar": 64
+      },
+      "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a1c1de_77dba530",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-18T12:54:01Z",
+      "side": 1,
+      "message": "Please put someone\u0027s username here, such as your own. \"TODO(manoskouk)\" does *not* mean \"Manos promised to do this\", but \"we may want to improve this, ask Manos for background if anything is unclear\".",
+      "range": {
+        "startLine": 1920,
+        "startChar": 10,
+        "endLine": 1920,
+        "endChar": 14
+      },
+      "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52e0ddc5_b5538742",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-18T12:54:01Z",
+      "side": 1,
+      "message": "It will, if/when the C-API gains support for WasmGC :-)\nSo strictly speaking, s/Since/As long as/. But we can figure it out later.",
+      "range": {
+        "startLine": 2092,
+        "startChar": 19,
+        "endLine": 2092,
+        "endChar": 73
+      },
+      "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d11bf1e_8a0afa15",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-18T12:54:01Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest to use a plain Handle here, and add a comment:\n\n  // {instance} may be an empty handle.\n\nThat way, the code inside the function will become a bit simpler, and we avoid any confusion whether this MaybeHandle has anything to do with pending exceptions. (MaybeHandles are particularly useful for return values when *callers* must be reminded to check for emptiness.)\n\nThat said, I don\u0027t feel strongly about this; if you prefer MaybeHandle to make the optionality more explicit, I\u0027m fine with that too.",
+      "range": {
+        "startLine": 221,
+        "startChar": 37,
+        "endLine": 221,
+        "endChar": 48
+      },
+      "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac2df17d_b9b23b1c",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-18T12:54:01Z",
+      "side": 1,
+      "message": "♥",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 28
+      },
+      "revId": "88eeabf7a8a1b4197cb75c23c0b279e70348ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
