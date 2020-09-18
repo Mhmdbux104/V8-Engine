@@ -16,6 +16,7 @@
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
+#include "src/objects/property-details.h"
 #include "src/wasm/baseline/liftoff-compiler.h"
 #include "src/wasm/baseline/liftoff-register.h"
 #include "src/wasm/module-decoder.h"
@@ -23,6 +24,7 @@
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-opcodes-inl.h"
 #include "src/wasm/wasm-value.h"
 #include "src/zone/accounting-allocator.h"
@@ -49,25 +51,38 @@ Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
              : isolate->factory()->NewStringFromOneByte(name).ToHandleChecked();
 }
 
+template <typename... Args>
+static Handle<String> GetNameOrDefault(Isolate* isolate,
+                                       MaybeHandle<String> maybe_string,
+                                       const char* default_value,
+                                       Args&&... args) {
+  Handle<String> name;
+  if (!maybe_string.ToHandle(&name)) {
+    return PrintFToOneByteString<true>(isolate, default_value,
+                                       std::forward<Args>(args)...);
+  }
+
+  return isolate->factory()
+      ->NewConsString(isolate->factory()->NewStringFromAsciiChecked("$"), name)
+      .ToHandleChecked();
+}
+
 MaybeHandle<JSObject> CreateFunctionTablesObject(
     Handle<WasmInstanceObject> instance) {
   Isolate* isolate = instance->GetIsolate();
   auto tables = handle(instance->tables(), isolate);
   if (tables->length() == 0) return MaybeHandle<JSObject>();
 
-  const char* table_label = "table%d";
   Handle<JSObject> tables_obj = isolate->factory()->NewJSObjectWithNullProto();
   for (int table_index = 0; table_index < tables->length(); ++table_index) {
     auto func_table =
         handle(WasmTableObject::cast(tables->get(table_index)), isolate);
     if (!func_table->type().is_reference_to(HeapType::kFunc)) continue;
 
-    Handle<String> table_name;
-    if (!WasmInstanceObject::GetTableNameOrNull(isolate, instance, table_index)
-             .ToHandle(&table_name)) {
-      table_name =
-          PrintFToOneByteString<true>(isolate, table_label, table_index);
-    }
+    Handle<String> table_name = GetNameOrDefault(
+        isolate,
+        WasmInstanceObject::GetTableNameOrNull(isolate, instance, table_index),
+        "$table%d", table_index);
 
     Handle<JSObject> func_table_obj =
         isolate->factory()->NewJSObjectWithNullProto();
@@ -107,27 +122,19 @@ Handle<Object> WasmValueToValueObject(Isolate* isolate, WasmValue value) {
   switch (value.type().kind()) {
     case ValueType::kI32: {
       int32_t val = value.to_i32();
-      bytes = isolate->factory()->NewByteArray(sizeof(val));
-      memcpy(bytes->GetDataStartAddress(), &val, sizeof(val));
-      break;
+      return isolate->factory()->NewNumberFromInt(val);
     }
     case ValueType::kI64: {
       int64_t val = value.to_i64();
-      bytes = isolate->factory()->NewByteArray(sizeof(val));
-      memcpy(bytes->GetDataStartAddress(), &val, sizeof(val));
-      break;
+      return isolate->factory()->NewNumberFromInt64(val);
     }
     case ValueType::kF32: {
       float val = value.to_f32();
-      bytes = isolate->factory()->NewByteArray(sizeof(val));
-      memcpy(bytes->GetDataStartAddress(), &val, sizeof(val));
-      break;
+      return isolate->factory()->NewNumber(val);
     }
     case ValueType::kF64: {
       double val = value.to_f64();
-      bytes = isolate->factory()->NewByteArray(sizeof(val));
-      memcpy(bytes->GetDataStartAddress(), &val, sizeof(val));
-      break;
+      return isolate->factory()->NewNumber(val);
     }
     case ValueType::kOptRef: {
       if (value.type().is_reference_to(HeapType::kExtern)) {
@@ -234,6 +241,20 @@ void DebugSideTable::Entry::Print(std::ostream& os) const {
   os << " ]\n";
 }
 
+void FillGlobalsObject(Handle<WasmInstanceObject> instance,
+                       const std::vector<WasmGlobal>& globals,
+                       Handle<JSObject> object) {
+  auto* isolate = instance->GetIsolate();
+  for (uint32_t i = 0; i < globals.size(); ++i) {
+    Handle<String> name = GetNameOrDefault(
+        isolate, WasmInstanceObject::GetGlobalNameOrNull(isolate, instance, i),
+        "$global%d", i);
+    WasmValue value = WasmInstanceObject::GetGlobalValue(instance, globals[i]);
+    Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
+    JSObject::AddProperty(isolate, object, name, value_obj, NONE);
+  }
+}
+
 Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
   Isolate* isolate = instance->GetIsolate();
 
@@ -246,15 +267,13 @@ Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
                         NONE);
 
   if (instance->has_memory_object()) {
-    Handle<String> name;
-    // TODO(duongn): extend the logic when multiple memories are supported.
     const uint32_t memory_index = 0;
-    if (!WasmInstanceObject::GetMemoryNameOrNull(isolate, instance,
-                                                 memory_index)
-             .ToHandle(&name)) {
-      const char* label = "memory%d";
-      name = PrintFToOneByteString<true>(isolate, label, memory_index);
-    }
+    // TODO(duongn): extend the logic when multiple memories are supported.
+    Handle<String> name =
+        GetNameOrDefault(isolate,
+                         WasmInstanceObject::GetMemoryNameOrNull(
+                             isolate, instance, memory_index),
+                         "$memory%d", memory_index);
     Handle<JSArrayBuffer> memory_buffer(
         instance->memory_object().array_buffer(), isolate);
     Handle<JSTypedArray> uint8_array = isolate->factory()->NewJSTypedArray(
@@ -277,23 +296,41 @@ Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
         isolate->factory()->NewJSObjectWithNullProto();
     Handle<String> globals_name =
         isolate->factory()->InternalizeString(StaticCharVector("globals"));
+    FillGlobalsObject(instance, globals, globals_obj);
     JSObject::AddProperty(isolate, module_scope_object, globals_name,
                           globals_obj, NONE);
-
-    for (uint32_t i = 0; i < globals.size(); ++i) {
-      Handle<String> name;
-      if (!WasmInstanceObject::GetGlobalNameOrNull(isolate, instance, i)
-               .ToHandle(&name)) {
-        const char* label = "global%d";
-        name = PrintFToOneByteString<true>(isolate, label, i);
-      }
-      WasmValue value =
-          WasmInstanceObject::GetGlobalValue(instance, globals[i]);
-      Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
-      JSObject::AddProperty(isolate, globals_obj, name, value_obj, NONE);
-    }
   }
   return module_scope_object;
+}
+
+static void FillFunctionsObject(Isolate* isolate,
+                                Handle<WasmInstanceObject> instance,
+                                NativeModule* native_module,
+                                Handle<JSObject> object) {
+  auto* module = native_module->module();
+  wasm::ModuleWireBytes wire_bytes(native_module->wire_bytes());
+
+  for (auto& function : module->functions) {
+    WireBytesRef name_ref = module->lazily_generated_names.LookupFunctionName(
+        wire_bytes, function.func_index, VectorOf(module->export_table));
+    DCHECK(wire_bytes.BoundsCheck(name_ref));
+    Vector<const char> name_vec = wire_bytes.GetNameOrNull(name_ref);
+    Handle<String> name = GetNameOrDefault(
+        isolate,
+        name_vec.empty() ? MaybeHandle<String>()
+                         : isolate->factory()->NewStringFromUtf8(name_vec),
+        "$func%d", function.func_index);
+
+    Handle<Code> wrapper =
+        JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
+            isolate, function.sig, module, function.imported);
+
+    Handle<WasmExportedFunction> callable = WasmExportedFunction::New(
+        isolate, instance, function.func_index,
+        static_cast<int>(function.sig->parameter_count()), wrapper);
+
+    JSObject::AddProperty(isolate, object, name, callable, READ_ONLY);
+  }
 }
 
 class DebugInfoImpl {
@@ -331,6 +368,58 @@ class DebugInfoImpl {
                     debug_break_fp);
   }
 
+  Handle<JSObject> GetAPIObject(Handle<WasmInstanceObject> instance, Address pc,
+                                Address fp, Address debug_break_fp) {
+    FrameInspectionScope scope(this, pc);
+
+    auto* isolate = instance->GetIsolate();
+    auto* module = native_module_->module();
+
+    Handle<JSObject> object = isolate->factory()->NewJSObjectWithNullProto();
+
+    // Fill globals
+    FillGlobalsObject(instance, module->globals, object);
+
+    FixedArray tables = instance->tables();
+    for (int i = 0, e = tables.length(); i < e; ++i) {
+      JSObject::AddProperty(isolate, object,
+                            GetNameOrDefault(isolate, {}, "$table%d", i),
+                            FixedArray::get(tables, i, isolate), READ_ONLY);
+    }
+
+    // Function names
+    FillFunctionsObject(isolate, instance, native_module_, object);
+
+    // Fill parameters and locals.
+    FillLocalsObject(isolate, scope, fp, debug_break_fp, object);
+
+    Handle<JSObject> stack_object =
+        GetStackScopeObject(isolate, pc, fp, debug_break_fp);
+    JSObject::AddProperty(isolate, object, "Stack", stack_object, READ_ONLY);
+
+    if (instance->has_memory_object()) {
+      Handle<String> name = GetNameOrDefault(
+          isolate,
+          WasmInstanceObject::GetMemoryNameOrNull(isolate, instance, 0), "%s",
+          "$memory0");
+      JSObject::AddProperty(isolate, object, name,
+                            handle(instance->memory_object(), isolate),
+                            READ_ONLY);
+    }
+
+    JSObject::AddProperty(
+        isolate, object, "Imports",
+        GetImports(isolate, handle(instance->module_object(), isolate)),
+        READ_ONLY);
+
+    JSObject::AddProperty(
+        isolate, object, "Exports",
+        GetExports(isolate, handle(instance->module_object(), isolate)),
+        READ_ONLY);
+
+    return object;
+  }
+
   Handle<JSObject> GetLocalScopeObject(Isolate* isolate, Address pc, Address fp,
                                        Address debug_break_fp) {
     FrameInspectionScope scope(this, pc);
@@ -338,33 +427,7 @@ class DebugInfoImpl {
         isolate->factory()->NewJSObjectWithNullProto();
 
     if (!scope.is_inspectable()) return local_scope_object;
-
-    auto* module = native_module_->module();
-    auto* function = &module->functions[scope.code->index()];
-
-    // Fill parameters and locals.
-    int num_locals = static_cast<int>(scope.debug_side_table->num_locals());
-    DCHECK_LE(static_cast<int>(function->sig->parameter_count()), num_locals);
-    for (int i = 0; i < num_locals; ++i) {
-      Handle<Name> name;
-      if (!GetLocalNameString(isolate, native_module_, function->func_index, i)
-               .ToHandle(&name)) {
-        name = PrintFToOneByteString<true>(isolate, "var%d", i);
-      }
-      WasmValue value =
-          GetValue(scope.debug_side_table_entry, i, fp, debug_break_fp);
-      Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
-      // {name} can be a string representation of an element index.
-      LookupIterator::Key lookup_key{isolate, name};
-      LookupIterator it(isolate, local_scope_object, lookup_key,
-                        local_scope_object,
-                        LookupIterator::OWN_SKIP_INTERCEPTOR);
-      if (it.IsFound()) continue;
-      Object::AddDataProperty(&it, value_obj, NONE,
-                              Just(ShouldThrow::kThrowOnError),
-                              StoreOrigin::kNamed)
-          .Check();
-    }
+    FillLocalsObject(isolate, scope, fp, debug_break_fp, local_scope_object);
     return local_scope_object;
   }
 
@@ -836,6 +899,35 @@ class DebugInfoImpl {
     return static_cast<size_t>(position) == code.end_offset() - 1;
   }
 
+  void FillLocalsObject(Isolate* isolate, const FrameInspectionScope& scope,
+                        Address fp, Address debug_break_fp,
+                        Handle<JSObject> object) {
+    auto* module = native_module_->module();
+    auto* function = &module->functions[scope.code->index()];
+
+    // Fill parameters and locals.
+    int num_locals = static_cast<int>(scope.debug_side_table->num_locals());
+    DCHECK_LE(static_cast<int>(function->sig->parameter_count()), num_locals);
+    for (int i = 0; i < num_locals; ++i) {
+      Handle<Name> name = GetNameOrDefault(
+          isolate,
+          GetLocalNameString(isolate, native_module_, function->func_index, i),
+          "$var%d", i);
+      WasmValue value =
+          GetValue(scope.debug_side_table_entry, i, fp, debug_break_fp);
+      Handle<Object> value_obj = WasmValueToValueObject(isolate, value);
+      // {name} can be a string representation of an element index.
+      LookupIterator::Key lookup_key{isolate, name};
+      LookupIterator it(isolate, object, lookup_key, object,
+                        LookupIterator::OWN_SKIP_INTERCEPTOR);
+      if (it.IsFound()) continue;
+      Object::AddDataProperty(&it, value_obj, NONE,
+                              Just(ShouldThrow::kThrowOnError),
+                              StoreOrigin::kNamed)
+          .Check();
+    }
+  }
+
   // Isolate-specific data, for debugging modules that are shared by multiple
   // isolates.
   struct PerIsolateDebugData {
@@ -885,6 +977,12 @@ int DebugInfo::GetStackDepth(Address pc) { return impl_->GetStackDepth(pc); }
 WasmValue DebugInfo::GetStackValue(int index, Address pc, Address fp,
                                    Address debug_break_fp) {
   return impl_->GetStackValue(index, pc, fp, debug_break_fp);
+}
+
+Handle<JSObject> DebugInfo::GetAPIObject(Handle<WasmInstanceObject> instance,
+                                         Address pc, Address fp,
+                                         Address debug_break_fp) {
+  return impl_->GetAPIObject(instance, pc, fp, debug_break_fp);
 }
 
 Handle<JSObject> DebugInfo::GetLocalScopeObject(Isolate* isolate, Address pc,
@@ -941,7 +1039,6 @@ void DebugInfo::RemoveIsolate(Isolate* isolate) {
 }  // namespace wasm
 
 namespace {
-
 // Return the next breakable position at or after {offset_in_func} in function
 // {func_index}, or 0 if there is none.
 // Note that 0 is never a breakable position in wasm, since the first byte
