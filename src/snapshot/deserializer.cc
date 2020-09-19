@@ -11,6 +11,7 @@
 #include "src/execution/isolate.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/heap/heap-write-barrier.h"
 #include "src/heap/read-only-heap.h"
 #include "src/interpreter/interpreter.h"
 #include "src/logging/log.h"
@@ -30,32 +31,81 @@
 #include "src/snapshot/snapshot.h"
 #include "src/tracing/trace-event.h"
 #include "src/tracing/traced-value.h"
+#include "src/utils/memcopy.h"
 
 namespace v8 {
 namespace internal {
 
-template <typename TSlot>
-TSlot Deserializer::Write(TSlot dest, MaybeObject value) {
-  DCHECK(!next_reference_is_weak_);
-  dest.store(value);
-  return dest + 1;
-}
+class SlotGetterForHeapObject {
+ public:
+  explicit SlotGetterForHeapObject(Handle<HeapObject> object, int index)
+      : object_(object), offset_(index * kTaggedSize) {}
+
+  MaybeObjectSlot slot() { return object_->RawMaybeWeakField(offset_); }
+
+  Handle<HeapObject> object() { return object_; }
+
+  int offset() { return offset_; }
+
+  int Write(MaybeObject value, int i = 0) {
+    MaybeObjectSlot current_slot = slot() + i;
+    current_slot.store(value);
+    WriteBarrier::Marking(*object_, current_slot, value);
+    return 1;
+  }
+
+  int WriteWithGenerationalBarrier(MaybeObject value) {
+    MaybeObjectSlot current_slot = slot();
+    current_slot.store(value);
+    WriteBarrier::Marking(*object_, current_slot, value);
+    if (Heap::InYoungGeneration(value)) {
+      GenerationalBarrier(*object_, current_slot, value);
+    }
+    return 1;
+  }
+
+ private:
+  Handle<HeapObject> object_;
+  int offset_;
+};
+
+class SlotGetterForRootSlots {
+ public:
+  explicit SlotGetterForRootSlots(FullMaybeObjectSlot slot) : slot_(slot) {}
+
+  FullMaybeObjectSlot slot() { return slot_; }
+
+  Handle<HeapObject> object() { UNREACHABLE(); }
+
+  int offset() { UNREACHABLE(); }
+
+  int Write(MaybeObject value, int i = 0) {
+    FullMaybeObjectSlot current_slot = slot() + i;
+    current_slot.store(value);
+    return 1;
+  }
+
+  int WriteWithGenerationalBarrier(MaybeObject value) { return Write(value); }
+
+ private:
+  FullMaybeObjectSlot slot_;
+};
 
 template <typename TSlot>
-TSlot Deserializer::WriteAddress(TSlot dest, Address value) {
+int Deserializer::WriteAddress(TSlot dest, Address value) {
   DCHECK(!next_reference_is_weak_);
   memcpy(dest.ToVoidPtr(), &value, kSystemPointerSize);
   STATIC_ASSERT(IsAligned(kSystemPointerSize, TSlot::kSlotDataSize));
-  return dest + (kSystemPointerSize / TSlot::kSlotDataSize);
+  return (kSystemPointerSize / TSlot::kSlotDataSize);
 }
 
 template <typename TSlot>
-TSlot Deserializer::WriteExternalPointer(TSlot dest, Address value) {
+int Deserializer::WriteExternalPointer(TSlot dest, Address value) {
   value = EncodeExternalPointer(isolate(), value);
   DCHECK(!next_reference_is_weak_);
   memcpy(dest.ToVoidPtr(), &value, kExternalPointerSize);
   STATIC_ASSERT(IsAligned(kExternalPointerSize, TSlot::kSlotDataSize));
-  return dest + (kExternalPointerSize / TSlot::kSlotDataSize);
+  return (kExternalPointerSize / TSlot::kSlotDataSize);
 }
 
 void Deserializer::Initialize(Isolate* isolate) {
@@ -83,8 +133,8 @@ void Deserializer::Initialize(Isolate* isolate) {
 
 void Deserializer::Rehash() {
   DCHECK(can_rehash() || deserializing_user_code());
-  for (HeapObject item : to_rehash_) {
-    item.RehashBasedOnMap(isolate());
+  for (Handle<HeapObject> item : to_rehash_) {
+    item->RehashBasedOnMap(isolate());
   }
 }
 
@@ -94,8 +144,9 @@ Deserializer::~Deserializer() {
   if (source_.position() == 0) return;
   // Check that we only have padding bytes remaining.
   while (source_.HasMore()) DCHECK_EQ(kNop, source_.Get());
-  // Check that we've fully used all reserved space.
-  DCHECK(allocator()->ReservationsAreFullyUsed());
+  // Check that there are no remaining forward refs.
+  DCHECK_EQ(num_unresolved_forward_refs_, 0);
+  DCHECK(unresolved_forward_refs_.empty());
 #endif  // DEBUG
 }
 
@@ -103,7 +154,7 @@ Deserializer::~Deserializer() {
 // process.  It is also called on the body of each function.
 void Deserializer::VisitRootPointers(Root root, const char* description,
                                      FullObjectSlot start, FullObjectSlot end) {
-  ReadData(FullMaybeObjectSlot(start), FullMaybeObjectSlot(end), kNullAddress);
+  ReadData(FullMaybeObjectSlot(start), FullMaybeObjectSlot(end));
 }
 
 void Deserializer::Synchronize(VisitorSynchronization::SyncTag tag) {
@@ -112,8 +163,6 @@ void Deserializer::Synchronize(VisitorSynchronization::SyncTag tag) {
 }
 
 void Deserializer::DeserializeDeferredObjects() {
-  DisallowHeapAllocation no_gc;
-
   for (int code = source_.Get(); code != kSynchronize; code = source_.Get()) {
     SnapshotSpace space = NewObject::Decode(code);
     ReadObject(space);
@@ -122,10 +171,10 @@ void Deserializer::DeserializeDeferredObjects() {
 
 void Deserializer::LogNewMapEvents() {
   DisallowHeapAllocation no_gc;
-  for (Map map : new_maps_) {
+  for (Handle<Map> map : new_maps_) {
     DCHECK(FLAG_trace_maps);
-    LOG(isolate(), MapCreate(map));
-    LOG(isolate(), MapDetails(map));
+    LOG(isolate(), MapCreate(*map));
+    LOG(isolate(), MapDetails(*map));
   }
 }
 
@@ -157,89 +206,89 @@ uint32_t StringTableInsertionKey::ComputeHashField(String string) {
   return string.hash_field();
 }
 
-HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
-                                              SnapshotSpace space) {
+void Deserializer::PostProcessNewObject(Handle<HeapObject> obj,
+                                        SnapshotSpace space) {
   DisallowHeapAllocation no_gc;
 
   if ((FLAG_rehash_snapshot && can_rehash_) || deserializing_user_code()) {
-    if (obj.IsString()) {
+    if (obj->IsString()) {
       // Uninitialize hash field as we need to recompute the hash.
-      String string = String::cast(obj);
-      string.set_hash_field(String::kEmptyHashField);
+      Handle<String> string = Handle<String>::cast(obj);
+      string->set_hash_field(String::kEmptyHashField);
       // Rehash strings before read-only space is sealed. Strings outside
       // read-only space are rehashed lazily. (e.g. when rehashing dictionaries)
       if (space == SnapshotSpace::kReadOnlyHeap) {
         to_rehash_.push_back(obj);
       }
-    } else if (obj.NeedsRehashing()) {
+    } else if (obj->NeedsRehashing()) {
       to_rehash_.push_back(obj);
     }
   }
 
   if (deserializing_user_code()) {
-    if (obj.IsString()) {
-      String string = String::cast(obj);
-      if (string.IsInternalizedString()) {
-        // Canonicalize the internalized string. If it already exists in the
+    if (obj->IsString()) {
+      Handle<String> string = Handle<String>::cast(obj);
+      if (string->IsInternalizedString()) {
+        // Canonicalize the internalized string-> If it already exists in the
         // string table, set it to forward to the existing one.
 
-        // Create storage for a fake handle -- this only needs to be valid until
-        // the end of LookupKey.
-        Address handle_storage = string.ptr();
-        Handle<String> handle(&handle_storage);
-        StringTableInsertionKey key(handle);
-        String result = *isolate()->string_table()->LookupKey(isolate(), &key);
+        StringTableInsertionKey key(string);
+        Handle<String> result =
+            isolate()->string_table()->LookupKey(isolate(), &key);
 
-        if (FLAG_thin_strings && result != string) {
-          string.MakeThin(isolate(), result);
+        if (FLAG_thin_strings && *result != *string) {
+          string->MakeThin(isolate(), *result);
+          // Mutate the given object handle so that the backreference entry is
+          // also updated.
+          *obj.location() = result->ptr();
         }
-        return result;
+        return;
       }
-    } else if (obj.IsScript()) {
-      new_scripts_.push_back(handle(Script::cast(obj), isolate()));
-    } else if (obj.IsAllocationSite()) {
+    } else if (obj->IsScript()) {
+      new_scripts_.push_back(Handle<Script>::cast(obj));
+    } else if (obj->IsAllocationSite()) {
       // We should link new allocation sites, but we can't do this immediately
       // because |AllocationSite::HasWeakNext()| internally accesses
       // |Heap::roots_| that may not have been initialized yet. So defer this to
       // |ObjectDeserializer::CommitPostProcessedObjects()|.
-      new_allocation_sites_.push_back(AllocationSite::cast(obj));
+      new_allocation_sites_.push_back(Handle<AllocationSite>::cast(obj));
     } else {
-      DCHECK(CanBeDeferred(obj));
+      DCHECK(CanBeDeferred(*obj));
     }
   }
-  if (obj.IsScript()) {
-    LogScriptEvents(Script::cast(obj));
-  } else if (obj.IsCode()) {
+  if (obj->IsScript()) {
+    LogScriptEvents(Script::cast(*obj));
+  } else if (obj->IsCode()) {
     // We flush all code pages after deserializing the startup snapshot.
     // Hence we only remember each individual code object when deserializing
     // user code.
-    if (deserializing_user_code() || space == SnapshotSpace::kLargeObject) {
-      new_code_objects_.push_back(Code::cast(obj));
+    if (deserializing_user_code()) {
+      new_code_objects_.push_back(Handle<Code>::cast(obj));
     }
-  } else if (FLAG_trace_maps && obj.IsMap()) {
+  } else if (FLAG_trace_maps && obj->IsMap()) {
     // Keep track of all seen Maps to log them later since they might be only
     // partially initialized at this point.
-    new_maps_.push_back(Map::cast(obj));
-  } else if (obj.IsAccessorInfo()) {
+    new_maps_.push_back(Handle<Map>::cast(obj));
+  } else if (obj->IsAccessorInfo()) {
 #ifdef USE_SIMULATOR
-    accessor_infos_.push_back(AccessorInfo::cast(obj));
+    accessor_infos_.push_back(Handle<AccessorInfo>::cast(obj));
 #endif
-  } else if (obj.IsCallHandlerInfo()) {
+  } else if (obj->IsCallHandlerInfo()) {
 #ifdef USE_SIMULATOR
-    call_handler_infos_.push_back(CallHandlerInfo::cast(obj));
+    call_handler_infos_.push_back(Handle<CallHandlerInfo>::cast(obj));
 #endif
-  } else if (obj.IsExternalString()) {
-    ExternalString string = ExternalString::cast(obj);
-    uint32_t index = string.resource_as_uint32();
+  } else if (obj->IsExternalString()) {
+    Handle<ExternalString> string = Handle<ExternalString>::cast(obj);
+    uint32_t index = string->resource_as_uint32();
     Address address =
         static_cast<Address>(isolate()->api_external_references()[index]);
-    string.set_address_as_resource(isolate(), address);
-    isolate()->heap()->UpdateExternalString(string, 0,
-                                            string.ExternalPayloadSize());
-    isolate()->heap()->RegisterExternalString(String::cast(obj));
-  } else if (obj.IsJSDataView()) {
-    JSDataView data_view = JSDataView::cast(obj);
-    JSArrayBuffer buffer = JSArrayBuffer::cast(data_view.buffer());
+    string->set_address_as_resource(isolate(), address);
+    isolate()->heap()->UpdateExternalString(*string, 0,
+                                            string->ExternalPayloadSize());
+    isolate()->heap()->RegisterExternalString(String::cast(*obj));
+  } else if (obj->IsJSDataView()) {
+    Handle<JSDataView> data_view = Handle<JSDataView>::cast(obj);
+    JSArrayBuffer buffer = JSArrayBuffer::cast(data_view->buffer());
     void* backing_store = nullptr;
     if (buffer.backing_store() != nullptr) {
       // The backing store of the JSArrayBuffer has not been correctly restored
@@ -248,50 +297,50 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
       uint32_t store_index = buffer.GetBackingStoreRefForDeserialization();
       backing_store = backing_stores_[store_index]->buffer_start();
     }
-    data_view.set_data_pointer(
+    data_view->set_data_pointer(
         isolate(),
-        reinterpret_cast<uint8_t*>(backing_store) + data_view.byte_offset());
-  } else if (obj.IsJSTypedArray()) {
-    JSTypedArray typed_array = JSTypedArray::cast(obj);
+        reinterpret_cast<uint8_t*>(backing_store) + data_view->byte_offset());
+  } else if (obj->IsJSTypedArray()) {
+    Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(obj);
     // Fixup typed array pointers.
-    if (typed_array.is_on_heap()) {
-      typed_array.SetOnHeapDataPtr(isolate(),
-                                   HeapObject::cast(typed_array.base_pointer()),
-                                   typed_array.external_pointer());
+    if (typed_array->is_on_heap()) {
+      typed_array->SetOnHeapDataPtr(
+          isolate(), HeapObject::cast(typed_array->base_pointer()),
+          typed_array->external_pointer());
     } else {
       // Serializer writes backing store ref as a DataPtr() value.
       uint32_t store_index =
-          typed_array.GetExternalBackingStoreRefForDeserialization();
+          typed_array->GetExternalBackingStoreRefForDeserialization();
       auto backing_store = backing_stores_[store_index];
       auto start = backing_store
                        ? reinterpret_cast<byte*>(backing_store->buffer_start())
                        : nullptr;
-      typed_array.SetOffHeapDataPtr(isolate(), start,
-                                    typed_array.byte_offset());
+      typed_array->SetOffHeapDataPtr(isolate(), start,
+                                     typed_array->byte_offset());
     }
-  } else if (obj.IsJSArrayBuffer()) {
-    JSArrayBuffer buffer = JSArrayBuffer::cast(obj);
+  } else if (obj->IsJSArrayBuffer()) {
+    Handle<JSArrayBuffer> buffer = Handle<JSArrayBuffer>::cast(obj);
     // Postpone allocation of backing store to avoid triggering the GC.
-    if (buffer.backing_store() != nullptr) {
-      new_off_heap_array_buffers_.push_back(handle(buffer, isolate()));
+    if (buffer->backing_store() != nullptr) {
+      new_off_heap_array_buffers_.push_back(buffer);
     }
-  } else if (obj.IsBytecodeArray()) {
+  } else if (obj->IsBytecodeArray()) {
     // TODO(mythria): Remove these once we store the default values for these
     // fields in the serializer.
-    BytecodeArray bytecode_array = BytecodeArray::cast(obj);
-    bytecode_array.set_osr_loop_nesting_level(0);
+    Handle<BytecodeArray> bytecode_array = Handle<BytecodeArray>::cast(obj);
+    bytecode_array->set_osr_loop_nesting_level(0);
   }
 #ifdef DEBUG
-  if (obj.IsDescriptorArray()) {
-    DescriptorArray descriptor_array = DescriptorArray::cast(obj);
-    DCHECK_EQ(0, descriptor_array.raw_number_of_marked_descriptors());
+  if (obj->IsDescriptorArray()) {
+    // Handle<DescriptorArray> descriptor_array =
+    //     Handle<DescriptorArray>::cast(obj);
+    // DCHECK_EQ(0, descriptor_array->raw_number_of_marked_descriptors());
   }
 #endif
 
   // Check alignment.
-  DCHECK_EQ(0, Heap::GetFillToAlign(obj.address(),
-                                    HeapObject::RequiredAlignment(obj.map())));
-  return obj;
+  DCHECK_EQ(0, Heap::GetFillToAlign(obj->address(),
+                                    HeapObject::RequiredAlignment(obj->map())));
 }
 
 HeapObjectReferenceType Deserializer::GetAndResetNextReferenceType() {
@@ -302,134 +351,94 @@ HeapObjectReferenceType Deserializer::GetAndResetNextReferenceType() {
   return type;
 }
 
-HeapObject Deserializer::GetBackReferencedObject(SnapshotSpace space) {
-  HeapObject obj;
-  switch (space) {
-    case SnapshotSpace::kLargeObject:
-      obj = allocator()->GetLargeObject(source_.GetInt());
-      break;
-    case SnapshotSpace::kMap:
-      obj = allocator()->GetMap(source_.GetInt());
-      break;
-    case SnapshotSpace::kReadOnlyHeap: {
-      uint32_t chunk_index = source_.GetInt();
-      uint32_t chunk_offset = source_.GetInt();
-      if (isolate()->heap()->deserialization_complete()) {
-        ReadOnlySpace* read_only_space = isolate()->heap()->read_only_space();
-        ReadOnlyPage* page = read_only_space->pages()[chunk_index];
-        Address address = page->OffsetToAddress(chunk_offset);
-        obj = HeapObject::FromAddress(address);
-      } else {
-        obj = allocator()->GetObject(space, chunk_index, chunk_offset);
-      }
-      break;
-    }
-    default: {
-      uint32_t chunk_index = source_.GetInt();
-      uint32_t chunk_offset = source_.GetInt();
-      obj = allocator()->GetObject(space, chunk_index, chunk_offset);
-      break;
-    }
-  }
+Handle<HeapObject> Deserializer::GetBackReferencedObject() {
+  Handle<HeapObject> obj = back_refs_[source_.GetInt()];
 
-  if (deserializing_user_code() && obj.IsThinString()) {
-    obj = ThinString::cast(obj).actual();
+  DCHECK(!obj->IsThinString());
+  if (deserializing_user_code() && obj->IsThinString()) {
+    // Patch the handle in-place to refer to the actual string.
+    *obj.location() = Handle<ThinString>::cast(obj)->actual().ptr();
   }
 
   hot_objects_.Add(obj);
-  DCHECK(!HasWeakHeapObjectTag(obj));
+  DCHECK(!HasWeakHeapObjectTag(*obj));
   return obj;
 }
 
 HeapObject Deserializer::ReadObject() {
   MaybeObject object;
-  ReadData(FullMaybeObjectSlot(&object), FullMaybeObjectSlot(&object + 1),
-           kNullAddress);
+  ReadData(FullMaybeObjectSlot(&object), FullMaybeObjectSlot(&object + 1));
   return object.GetHeapObjectAssumeStrong();
 }
 
-HeapObject Deserializer::ReadObject(SnapshotSpace space) {
-  DisallowHeapAllocation no_gc;
-
+Handle<HeapObject> Deserializer::ReadObject(SnapshotSpace space) {
   const int size = source_.GetInt() << kObjectAlignmentBits;
 
   // The map can't be a forward ref. If you want the map to be a forward ref,
   // then you're probably serializing the meta-map, in which case you want to
   // use the kNewMetaMap bytecode.
   DCHECK_NE(source()->Peek(), kRegisterPendingForwardRef);
-  Map map = Map::cast(ReadObject());
+  Handle<Map> map = handle(Map::cast(ReadObject()), isolate());
 
-  // The serializer allocated the object now, so the next bytecodes might be an
-  // alignment prefix and/or a next chunk
-  if (base::IsInRange<byte, byte>(source()->Peek(), kAlignmentPrefix,
-                                  kAlignmentPrefix + 2)) {
-    int alignment = source()->Get() - (kAlignmentPrefix - 1);
-    allocator()->SetAlignment(static_cast<AllocationAlignment>(alignment));
-  }
-  if (source()->Peek() == kNextChunk) {
-    source()->Advance(1);
-    // The next byte is the space for the next chunk -- it should match the
-    // current space.
-    // TODO(leszeks): Remove the next chunk space entirely.
-    DCHECK_EQ(static_cast<SnapshotSpace>(source()->Peek()), space);
-    source()->Advance(1);
-    allocator()->MoveToNextChunk(space);
-  }
+  Address address =
+      allocator()->Allocate(space, size, HeapObject::RequiredAlignment(*map));
+  HeapObject raw_obj = HeapObject::FromAddress(address);
 
-  Address address = allocator()->Allocate(space, size);
-  HeapObject obj = HeapObject::FromAddress(address);
+  isolate()->heap()->OnAllocationEvent(raw_obj, size);
 
-  isolate()->heap()->OnAllocationEvent(obj, size);
-  MaybeObjectSlot current(address);
-  MaybeObjectSlot limit(address + size);
+  Handle<HeapObject> obj = handle(raw_obj, isolate());
+  back_refs_.push_back(obj);
 
-  current.store(MaybeObject::FromObject(map));
-  ReadData(current + 1, limit, address);
-  obj = PostProcessNewObject(obj, space);
+  obj->set_map_after_allocation(*map);
+  MemsetTagged(obj->RawField(kTaggedSize), Smi(0xdeadbed0),
+               size / kTaggedSize - 1);
+  ReadData(obj, 1, size / kTaggedSize);
+  PostProcessNewObject(obj, space);
+
+  DCHECK(!obj->IsThinString(isolate()));
 
 #ifdef DEBUG
-  if (obj.IsCode()) {
+  if (obj->IsCode()) {
     DCHECK(space == SnapshotSpace::kCode ||
            space == SnapshotSpace::kReadOnlyHeap);
   } else {
     DCHECK_NE(space, SnapshotSpace::kCode);
   }
 #endif  // DEBUG
+
   return obj;
 }
 
-HeapObject Deserializer::ReadMetaMap() {
-  DisallowHeapAllocation no_gc;
-
+Handle<HeapObject> Deserializer::ReadMetaMap() {
   const SnapshotSpace space = SnapshotSpace::kReadOnlyHeap;
   const int size = Map::kSize;
 
-  Address address = allocator()->Allocate(space, size);
-  HeapObject obj = HeapObject::FromAddress(address);
+  Address address = allocator()->Allocate(space, size, kWordAligned);
+  Handle<HeapObject> obj = handle(HeapObject::FromAddress(address), isolate());
+  back_refs_.push_back(obj);
 
-  isolate()->heap()->OnAllocationEvent(obj, size);
-  MaybeObjectSlot current(address);
-  MaybeObjectSlot limit(address + size);
+  isolate()->heap()->OnAllocationEvent(*obj, size);
 
-  current.store(MaybeObject(current.address() + kHeapObjectTag));
+  obj->set_map_after_allocation(Map::unchecked_cast(*obj));
+  MemsetTagged(obj->RawField(kTaggedSize), Smi(0xdeadbed0),
+               size / kTaggedSize - 1);
   // Set the instance-type manually, to allow backrefs to read it.
-  Map::unchecked_cast(obj).set_instance_type(MAP_TYPE);
-  ReadData(current + 1, limit, address);
+  Map::unchecked_cast(*obj).set_instance_type(MAP_TYPE);
+  ReadData(obj, 1, size / kTaggedSize);
 
   return obj;
 }
 
-void Deserializer::ReadCodeObjectBody(Address code_object_address) {
+void Deserializer::ReadCodeObjectBody(Handle<HeapObject> obj) {
   // At this point the code object is already allocated, its map field is
   // initialized and its raw data fields and code stream are also read.
   // Now we read the rest of code header's fields.
-  MaybeObjectSlot current(code_object_address + HeapObject::kHeaderSize);
-  MaybeObjectSlot limit(code_object_address + Code::kDataStart);
-  ReadData(current, limit, code_object_address);
+  ReadData(obj, HeapObject::kHeaderSize / kTaggedSize,
+           Code::kDataStart / kTaggedSize);
 
   // Now iterate RelocInfos the same way it was done by the serialzier and
   // deserialize respective data into RelocInfos.
-  Code code = Code::cast(HeapObject::FromAddress(code_object_address));
+  Code code = Code::cast(*obj);
   RelocIterator it(code, Code::BodyDescriptor::kRelocModeMask);
   for (; !it.done(); it.next()) {
     RelocInfo rinfo = *it.rinfo();
@@ -503,18 +512,17 @@ void Deserializer::VisitOffHeapTarget(Code host, RelocInfo* rinfo) {
   }
 }
 
-template <typename TSlot>
-TSlot Deserializer::ReadRepeatedObject(TSlot current, int repeat_count) {
+template <typename SlotGetter>
+int Deserializer::ReadRepeatedObject(SlotGetter slot_getter, int repeat_count) {
   CHECK_LE(2, repeat_count);
 
   HeapObject heap_object = ReadObject();
   DCHECK(!Heap::InYoungGeneration(heap_object));
   for (int i = 0; i < repeat_count; i++) {
-    // Repeated values are not subject to the write barrier so we don't need
-    // to trigger it.
-    current = Write(current, MaybeObject::FromObject(heap_object));
+    // TODO(leszeks): Use a ranged barrier here.
+    slot_getter.Write(MaybeObject::FromObject(heap_object), i);
   }
-  return current;
+  return repeat_count;
 }
 
 namespace {
@@ -551,26 +559,36 @@ constexpr byte VerifyBytecodeCount(byte bytecode) {
 #define CASE_R32(byte_code) CASE_R16(byte_code) : case CASE_R16(byte_code + 16)
 
 // This generates a case range for all the spaces.
-#define CASE_RANGE_ALL_SPACES(bytecode)                                  \
-  SpaceEncoder<bytecode>::Encode(SnapshotSpace::kOld)                    \
-      : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kCode)        \
-      : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kMap)         \
-      : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kLargeObject) \
+#define CASE_RANGE_ALL_SPACES(bytecode)                           \
+  SpaceEncoder<bytecode>::Encode(SnapshotSpace::kOld)             \
+      : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kCode) \
+      : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kMap)  \
       : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kReadOnlyHeap)
 
-template <typename TSlot>
-void Deserializer::ReadData(TSlot current, TSlot limit,
-                            Address current_object_address) {
-  while (current < limit) {
+void Deserializer::ReadData(Handle<HeapObject> object, int start, int end) {
+  int current = start;
+  while (current < end) {
     byte data = source_.Get();
-    current = ReadSingleBytecodeData(data, current, current_object_address);
+    current +=
+        ReadSingleBytecodeData(data, SlotGetterForHeapObject(object, current));
   }
-  CHECK_EQ(limit, current);
+  CHECK_EQ(current, end);
 }
 
-template <typename TSlot>
-TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
-                                           Address current_object_address) {
+void Deserializer::ReadData(FullMaybeObjectSlot start,
+                            FullMaybeObjectSlot end) {
+  FullMaybeObjectSlot current = start;
+  while (current < end) {
+    byte data = source_.Get();
+    current += ReadSingleBytecodeData(data, SlotGetterForRootSlots(current));
+  }
+  CHECK_EQ(current, end);
+}
+
+template <typename SlotGetter>
+int Deserializer::ReadSingleBytecodeData(byte data, SlotGetter slot_getter) {
+  using TSlot = decltype(slot_getter.slot());
+
   switch (data) {
     // Deserialize a new object and write a pointer to it to the current
     // object.
@@ -578,19 +596,33 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
       SnapshotSpace space = NewObject::Decode(data);
       // Save the reference type before recursing down into reading the object.
       HeapObjectReferenceType ref_type = GetAndResetNextReferenceType();
-      HeapObject heap_object = ReadObject(space);
-      DCHECK(!Heap::InYoungGeneration(heap_object));
-      return Write(current, HeapObjectReference::From(heap_object, ref_type));
+      Handle<HeapObject> heap_object = ReadObject(space);
+      DCHECK(!Heap::InYoungGeneration(*heap_object));
+      return slot_getter.Write(
+          HeapObjectReference::From(*heap_object, ref_type));
     }
 
     // Find a recently deserialized object using its offset from the current
     // allocation point and write a pointer to it to the current object.
-    case CASE_RANGE_ALL_SPACES(kBackref): {
-      SnapshotSpace space = BackRef::Decode(data);
-      HeapObject heap_object = GetBackReferencedObject(space);
-      DCHECK(!Heap::InYoungGeneration(heap_object));
-      return Write(current, HeapObjectReference::From(
-                                heap_object, GetAndResetNextReferenceType()));
+    case kBackref: {
+      Handle<HeapObject> heap_object = GetBackReferencedObject();
+      DCHECK(!Heap::InYoungGeneration(*heap_object));
+      return slot_getter.Write(HeapObjectReference::From(
+          *heap_object, GetAndResetNextReferenceType()));
+    }
+
+    case kReadOnlyHeapRef: {
+      DCHECK(isolate()->heap()->deserialization_complete());
+      uint32_t chunk_index = source_.GetInt();
+      uint32_t chunk_offset = source_.GetInt();
+
+      ReadOnlySpace* read_only_space = isolate()->heap()->read_only_space();
+      ReadOnlyPage* page = read_only_space->pages()[chunk_index];
+      Address address = page->OffsetToAddress(chunk_offset);
+      HeapObject heap_object = HeapObject::FromAddress(address);
+
+      return slot_getter.Write(HeapObjectReference::From(
+          heap_object, GetAndResetNextReferenceType()));
     }
 
     // Find an object in the roots array and write a pointer to it to the
@@ -598,11 +630,12 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
     case kRootArray: {
       int id = source_.GetInt();
       RootIndex root_index = static_cast<RootIndex>(id);
-      HeapObject heap_object = HeapObject::cast(isolate()->root(root_index));
-      DCHECK(!Heap::InYoungGeneration(heap_object));
+      Handle<HeapObject> heap_object =
+          Handle<HeapObject>::cast(isolate()->root_handle(root_index));
+      DCHECK(!Heap::InYoungGeneration(*heap_object));
       hot_objects_.Add(heap_object);
-      return Write(current, HeapObjectReference::From(
-                                heap_object, GetAndResetNextReferenceType()));
+      return slot_getter.Write(HeapObjectReference::From(
+          *heap_object, GetAndResetNextReferenceType()));
     }
 
     // Find an object in the startup object cache and write a pointer to it to
@@ -612,8 +645,8 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
       HeapObject heap_object =
           HeapObject::cast(isolate()->startup_object_cache()->at(cache_index));
       DCHECK(!Heap::InYoungGeneration(heap_object));
-      return Write(current, HeapObjectReference::From(
-                                heap_object, GetAndResetNextReferenceType()));
+      return slot_getter.Write(HeapObjectReference::From(
+          heap_object, GetAndResetNextReferenceType()));
     }
 
     // Find an object in the read-only object cache and write a pointer to it
@@ -623,16 +656,16 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
       HeapObject heap_object = HeapObject::cast(
           isolate()->read_only_heap()->cached_read_only_object(cache_index));
       DCHECK(!Heap::InYoungGeneration(heap_object));
-      return Write(current, HeapObjectReference::From(
-                                heap_object, GetAndResetNextReferenceType()));
+      return slot_getter.Write(HeapObjectReference::From(
+          heap_object, GetAndResetNextReferenceType()));
     }
 
     // Deserialize a new meta-map and write a pointer to it to the current
     // object.
     case kNewMetaMap: {
-      HeapObject heap_object = ReadMetaMap();
-      DCHECK(!Heap::InYoungGeneration(heap_object));
-      return Write(current, HeapObjectReference::Strong(heap_object));
+      Handle<HeapObject> heap_object = ReadMetaMap();
+      DCHECK(!Heap::InYoungGeneration(*heap_object));
+      return slot_getter.Write(HeapObjectReference::Strong(*heap_object));
     }
 
     // Find an external reference and write a pointer to it to the current
@@ -641,10 +674,10 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
     case kExternalReference: {
       Address address = ReadExternalReferenceCase();
       if (V8_HEAP_SANDBOX_BOOL && data == kSandboxedExternalReference) {
-        return WriteExternalPointer(current, address);
+        return WriteExternalPointer(slot_getter.slot(), address);
       } else {
         DCHECK(!V8_HEAP_SANDBOX_BOOL);
-        return WriteAddress(current, address);
+        return WriteAddress(slot_getter.slot(), address);
       }
     }
 
@@ -661,45 +694,32 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
           *attached_objects_[index], GetAndResetNextReferenceType());
 
       // This is the only case where we might encounter new space objects, so
-      // maybe emit a write barrier before returning the updated slot.
-      TSlot ret = Write(current, ref);
-      if (Heap::InYoungGeneration(ref)) {
-        HeapObject current_object =
-            HeapObject::FromAddress(current_object_address);
-        GenerationalBarrier(current_object, MaybeObjectSlot(current.address()),
-                            ref);
-      }
-      return ret;
+      // maybe emit a generational write barrier.
+      return slot_getter.WriteWithGenerationalBarrier(ref);
     }
 
     case kNop:
-      return current;
-
-    // NextChunk should only be seen during object allocation.
-    case kNextChunk:
-      UNREACHABLE();
+      return 0;
 
     case kRegisterPendingForwardRef: {
-      DCHECK_NE(current_object_address, kNullAddress);
-      HeapObject obj = HeapObject::FromAddress(current_object_address);
       HeapObjectReferenceType ref_type = GetAndResetNextReferenceType();
-      unresolved_forward_refs_.emplace_back(
-          obj, current.address() - current_object_address, ref_type);
+      unresolved_forward_refs_.emplace_back(slot_getter.object(),
+                                            slot_getter.offset(), ref_type);
       num_unresolved_forward_refs_++;
-      return current + 1;
+      return 1;
     }
 
     case kResolvePendingForwardRef: {
       // Pending forward refs can only be resolved after the heap object's map
       // field is deserialized; currently they only appear immediately after
       // the map field.
-      DCHECK_EQ(current.address(), current_object_address + kTaggedSize);
-      HeapObject obj = HeapObject::FromAddress(current_object_address);
+      DCHECK_EQ(slot_getter.offset(), kTaggedSize);
+      Handle<HeapObject> obj = slot_getter.object();
       int index = source_.GetInt();
       auto& forward_ref = unresolved_forward_refs_[index];
       TaggedField<MaybeObject>::store(
-          forward_ref.object, forward_ref.offset,
-          HeapObjectReference::From(obj, forward_ref.ref_type));
+          *forward_ref.object, forward_ref.offset,
+          HeapObjectReference::From(*obj, forward_ref.ref_type));
       num_unresolved_forward_refs_--;
       if (num_unresolved_forward_refs_ == 0) {
         // If there's no more pending fields, clear the entire pending field
@@ -707,9 +727,9 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
         unresolved_forward_refs_.clear();
       } else {
         // Otherwise, at least clear the pending field.
-        forward_ref.object = HeapObject();
+        forward_ref.object = Handle<HeapObject>();
       }
-      return current;
+      return 0;
     }
 
     case kSynchronize:
@@ -721,29 +741,29 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
     case kVariableRawData: {
       int size_in_bytes = source_.GetInt();
       DCHECK(IsAligned(size_in_bytes, kTaggedSize));
-      source_.CopyRaw(current.ToVoidPtr(), size_in_bytes);
-      return TSlot(current.address() + size_in_bytes);
+      source_.CopyRaw(slot_getter.slot().ToVoidPtr(), size_in_bytes);
+      return size_in_bytes / TSlot::kSlotDataSize;
     }
 
     // Deserialize raw code directly into the body of the code object.
     case kVariableRawCode: {
       // VariableRawCode can only occur right after the heap object header.
-      DCHECK_EQ(current.address(), current_object_address + kTaggedSize);
+      DCHECK_EQ(slot_getter.offset(), kTaggedSize);
       int size_in_bytes = source_.GetInt();
       DCHECK(IsAligned(size_in_bytes, kTaggedSize));
-      source_.CopyRaw(
-          reinterpret_cast<void*>(current_object_address + Code::kDataStart),
-          size_in_bytes);
+      source_.CopyRaw(reinterpret_cast<void*>(slot_getter.object()->address() +
+                                              Code::kDataStart),
+                      size_in_bytes);
       // Deserialize tagged fields in the code object header and reloc infos.
-      ReadCodeObjectBody(current_object_address);
+      ReadCodeObjectBody(slot_getter.object());
       // Set current to the code object end.
-      return TSlot(current.address() + Code::kDataStart -
-                   HeapObject::kHeaderSize + size_in_bytes);
+      return (Code::kDataStart - HeapObject::kHeaderSize + size_in_bytes) /
+             TSlot::kSlotDataSize;
     }
 
     case kVariableRepeat: {
       int repeats = VariableRepeatCount::Decode(source_.GetInt());
-      return ReadRepeatedObject(current, repeats);
+      return ReadRepeatedObject(slot_getter, repeats);
     }
 
     case kOffHeapBackingStore: {
@@ -755,7 +775,7 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
       CHECK_NOT_NULL(backing_store);
       source_.CopyRaw(backing_store->buffer_start(), byte_length);
       backing_stores_.push_back(std::move(backing_store));
-      return current;
+      return 0;
     }
 
     case kSandboxedApiReference:
@@ -771,29 +791,23 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
         address = reinterpret_cast<Address>(NoExternalReferencesCallback);
       }
       if (V8_HEAP_SANDBOX_BOOL && data == kSandboxedApiReference) {
-        return WriteExternalPointer(current, address);
+        return WriteExternalPointer(slot_getter.slot(), address);
       } else {
         DCHECK(!V8_HEAP_SANDBOX_BOOL);
-        return WriteAddress(current, address);
+        return WriteAddress(slot_getter.slot(), address);
       }
     }
 
     case kClearedWeakReference:
-      return Write(current, HeapObjectReference::ClearedValue(isolate()));
+      return slot_getter.Write(HeapObjectReference::ClearedValue(isolate()));
 
     case kWeakPrefix: {
       // We shouldn't have two weak prefixes in a row.
       DCHECK(!next_reference_is_weak_);
       // We shouldn't have weak refs without a current object.
-      DCHECK_NE(current_object_address, kNullAddress);
+      DCHECK_NE(slot_getter.object()->address(), kNullAddress);
       next_reference_is_weak_ = true;
-      return current;
-    }
-
-    case CASE_RANGE(kAlignmentPrefix, 3): {
-      int alignment = data - (SerializerDeserializer::kAlignmentPrefix - 1);
-      allocator()->SetAlignment(static_cast<AllocationAlignment>(alignment));
-      return current;
+      return 0;
     }
 
     case CASE_RANGE(kRootArrayConstants, 32): {
@@ -807,31 +821,33 @@ TSlot Deserializer::ReadSingleBytecodeData(byte data, TSlot current,
       RootIndex root_index = RootArrayConstant::Decode(data);
       MaybeObject object = MaybeObject(ReadOnlyRoots(isolate()).at(root_index));
       DCHECK(!Heap::InYoungGeneration(object));
-      return Write(current, object);
+      return slot_getter.Write(object);
     }
 
     case CASE_RANGE(kHotObject, 8): {
       int index = HotObject::Decode(data);
-      HeapObject hot_object = hot_objects_.Get(index);
-      DCHECK(!Heap::InYoungGeneration(hot_object));
-      return Write(current, HeapObjectReference::From(
-                                hot_object, GetAndResetNextReferenceType()));
+      Handle<HeapObject> hot_object = hot_objects_.Get(index);
+      DCHECK(!Heap::InYoungGeneration(*hot_object));
+      return slot_getter.Write(HeapObjectReference::From(
+          *hot_object, GetAndResetNextReferenceType()));
     }
 
     case CASE_RANGE(kFixedRawData, 32): {
       // Deserialize raw data of fixed length from 1 to 32 times kTaggedSize.
       int size_in_tagged = FixedRawDataWithSize::Decode(data);
-      source_.CopyRaw(current.ToVoidPtr(), size_in_tagged * kTaggedSize);
+      source_.CopyRaw(slot_getter.slot().ToVoidPtr(),
+                      size_in_tagged * kTaggedSize);
 
+      using TSlot = decltype(slot_getter.slot());
       int size_in_bytes = size_in_tagged * kTaggedSize;
       int size_in_slots = size_in_bytes / TSlot::kSlotDataSize;
       DCHECK(IsAligned(size_in_bytes, TSlot::kSlotDataSize));
-      return current + size_in_slots;
+      return size_in_slots;
     }
 
     case CASE_RANGE(kFixedRepeat, 16): {
       int repeats = FixedRepeatWithCount::Decode(data);
-      return ReadRepeatedObject(current, repeats);
+      return ReadRepeatedObject(slot_getter, repeats);
     }
 
 #ifdef DEBUG

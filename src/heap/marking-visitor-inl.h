@@ -393,7 +393,8 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitMap(Map meta_map,
                                                                 Map map) {
   if (!concrete_visitor()->ShouldVisit(map)) return 0;
   int size = Map::BodyDescriptor::SizeOf(meta_map, map);
-  if (map.CanTransition()) {
+  if (map.CanTransition() &&
+      !map.RawField(Map::kInstanceDescriptorsOffset).Acquire_Load().IsSmi()) {
     // Maps that can transition share their descriptor arrays and require
     // special visiting logic to avoid memory leaks.
     // Since descriptor arrays are potentially shared, ensure that only the
