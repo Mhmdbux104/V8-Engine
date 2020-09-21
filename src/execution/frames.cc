@@ -191,6 +191,14 @@ bool StackTraceFrameIterator::IsValidFrame(StackFrame* frame) const {
   return frame->is_wasm();
 }
 
+int StackTraceFrameIterator::frame_function_count() const {
+  DCHECK(!done());
+  if (!iterator_.frame()->is_optimized()) return 1;
+  std::vector<SharedFunctionInfo> infos;
+  OptimizedFrame::cast(iterator_.frame())->GetFunctions(&infos);
+  return infos.size();
+}
+
 // -------------------------------------------------------------------------
 
 namespace {
