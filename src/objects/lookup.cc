@@ -49,26 +49,28 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
       name_(name),
       transition_(transition_map),
       receiver_(receiver),
-      initial_holder_(GetRoot(isolate, receiver)),
+      lookup_start_object_(receiver),
       index_(kInvalidIndex) {
-  holder_ = initial_holder_;
+  holder_ = GetRoot(isolate, lookup_start_object_);
 }
 
 template <bool is_element>
 void LookupIterator::Start() {
-  DisallowHeapAllocation no_gc;
-
   has_property_ = false;
   state_ = NOT_FOUND;
-  holder_ = initial_holder_;
+  holder_ = GetRoot(isolate_, lookup_start_object_, index_);
 
-  JSReceiver holder = *holder_;
-  Map map = holder.map(isolate_);
+  {
+    DisallowHeapAllocation no_gc;
 
-  state_ = LookupInHolder<is_element>(map, holder);
-  if (IsFound()) return;
+    JSReceiver holder = *holder_;
+    Map map = holder.map(isolate_);
 
-  NextInternal<is_element>(map, holder);
+    state_ = LookupInHolder<is_element>(map, holder);
+    if (IsFound()) return;
+
+    NextInternal<is_element>(map, holder);
+  }
 }
 
 template void LookupIterator::Start<true>();
