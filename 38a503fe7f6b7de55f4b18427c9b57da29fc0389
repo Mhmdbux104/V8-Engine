@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc8eb8ac_0126f510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-21T20:32:15Z",
+      "side": 1,
+      "message": "Hi Bill, this is a reland, skipping some tests on ARM due to the denormals issue we talked about, ptal, thanks!",
+      "revId": "38a503fe7f6b7de55f4b18427c9b57da29fc0389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
