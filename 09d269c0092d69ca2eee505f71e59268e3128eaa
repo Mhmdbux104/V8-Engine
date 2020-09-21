@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97fcf4b7_02f6b310",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-21T10:53:29Z",
+      "side": 1,
+      "message": "Is the double dash (\"--\") intended here? This syntax is not parsed by d8 IIUC, so I am wondering if this line has any effect at all...",
+      "revId": "09d269c0092d69ca2eee505f71e59268e3128eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
