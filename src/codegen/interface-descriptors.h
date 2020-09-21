@@ -58,6 +58,7 @@ namespace internal {
   V(ConstructWithSpread_WithFeedback)    \
   V(ContextOnly)                         \
   V(CppBuiltinAdaptor)                   \
+  V(DynamicMapChecks)                    \
   V(EphemeronKeyBarrier)                 \
   V(FastNewObject)                       \
   V(FrameDropperTrampoline)              \
@@ -948,6 +949,16 @@ class TypeofDescriptor : public CallInterfaceDescriptor {
   DEFINE_PARAMETERS(kObject)
   DEFINE_PARAMETER_TYPES(MachineType::AnyTagged())
   DECLARE_DESCRIPTOR(TypeofDescriptor, CallInterfaceDescriptor)
+};
+
+class DynamicMapChecksDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kFeedback, kMap, kHandler)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::IntPtr(),         // result
+                                    MachineType::TaggedPointer(),  // kFeedback
+                                    MachineType::TaggedPointer(),  // kMap
+                                    MachineType::AnyTagged())      // kHandler
+  DECLARE_DESCRIPTOR(DynamicMapChecksDescriptor, CallInterfaceDescriptor)
 };
 
 class CallTrampolineDescriptor : public CallInterfaceDescriptor {
