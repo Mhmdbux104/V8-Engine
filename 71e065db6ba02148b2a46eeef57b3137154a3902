@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a19cc219_ee164f2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-21T10:38:03Z",
+      "side": 1,
+      "message": "Looks already very good. Using the switch instead of a simple if seems weird at the moment, but as more cases will be added eventually, I think this is okay.",
+      "revId": "71e065db6ba02148b2a46eeef57b3137154a3902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22cf58ea_6822330c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6244,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-21T10:38:03Z",
+      "side": 1,
+      "message": "With QualifiesForFastTransform, can you also put an UNREACHABLE here?",
+      "revId": "71e065db6ba02148b2a46eeef57b3137154a3902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55616ef4_a2238d08",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6418,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-21T10:38:03Z",
+      "side": 1,
+      "message": "With QualifiesForFastTransform, can you also put an UNREACHABLE here?",
+      "revId": "71e065db6ba02148b2a46eeef57b3137154a3902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f815fe50_d7e22637",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6467,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-21T10:38:03Z",
+      "side": 1,
+      "message": "You could define {builtin} within the if (include_fast_path) block, could you not?",
+      "revId": "71e065db6ba02148b2a46eeef57b3137154a3902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a20ff717_c66c08e5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6467,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-21T10:38:03Z",
+      "side": 1,
+      "message": "nit: {builtin} may not be the right name for this label. The important part there is not the builtin call, but that we go to the slow path for parameter transformation. Maybe slow_path_parameter_transformation would be better, or something shorter if you can think of something.",
+      "range": {
+        "startLine": 6467,
+        "startChar": 9,
+        "endLine": 6467,
+        "endChar": 16
+      },
+      "revId": "71e065db6ba02148b2a46eeef57b3137154a3902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
