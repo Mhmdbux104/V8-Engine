@@ -86,6 +86,30 @@
       "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b891db61_990de654",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T13:27:15Z",
+      "side": 1,
+      "message": "Nice, thanks! But then, is that the semantics we currently have? @Nico, WDYT?",
+      "parentUuid": "ab57de5d_5de1b1d3",
+      "range": {
+        "startLine": 1837,
+        "startChar": 11,
+        "endLine": 1837,
+        "endChar": 32
+      },
+      "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
