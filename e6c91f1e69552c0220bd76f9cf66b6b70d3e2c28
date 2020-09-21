@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ffe46a56_73ce8ee7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-09-21T13:51:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb89d9e1_2a6262bb",
+      "range": {
+        "startLine": 2500,
+        "startChar": 33,
+        "endLine": 2500,
+        "endChar": 62
+      },
+      "revId": "e6c91f1e69552c0220bd76f9cf66b6b70d3e2c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96fb9a8c_20df769c",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 7
@@ -56,6 +80,24 @@
       "revId": "e6c91f1e69552c0220bd76f9cf66b6b70d3e2c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78dc118_a52b9f20",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-09-21T13:51:15Z",
+      "side": 1,
+      "message": "Doh! I don\u0027t know who ate the else branch but I\u0027m sure it was there...\n\nEnded up changing the logic a bit as it was missing some cases. The new code uses a central UpdateCodeSize() function which is also used in AddDeserializedCode() and CreateEmptyJumpTableInRegion().",
+      "parentUuid": "96fb9a8c_20df769c",
+      "revId": "e6c91f1e69552c0220bd76f9cf66b6b70d3e2c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
