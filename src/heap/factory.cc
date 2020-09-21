@@ -1045,7 +1045,7 @@ Handle<Context> Factory::NewContext(Handle<Map> map, int size,
       isolate()->heap()->AllocateRawWith<Heap::kRetryOrFail>(size, allocation);
   result.set_map_after_allocation(*map);
   Handle<Context> context(Context::cast(result), isolate());
-  context->set_length(variadic_part_length);
+  context->synchronized_set_length(variadic_part_length);
   DCHECK_EQ(context->SizeFromMap(*map), size);
   if (size > Context::kTodoHeaderSize) {
     ObjectSlot start = context->RawField(Context::kTodoHeaderSize);

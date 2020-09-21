@@ -2645,7 +2645,8 @@ TEST(CreatePromiseGetCapabilitiesExecutorContext) {
       ft.Call(isolate->factory()->undefined_value()).ToHandleChecked();
   CHECK(result_obj->IsContext());
   Handle<Context> context_js = Handle<Context>::cast(result_obj);
-  CHECK_EQ(PromiseBuiltins::kCapabilitiesContextLength, context_js->length());
+  CHECK_EQ(PromiseBuiltins::kCapabilitiesContextLength,
+           context_js->synchronized_length());
   CHECK_EQ(isolate->root(RootIndex::kEmptyScopeInfo), context_js->scope_info());
   CHECK_EQ(*isolate->native_context(), context_js->native_context());
   CHECK(
@@ -2698,7 +2699,8 @@ TEST(NewPromiseCapability) {
       CHECK_EQ(isolate->root(RootIndex::kEmptyScopeInfo),
                context->scope_info());
       CHECK_EQ(*isolate->native_context(), context->native_context());
-      CHECK_EQ(PromiseBuiltins::kPromiseContextLength, context->length());
+      CHECK_EQ(PromiseBuiltins::kPromiseContextLength,
+               context->synchronized_length());
       CHECK_EQ(context->get(PromiseBuiltins::kPromiseSlot), result->promise());
     }
   }

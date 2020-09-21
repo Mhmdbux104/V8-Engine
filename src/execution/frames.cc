@@ -2136,7 +2136,7 @@ void JavaScriptFrame::Print(StringStream* accumulator, PrintMode mode,
     accumulator->Add(" = ");
     if (!context.is_null()) {
       int index = Context::MIN_CONTEXT_SLOTS + i;
-      if (index < context.length()) {
+      if (index < context.synchronized_length()) {
         accumulator->Add("%o", context.get(index));
       } else {
         accumulator->Add(

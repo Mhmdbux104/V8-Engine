@@ -126,6 +126,7 @@ Isolate::ExceptionScope::~ExceptionScope() {
     return raw_native_context().is_##name(value);           \
   }
 NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSOR)
+NATIVE_CONTEXT_IMMUTABLE_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSOR)
 #undef NATIVE_CONTEXT_FIELD_ACCESSOR
 
 }  // namespace internal

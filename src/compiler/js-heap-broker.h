@@ -93,6 +93,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
     return target_native_context_.value();
   }
   void SetTargetNativeContextRef(Handle<NativeContext> native_context);
+  void SerializeNativeContextMembers(Handle<NativeContext> native_context);
 
   void InitializeAndStartSerializing(Handle<NativeContext> native_context);
 
@@ -123,6 +124,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   // Retruns the handle from root index table for read only heap objects.
   Handle<Object> GetRootHandle(Object object);
 
+  // Returns data if available, otherwise nullptr.
+  ObjectData* GetData(Handle<Object>);
   // Never returns nullptr.
   ObjectData* GetOrCreateData(Handle<Object>);
   // Like the previous but wraps argument in handle first (for convenience).
@@ -221,6 +224,11 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   LocalHeap* local_heap() {
     return local_heap_.has_value() ? &(*local_heap_) : nullptr;
   }
+
+  // Constructs a ObjectRef for {object} if this is possible. This is the case
+  // either if {object} has been serialized or we are still in a mode where we
+  // can serialize {object}.
+  base::Optional<ObjectRef> TryGetObjectRef(Handle<Object> object);
 
   // Return the corresponding canonical persistent handle for {object}. Create
   // one if it does not exist.

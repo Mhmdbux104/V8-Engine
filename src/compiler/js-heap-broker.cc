@@ -743,7 +743,8 @@ ObjectData* ContextData::previous(JSHeapBroker* broker,
       previous_ == nullptr) {
     TraceScope tracer(broker, this, "ContextData::previous");
     Handle<Context> context = Handle<Context>::cast(object());
-    previous_ = broker->GetOrCreateData(context->unchecked_previous());
+    previous_ =
+        broker->GetOrCreateData(context->synchronized_unchecked_previous());
   }
   return previous_;
 }
@@ -758,7 +759,7 @@ ObjectData* ContextData::GetSlot(JSHeapBroker* broker, int index,
 
   if (policy == SerializationPolicy::kSerializeIfNeeded) {
     Handle<Context> context = Handle<Context>::cast(object());
-    if (index < context->length()) {
+    if (index < context->synchronized_length()) {
       TraceScope tracer(broker, this, "ContextData::GetSlot");
       TRACE(broker, "Serializing context slot " << index);
       ObjectData* odata = broker->GetOrCreateData(context->get(index));
@@ -2358,11 +2359,13 @@ ContextRef ContextRef::previous(size_t* depth,
     AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
                                                             broker()->mode());
     Context current = *object();
-    while (*depth != 0 && current.unchecked_previous().IsContext()) {
-      current = Context::cast(current.unchecked_previous());
+    while (*depth != 0) {
+      Object prev = current.synchronized_unchecked_previous();
+      if (!prev.IsContext()) break;
+      current = Context::cast(prev);
       (*depth)--;
     }
-    return ContextRef(broker(), handle(current, broker()->isolate()));
+    return ContextRef(broker(), broker()->CanonicalPersistentHandle(current));
   }
 
   if (*depth == 0) return *this;
@@ -2381,8 +2384,12 @@ base::Optional<ObjectRef> ContextRef::get(int index,
                                                           broker()->mode());
     AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
                                                             broker()->mode());
-    Handle<Object> value(object()->get(index), broker()->isolate());
-    return ObjectRef(broker(), value);
+    if (index < object()->synchronized_length()) {
+      return broker()->TryGetObjectRef(broker()->CanonicalPersistentHandle(
+          object()->synchronized_get(index)));
+    } else {
+      return base::nullopt;
+    }
   }
   ObjectData* optional_slot =
       data()->AsContext()->GetSlot(broker(), index, policy);
@@ -2654,6 +2661,16 @@ bool JSHeapBroker::IsSerializedForCompilation(
   return serialized_functions_.find(function) != serialized_functions_.end();
 }
 
+base::Optional<ObjectRef> JSHeapBroker::TryGetObjectRef(Handle<Object> object) {
+  if (mode() == JSHeapBroker::kSerialized) {
+    if (ObjectData* data = GetData(object)) {
+      return ObjectRef(this, data);
+    }
+    return base::nullopt;
+  }
+  return ObjectRef(this, object);
+}
+
 bool JSHeapBroker::IsArrayOrObjectPrototype(const JSObjectRef& object) const {
   if (mode() == kDisabled) {
     return isolate()->IsInAnyContext(*object.object(),
@@ -2664,6 +2681,91 @@ bool JSHeapBroker::IsArrayOrObjectPrototype(const JSObjectRef& object) const {
   CHECK(!array_and_object_prototypes_.empty());
   return array_and_object_prototypes_.find(object.object()) !=
          array_and_object_prototypes_.end();
+}
+
+// Some members of NativeContext are not kNeverSerialized, yet.
+// In order to still construct refs to these members on the background
+// thread, we still need to serialize them, even if NativeContextRef itself
+// is kNeverSerialized. SerializeNativeContextMembers does that.
+// TODO(nicohartmann@, v8:7790): Remove once all members are kNeverSerialize.
+void JSHeapBroker::SerializeNativeContextMembers(
+    Handle<NativeContext> native_context) {
+  DCHECK_EQ(mode(), kSerializing);
+
+#define SERIALIZE_MEMBER(type, name)                                        \
+  auto name##_data = GetOrCreateData(native_context->name())->As##type();   \
+  if (name##_data->IsJSFunction())                                          \
+    name##_data->AsJSFunction()->Serialize(this);                           \
+  if (name##_data->IsMap() && !InstanceTypeChecker::IsContext(              \
+                                  name##_data->AsMap()->instance_type())) { \
+    name##_data->AsMap()->SerializeConstructor(this);                       \
+  }
+
+  SERIALIZE_MEMBER(JSFunction, array_function)
+  SERIALIZE_MEMBER(JSFunction, boolean_function)
+  SERIALIZE_MEMBER(JSFunction, bigint_function)
+  SERIALIZE_MEMBER(JSFunction, number_function)
+  SERIALIZE_MEMBER(JSFunction, object_function)
+  SERIALIZE_MEMBER(JSFunction, promise_function)
+  SERIALIZE_MEMBER(JSFunction, promise_then)
+  SERIALIZE_MEMBER(JSFunction, regexp_function)
+  SERIALIZE_MEMBER(JSFunction, string_function)
+  SERIALIZE_MEMBER(JSFunction, symbol_function)
+  SERIALIZE_MEMBER(JSGlobalObject, global_object)
+  SERIALIZE_MEMBER(JSGlobalProxy, global_proxy_object)
+  SERIALIZE_MEMBER(JSObject, promise_prototype)
+
+  SERIALIZE_MEMBER(Map, block_context_map)
+  SERIALIZE_MEMBER(Map, bound_function_with_constructor_map)
+  SERIALIZE_MEMBER(Map, bound_function_without_constructor_map)
+  SERIALIZE_MEMBER(Map, catch_context_map)
+  SERIALIZE_MEMBER(Map, eval_context_map)
+  SERIALIZE_MEMBER(Map, fast_aliased_arguments_map)
+  SERIALIZE_MEMBER(Map, function_context_map)
+  SERIALIZE_MEMBER(Map, initial_array_iterator_map)
+  SERIALIZE_MEMBER(Map, initial_string_iterator_map)
+  SERIALIZE_MEMBER(Map, iterator_result_map)
+
+  SERIALIZE_MEMBER(Map, js_array_holey_double_elements_map)
+  SERIALIZE_MEMBER(Map, js_array_holey_elements_map)
+  SERIALIZE_MEMBER(Map, js_array_holey_smi_elements_map)
+  SERIALIZE_MEMBER(Map, js_array_packed_double_elements_map)
+  SERIALIZE_MEMBER(Map, js_array_packed_elements_map)
+  SERIALIZE_MEMBER(Map, js_array_packed_smi_elements_map)
+
+  SERIALIZE_MEMBER(Map, sloppy_arguments_map)
+  SERIALIZE_MEMBER(Map, slow_object_with_null_prototype_map)
+  SERIALIZE_MEMBER(Map, strict_arguments_map)
+  SERIALIZE_MEMBER(Map, with_context_map)
+
+  // SERIALIZE_MEMBER(ScriptContextTable, script_context_table)
+
+  if (!isolate()->bootstrapper()->IsActive()) {
+    SERIALIZE_MEMBER(Map, async_function_object_map)
+    SERIALIZE_MEMBER(Map, map_key_iterator_map)
+    SERIALIZE_MEMBER(Map, map_key_value_iterator_map)
+    SERIALIZE_MEMBER(Map, map_value_iterator_map)
+    SERIALIZE_MEMBER(JSFunction, regexp_exec_function)
+    SERIALIZE_MEMBER(Map, set_key_value_iterator_map)
+    SERIALIZE_MEMBER(Map, set_value_iterator_map)
+  }
+
+#undef SERIALIZE_MEMBER
+
+  // GetOrCreateData(
+  //     native_context->bound_function_with_constructor_map().prototype());
+  // GetOrCreateData(
+  //     native_context->bound_function_without_constructor_map().prototype());
+  bound_function_with_constructor_map_data->SerializePrototype(this);
+  bound_function_without_constructor_map_data->SerializePrototype(this);
+
+  const int first = Context::FIRST_FUNCTION_MAP_INDEX;
+  const int last = Context::LAST_FUNCTION_MAP_INDEX;
+  for (int i = first; i <= last; ++i) {
+    GetOrCreateData(native_context->get(i));
+  }
+
+  GetOrCreateData(native_context->scope_info());
 }
 
 void JSHeapBroker::InitializeAndStartSerializing(
@@ -2712,6 +2814,12 @@ void JSHeapBroker::InitializeAndStartSerializing(
       CodeFactory::CEntry(isolate(), 1, kDontSaveFPRegs, kArgvOnStack, true));
 
   TRACE(this, "Finished serializing standard objects");
+}
+
+ObjectData* JSHeapBroker::GetData(Handle<Object> object) {
+  RefsMap::Entry* entry = refs_->Lookup(object.address());
+  if (!entry) return nullptr;
+  return entry->value;
 }
 
 // clang-format off
@@ -4352,7 +4460,18 @@ void SourceTextModuleRef::Serialize() {
 }
 
 void NativeContextRef::Serialize() {
-  if (data_->should_access_heap()) return;
+  if (data_->should_access_heap()) {
+    // Some members of NativeContext are not kNeverSerialized, yet.
+    // In order to still construct refs to these members on the background
+    // thread, we still need to serialize them, even if NativeContextRef itself
+    // is kNeverSerialized. SerializeNativeContextMembers does that.
+    // TODO(nicohartmann@, v8:7790): Remove once all members are
+    // kNeverSerialize.
+    CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+    broker()->SerializeNativeContextMembers(
+        Handle<NativeContext>::cast(data()->object()));
+    return;
+  }
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsNativeContext()->Serialize(broker());
 }

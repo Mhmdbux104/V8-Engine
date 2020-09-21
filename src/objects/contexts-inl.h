@@ -51,7 +51,7 @@ OBJECT_CONSTRUCTORS_IMPL(Context, HeapObject)
 NEVER_READ_ONLY_SPACE_IMPL(Context)
 CAST_ACCESSOR(Context)
 
-SMI_ACCESSORS(Context, length, kLengthOffset)
+SYNCHRONIZED_SMI_ACCESSORS(Context, length, kLengthOffset)
 CAST_ACCESSOR(NativeContext)
 
 Object Context::get(int index) const {
@@ -61,14 +61,14 @@ Object Context::get(int index) const {
 
 Object Context::get(const Isolate* isolate, int index) const {
   DCHECK_LT(static_cast<unsigned>(index),
-            static_cast<unsigned>(this->length()));
+            static_cast<unsigned>(this->synchronized_length()));
   return TaggedField<Object>::Relaxed_Load(isolate, *this,
                                            OffsetOfElementAt(index));
 }
 
 void Context::set(int index, Object value) {
   DCHECK_LT(static_cast<unsigned>(index),
-            static_cast<unsigned>(this->length()));
+            static_cast<unsigned>(this->synchronized_length()));
   int offset = OffsetOfElementAt(index);
   RELAXED_WRITE_FIELD(*this, offset, value);
   WRITE_BARRIER(*this, offset, value);
@@ -76,7 +76,7 @@ void Context::set(int index, Object value) {
 
 void Context::set(int index, Object value, WriteBarrierMode mode) {
   DCHECK_LT(static_cast<unsigned>(index),
-            static_cast<unsigned>(this->length()));
+            static_cast<unsigned>(this->synchronized_length()));
   int offset = OffsetOfElementAt(index);
   RELAXED_WRITE_FIELD(*this, offset, value);
   CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);
@@ -93,19 +93,21 @@ Object Context::synchronized_get(int index) const {
 
 Object Context::synchronized_get(const Isolate* isolate, int index) const {
   DCHECK_LT(static_cast<unsigned int>(index),
-            static_cast<unsigned int>(this->length()));
+            static_cast<unsigned int>(this->synchronized_length()));
   return ACQUIRE_READ_FIELD(*this, OffsetOfElementAt(index));
 }
 
 void Context::synchronized_set(int index, Object value) {
   DCHECK_LT(static_cast<unsigned int>(index),
-            static_cast<unsigned int>(this->length()));
+            static_cast<unsigned int>(this->synchronized_length()));
   const int offset = OffsetOfElementAt(index);
   RELEASE_WRITE_FIELD(*this, offset, value);
   WRITE_BARRIER(*this, offset, value);
 }
 
-Object Context::unchecked_previous() { return get(PREVIOUS_INDEX); }
+Object Context::synchronized_unchecked_previous() {
+  return synchronized_get(PREVIOUS_INDEX);
+}
 
 Context Context::previous() {
   Object result = get(PREVIOUS_INDEX);
@@ -175,21 +177,31 @@ bool Context::HasSameSecurityTokenAs(Context that) const {
          that.native_context().security_token();
 }
 
+#define NATIVE_CONTEXT_FIELD_GETTERS(index, type, name) \
+  bool Context::is_##name(type value) const {           \
+    DCHECK(IsNativeContext());                          \
+    return type::cast(get(index)) == value;             \
+  }                                                     \
+  type Context::name() const {                          \
+    DCHECK(IsNativeContext());                          \
+    return type::cast(get(index));                      \
+  }
 #define NATIVE_CONTEXT_FIELD_ACCESSORS(index, type, name) \
+  NATIVE_CONTEXT_FIELD_GETTERS(index, type, name)         \
   void Context::set_##name(type value) {                  \
     DCHECK(IsNativeContext());                            \
     set(index, value);                                    \
-  }                                                       \
-  bool Context::is_##name(type value) const {             \
-    DCHECK(IsNativeContext());                            \
-    return type::cast(get(index)) == value;               \
-  }                                                       \
-  type Context::name() const {                            \
-    DCHECK(IsNativeContext());                            \
-    return type::cast(get(index));                        \
   }
 NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSORS)
+NATIVE_CONTEXT_IMMUTABLE_FIELDS(NATIVE_CONTEXT_FIELD_GETTERS)
 #undef NATIVE_CONTEXT_FIELD_ACCESSORS
+
+#define NATIVE_CONTEXT_IMMUTABLE_FIELD_SETTERS(index, type, name) \
+  void NativeContext::Builder::set_##name(type value) {           \
+    object_->set(NativeContext::index, value);                    \
+  }
+NATIVE_CONTEXT_IMMUTABLE_FIELDS(NATIVE_CONTEXT_IMMUTABLE_FIELD_SETTERS)
+#undef NATIVE_CONTEXT_IMMUTABLE_FIELD_SETTERS
 
 #define CHECK_FOLLOWS2(v1, v2) STATIC_ASSERT((v1 + 1) == (v2))
 #define CHECK_FOLLOWS4(v1, v2, v3, v4) \
