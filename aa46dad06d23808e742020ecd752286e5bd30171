@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a02a0a1e_7a82bbfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-21T08:07:25Z",
+      "side": 1,
+      "message": "There are several places in generated code where we store a code object into a function. We need to worry about these too.\n\nCSA:\n\nReplaceClosureCodeWithOptimizedCode (used by InterpreterTrampoline)\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/x64/builtins-x64.cc;l\u003d917;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27\n\nLazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot (seems to be a variant of the above)\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/builtins-lazy-gen.cc;l\u003d105;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27\n\nFastNewClosure builtin\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/builtins-constructor-gen.cc;l\u003d217;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27\n\nCodeStubAssembler::AllocateFunctionWithMapAndContext\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/code-stub-assembler.cc;l\u003d12954;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27\n\nAsyncBuiltinsAssembler::InitializeNativeClosure\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/builtins-async-gen.cc;l\u003d279?q\u003djsfunction::kcodeoffset\u0026ss\u003dchromium\u0026start\u003d11\n\n\nTF:\n\nJSCreateLowering::ReduceJSCreateClosure produces code that will write a code object into a newly allocated JSFunction. That code object already exists at compile time and in fact it seems to always be a builtin, so I think the store is fine.\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-create-lowering.cc;l\u003d982;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27?q\u003djsfunction::kcodeoffset\u0026ss\u003dchromium\u0026start\u003d21\n\n",
+      "revId": "aa46dad06d23808e742020ecd752286e5bd30171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61497644_deb2225d",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-21T08:07:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we call this synchronized_code (later acquire_code) to be consistent with all the other changes we made?",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 121,
+        "endChar": 21
+      },
+      "revId": "aa46dad06d23808e742020ecd752286e5bd30171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e8c6bc2_28e3db33",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-21T08:07:25Z",
+      "side": 1,
+      "message": "Similarly here.",
+      "revId": "aa46dad06d23808e742020ecd752286e5bd30171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb1eae19_f67f4744",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-21T08:07:25Z",
+      "side": 1,
+      "message": "Please remove this function, it\u0027s not used anywhere.",
+      "revId": "aa46dad06d23808e742020ecd752286e5bd30171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
