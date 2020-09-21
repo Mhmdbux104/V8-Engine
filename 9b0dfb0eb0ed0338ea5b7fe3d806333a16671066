@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "14b8547f_1183ad01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-09-21T06:44:32Z",
+      "side": 1,
+      "message": "Thank you! I am writing a cctest similar to FastApiCalls, but in my case it does not seem to test more than the fact that a Wasm function can be successfully called by a TF-compiled JS function; this is not much more than what we could test with a mjsunit test from JavaScript.\nIdeally I would test that the graph is correctly modified, with the call inlined in SimplifiedLowering, but I am not sure how to probe that...",
+      "parentUuid": "459ec398_b82ba1b7",
+      "revId": "9b0dfb0eb0ed0338ea5b7fe3d806333a16671066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "870a6b33_3e39bf8c",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 7
