@@ -90,8 +90,6 @@ static const LoadWithToInt64Extension kLoadWithToInt64Extensions[] = {
     {MachineType::Uint16(), kX64Movzxwq},
     {MachineType::Int32(), kX64Movsxlq}};
 
-}  // namespace
-
 using InstructionSelectorChangeInt32ToInt64Test =
     InstructionSelectorTestWithParam<LoadWithToInt64Extension>;
 
@@ -103,6 +101,8 @@ TEST_P(InstructionSelectorChangeInt32ToInt64Test, ChangeInt32ToInt64WithLoad) {
   ASSERT_EQ(1U, s.size());
   EXPECT_EQ(extension.expected_opcode, s[0]->arch_opcode());
 }
+
+}  // namespace
 
 INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
                          InstructionSelectorChangeInt32ToInt64Test,
@@ -138,8 +138,6 @@ static const MemoryAccess kMemoryAccesses[] = {
     {MachineType::Float32(), kX64Movss, kX64Movss},
     {MachineType::Float64(), kX64Movsd, kX64Movsd}};
 
-}  // namespace
-
 using InstructionSelectorMemoryAccessTest =
     InstructionSelectorTestWithParam<MemoryAccess>;
 
@@ -169,6 +167,8 @@ TEST_P(InstructionSelectorMemoryAccessTest, StoreWithParameters) {
   EXPECT_EQ(3U, s[0]->InputCount());
   EXPECT_EQ(0U, s[0]->OutputCount());
 }
+
+}  // namespace
 
 INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
                          InstructionSelectorMemoryAccessTest,
@@ -215,8 +215,6 @@ const BinaryOperation kWord32BinaryOperations[] = {
     {&RawMachineAssembler::Uint32LessThanOrEqual, "Uint32LessThanOrEqual"},
     {&RawMachineAssembler::Uint32Mod, "Uint32Mod"}};
 
-}  // namespace
-
 using InstructionSelectorChangeUint32ToUint64Test =
     InstructionSelectorTestWithParam<BinaryOperation>;
 
@@ -230,6 +228,8 @@ TEST_P(InstructionSelectorChangeUint32ToUint64Test, ChangeUint32ToUint64) {
   Stream s = m.Build();
   ASSERT_EQ(1U, s.size());
 }
+
+}  // namespace
 
 INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
                          InstructionSelectorChangeUint32ToUint64Test,
@@ -294,8 +294,6 @@ const MachInst2 kCanElideChangeUint32ToUint64[] = {
      MachineType::Uint32()},
 };
 
-}  // namespace
-
 using InstructionSelectorElidedChangeUint32ToUint64Test =
     InstructionSelectorTestWithParam<MachInst2>;
 
@@ -312,6 +310,8 @@ TEST_P(InstructionSelectorElidedChangeUint32ToUint64Test, Parameter) {
   EXPECT_EQ(2U, s[0]->InputCount());
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
+
+}  // namespace
 
 INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
                          InstructionSelectorElidedChangeUint32ToUint64Test,
