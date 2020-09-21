@@ -121,6 +121,30 @@
       "revId": "2c379b8c8dc5505668f34f7e28a3ea86b5515969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67466c31_ee6f68ef",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-21T08:15:59Z",
+      "side": 1,
+      "message": "Also \"some new thing that allows await expressions that isn\u0027t async functions\" \u003d\u003d top level await, no? (I.e., it should be possible to come up with a code snippet, ran with --harmony-top-level-await, that demonstrates the difference in the error message before and after this CL.)",
+      "parentUuid": "dac2d34a_b3039293",
+      "range": {
+        "startLine": 910,
+        "startChar": 55,
+        "endLine": 910,
+        "endChar": 71
+      },
+      "revId": "2c379b8c8dc5505668f34f7e28a3ea86b5515969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
