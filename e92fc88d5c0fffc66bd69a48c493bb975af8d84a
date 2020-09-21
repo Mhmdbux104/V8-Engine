@@ -148,6 +148,30 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f151d72b_c1d9e62f",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-21T11:01:06Z",
+      "side": 1,
+      "message": "Can this be a post-processing write barrier? I.e. could I, in PostProcessNewObject, call\n\n    WriteBarrier::Marking(WriteBarrier::Marking(map, map-\u003edescriptor_array(), map-\u003enumber_of_own_descriptors()))\n\nor do I have to do it precisely when the field is set on the map?",
+      "parentUuid": "2baae827_fc3fe3b2",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 6
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
