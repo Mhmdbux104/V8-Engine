@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ca5e9cd9_8f3d6f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T09:44:42Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t mean to ignore your comments from the previous CL. I meant to apply them after our meeting last week, so I\u0027ll look through them again.\nRegarding Windows+MSVC - I think this extra bot that I\u0027ve just added also run tests: v8_win64_msvc_rel_ng.",
+      "parentUuid": "32908cbe_48af9db8",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87a83a3a_270edefe",
         "filename": "src/codegen/macro-assembler.h",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e08acf7f_e5cb451b",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T09:44:42Z",
+      "side": 1,
+      "message": "I prefer idea 2.",
+      "parentUuid": "87a83a3a_270edefe",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6af2b653_4fe1f0e0",
         "filename": "src/codegen/macro-assembler.h",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2020-09-21T07:42:04Z",
       "side": 1,
       "message": "Comment for macro-assembler-x64.cc (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d2689;drc\u003de6f654016bc6533dc00f3535b5c4c0307ca53801)\n\nHow does this fit in with TurboAssembler::ArgumentStackSlotsForCFunctionCall? Should we reserve slots for FP args or not?",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5c0852c_0723f163",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T09:44:42Z",
+      "side": 1,
+      "message": "From what I understand reading the docs (https://docs.microsoft.com/en-us/cpp/build/x64-calling-convention?view\u003dvs-2019#calling-convention-defaults), \"The x64 Application Binary Interface (ABI) uses a four-register fast-call calling convention by default. Space is allocated on the call stack as a shadow store for callees to save those registers.\", so only the 4 GP registers must be mirrored on the stack.",
+      "parentUuid": "6af2b653_4fe1f0e0",
       "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "54001082_ee81fd56",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T09:44:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5d3f370e_f82034e2",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9752d00_a21cf1fa",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 3
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "dde048fe_250b8516",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T09:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9752d00_a21cf1fa",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4a3b148_3b79c8af",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33e07e1e_b633b868",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T09:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a3b148_3b79c8af",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
