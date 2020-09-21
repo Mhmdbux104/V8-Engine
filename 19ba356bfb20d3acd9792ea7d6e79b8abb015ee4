@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3acd9c0c_51d0e754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-21T10:45:01Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "19ba356bfb20d3acd9792ea7d6e79b8abb015ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a54247f5_3d7dd3cf",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-21T10:45:01Z",
+      "side": 1,
+      "message": "Please add a comment saying why providing a WasmValue of the wrong type is OK here.\nAlternatively, construct a proper WasmValue(Simd128{}) instead.",
+      "revId": "19ba356bfb20d3acd9792ea7d6e79b8abb015ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
