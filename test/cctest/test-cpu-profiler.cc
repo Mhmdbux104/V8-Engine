@@ -1279,7 +1279,8 @@ TEST(FunctionCallSample) {
 
   const v8::CpuProfileNode* unresolved_node =
       FindChild(env.local(), root, i::CodeEntry::kUnresolvedFunctionName);
-  CHECK(!unresolved_node || GetChild(env.local(), unresolved_node, "call"));
+  CHECK(!unresolved_node ||
+        GetChild(env.local(), unresolved_node, "FunctionPrototypeCall"));
 
   profile->Delete();
 }

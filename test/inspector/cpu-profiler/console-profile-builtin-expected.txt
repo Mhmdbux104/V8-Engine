@@ -1,0 +1,3 @@
+Test that builtins appear in profiles.
+Creating new arrays until ArrayConstructorImpl shows up in the profile...
+Found ArrayConstructorImpl in profile.
