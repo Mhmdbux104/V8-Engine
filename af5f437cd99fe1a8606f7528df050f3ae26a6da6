@@ -22,6 +22,46 @@
       "revId": "af5f437cd99fe1a8606f7528df050f3ae26a6da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3010f2b5_01ea21fe",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-21T12:07:08Z",
+      "side": 0,
+      "message": "Can we also remove the flag now?",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "af5f437cd99fe1a8606f7528df050f3ae26a6da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f83c91_e665fdc5",
+        "filename": "src/snapshot/serializer-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-21T12:07:08Z",
+      "side": 0,
+      "message": "This was quite useful.. It\u0027d be great to preserve it somehow. What about keeping the allocator, as a thin wrapper on top of heap allocation methods, and addtl tracking this info?",
+      "revId": "af5f437cd99fe1a8606f7528df050f3ae26a6da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
