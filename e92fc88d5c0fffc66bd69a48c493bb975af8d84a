@@ -16,6 +16,138 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63432c98_21aa009b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T10:19:33Z",
+      "side": 1,
+      "message": "Impressive work!\n\nLooks good on the first pass. Please let me know when it is ready for a thorough review.",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6574e50_c5285423",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3994,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T10:19:33Z",
+      "side": 1,
+      "message": "Add a comment and TODO?",
+      "range": {
+        "startLine": 3994,
+        "startChar": 2,
+        "endLine": 3994,
+        "endChar": 51
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0334b54_a1affdef",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T10:19:33Z",
+      "side": 1,
+      "message": "Please add a comment that this may happen during deserialization.",
+      "range": {
+        "startLine": 397,
+        "startChar": 6,
+        "endLine": 397,
+        "endChar": 75
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca1226a_578d34f8",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T10:19:33Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 32
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543d487a_32217c01",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T10:19:33Z",
+      "side": 1,
+      "message": "DCHECK(!Heap::InYoungGeneration(value));",
+      "range": {
+        "startLine": 53,
+        "startChar": 50,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2baae827_fc3fe3b2",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T10:19:33Z",
+      "side": 1,
+      "message": "Leftover or does this assertion still fail?\n\nUpon setting this on the map, we need to issue a special marking barrier:\n\nWriteBarrier::Marking(WriteBarrier::Marking(Map host, DescriptorArray descriptor_array,\n                           int number_of_own_descriptors)",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 6
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

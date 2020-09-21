@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3b77670_047765e6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T10:19:33Z",
+      "side": 0,
+      "message": "I am really happy to see this gone. \\o/",
+      "range": {
+        "startLine": 1875,
+        "startChar": 2,
+        "endLine": 1875,
+        "endChar": 50
+      },
+      "revId": "af5f437cd99fe1a8606f7528df050f3ae26a6da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
