@@ -33,6 +33,24 @@
       "revId": "19ba356bfb20d3acd9792ea7d6e79b8abb015ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0299dd1_445d54fc",
+        "filename": "test/common/wasm/wasm-module-runner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-21T20:31:34Z",
+      "side": 1,
+      "message": "Yea I should be constructing a proper value, thanks!\nIt isn\u0027t as easy to construct a proper value for the change below, so I added a comment there.",
+      "parentUuid": "a54247f5_3d7dd3cf",
+      "revId": "19ba356bfb20d3acd9792ea7d6e79b8abb015ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
