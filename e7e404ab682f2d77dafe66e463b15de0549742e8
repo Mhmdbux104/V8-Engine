@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd02c49f_d931ab9c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6229,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-21T14:32:18Z",
+      "side": 1,
+      "message": "nit: js_context is unused, and I don\u0027t expect it will be used any time soon (the whole point of fast paths is that we don\u0027t need calls, which is where we\u0027d have to pass the context along), so just drop it.",
+      "range": {
+        "startLine": 6229,
+        "startChar": 32,
+        "endLine": 6229,
+        "endChar": 48
+      },
+      "revId": "e7e404ab682f2d77dafe66e463b15de0549742e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "394df362_96f57ae4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6399,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-21T14:32:18Z",
+      "side": 1,
+      "message": "Looks like this can be dropped too.",
+      "range": {
+        "startLine": 6399,
+        "startChar": 38,
+        "endLine": 6399,
+        "endChar": 54
+      },
+      "revId": "e7e404ab682f2d77dafe66e463b15de0549742e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06b112c_344a0e14",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6480,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-21T14:32:18Z",
+      "side": 1,
+      "message": "As an optimization, would it work to replace this loop with:\n\n  for (int i \u003d 0; i \u003c wasm_count; i++) {\n    gasm_-\u003eGotoIfNot(CanTransFormFast(params[i + 1], js_context,\n                     sig_-\u003eGetParam(i)), \u0026slow_path);\n  }\n\nand drop {use_fast_path}? (If that causes any trouble then never mind; what you have is fine too, just a little bit less efficient to inspect all parameters when e.g. the first would already say \"no\".)",
+      "range": {
+        "startLine": 6475,
+        "startChar": 6,
+        "endLine": 6480,
+        "endChar": 50
+      },
+      "revId": "e7e404ab682f2d77dafe66e463b15de0549742e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9d32c5a_fc6bd297",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6483,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-21T14:32:18Z",
+      "side": 1,
+      "message": "nit: what does \"_f\" mean? Please either spell it out (\"_fast\"?) or just drop this suffix; clashing with {args} in the outer scope below is fine because this variable will go out of scope before the latter is declared.\n\nSame for wasm_param_f and js_val_f.",
+      "range": {
+        "startLine": 6483,
+        "startChar": 39,
+        "endLine": 6483,
+        "endChar": 41
+      },
+      "revId": "e7e404ab682f2d77dafe66e463b15de0549742e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
