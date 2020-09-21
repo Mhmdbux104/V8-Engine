@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa20c83a_43904887",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "looks good, mostly nits",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b789841_809bb8da",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "I think this assert will fail if we set HomeObject.__proto__ to globalThis (which is a JSGlobalProxy and we set is_access_check_needed bit on their maps).",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b18c5d_c18321aa",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "(which is the only case when the lookup_start_object can be a JSGlobalObject) because",
+      "range": {
+        "startLine": 874,
+        "startChar": 28,
+        "endLine": 874,
+        "endChar": 35
+      },
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70460dd7_fc3f8260",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "Please move this whole comment to the CSA_ASSERT(...Word32BinaryNot(HasInstanceType(...,JS_GLOBAL_OBJECT_TYPE))) below.",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe169e5_621edf9c",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "How about something like\n\n// Assert that the LookupOnLookupStartObjectBits is never set for Load/StoreSuperIC case\n// (which is when receiver !\u003d lookup_start_object). The reason is that for the super IC\n// case the lookup start object is guaranteed to be a prototype of a home object and\n// thus the prototype validity cell check already guards modifications of the lookup start object.",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4392f52_65f339dc",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "While you are here, please remove this duplicate DCHECK (see line #846).",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "623278f1_6f5ad37f",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "I think we can replace this condition with the following DCHECK before this if/else\n  DCHECK_IMPLIES(lookup_start_object_map-\u003eIsJSGlobalObjectMap(),\n                 lookup_start_object_map-\u003eis_prototype_map());\n\nbecause JSGlobalObject is a prototype of some JSGlobalProxy.",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ce8f79_ee33fde8",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "// The lookup on lookup start object is only required for dictionary mode objects\n// but in case when we start lookup from a prototype object the prototype validity\n// cell will guard modifications on the lookup start object. This includes both\n// Load/StoreGlobalIC and Load/StoreSuperIC cases.",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d0bf8f_7b30eeeb",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "Please rename this parameter to lookup_start_object.",
+      "range": {
+        "startLine": 247,
+        "startChar": 58,
+        "endLine": 247,
+        "endChar": 66
+      },
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3acd4ced_cf5c4142",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "And in this method too.",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 252,
+        "endChar": 32
+      },
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de98083a_f1004539",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-21T16:28:42Z",
+      "side": 1,
+      "message": "Let\u0027s move the above assignments back to DisallowHeapAllocation scope and add a comment here\n// GetRoot() might allocate when lookup_start_object is a String.",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
