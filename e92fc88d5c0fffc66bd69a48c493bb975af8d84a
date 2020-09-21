@@ -172,6 +172,30 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d542da1_2a038143",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T11:22:31Z",
+      "side": 1,
+      "message": "While writing the reply, I realized that descriptor array (DA) weakness mechanism doesn\u0027t work for the case when the same descriptor array is shared between multiple maps.\n\nWhen DA is standalone and is not attached to any map, then all entries inside it are strong.\n\nAs soon as DA is attached to a map, entries in DA become weak (see VisitMap) and are removed if they are not used by any map.\n\nProblematic scenario:\n1) We have two maps M1 and M2 that share the same DA. M1 uses the first entry in DA and M2 uses the first and the second entry.\n\n2) M1 is deserialized. \n\n3) DA is deserialized. All entries in DA are strong.\n\n4) M1 points to DA. Now entries in DA become weak, but only the first entry is guarded by M1. The second entry is a candidate for removal.\n\n5) Some other object is deserialized and triggers GC that trims DA.\n\n6) M2 is deserialized.\n\n7) M2 points to DA, but there is not second entry anymore.\n\nThis can be resolved by marking maps as \"being deserialized\", so that VisitMap can skip weak handling of DA. The bit can be cleared after deserialization completes.",
+      "parentUuid": "f151d72b_c1d9e62f",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 6
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
