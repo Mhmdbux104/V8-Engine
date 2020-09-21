@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39ba4953_c571a9d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-21T07:40:20Z",
+      "side": 1,
+      "message": "Ulan, Jakob, I think this is ready for a first-pass review. Heap validation isn\u0027t a solved problem yet, and some of the partially-initialized map visiting logic should be cleaned up (and additionally DCHECKed!), but the Handlification logic is I think now solid.",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
