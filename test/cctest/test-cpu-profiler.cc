@@ -1251,7 +1251,7 @@ static const char* call_function_test_source =
 //    96     0   (root) [-1] #1
 //     1     1    (garbage collector) [-1] #4
 //     5     0    (unresolved function) [-1] #5
-//     5     5      call [-1] #6
+//     5     5      FunctionPrototypeCall [-1] #6
 //    71    70    start [-1] #3
 //     1     1      bar [-1] #7
 //    19    19    (program) [-1] #2
@@ -1279,7 +1279,8 @@ TEST(FunctionCallSample) {
 
   const v8::CpuProfileNode* unresolved_node =
       FindChild(env.local(), root, i::CodeEntry::kUnresolvedFunctionName);
-  CHECK(!unresolved_node || GetChild(env.local(), unresolved_node, "call"));
+  CHECK(!unresolved_node ||
+        GetChild(env.local(), unresolved_node, "FunctionPrototypeCall"));
 
   profile->Delete();
 }
@@ -1308,7 +1309,7 @@ static const char* function_apply_test_source =
 //     2     2    (garbage collector) [-1] #0 7
 //    82    49    start [-1] #16 3
 //     1     0      (unresolved function) [-1] #0 8
-//     1     1        apply [-1] #0 9
+//     1     1        FunctionPrototypeApply [-1] #0 9
 //    32    21      test [-1] #16 4
 //     2     2        bar [-1] #16 6
 //    10    10    (program) [-1] #0 2
@@ -1334,7 +1335,8 @@ TEST(FunctionApplySample) {
 
   const v8::CpuProfileNode* unresolved_node =
       FindChild(env.local(), start_node, CodeEntry::kUnresolvedFunctionName);
-  CHECK(!unresolved_node || GetChild(env.local(), unresolved_node, "apply"));
+  CHECK(!unresolved_node ||
+        GetChild(env.local(), unresolved_node, "FunctionPrototypeApply"));
 
   profile->Delete();
 }
