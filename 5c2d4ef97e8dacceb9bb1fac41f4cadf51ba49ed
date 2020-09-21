@@ -16,6 +16,23 @@
       "revId": "5c2d4ef97e8dacceb9bb1fac41f4cadf51ba49ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05b0f65e_a242e641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T11:52:16Z",
+      "side": 1,
+      "message": "Leaving the arm(64) simulator comments open for future reference. Thanks for reviewing!",
+      "revId": "5c2d4ef97e8dacceb9bb1fac41f4cadf51ba49ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

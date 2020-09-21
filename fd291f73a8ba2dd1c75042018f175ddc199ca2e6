@@ -140,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "dc4237c7_1030c2be",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T11:52:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a53c0ecf_e73098dd",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e427783c_e41aeb48",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 43
@@ -157,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "cdf50687_85ff3148",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T11:52:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e427783c_e41aeb48",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41093aa8_b0e3e689",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 43
@@ -168,6 +204,24 @@
       "writtenOn": "2020-09-14T13:13:38Z",
       "side": 1,
       "message": "nit: imo these comments can be removed now that we have the define.",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261d715d_9943d736",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T11:52:16Z",
+      "side": 1,
+      "message": "I\u0027ll rephrase a comment with the extra info about the FP stack, WDYT?",
+      "parentUuid": "41093aa8_b0e3e689",
       "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -244,6 +298,24 @@
     },
     {
       "key": {
+        "uuid": "52099f60_e43f435b",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T11:52:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caf521cd_277d4938",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a9088a3_7c89f357",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 43
@@ -293,6 +365,24 @@
       "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d07e2d_4863278f",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 6384,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T11:52:16Z",
+      "side": 1,
+      "message": "I uploaded my draft 32-bit arm support to this CL. I don\u0027t plan to land it for now, though. Removed the comment anyway.",
+      "parentUuid": "9ba2fbe9_024b4f02",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -539,6 +629,24 @@
       "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb62993_de1358df",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 6459,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T11:52:16Z",
+      "side": 1,
+      "message": "Removed in the new review.",
+      "parentUuid": "6c306221_666b557b",
+      "revId": "fd291f73a8ba2dd1c75042018f175ddc199ca2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
