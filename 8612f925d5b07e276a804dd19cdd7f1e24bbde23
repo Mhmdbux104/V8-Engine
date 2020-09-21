@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32908cbe_48af9db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-21T07:42:04Z",
+      "side": 1,
+      "message": "Looks like some of my comments from the previous CL got lost.\n\nDid you run tests on a {x64,windows,msvc} build? Note the msvc bot below only compiles, so tests unfortunately have to be run manually.",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87a83a3a_270edefe",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-21T07:42:04Z",
+      "side": 1,
+      "message": "I\u0027m still not happy with this solution for a number of reasons. Two alternatives:\n\n1. Change tests to take only 10 args for this CL.\n\n2. It looks like this restriction is really only relevant for simulator builds. We could put the constant behind USE_SIMULATOR (and keep the value at 10 for all platforms).",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af2b653_4fe1f0e0",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-21T07:42:04Z",
+      "side": 1,
+      "message": "Comment for macro-assembler-x64.cc (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d2689;drc\u003de6f654016bc6533dc00f3535b5c4c0307ca53801)\n\nHow does this fit in with TurboAssembler::ArgumentStackSlotsForCFunctionCall? Should we reserve slots for FP args or not?",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3f370e_f82034e2",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-21T07:42:04Z",
+      "side": 1,
+      "message": "Please see all the comments on this file from the other CL, https://chromium-review.googlesource.com/c/v8/v8/+/2343072/43/src/compiler/c-linkage.cc.",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9752d00_a21cf1fa",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-21T07:42:04Z",
+      "side": 1,
+      "message": "nit: this is now done twice (here and below in L175).",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a3b148_3b79c8af",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-21T07:42:04Z",
+      "side": 1,
+      "message": "A simple way to address the comment from the other CL (see above), have two dedicated sections for {X64,WIN}, {X64,not WIN}, instead of trying to inline logic to handle both variants in the same loop.\n\nPlease also add comments in those sections, explaining registers are assigned.",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
