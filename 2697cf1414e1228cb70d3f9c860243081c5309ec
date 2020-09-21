@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "fceb5632_106de470",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T08:55:50Z",
+      "side": 1,
+      "message": "I don\u0027t see the conditional in PS10. Did you forget to upload the new patch?",
+      "parentUuid": "bf672a65_ea01a2e4",
+      "range": {
+        "startLine": 488,
+        "startChar": 4,
+        "endLine": 500,
+        "endChar": 76
+      },
+      "revId": "2697cf1414e1228cb70d3f9c860243081c5309ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b9d7219_1dfd486c",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 9
@@ -214,6 +238,30 @@
       "side": 1,
       "message": "Concurrent marking is never Join()ed, but IncrementalMarking::Step() would make progress on the main thread, so it should be good.",
       "parentUuid": "4544d2fe_87643ac6",
+      "range": {
+        "startLine": 516,
+        "startChar": 52,
+        "endLine": 516,
+        "endChar": 60
+      },
+      "revId": "2697cf1414e1228cb70d3f9c860243081c5309ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f4e78a1_1e48aa00",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-21T08:55:50Z",
+      "side": 1,
+      "message": "Right, the main thread will use incremental marking and drain all worklists there.",
+      "parentUuid": "a3ab6cab_5b390cf9",
       "range": {
         "startLine": 516,
         "startChar": 52,
