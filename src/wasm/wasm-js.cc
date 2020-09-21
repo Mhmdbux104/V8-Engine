@@ -9,6 +9,7 @@
 
 #include "src/api/api-inl.h"
 #include "src/api/api-natives.h"
+#include "src/api/api.h"
 #include "src/ast/ast.h"
 #include "src/base/overflowing-math.h"
 #include "src/common/assert-scope.h"
@@ -1581,7 +1582,7 @@ constexpr const char* kName_WasmTableObject = "WebAssembly.Table";
   }
 
 void WebAssemblyInstanceGetExports(
-  const v8::FunctionCallbackInfo<v8::Value>& args) {
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   HandleScope scope(isolate);
@@ -2006,10 +2007,11 @@ Handle<JSFunction> CreateFunc(Isolate* isolate, Handle<String> name,
   return function;
 }
 
-Handle<JSFunction> InstallFunc(Isolate* isolate, Handle<JSObject> object,
-                               const char* str, FunctionCallback func,
-                               int length, bool has_prototype = false,
-                               PropertyAttributes attributes = NONE) {
+Handle<JSFunction> WasmJs::InstallFunc(Isolate* isolate,
+                                       Handle<JSObject> object, const char* str,
+                                       FunctionCallback func, int length,
+                                       bool has_prototype,
+                                       PropertyAttributes attributes) {
   Handle<String> name = v8_str(isolate, str);
   Handle<JSFunction> function = CreateFunc(isolate, name, func, has_prototype);
   function->shared().set_length(length);
@@ -2018,10 +2020,10 @@ Handle<JSFunction> InstallFunc(Isolate* isolate, Handle<JSObject> object,
 }
 
 Handle<JSFunction> InstallConstructorFunc(Isolate* isolate,
-                                         Handle<JSObject> object,
-                                         const char* str,
-                                         FunctionCallback func) {
-  return InstallFunc(isolate, object, str, func, 1, true, DONT_ENUM);
+                                          Handle<JSObject> object,
+                                          const char* str,
+                                          FunctionCallback func) {
+  return WasmJs::InstallFunc(isolate, object, str, func, 1, true, DONT_ENUM);
 }
 
 Handle<String> GetterName(Isolate* isolate, Handle<String> name) {
