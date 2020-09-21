@@ -50,7 +50,56 @@ bool SatisfiesAssertion(RegExpAssertion::AssertionType type,
   }
 }
 
-template <class Character>
+template <int register_count>
+class InlineRegisterAllocator {
+ public:
+  using Registers = std::array<int, register_count>;
+
+  void SetValue(Registers& rs, int index, int value) { rs[index] = value; }
+
+  int GetValue(const Registers& rs, int index) { return rs[index]; }
+
+  Registers NewRegisters(int initial_value) {
+    Registers rs;
+    rs.fill(initial_value);
+    return rs;
+  }
+
+  Registers CopyRegisters(const Registers& rs) { return rs; }
+
+  void DeleteRegisters(const Registers& rs) {}
+};
+
+class HeapRegisterAllocator {
+ public:
+  using Registers = int*;
+
+  explicit HeapRegisterAllocator(int register_count)
+      : register_count_(register_count) {}
+
+  void SetValue(int* rs, int index, int value) { rs[index] = value; }
+
+  int GetValue(int* rs, int index) { return rs[index]; }
+
+  int* NewRegisters(int initial_value) {
+    Registers rs = new int[register_count_];
+    std::fill(rs, rs + register_count_, initial_value);
+    return rs;
+  }
+
+  int* CopyRegisters(int* rs) {
+    Registers rs0 = new int[register_count_];
+    std::copy(rs, rs + register_count_, rs0);
+    return rs0;
+  }
+
+  void DeleteRegisters(int* rs) { delete[] rs; }
+
+ private:
+  int register_count_;
+};
+
+template <class Character, class RegisterAllocator>
 class NfaInterpreter {
   // Executes a bytecode program in breadth-first mode, without backtracking.
   // `Character` can be instantiated with `uint8_t` or `uc16` for one byte or
@@ -99,19 +148,23 @@ class NfaInterpreter {
   // the search continues with the threads with higher priority.  If no threads
   // with high priority are left, we return the match that was produced by the
   // ACCEPTing thread with highest priority.
+ private:
+  using Registers = typename RegisterAllocator::Registers;
+
  public:
   NfaInterpreter(Vector<const RegExpInstruction> bytecode,
                  int register_count_per_match, Vector<const Character> input,
-                 int32_t input_index, Zone* zone)
+                 int32_t input_index, RegisterAllocator register_allocator,
+                 Zone* zone)
       : bytecode_(bytecode),
         register_count_per_match_(register_count_per_match),
         input_(input),
         input_index_(input_index),
         pc_last_input_index_(zone->NewArray<int>(bytecode.length()),
                              bytecode.length()),
-        active_threads_(0, zone),
-        blocked_threads_(0, zone),
-        register_array_allocator_(zone),
+        active_threads_(2 * bytecode.length(), zone),
+        blocked_threads_(bytecode.length(), zone),
+        register_allocator_(std::move(register_allocator)),
         best_match_registers_(base::nullopt),
         zone_(zone) {
     DCHECK(!bytecode_.empty());
@@ -133,17 +186,18 @@ class NfaInterpreter {
     while (match_num != max_match_num) {
       FindNextMatch();
       if (!FoundMatch()) break;
-      Vector<int> registers = *best_match_registers_;
 
-      output_registers =
-          std::copy(registers.begin(), registers.end(), output_registers);
+      for (int i = 0; i != register_count_per_match_; ++i) {
+        output_registers[i] =
+            register_allocator_.GetValue(*best_match_registers_, i);
+      }
+      const int match_begin = output_registers[0];
+      const int match_end = output_registers[1];
+      DCHECK_LE(match_begin, match_end);
+      output_registers += register_count_per_match_;
       ++match_num;
 
-      const int match_begin = registers[0];
-      const int match_end = registers[1];
-      DCHECK_LE(match_begin, match_end);
-      const int match_length = match_end - match_begin;
-      if (match_length != 0) {
+      if (match_end - match_begin != 0) {
         SetInputIndex(match_end);
       } else if (match_end == input_.length()) {
         // Zero-length match, input exhausted.
@@ -171,10 +225,8 @@ class NfaInterpreter {
     // This thread's program counter, i.e. the index within `bytecode_` of the
     // next instruction to be executed.
     int pc;
-    // Pointer to the array of registers, which is always size
-    // `register_count_per_match_`.  Should be deallocated with
-    // `register_array_allocator_`.
-    int* register_array_begin;
+
+    Registers registers;
   };
 
   // Change the current input index for future calls to `FindNextMatch`.
@@ -206,23 +258,25 @@ class NfaInterpreter {
 
     // Clean up left-over data from a previous call to FindNextMatch.
     for (InterpreterThread t : blocked_threads_) {
-      DestroyThread(t);
+      register_allocator_.DeleteRegisters(t.registers);
     }
-    blocked_threads_.DropAndClear();
+    blocked_threads_.Rewind(0);
 
     for (InterpreterThread t : active_threads_) {
-      DestroyThread(t);
+      register_allocator_.DeleteRegisters(t.registers);
     }
-    active_threads_.DropAndClear();
+    active_threads_.Rewind(0);
 
     if (best_match_registers_.has_value()) {
-      FreeRegisterArray(best_match_registers_->begin());
+      register_allocator_.DeleteRegisters(*best_match_registers_);
       best_match_registers_ = base::nullopt;
     }
 
     // All threads start at bytecode 0.
-    active_threads_.Add(
-        InterpreterThread{0, NewRegisterArray(kUndefinedRegisterValue)}, zone_);
+    active_threads_.AddUnchecked(
+        InterpreterThread{
+            0, register_allocator_.NewRegisters(kUndefinedRegisterValue)},
+        zone_);
     // Run the initial thread, potentially forking new threads, until every
     // thread is blocked without further input.
     RunActiveThreads();
@@ -256,34 +310,48 @@ class NfaInterpreter {
   //   the current input index. All remaining `active_threads_` are discarded.
   void RunActiveThread(InterpreterThread t) {
     while (true) {
-      if (IsPcProcessed(t.pc)) return;
+      bool is_processed = IsPcProcessed(t.pc);
       MarkPcProcessed(t.pc);
 
       RegExpInstruction inst = bytecode_[t.pc];
-      switch (inst.opcode) {
+      unsigned int opcode = inst.opcode;
+      switch (opcode | (is_processed << 3)) {
+        default:
+        case 7:
+        case 15:
+          UNREACHABLE();
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+          // High bit set: This pc is already processed.
+          register_allocator_.DeleteRegisters(t.registers);
+          return;
         case RegExpInstruction::CONSUME_RANGE: {
-          blocked_threads_.Add(t, zone_);
+          blocked_threads_.AddUnchecked(t, zone_);
           return;
         }
         case RegExpInstruction::ASSERTION:
           if (!SatisfiesAssertion(inst.payload.assertion_type, input_,
                                   input_index_)) {
-            DestroyThread(t);
+            register_allocator_.DeleteRegisters(t.registers);
             return;
           }
           ++t.pc;
           break;
         case RegExpInstruction::FORK: {
-          InterpreterThread fork{inst.payload.pc,
-                                 NewRegisterArrayUninitialized()};
-          Vector<int> fork_registers = GetRegisterArray(fork);
-          Vector<int> t_registers = GetRegisterArray(t);
-          DCHECK_EQ(fork_registers.length(), t_registers.length());
-          std::copy(t_registers.begin(), t_registers.end(),
-                    fork_registers.begin());
-          active_threads_.Add(fork, zone_);
-
           ++t.pc;
+
+          if (!IsPcProcessed(inst.payload.pc)) {
+            InterpreterThread fork{
+                inst.payload.pc,
+                register_allocator_.CopyRegisters(t.registers)};
+            active_threads_.AddUnchecked(fork, zone_);
+          }
+
           break;
         }
         case RegExpInstruction::JMP:
@@ -291,22 +359,23 @@ class NfaInterpreter {
           break;
         case RegExpInstruction::ACCEPT:
           if (best_match_registers_.has_value()) {
-            FreeRegisterArray(best_match_registers_->begin());
+            register_allocator_.DeleteRegisters(*best_match_registers_);
           }
-          best_match_registers_ = GetRegisterArray(t);
+          best_match_registers_ = t.registers;
 
           for (InterpreterThread s : active_threads_) {
-            FreeRegisterArray(s.register_array_begin);
+            register_allocator_.DeleteRegisters(s.registers);
           }
-          active_threads_.DropAndClear();
+          active_threads_.Rewind(0);
           return;
         case RegExpInstruction::SET_REGISTER_TO_CP:
-          GetRegisterArray(t)[inst.payload.register_index] = input_index_;
+          register_allocator_.SetValue(t.registers, inst.payload.register_index,
+                                       input_index_);
           ++t.pc;
           break;
         case RegExpInstruction::CLEAR_REGISTER:
-          GetRegisterArray(t)[inst.payload.register_index] =
-              kUndefinedRegisterValue;
+          register_allocator_.SetValue(t.registers, inst.payload.register_index,
+                                       kUndefinedRegisterValue);
           ++t.pc;
           break;
       }
@@ -336,39 +405,15 @@ class NfaInterpreter {
       RegExpInstruction::Uc16Range range = inst.payload.consume_range;
       if (input_char >= range.min && input_char <= range.max) {
         ++t.pc;
-        active_threads_.Add(t, zone_);
+        active_threads_.AddUnchecked(t, zone_);
       } else {
-        DestroyThread(t);
+        register_allocator_.DeleteRegisters(t.registers);
       }
     }
-    blocked_threads_.DropAndClear();
+    blocked_threads_.Rewind(0);
   }
 
   bool FoundMatch() const { return best_match_registers_.has_value(); }
-
-  Vector<int> GetRegisterArray(InterpreterThread t) {
-    return Vector<int>(t.register_array_begin, register_count_per_match_);
-  }
-
-  int* NewRegisterArrayUninitialized() {
-    return register_array_allocator_.allocate(register_count_per_match_);
-  }
-
-  int* NewRegisterArray(int fill_value) {
-    int* array_begin = NewRegisterArrayUninitialized();
-    int* array_end = array_begin + register_count_per_match_;
-    std::fill(array_begin, array_end, fill_value);
-    return array_begin;
-  }
-
-  void FreeRegisterArray(int* register_array_begin) {
-    register_array_allocator_.deallocate(register_array_begin,
-                                         register_count_per_match_);
-  }
-
-  void DestroyThread(InterpreterThread t) {
-    FreeRegisterArray(t.register_array_begin);
-  }
 
   // It is redundant to have two threads t, t0 execute at the same PC value,
   // because one of t, t0 matches iff the other does.  We can thus discard
@@ -417,15 +462,13 @@ class NfaInterpreter {
   // `active_threads_`).
   ZoneList<InterpreterThread> blocked_threads_;
 
-  // RecyclingZoneAllocator maintains a linked list through freed allocations
-  // for reuse if possible.
-  RecyclingZoneAllocator<int> register_array_allocator_;
+  RegisterAllocator register_allocator_;
 
   // The register array of the best match found so far during the current
   // search.  If several threads ACCEPTed, then this will be the register array
   // of the accepting thread with highest priority.  Should be deallocated with
   // `register_array_allocator_`.
-  base::Optional<Vector<int>> best_match_registers_;
+  base::Optional<Registers> best_match_registers_;
 
   Zone* zone_;
 };
@@ -436,18 +479,66 @@ int ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
     Vector<const RegExpInstruction> bytecode, int register_count_per_match,
     Vector<const uint8_t> input, int start_index, int32_t* output_registers,
     int output_register_count, Zone* zone) {
-  NfaInterpreter<uint8_t> interpreter(bytecode, register_count_per_match, input,
-                                      start_index, zone);
-  return interpreter.FindMatches(output_registers, output_register_count);
+  switch (register_count_per_match) {
+    case 0:
+    case 1:
+    case 3:
+    case 5:
+      UNREACHABLE();
+    case 2: {
+      InlineRegisterAllocator<2> register_allocator;
+      NfaInterpreter<uint8_t, InlineRegisterAllocator<2>> interpreter(
+          bytecode, register_count_per_match, input, start_index,
+          register_allocator, zone);
+      return interpreter.FindMatches(output_registers, output_register_count);
+    }
+    case 4: {
+      InlineRegisterAllocator<4> register_allocator;
+      NfaInterpreter<uint8_t, InlineRegisterAllocator<4>> interpreter(
+          bytecode, register_count_per_match, input, start_index,
+          register_allocator, zone);
+      return interpreter.FindMatches(output_registers, output_register_count);
+    }
+    default:
+      HeapRegisterAllocator register_allocator(register_count_per_match);
+      NfaInterpreter<uint8_t, HeapRegisterAllocator> interpreter(
+          bytecode, register_count_per_match, input, start_index,
+          register_allocator, zone);
+      return interpreter.FindMatches(output_registers, output_register_count);
+  }
 }
 
 int ExperimentalRegExpInterpreter::FindMatchesNfaTwoByte(
     Vector<const RegExpInstruction> bytecode, int register_count_per_match,
     Vector<const uc16> input, int start_index, int32_t* output_registers,
     int output_register_count, Zone* zone) {
-  NfaInterpreter<uc16> interpreter(bytecode, register_count_per_match, input,
-                                   start_index, zone);
-  return interpreter.FindMatches(output_registers, output_register_count);
+  switch (register_count_per_match) {
+    case 0:
+    case 1:
+    case 3:
+    case 5:
+      UNREACHABLE();
+    case 2: {
+      InlineRegisterAllocator<2> register_allocator;
+      NfaInterpreter<uc16, InlineRegisterAllocator<2>> interpreter(
+          bytecode, register_count_per_match, input, start_index,
+          register_allocator, zone);
+      return interpreter.FindMatches(output_registers, output_register_count);
+    }
+    case 4: {
+      InlineRegisterAllocator<4> register_allocator;
+      NfaInterpreter<uc16, InlineRegisterAllocator<4>> interpreter(
+          bytecode, register_count_per_match, input, start_index,
+          register_allocator, zone);
+      return interpreter.FindMatches(output_registers, output_register_count);
+    }
+    default:
+      HeapRegisterAllocator register_allocator(register_count_per_match);
+      NfaInterpreter<uc16, HeapRegisterAllocator> interpreter(
+          bytecode, register_count_per_match, input, start_index,
+          register_allocator, zone);
+      return interpreter.FindMatches(output_registers, output_register_count);
+  }
 }
 
 }  // namespace internal

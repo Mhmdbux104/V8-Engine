@@ -100,6 +100,14 @@ class ZoneList final : public ZoneObject {
     return Vector<const T>(data_, length_);
   }
 
+  // Adds a copy of the given 'element' to the end of the list.  Assumes that
+  // the capacity of the list is greater than its size.
+  void AddUnchecked(const T& element, Zone* zone);
+
+  // Adds a copy of the given 'element' to the end of the list.  Assumes that
+  // the capacity of the list is greater than its size.
+  void AddUncheckedConditional(const T& element, bool doadd, Zone* zone);
+
   // Adds a copy of the given 'element' to the end of the list,
   // expanding the list if necessary.
   void Add(const T& element, Zone* zone);
