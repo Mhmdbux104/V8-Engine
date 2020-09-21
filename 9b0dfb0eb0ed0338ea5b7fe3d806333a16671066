@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7052d668_18e17350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-21T09:17:04Z",
+      "side": 1,
+      "message": "Nico had a really neat idea about introducing a new intrinsic, %ObserveNode, that will allow you to check from tests if specific lowerings happened to a node inside TF. The idea somehow didn\u0027t gain enough traction for the team to implement it, but if it looks like it might be useful to your case, please give a vote/comment in the doc and we could reconsider it: https://docs.google.com/document/d/1kSD3cOsdmGEKfwFncjfdtq1Ofr4UW3KgGcZ30YrG0SQ/edit",
+      "parentUuid": "14b8547f_1183ad01",
+      "revId": "9b0dfb0eb0ed0338ea5b7fe3d806333a16671066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "870a6b33_3e39bf8c",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 7
