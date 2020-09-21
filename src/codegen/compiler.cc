@@ -1088,12 +1088,43 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
 
   if (CodeKindIsNativeContextIndependentJSFunction(code_kind) &&
       osr_offset == BailoutId::None()) {
-    // Don't generate NCI code when we've already done so in the past.
+    // The caching strategy is chosen s.t. useless work is minimized, by only
+    // generating NCI code once the SFI is being optimized for the second time.
+    //
+    // - First optimization / no cached code found: insert CompileLazy as a
+    // sentinel.
+    // - Second optimization / CompileLazy sentinel found: generate and insert
+    // NCI code into the cache.
+    // - All other optimizations / cached code found: return the cached code.
     Handle<Code> cached_code;
-    if (GetCodeFromCompilationCache(isolate, shared).ToHandle(&cached_code)) {
-      if (FLAG_trace_turbo_nci)
-        CompilationCacheCode::TraceHit(shared, cached_code);
-      return cached_code;
+    const bool have_cached_code =
+        GetCodeFromCompilationCache(isolate, shared).ToHandle(&cached_code);
+    if (have_cached_code) {
+      if (cached_code->builtin_index() == Builtins::kCompileLazy) {
+        // Found a cached sentinel, meaning we are now optimizing the second
+        // time. This time, trigger NCI compilation.
+        CHECK(cached_code->builtin_index() == Builtins::kCompileLazy);
+      } else {
+        // Found cached NCI code, return it.
+        CHECK(cached_code->kind() == CodeKind::NATIVE_CONTEXT_INDEPENDENT);
+        if (FLAG_trace_turbo_nci) {
+          CompilationCacheCode::TraceHit(shared, cached_code);
+        }
+        return cached_code;
+      }
+    } else {
+      DCHECK(!have_cached_code);
+      if (!FLAG_turbo_nci_as_midtier) {
+        // No cached code found, insert CompileLazy as a sentinel.
+        CompilationCache* cache = isolate->compilation_cache();
+        Handle<Code> sentinel = BUILTIN_CODE(isolate, CompileLazy);
+        cache->PutCode(shared, sentinel);
+        shared->set_may_have_cached_code(true);
+        if (FLAG_trace_turbo_nci) {
+          CompilationCacheCode::TraceInsertion(sfi, sentinel);
+        }
+        return {};
+      }
     }
   }
 

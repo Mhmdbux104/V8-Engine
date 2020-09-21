@@ -20,6 +20,28 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+
+// If cached NCI code exists, install it; otherwise do nothing.
+void TryInstallCachedCode(Isolate* isolate, Handle<SharedFunctionInfo> sfi,
+                          IsCompiledScope* is_compiled_scope) {
+  if (!sfi->may_have_cached_code()) return;
+  Handle<Code> code;
+  if (!sfi->TryGetCachedCode(isolate).ToHandle(&code)) return;
+
+  // The CompileLazy builtin is used as a sentinel value, and is inserted into
+  // the cache upon first optimization. Do not install it, use the compiled
+  // bytecode instead.
+  if (code->builtin_index() == Builtins::kCompileLazy) return;
+
+  // Got cached code, install it.
+  function->set_code(*code);
+  JSFunction::EnsureFeedbackVector(function, is_compiled_scope);
+  if (FLAG_trace_turbo_nci) CompilationCacheCode::TraceHit(sfi, code);
+}
+
+}  // namespace
+
 RUNTIME_FUNCTION(Runtime_CompileLazy) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -44,15 +66,7 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
                          &is_compiled_scope)) {
     return ReadOnlyRoots(isolate).exception();
   }
-  if (sfi->may_have_cached_code()) {
-    Handle<Code> code;
-    if (sfi->TryGetCachedCode(isolate).ToHandle(&code)) {
-      function->set_code(*code);
-      JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
-      if (FLAG_trace_turbo_nci) CompilationCacheCode::TraceHit(sfi, code);
-      return *code;
-    }
-  }
+  TryInstallCachedCode(isolate, sfi, &is_compiled_scope);
   DCHECK(function->is_compiled());
   return function->code();
 }
