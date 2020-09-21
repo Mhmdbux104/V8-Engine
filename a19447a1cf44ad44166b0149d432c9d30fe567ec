@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ee263af_2f43a6f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-21T21:48:13Z",
+      "side": 1,
+      "message": "I missed the last part of actually surfacing V128 values to CDP. The implementation here shows the list of v128 values as 16 numbers. I don\u0027t think we decided specifically on how to show it. We can definitely tweak it as required.",
+      "revId": "a19447a1cf44ad44166b0149d432c9d30fe567ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
