@@ -97,6 +97,30 @@
       "revId": "2c379b8c8dc5505668f34f7e28a3ea86b5515969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac2d34a_b3039293",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-21T08:12:52Z",
+      "side": 1,
+      "message": "I missed the fact that here we\u0027re already on the error path (since there\u0027s ReportUnexpectedToken below). So we won\u0027t allow anything more, this just changes the error message.\n\nWe might not be able to add an error message test in test/message/ (because it might not be able to turn on the module flag), so fair enough.\n\n-\u003e Could you add a code snippet (where this fixes the error message) to the CL description? How did you bump into this problem? 😊\n\nI tried coming up with an example which would hit this code path but didn\u0027t yet manage to. We\u0027re comparing scanner()-\u003ecurrent_token(), not the peeked token, against AWAIT. So we\u0027d only go here if the current token is AWAIT and we\u0027re calling into ExpectSemicolon... Didn\u0027t yet look into where that would happen.\n\nBut maybe you already have a code snippet handy?",
+      "parentUuid": "0ac0de53_133ca982",
+      "range": {
+        "startLine": 910,
+        "startChar": 55,
+        "endLine": 910,
+        "endChar": 71
+      },
+      "revId": "2c379b8c8dc5505668f34f7e28a3ea86b5515969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
