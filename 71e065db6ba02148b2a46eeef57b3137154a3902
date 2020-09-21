@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "770c463d_33d1bc04",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6244,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-21T13:45:54Z",
+      "side": 1,
+      "message": "What I meant was, could you use UNREACHABLE(); instead of gasm_-\u003eUnreachable();?",
+      "parentUuid": "22cf58ea_6822330c",
+      "revId": "71e065db6ba02148b2a46eeef57b3137154a3902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55616ef4_a2238d08",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2020-09-21T10:38:03Z",
       "side": 1,
       "message": "With QualifiesForFastTransform, can you also put an UNREACHABLE here?",
+      "revId": "71e065db6ba02148b2a46eeef57b3137154a3902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a62e784d_25617e12",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6418,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-21T13:45:54Z",
+      "side": 1,
+      "message": "What I meant was, could you use UNREACHABLE(); instead of gasm_-\u003eInt32Constant(0);?",
+      "parentUuid": "55616ef4_a2238d08",
       "revId": "71e065db6ba02148b2a46eeef57b3137154a3902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
