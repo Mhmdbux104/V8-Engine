@@ -849,6 +849,7 @@ void Deoptimizer::DoComputeOutputFrames() {
         Memory<intptr_t>(fp_address + CommonFrameConstants::kCallerPCOffset);
     input_frame_context_ = Memory<intptr_t>(
         fp_address + CommonFrameConstants::kContextOrFrameTypeOffset);
+    // This is the argument count of the bottom most frame.
     actual_argument_count_ =
         Memory<intptr_t>(fp_address + StandardFrameConstants::kArgCOffset);
 
@@ -874,12 +875,24 @@ void Deoptimizer::DoComputeOutputFrames() {
   FILE* trace_file =
       verbose_tracing_enabled() ? trace_scope()->file() : nullptr;
   TranslationIterator state_iterator(translations, translation_index);
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
   translated_state_.Init(
-      isolate_, input_->GetFramePointerAddress(), &state_iterator,
+      isolate_, input_->GetFramePointerAddress(), stack_fp_, &state_iterator,
       input_data.LiteralArray(), input_->GetRegisterValues(), trace_file,
       function_.IsHeapObject()
           ? function_.shared().internal_formal_parameter_count()
-          : 0);
+          : 0,
+      static_cast<int>(actual_argument_count_));
+#else
+  translated_state_.Init(
+      isolate_, input_->GetFramePointerAddress(),
+      input_->GetFramePointerAddress(), &state_iterator,
+      input_data.LiteralArray(), input_->GetRegisterValues(), trace_file,
+      function_.IsHeapObject()
+          ? function_.shared().internal_formal_parameter_count()
+          : 0,
+      static_cast<int>(actual_argument_count_));
+#endif
 
   // Do the input frame to output frame(s) translation.
   size_t count = translated_state_.frames().size();
@@ -1020,6 +1033,13 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
   if (ShouldPadArguments(parameters_count)) {
     frame_writer.PushRawObject(roots.the_hole_value(), "padding\n");
   }
+  // Note: parameters_count includes the receiver.
+  if (trace_scope_ != nullptr && is_bottommost &&
+      actual_argument_count_ > parameters_count - 1) {
+    PrintF(trace_scope_->file(),
+           "    -- %ld extra argument(s) already in the stack --\n",
+           actual_argument_count_ - parameters_count + 1);
+  }
   frame_writer.PushStackJSArguments(value_iterator, parameters_count);
 
   DCHECK_EQ(output_frame->GetLastArgumentSlotOffset(),
@@ -1091,7 +1111,18 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
   frame_writer.PushTranslatedValue(function_iterator, "function");
 
   // Actual argument count.
-  frame_writer.PushRawValue(actual_argument_count_, "actual argument count\n");
+  if (is_bottommost) {
+    frame_writer.PushRawValue(actual_argument_count_,
+                              "actual argument count\n");
+  } else {
+    int argc = parameters_count - 1;  // Do not include the receiver.
+    TranslatedFrame::Kind previous_frame_kind =
+        (translated_state_.frames()[frame_index - 1]).kind();
+    if (previous_frame_kind == TranslatedFrame::kArgumentsAdaptor) {
+      argc += output_[frame_index - 1]->parameter_count();
+    }
+    frame_writer.PushRawValue(argc, "actual argument count\n");
+  }
 
   // Set the bytecode array pointer.
   Object bytecode_array = shared.HasBreakInfo()
@@ -1236,6 +1267,75 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
 
 void Deoptimizer::DoComputeArgumentsAdaptorFrame(
     TranslatedFrame* translated_frame, int frame_index) {
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+  // Arguments adaptor can not be top most, nor the bottom most.
+  CHECK(frame_index < output_count_ - 1);
+  CHECK_GT(frame_index, 0);
+  CHECK_NULL(output_[frame_index]);
+
+  TranslatedFrame::iterator value_iterator = translated_frame->begin();
+
+  // We don't push the receiver and the arguments already pushed by the
+  // next interpreted frame.
+  const int parameter_count_without_receiver = translated_frame->height() - 1;
+  const int formal_parameter_count =
+      translated_frame->raw_shared_info().internal_formal_parameter_count();
+  const int push_count =
+      parameter_count_without_receiver - formal_parameter_count;
+
+  if (push_count < 0) {
+    // No need to push anything, but we still create a FrameDescription to
+    // calculate later the actual arguments count.
+    FrameDescription* output_frame = new (0) FrameDescription(0, push_count);
+    if (trace_scope_ != nullptr) {
+      PrintF(trace_scope_->file(),
+             "  translating an empty arguments adaptor\n");
+    }
+    // This is not a real frame, we take the Top, PC and FP values from the
+    // parent frame.
+    output_frame->SetTop(output_[frame_index - 1]->GetTop());
+    output_frame->SetPc(output_[frame_index - 1]->GetPc());
+    output_frame->SetFp(output_[frame_index - 1]->GetFp());
+    output_[frame_index] = output_frame;
+    return;
+  }
+
+  const int output_frame_size = push_count * kSystemPointerSize;
+  if (trace_scope_ != nullptr) {
+    PrintF(trace_scope_->file(),
+           "  translating arguments adaptor => variable_size=%d\n",
+           output_frame_size);
+  }
+
+  // Allocate and store the output frame description.
+  FrameDescription* output_frame =
+      new (output_frame_size) FrameDescription(output_frame_size, push_count);
+  FrameWriter frame_writer(this, output_frame, verbose_trace_scope());
+
+  // The top address of the frame is computed from the previous frame's top and
+  // this frame's size.
+  const intptr_t top_address =
+      output_[frame_index - 1]->GetTop() - output_frame_size;
+  output_frame->SetTop(top_address);
+
+  ReadOnlyRoots roots(isolate());
+  if (ShouldPadArguments(push_count)) {
+    frame_writer.PushRawObject(roots.the_hole_value(), "padding\n");
+  }
+
+  // The receiver and the formal arguments are in the adaptor fake frame, since
+  // it is used during the compilation to create the arguments object.
+  value_iterator++;  // Skip function.
+  value_iterator++;  // Skip receiver.
+  for (int i = 0; i < formal_parameter_count; i++) value_iterator++;
+  frame_writer.PushStackJSArguments(value_iterator, push_count);
+
+  // This is not a real frame, we take PC and FP values from the parent frame.
+  output_frame->SetPc(output_[frame_index - 1]->GetPc());
+  output_frame->SetFp(output_[frame_index - 1]->GetFp());
+  output_[frame_index] = output_frame;
+
+#else
   TranslatedFrame::iterator value_iterator = translated_frame->begin();
   const bool is_bottommost = (0 == frame_index);
 
@@ -1332,6 +1432,7 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
         static_cast<intptr_t>(adaptor_trampoline.constant_pool());
     output_frame->SetConstantPool(constant_pool_value);
   }
+#endif
 }
 
 void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
@@ -3068,13 +3169,17 @@ Address TranslatedState::ComputeArgumentsPosition(Address input_frame_pointer,
 // objects for the fields are not read from the TranslationIterator, but instead
 // created on-the-fly based on dynamic information in the optimized frame.
 void TranslatedState::CreateArgumentsElementsTranslatedValues(
-    int frame_index, Address input_frame_pointer, CreateArgumentsType type,
-    FILE* trace_file) {
+    int frame_index, Address input_frame_pointer, Address stack_fp,
+    CreateArgumentsType type, FILE* trace_file) {
   TranslatedFrame& frame = frames_[frame_index];
 
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+  int arguments_length = actual_argument_count_;
+#else
   int arguments_length;
   Address arguments_frame =
       ComputeArgumentsPosition(input_frame_pointer, &arguments_length);
+#endif
 
   int length = type == CreateArgumentsType::kRestParameter
                    ? std::max(0, arguments_length - formal_parameter_count_)
@@ -3118,9 +3223,14 @@ void TranslatedState::CreateArgumentsElementsTranslatedValues(
 #else
     int offset = argc - i - 1;
 #endif
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+    Address arguments_frame =
+        offset > formal_parameter_count_ ? stack_fp : input_frame_pointer;
+#endif
     Address argument_slot = arguments_frame +
                             CommonFrameConstants::kFixedFrameSizeAboveFp +
                             offset * kSystemPointerSize;
+
     frame.Add(TranslatedValue::NewTagged(this, *FullObjectSlot(argument_slot)));
   }
 }
@@ -3136,7 +3246,7 @@ void TranslatedState::CreateArgumentsElementsTranslatedValues(
 // TranslationIterator.
 int TranslatedState::CreateNextTranslatedValue(
     int frame_index, TranslationIterator* iterator, FixedArray literal_array,
-    Address fp, RegisterValues* registers, FILE* trace_file) {
+    Address fp, Address stack_fp, RegisterValues* registers, FILE* trace_file) {
   disasm::NameConverter converter;
 
   TranslatedFrame& frame = frames_[frame_index];
@@ -3171,14 +3281,18 @@ int TranslatedState::CreateNextTranslatedValue(
     case Translation::ARGUMENTS_ELEMENTS: {
       CreateArgumentsType arguments_type =
           static_cast<CreateArgumentsType>(iterator->Next());
-      CreateArgumentsElementsTranslatedValues(frame_index, fp, arguments_type,
-                                              trace_file);
+      CreateArgumentsElementsTranslatedValues(frame_index, fp, stack_fp,
+                                              arguments_type, trace_file);
       return 0;
     }
 
     case Translation::ARGUMENTS_LENGTH: {
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+      int arguments_length = actual_argument_count_;
+#else
       int arguments_length;
       ComputeArgumentsPosition(fp, &arguments_length);
+#endif
       if (trace_file != nullptr) {
         PrintF(trace_file, "arguments length field (length = %d)",
                arguments_length);
@@ -3463,18 +3577,27 @@ TranslatedState::TranslatedState(const JavaScriptFrame* frame) {
   DCHECK(!data.is_null() && deopt_index != Safepoint::kNoDeoptimizationIndex);
   TranslationIterator it(data.TranslationByteArray(),
                          data.TranslationIndex(deopt_index).value());
-  Init(frame->isolate(), frame->fp(), &it, data.LiteralArray(),
+#ifdef V8_NO_ARGUMENT_ADAPTOR
+  Init(frame->isolate(), frame->fp(), frame->fp(), &it, data.LiteralArray(),
        nullptr /* registers */, nullptr /* trace file */,
-       frame->function().shared().internal_formal_parameter_count());
+       frame->function().shared().internal_formal_parameter_count(),
+       frame->GetActualArgumentCount());
+#else
+  Init(frame->isolate(), frame->fp(), frame->fp(), &it, data.LiteralArray(),
+       nullptr /* registers */, nullptr /* trace file */,
+       frame->function().shared().internal_formal_parameter_count(), 0);
+#endif
 }
 
 void TranslatedState::Init(Isolate* isolate, Address input_frame_pointer,
-                           TranslationIterator* iterator,
+                           Address stack_fp, TranslationIterator* iterator,
                            FixedArray literal_array, RegisterValues* registers,
-                           FILE* trace_file, int formal_parameter_count) {
+                           FILE* trace_file, int formal_parameter_count,
+                           int actual_argument_count) {
   DCHECK(frames_.empty());
 
   formal_parameter_count_ = formal_parameter_count;
+  actual_argument_count_ = actual_argument_count;
   isolate_ = isolate;
 
   // Read out the 'header' translation.
@@ -3519,9 +3642,9 @@ void TranslatedState::Init(Isolate* isolate, Address input_frame_pointer,
         }
       }
 
-      int nested_count =
-          CreateNextTranslatedValue(frame_index, iterator, literal_array,
-                                    input_frame_pointer, registers, trace_file);
+      int nested_count = CreateNextTranslatedValue(
+          frame_index, iterator, literal_array, input_frame_pointer, stack_fp,
+          registers, trace_file);
 
       if (trace_file != nullptr) {
         PrintF(trace_file, "\n");
