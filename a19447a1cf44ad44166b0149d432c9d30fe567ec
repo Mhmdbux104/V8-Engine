@@ -16,6 +16,29 @@
       "revId": "a19447a1cf44ad44166b0149d432c9d30fe567ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f792b591_06f7d923",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-21T21:50:08Z",
+      "side": 1,
+      "message": "Not particularly happy about this, but I\u0027m hitting unreachable code errors here for ARM64 builds, since reg.is_fp_pair() is always False on ARM64. Any suggestions on who to resolve this is welcome.",
+      "range": {
+        "startLine": 768,
+        "startChar": 0,
+        "endLine": 772,
+        "endChar": 6
+      },
+      "revId": "a19447a1cf44ad44166b0149d432c9d30fe567ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
