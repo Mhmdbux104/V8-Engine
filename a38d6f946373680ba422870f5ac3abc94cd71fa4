@@ -33,6 +33,24 @@
       "revId": "a38d6f946373680ba422870f5ac3abc94cd71fa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fb67436_3b0782c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-09-22T06:28:19Z",
+      "side": 1,
+      "message": "Yes, with this change there are no warnings generated at all.",
+      "parentUuid": "2093cdc7_4fbb5a87",
+      "revId": "a38d6f946373680ba422870f5ac3abc94cd71fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
