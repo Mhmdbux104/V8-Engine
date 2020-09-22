@@ -16,6 +16,23 @@
       "revId": "38a503fe7f6b7de55f4b18427c9b57da29fc0389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80d06ed7_dcd74f85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-22T20:44:52Z",
+      "side": 1,
+      "message": "Bill, ptal, only change is to skip the f32x4 tests on ARM (when not on simulator). Thanks!",
+      "revId": "38a503fe7f6b7de55f4b18427c9b57da29fc0389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
