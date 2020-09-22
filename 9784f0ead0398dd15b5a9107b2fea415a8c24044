@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "94881b8b_8bb02e06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-09-22T07:10:23Z",
+      "side": 1,
+      "message": "I don\u0027t have any strong opinions, but I would have expected a group of hex values.",
+      "parentUuid": "299f3981_9d79d95e",
+      "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96ae8ad5_32b65194",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 7
