@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26326e88_1e01017a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-09-22T09:50:36Z",
+      "side": 1,
+      "message": "I had some trouble rebasing and I took the opportunity to find better names.",
+      "revId": "76792d8cd57ce5df454f8204b5e7b514423066df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
