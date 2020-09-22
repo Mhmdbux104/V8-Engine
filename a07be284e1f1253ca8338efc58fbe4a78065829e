@@ -22,6 +22,30 @@
       "revId": "a07be284e1f1253ca8338efc58fbe4a78065829e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a24790_967b79b4",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-09-22T08:34:47Z",
+      "side": 1,
+      "message": "Done here https://crrev.com/c/2421824/3",
+      "parentUuid": "0a2cd5c0_6397b167",
+      "range": {
+        "startLine": 84,
+        "startChar": 25,
+        "endLine": 84,
+        "endChar": 46
+      },
+      "revId": "a07be284e1f1253ca8338efc58fbe4a78065829e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
