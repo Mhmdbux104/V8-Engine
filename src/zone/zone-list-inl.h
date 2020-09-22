@@ -14,6 +14,19 @@ namespace v8 {
 namespace internal {
 
 template <typename T>
+void ZoneList<T>::AddUnchecked(const T& element, Zone* zone) {
+  DCHECK_LT(length_, capacity_);
+  data_[length_++] = element;
+}
+
+template <typename T>
+void ZoneList<T>::AddUncheckedConditional(const T& element, bool doadd,
+                                          Zone* zone) {
+  data_[length_] = element;
+  length_ = doadd ? length_ + 1 : length_;
+}
+
+template <typename T>
 void ZoneList<T>::Add(const T& element, Zone* zone) {
   if (length_ < capacity_) {
     data_[length_++] = element;

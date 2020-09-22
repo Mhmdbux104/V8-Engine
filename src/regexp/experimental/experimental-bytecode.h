@@ -91,7 +91,7 @@ namespace internal {
 // Currently very simple fixed-size: The opcode is encoded in the first 4
 // bytes, the payload takes another 4 bytes.
 struct RegExpInstruction {
-  enum Opcode : int32_t {
+  enum Opcode : uint32_t {
     ACCEPT,
     ASSERTION,
     CLEAR_REGISTER,
