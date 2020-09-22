@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd4b0022_09a127c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-22T03:23:47Z",
+      "side": 1,
+      "message": "Bill, would like your advice on whether you think this change makes sense.  We changed the names of some instructions in the proposal, so I was thinking to update the names of the instructions in V8 itself. The name we use here is pretty opaque, in that it won\u0027t affect running Wasm at all, but I figured that keeping it consistent with the proposal will be helpful for readability. It does require a lot of changes in various places though, e.g. this change does not yet include all the arch-specific opcodes change yet.",
+      "revId": "9249576c71418d43b4c223fd464ac4195cc654a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
