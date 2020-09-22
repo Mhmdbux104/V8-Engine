@@ -1127,6 +1127,24 @@
     },
     {
       "key": {
+        "uuid": "f8822090_97e3b2c7",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:44:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8aa6974_01562d40",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "482a54e8_846d230d",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -1147,6 +1165,30 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f6cc95_37ab9490",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:44:03Z",
+      "side": 1,
+      "message": "Oops, good point.",
+      "parentUuid": "482a54e8_846d230d",
+      "range": {
+        "startLine": 358,
+        "startChar": 31,
+        "endLine": 358,
+        "endChar": 54
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1289,6 +1331,24 @@
       "writtenOn": "2020-09-21T12:07:08Z",
       "side": 1,
       "message": "Add a comment please. What\u0027s the diff to using the RO cache? Why does deserialization have to be complete (instead of only RO deserialization)?",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0bf93f_2bf47782",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:44:03Z",
+      "side": 1,
+      "message": "There\u0027s a comment on the bytecode itself -- the difference is that this is a reference (outside of startup, so there\u0027s no RO cache) to an object in RO space that isn\u0027t a root. Should I make that comment more explicit? This is existing behaviour.",
+      "parentUuid": "bda87c6f_5f64aa59",
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1622,6 +1682,24 @@
     },
     {
       "key": {
+        "uuid": "02b27901_077402e8",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:44:03Z",
+      "side": 1,
+      "message": "this is awkward because of IdentityMap, which doesn\u0027t call destructors on its values. Hence why the memory is manually managed when calling Delete in ResolvePendingObject. With some heavier magic in IdentityMap I could support destructors and rvalue refs for moving ownership out of it, but it\u0027s a bit messy. WDYT?",
+      "parentUuid": "fb120fd4_2cbe270f",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1655127a_edc5dec8",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 6
@@ -1633,6 +1711,24 @@
       "writtenOn": "2020-09-21T12:07:08Z",
       "side": 1,
       "message": "Not sure I parsed this comment correctly.",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ca0cfc_074e7e03",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:44:03Z",
+      "side": 1,
+      "message": "How did you parse it?",
+      "parentUuid": "1655127a_edc5dec8",
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1659,6 +1755,30 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00fd9c82_8a68ddc2",
+        "filename": "src/snapshot/snapshot-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:44:03Z",
+      "side": 1,
+      "message": "Changed to kHeaderSize",
+      "parentUuid": "5f336efb_287e3bca",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
