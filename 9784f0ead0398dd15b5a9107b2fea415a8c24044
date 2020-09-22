@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "36d1117f_cebe5033",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-22T17:47:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e86384_d489e9d5",
+      "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da3322ae_cecc6e62",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "In https://docs.google.com/document/d/1XQlX6DWsv6BPYnRtw-JZSASPEjsRlyXLnke7TTQ9Wrg/edit# (search for \"As a String in unserializableValue as a String\", I made a suggestion. I think we decided that it would be a String (unserializable) but not on what exactly is contained in a String.\nWill you be okay if we change this to 16 numbers (hex, as Yang suggested), then we can spend some more time working out a better representation?",
       "parentUuid": "94881b8b_8bb02e06",
+      "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1b1dcde_6f56401d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-22T17:47:07Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "10a117e0_148e5baa",
       "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
