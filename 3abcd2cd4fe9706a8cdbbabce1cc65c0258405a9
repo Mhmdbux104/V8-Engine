@@ -16,6 +16,23 @@
       "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d17950b9_30a25a15",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4628,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-22T11:29:27Z",
+      "side": 1,
+      "message": "Hi Viktor, shouldn\u0027t these changes behind an #ifdef?",
+      "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
