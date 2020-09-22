@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "c532fc2e_28e98245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "thanks for having a look, ptal again",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b789841_809bb8da",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 9
@@ -33,6 +50,24 @@
       "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aadc0b57_ef447cd4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "Yes, it does! (Added a test.) Thanks for pointing that out.\n\nI was under the impression that neither of those bits should be set for super property loads, but that\u0027s probably a misunderstanding. So it\u0027s ok that this bit is set for super property loads.\n\n\n-\u003e Removed this assert.",
+      "parentUuid": "2b789841_809bb8da",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "84747206_02f66fdf",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b18c5d_c18321aa",
+      "range": {
+        "startLine": 874,
+        "startChar": 28,
+        "endLine": 874,
+        "endChar": 35
+      },
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70460dd7_fc3f8260",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 9
@@ -73,6 +132,24 @@
       "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c592849_214438a4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70460dd7_fc3f8260",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +170,24 @@
     },
     {
       "key": {
+        "uuid": "81e7629f_7bed6250",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe169e5_621edf9c",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4392f52_65f339dc",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 9
@@ -107,6 +202,24 @@
       "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9505183f_62cd21b9",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4392f52_65f339dc",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +240,24 @@
     },
     {
       "key": {
+        "uuid": "e2f13fc0_1ac276bd",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "You mean this?\n\n  } else if (lookup_start_object_map-\u003eis_dictionary_map() \u0026\u0026\n             !lookup_start_object_map-\u003eIsJSGlobalObjectMap() \u0026\u0026\n             !lookup_start_object_map-\u003eis_prototype_map()) {\n\n---\u003e\n\n  } else if (lookup_start_object_map-\u003eis_dictionary_map() \u0026\u0026\n             !lookup_start_object_map-\u003eis_prototype_map()) {\n\n+ adding the DCHECK?\n\n(Done, assuming you meant that.)",
+      "parentUuid": "623278f1_6f5ad37f",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45ce8f79_ee33fde8",
         "filename": "src/ic/handler-configuration.cc",
         "patchSetId": 9
@@ -141,6 +272,24 @@
       "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c9b26d6_95ad0fb9",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ce8f79_ee33fde8",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -167,6 +316,30 @@
     },
     {
       "key": {
+        "uuid": "87e06ef4_7eb9900e",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d0bf8f_7b30eeeb",
+      "range": {
+        "startLine": 247,
+        "startChar": 58,
+        "endLine": 247,
+        "endChar": 66
+      },
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3acd4ced_cf5c4142",
         "filename": "src/objects/lookup-inl.h",
         "patchSetId": 9
@@ -190,6 +363,30 @@
     },
     {
       "key": {
+        "uuid": "ba4a1d44_e22cb3a2",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acd4ced_cf5c4142",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 252,
+        "endChar": 32
+      },
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de98083a_f1004539",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 9
@@ -204,6 +401,24 @@
       "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d519ccd_f6d0314a",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-09-22T09:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de98083a_f1004539",
+      "revId": "7c087be7808a6e1fd1dba3af61c3e21e99e05c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
