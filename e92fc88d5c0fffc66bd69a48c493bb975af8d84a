@@ -1735,6 +1735,24 @@
     },
     {
       "key": {
+        "uuid": "993ce6e4_176d97f9",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-22T13:49:30Z",
+      "side": 1,
+      "message": "Well it\u0027s unclear without more context what \"don\u0027t encode size\" means; since obviously the snapshot knows how large objects are.",
+      "parentUuid": "66ca0cfc_074e7e03",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f336efb_287e3bca",
         "filename": "src/snapshot/snapshot-data.cc",
         "patchSetId": 6
