@@ -94,6 +94,8 @@ class V8_EXPORT_PRIVATE IdentityMapBase {
 template <typename V, class AllocationPolicy>
 class IdentityMap : public IdentityMapBase {
  public:
+  STATIC_ASSERT(sizeof(V) <= sizeof(void*));
+
   explicit IdentityMap(Heap* heap,
                        AllocationPolicy allocator = AllocationPolicy())
       : IdentityMapBase(heap), allocator_(allocator) {}
