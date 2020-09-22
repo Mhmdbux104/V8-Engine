@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "395a987a_e41298d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T10:14:56Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "0d0441c3b5f31a5e20f28b3928548867f59ca1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9b28b67_1d4a2cd0",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T10:14:56Z",
+      "side": 1,
+      "message": "Given that it doesn\u0027t fit into one line anymore, please add {} around.",
+      "revId": "0d0441c3b5f31a5e20f28b3928548867f59ca1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0799911f_0d923879",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T10:14:56Z",
+      "side": 1,
+      "message": "Ah.. long lines... probably \"object\" will also be fine here. I\u0027ll leave it up to you ))",
+      "revId": "0d0441c3b5f31a5e20f28b3928548867f59ca1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
