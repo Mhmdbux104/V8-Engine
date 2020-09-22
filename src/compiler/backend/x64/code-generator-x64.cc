@@ -4586,36 +4586,82 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   // pop count.
   DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & rcx.bit());
   DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & rdx.bit());
-  size_t pop_size = call_descriptor->StackParameterCount() * kSystemPointerSize;
+  size_t pop_count = call_descriptor->StackParameterCount();
+  size_t pop_size = pop_count * kSystemPointerSize;
   X64OperandConverter g(this, nullptr);
+  Register pop_reg = pop->IsImmediate() ? rcx : g.ToRegister(pop);
+  Register scratch_reg = pop_reg == rcx ? rdx : rcx;
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+  Register argc_reg = pop->IsImmediate() ? pop_reg : scratch_reg;
+  const bool drop_actual_js_args =
+      frame_access_state()->has_frame() && call_descriptor->IsJSFunctionCall();
+#endif
   if (call_descriptor->IsCFunctionCall()) {
     AssembleDeconstructFrame();
   } else if (frame_access_state()->has_frame()) {
-    if (pop->IsImmediate() && g.ToConstant(pop).ToInt32() == 0) {
-      // Canonicalize JSFunction return sites for now.
-      if (return_label_.is_bound()) {
-        __ jmp(&return_label_);
-        return;
-      } else {
-        __ bind(&return_label_);
-        AssembleDeconstructFrame();
+    if (pop->IsImmediate()) {
+      if (g.ToConstant(pop).ToInt32() == 0) {
+        // Canonicalize JSFunction return sites for now.
+        if (return_label_.is_bound()) {
+          __ jmp(&return_label_);
+          return;
+        } else {
+          __ bind(&return_label_);
+        }
       }
-    } else {
-      AssembleDeconstructFrame();
     }
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+    if (drop_actual_js_args) {
+      // Get the actual argument count.
+      __ movq(argc_reg, Operand(rbp, StandardFrameConstants::kArgCOffset));
+    }
+#endif
+    AssembleDeconstructFrame();
   }
 
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+  if (drop_actual_js_args) {
+    // We should pop the max(actual argument count, parameter count);
+    Label corrected_args_count;
+    pop_count -= 1;  // Remove receiver.
+    if (pop->IsImmediate()) {
+      pop_count += g.ToConstant(pop).ToInt32();
+      __ cmpq(pop_reg, Immediate(static_cast<int>(pop_count)));
+      __ j(greater_equal, &corrected_args_count, Label::kNear);
+      __ movq(pop_reg, Immediate(static_cast<int>(pop_count)));
+    } else {
+      __ addq(pop_reg, Immediate(static_cast<int>(pop_count)));
+      __ cmpq(pop_reg, argc_reg);
+      __ j(greater_equal, &corrected_args_count, Label::kNear);
+      __ movq(pop_reg, argc_reg);
+    }
+    __ bind(&corrected_args_count);
+    __ PopReturnAddressTo(scratch_reg);
+    __ leaq(rsp, Operand(rsp, pop_reg, times_system_pointer_size,
+                         kSystemPointerSize));
+    __ jmp(scratch_reg);
+  } else if (pop->IsImmediate()) {
+    pop_size += g.ToConstant(pop).ToInt32() * kSystemPointerSize;
+    CHECK_LT(pop_size, static_cast<size_t>(std::numeric_limits<int>::max()));
+    __ Ret(static_cast<int>(pop_size), rcx);
+  } else {
+    __ PopReturnAddressTo(scratch_reg);
+    __ leaq(rsp, Operand(rsp, pop_reg, times_system_pointer_size,
+                         static_cast<int>(pop_size)));
+    __ jmp(scratch_reg);
+  }
+#else
   if (pop->IsImmediate()) {
     pop_size += g.ToConstant(pop).ToInt32() * kSystemPointerSize;
     CHECK_LT(pop_size, static_cast<size_t>(std::numeric_limits<int>::max()));
     __ Ret(static_cast<int>(pop_size), rcx);
   } else {
-    Register pop_reg = g.ToRegister(pop);
-    Register scratch_reg = pop_reg == rcx ? rdx : rcx;
-    __ popq(scratch_reg);
-    __ leaq(rsp, Operand(rsp, pop_reg, times_8, static_cast<int>(pop_size)));
+    __ PopReturnAddressTo(scratch_reg);
+    __ leaq(rsp, Operand(rsp, pop_reg, times_system_pointer_size,
+                         static_cast<int>(pop_size)));
     __ jmp(scratch_reg);
   }
+#endif
 }
 
 void CodeGenerator::FinishCode() { tasm()->PatchConstPool(); }
