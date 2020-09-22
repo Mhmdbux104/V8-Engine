@@ -436,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "90b8b805_975f04d8",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-22T12:39:09Z",
+      "side": 1,
+      "message": "Would calling Builtins::CodeObjectIsExecutable not work? That function says whether a builtin is in RO space. So the impl could be\n\n HO::RequiredAlignment(o) {\n  if (o is Code) {\n    if (!Builtins::CodeObjectIsExecutable(o.builtin_index()) {\n      return kWordAligned;  // In RO space.\n    } else {\n      return kCodeAlignment;  // Code or LO space.\n    } \n  }\n  ...\n }",
+      "parentUuid": "3dcf614d_a64da6a3",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "171e6d93_b1ff7b73",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -763,6 +787,24 @@
       "side": 1,
       "message": "That\u0027s `address`, not `location` -- this is a bit hacky, but it\u0027s also a neat way to update the handle in the backref array without having to do more verbose \"check if the object changed, if yes, update backrefs\" code. I\u0027m medium comfortable with it at best though, suggestions welcome...",
       "parentUuid": "c8fd8140_2763a8b4",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e16f5e_9cfbfb6c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-22T12:39:09Z",
+      "side": 1,
+      "message": "\u003e That\u0027s `address`, not `location`\n\nAh yeah, right. They both return the same value though, just Address vs. Address*.\n\nWhat about a obj.set_meaningful_name(result-\u003eptr()) helper to wrap the pattern of writing to the dereferenced location? I see a few other uses of this pattern in the codebase. Perhaps we could change the return type of location() to `const Address*`.",
+      "parentUuid": "54bc65c6_19a66682",
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1317,6 +1359,24 @@
       "side": 1,
       "message": "Just being consistent with the below sections.",
       "parentUuid": "50757241_b9fa5c6f",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03f279b1_b8cb858f",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-22T12:39:09Z",
+      "side": 1,
+      "message": "IC. IMO contiguous ranges should just be merged but that\u0027s not important for this CL.",
+      "parentUuid": "39266c7b_cb81e627",
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
