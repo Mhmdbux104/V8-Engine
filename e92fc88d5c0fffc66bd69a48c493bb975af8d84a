@@ -246,6 +246,30 @@
     },
     {
       "key": {
+        "uuid": "9685b61c_38f9c79e",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "Yes we can.",
+      "parentUuid": "3010f2b5_01ea21fe",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b5a4e31_37989ed6",
         "filename": "src/snapshot/code-serializer.cc",
         "patchSetId": 6
@@ -260,6 +284,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d9c932_5fa4f8db",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "The entire serializer has a DisallowHeapAllocation scope (as a member). I plan to remove this eventually, but not in this CL.",
+      "parentUuid": "0b5a4e31_37989ed6",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -280,6 +322,24 @@
     },
     {
       "key": {
+        "uuid": "f4152e29_e85f71ae",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "123fcfb2_d792b406",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cb924b5_9b11da8e",
         "filename": "src/snapshot/code-serializer.cc",
         "patchSetId": 6
@@ -294,6 +354,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25336539_53ddf424",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cb924b5_9b11da8e",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -320,6 +398,30 @@
     },
     {
       "key": {
+        "uuid": "9e8227f1_e2c075b1",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "I\u0027ve switched to just using kHeaderSize everywhere.",
+      "parentUuid": "3827c30a_f6b8ab04",
+      "range": {
+        "startLine": 413,
+        "startChar": 28,
+        "endLine": 413,
+        "endChar": 39
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0440434b_ea34fcde",
         "filename": "src/snapshot/code-serializer.h",
         "patchSetId": 6
@@ -337,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "ab2fd904_48ee1ecf",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0440434b_ea34fcde",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d31b8c95_ea1c4f24",
         "filename": "src/snapshot/context-deserializer.cc",
         "patchSetId": 6
@@ -351,6 +471,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce6f5dc_8f3d9e1f",
+        "filename": "src/snapshot/context-deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "Done, but I want to make this a DisallowScope anyway.",
+      "parentUuid": "d31b8c95_ea1c4f24",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -457,6 +595,30 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f3112b7_870536e3",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "After discussing with Ulan, moved AllocationAlignment::kCodeAligned to CodeSpace allocation.",
+      "parentUuid": "3dcf614d_a64da6a3",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -708,6 +870,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a3053d_be98c6df",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b94800_6e7fe7da",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -993,6 +1173,30 @@
     },
     {
       "key": {
+        "uuid": "22dc5e4a_4d579b5d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "Come to think of it, we shouldn\u0027t be calling OnAllocationEvent at all, because the heap Allocate method does it already. Setting the map in a way that\u0027s shared between here and ReadMetaMap is hard, because there\u0027s explicitly no map in the latter case. I\u0027m ok with the rest of this being duplicated, I think trying to extract a helper will be less clean because of \"behaviour change flags\" in that helper.",
+      "parentUuid": "debbee54_6d866d09",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 54
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "909f4f0a_3af8c3aa",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -1027,6 +1231,24 @@
       "writtenOn": "2020-09-21T12:07:08Z",
       "side": 1,
       "message": "Would it be more natural to expect the byte offsets instead of slot indices in ReadData?",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447f76cc_e01e1195",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T13:09:46Z",
+      "side": 1,
+      "message": "Hard to say -- the tradeoff here is that if I use byte offsets in ReadData, then the FullObjectSlot loop can\u0027t use the overloaded operator+ on FullObjectSlot to increment \"current\", and has to manually increment the address.",
+      "parentUuid": "2a1d0a9d_8d36dfe1",
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
