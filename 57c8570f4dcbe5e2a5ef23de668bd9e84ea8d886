@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65060fe1_a3861db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-22T09:45:36Z",
+      "side": 1,
+      "message": "PTAL, this is a mechanism to reduce the amount of wasted NCI compilation work. On browsing stories, it drops the #cache-insertions to be \u003c #cache-hits. Wdyt?",
+      "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
