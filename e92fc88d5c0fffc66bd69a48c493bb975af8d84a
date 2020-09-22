@@ -223,6 +223,30 @@
     },
     {
       "key": {
+        "uuid": "215a2037_010864d9",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T16:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b83bfd0_68ddccd0",
+      "range": {
+        "startLine": 397,
+        "startChar": 6,
+        "endLine": 397,
+        "endChar": 75
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ca1226a_578d34f8",
         "filename": "src/objects/transitions-inl.h",
         "patchSetId": 6
@@ -243,6 +267,30 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861c1f8e_7d9e9424",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T16:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ca1226a_578d34f8",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 32
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1015,6 +1063,24 @@
     },
     {
       "key": {
+        "uuid": "99319de4_bd36ed3e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T16:00:47Z",
+      "side": 1,
+      "message": "I like it, called it PatchValue and sent a separate CL.",
+      "parentUuid": "08e16f5e_9cfbfb6c",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2baae827_fc3fe3b2",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -1283,6 +1349,30 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2d8093_4db18db2",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T16:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909f4f0a_3af8c3aa",
+      "range": {
+        "startLine": 393,
+        "startChar": 47,
+        "endLine": 393,
+        "endChar": 57
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1774,6 +1864,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b995eb36_7352150e",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T16:00:47Z",
+      "side": 1,
+      "message": "Ok, updated the comment to clarify that this is abstracting away a heap implementation detail.",
+      "parentUuid": "993ce6e4_176d97f9",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
