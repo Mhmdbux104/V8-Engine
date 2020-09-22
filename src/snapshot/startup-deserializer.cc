@@ -16,10 +16,7 @@ namespace internal {
 
 void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   Initialize(isolate);
-
-  if (!allocator()->ReserveSpace()) {
-    V8::FatalProcessOutOfMemory(isolate, "StartupDeserializer");
-  }
+  HandleScope scope(isolate);
 
   // No active threads.
   DCHECK_NULL(isolate->thread_manager()->FirstThreadStateInUse());
@@ -31,7 +28,6 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   DCHECK(!isolate->builtins()->is_initialized());
 
   {
-    DisallowHeapAllocation no_gc;
     isolate->heap()->IterateSmiRoots(this);
     isolate->heap()->IterateRoots(
         this,
@@ -68,6 +64,7 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   isolate->builtins()->MarkInitialized();
 
   LogNewMapEvents();
+  WeakenDescriptorArrays();
 
   if (FLAG_rehash_snapshot && can_rehash()) {
     // Hash seed was initalized in ReadOnlyDeserializer.
