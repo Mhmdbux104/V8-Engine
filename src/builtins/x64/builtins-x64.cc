@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/codegen/x64/register-x64.h"
 #if V8_TARGET_ARCH_X64
 
 #include "src/api/api-arguments.h"
@@ -3287,7 +3286,8 @@ namespace {
 // Helper functions for the GenericJSToWasmWrapper.
 void PrepareForBuiltinCall(MacroAssembler* masm, MemOperand GCScanSlotPlace,
                            const int GCScanSlotCount, Register current_param,
-                           Register param_limit, Register current_param_slot,
+                           Register param_limit,
+                           Register current_int_param_slot,
                            Register valuetypes_array_ptr,
                            Register wasm_instance, Register function_data) {
   // Pushes and puts the values in order onto the stack before builtin calls for
@@ -3295,7 +3295,7 @@ void PrepareForBuiltinCall(MacroAssembler* masm, MemOperand GCScanSlotPlace,
   __ movq(GCScanSlotPlace, Immediate(GCScanSlotCount));
   __ pushq(current_param);
   __ pushq(param_limit);
-  __ pushq(current_param_slot);
+  __ pushq(current_int_param_slot);
   __ pushq(valuetypes_array_ptr);
   __ pushq(wasm_instance);
   __ pushq(function_data);
@@ -3310,18 +3310,16 @@ void PrepareForBuiltinCall(MacroAssembler* masm, MemOperand GCScanSlotPlace,
 void RestoreAfterBuiltinCall(MacroAssembler* masm, Register function_data,
                              Register wasm_instance,
                              Register valuetypes_array_ptr,
-                             Register current_param_slot, Register param_limit,
-                             Register current_param, Register param_count,
-                             MemOperand ParamCountPlace) {
+                             Register current_int_param_slot,
+                             Register param_limit, Register current_param) {
   // Pop and load values from the stack in order into the registers after
   // builtin calls for the GenericJSToWasmWrapper.
   __ popq(function_data);
   __ popq(wasm_instance);
   __ popq(valuetypes_array_ptr);
-  __ popq(current_param_slot);
+  __ popq(current_int_param_slot);
   __ popq(param_limit);
   __ popq(current_param);
-  __ movq(param_count, ParamCountPlace);
 }
 }  // namespace
 
@@ -3369,7 +3367,7 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   Register return_count = r8;
   __ movq(return_count,
           MemOperand(signature, wasm::FunctionSig::kReturnCountOffset));
-  Register param_count = r12;
+  Register param_count = rcx;
   __ movq(param_count,
           MemOperand(signature, wasm::FunctionSig::kParameterCountOffset));
   Register valuetypes_array_ptr = signature;
@@ -3415,15 +3413,38 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ cmpl(kJavaScriptCallArgCountRegister, param_count);
   __ Check(equal, AbortReason::kInvalidNumberOfJsArgs);
 
-  // We have to put the first 5 parameters into the proper registers before the
-  // wasm call. By reserving 5 slots on the stack we can always pop the top 5
-  // values to these registers without popping unwanted slots from the stack.
-  // We make sure all reserved slots are freed later by restoring the stack
-  // pointer.
-  __ subq(rsp, Immediate(5 * kSystemPointerSize));
+  // -------------------------------------------
+  // Create 2 sections for integer and float params.
+  // -------------------------------------------
+  // We will create 2 sections on the stack for the evaluated parameters:
+  // Integer and Float section, both with parameter count size. We will place
+  // the parameters there depending on their valuetype. This way we can easily
+  // fill the general purpose and floating point parameter registers and place
+  // the remaining parameters onto the stack in proper order for the Wasm
+  // function.
 
-  // Looping through the params.
-  // We start with the 1st param.
+  constexpr int kIntegerSectionStartOffset =
+      kFrameMarkerOffset - (kNumSpillSlots + 1) * kSystemPointerSize;
+  // For Integer section.
+  Register current_int_param_slot = r14;
+  __ movq(current_int_param_slot, rsp);
+  __ subq(current_int_param_slot, Immediate(kSystemPointerSize));
+  Register params_size = param_count;
+  __ shlq(params_size, Immediate(kSystemPointerSizeLog2));
+  __ subq(rsp, params_size);
+
+  // For Float section.
+  Register current_float_param_slot = r15;
+  __ movq(current_float_param_slot, rsp);
+  __ subq(current_float_param_slot, Immediate(kSystemPointerSize));
+  __ subq(rsp, params_size);
+
+  __ movq(param_count, MemOperand(rbp, kParamCountOffset));
+
+  // -------------------------------------------
+  // Set up for the param evaluation loop.
+  // -------------------------------------------
+  // We will loop through the params starting with the 1st param.
   // The order of processing the params is important. We have to evaluate them
   // in an increasing order.
   //      Not reversed                Reversed
@@ -3444,20 +3465,8 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // [rbp + current_param] gives us the parameter we are processing.
   // We iterate through half-open interval <1st param, [rbp + param_limit]).
 
-  // The Wasm function expects that the params can be popped from the top of the
-  // stack in an increasing order. As we have to process the params in an
-  // increasing order too, we have to reserve param_count slots where we will
-  // move the processed parameters so that they can be popped in an increasing
-  // order.
-  Register js_arguments_size_in_bytes = kJavaScriptCallArgCountRegister;
-  __ shlq(js_arguments_size_in_bytes, Immediate(kSystemPointerSizeLog2));
-  __ subq(rsp, js_arguments_size_in_bytes);
-  js_arguments_size_in_bytes = no_reg;
-  Register current_param_slot = rdx;
-  __ movq(current_param_slot, rsp);
-
-  Register current_param = r14;
-  Register param_limit = r15;
+  Register current_param = rbx;
+  Register param_limit = rdx;
 #ifdef V8_REVERSE_JSARGS
   constexpr int kReceiverOnStackSize = kSystemPointerSize;
   __ movq(current_param,
@@ -3486,19 +3495,17 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ shlq(returns_size, Immediate(kValueTypeSizeLog2));
   __ addq(valuetypes_array_ptr, returns_size);
   returns_size = no_reg;
-  Register valuetype = rcx;
+  Register valuetype = r12;
 
   // -------------------------------------------
-  // Loop.
+  // Param evaluation loop.
   // -------------------------------------------
   Label loop_through_params;
   __ bind(&loop_through_params);
 
   __ movq(param, MemOperand(rbp, current_param, times_1, 0));
-  __ addq(current_param, Immediate(increment));
   __ movl(valuetype,
           Operand(valuetypes_array_ptr, wasm::ValueType::bit_field_offset()));
-  __ addq(valuetypes_array_ptr, Immediate(kValueTypeSize));
 
   // -------------------------------------------
   // Param conversion.
@@ -3521,20 +3528,82 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   Label param_conversion_done;
   __ bind(&param_conversion_done);
 
-  __ movq(MemOperand(current_param_slot, 0), param);
-  __ addq(current_param_slot, Immediate(kSystemPointerSize));
+  __ movq(MemOperand(current_int_param_slot, 0), param);
+  __ addq(current_int_param_slot, Immediate(-kSystemPointerSize));
+
+  __ addq(current_param, Immediate(increment));
+  __ addq(valuetypes_array_ptr, Immediate(kValueTypeSize));
 
   __ cmpq(current_param, param_limit);
   __ j(not_equal, &loop_through_params);
 
   // -------------------------------------------
-  // Pop the top 5 parameters into the proper param registers.
+  // Pop the parameters into the proper param registers.
   // -------------------------------------------
-  __ popq(rax);
-  __ popq(rdx);
-  __ popq(rcx);
-  __ popq(rbx);
-  __ popq(r9);
+  // The Wasm function expects that the params can be popped from the top of the
+  // stack in an increasing order.
+  Register start_int_section = r8;
+  __ movq(start_int_section, rbp);
+  __ addq(start_int_section, Immediate(kIntegerSectionStartOffset));
+  __ movq(rax, MemOperand(start_int_section, 0));
+  __ movq(rdx, MemOperand(start_int_section, -kSystemPointerSize));
+  __ movq(rcx, MemOperand(start_int_section, -2 * kSystemPointerSize));
+  __ movq(rbx, MemOperand(start_int_section, -3 * kSystemPointerSize));
+  __ movq(r9, MemOperand(start_int_section, -4 * kSystemPointerSize));
+  __ subq(start_int_section, Immediate(4 * kSystemPointerSize));
+
+  // I have to add - Floats :
+  // Register start_float_section = rdi;
+
+  // We want the current_param_slot pointers to point at the last param of the
+  // section instead of the next free slot.
+  __ addq(current_int_param_slot, Immediate(kSystemPointerSize));
+  __ addq(current_float_param_slot, Immediate(kSystemPointerSize));
+
+  __ cmpq(start_int_section, current_int_param_slot);
+  __ j(less_equal, &params_done);
+
+  // -------------------------------------------
+  // Place the remaining parameters to the proper place.
+  // -------------------------------------------
+  // Iterate thorugh the valuetypes of the parameters in a reversed order.
+  // We are over the end of valetype array one field.
+  __ subq(valuetypes_array_ptr, Immediate(kValueTypeSize));
+
+  // -------------------------------------------
+  // Remaining param loop.
+  // -------------------------------------------
+  Label loop_through_valuetypes;
+  __ bind(&loop_through_valuetypes);
+  __ movl(valuetype,
+          Operand(valuetypes_array_ptr, wasm::ValueType::bit_field_offset()));
+
+  Label place_integer_param;
+  Label place_float_param;
+  __ cmpq(valuetype, Immediate(wasm::kWasmI32.raw_bit_field()));
+  __ j(equal, &place_integer_param);
+
+  __ cmpq(valuetype, Immediate(wasm::kWasmI64.raw_bit_field()));
+  __ j(equal, &place_integer_param);
+
+  __ cmpq(valuetype, Immediate(wasm::kWasmF32.raw_bit_field()));
+  __ j(equal, &place_float_param);
+
+  __ cmpq(valuetype, Immediate(wasm::kWasmF64.raw_bit_field()));
+  __ j(equal, &place_float_param);
+
+  __ int3();
+
+  // For now I care only about ints.
+  __ bind(&place_integer_param);
+
+  __ pushq(MemOperand(current_int_param_slot, 0));
+  __ addq(current_int_param_slot, Immediate(kSystemPointerSize));
+  __ subq(valuetypes_array_ptr, Immediate(kValueTypeSize));
+  __ cmpq(start_int_section, current_int_param_slot);
+  __ j(greater, &loop_through_valuetypes);
+
+  __ bind(&place_float_param);
 
   __ bind(&params_done);
 
@@ -3589,8 +3658,6 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
       kFrameMarkerOffset - kNumSpillSlots * kSystemPointerSize;
   __ leaq(rsp, MemOperand(rbp, kLastSpillOffset));
 
-  __ movq(param_count, MemOperand(rbp, kParamCountOffset));
-
   // Unset thread_in_wasm_flag.
   thread_in_wasm_flag_addr = r8;
   __ movq(
@@ -3616,6 +3683,7 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
 
   Label return_done;
   __ bind(&return_done);
+  __ movq(param_count, MemOperand(rbp, kParamCountOffset));
 
   // -------------------------------------------
   // Deconstrunct the stack frame.
@@ -3654,8 +3722,8 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   constexpr int kBuiltinCallGCScanSlotCount = 2;
   PrepareForBuiltinCall(masm, MemOperand(rbp, kGCScanSlotCountOffset),
                         kBuiltinCallGCScanSlotCount, current_param, param_limit,
-                        current_param_slot, valuetypes_array_ptr, wasm_instance,
-                        function_data);
+                        current_int_param_slot, valuetypes_array_ptr,
+                        wasm_instance, function_data);
 
   Label param_kWasmI32_not_smi;
   Label param_kWasmI64;
@@ -3681,15 +3749,18 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
 
   __ bind(&restore_after_buitlin_call);
   RestoreAfterBuiltinCall(masm, function_data, wasm_instance,
-                          valuetypes_array_ptr, current_param_slot, param_limit,
-                          current_param, param_count,
-                          MemOperand(rbp, kParamCountOffset));
+                          valuetypes_array_ptr, current_int_param_slot,
+                          param_limit, current_param);
   __ jmp(&param_conversion_done);
 
   // -------------------------------------------
   // Return conversions.
   // -------------------------------------------
   __ bind(&convert_return);
+  // We have to make sure that the kGCScanSlotCount is set correctly when we
+  // call the builtins for conversion. For these builtins it's the same as for
+  // the Wasm call, that is, kGCScanSlotCount = 0, so we don't have to reset it.
+  // We don't need the JS context for these builtin calls.
 
   __ movq(valuetypes_array_ptr, MemOperand(rbp, kValueTypesArrayStartOffset));
   // The first valuetype of the array is the return's valuetype.
@@ -3698,6 +3769,8 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
 
   Label return_kWasmI32;
   Label return_kWasmI64;
+  Label return_kWasmF32;
+  Label return_kWasmF64;
 
   __ cmpq(valuetype, Immediate(wasm::kWasmI32.raw_bit_field()));
   __ j(equal, &return_kWasmI32);
@@ -3705,14 +3778,13 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ cmpq(valuetype, Immediate(wasm::kWasmI64.raw_bit_field()));
   __ j(equal, &return_kWasmI64);
 
-  __ int3();
+  __ cmpq(valuetype, Immediate(wasm::kWasmF32.raw_bit_field()));
+  __ j(equal, &return_kWasmF32);
 
-  __ bind(&return_kWasmI64);
-  // We don't need the JS context for this builtin call.
-  __ Call(BUILTIN_CODE(masm->isolate(), I64ToBigInt), RelocInfo::CODE_TARGET);
-  // We will need the parameter_count later.
-  __ movq(param_count, MemOperand(rbp, kParamCountOffset));
-  __ jmp(&return_done);
+  __ cmpq(valuetype, Immediate(wasm::kWasmF64.raw_bit_field()));
+  __ j(equal, &return_kWasmF64);
+
+  __ int3();
 
   __ bind(&return_kWasmI32);
   Label to_heapnumber;
@@ -3732,17 +3804,29 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   }
   __ jmp(&return_done);
 
-  // Handle the conversion of the return value to HeapNumber when it cannot be a
-  // smi.
+  // Handle the conversion of the I32 return value to HeapNumber when it cannot
+  // be a smi.
   __ bind(&to_heapnumber);
-  // We have to make sure that the kGCScanSlotCount is set correctly. For this
-  // builtin it's the same as for the Wasm call = 0, so we don't have to reset
-  // it.
-  // We don't need the JS context for this builtin call.
   __ Call(BUILTIN_CODE(masm->isolate(), WasmInt32ToHeapNumber),
           RelocInfo::CODE_TARGET);
-  // We will need the parameter_count later.
-  __ movq(param_count, MemOperand(rbp, kParamCountOffset));
+  __ jmp(&return_done);
+
+  __ bind(&return_kWasmI64);
+  __ Call(BUILTIN_CODE(masm->isolate(), I64ToBigInt), RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
+
+  __ bind(&return_kWasmF32);
+  // The builtin expects the value to be in xmm0.
+  __ Movss(xmm0, xmm1);
+  __ Call(BUILTIN_CODE(masm->isolate(), WasmFloat32ToNumber),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
+
+  __ bind(&return_kWasmF64);
+  // The builtin expects the value to be in xmm0.
+  __ Movsd(xmm0, xmm1);
+  __ Call(BUILTIN_CODE(masm->isolate(), WasmFloat64ToNumber),
+          RelocInfo::CODE_TARGET);
   __ jmp(&return_done);
 }
 
