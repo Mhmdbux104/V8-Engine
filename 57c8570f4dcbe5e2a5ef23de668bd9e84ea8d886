@@ -16,6 +16,57 @@
       "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29d2003f_01cce9d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-22T11:47:32Z",
+      "side": 1,
+      "message": "Thanks Jakob! Mostly good, just a couple of suggestions.",
+      "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60100a35_1590d0f0",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-22T11:47:32Z",
+      "side": 1,
+      "message": "Should we move this check higher up to a place where we trigger the NCI compilations and just not trigger compilations for the first optimization?",
+      "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37e72db6_49f4e7c0",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-22T11:47:32Z",
+      "side": 1,
+      "message": "Should we wait for a successful optimization before it is set? For ex: if the optimization gets aborted for some reason, then we may trigger this earlier than expected.",
+      "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
