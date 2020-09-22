@@ -67,6 +67,29 @@
       "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872fa5d7_0e6e5b89",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-22T13:07:10Z",
+      "side": 1,
+      "message": "How about turning this into a counter, so that we can experiment with different thresholds except for 1 more easily? We have 5 bits left in SharedFunctionInfoFlags2, which should be enough.",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 53
+      },
+      "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
