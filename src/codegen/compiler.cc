@@ -1086,14 +1086,26 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   DCHECK(shared->is_compiled());
   function->feedback_vector().set_profiler_ticks(0);
 
-  if (CodeKindIsNativeContextIndependentJSFunction(code_kind) &&
-      osr_offset == BailoutId::None()) {
-    // Don't generate NCI code when we've already done so in the past.
-    Handle<Code> cached_code;
-    if (GetCodeFromCompilationCache(isolate, shared).ToHandle(&cached_code)) {
-      if (FLAG_trace_turbo_nci)
-        CompilationCacheCode::TraceHit(shared, cached_code);
-      return cached_code;
+  if (IsForNativeContextIndependentCachingOnly(code_kind)) {
+    DCHECK_EQ(osr_offset, BailoutId::None());
+    if (!shared->has_optimized_at_least_once()) {
+      // The first optimization request does not trigger NCI compilation,
+      // since we try to avoid compiling Code that remains unused in the future.
+      // Repeated optimization (possibly in different native contexts) is taken
+      // as a signal that this SFI will continue to be used in the future, thus
+      // we trigger NCI compilation.
+      shared->set_has_optimized_at_least_once(true);
+      return {};
+    } else {
+      Handle<Code> cached_code;
+      if (GetCodeFromCompilationCache(isolate, shared).ToHandle(&cached_code)) {
+        // Found cached NCI code, return it.
+        CHECK_EQ(cached_code->kind(), CodeKind::NATIVE_CONTEXT_INDEPENDENT);
+        if (FLAG_trace_turbo_nci) {
+          CompilationCacheCode::TraceHit(shared, cached_code);
+        }
+        return cached_code;
+      }
     }
   }
 
