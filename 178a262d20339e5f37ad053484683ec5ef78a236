@@ -50,6 +50,24 @@
       "revId": "178a262d20339e5f37ad053484683ec5ef78a236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8650618d_0553b0c0",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T12:27:47Z",
+      "side": 1,
+      "message": "+1 for dropping both comments. Thanks!",
+      "parentUuid": "4cbaba07_f5e37b84",
+      "revId": "178a262d20339e5f37ad053484683ec5ef78a236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
