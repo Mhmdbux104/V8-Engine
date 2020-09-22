@@ -4588,27 +4588,50 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & rdx.bit());
   size_t pop_size = call_descriptor->StackParameterCount() * kSystemPointerSize;
   X64OperandConverter g(this, nullptr);
-  if (call_descriptor->IsCFunctionCall()) {
-    AssembleDeconstructFrame();
-  } else if (frame_access_state()->has_frame()) {
-    if (pop->IsImmediate() && g.ToConstant(pop).ToInt32() == 0) {
-      // Canonicalize JSFunction return sites for now.
-      if (return_label_.is_bound()) {
-        __ jmp(&return_label_);
-        return;
-      } else {
-        __ bind(&return_label_);
-        AssembleDeconstructFrame();
+  if (frame_access_state()->has_frame()) {
+    if (pop->IsImmediate()) {
+      if (g.ToConstant(pop).ToInt32() == 0) {
+        // Canonicalize JSFunction return sites for now.
+        if (return_label_.is_bound()) {
+          __ jmp(&return_label_);
+          return;
+        } else {
+          __ bind(&return_label_);
+        }
       }
-    } else {
-      AssembleDeconstructFrame();
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+      if (call_descriptor->IsJSFunctionCall()) {
+        // Get the actual argument count.
+        __ movq(rcx, Operand(rbp, StandardFrameConstants::kArgCOffset));
+        __ leaq(rcx,
+                Operand(rcx, times_system_pointer_size, kSystemPointerSize));
+      }
+#endif
     }
+    AssembleDeconstructFrame();
   }
 
   if (pop->IsImmediate()) {
     pop_size += g.ToConstant(pop).ToInt32() * kSystemPointerSize;
     CHECK_LT(pop_size, static_cast<size_t>(std::numeric_limits<int>::max()));
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+    if (call_descriptor->IsJSFunctionCall()) {
+      // We should pop the max(actual argument count, parameter count);
+      Label corrected_args_count;
+      __ cmpq(rcx, Immediate(static_cast<int>(pop_size)));
+      __ j(greater_equal, &corrected_args_count, Label::kNear);
+      __ movq(rcx, Immediate(static_cast<int>(pop_size)));
+      __ bind(&corrected_args_count);
+      __ popq(kScratchRegister);  // Save return address.
+      __ addq(rsp, rcx);
+      __ pushq(kScratchRegister);  // Recover return address.
+      __ ret(0);
+    } else {
+      __ Ret(static_cast<int>(pop_size), rcx);
+    }
+#else
     __ Ret(static_cast<int>(pop_size), rcx);
+#endif
   } else {
     Register pop_reg = g.ToRegister(pop);
     Register scratch_reg = pop_reg == rcx ? rdx : rcx;
