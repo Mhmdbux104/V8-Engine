@@ -16,6 +16,40 @@
       "revId": "a05fc787a96e1c6d64323aa901445a78c5691d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cc643fb_db8bb586",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4609,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T12:45:40Z",
+      "side": 1,
+      "message": "How about \n  drop_actual_js_args \u003d true;\nhere ...",
+      "revId": "a05fc787a96e1c6d64323aa901445a78c5691d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "986af38d_7ebd4820",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4621,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T12:45:40Z",
+      "side": 1,
+      "message": "This condition might miss frame_access_state()-\u003ehas_frame() check.\nMaybe it would be nicer to just check the drop_actual_js_args boolean here instead of repeating the whole set of checks.",
+      "revId": "a05fc787a96e1c6d64323aa901445a78c5691d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
