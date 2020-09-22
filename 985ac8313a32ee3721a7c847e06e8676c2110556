@@ -16,6 +16,23 @@
       "revId": "985ac8313a32ee3721a7c847e06e8676c2110556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6503c000_669e32ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-09-22T15:11:28Z",
+      "side": 1,
+      "message": "I think this has the unintended side effect of making all the ignition handlers show up in profiles, which they didn\u0027t earlier.\n\ne.g. if you run out/x64.optdebug/cctest test-cpu-profiler/CollectCpuProfile\nand look at the output, there are a lot of samples attributed to StoreIC, LdaNamedPropertyHandler etc. which is not what we want. The tests don\u0027t complain because they generally check that certain paths exist and don\u0027t assert that there are no sub-nodes.",
+      "revId": "985ac8313a32ee3721a7c847e06e8676c2110556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
