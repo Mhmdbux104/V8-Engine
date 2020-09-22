@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a2cd5c0_6397b167",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-22T07:57:01Z",
+      "side": 1,
+      "message": "This lacks the dashes...",
+      "range": {
+        "startLine": 84,
+        "startChar": 25,
+        "endLine": 84,
+        "endChar": 46
+      },
+      "revId": "a07be284e1f1253ca8338efc58fbe4a78065829e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
