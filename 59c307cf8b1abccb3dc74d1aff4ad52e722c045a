@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a60cf79_0a8401cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-22T08:58:24Z",
+      "side": 1,
+      "message": "nit: On V8 master I wouldn\u0027t add too many details into the title. Rather use more generic title:\n[MB] Correct typo in builder name",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "59c307cf8b1abccb3dc74d1aff4ad52e722c045a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b27059_ed5cdc79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-22T08:58:24Z",
+      "side": 1,
+      "message": "nit: Use notry for things not tested on CQ, e.g. add in the footer lines:\n\nNo-Try: true",
+      "revId": "59c307cf8b1abccb3dc74d1aff4ad52e722c045a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
