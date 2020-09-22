@@ -16,6 +16,69 @@
       "revId": "973253ef5a030ccb532ff0421fc6cbde1d446002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7a5641e_f00ae14e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-22T06:23:36Z",
+      "side": 1,
+      "message": "Looks good already, just some small nits.",
+      "revId": "973253ef5a030ccb532ff0421fc6cbde1d446002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b531a9de_43391aa7",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-22T06:23:36Z",
+      "side": 1,
+      "message": "I don\u0027t think you need a NodeMatcher here, especially not an Int32BinopMatcher. Is there a problem with just using\nNode* left \u003d node-\u003eInputAt(0);\nNode* right \u003d node-\u003eInputAt(1);\n?",
+      "range": {
+        "startLine": 1407,
+        "startChar": 2,
+        "endLine": 1409,
+        "endChar": 33
+      },
+      "revId": "973253ef5a030ccb532ff0421fc6cbde1d446002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a553b5d_752f7384",
+        "filename": "test/unittests/compiler/x64/instruction-selector-x64-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-22T06:23:36Z",
+      "side": 1,
+      "message": "Can you also add tests for Float32Add, Float32Sub, and Float32Mul?",
+      "range": {
+        "startLine": 1597,
+        "startChar": 18,
+        "endLine": 1597,
+        "endChar": 28
+      },
+      "revId": "973253ef5a030ccb532ff0421fc6cbde1d446002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
