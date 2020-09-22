@@ -622,6 +622,30 @@
     },
     {
       "key": {
+        "uuid": "8cd44601_913e2f12",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T15:15:10Z",
+      "side": 1,
+      "message": "Fixed this by removing CodeAlignment entirely.",
+      "parentUuid": "90b8b805_975f04d8",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "171e6d93_b1ff7b73",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
