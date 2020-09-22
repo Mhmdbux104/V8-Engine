@@ -16,6 +16,40 @@
       "revId": "31cec892a2bf1f7fe5b4c3a889e38b7e8fe0a7a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff2e3aa1_04332379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-22T15:10:29Z",
+      "side": 1,
+      "message": "Very nice, one small issue.",
+      "revId": "31cec892a2bf1f7fe5b4c3a889e38b7e8fe0a7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "325399c2_52f9318e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6229,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-22T15:10:29Z",
+      "side": 1,
+      "message": "Can you introduce a SmiToFloat32 function as well, that uses mcgraph()-\u003emachine()-\u003eRoundInt32ToFloat32()? Thereby we can save one instruction in the generated code, assuming that there is no optimization that optimizes int32-\u003efloat64-\u003efloat32 away to int32-\u003efloat32.",
+      "revId": "31cec892a2bf1f7fe5b4c3a889e38b7e8fe0a7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
