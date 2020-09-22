@@ -70,6 +70,30 @@
     },
     {
       "key": {
+        "uuid": "087cfded_7ae05564",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "f3b77670_047765e6",
+      "range": {
+        "startLine": 1875,
+        "startChar": 2,
+        "endLine": 1875,
+        "endChar": 50
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6574e50_c5285423",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -93,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "ef76d221_c044cde8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3994,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6574e50_c5285423",
+      "range": {
+        "startLine": 3994,
+        "startChar": 2,
+        "endLine": 3994,
+        "endChar": 51
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6745ac94_ffb4315b",
         "filename": "src/heap/heap.cc",
         "patchSetId": 6
@@ -107,6 +155,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d88ed9c_8b643a4a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4982,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6745ac94_ffb4315b",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -305,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "80efc799_702c74ed",
+        "filename": "src/snapshot/context-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e392a32_3ab0341a",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b78d28ec_89303cc9",
         "filename": "src/snapshot/deserializer-allocator.cc",
         "patchSetId": 6
@@ -316,6 +400,30 @@
       "writtenOn": "2020-09-21T12:07:08Z",
       "side": 1,
       "message": "I\u0027m curious, why is this needed? Could we pass the correct alightnment to the method instead (i.e. in HeapObject::RequiredAlignment)?",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dcf614d_a64da6a3",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "We could push this ?: one function up, but the code alignment is a result of the encoded space, not of the object, so I can\u0027t put it into HeapObject::RequiredAlignment directly. We could encode this aligment into the heap allocation method instead?",
+      "parentUuid": "b78d28ec_89303cc9",
       "range": {
         "startLine": 48,
         "startChar": 15,
@@ -345,6 +453,24 @@
     },
     {
       "key": {
+        "uuid": "e624a13d_55b92b09",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Good point, changed to \"accessor\"",
+      "parentUuid": "171e6d93_b1ff7b73",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceb6efcb_d5bfd534",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -368,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "6031be9f_7e946fca",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb6efcb_d5bfd534",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f2ee1b4_de482101",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -385,6 +535,24 @@
     },
     {
       "key": {
+        "uuid": "968e4909_68ea4150",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f2ee1b4_de482101",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9291c86_ac0390d8",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -399,6 +567,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93fe035_1f619cfe",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9291c86_ac0390d8",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -425,6 +611,30 @@
     },
     {
       "key": {
+        "uuid": "909c0b17_e42ee837",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Nice idea!",
+      "parentUuid": "543d487a_32217c01",
+      "range": {
+        "startLine": 53,
+        "startChar": 50,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bea3c371_ad7fb69b",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -439,6 +649,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bc7f4be_ea6e3f96",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bea3c371_ad7fb69b",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -482,6 +710,30 @@
     },
     {
       "key": {
+        "uuid": "820f1911_8167e0e8",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33ec10b9_c52fddef",
+      "range": {
+        "startLine": 232,
+        "startChar": 47,
+        "endLine": 232,
+        "endChar": 49
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8fd8140_2763a8b4",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -493,6 +745,24 @@
       "writtenOn": "2020-09-21T12:07:08Z",
       "side": 1,
       "message": "So the comment on `location` says \u0027do not ever dereference it\u0027 :P Should we be concerned? In any case I\u0027d prefer a helper method..",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bc65c6_19a66682",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "That\u0027s `address`, not `location` -- this is a bit hacky, but it\u0027s also a neat way to update the handle in the backref array without having to do more verbose \"check if the object changed, if yes, update backrefs\" code. I\u0027m medium comfortable with it at best though, suggestions welcome...",
+      "parentUuid": "c8fd8140_2763a8b4",
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -591,6 +861,30 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7776bb7_5fff5ac2",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "I\u0027ve replaced this with a mechanism that serializes DescriptorArrays as \"strong\" (with a new map, compatible in layout with DescriptorArray but treated differently by the marker), and \"weakens\" them post-serialization.",
+      "parentUuid": "7bd60415_92dfe64a",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 6
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -754,6 +1048,24 @@
     },
     {
       "key": {
+        "uuid": "ec8df381_d1f26918",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7009a634_64785e38",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "823e0182_1b23557c",
         "filename": "src/snapshot/deserializer.h",
         "patchSetId": 6
@@ -768,6 +1080,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7bda933_d93a07b2",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823e0182_1b23557c",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -788,6 +1118,24 @@
     },
     {
       "key": {
+        "uuid": "b202cab4_bd517524",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Added docs.",
+      "parentUuid": "dd08329c_38ad8847",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "107935ff_1e8417ec",
         "filename": "src/snapshot/read-only-serializer.cc",
         "patchSetId": 6
@@ -805,6 +1153,24 @@
     },
     {
       "key": {
+        "uuid": "5de521e7_2db5e05e",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "This is needed because SerializeBackReference uses an IdentityMap to map obj-\u003eref, and passing a not_mapped_symbol causes DCHECK failures.",
+      "parentUuid": "107935ff_1e8417ec",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e55dd95a_434ac75f",
         "filename": "src/snapshot/read-only-serializer.cc",
         "patchSetId": 6
@@ -819,6 +1185,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e70b469_fe0645ee",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55dd95a_434ac75f",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -845,6 +1229,30 @@
     },
     {
       "key": {
+        "uuid": "86a52004_7e16658b",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b26ccc34_178c03a5",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb4f74e4_6c66f2e0",
         "filename": "src/snapshot/references.h",
         "patchSetId": 6
@@ -862,6 +1270,24 @@
     },
     {
       "key": {
+        "uuid": "1a59f530_31032dad",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "not really; I could even use a base hashmap I guess, didn\u0027t seem like an important decision tbh.",
+      "parentUuid": "cb4f74e4_6c66f2e0",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50757241_b9fa5c6f",
         "filename": "src/snapshot/serializer-deserializer.h",
         "patchSetId": 6
@@ -876,6 +1302,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39266c7b_cb81e627",
+        "filename": "src/snapshot/serializer-deserializer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-22T12:07:05Z",
+      "side": 1,
+      "message": "Just being consistent with the below sections.",
+      "parentUuid": "50757241_b9fa5c6f",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
