@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "034bec0c_9c5cf01e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-09-22T14:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b180e655_7c49e6b7",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 29
+      },
+      "revId": "288d72690a9238d9bb88e89622918ebdcbf407ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc467ddf_d33d1c17",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 13
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "80b91966_f9b12c46",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-09-22T14:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc467ddf_d33d1c17",
+      "range": {
+        "startLine": 2166,
+        "startChar": 0,
+        "endLine": 2168,
+        "endChar": 56
+      },
+      "revId": "288d72690a9238d9bb88e89622918ebdcbf407ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f00533a_ed939c0e",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 13
@@ -93,6 +141,30 @@
       "writtenOn": "2020-09-22T08:59:43Z",
       "side": 1,
       "message": "Why did you choose this logic instead of comparing directly for Liftoff or TurboFan? Jump table code will be counted as both with the current logic.\nCan you add a comment to explain this choice?",
+      "range": {
+        "startLine": 1261,
+        "startChar": 0,
+        "endLine": 1262,
+        "endChar": 75
+      },
+      "revId": "288d72690a9238d9bb88e89622918ebdcbf407ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faec477e_19d7d7df",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-09-22T14:14:25Z",
+      "side": 1,
+      "message": "Yes, this was the idea. IIUC, the jump tables are outside the regular tiering and therefore, one could either choose to count them for both or none of the code size counters. I decided for the former since they also used to be counted for the generated code size and it therefore seemed more consistent.\n\nI\u0027ve added a comment to explain that this is intended, but I\u0027m also open to changing the behavior.",
+      "parentUuid": "7f00533a_ed939c0e",
       "range": {
         "startLine": 1261,
         "startChar": 0,
