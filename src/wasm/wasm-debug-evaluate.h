@@ -13,6 +13,10 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+MaybeHandle<Object> V8_EXPORT_PRIVATE DebugEvaluateJS(
+    Handle<String> snippet, Handle<WasmInstanceObject> debuggee_instance,
+    StandardFrame* frame);
+
 MaybeHandle<String> V8_EXPORT_PRIVATE DebugEvaluate(
     Vector<const byte> snippet, Handle<WasmInstanceObject> debuggee_instance,
     StandardFrame* frame);

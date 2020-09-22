@@ -10,6 +10,7 @@
 #include "src/api/api-inl.h"
 #include "src/codegen/machine-type.h"
 #include "src/compiler/wasm-compiler.h"
+#include "src/debug/debug-evaluate.h"
 #include "src/execution/frames-inl.h"
 #include "src/wasm/value-type.h"
 #include "src/wasm/wasm-arguments.h"
@@ -429,6 +430,45 @@ Maybe<std::string> DebugEvaluateImpl(
 
   thrower.RuntimeError("The evaluation returned an invalid result");
   return Nothing<std::string>();
+}
+
+MaybeHandle<Object> DebugEvaluateJS(
+    Handle<String> snippet, Handle<WasmInstanceObject> debuggee_instance,
+    StandardFrame* frame) {
+  Isolate* isolate = debuggee_instance->GetIsolate();
+  Handle<JSObject> proxy_receiver =
+      WasmFrame::cast(frame)->native_module()->GetDebugInfo()->GetAPIObject(
+          debuggee_instance, frame->pc(), frame->fp(), frame->callee_fp());
+
+  DisableBreak disable_break_scope(isolate->debug(), /*disable=*/true);
+  Handle<Context> context = isolate->native_context();
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateForWithScope(isolate, Handle<ScopeInfo>::null());
+  context =
+      isolate->factory()->NewWithContext(context, scope_info, proxy_receiver);
+
+  Compiler::ScriptDetails script_details(isolate->factory()->empty_string());
+  script_details.repl_mode = REPLMode::kNo;
+  ScriptOriginOptions origin_options(false, true);
+  MaybeHandle<SharedFunctionInfo> maybe_function_info =
+      Compiler::GetSharedFunctionInfoForScript(
+          isolate, snippet, script_details, origin_options, nullptr, nullptr,
+          ScriptCompiler::kNoCompileOptions, ScriptCompiler::kNoCacheNoReason,
+          NOT_NATIVES_CODE);
+
+  Handle<SharedFunctionInfo> shared_info;
+  if (!maybe_function_info.ToHandle(&shared_info)) return {};
+
+  Handle<Object> result;
+  if (!DebugEvaluate::Evaluate(
+           isolate, shared_info, context,
+           Handle<JSObject>(context->global_proxy(), isolate), snippet,
+           /*throw_on_side_effect=*/false)
+           .ToHandle(&result)) {
+    return {};
+  }
+
+  return result;
 }
 
 MaybeHandle<String> DebugEvaluate(Vector<const byte> snippet,

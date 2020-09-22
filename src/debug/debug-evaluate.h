@@ -51,6 +51,13 @@ class DebugEvaluate : public AllStatic {
   static void VerifyTransitiveBuiltins(Isolate* isolate);
 #endif  // DEBUG
 
+  static MaybeHandle<Object> Evaluate(Isolate* isolate,
+                                      Handle<SharedFunctionInfo> outer_info,
+                                      Handle<Context> context,
+                                      Handle<Object> receiver,
+                                      Handle<String> source,
+                                      bool throw_on_side_effect);
+
  private:
   // This class builds a context chain for evaluation of expressions
   // in debugger.
@@ -93,15 +100,7 @@ class DebugEvaluate : public AllStatic {
     FrameInspector frame_inspector_;
     ScopeIterator scope_iterator_;
   };
-
-  static MaybeHandle<Object> Evaluate(Isolate* isolate,
-                                      Handle<SharedFunctionInfo> outer_info,
-                                      Handle<Context> context,
-                                      Handle<Object> receiver,
-                                      Handle<String> source,
-                                      bool throw_on_side_effect);
 };
-
 
 }  // namespace internal
 }  // namespace v8
