@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da3322ae_cecc6e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-22T01:28:51Z",
+      "side": 1,
+      "message": "Also, I\u0027m not familiar with the inspector tests, please lmk if I should make any other test changes,  I can probably tackle them in a follow-up patch.",
+      "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
