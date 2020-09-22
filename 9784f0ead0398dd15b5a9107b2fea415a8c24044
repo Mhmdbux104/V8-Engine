@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "34e86384_d489e9d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-09-22T06:22:55Z",
+      "side": 1,
+      "message": "From",
+      "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da3322ae_cecc6e62",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -16,6 +33,58 @@
       "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a117e0_148e5baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-09-22T06:22:55Z",
+      "side": 1,
+      "message": "There\u0027s also a v8/test/inspector/debugger/wasm-scope-info-liftoff.js, could we add a test case there as well?",
+      "parentUuid": "da3322ae_cecc6e62",
+      "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "299f3981_9d79d95e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-09-22T06:22:55Z",
+      "side": 1,
+      "message": "Hi Zhi!\n\nThanks for the changes!\n\nCDP changes normally require a design doc documenting them. We already\nhave the doc for how to surface the other Wasm values, but not for v128, right?\n\nAdding Yang: do you have an opinion on how to surface the v128 values\n(current suggestion: string of 16 numbers)?\n",
+      "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96ae8ad5_32b65194",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-09-22T06:22:55Z",
+      "side": 1,
+      "message": "We can remove the context here as it is not used",
+      "revId": "9784f0ead0398dd15b5a9107b2fea415a8c24044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
