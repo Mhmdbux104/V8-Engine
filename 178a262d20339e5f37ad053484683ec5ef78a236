@@ -16,6 +16,40 @@
       "revId": "178a262d20339e5f37ad053484683ec5ef78a236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aabb0c9a_c17d8828",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-22T12:17:58Z",
+      "side": 1,
+      "message": "Thanks a lot for looking into this! I added a comment. Please also wait for Igor\u0027s comments.",
+      "revId": "178a262d20339e5f37ad053484683ec5ef78a236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cbaba07_f5e37b84",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-22T12:17:58Z",
+      "side": 1,
+      "message": "Thanks for looking into this. I am not entirely sure of the history, but for me I think we can drop this line entirely. In the current implementation GetHandlerDataSize (or even GetPrototypeCheckCount earlier: https://chromium-review.googlesource.com/c/v8/v8/+/663864/2/src/ic/handler-configuration.cc) didn\u0027t return a negative value.\n\nI think related to this is also this comment here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/ic/handler-configuration.cc;l\u003d86;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27;bpv\u003d1;bpt\u003d1?q\u003dLoadFromProto\u0026ss\u003dchromium \n\nThis also doesn\u0027t seem to be valid anymore. I think we could drop the line about -1 there too. Maybe sometime in the past it wasn\u0027t handling some cases, but I don\u0027t suppose it\u0027s the case anymore.\n\n+Igor, WDYT about dropping this line and the one on GetHandlerDataSize that mentions returning -1.",
+      "revId": "178a262d20339e5f37ad053484683ec5ef78a236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
