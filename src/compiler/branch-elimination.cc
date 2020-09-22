@@ -6,6 +6,7 @@
 
 #include "src/base/small-vector.h"
 #include "src/compiler/js-graph.h"
+#include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/simplified-operator.h"
 
@@ -98,7 +99,7 @@ void BranchElimination::SimplifyBranchCondition(Node* branch) {
     Node* input = inputs[i];
     ControlPathConditions from_input = node_conditions_.Get(input);
     if (!from_input.LookupCondition(branch_condition, &previous_branch,
-                                    &condition_value))
+                                    &condition_value, true))
       return;
 
     if (phase_ == kEARLY) {
@@ -129,7 +130,9 @@ Reduction BranchElimination::ReduceBranch(Node* node) {
   Node* branch;
   bool condition_value;
   // If we know the condition we can discard the branch.
-  if (from_input.LookupCondition(condition, &branch, &condition_value)) {
+  if (from_input.LookupCondition(
+          condition, &branch, &condition_value,
+          IsSafetyCheckOf(node->op()) == IsSafetyCheck::kNoSafetyCheck)) {
     MarkAsSafetyCheckIfNeeded(branch, node);
     for (Node* const use : node->uses()) {
       switch (use->opcode()) {
@@ -174,7 +177,9 @@ Reduction BranchElimination::ReduceDeoptimizeConditional(Node* node) {
   bool condition_value;
   Node* branch;
   // If we know the condition we can discard the branch.
-  if (conditions.LookupCondition(condition, &branch, &condition_value)) {
+  if (conditions.LookupCondition(
+          condition, &branch, &condition_value,
+          IsSafetyCheckOf(node->op()) == IsSafetyCheck::kNoSafetyCheck)) {
     MarkAsSafetyCheckIfNeeded(branch, node);
     if (condition_is_true == condition_value) {
       // We don't update the conditions here, because we're replacing {node}
@@ -289,11 +294,82 @@ void BranchElimination::ControlPathConditions::AddCondition(
 }
 
 bool BranchElimination::ControlPathConditions::LookupCondition(
-    Node* condition, Node** branch, bool* is_true) const {
+    Node* condition, Node** branch, bool* is_true, bool compute_bounds) const {
   for (BranchCondition element : *this) {
     if (element.condition == condition) {
       *is_true = element.is_true;
       *branch = element.branch;
+      return true;
+    }
+  }
+  if (!compute_bounds) return false;
+  if (condition->opcode() == IrOpcode::kInt32LessThan ||
+      condition->opcode() == IrOpcode::kInt32LessThanOrEqual) {
+    NumberMatcher left(condition->InputAt(0));
+    NumberMatcher right(condition->InputAt(1));
+    if (left.HasValue() && right.HasValue()) return false;
+    struct Bound {
+      double upper = V8_INFINITY;
+      double lower = -V8_INFINITY;
+      bool IsConstant() { return lower == upper; }
+      void UpdateBound(double value, bool is_upper_bound) {
+        if (is_upper_bound) {
+          upper = std::min(upper, value);
+        } else {
+          lower = std::max(lower, value);
+        }
+      }
+    };
+    // Find min and max of left and right nodes.
+    Bound left_bound, right_bound;
+    if (left.HasValue()) {
+      left_bound.upper = left.Value();
+      left_bound.lower = left.Value();
+    }
+    if (right.HasValue()) {
+      right_bound.upper = right.Value();
+      right_bound.lower = right.Value();
+    }
+    for (BranchCondition element : *this) {
+      Node* known_condition = element.condition;
+      if (!known_condition) continue;
+      if (known_condition->opcode() == IrOpcode::kInt32LessThan ||
+          known_condition->opcode() == IrOpcode::kInt32LessThanOrEqual) {
+        NumberMatcher l(known_condition->InputAt(0));
+        NumberMatcher r(known_condition->InputAt(1));
+        if (l.HasValue() && r.HasValue()) continue;
+        // If left <= K.
+        if (l.node() == left.node() && r.HasValue() &&
+            !left_bound.IsConstant()) {
+          double value = r.Value();
+          left_bound.UpdateBound(value, element.is_true);
+          // If right <= K.
+        } else if (l.node() == right.node() && r.HasValue() &&
+                   !right_bound.IsConstant()) {
+          double value = r.Value();
+          right_bound.UpdateBound(value, element.is_true);
+          // If K <= left.
+        } else if (r.node() == left.node() && l.HasValue() &&
+                   !left_bound.IsConstant()) {
+          double value = l.Value();
+          left_bound.UpdateBound(value, !element.is_true);
+          // If K <= right.
+        } else if (r.node() == right.node() && l.HasValue() &&
+                   !right_bound.IsConstant()) {
+          double value = l.Value();
+          right_bound.UpdateBound(value, !element.is_true);
+        }
+      }
+    }
+    // Check if condition can be inferred.
+    if (left_bound.upper < right_bound.lower) {
+      *is_true = true;
+      *branch = nullptr;
+      return true;
+    }
+    if (left_bound.lower > right_bound.upper) {
+      *is_true = false;
+      *branch = nullptr;
       return true;
     }
   }
@@ -302,7 +378,7 @@ bool BranchElimination::ControlPathConditions::LookupCondition(
 
 void BranchElimination::MarkAsSafetyCheckIfNeeded(Node* branch, Node* node) {
   // Check if {branch} is dead because we might have a stale side-table entry.
-  if (!branch->IsDead() && branch->opcode() != IrOpcode::kDead) {
+  if (branch && !branch->IsDead() && branch->opcode() != IrOpcode::kDead) {
     IsSafetyCheck branch_safety = IsSafetyCheckOf(branch->op());
     IsSafetyCheck combined_safety =
         CombineSafetyChecks(branch_safety, IsSafetyCheckOf(node->op()));
