@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "26423e5e_8ee1026d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-22T14:34:34Z",
+      "side": 1,
+      "message": "We allocate and initialize contexts in generated code as well. Some of these",
+      "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c3ecb22_577f0225",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 8
@@ -128,6 +145,23 @@
     },
     {
       "key": {
+        "uuid": "5526eb41_a75e5e59",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-22T14:34:34Z",
+      "side": 1,
+      "message": "Please keep NATIVE_CONTEXT_FIELDS as the union of all, it\u0027s confusing to have it not include NATIVE_CONTEXT_IMMUTABLE_FIELDS. You can introduce a NATIVE_CONTEXT_MUTABLE_FIELDS and also a TODO saying that there are still immutable fields listed as mutable. I suspect that most are actually immutable.",
+      "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0889706c_e0982396",
         "filename": "src/objects/contexts.h",
         "patchSetId": 8
@@ -151,6 +185,57 @@
     },
     {
       "key": {
+        "uuid": "88a05603_67191de3",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-22T14:34:34Z",
+      "side": 1,
+      "message": "The formatting is weird.",
+      "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2ecc48_deda3965",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-22T14:34:34Z",
+      "side": 1,
+      "message": "I like it!",
+      "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130ec8f5_22713e13",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-22T14:34:34Z",
+      "side": 1,
+      "message": "I have a feeling this is the kind of TODO that stays in the code forever. Please either do it now or remove the TODO.",
+      "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a0d0816_d0b53a2a",
         "filename": "src/objects/contexts.h",
         "patchSetId": 8
@@ -167,6 +252,29 @@
         "startChar": 2,
         "endLine": 684,
         "endChar": 4
+      },
+      "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b1bbbe_8e932461",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4676,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-22T14:34:34Z",
+      "side": 1,
+      "message": "If you don\u0027t mind, please make this NativeContext.",
+      "range": {
+        "startLine": 4676,
+        "startChar": 46,
+        "endLine": 4676,
+        "endChar": 53
       },
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
