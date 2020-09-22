@@ -16,6 +16,155 @@
       "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "990fdc17_6acbe9ae",
+        "filename": "tools/profile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-22T21:53:07Z",
+      "side": 1,
+      "message": "This needs a comment explaining the Multi map structure",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fead07fb_67701249",
+        "filename": "tools/profile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-22T21:53:07Z",
+      "side": 1,
+      "message": "Inline this:\n\n  const sourcePosition \u003d this.lineToColumn.get(line)?.get(column);\n\nand remove getSourcePosition",
+      "range": {
+        "startLine": 52,
+        "startChar": 30,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84230ba2_260f1b70",
+        "filename": "tools/profile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-22T21:53:07Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 53,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab5738b_9669e0a1",
+        "filename": "tools/profile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-22T21:53:07Z",
+      "side": 1,
+      "message": "nit: #addSourcePosition",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b75a3fb1_7a20a9f9",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-22T21:53:07Z",
+      "side": 1,
+      "message": "Should we warn if there is no script source associated with the event?",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 230,
+        "endChar": 14
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce6cd3b6_5c00fa57",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-22T21:53:07Z",
+      "side": 1,
+      "message": "Please move this to a separate function like processSourceLine() or something.",
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a973675_251864ae",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-22T21:53:07Z",
+      "side": 1,
+      "message": "Is this.#script.sourcePositions guaranteed to be sorted based on line numbers?",
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
