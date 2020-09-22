@@ -19,6 +19,80 @@
     },
     {
       "key": {
+        "uuid": "4b9b7ab0_f2cff783",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4602,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T11:42:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the whole if be inside #ifdef V8_NO_ARGUMENTS_ADAPTOR?",
+      "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d208f9b_9d41ec7b",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4615,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T11:42:34Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb81f05_20ec6729",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4622,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T11:42:34Z",
+      "side": 1,
+      "message": "PopReturnAddressTo().\n\nI\u0027m not fully sure if it\u0027s correct to use kScratchRegister here. The code in else branch does it differently. How about moving definitions of pop_reg and scratch_reg from the else branch and use these registers here and in the above code?",
+      "range": {
+        "startLine": 4622,
+        "startChar": 9,
+        "endLine": 4622,
+        "endChar": 13
+      },
+      "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6974ccdb_ab3b98e9",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4625,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T11:42:34Z",
+      "side": 1,
+      "message": "The last two instructions is basically a jmp() as in the else branch below.",
+      "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d17950b9_30a25a15",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 8
@@ -51,6 +125,92 @@
       "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aa3686c_33f161cc",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4629,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T11:42:34Z",
+      "side": 1,
+      "message": "Assert the opposite here:\n  DCHECK(!call_descriptor-\u003eIsJSFunctionCall());",
+      "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef02c91_0467e23c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4632,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T11:42:34Z",
+      "side": 1,
+      "message": "PopReturnAddressTo()",
+      "range": {
+        "startLine": 4632,
+        "startChar": 7,
+        "endLine": 4632,
+        "endChar": 11
+      },
+      "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c89276ad_015e7e79",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3857,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T11:42:34Z",
+      "side": 1,
+      "message": "I think this bitcast should not be here. Otherwise we are loading \"intptr\" then cast it to \"smi\" and then convert that \"smi\" to smi again.",
+      "range": {
+        "startLine": 3857,
+        "startChar": 45,
+        "endLine": 3857,
+        "endChar": 74
+      },
+      "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f95a719_dee18557",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3893,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-22T11:42:34Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 3893,
+        "startChar": 45,
+        "endLine": 3893,
+        "endChar": 74
+      },
+      "revId": "3abcd2cd4fe9706a8cdbbabce1cc65c0258405a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
