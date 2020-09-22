@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1369a790_0e865d84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2020-09-22T07:44:11Z",
+      "side": 1,
+      "message": "Thanks Haas for the comments! This CL is revised based on the suggestion. PTAL, thanks!",
+      "revId": "d0dc0469cf6556700fc53003b07bc22a6435ebaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "793af4c7_393257de",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2020-09-22T07:44:11Z",
+      "side": 1,
+      "message": "Thanks for the advice! The NodeMatcher is not necessary here. Revised in patchset 8.",
+      "parentUuid": "b531a9de_43391aa7",
+      "range": {
+        "startLine": 1407,
+        "startChar": 2,
+        "endLine": 1409,
+        "endChar": 33
+      },
+      "revId": "973253ef5a030ccb532ff0421fc6cbde1d446002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a553b5d_752f7384",
         "filename": "test/unittests/compiler/x64/instruction-selector-x64-unittest.cc",
         "patchSetId": 7
@@ -70,6 +94,30 @@
       "writtenOn": "2020-09-22T06:23:36Z",
       "side": 1,
       "message": "Can you also add tests for Float32Add, Float32Sub, and Float32Mul?",
+      "range": {
+        "startLine": 1597,
+        "startChar": 18,
+        "endLine": 1597,
+        "endChar": 28
+      },
+      "revId": "973253ef5a030ccb532ff0421fc6cbde1d446002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86632f9c_907a1f20",
+        "filename": "test/unittests/compiler/x64/instruction-selector-x64-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2020-09-22T07:44:11Z",
+      "side": 1,
+      "message": "Sure. Tests are added in patchset 8.",
+      "parentUuid": "9a553b5d_752f7384",
       "range": {
         "startLine": 1597,
         "startChar": 18,
