@@ -1026,12 +1026,62 @@ Handle<Code> ContinuationForConcurrentOptimization(
   Handle<Code> cached_code;
   if (FLAG_turbo_nci && function->NextTier() == CodeKindForTopTier() &&
       GetCodeFromCompilationCache(isolate, handle(function->shared(), isolate))
-          .ToHandle(&cached_code)) {
+          .ToHandle(&cached_code) &&
+      !CompilationCacheCode::IsSentinel(cached_code)) {
     // Tiering up to Turbofan and cached optimized code exists. Continue
     // execution there until TF optimization has finished.
     return cached_code;
   }
   return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
+}
+
+// Handles actions for the compilation cache on NCI compilation. Returns true,
+// if maybe_code_out should be returned (and thus no new compilation task
+// spawned). Returns false, if compilation should continue.
+//
+// The caching strategy is chosen s.t. useless work is minimized, by only
+// generating NCI code once the SFI is being optimized for the second time.
+//
+// - First optimization / no cached code found: insert CompileLazy as a
+// sentinel.
+// - Second optimization / CompileLazy sentinel found: generate and insert
+// NCI code into the cache.
+// - All other optimizations / cached code found: return the cached code.
+bool InsertIntoOrGetCodeFromCompilationCache(
+    Isolate* isolate, Handle<SharedFunctionInfo> shared,
+    MaybeHandle<Code>* maybe_code_out) {
+  Handle<Code> cached_code;
+  const bool have_cached_code =
+      GetCodeFromCompilationCache(isolate, shared).ToHandle(&cached_code);
+  if (have_cached_code) {
+    if (CompilationCacheCode::IsSentinel(cached_code)) {
+      // Found a cached sentinel, meaning we are now optimizing the second
+      // time. This time, trigger NCI compilation.
+    } else {
+      // Found cached NCI code, return it.
+      CHECK(cached_code->kind() == CodeKind::NATIVE_CONTEXT_INDEPENDENT);
+      if (FLAG_trace_turbo_nci) {
+        CompilationCacheCode::TraceHit(shared, cached_code);
+      }
+      *maybe_code_out = cached_code;
+      return true;
+    }
+  } else {
+    DCHECK(!have_cached_code);
+    if (!FLAG_turbo_nci_as_midtier) {
+      // No cached code found, insert CompileLazy as a sentinel.
+      CompilationCache* cache = isolate->compilation_cache();
+      Handle<Code> sentinel = BUILTIN_CODE(isolate, CompileLazy);
+      cache->PutCode(shared, sentinel);
+      shared->set_may_have_cached_code(true);
+      if (FLAG_trace_turbo_nci) {
+        CompilationCacheCode::TraceInsertion(shared, sentinel);
+      }
+      *maybe_code_out = {};
+      return true;
+    }
+  }
+  return false;
 }
 
 MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
@@ -1086,14 +1136,11 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
   DCHECK(shared->is_compiled());
   function->feedback_vector().set_profiler_ticks(0);
 
-  if (CodeKindIsNativeContextIndependentJSFunction(code_kind) &&
-      osr_offset == BailoutId::None()) {
-    // Don't generate NCI code when we've already done so in the past.
-    Handle<Code> cached_code;
-    if (GetCodeFromCompilationCache(isolate, shared).ToHandle(&cached_code)) {
-      if (FLAG_trace_turbo_nci)
-        CompilationCacheCode::TraceHit(shared, cached_code);
-      return cached_code;
+  if (IsForNativeContextIndependentCachingOnly(code_kind)) {
+    DCHECK_EQ(osr_offset, BailoutId::None());
+    MaybeHandle<Code> maybe_code;
+    if (InsertIntoOrGetCodeFromCompilationCache(isolate, shared, &maybe_code)) {
+      return maybe_code;
     }
   }
 

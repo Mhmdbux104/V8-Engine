@@ -162,6 +162,9 @@ class CompilationCacheCode : public CompilationSubCache {
   MaybeHandle<Code> Lookup(Handle<SharedFunctionInfo> key);
   void Put(Handle<SharedFunctionInfo> key, Handle<Code> value);
 
+  // Besides real NCI code objects, the cache may also contain sentinel values.
+  static bool IsSentinel(Handle<Code> code);
+
   void Age() override;
 
   // TODO(jgruber,v8:8888): For simplicity we use the generational

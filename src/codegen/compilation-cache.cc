@@ -297,6 +297,11 @@ void CompilationCacheCode::Put(Handle<SharedFunctionInfo> key,
   SetFirstTable(CompilationCacheTable::PutCode(isolate(), table, key, value));
 }
 
+// static
+bool CompilationCacheCode::IsSentinel(Handle<Code> code) {
+  return code->builtin_index() == Builtins::kCompileLazy;
+}
+
 void CompilationCacheCode::TraceAgeing() {
   DCHECK(FLAG_trace_turbo_nci);
   StdoutStream os;
