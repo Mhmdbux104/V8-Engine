@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565aa7e2_66dbe3b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-23T12:31:35Z",
+      "side": 1,
+      "message": "Thanks for the early look. I\u0027ve addressed the comment, and verified on-device that this approach doesn\u0027t break tests. \n\nNow asking for real review.\n\n+Clemens for src/sanitizer/OWNERS.",
+      "revId": "5a0d6f13ada2d0c32012e39b6f7882854a77df93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
