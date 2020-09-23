@@ -105,9 +105,6 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
     return is_native_context_independent_;
   }
   bool generate_full_feedback_collection() const {
-    // NCI code currently collects full feedback.
-    DCHECK_IMPLIES(is_native_context_independent(),
-                   CollectFeedbackInGenericLowering());
     return is_native_context_independent();
   }
 

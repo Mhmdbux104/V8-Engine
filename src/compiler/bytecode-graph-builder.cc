@@ -68,9 +68,6 @@ class BytecodeGraphBuilder {
     return CodeKindIsNativeContextIndependentJSFunction(code_kind_);
   }
   bool generate_full_feedback_collection() const {
-    // NCI code currently collects full feedback.
-    DCHECK_IMPLIES(native_context_independent(),
-                   CollectFeedbackInGenericLowering());
     return native_context_independent();
   }
 
