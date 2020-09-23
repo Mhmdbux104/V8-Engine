@@ -1329,6 +1329,30 @@
     },
     {
       "key": {
+        "uuid": "137bc325_9f49323e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T05:46:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "22dc5e4a_4d579b5d",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 54
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "909f4f0a_3af8c3aa",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -1411,6 +1435,24 @@
     },
     {
       "key": {
+        "uuid": "b2516ac4_4e57db9e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T05:46:36Z",
+      "side": 1,
+      "message": "I mainly asked because there are now quite a few `byte_size / kTaggedSize` conversions and I wonder if we could avoid them.. Or clarify by parameter types s.t. forgetting a conversion would be a compile error. You\u0027re most familiar with this though so I\u0027ll leave this up to your judgement - feel free to mark resolved if there\u0027s no better solution.",
+      "parentUuid": "447f76cc_e01e1195",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a951f3b_d41452c4",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -1463,6 +1505,24 @@
       "side": 1,
       "message": "There\u0027s a comment on the bytecode itself -- the difference is that this is a reference (outside of startup, so there\u0027s no RO cache) to an object in RO space that isn\u0027t a root. Should I make that comment more explicit? This is existing behaviour.",
       "parentUuid": "bda87c6f_5f64aa59",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4342edf3_9e471867",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T05:46:36Z",
+      "side": 1,
+      "message": "To clarify, the bytecode is new, right? \n\nSo I\u0027m not totally familiar with RO heap things, but I would expect the RO cache to remain alive while the RO heap is alive. That\u0027s also startup cache behavior - it remains around until the isolate dies. \n\nThat\u0027s also what it looks like for the RO heap (and the contained RO cache): https://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/isolate.cc;l\u003d3198;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27\n\nIf so, then I\u0027m not sure we need the new bytecode.\n\nDid I miss something?",
+      "parentUuid": "0a0bf93f_2bf47782",
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1808,6 +1868,24 @@
       "side": 1,
       "message": "this is awkward because of IdentityMap, which doesn\u0027t call destructors on its values. Hence why the memory is manually managed when calling Delete in ResolvePendingObject. With some heavier magic in IdentityMap I could support destructors and rvalue refs for moving ownership out of it, but it\u0027s a bit messy. WDYT?",
       "parentUuid": "fb120fd4_2cbe270f",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf193ad6_021979dc",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T05:46:36Z",
+      "side": 1,
+      "message": "Nah that sounds fine, just please comment how\u0026why here briefly.",
+      "parentUuid": "02b27901_077402e8",
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
