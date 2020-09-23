@@ -124,7 +124,7 @@ void JSGenericLowering::ReplaceUnaryOpWithBuiltinCall(
     Builtins::Name builtin_with_feedback) {
   DCHECK(JSOperator::IsUnaryWithFeedback(node->opcode()));
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
-  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
+  if (p.feedback().IsValid()) {
     Callable callable = Builtins::CallableFor(isolate(), builtin_with_feedback);
     Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
     const CallInterfaceDescriptor& descriptor = callable.descriptor();
@@ -162,7 +162,7 @@ void JSGenericLowering::ReplaceBinaryOpWithBuiltinCall(
   DCHECK(JSOperator::IsBinaryWithFeedback(node->opcode()));
   Builtins::Name builtin_id;
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
-  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
+  if (p.feedback().IsValid()) {
     Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
     STATIC_ASSERT(JSBinaryOpNode::LeftIndex() == 0);
     STATIC_ASSERT(JSBinaryOpNode::RightIndex() == 1);
@@ -213,7 +213,7 @@ void JSGenericLowering::LowerJSStrictEqual(Node* node) {
 
   Builtins::Name builtin_id;
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
-  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
+  if (p.feedback().IsValid()) {
     Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
     STATIC_ASSERT(JSStrictEqualNode::LeftIndex() == 0);
     STATIC_ASSERT(JSStrictEqualNode::RightIndex() == 1);
@@ -811,8 +811,7 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
   static constexpr int kReceiver = 1;
   static constexpr int kMaybeFeedbackVector = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
     const int stack_argument_count =
         arg_count + kReceiver + kMaybeFeedbackVector;
     Callable callable =
@@ -881,8 +880,7 @@ void JSGenericLowering::LowerJSConstructWithArrayLike(Node* node) {
   static constexpr int kArgumentList = 1;
   static constexpr int kMaybeFeedbackVector = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
     const int stack_argument_count =
         arg_count - kArgumentList + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
@@ -952,8 +950,7 @@ void JSGenericLowering::LowerJSConstructWithSpread(Node* node) {
   static constexpr int kTheSpread = 1;  // Included in `arg_count`.
   static constexpr int kMaybeFeedbackVector = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
     const int stack_argument_count =
         arg_count + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
@@ -1053,8 +1050,7 @@ void JSGenericLowering::LowerJSCall(Node* node) {
   Node* feedback_vector = n.feedback_vector();
   node->RemoveInput(n.FeedbackVectorIndex());
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
     Callable callable = CodeFactory::Call_WithFeedback(isolate(), mode);
     CallDescriptor::Flags flags = FrameStateFlagForCall(node);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
@@ -1090,8 +1086,7 @@ void JSGenericLowering::LowerJSCallWithArrayLike(Node* node) {
   static constexpr int kArgumentsList = 1;
   static constexpr int kReceiver = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
     const int stack_argument_count = arg_count - kArgumentsList + kReceiver;
     Callable callable = Builtins::CallableFor(
         isolate(), Builtins::kCallWithArrayLike_WithFeedback);
@@ -1152,8 +1147,7 @@ void JSGenericLowering::LowerJSCallWithSpread(Node* node) {
   static constexpr int kTheSpread = 1;
   static constexpr int kMaybeFeedbackVector = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
     const int stack_argument_count =
         arg_count - kTheSpread + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
