@@ -44,9 +44,10 @@ class TrackingPageAllocator : public ::v8::PageAllocator {
   }
 
   void* AllocatePages(void* address, size_t size, size_t alignment,
-                      PageAllocator::Permission access) override {
+                      PageAllocator::Permission access,
+                      JitPermission jit) override {
     void* result =
-        page_allocator_->AllocatePages(address, size, alignment, access);
+        page_allocator_->AllocatePages(address, size, alignment, access, jit);
     if (result) {
       // Mark pages as used.
       Address current_page = reinterpret_cast<Address>(result);

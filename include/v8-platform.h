@@ -387,10 +387,15 @@ class PageAllocator {
   };
 
   /**
+   * Request JIT permissions (on applicable platforms).
+   */
+  enum JitPermission { kNoJit, kRequestJitPermission };
+
+  /**
    * Allocates memory in range with the given alignment and permission.
    */
   virtual void* AllocatePages(void* address, size_t length, size_t alignment,
-                              Permission permissions) = 0;
+                              Permission permissions, JitPermission jit) = 0;
 
   /**
    * Frees memory in a range that was allocated by a call to AllocatePages.

@@ -175,6 +175,8 @@ class V8_BASE_EXPORT OS {
     kReadExecute
   };
 
+  enum class MemoryJitPermission { kNoJit, kRequestJitPermission };
+
   static bool HasLazyCommits();
 
   // Sleep for a specified time interval.
@@ -277,7 +279,8 @@ class V8_BASE_EXPORT OS {
 
   V8_WARN_UNUSED_RESULT static void* Allocate(void* address, size_t size,
                                               size_t alignment,
-                                              MemoryPermission access);
+                                              MemoryPermission access,
+                                              MemoryJitPermission jit);
 
   V8_WARN_UNUSED_RESULT static void* AllocateShared(size_t size,
                                                     MemoryPermission access);

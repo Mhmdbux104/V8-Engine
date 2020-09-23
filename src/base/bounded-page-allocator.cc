@@ -25,9 +25,13 @@ BoundedPageAllocator::Address BoundedPageAllocator::begin() const {
 
 size_t BoundedPageAllocator::size() const { return region_allocator_.size(); }
 
+// The {jit} flag is ignored. It's present because of class inheritance, but
+// must be specified for the initial mmap() call, so by the time this function
+// here is called, it's too late.
 void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
                                           size_t alignment,
-                                          PageAllocator::Permission access) {
+                                          PageAllocator::Permission access,
+                                          JitPermission jit) {
   MutexGuard guard(&mutex_);
   CHECK(IsAligned(alignment, region_allocator_.page_size()));
 

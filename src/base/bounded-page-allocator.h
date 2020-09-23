@@ -54,7 +54,7 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
   }
 
   void* AllocatePages(void* hint, size_t size, size_t alignment,
-                      Permission access) override;
+                      Permission access, JitPermission jit) override;
 
   bool ReserveForSharedMemoryMapping(void* address, size_t size) override;
 

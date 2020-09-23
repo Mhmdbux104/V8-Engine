@@ -22,6 +22,11 @@ STATIC_ASSERT_ENUM(PageAllocator::kReadWriteExecute,
 STATIC_ASSERT_ENUM(PageAllocator::kReadExecute,
                    base::OS::MemoryPermission::kReadExecute);
 
+STATIC_ASSERT_ENUM(PageAllocator::kNoJit,
+                   base::OS::MemoryJitPermission::kNoJit);
+STATIC_ASSERT_ENUM(PageAllocator::kRequestJitPermission,
+                   base::OS::MemoryJitPermission::kRequestJitPermission);
+
 #undef STATIC_ASSERT_ENUM
 
 PageAllocator::PageAllocator()
@@ -37,9 +42,11 @@ void* PageAllocator::GetRandomMmapAddr() {
 }
 
 void* PageAllocator::AllocatePages(void* hint, size_t size, size_t alignment,
-                                   PageAllocator::Permission access) {
+                                   PageAllocator::Permission access,
+                                   PageAllocator::JitPermission jit) {
   return base::OS::Allocate(hint, size, alignment,
-                            static_cast<base::OS::MemoryPermission>(access));
+                            static_cast<base::OS::MemoryPermission>(access),
+                            static_cast<base::OS::MemoryJitPermission>(jit));
 }
 
 class SharedMemoryMapping : public ::v8::PageAllocator::SharedMemoryMapping {
