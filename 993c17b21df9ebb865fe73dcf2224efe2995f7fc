@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4357495_c551faa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-09-23T10:24:53Z",
+      "side": 1,
+      "message": "Just a minor naming nit, otherwise LGTM!\n\nThanks,\nPierre",
+      "revId": "993c17b21df9ebb865fe73dcf2224efe2995f7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6ffef78_b1d23ec0",
+        "filename": "src/codegen/arm64/register-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-09-23T10:24:53Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think I\u0027ve seen `Of..()` be used before as a name in V8 that way. I would probably just name this `Format(VectorFormat f)`, what do you think? The following should make sense:\n\n   __ ld1r(v0.Format(kFormat8B), ...);\n\nAs a way to write:\n\n   __ ld1r(v0.8B(), ...);",
+      "revId": "993c17b21df9ebb865fe73dcf2224efe2995f7fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
