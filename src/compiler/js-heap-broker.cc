@@ -1804,7 +1804,7 @@ void SharedFunctionInfoData::SerializeFunctionTemplateInfo(
     JSHeapBroker* broker) {
   if (function_template_info_) return;
   function_template_info_ = broker->GetOrCreateData(
-      Handle<SharedFunctionInfo>::cast(object())->function_data());
+      Handle<SharedFunctionInfo>::cast(object())->synchronized_function_data());
 }
 
 void SharedFunctionInfoData::SerializeScopeInfoChain(JSHeapBroker* broker) {
@@ -4281,8 +4281,8 @@ SharedFunctionInfoRef::function_template_info() const {
   if (data_->should_access_heap()) {
     if (object()->IsApiFunction()) {
       return FunctionTemplateInfoRef(
-          broker(),
-          broker()->CanonicalPersistentHandle(object()->function_data()));
+          broker(), broker()->CanonicalPersistentHandle(
+                        object()->synchronized_function_data()));
     }
     return base::nullopt;
   }

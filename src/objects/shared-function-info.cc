@@ -72,7 +72,7 @@ Code SharedFunctionInfo::GetCode() const {
   // ======
 
   Isolate* isolate = GetIsolate();
-  Object data = function_data();
+  Object data = synchronized_function_data();
   if (data.IsSmi()) {
     // Holding a Smi means we are a builtin.
     DCHECK(HasBuiltinId());
@@ -96,34 +96,36 @@ Code SharedFunctionInfo::GetCode() const {
   } else if (data.IsWasmExportedFunctionData()) {
     // Having a WasmExportedFunctionData means the code is in there.
     DCHECK(HasWasmExportedFunctionData());
-    return wasm_exported_function_data().wrapper_code();
+    return wasm_exported_synchronized_function_data().wrapper_code();
   } else if (data.IsInterpreterData()) {
     Code code = InterpreterTrampoline();
     DCHECK(code.IsCode());
     DCHECK(code.is_interpreter_trampoline_builtin());
     return code;
   } else if (data.IsWasmJSFunctionData()) {
-    return wasm_js_function_data().wrapper_code();
+    return wasm_js_synchronized_function_data().wrapper_code();
   } else if (data.IsWasmCapiFunctionData()) {
-    return wasm_capi_function_data().wrapper_code();
+    return wasm_capi_synchronized_function_data().wrapper_code();
   }
   UNREACHABLE();
 }
 
-WasmExportedFunctionData SharedFunctionInfo::wasm_exported_function_data()
-    const {
+WasmExportedFunctionData
+SharedFunctionInfo::wasm_exported_synchronized_function_data() const {
   DCHECK(HasWasmExportedFunctionData());
-  return WasmExportedFunctionData::cast(function_data());
+  return WasmExportedFunctionData::cast(synchronized_function_data());
 }
 
-WasmJSFunctionData SharedFunctionInfo::wasm_js_function_data() const {
+WasmJSFunctionData SharedFunctionInfo::wasm_js_synchronized_function_data()
+    const {
   DCHECK(HasWasmJSFunctionData());
-  return WasmJSFunctionData::cast(function_data());
+  return WasmJSFunctionData::cast(synchronized_function_data());
 }
 
-WasmCapiFunctionData SharedFunctionInfo::wasm_capi_function_data() const {
+WasmCapiFunctionData SharedFunctionInfo::wasm_capi_synchronized_function_data()
+    const {
   DCHECK(HasWasmCapiFunctionData());
-  return WasmCapiFunctionData::cast(function_data());
+  return WasmCapiFunctionData::cast(synchronized_function_data());
 }
 
 SharedFunctionInfo::ScriptIterator::ScriptIterator(Isolate* isolate,
@@ -310,7 +312,7 @@ void SharedFunctionInfo::DiscardCompiled(
     Handle<UncompiledData> data =
         isolate->factory()->NewUncompiledDataWithoutPreparseData(
             inferred_name_val, start_position, end_position);
-    shared_info->set_function_data(*data);
+    shared_info->synchronized_set_function_data(*data);
   }
 }
 
@@ -609,8 +611,10 @@ int SharedFunctionInfo::StartPosition() const {
     return 0;
   }
   if (HasWasmExportedFunctionData()) {
-    WasmInstanceObject instance = wasm_exported_function_data().instance();
-    int func_index = wasm_exported_function_data().function_index();
+    WasmInstanceObject instance =
+        wasm_exported_synchronized_function_data().instance();
+    int func_index =
+        wasm_exported_synchronized_function_data().function_index();
     auto& function = instance.module()->functions[func_index];
     return static_cast<int>(function.code.offset());
   }
@@ -634,8 +638,10 @@ int SharedFunctionInfo::EndPosition() const {
     return 0;
   }
   if (HasWasmExportedFunctionData()) {
-    WasmInstanceObject instance = wasm_exported_function_data().instance();
-    int func_index = wasm_exported_function_data().function_index();
+    WasmInstanceObject instance =
+        wasm_exported_synchronized_function_data().instance();
+    int func_index =
+        wasm_exported_synchronized_function_data().function_index();
     auto& function = instance.module()->functions[func_index];
     return static_cast<int>(function.code.end_offset());
   }

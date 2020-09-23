@@ -1635,7 +1635,7 @@ bool WasmCapiFunction::IsSignatureEqual(const wasm::FunctionSig* sig) const {
   int param_count = static_cast<int>(sig->parameter_count());
   int result_count = static_cast<int>(sig->return_count());
   PodArray<wasm::ValueType> serialized_sig =
-      shared().wasm_capi_function_data().serialized_signature();
+      shared().wasm_capi_synchronized_function_data().serialized_signature();
   if (param_count + result_count + 1 != serialized_sig.length()) return false;
   int serialized_index = 0;
   for (int i = 0; i < result_count; i++, serialized_index++) {
@@ -1794,11 +1794,11 @@ Handle<WasmCapiFunction> WasmCapiFunction::New(
 }
 
 WasmInstanceObject WasmExportedFunction::instance() {
-  return shared().wasm_exported_function_data().instance();
+  return shared().wasm_exported_synchronized_function_data().instance();
 }
 
 int WasmExportedFunction::function_index() {
-  return shared().wasm_exported_function_data().function_index();
+  return shared().wasm_exported_synchronized_function_data().function_index();
 }
 
 Handle<WasmExportedFunction> WasmExportedFunction::New(
@@ -1940,11 +1940,12 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
 }
 
 JSReceiver WasmJSFunction::GetCallable() const {
-  return shared().wasm_js_function_data().callable();
+  return shared().wasm_js_synchronized_function_data().callable();
 }
 
 const wasm::FunctionSig* WasmJSFunction::GetSignature(Zone* zone) {
-  WasmJSFunctionData function_data = shared().wasm_js_function_data();
+  WasmJSFunctionData function_data =
+      shared().wasm_js_synchronized_function_data();
   int sig_size = function_data.serialized_signature().length();
   wasm::ValueType* types = zone->NewArray<wasm::ValueType>(sig_size);
   if (sig_size > 0) {
@@ -1960,7 +1961,8 @@ bool WasmJSFunction::MatchesSignature(const wasm::FunctionSig* sig) {
   int sig_size = static_cast<int>(sig->all().size());
   int return_count = static_cast<int>(sig->return_count());
   int parameter_count = static_cast<int>(sig->parameter_count());
-  WasmJSFunctionData function_data = shared().wasm_js_function_data();
+  WasmJSFunctionData function_data =
+      shared().wasm_js_synchronized_function_data();
   if (return_count != function_data.serialized_return_count() ||
       parameter_count != function_data.serialized_parameter_count()) {
     return false;
@@ -1971,11 +1973,11 @@ bool WasmJSFunction::MatchesSignature(const wasm::FunctionSig* sig) {
 }
 
 Address WasmCapiFunction::GetHostCallTarget() const {
-  return shared().wasm_capi_function_data().call_target();
+  return shared().wasm_capi_synchronized_function_data().call_target();
 }
 
 PodArray<wasm::ValueType> WasmCapiFunction::GetSerializedSignature() const {
-  return shared().wasm_capi_function_data().serialized_signature();
+  return shared().wasm_capi_synchronized_function_data().serialized_signature();
 }
 
 bool WasmExternalFunction::IsWasmExternalFunction(Object object) {
