@@ -29,6 +29,22 @@ class RecordMigratedSlotVisitor;
 class UpdatingItem;
 class YoungGenerationMarkingVisitor;
 
+class WorkItem {
+ public:
+  WorkItem() = default;
+
+  bool TryAcquire() {
+    // memory_order_relaxed is sufficient as the WorkItem's state itself hasn't
+    // been modified since the beginning of its associated job. This is only
+    // atomically acquiring the right to work on it.
+    return reinterpret_cast<std::atomic<bool>*>(&acquire_)->exchange(
+               true, std::memory_order_relaxed) == false;
+  }
+
+ private:
+  bool acquire_{false};
+};
+
 class MarkBitCellIterator {
  public:
   MarkBitCellIterator(MemoryChunk* chunk, Bitmap* bitmap) : chunk_(chunk) {
@@ -220,10 +236,10 @@ class MarkCompactCollectorBase {
       MemoryChunk* chunk, RememberedSetUpdatingMode updating_mode) = 0;
 
   template <class Evacuator, class Collector>
-  void CreateAndExecuteEvacuationTasks(Collector* collector,
-                                       ItemParallelJob* job,
-                                       MigrationObserver* migration_observer,
-                                       const intptr_t live_bytes);
+  void CreateAndExecuteEvacuationTasks(
+      Collector* collector,
+      std::vector<std::pair<WorkItem, MemoryChunk*>> evacuation_items,
+      MigrationObserver* migration_observer, const intptr_t live_bytes);
 
   // Returns whether this page should be moved according to heuristics.
   bool ShouldMovePage(Page* p, intptr_t live_bytes, bool promote_young);
@@ -234,7 +250,7 @@ class MarkCompactCollectorBase {
                                         IterateableSpace* space,
                                         RememberedSetUpdatingMode mode);
 
-  int NumberOfParallelCompactionTasks(int pages);
+  int NumberOfParallelCompactionTasks();
   int NumberOfParallelPointerUpdateTasks(int pages, int slots);
   int NumberOfParallelToSpacePointerUpdateTasks(int pages);
 
