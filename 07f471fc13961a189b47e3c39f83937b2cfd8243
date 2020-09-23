@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "735e4eca_bf16eb68",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T09:43:17Z",
+      "side": 0,
+      "message": "note: This is already done by Compiler::CompileOptimized.",
+      "revId": "07f471fc13961a189b47e3c39f83937b2cfd8243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

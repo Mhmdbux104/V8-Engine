@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "8c013c66_426dde17",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T09:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60100a35_1590d0f0",
+      "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37e72db6_49f4e7c0",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 10
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "e22f5b5e_50d73a88",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T09:43:17Z",
+      "side": 1,
+      "message": "Done, moved to runtime-compiler, staying consistent with previous behavior (i.e. only count non-error returns of CompileOptimized, the job itself may still fail though).",
+      "parentUuid": "37e72db6_49f4e7c0",
+      "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "872fa5d7_0e6e5b89",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 10
@@ -81,6 +117,30 @@
       "writtenOn": "2020-09-22T13:07:10Z",
       "side": 1,
       "message": "How about turning this into a counter, so that we can experiment with different thresholds except for 1 more easily? We have 5 bits left in SharedFunctionInfoFlags2, which should be enough.",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 53
+      },
+      "revId": "57c8570f4dcbe5e2a5ef23de668bd9e84ea8d886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93afa56b_0ec28ea7",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T09:43:17Z",
+      "side": 1,
+      "message": "My intuition here is to be conservative with the # of bits stolen, yes currently we have 5 left but if I take all of them the next person will have to think of something 😊\n\nAlso, from looking at browsing story traces, I don\u0027t think delaying further past the 2nd opt request is needed - delaying until the 2nd already gives all the savings we need.\n\nFinally, I\u0027m wary of introducing yet another knob to twiddle - yes we could add it here but we\u0027re already a bit overwhelmed with parameters to tweak.\n\nThat said, happy to discuss further /willing to be convinced if you still think we should go for it.",
+      "parentUuid": "872fa5d7_0e6e5b89",
       "range": {
         "startLine": 411,
         "startChar": 0,

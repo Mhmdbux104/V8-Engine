@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3699c706_c67f72a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T09:43:17Z",
+      "side": 1,
+      "message": "Thanks! Mythri, addressed your comments. Tobias, I\u0027d like to keep the bit for now, more reasoning below. PTAL.",
+      "revId": "6093766bc7114f42e765f0cc65d3d02c13e77f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2abb595_e416cb45",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 6160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T09:43:17Z",
+      "side": 1,
+      "message": "note: Drive-by to implement update in addition to inserts.",
+      "revId": "6093766bc7114f42e765f0cc65d3d02c13e77f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
