@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81c7bc4d_aa1d6052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-23T11:03:00Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "3751b3eb6b147f4e724e2057b836c93d84a51c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42611ae8_2f849a78",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-23T11:03:00Z",
+      "side": 1,
+      "message": "Should this be a [Symbol.iterator] on the Script class and then you can just for-of over this.#script?",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 23
+      },
+      "revId": "3751b3eb6b147f4e724e2057b836c93d84a51c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
