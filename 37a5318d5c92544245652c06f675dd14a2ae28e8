@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9a6e642b_849e1e76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-23T11:38:52Z",
+      "side": 1,
+      "message": "Yes, makes sense, even though I am not sure if we should compile concurrently if --predictable is set. But as long as it does not cause bigger problems, I am fine with ignoring that and just landing this fix.",
+      "parentUuid": "88137721_61dc7ae6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "37a5318d5c92544245652c06f675dd14a2ae28e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6e112c2_ec726ef9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
