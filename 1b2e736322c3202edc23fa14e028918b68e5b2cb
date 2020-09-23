@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f4be2da_7c656214",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-23T22:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "529cf1c3_8a003fd0",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6353aac4_59428785",
         "filename": "src/heap/cppgc/default-job.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e941b258_dee8a1ec",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-23T22:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6353aac4_59428785",
+      "range": {
+        "startLine": 68,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "09155024_64317218",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-23T22:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "205ef892_88ae0a0c",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47fba0bd_84978172",
         "filename": "src/heap/cppgc/default-job.h",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad48ad95_48e0da64",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-23T22:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47fba0bd_84978172",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9c228aa3_cecb5079",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-23T22:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b5ae1a_29b1d060",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "496e41fd_602a0ec1",
         "filename": "src/heap/cppgc/default-platform.cc",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a97c4c86_8e41c3a4",
+        "filename": "src/heap/cppgc/default-platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-23T22:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "496e41fd_602a0ec1",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "68f0093d_56484e93",
+        "filename": "src/heap/cppgc/default-platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-23T22:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78e30e83_b312df8b",
+      "range": {
+        "startLine": 23,
+        "startChar": 61,
+        "endLine": 23,
+        "endChar": 69
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9c00e80_4955becc",
         "filename": "src/heap/cppgc/default-platform.cc",
         "patchSetId": 6
@@ -174,6 +342,24 @@
       "writtenOn": "2020-09-23T22:31:09Z",
       "side": 1,
       "message": "Can we have a dtor that joins, e.g.\n~DefaultJobThread() {\n  if (joinable()) join();\n}\n\nOtherwise, dtor of DefaultJobThread will call std::terminate if thread is still running.",
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5dc0d87_b18317f0",
+        "filename": "src/heap/cppgc/default-platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-23T22:50:01Z",
+      "side": 1,
+      "message": "DefaultJobImpl keeps DefaultJobThread alive.\nThere should be no running threads left when DefaultJob is destroyed.\nIf the dtor of DefaultJobThread has something to terminate, I\u0027d consider that a bug.\nInstead of joining, I would rather assert that threads are not joinable.\n(I also updated the dtor of DefaultJobImpl to join instead of assert there are any running threads.)",
+      "parentUuid": "e9c00e80_4955becc",
       "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -200,6 +386,30 @@
       "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b7f3699_ddcf146d",
+        "filename": "src/heap/cppgc/default-platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-23T22:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609358a5_411f6c62",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 10
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
