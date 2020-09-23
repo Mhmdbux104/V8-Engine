@@ -33,6 +33,40 @@
       "revId": "e13389beb5b4c7d0b30419ec27879c7e040664aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3e99510_68f18939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-23T08:12:27Z",
+      "side": 1,
+      "message": "Rubber-stamp for mips-only change. One comment/recommendation though.",
+      "revId": "e13389beb5b4c7d0b30419ec27879c7e040664aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5df415_e98aa4a2",
+        "filename": "src/builtins/mips/builtins-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-23T08:12:27Z",
+      "side": 1,
+      "message": "Won\u0027t you get an \"unused variable\" warning in release builds?\nI would suggest just moving the computation into the DCHECK_EQ. (same for mips64)\n\nAlso, since all computations are on constants anyway, you should be able to use a static_assert instead.",
+      "revId": "e13389beb5b4c7d0b30419ec27879c7e040664aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
