@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "bb66de23_176b582e",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T06:24:44Z",
+      "side": 1,
+      "message": "For idea 2, I meant to remove kMaxCParameters entirely ifndef USE_SIMULATOR. Alternatively, we could set it to 256, which is apparently the limit defined by the C++ standard: https://stackoverflow.com/questions/4582012/maximum-number-of-parameters-in-function-declaration.\n\n #else\n // The C++ standard defines a limit of 256 parameters.\n static constexpr int kMaxCParameters \u003d 256;",
+      "parentUuid": "e08acf7f_e5cb451b",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6af2b653_4fe1f0e0",
         "filename": "src/codegen/macro-assembler.h",
         "patchSetId": 3
@@ -104,6 +122,24 @@
       "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3ae775_00ae9e57",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T06:24:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5c0852c_0723f163",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +210,24 @@
       "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63ef2e5d_737d4e98",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-23T06:24:44Z",
+      "side": 1,
+      "message": "Should\u0027ve been more precise in my initial comment: please remove the version in L156 and keep the version in L175, since that one is executed in all cases (whereas the former is only enabled ifndef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE).",
+      "parentUuid": "dde048fe_250b8516",
+      "revId": "8612f925d5b07e276a804dd19cdd7f1e24bbde23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
