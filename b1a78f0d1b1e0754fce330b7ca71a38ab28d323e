@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e20acdd_b808e401",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-23T07:32:27Z",
+      "side": 1,
+      "message": "It was covered in the tests, but only in a regexp with the multiline flag if I recall correctly. I agree that this should be tested in isolation somewhere though.",
+      "parentUuid": "93b42b7a_5d27f170",
+      "revId": "b1a78f0d1b1e0754fce330b7ca71a38ab28d323e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1deb99bf_1cf0048f",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "b1a78f0d1b1e0754fce330b7ca71a38ab28d323e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4615e1a2_66545ea6",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-23T07:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1deb99bf_1cf0048f",
+      "revId": "b1a78f0d1b1e0754fce330b7ca71a38ab28d323e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
