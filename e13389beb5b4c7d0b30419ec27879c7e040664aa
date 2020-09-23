@@ -67,6 +67,24 @@
       "revId": "e13389beb5b4c7d0b30419ec27879c7e040664aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4639b71e_e222f68a",
+        "filename": "src/builtins/mips/builtins-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-09-23T09:44:20Z",
+      "side": 1,
+      "message": "Thanks for review, I missed the \"unused variable\" issue.\n\nI changed the DCHECK_EQ to STATIC_ASSERT, and the \"unused variable\" warning is gone.",
+      "parentUuid": "5a5df415_e98aa4a2",
+      "revId": "e13389beb5b4c7d0b30419ec27879c7e040664aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
