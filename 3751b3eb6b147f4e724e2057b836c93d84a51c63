@@ -39,6 +39,30 @@
       "revId": "3751b3eb6b147f4e724e2057b836c93d84a51c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493e5222_60a3dba1",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-23T12:25:46Z",
+      "side": 1,
+      "message": "I prefer keeping this local for now, I guess I will move it if another component will need it.",
+      "parentUuid": "42611ae8_2f849a78",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 23
+      },
+      "revId": "3751b3eb6b147f4e724e2057b836c93d84a51c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
