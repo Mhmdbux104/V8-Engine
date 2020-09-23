@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da379876_d66087af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-09-23T19:10:33Z",
+      "side": 1,
+      "message": "PS1 contains the previous change which was reverted.\nPS2 contains the updates.\n@adamk: Nothing has changed since last time.\n@clemensb: I decided on ",
+      "revId": "048a83e70409befe77f03073dc54741194487dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
