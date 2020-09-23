@@ -16,6 +16,23 @@
       "revId": "048a83e70409befe77f03073dc54741194487dc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9832acb6_7d757147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-09-23T19:15:32Z",
+      "side": 1,
+      "message": "Always getting confused on the effect of the \"Save\" button 😐\n\n@clemensb: Based on your input, I decided to relax the requirement for the liftoff_code_size() because even though there might be additional outstanding compilations or jump tables, it will usually be rare cases and minor differences. Compared to the UMA recording, this will not be very different and since we only record logarithmic buckets, it will not make a difference in the UKM recording.",
+      "revId": "048a83e70409befe77f03073dc54741194487dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
