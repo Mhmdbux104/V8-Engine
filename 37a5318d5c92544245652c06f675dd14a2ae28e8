@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "88137721_61dc7ae6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-23T11:33:11Z",
+      "side": 1,
+      "message": "Even in predictable mode we still have the main thread and the one background thread compiling units concurrently.\nWith one thread we would always finish and finalize export wrappers first, but with two threads the other thread could finish its wrappers, start compiling functions and find a validation error before the current thread finishes its own wrappers.\nDoes this make sense to you? I logged the two events and found that they happen in a non-deterministic order, and this is the only explanation I have.",
+      "parentUuid": "820512a1_3819e089",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "37a5318d5c92544245652c06f675dd14a2ae28e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6e112c2_ec726ef9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
