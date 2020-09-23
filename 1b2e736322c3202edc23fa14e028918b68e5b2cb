@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "529cf1c3_8a003fd0",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-23T22:31:09Z",
+      "side": 1,
+      "message": "nit: it\u0027s probably not needed to be explicit.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6353aac4_59428785",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-23T22:31:09Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 68,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "205ef892_88ae0a0c",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-23T22:31:09Z",
+      "side": 1,
+      "message": "nit: ditto",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fba0bd_84978172",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-23T22:31:09Z",
+      "side": 1,
+      "message": "nit: ditto",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2b5ae1a_29b1d060",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-23T22:31:09Z",
+      "side": 1,
+      "message": "nit: ditto",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "496e41fd_602a0ec1",
+        "filename": "src/heap/cppgc/default-platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-23T22:31:09Z",
+      "side": 1,
+      "message": "Can we inherit privately to signify composition?",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e30e83_b312df8b",
+        "filename": "src/heap/cppgc/default-platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-23T22:31:09Z",
+      "side": 1,
+      "message": "nit: std::move(function)",
+      "range": {
+        "startLine": 23,
+        "startChar": 61,
+        "endLine": 23,
+        "endChar": 69
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9c00e80_4955becc",
+        "filename": "src/heap/cppgc/default-platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-23T22:31:09Z",
+      "side": 1,
+      "message": "Can we have a dtor that joins, e.g.\n~DefaultJobThread() {\n  if (joinable()) join();\n}\n\nOtherwise, dtor of DefaultJobThread will call std::terminate if thread is still running.",
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609358a5_411f6c62",
+        "filename": "src/heap/cppgc/default-platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-23T22:31:09Z",
+      "side": 1,
+      "message": "nit: ditto",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 10
+      },
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
