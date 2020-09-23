@@ -16,6 +16,46 @@
       "revId": "ba0c5d4935e94a1839ce90f0d06b52a921e2d77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6681315a_26e76b32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-23T16:16:14Z",
+      "side": 1,
+      "message": "Thanks for the reviews everyone!",
+      "revId": "ba0c5d4935e94a1839ce90f0d06b52a921e2d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ca15110_ccfc31e1",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-23T16:16:14Z",
+      "side": 1,
+      "message": "I just wanted to call out these new flags because Liftoff will only compile SIMD bytes when ia32 and x64 has these cpu features. If this is not suitable (since it also affects the rest  of the i32/i64 code here),  I can put up a follow up that splits out the SIMD check.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "ba0c5d4935e94a1839ce90f0d06b52a921e2d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
