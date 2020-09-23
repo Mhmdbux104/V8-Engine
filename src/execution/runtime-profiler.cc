@@ -152,6 +152,10 @@ void RuntimeProfiler::AttemptOnStackReplacement(InterpretedFrame* frame,
 
 void RuntimeProfiler::MaybeOptimizeInterpretedFrame(JSFunction function,
                                                     InterpretedFrame* frame) {
+  if (FLAG_turboprop && function.code().kind() == CodeKind::TURBOPROP) {
+    // TODO(turboprop): Optimization requested with installed TURBOPROP code.
+    return;
+  }
   if (function.IsInOptimizationQueue()) {
     TraceInOptimizationQueue(function);
     return;

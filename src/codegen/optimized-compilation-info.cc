@@ -81,6 +81,7 @@ void OptimizedCompilationInfo::ConfigureFlags() {
 
   switch (code_kind_) {
     case CodeKind::OPTIMIZED_FUNCTION:
+    case CodeKind::TURBOPROP:
       if (FLAG_function_context_specialization) {
         set_function_context_specializing();
       }
