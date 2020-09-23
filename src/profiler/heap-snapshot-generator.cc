@@ -1073,7 +1073,8 @@ void V8HeapExplorer::ExtractMapReferences(HeapEntry* entry, Map map) {
   SetInternalReference(entry, "prototype", map.prototype(),
                        Map::kPrototypeOffset);
   if (FLAG_unbox_double_fields) {
-    SetInternalReference(entry, "layout_descriptor", map.layout_descriptor(),
+    SetInternalReference(entry, "layout_descriptor",
+                         map.synchronized_layout_descriptor(),
                          Map::kLayoutDescriptorOffset);
   }
   if (map.IsContextMap()) {
@@ -1123,7 +1124,8 @@ void V8HeapExplorer::ExtractSharedFunctionInfoReferences(
   SetInternalReference(entry, "script_or_debug_info",
                        shared.script_or_debug_info(),
                        SharedFunctionInfo::kScriptOrDebugInfoOffset);
-  SetInternalReference(entry, "function_data", shared.function_data(),
+  SetInternalReference(entry, "function_data",
+                       shared.synchronized_function_data(),
                        SharedFunctionInfo::kFunctionDataOffset);
   SetInternalReference(
       entry, "raw_outer_scope_info_or_feedback_metadata",
