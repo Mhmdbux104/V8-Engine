@@ -724,7 +724,7 @@ bool BytecodeArray::DidSourcePositionGenerationFail() const {
 }
 
 void BytecodeArray::SetSourcePositionsFailedToCollect() {
-  set_synchronized_source_position_table(GetReadOnlyRoots().exception());
+  synchronized_set_source_position_table(GetReadOnlyRoots().exception());
 }
 
 ByteArray BytecodeArray::SourcePositionTable() const {

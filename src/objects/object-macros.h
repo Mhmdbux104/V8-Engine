@@ -96,10 +96,9 @@
   inline void set_##name(type value, \
                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
-// TODO(solanes, neis): Unify naming for synchronized accessor uses.
 #define DECL_SYNCHRONIZED_ACCESSORS(name, type) \
   DECL_GETTER(synchronized_##name, type)        \
-  inline void set_synchronized_##name(          \
+  inline void synchronized_set_##name(          \
       type value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
 #define DECL_CAST(Type)                                 \
