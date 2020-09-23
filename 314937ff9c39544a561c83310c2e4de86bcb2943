@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f42a0d6_9c7786ec",
+        "filename": "tools/profile.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-23T09:15:58Z",
+      "side": 1,
+      "message": "nit: trailing ,",
+      "range": {
+        "startLine": 55,
+        "startChar": 60,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "314937ff9c39544a561c83310c2e4de86bcb2943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b431293_df9ffc82",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-23T09:15:58Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "314937ff9c39544a561c83310c2e4de86bcb2943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "737625ab_07e019c4",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-23T09:15:58Z",
+      "side": 1,
+      "message": "nit: #createLineNode and the rest below should be private as well",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 16
+      },
+      "revId": "314937ff9c39544a561c83310c2e4de86bcb2943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb3335f_6b8c9769",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-23T09:15:58Z",
+      "side": 1,
+      "message": "Would it be better to create an SourcePositionIterator? We can encapsulate the logic around setting up the loop state and breaking out of the loop in this iterator and just focus on building the nodes inside the loop.",
+      "revId": "314937ff9c39544a561c83310c2e4de86bcb2943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37fef601_0760eba4",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-23T09:15:58Z",
+      "side": 1,
+      "message": "nit: whitespace cleanup",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 6
+      },
+      "revId": "314937ff9c39544a561c83310c2e4de86bcb2943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8e3eafb_81747e0e",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-23T09:15:58Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 144,
+        "startChar": 35,
+        "endLine": 144,
+        "endChar": 36
+      },
+      "revId": "314937ff9c39544a561c83310c2e4de86bcb2943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
