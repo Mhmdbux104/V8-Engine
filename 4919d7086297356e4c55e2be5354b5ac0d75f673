@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "e641527e_30d0fa5e",
+        "filename": "tools/profile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-23T08:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "990fdc17_6acbe9ae",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fead07fb_67701249",
         "filename": "tools/profile.js",
         "patchSetId": 3
@@ -62,6 +86,30 @@
       "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d6045d_cc053aa9",
+        "filename": "tools/profile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-23T08:40:35Z",
+      "side": 1,
+      "message": "I always forget about the ? ... 👌",
+      "parentUuid": "fead07fb_67701249",
+      "range": {
+        "startLine": 52,
+        "startChar": 30,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "2d9cf4cc_d9ec9ee2",
+        "filename": "tools/profile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-23T08:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84230ba2_260f1b70",
+      "range": {
+        "startLine": 53,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ab5738b_9669e0a1",
         "filename": "tools/profile.js",
         "patchSetId": 3
@@ -108,6 +180,30 @@
       "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936f0870_1f5f958e",
+        "filename": "tools/profile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-23T08:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ab5738b_9669e0a1",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "f56cc4ba_5a9abf34",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-23T08:40:35Z",
+      "side": 1,
+      "message": "actually yes, I don\u0027t know exactly when this would happen (and it\u0027s probably easier for all tools if we just create a dummy Script for the places where currently don\u0027t have one)",
+      "parentUuid": "b75a3fb1_7a20a9f9",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 230,
+        "endChar": 14
+      },
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce6cd3b6_5c00fa57",
         "filename": "tools/system-analyzer/source-panel.mjs",
         "patchSetId": 3
@@ -145,6 +265,24 @@
       "writtenOn": "2020-09-22T21:53:07Z",
       "side": 1,
       "message": "Please move this to a separate function like processSourceLine() or something.",
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9641a599_81925a2c",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-23T08:40:35Z",
+      "side": 1,
+      "message": "Added separate LineBuilder class to clean up things a bit.",
+      "parentUuid": "ce6cd3b6_5c00fa57",
       "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -165,6 +303,24 @@
       "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbff9bd1_a5cf54d5",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-23T08:40:35Z",
+      "side": 1,
+      "message": "right, we should still sort them when finalizing scripts (or just generate the array from the lineToColumn mapping).\n\nSorting them for now here.",
+      "parentUuid": "3a973675_251864ae",
+      "revId": "4919d7086297356e4c55e2be5354b5ac0d75f673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
