@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a745644_933effe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-23T11:11:52Z",
+      "side": 1,
+      "message": "Except for some SharedFunctionInfo methods, the rest of it is just a rename/cleanup. No synchronization was added.\n\nGeorg PTAL\n * src/builtins/\n * src/codegen/\n * src/compiler/\n * src/diagnostics/\n * src/logging/\n * src/objects/\n * test/\n\nLeszek PTAL\n * src/api\n * src/heap/\n * src/interpreter/\n\nRoss PTAL\n * src/debug/\n * src/profiler/\n * src/wasm/",
+      "revId": "0f3d76f7d726903570aa82603a3f0ff988160416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d68db01_e4ec6db6",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-23T11:11:52Z",
+      "side": 1,
+      "message": "Calling synchronized_code_data_container twice should be fine since the main thread does it. Same with methods below in this file.",
+      "range": {
+        "startLine": 480,
+        "startChar": 2,
+        "endLine": 482,
+        "endChar": 70
+      },
+      "revId": "0f3d76f7d726903570aa82603a3f0ff988160416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47cd7a8_198f0c1d",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-23T11:11:52Z",
+      "side": 1,
+      "message": "Calling synchronized_function_data() only once in this method and below. Particularly GetBytecodeArray can be called through SharedFunctionInfoRef.",
+      "range": {
+        "startLine": 459,
+        "startChar": 2,
+        "endLine": 459,
+        "endChar": 54
+      },
+      "revId": "0f3d76f7d726903570aa82603a3f0ff988160416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

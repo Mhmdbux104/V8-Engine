@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a0e1741_1cef943e",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-23T11:11:52Z",
+      "side": 0,
+      "message": "DCHECK not needed since we do the same DCHECK on the if else.",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 29
+      },
+      "revId": "4093cf3ee9a9032d4d74131ae81f0c32462531b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3fe1c62_733b4edc",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-23T11:11:52Z",
+      "side": 0,
+      "message": "DCHECK not needed since we do the same DCHECK on the if else.",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 29
+      },
+      "revId": "4093cf3ee9a9032d4d74131ae81f0c32462531b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
