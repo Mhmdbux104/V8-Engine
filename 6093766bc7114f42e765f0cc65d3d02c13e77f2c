@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "6d656e01_256a215d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-23T13:11:22Z",
+      "side": 1,
+      "message": "LGTM, but I\u0027m not too familiar with the touched code, so please wait for Mythri\u0027s +1.",
+      "revId": "6093766bc7114f42e765f0cc65d3d02c13e77f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2abb595_e416cb45",
         "filename": "src/objects/objects.cc",
         "patchSetId": 11
