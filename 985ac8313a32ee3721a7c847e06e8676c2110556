@@ -33,6 +33,24 @@
       "revId": "985ac8313a32ee3721a7c847e06e8676c2110556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "663f4025_18e85ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-23T11:53:57Z",
+      "side": 1,
+      "message": "Oh, I see. It\u0027s interesting that they were only hidden because the code entry was not created.\n\nI changed the CL now to only create a code entry for the generic js-to-wasm wrapper. That would be enough for our use case, and shouldn\u0027t have any unwanted side effects.",
+      "parentUuid": "6503c000_669e32ab",
+      "revId": "985ac8313a32ee3721a7c847e06e8676c2110556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
