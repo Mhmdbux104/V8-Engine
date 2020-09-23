@@ -803,7 +803,7 @@ Handle<String> JSFunction::ToString(Handle<JSFunction> function) {
   // information.
   if (shared_info->HasWasmExportedFunctionData()) {
     Handle<WasmExportedFunctionData> function_data(
-        shared_info->wasm_exported_function_data(), isolate);
+        shared_info->wasm_exported_synchronized_function_data(), isolate);
     const wasm::WasmModule* module = function_data->instance().module();
     if (is_asmjs_module(module)) {
       std::pair<int, int> offsets =
