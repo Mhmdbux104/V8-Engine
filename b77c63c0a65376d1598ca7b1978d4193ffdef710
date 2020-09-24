@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3475552_87d2e881",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2020-09-24T16:17:29Z",
+      "side": 1,
+      "message": "Hello, this check fails on ppc64/s390x randomly. Any inside you could share with us on how it can be resolved?",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 66
+      },
+      "revId": "b77c63c0a65376d1598ca7b1978d4193ffdef710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
