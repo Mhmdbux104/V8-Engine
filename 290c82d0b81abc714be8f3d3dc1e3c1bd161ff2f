@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2af7e972_34fdb50c",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-24T15:01:23Z",
+      "side": 1,
+      "message": "I think this function should be called release_compare_and_swap_map_word instead since it uses release-semantics inside.",
+      "revId": "290c82d0b81abc714be8f3d3dc1e3c1bd161ff2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
