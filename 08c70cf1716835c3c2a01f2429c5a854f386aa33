@@ -51,6 +51,57 @@
       "revId": "08c70cf1716835c3c2a01f2429c5a854f386aa33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d5419c8_54bd91b5",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T13:58:20Z",
+      "side": 1,
+      "message": "bitcasted differently",
+      "revId": "08c70cf1716835c3c2a01f2429c5a854f386aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef2dec6a_95870bd7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T13:58:20Z",
+      "side": 1,
+      "message": "Same here. But you don\u0027t need to explain that here actually, since get_representation already exists on FixedDoubleArray and is not introduced by the broker.",
+      "revId": "08c70cf1716835c3c2a01f2429c5a854f386aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a81521_dfc6e352",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3209,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T13:58:20Z",
+      "side": 1,
+      "message": "What Get(i) gives you is an instance of Float64. You can call get_bits() on that.",
+      "revId": "08c70cf1716835c3c2a01f2429c5a854f386aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
