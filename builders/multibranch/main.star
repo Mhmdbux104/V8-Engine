@@ -142,6 +142,7 @@ in_category(
         dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
         properties = {"triggers": ["V8 Linux"], "set_gclient_var": "download_gcmole", "build_config": "Release", "binary_size_tracking": {"category": "linux32", "binary": "d8"}},
         use_goma = GOMA.DEFAULT,
+        first_branch_version = "8.7"
     ),
     main_multibranch_builder(
         name = "V8 Linux - debug builder",

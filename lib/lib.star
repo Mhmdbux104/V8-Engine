@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load("//definitions.star", "branch_names")
+load("//definitions.star", "branch_names", 'versions')
 
 waterfall_acls = [
     acl.entry(
@@ -147,6 +147,7 @@ def multibranch_builder(**kwargs):
     for bucket_name in ["ci", "ci.br.beta", "ci.br.stable"]:
         args = dict(kwargs)
         triggered_by_gitiles = args.pop("triggered_by_gitiles", True)
+        first_branch_version =  args.pop("first_branch_version", None)
         if triggered_by_gitiles:
             args["triggered_by"] = [trigger_dict[bucket_name]]
             args["use_goma"] = args.get("use_goma", GOMA.DEFAULT)
@@ -154,6 +155,8 @@ def multibranch_builder(**kwargs):
             args["dimensions"]= {"host_class": "multibot"}
         if bucket_name != "ci":
             args["notifies"] = ["beta/stable notifier"]
+            if first_branch_version:
+                branch_id = bucket_name.split(".")[2] 
         v8_basic_builder(defaults_ci, bucket = bucket_name, **args)
     return kwargs["name"]
 
