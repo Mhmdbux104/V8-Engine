@@ -177,16 +177,14 @@ const TypeAlias* Declarations::PredeclareTypeAlias(const Identifier* name,
   return Declare(name->value, std::move(alias_ptr));
 }
 
-TorqueMacro* Declarations::CreateTorqueMacro(std::string external_name,
-                                             std::string readable_name,
-                                             bool exported_to_csa,
-                                             Signature signature,
-                                             base::Optional<Statement*> body,
-                                             bool is_user_defined) {
+TorqueMacro* Declarations::CreateTorqueMacro(
+    std::string external_name, std::string readable_name, bool exported_to_csa,
+    Signature signature, base::Optional<Statement*> body, bool is_user_defined,
+    MacroOutputType output_type) {
   external_name = GlobalContext::MakeUniqueName(external_name);
   return RegisterDeclarable(std::unique_ptr<TorqueMacro>(new TorqueMacro(
       std::move(external_name), std::move(readable_name), std::move(signature),
-      body, is_user_defined, exported_to_csa)));
+      body, is_user_defined, exported_to_csa, output_type)));
 }
 
 ExternMacro* Declarations::CreateExternMacro(
@@ -201,7 +199,12 @@ Macro* Declarations::DeclareMacro(
     const std::string& name, bool accessible_from_csa,
     base::Optional<std::string> external_assembler_name,
     const Signature& signature, base::Optional<Statement*> body,
-    base::Optional<std::string> op, bool is_user_defined) {
+    base::Optional<std::string> op, bool is_user_defined,
+    MacroOutputType output_type) {
+  if (output_type == MacroOutputType::kCC) {
+    DCHECK(!op);
+    DCHECK(!external_assembler_name);
+  }
   if (TryLookupMacro(name, signature.GetExplicitTypes())) {
     ReportError("cannot redeclare macro ", name,
                 " with identical explicit parameters");
@@ -212,9 +215,17 @@ Macro* Declarations::DeclareMacro(
         CreateExternMacro(name, std::move(*external_assembler_name), signature);
   } else {
     macro = CreateTorqueMacro(name, name, accessible_from_csa, signature, body,
-                              is_user_defined);
+                              is_user_defined, output_type);
   }
-  Declare(name, macro);
+
+  // Macros that are exported to runtime C++ are not declared in the local scope
+  // because they can't be called from Torque code. If such a macro should be
+  // callable from both Torque and runtime C++, then we should call DeclareMacro
+  // for the CSA version and then TorqueMacro::GetOrCreateCCVersion to create
+  // the C++ one.
+  if (output_type == MacroOutputType::kCSA) {
+    Declare(name, macro);
+  }
   if (op) {
     if (TryLookupMacro(*op, signature.GetExplicitTypes())) {
       ReportError("cannot redeclare operator ", name,
