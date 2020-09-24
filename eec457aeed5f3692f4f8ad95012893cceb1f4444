@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c118e7d_0bc27bf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-24T08:22:43Z",
+      "side": 1,
+      "message": "lgtm \n\nIt\u0027s a bit worrying how many job implementations we have but I don\u0027t see a better way for now",
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46c28389_4a9d3fff",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-24T08:22:43Z",
+      "side": 1,
+      "message": "nit: Can we alias TaskPriority as well?",
+      "range": {
+        "startLine": 68,
+        "startChar": 50,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "774e04cd_51f25a13",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-24T08:22:43Z",
+      "side": 1,
+      "message": "We should return the thread id?",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7f9b79_802fc1fc",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-24T08:22:43Z",
+      "side": 1,
+      "message": "nit: as a",
+      "range": {
+        "startLine": 105,
+        "startChar": 31,
+        "endLine": 105,
+        "endChar": 34
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee695d4_1aa01054",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-24T08:22:43Z",
+      "side": 1,
+      "message": "How does it sync and what exactly does it sync? I see only relaxed memory operations.",
+      "range": {
+        "startLine": 105,
+        "startChar": 50,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5af8ae6_d8e12ec0",
+        "filename": "test/unittests/heap/cppgc/test-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-24T08:22:43Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 16,
+        "startChar": 19,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8662db2_70f8e29c",
+        "filename": "test/unittests/heap/cppgc/test-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-24T08:22:43Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
