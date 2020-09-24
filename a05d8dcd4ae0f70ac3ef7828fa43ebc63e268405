@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41a73985_241cd0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-24T11:32:10Z",
+      "side": 1,
+      "message": "LGTM with comments. (The comments on wasm-subtyping.h are not actionable for this CL.)",
+      "revId": "a05d8dcd4ae0f70ac3ef7828fa43ebc63e268405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12f80037_a53fced2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-24T11:32:10Z",
+      "side": 1,
+      "message": "I prefer the old version here. Its benefit is that without a `default:` case, the compiler will warn us when we forget to handle a (non-malformed) value here. Generated code should be the same.\nI guess your aim was to improve how accurately the comments describe the code? You could replace the `break;` in old line 285 with `return kWasmBottom;`, so that it\u0027s really *only* malformed modules that reach the code after the switch.",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 12
+      },
+      "revId": "a05d8dcd4ae0f70ac3ef7828fa43ebc63e268405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "695edd39_f2bd561e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-24T11:32:10Z",
+      "side": 1,
+      "message": "nit: internal",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "a05d8dcd4ae0f70ac3ef7828fa43ebc63e268405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c169dd_f16c0e2a",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-24T11:32:10Z",
+      "side": 1,
+      "message": "This reflects our current implementation; I believe per spec we\u0027re supposed to implement: (ht1 -\u003e ht2) \u003c: (ht3 -\u003e ht4) iff ht3 \u003c: ht1 (contravariance for parameters) and ht2 \u003c: ht4 (covariance for return values).",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 52
+      },
+      "revId": "a05d8dcd4ae0f70ac3ef7828fa43ebc63e268405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a492fced_96f33399",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-24T11:32:10Z",
+      "side": 1,
+      "message": "Ohhh, interesting. I wonder whether we\u0027ll have to update that. Concretely, with the current GC proposal\u0027s structural static typing, if you have types t \u003c: u, then (struct t t) is a subtype of both (struct t u) and (struct u t), so would probably have to be the result of this function the latter two types are the inputs.",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "a05d8dcd4ae0f70ac3ef7828fa43ebc63e268405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
