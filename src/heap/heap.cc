@@ -3812,11 +3812,11 @@ void Heap::CheckMemoryPressure() {
     // The optimizing compiler may be unnecessarily holding on to memory.
     isolate()->AbortConcurrentOptimization(BlockingBehavior::kDontBlock);
   }
-  MemoryPressureLevel memory_pressure_level = memory_pressure_level_;
   // Reset the memory pressure level to avoid recursive GCs triggered by
   // CheckMemoryPressure from AdjustAmountOfExternalMemory called by
   // the finalizers.
-  memory_pressure_level_ = MemoryPressureLevel::kNone;
+  MemoryPressureLevel memory_pressure_level =
+      memory_pressure_level_.exchange(MemoryPressureLevel::kNone);
   if (memory_pressure_level == MemoryPressureLevel::kCritical) {
     TRACE_EVENT0("devtools.timeline,v8", "V8.CheckMemoryPressure");
     CollectGarbageOnMemoryPressure();
@@ -3869,21 +3869,16 @@ void Heap::MemoryPressureNotification(MemoryPressureLevel level,
                                       bool is_isolate_locked) {
   TRACE_EVENT1("devtools.timeline,v8", "V8.MemoryPressureNotification", "level",
                static_cast<int>(level));
-  MemoryPressureLevel previous = memory_pressure_level_;
-  memory_pressure_level_ = level;
-  if ((previous != MemoryPressureLevel::kCritical &&
-       level == MemoryPressureLevel::kCritical) ||
-      (previous == MemoryPressureLevel::kNone &&
-       level == MemoryPressureLevel::kModerate)) {
-    if (is_isolate_locked) {
-      CheckMemoryPressure();
-    } else {
-      ExecutionAccess access(isolate());
-      isolate()->stack_guard()->RequestGC();
-      auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
-          reinterpret_cast<v8::Isolate*>(isolate()));
-      taskrunner->PostTask(std::make_unique<MemoryPressureInterruptTask>(this));
-    }
+  MemoryPressureLevel previous = memory_pressure_level_.exchange(level);
+
+  if (is_isolate_locked) {
+    CheckMemoryPressure();
+  } else if (previous < level) {
+    ExecutionAccess access(isolate());
+    isolate()->stack_guard()->RequestGC();
+    auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+        reinterpret_cast<v8::Isolate*>(isolate()));
+    taskrunner->PostTask(std::make_unique<MemoryPressureInterruptTask>(this));
   }
 }
 
