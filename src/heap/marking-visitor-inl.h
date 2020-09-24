@@ -401,7 +401,7 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitMap(Map meta_map,
     // non-empty descriptor array is marked, its header is also visited. The
     // slot holding the descriptor array will be implicitly recorded when the
     // pointer fields of this map are visited.
-    DescriptorArray descriptors = map.synchronized_instance_descriptors();
+    DescriptorArray descriptors = map.acquire_instance_descriptors();
     size += MarkDescriptorArrayBlack(descriptors);
     int number_of_own_descriptors = map.NumberOfOwnDescriptors();
     if (number_of_own_descriptors) {

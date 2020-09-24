@@ -20,7 +20,7 @@ class PropertyArray : public HeapObject {
   inline int length() const;
 
   // Get the length using acquire loads.
-  inline int synchronized_length() const;
+  inline int acquire_length() const;
 
   // This is only used on a newly allocated PropertyArray which
   // doesn't have an existing hash.

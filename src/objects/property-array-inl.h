@@ -64,8 +64,8 @@ void PropertyArray::initialize_length(int len) {
   set_length_and_hash(len);
 }
 
-int PropertyArray::synchronized_length() const {
-  return LengthField::decode(synchronized_length_and_hash());
+int PropertyArray::acquire_length() const {
+  return LengthField::decode(acquire_length_and_hash());
 }
 
 int PropertyArray::Hash() const { return HashField::decode(length_and_hash()); }

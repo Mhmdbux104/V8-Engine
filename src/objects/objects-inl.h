@@ -713,17 +713,17 @@ void HeapObject::set_map(Map value) {
 #endif
 }
 
-DEF_GETTER(HeapObject, synchronized_map, Map) {
-  return synchronized_map_word(isolate).ToMap();
+DEF_GETTER(HeapObject, acquire_map, Map) {
+  return acquire_map_word(isolate).ToMap();
 }
 
-void HeapObject::synchronized_set_map(Map value) {
+void HeapObject::release_set_map(Map value) {
 #ifdef VERIFY_HEAP
   if (FLAG_verify_heap && !value.is_null()) {
     GetHeapFromWritableObject(*this)->VerifyObjectLayoutChange(*this, value);
   }
 #endif
-  synchronized_set_map_word(MapWord::FromMap(value));
+  release_set_map_word(MapWord::FromMap(value));
 #ifndef V8_DISABLE_WRITE_BARRIERS
   if (!value.is_null()) {
     // TODO(1600) We are passing kNullAddress as a slot because maps can never
@@ -767,16 +767,16 @@ void HeapObject::set_map_word(MapWord map_word) {
   MapField::Relaxed_Store(*this, map_word);
 }
 
-DEF_GETTER(HeapObject, synchronized_map_word, MapWord) {
+DEF_GETTER(HeapObject, acquire_map_word, MapWord) {
   return MapField::Acquire_Load(isolate, *this);
 }
 
-void HeapObject::synchronized_set_map_word(MapWord map_word) {
+void HeapObject::release_set_map_word(MapWord map_word) {
   MapField::Release_Store(*this, map_word);
 }
 
-bool HeapObject::synchronized_compare_and_swap_map_word(MapWord old_map_word,
-                                                        MapWord new_map_word) {
+bool HeapObject::acquire_compare_and_swap_map_word(MapWord old_map_word,
+                                                   MapWord new_map_word) {
   Tagged_t result =
       MapField::Release_CompareAndSwap(*this, old_map_word, new_map_word);
   return result == static_cast<Tagged_t>(old_map_word.ptr());

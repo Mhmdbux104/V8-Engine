@@ -73,7 +73,7 @@ class FixedArrayBase
   // Get and set the length using acquire loads and release stores.
   DECL_SYNCHRONIZED_INT_ACCESSORS(length)
 
-  inline Object unchecked_synchronized_length() const;
+  inline Object unchecked_acquire_length() const;
 
   static int GetMaxLengthForNewSpaceAllocation(ElementsKind kind);
 
@@ -111,11 +111,11 @@ class FixedArray
       Handle<Object> value);
 
   // Synchronized setters and getters.
-  inline Object synchronized_get(int index) const;
-  inline Object synchronized_get(const Isolate* isolate, int index) const;
+  inline Object acquire_get(int index) const;
+  inline Object acquire_get(const Isolate* isolate, int index) const;
   // Currently only Smis are written with release semantics, hence we can avoid
   // a write barrier.
-  inline void synchronized_set(int index, Smi value);
+  inline void release_set(int index, Smi value);
 
   // Setter that uses write barrier.
   inline void set(int index, Object value);
