@@ -167,7 +167,7 @@ class CompilationCacheCode : public CompilationSubCache {
   // TODO(jgruber,v8:8888): For simplicity we use the generational
   // approach here, but could consider something else (or more
   // generations) in the future.
-  static constexpr int kGenerations = 2;
+  static constexpr int kGenerations = 5;
 
   static void TraceAgeing();
   static void TraceInsertion(Handle<SharedFunctionInfo> key,
