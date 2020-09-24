@@ -9,8 +9,10 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 const builder = new WasmModuleBuilder();
 builder.addMemory(1, 1, false, true);
 builder.addDataSegment(2, [0x12, 0x00, 0x1c]);
-builder.addDataSegment(17, [0x00, 0x00, 0x96, 0x00, 0x00, 0x00, 0xc2, 0x00, 0xb33, 0x03, 0xf6, 0x0e]);
-builder.addDataSegment(41, [0x00, 0xdb, 0xa6, 0xa6, 0x00, 0xe9, 0x1c, 0x06, 0xac]);
+builder.addDataSegment(17,
+    [0x00, 0x00, 0x96, 0x00, 0x00, 0x00, 0xc2, 0x00, 0xb33, 0x03, 0xf6, 0x0e]);
+builder.addDataSegment(41,
+    [0x00, 0xdb, 0xa6, 0xa6, 0x00, 0xe9, 0x1c, 0x06, 0xac]);
 builder.addDataSegment(57, [0x00, 0x00, 0x00, 0x00, 0xda, 0xc0, 0xbe]);
 builder.addType(makeSig([kWasmI32], [kWasmI32]));
 builder.addType(makeSig([kWasmF32], [kWasmF32]));
@@ -37,21 +39,6 @@ kExprUnreachable,  // unreachable
 kExprEnd,  // end @37
 ]);
 builder.addExport('func_194', 0);
-let binary = builder.toBuffer();
+let instance = builder.instantiate();
 
-var tempRet0;
-
-var instance = new WebAssembly.Instance(new WebAssembly.Module(binary), {
-  'fuzzing-support': {
-    'log-i32': function(x)    { console.log('[LoggingExternalInterface logging ' + literal(x, 'i32') + ']') },
-    'log-i64': function(x, y) { console.log('[LoggingExternalInterface logging ' + literal(x, 'i32') + ' ' + literal(y, 'i32') + ']') },
-    'log-f32': function(x)    { console.log('[LoggingExternalInterface logging ' + literal(x, 'f64') + ']') },
-    'log-f64': function(x)    { console.log('[LoggingExternalInterface logging ' + literal(x, 'f64') + ']') },
-  },
-  'env': {
-    'setTempRet0': function(x) { tempRet0 = x },
-    'getTempRet0': function() { return tempRet0 },
-  },
-});
-if (instance.exports.hangLimitInitializer) instance.exports.hangLimitInitializer();
 assertEquals(1, instance.exports.func_194(0));
