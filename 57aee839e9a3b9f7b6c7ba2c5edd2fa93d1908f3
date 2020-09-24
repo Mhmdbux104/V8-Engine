@@ -51,6 +51,23 @@
       "revId": "57aee839e9a3b9f7b6c7ba2c5edd2fa93d1908f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76bd8d7e_ab4a3dca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2020-09-24T15:22:47Z",
+      "side": 1,
+      "message": "Friendly ping.\n\nI think this is the last change that needs to land before I can take the mastername property out of the recipe code.",
+      "revId": "57aee839e9a3b9f7b6c7ba2c5edd2fa93d1908f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
