@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae76a7bd_b7403da9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T13:47:03Z",
+      "side": 1,
+      "message": "I just found boxed-float.h and the comments in there suggest that what I proposed isn\u0027t correct, at least not with the canonical implementation - because handing the NaN bit-pattern might change when passing it around as double. Sorry about that! So let\u0027s get back to what you had before. Will take a look at that again.",
+      "revId": "82eca3391ad4b08e149106516d4d6fffeb2c84aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
