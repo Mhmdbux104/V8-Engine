@@ -56,4 +56,85 @@ extern macro StoreWeakReferenceInFeedbackVector(
     FeedbackVector, uintptr, HeapObject): MaybeObject;
 extern macro ReportFeedbackUpdate(FeedbackVector, uintptr, constexpr string);
 
+const kSuccess: constexpr int32
+    generates 'static_cast<int>(DynamicMapChecksStatus::kSuccess)';
+const kBailout: constexpr int32
+    generates 'static_cast<int>(DynamicMapChecksStatus::kBailout)';
+const kDeopt: constexpr int32
+    generates 'static_cast<int>(DynamicMapChecksStatus::kDeopt)';
+
+macro PerformMapAndHandlerCheck(
+    entry: constexpr int32, polymorphicArray: WeakFixedArray,
+    weakActualMap: WeakHeapObject, actualHandler: Object): void labels Next,
+    Deopt {
+  const mapIndex = FeedbackIteratorMapIndexForEntry(entry);
+  assert(mapIndex < polymorphicArray.length_intptr);
+  const maybeCachedMap =
+      Cast<WeakHeapObject>(polymorphicArray[mapIndex]) otherwise unreachable;
+  assert(IsWeakOrCleared(maybeCachedMap));
+  if (maybeCachedMap != weakActualMap) {
+    goto Next;
+  }
+
+  const handlerIndex = FeedbackIteratorHandlerIndexForEntry(entry);
+  assert(handlerIndex < polymorphicArray.length_intptr);
+  const maybeHandler =
+      Cast<Object>(polymorphicArray[handlerIndex]) otherwise unreachable;
+  if (maybeHandler != actualHandler) {
+    goto Deopt;
+  }
+}
+
+builtin DynamicMapChecks(implicit context: Context)(
+    expectedPolymorphicArray: HeapObject, actualMap: Map,
+    actualHandler: Object): int32 {
+  typeswitch (expectedPolymorphicArray) {
+    case (polymorphicArray: WeakFixedArray): {
+      try {
+        const weakActualMap = MakeWeak(actualMap);
+        const length = polymorphicArray.length_intptr;
+        assert(length > 0);
+
+        try {
+          if (length >= FeedbackIteratorSizeFor(4)) goto Len4;
+          if (length == FeedbackIteratorSizeFor(3)) goto Len3;
+          if (length == FeedbackIteratorSizeFor(2)) goto Len2;
+          if (length == FeedbackIteratorSizeFor(1)) goto Len1;
+
+          // TODO(gsathya): What's the best way to assert unreachable here?
+          return kDeopt;
+        } label Len4 {
+          PerformMapAndHandlerCheck(
+              3, polymorphicArray, weakActualMap, actualHandler) otherwise Len3,
+              Deopt;
+          return kSuccess;
+        } label Len3 {
+          PerformMapAndHandlerCheck(
+              2, polymorphicArray, weakActualMap, actualHandler) otherwise Len2,
+              Deopt;
+          return kSuccess;
+        } label Len2 {
+          PerformMapAndHandlerCheck(
+              1, polymorphicArray, weakActualMap, actualHandler) otherwise Len1,
+              Deopt;
+          return kSuccess;
+        } label Len1 {
+          PerformMapAndHandlerCheck(
+              0, polymorphicArray, weakActualMap, actualHandler)
+              otherwise Bailout, Deopt;
+          return kSuccess;
+        }
+      } label Bailout {
+        return kBailout;
+      } label Deopt {
+        return kDeopt;
+      }
+    }
+
+    case (HeapObject): {
+      return kDeopt;
+    }
+  }
+}
+
 }  // namespace ic
