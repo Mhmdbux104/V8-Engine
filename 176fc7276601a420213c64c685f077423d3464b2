@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "377fff1c_f9476ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-24T14:48:33Z",
+      "side": 1,
+      "message": "Hey all, after a suggestion by Georg I changed the loads from synchronized_member to acquire member, and the stores from synchronized_set_member to release_set_member.\n\nWhen I did this, there were some already \"synchronized_xxx\" methods that had to be updated as well. I updated the list of files per person. Sorry about the big update after some +1s have landed and please take a second look :)\n\nGeorg PTAL\n * src/builtins/\n * src/codegen/\n * src/compiler/\n * src/diagnostics/\n * src/deoptimizer/\n * src/logging/\n * src/objects/\n * src/runtime\n * test/\n\nLeszek PTAL diff Patchsets 6..8\n * src/api\n * src/heap/\n * src/interpreter/\n\nRoss PTAL diff Patchsets 6..8\n * src/debug/\n * src/profiler/\n * src/wasm/\n * src/execution/ (new file, not just the diff)\n * src/json/ (new file, not just the diff)\n\nDominik PTAL\n * src/heap",
+      "revId": "176fc7276601a420213c64c685f077423d3464b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
