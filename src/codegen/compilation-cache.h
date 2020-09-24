@@ -30,7 +30,7 @@ class CompilationSubCache {
   }
 
   static constexpr int kFirstGeneration = 0;
-  static constexpr int kMaxGenerations = 2;
+  static constexpr int kMaxGenerations = 5;
 
   // Get the compilation cache tables for a specific generation.
   Handle<CompilationCacheTable> GetTable(int generation);
@@ -167,7 +167,7 @@ class CompilationCacheCode : public CompilationSubCache {
   // TODO(jgruber,v8:8888): For simplicity we use the generational
   // approach here, but could consider something else (or more
   // generations) in the future.
-  static constexpr int kGenerations = 2;
+  static constexpr int kGenerations = 5;
 
   static void TraceAgeing();
   static void TraceInsertion(Handle<SharedFunctionInfo> key,
