@@ -16,6 +16,23 @@
       "revId": "08c70cf1716835c3c2a01f2429c5a854f386aa33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42f1b204_6c18f02e",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T13:06:37Z",
+      "side": 1,
+      "message": "I\u0027d prefer an interface like\n  double GetRawValue(int i) const;\nand then doing the cast at the use sites hidden behind double_to_uint64 from double.h:\n\n  double value \u003d GetRawValue(i);\n  if (double_to_uint64(value) \u003d\u003d kHoleNanInt64) ...",
+      "revId": "08c70cf1716835c3c2a01f2429c5a854f386aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
