@@ -1453,6 +1453,24 @@
     },
     {
       "key": {
+        "uuid": "e06fa4d4_8e362aa3",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-24T10:17:53Z",
+      "side": 1,
+      "message": "Added some more comments, static asserts, clearer variable names, etc.\n\nAlso, as part of the RelocInfo work this particular division went away (replaced with ordinary slot iteration for the header).",
+      "parentUuid": "b2516ac4_4e57db9e",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a951f3b_d41452c4",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
@@ -1523,6 +1541,24 @@
       "side": 1,
       "message": "To clarify, the bytecode is new, right? \n\nSo I\u0027m not totally familiar with RO heap things, but I would expect the RO cache to remain alive while the RO heap is alive. That\u0027s also startup cache behavior - it remains around until the isolate dies. \n\nThat\u0027s also what it looks like for the RO heap (and the contained RO cache): https://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/isolate.cc;l\u003d3198;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27\n\nIf so, then I\u0027m not sure we need the new bytecode.\n\nDid I miss something?",
       "parentUuid": "0a0bf93f_2bf47782",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de1811e_59a78885",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-24T10:17:53Z",
+      "side": 1,
+      "message": "The bytecode is new, the behaviour isn\u0027t. There\u0027s two problems here:\n\n1. The RO cache is only populated by the startup snapshot, so it only contains objects that are a) not an RO root, and b) are referenced by the startup snapshot. Objects that _aren\u0027t_ referenced by the startup snapshot may still be on the RO heap and not be a root. \n\n2. The mapping from RO object to RO cache index only lives as long as the RO serializer, and doesn\u0027t live at all in the binary deserializing the snapshot. Accessing it for the CodeSerializer (i.e. code cache production) would mean recalculating this mapping, or storing it somewhere. This is possible (assuming that point 1 isn\u0027t a problem) but it\u0027s another behaviour change.",
+      "parentUuid": "4342edf3_9e471867",
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1889,6 +1925,24 @@
       "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cdbf5a1_b65ea143",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-24T10:17:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bf193ad6_021979dc",
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
