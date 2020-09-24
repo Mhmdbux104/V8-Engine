@@ -16,6 +16,161 @@
       "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "397bd5dd_b94a3091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-24T13:03:17Z",
+      "side": 1,
+      "message": "Thanks for taking action!\n\nI left some comments and questions. In general, I think this analysis is very limited. If I did not miss anything, it will only help to remove nested branches if they share a single common variable as one input and  have constants on the other inputs. \n\nI\u0027m curios how useful this is. Do you have some numbers on how often this actually removes a redundant branch?",
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca244969_4089fb6a",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-24T13:03:17Z",
+      "side": 1,
+      "message": "Is this point reached usually? Since there is already a return from the loop above that looks like it would be reached for many cases.",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 36
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f010c34d_f3f6b38a",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-24T13:03:17Z",
+      "side": 1,
+      "message": "Why do we stop here when foldable? Is folding and subsequent branch removal handled in another phase?",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 37
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af4c40ac_4d28eb85",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-24T13:03:17Z",
+      "side": 1,
+      "message": "Please use names that are more descriptive and easier to distinguish than \u0027n\u0027 and \u0027m\u0027.",
+      "range": {
+        "startLine": 337,
+        "startChar": 26,
+        "endLine": 337,
+        "endChar": 27
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22ddb6aa_4a8e1c0a",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-24T13:03:17Z",
+      "side": 1,
+      "message": "Why are these conditions for !IsConstant() required?",
+      "range": {
+        "startLine": 341,
+        "startChar": 12,
+        "endLine": 341,
+        "endChar": 36
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c10217f7_d9c4b27a",
+        "filename": "test/mjsunit/compiler/branch-elimination.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-24T13:03:17Z",
+      "side": 1,
+      "message": "How do these tests do that? The test merely checks that the result of the function is correct, there is no verification that the dead branches are actually removed.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 38
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76c723e_18d05dbe",
+        "filename": "test/unittests/compiler/branch-elimination-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-09-24T13:03:17Z",
+      "side": 1,
+      "message": "I don\u0027t think your test names are very descriptive. Maybe something like \u0027EliminateRedundantInnerBranch\u0027 for this one?",
+      "range": {
+        "startLine": 208,
+        "startChar": 30,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
