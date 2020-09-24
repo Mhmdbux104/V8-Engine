@@ -55,4 +55,3 @@ var instance = new WebAssembly.Instance(new WebAssembly.Module(binary), {
 });
 if (instance.exports.hangLimitInitializer) instance.exports.hangLimitInitializer();
 assertEquals(1, instance.exports.func_194(0));
-
