@@ -4019,7 +4019,7 @@ void TranslatedState::InitializeJSObjectAt(
       WRITE_BARRIER(*object_storage, offset, *field_value);
     }
   }
-  object_storage->synchronized_set_map(*map);
+  object_storage->release_set_map(*map);
 }
 
 void TranslatedState::InitializeObjectWithTaggedFieldsAt(
@@ -4056,7 +4056,7 @@ void TranslatedState::InitializeObjectWithTaggedFieldsAt(
     WRITE_BARRIER(*object_storage, offset, *field_value);
   }
 
-  object_storage->synchronized_set_map(*map);
+  object_storage->release_set_map(*map);
 }
 
 TranslatedValue* TranslatedState::ResolveCapturedObject(TranslatedValue* slot) {

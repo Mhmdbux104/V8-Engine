@@ -87,16 +87,16 @@ static void ClearWeakList(Heap* heap, Object list) {
 template <>
 struct WeakListVisitor<Code> {
   static void SetWeakNext(Code code, Object next) {
-    code.code_data_container().set_next_code_link(next,
-                                                  UPDATE_WEAK_WRITE_BARRIER);
+    code.acquire_code_data_container().set_next_code_link(
+        next, UPDATE_WEAK_WRITE_BARRIER);
   }
 
   static Object WeakNext(Code code) {
-    return code.code_data_container().next_code_link();
+    return code.acquire_code_data_container().next_code_link();
   }
 
   static HeapObject WeakNextHolder(Code code) {
-    return code.code_data_container();
+    return code.acquire_code_data_container();
   }
 
   static int WeakNextOffset() { return CodeDataContainer::kNextCodeLinkOffset; }

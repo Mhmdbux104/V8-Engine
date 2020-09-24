@@ -47,8 +47,8 @@ class ConcurrentSearchThread final : public v8::base::Thread {
       CHECK(name_->IsUniqueName());
       Handle<Map> map(handle->map(), &local_heap);
 
-      Handle<DescriptorArray> descriptors(
-          map->synchronized_instance_descriptors(), &local_heap);
+      Handle<DescriptorArray> descriptors(map->acquire_instance_descriptors(),
+                                          &local_heap);
       bool is_background_thread = true;
       InternalIndex const number =
           descriptors->Search(*name_, *map, is_background_thread);

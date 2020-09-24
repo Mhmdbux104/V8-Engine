@@ -291,9 +291,9 @@ void BytecodeArray::BytecodeArrayVerify(Isolate* isolate) {
   CHECK(IsBytecodeArray());
   CHECK(constant_pool().IsFixedArray());
   VerifyHeapPointer(isolate, constant_pool());
-  CHECK(synchronized_source_position_table().IsUndefined() ||
-        synchronized_source_position_table().IsException() ||
-        synchronized_source_position_table().IsByteArray());
+  CHECK(acquire_source_position_table().IsUndefined() ||
+        acquire_source_position_table().IsException() ||
+        acquire_source_position_table().IsByteArray());
   CHECK(handler_table().IsByteArray());
 }
 
@@ -472,7 +472,7 @@ void Map::MapVerify(Isolate* isolate) {
   SLOW_DCHECK(TransitionsAccessor(isolate, *this, &no_gc)
                   .IsConsistentWithBackPointers());
   SLOW_DCHECK(!FLAG_unbox_double_fields ||
-              layout_descriptor().IsConsistentWithMap(*this));
+              acquire_layout_descriptor().IsConsistentWithMap(*this));
   // Only JSFunction maps have has_prototype_slot() bit set and constructible
   // JSFunction objects must have prototype slot.
   CHECK_IMPLIES(has_prototype_slot(), instance_type() == JS_FUNCTION_TYPE);
