@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "770511fa_9a664893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-24T21:48:51Z",
+      "side": 1,
+      "message": "Hi Tobias, could you please take a look when you have time? Thanks!",
+      "revId": "b72bf766166eb638eafb5c06a9e751a8f7ecc6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
