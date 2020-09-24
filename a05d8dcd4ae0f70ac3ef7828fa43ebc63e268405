@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "5bc1ff45_4ad6c71f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-24T11:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12f80037_a53fced2",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 12
+      },
+      "revId": "a05d8dcd4ae0f70ac3ef7828fa43ebc63e268405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "695edd39_f2bd561e",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 5
@@ -62,6 +86,30 @@
       "revId": "a05d8dcd4ae0f70ac3ef7828fa43ebc63e268405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a6f125_7804b67b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-24T11:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "695edd39_f2bd561e",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "a05d8dcd4ae0f70ac3ef7828fa43ebc63e268405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +147,30 @@
       "writtenOn": "2020-09-24T11:32:10Z",
       "side": 1,
       "message": "Ohhh, interesting. I wonder whether we\u0027ll have to update that. Concretely, with the current GC proposal\u0027s structural static typing, if you have types t \u003c: u, then (struct t t) is a subtype of both (struct t u) and (struct u t), so would probably have to be the result of this function the latter two types are the inputs.",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "a05d8dcd4ae0f70ac3ef7828fa43ebc63e268405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd00ce72_80f66d0b",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-09-24T11:54:29Z",
+      "side": 1,
+      "message": "Right, good point, I\u0027ll add a TODO.",
+      "parentUuid": "a492fced_96f33399",
       "range": {
         "startLine": 71,
         "startChar": 3,
