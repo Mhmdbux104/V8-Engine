@@ -16,6 +16,131 @@
       "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34140e58_16e8a93f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:59:23Z",
+      "side": 1,
+      "message": "Sorry, still didn\u0027t get to look at very much.",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7f86602_de4e3d64",
+        "filename": "include/v8config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:59:23Z",
+      "side": 1,
+      "message": "Nit: there is no flag, just a macro that\u0027s either defined or not. How about simply:\n// Support for floating point parameters in calls to C.",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68319b0f_18b124da",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:59:23Z",
+      "side": 1,
+      "message": "This comment is a bit weird given that kMaxCParameters is used independent of whether we run the simulator or not. Am I missing something? Can we remove/change this comment?",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59df8590_d28c5362",
+        "filename": "src/codegen/macro-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:59:23Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing something, perhaps this should look as follows:\n\n// Maximum number of parameters supported in calls to C/C++. The C++ standard defines a limit of 256 parameters but in simulator builds we provide only limited support.\n#ifdef USE_SIMULATOR\nstatic constexpr int kMaxCParameters \u003d 10;\n#else\nstatic constexpr int kMaxCParameters \u003d 256;\n#endif\n\n(Which makes me wonder: what happens in simulator builds when there are more than 10?)",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66dc58d8_4f8a6847",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:59:23Z",
+      "side": 1,
+      "message": "You moved the return-related code, so this comment shouldn\u0027t talk about return.",
+      "range": {
+        "startLine": 237,
+        "startChar": 44,
+        "endLine": 237,
+        "endChar": 54
+      },
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b56c9c3_a4fb0328",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:59:23Z",
+      "side": 1,
+      "message": "This comment makes no sense without knowing under what conditions V8_ENABLE_FP_PARAMS_IN_C_LINKAGE gets defined. Since we have this macro now, I think you can delete the comment altogether.",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccb1159_113235eb",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:59:23Z",
+      "side": 1,
+      "message": "Hmm, it\u0027s odd to check that in the middle of the function. Let\u0027s move that to the very top.",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
