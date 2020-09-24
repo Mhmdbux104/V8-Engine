@@ -114,6 +114,7 @@ class Declarable {
 
  protected:
   explicit Declarable(Kind kind) : kind_(kind) {}
+  Declarable(const Declarable& other) = default;
 
  private:
   const Kind kind_;
@@ -203,6 +204,9 @@ class Scope : public Declarable {
   void SetSpecializationRequester(const SpecializationRequester& requester) {
     requester_ = requester;
   }
+
+ protected:
+  Scope(const Scope& other) = default;
 
  private:
   std::unordered_map<std::string, std::vector<Declarable*>> declarations_;
@@ -311,6 +315,9 @@ class Callable : public Scope {
   virtual bool ShouldBeInlined() const { return false; }
   virtual bool ShouldGenerateExternalCode() const { return !ShouldBeInlined(); }
 
+  // Whether this callable outputs C++ runtime code instead of CSA.
+  virtual bool ShouldOutputCC() const { return false; }
+
  protected:
   Callable(Declarable::Kind kind, std::string external_name,
            std::string readable_name, Signature signature,
@@ -324,6 +331,7 @@ class Callable : public Scope {
         body_(body) {
     DCHECK(!body || *body);
   }
+  Callable(const Callable& other) = default;
 
  private:
   std::string external_name_;
@@ -362,6 +370,7 @@ class Macro : public Callable {
       ReportError("Varargs are not supported for macros.");
     }
   }
+  Macro(const Macro& other) = default;
 
  private:
   bool used_;
@@ -386,44 +395,71 @@ class ExternMacro : public Macro {
   std::string external_assembler_name_;
 };
 
+enum class MacroOutputType {
+  kCSA,
+  kCC,
+};
+
 class TorqueMacro : public Macro {
  public:
   DECLARE_DECLARABLE_BOILERPLATE(TorqueMacro, TorqueMacro)
   bool IsExportedToCSA() const { return exported_to_csa_; }
+  bool ShouldOutputCC() const override {
+    return output_type_ == MacroOutputType::kCC;
+  }
+  bool ShouldBeInlined() const override {
+    // C++ doesn't support exiting functions to labels.
+    if (ShouldOutputCC() && !signature().labels.empty()) {
+      return true;
+    }
+    return Macro::ShouldBeInlined();
+  }
+  TorqueMacro* GetOrCreateCCVersion();
 
  protected:
   TorqueMacro(Declarable::Kind kind, std::string external_name,
               std::string readable_name, const Signature& signature,
               base::Optional<Statement*> body, bool is_user_defined,
-              bool exported_to_csa)
+              bool exported_to_csa,
+              MacroOutputType output_type = MacroOutputType::kCSA)
       : Macro(kind, std::move(external_name), std::move(readable_name),
               signature, body),
-        exported_to_csa_(exported_to_csa) {
+        exported_to_csa_(exported_to_csa),
+        output_type_(output_type) {
     SetIsUserDefined(is_user_defined);
   }
+  TorqueMacro(const TorqueMacro& other) = default;
+  virtual std::unique_ptr<TorqueMacro> Clone();
 
  private:
   friend class Declarations;
   TorqueMacro(std::string external_name, std::string readable_name,
               const Signature& signature, base::Optional<Statement*> body,
-              bool is_user_defined, bool exported_to_csa)
+              bool is_user_defined, bool exported_to_csa,
+              MacroOutputType output_type)
       : TorqueMacro(Declarable::kTorqueMacro, std::move(external_name),
                     std::move(readable_name), signature, body, is_user_defined,
-                    exported_to_csa) {}
+                    exported_to_csa, output_type) {}
 
   bool exported_to_csa_ = false;
+  MacroOutputType output_type_ = MacroOutputType::kCSA;
+  TorqueMacro* cc_version_ = nullptr;
 };
 
 class Method : public TorqueMacro {
  public:
   DECLARE_DECLARABLE_BOILERPLATE(Method, Method)
   bool ShouldBeInlined() const override {
-    return Macro::ShouldBeInlined() ||
+    return TorqueMacro::ShouldBeInlined() ||
            signature()
                .parameter_types.types[signature().implicit_count]
                ->IsStructType();
   }
   AggregateType* aggregate_type() const { return aggregate_type_; }
+
+ protected:
+  Method(const Method& other) = default;
+  std::unique_ptr<TorqueMacro> Clone() override;
 
  private:
   friend class Declarations;
