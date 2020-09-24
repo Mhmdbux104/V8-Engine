@@ -16,6 +16,63 @@
       "revId": "5a0d6f13ada2d0c32012e39b6f7882854a77df93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d22b338_fbbae7da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-24T07:42:10Z",
+      "side": 1,
+      "message": "As discussed, some tests will need to be skipped in the jitless variant.",
+      "revId": "5a0d6f13ada2d0c32012e39b6f7882854a77df93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33cf4233_4f07a92e",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-24T07:42:10Z",
+      "side": 1,
+      "message": "How are embedder supposed to update to this version? Doesn\u0027t this require a new virtual method with a default implementation, plus deprecation of the old method?",
+      "revId": "5a0d6f13ada2d0c32012e39b6f7882854a77df93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bbb401_2f1e5a37",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-24T07:42:10Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 1638,
+        "startChar": 15,
+        "endLine": 1638,
+        "endChar": 17
+      },
+      "revId": "5a0d6f13ada2d0c32012e39b6f7882854a77df93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
