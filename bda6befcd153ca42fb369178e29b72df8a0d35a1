@@ -546,6 +546,24 @@
     },
     {
       "key": {
+        "uuid": "10e7cf35_eec38a17",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "I was wondering because the old code computes is_bottommost.",
+      "parentUuid": "9be024e0_2a9efc81",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b9b7785_cc274a63",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 13
@@ -578,6 +596,24 @@
       "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90f5460b_dd91ef0e",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "I really meant taking the max in the computation of push_count, because otherwise it\u0027s not really the push count.",
+      "parentUuid": "7f4f139b_805c3733",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

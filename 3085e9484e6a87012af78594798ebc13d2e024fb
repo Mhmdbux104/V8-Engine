@@ -16,6 +16,229 @@
       "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa95339a_d662fb33",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4598,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": ". If",
+      "range": {
+        "startLine": 4598,
+        "startChar": 72,
+        "endLine": 4598,
+        "endChar": 76
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aaf427d_4fdbf6a2",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4598,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "have",
+      "range": {
+        "startLine": 4598,
+        "startChar": 31,
+        "endLine": 4598,
+        "endChar": 34
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb1ac91_fcb45aa0",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "So this condition missing in the previous patch set was a bug? Could you add a test for this?\n\nBTW, your comment makes me wonder what kDontAdaptArgumentsSentinel means for builtins when V8_NO_ARGUMENTS_ADAPTOR is on.",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46e01f7_c21baad9",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4671,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "LE would be okay.",
+      "range": {
+        "startLine": 4671,
+        "startChar": 4,
+        "endLine": 4671,
+        "endChar": 12
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "773fc790_4b582281",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "Why do we only perform the reduction to a lower-level call on under-application?",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a49190_72655d7b",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "Does this predicate still make sense when V8_NO_ARGUMENTS_ADAPTOR is on? If yes, does its value matter in the #ifdef branch above?",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5666973a_5016189d",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "int",
+      "range": {
+        "startLine": 1103,
+        "startChar": 2,
+        "endLine": 1103,
+        "endChar": 10
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f47d2caf_314a34c6",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "Can we call this argument_count_without_receiver to make the distinction from formal_parameter_count clearer.",
+      "range": {
+        "startLine": 1268,
+        "startChar": 12,
+        "endLine": 1268,
+        "endChar": 44
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c951dd60_dadcdafd",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "What are formal arguments? We have formal parameters, that\u0027s what the function declares. And we have arguments, that what the caller passes.",
+      "range": {
+        "startLine": 1302,
+        "startChar": 28,
+        "endLine": 1302,
+        "endChar": 44
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ae51a4_7e7e4d74",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "Aha! So this code rules out that it\u0027s topmost but not that it\u0027s bottommost.",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f58d8dd_c5806a2f",
+        "filename": "src/execution/frames-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T17:22:32Z",
+      "side": 1,
+      "message": "Please split into two DCHECKs.",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
