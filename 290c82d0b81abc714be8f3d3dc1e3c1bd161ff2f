@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d6c3452a_fe494f65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-24T15:04:46Z",
+      "side": 1,
+      "message": "src/heap LGTM!",
+      "revId": "290c82d0b81abc714be8f3d3dc1e3c1bd161ff2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2af7e972_34fdb50c",
         "filename": "src/objects/heap-object.h",
         "patchSetId": 9
