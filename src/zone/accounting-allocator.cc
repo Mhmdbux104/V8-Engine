@@ -110,7 +110,7 @@ void AccountingAllocator::ReturnSegment(Segment* segment,
     CHECK(FreePages(bounded_page_allocator_.get(), segment, segment_size));
 
   } else {
-    free(segment);
+    PAFree(segment);
   }
 }
 

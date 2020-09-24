@@ -5,6 +5,7 @@
 #include "src/utils/allocation.h"
 
 #include <stdlib.h>  // For free, malloc.
+
 #include "src/base/bits.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
@@ -93,7 +94,9 @@ void* Malloced::operator new(size_t size) {
   return result;
 }
 
-void Malloced::operator delete(void* p) { free(p); }
+void Malloced::operator delete(void* p) {
+  PAFree(p);
+}
 
 char* StrDup(const char* str) {
   size_t length = strlen(str);
@@ -115,7 +118,7 @@ char* StrNDup(const char* str, size_t n) {
 void* AllocWithRetry(size_t size) {
   void* result = nullptr;
   for (int i = 0; i < kAllocationTries; ++i) {
-    result = malloc(size);
+    result = PAMalloc(size);
     if (result != nullptr) break;
     if (!OnCriticalMemoryPressure(size)) break;
   }
