@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90acc3f9_7e3454ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-24T08:01:23Z",
+      "side": 1,
+      "message": "To be honest, I don\u0027t know. I want to remove as soon as possible. I want by next week or so make V8_NO_ARGUMENTS_ADAPTOR default (at least in x64, ia32, arm and arm64). If we don\u0027t have any regression, I will remove all the #else branches of V8_NO_ARGUMENS_ADAPTOR.",
+      "parentUuid": "beddfce9_8be3fffb",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "daf4e457_61ba1f41",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae0be26_3758b4b3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-24T08:01:23Z",
+      "side": 1,
+      "message": "When we don\u0027t have the #else branch, we can avoid the copy from rbp to rbx, by simply using the rbp later as the src when copying the arguments (see line 2470).",
+      "parentUuid": "daf4e457_61ba1f41",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
