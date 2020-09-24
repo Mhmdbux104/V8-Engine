@@ -2506,6 +2506,21 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   StackArgumentsAccessor args(rax);
   __ AssertFunction(rdi);
 
+  // Increment the target's invocation count.
+  {
+    Label next;
+    __ LoadTaggedPointerField(
+        rdx, FieldOperand(rdi, JSFunction::kFeedbackCellOffset));
+    __ LoadTaggedPointerField(rdx, FieldOperand(rdx, Cell::kValueOffset));
+    // Might not be a FeedbackVector.
+    __ LoadTaggedPointerField(rcx, FieldOperand(rdx, HeapObject::kMapOffset));
+    __ CmpInstanceType(rcx, FEEDBACK_VECTOR_TYPE);
+    __ j(not_equal, &next);
+    // Got a FeedbackVector.
+    __ incl(FieldOperand(rdx, FeedbackVector::kInvocationCountOffset));
+    __ bind(&next);
+  }
+
   // ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList)
   // Check that the function is not a "classConstructor".
   Label class_constructor;
