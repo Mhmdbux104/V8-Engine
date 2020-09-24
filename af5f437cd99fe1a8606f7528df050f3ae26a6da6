@@ -62,6 +62,24 @@
       "revId": "af5f437cd99fe1a8606f7528df050f3ae26a6da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d5e8eb1_949b549e",
+        "filename": "src/snapshot/serializer-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-24T10:20:19Z",
+      "side": 0,
+      "message": "Since we don\u0027t really have spaces anymore, would it be enough to track total allocation size? Then I could simply add a `counter +\u003d size` to SerializeObject. I could split off maps I guess, though I don\u0027t see much point.",
+      "parentUuid": "c0f83c91_e665fdc5",
+      "revId": "af5f437cd99fe1a8606f7528df050f3ae26a6da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
