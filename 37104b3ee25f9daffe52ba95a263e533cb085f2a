@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "5c1ace9d_39a3db2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-24T10:41:04Z",
+      "side": 1,
+      "message": "Marking this active just to get email notifications on comments. Not intended to land yet until the bug is fixed.",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a83b8ddd_c4ba6c62",
         "filename": "src/codegen/optimized-compilation-info.cc",
         "patchSetId": 1
@@ -30,6 +47,24 @@
       "writtenOn": "2020-09-24T08:49:04Z",
       "side": 1,
       "message": "For turboprop we don\u0027t want to function context specialise even with the flag on I think. We could move this case after if.",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489bf2dc_8930e622",
+        "filename": "src/codegen/optimized-compilation-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-24T10:41:04Z",
+      "side": 1,
+      "message": "Ack; my approach for this CL was to preserve current behavior, i.e. remain identical to OPTIMIZED_FUNCTION. We can move it next to NATIVE_CONTEXT_INDEPENDENT in that case though.",
+      "parentUuid": "a83b8ddd_c4ba6c62",
       "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "4289a1da_50311053",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-24T10:41:04Z",
+      "side": 1,
+      "message": "Good point, I don\u0027t know - we probably just missed this spot back then and NCI should be added here.",
+      "parentUuid": "bf525bd5_747a9bf3",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4360b9d7_c9110b51",
         "filename": "src/execution/runtime-profiler.cc",
         "patchSetId": 1
@@ -70,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "653d4b9e_c6dc63a3",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-24T10:41:04Z",
+      "side": 1,
+      "message": "Right, we don\u0027t. I added it only to avoid fetching the code kind when we know it\u0027s not TP. But anyways, once the bug we discussed is fixed this entire branch should go away.",
+      "parentUuid": "4360b9d7_c9110b51",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "308bff79_f4a88b73",
         "filename": "src/logging/log.cc",
         "patchSetId": 1
@@ -81,6 +152,24 @@
       "writtenOn": "2020-09-24T08:49:04Z",
       "side": 1,
       "message": "Not for now, but WDYT about having different markers for these. We should  also update tools that use this information. Maybe profview could display different colours too, so it will be clear how much time we are spending in each tier. FOR TurboProp it would be certainly useful to get this information from profview. I would be happy to do this too.",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "968a51cc_2ce82453",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-24T10:41:04Z",
+      "side": 1,
+      "message": "Yep Ross mentioned this a while back as well. Makes sense.",
+      "parentUuid": "308bff79_f4a88b73",
       "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
