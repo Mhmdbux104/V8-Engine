@@ -1494,6 +1494,30 @@
     },
     {
       "key": {
+        "uuid": "15ebbbfc_715058ca",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-24T10:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a951f3b_d41452c4",
+      "range": {
+        "startLine": 568,
+        "startChar": 59,
+        "endLine": 568,
+        "endChar": 64
+      },
+      "revId": "e92fc88d5c0fffc66bd69a48c493bb975af8d84a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bda87c6f_5f64aa59",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 6
