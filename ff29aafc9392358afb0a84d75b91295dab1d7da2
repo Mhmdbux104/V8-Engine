@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a75d391f_02f227dd",
+        "filename": "src/common/assert-scope.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-24T10:36:10Z",
+      "side": 1,
+      "message": "Leftover?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 77
+      },
+      "revId": "ff29aafc9392358afb0a84d75b91295dab1d7da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82ce324d_dbc1cae0",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-24T10:36:10Z",
+      "side": 1,
+      "message": "Nit: this can be simplified by removing negations:\n(type \u003d\u003d kCode || type \u003d\u003d kMap) \u003d\u003e alignment \u003d\u003d kWordAligned.",
+      "range": {
+        "startLine": 174,
+        "startChar": 17,
+        "endLine": 175,
+        "endChar": 78
+      },
+      "revId": "ff29aafc9392358afb0a84d75b91295dab1d7da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0496d9db_0ab7315c",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-24T10:36:10Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "ff29aafc9392358afb0a84d75b91295dab1d7da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51185abd_8e4ad760",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-24T10:36:10Z",
+      "side": 1,
+      "message": "Yes, I think we need a special write-barrier here to strongify all descriptor arrays in the case when marking is in progress.\n\nThe scenario when this breaks without the write-barrier:\n1. We have two maps M1 and M2 that share the same descriptor array DA.\n2. M1 uses the first entry in DA. M2 uses the first and the second entries.\n3. Initially DA is strong.\n4. M2 gets visited first and DA is pushed onto marking worklist.\n5. WeakenDescriptorArrays runs. Now DA is weak.\n6. M1 is visited. It marks DA as black and sets its marked-entries counter to 1.\n7. DA is popped from the worklist for visiting. Visiting bails out because it is already black.\n8. GC finalization runs and trims DA to 1 entry.\n\nWe need to run the marking barrier for descriptor array here. [1]\nIt currently requires a map which we don\u0027t have here, but that can be easily fixed to not require the map. Let me prepare a CL for that.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/heap-write-barrier.h;l\u003d54;drc\u003ddf8f58d9311eb29e65394e437a156b00fafc9a67",
+      "range": {
+        "startLine": 195,
+        "startChar": 3,
+        "endLine": 195,
+        "endChar": 53
+      },
+      "revId": "ff29aafc9392358afb0a84d75b91295dab1d7da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
