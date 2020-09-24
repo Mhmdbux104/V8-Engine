@@ -6770,8 +6770,8 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
 }
 
 TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
-    TNode<Context> context, TNode<HeapObject> input, Object::Conversion mode,
-    BigIntHandling bigint_handling) {
+    base::Optional<TNode<Context>> context, TNode<HeapObject> input,
+    Object::Conversion mode, BigIntHandling bigint_handling) {
   CSA_ASSERT(this, Word32BinaryNot(IsHeapNumber(input)));
 
   // We might need to loop once here due to ToPrimitive conversions.
@@ -6806,7 +6806,8 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
     }
 
     BIND(&if_inputisbigint);
-    CSA_ASSERT(this, Word32And(TaggedIsNotSmi(context), IsContext(context)));
+    DCHECK(context);
+    CSA_ASSERT(this, Word32And(TaggedIsNotSmi(*context), IsContext(*context)));
     if (mode == Object::Conversion::kToNumeric) {
       var_result = CAST(input);
       Goto(&end);
@@ -6817,7 +6818,7 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
       } else {
         DCHECK_EQ(bigint_handling, BigIntHandling::kConvertToNumber);
         var_result =
-            CAST(CallRuntime(Runtime::kBigIntToNumber, context, input));
+            CAST(CallRuntime(Runtime::kBigIntToNumber, *context, input));
         Goto(&end);
       }
     }
@@ -6831,12 +6832,14 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
 
     BIND(&if_inputisreceiver);
     {
-      CSA_ASSERT(this, Word32And(TaggedIsNotSmi(context), IsContext(context)));
+      DCHECK(context);
+      CSA_ASSERT(this,
+                 Word32And(TaggedIsNotSmi(*context), IsContext(*context)));
       // The {input} is a JSReceiver, we need to convert it to a Primitive first
       // using the ToPrimitive type conversion, preferably yielding a Number.
       Callable callable = CodeFactory::NonPrimitiveToPrimitive(
           isolate(), ToPrimitiveHint::kNumber);
-      TNode<Object> result = CallStub(callable, context, input);
+      TNode<Object> result = CallStub(callable, *context, input);
 
       // Check if the {result} is already a Number/Numeric.
       Label if_done(this), if_notdone(this);
@@ -6862,7 +6865,9 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
 
     BIND(&if_inputisother);
     {
-      CSA_ASSERT(this, Word32And(TaggedIsNotSmi(context), IsContext(context)));
+      DCHECK(context);
+      CSA_ASSERT(this,
+                 Word32And(TaggedIsNotSmi(*context), IsContext(*context)));
       // The {input} is something else (e.g. Symbol), let the runtime figure
       // out the correct exception.
       // Note: We cannot tail call to the runtime here, as js-to-wasm
@@ -6872,7 +6877,7 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
       auto function_id = mode == Object::Conversion::kToNumber
                              ? Runtime::kToNumber
                              : Runtime::kToNumeric;
-      var_result = CAST(CallRuntime(function_id, context, input));
+      var_result = CAST(CallRuntime(function_id, *context, input));
       Goto(&end);
     }
   }
@@ -6887,14 +6892,14 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
 }
 
 TNode<Number> CodeStubAssembler::NonNumberToNumber(
-    SloppyTNode<Context> context, SloppyTNode<HeapObject> input,
+    base::Optional<TNode<Context>> context, SloppyTNode<HeapObject> input,
     BigIntHandling bigint_handling) {
   return CAST(NonNumberToNumberOrNumeric(
       context, input, Object::Conversion::kToNumber, bigint_handling));
 }
 
 TNode<Numeric> CodeStubAssembler::NonNumberToNumeric(
-    SloppyTNode<Context> context, SloppyTNode<HeapObject> input) {
+    TNode<Context> context, SloppyTNode<HeapObject> input) {
   return NonNumberToNumberOrNumeric(context, input,
                                     Object::Conversion::kToNumeric);
 }
@@ -6923,9 +6928,9 @@ TNode<Number> CodeStubAssembler::ToNumber_Inline(SloppyTNode<Context> context,
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::ToNumber(SloppyTNode<Context> context,
-                                          SloppyTNode<Object> input,
-                                          BigIntHandling bigint_handling) {
+TNode<Number> CodeStubAssembler::ToNumber(
+    base::Optional<TNode<Context>> context, SloppyTNode<Object> input,
+    BigIntHandling bigint_handling) {
   TVARIABLE(Number, var_result);
   Label end(this);
 
