@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22fddf7b_c8564e8a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6809,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-24T12:51:53Z",
+      "side": 1,
+      "message": "This DCHECK makes it fail at compile time",
+      "range": {
+        "startLine": 6809,
+        "startChar": 0,
+        "endLine": 6809,
+        "endChar": 20
+      },
+      "revId": "833d8fe8ab44a1e294b9456c3732e45cf901b20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
