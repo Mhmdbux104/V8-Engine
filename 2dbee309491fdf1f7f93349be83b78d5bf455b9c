@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "0e9ca732_764bf520",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-24T10:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f94001bf_8e52776f",
+      "revId": "2dbee309491fdf1f7f93349be83b78d5bf455b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85a7327a_c7f5eed6",
         "filename": "src/objects/module.cc",
         "patchSetId": 5
@@ -85,6 +103,24 @@
       "revId": "2dbee309491fdf1f7f93349be83b78d5bf455b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204f9a21_9337dad2",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-24T10:58:27Z",
+      "side": 1,
+      "message": "Mostly more compact 😉\nFor a single read, there is probably no speed difference anyway.",
+      "parentUuid": "85a7327a_c7f5eed6",
+      "revId": "2dbee309491fdf1f7f93349be83b78d5bf455b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
