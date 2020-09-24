@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28c01cce_2cf40d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-24T08:49:04Z",
+      "side": 1,
+      "message": "Thanks for looking into this Jakob! Added a few comments.",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a83b8ddd_c4ba6c62",
+        "filename": "src/codegen/optimized-compilation-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-24T08:49:04Z",
+      "side": 1,
+      "message": "For turboprop we don\u0027t want to function context specialise even with the flag on I think. We could move this case after if.",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf525bd5_747a9bf3",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-24T08:49:04Z",
+      "side": 1,
+      "message": "I am not quite sure what this code does, but just curious why did we leave out NCI code type here?",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4360b9d7_c9110b51",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-24T08:49:04Z",
+      "side": 1,
+      "message": "Do we need FLAG_turboprop here? without FLAG_turboprop we should never see CodeKind::TURBOPROP right? Actually I think we can\u0027t return here, since this would disable OSR for TurboProp. Maybe we should do this check in ShouldOptimize. When we implement tier up from TurboProp, we can address this TODO.",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308bff79_f4a88b73",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-24T08:49:04Z",
+      "side": 1,
+      "message": "Not for now, but WDYT about having different markers for these. We should  also update tools that use this information. Maybe profview could display different colours too, so it will be clear how much time we are spending in each tier. FOR TurboProp it would be certainly useful to get this information from profview. I would be happy to do this too.",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
