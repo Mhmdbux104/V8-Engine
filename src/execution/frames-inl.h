@@ -202,9 +202,14 @@ inline JavaScriptFrame::JavaScriptFrame(StackFrameIteratorBase* iterator)
     : StandardFrame(iterator) {}
 
 Address JavaScriptFrame::GetParameterSlot(int index) const {
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
+  DCHECK(-1 <= index &&
+         index < std::max(GetActualArgumentsCount(), ComputeParametersCount()));
+#else
   DCHECK(-1 <= index &&
          (index < ComputeParametersCount() ||
           ComputeParametersCount() == kDontAdaptArgumentsSentinel));
+#endif
 #ifdef V8_REVERSE_JSARGS
   int parameter_offset = (index + 1) * kSystemPointerSize;
 #else
