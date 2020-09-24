@@ -16,6 +16,24 @@
       "revId": "82eca3391ad4b08e149106516d4d6fffeb2c84aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44eef967_7abd987f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-24T14:02:54Z",
+      "side": 1,
+      "message": "That gives me an idea that uses Float64 from boxed-float.h which will simplify the CL.",
+      "parentUuid": "ae76a7bd_b7403da9",
+      "revId": "82eca3391ad4b08e149106516d4d6fffeb2c84aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
