@@ -89,6 +89,23 @@
     },
     {
       "key": {
+        "uuid": "526e8d79_846b6754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T13:37:07Z",
+      "side": 1,
+      "message": "Thanks for taking the initiative!\n\nWhen chatting with Ulan a while ago, we thought that it would make sense to use the \"release\" and \"acquire\" names for accessors with the corresponding semantics. That is, we would have\n  acquire_foo  instead of  synchronized_foo\nand\n  release_foo (or release_set_foo)  instead of  set_synchronized_foo\n\nAccessors with other semantics can then have different names (e.g. relaxed_foo).\n\nWhat do you think?",
+      "revId": "0f3d76f7d726903570aa82603a3f0ff988160416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d68db01_e4ec6db6",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 6
