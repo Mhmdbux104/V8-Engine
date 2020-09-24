@@ -39,6 +39,30 @@
       "revId": "4711bfeb76cfbbaf24eeb9a5afa95498d7cefe3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b582a889_c658a125",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-24T18:53:56Z",
+      "side": 1,
+      "message": "Yep, I just realized and somehow the first CL didnt break CQ.",
+      "parentUuid": "188a2590_5b060bd6",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 73
+      },
+      "revId": "4711bfeb76cfbbaf24eeb9a5afa95498d7cefe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
