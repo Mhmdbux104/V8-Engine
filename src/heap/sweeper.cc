@@ -410,7 +410,7 @@ int Sweeper::RawSweep(
           free_start, free_end, p, non_empty_typed_slots, &free_ranges_map,
           &old_to_new_cleanup);
     }
-    Map map = object.synchronized_map();
+    Map map = object.acquire_map();
     int size = object.SizeFromMap(map);
     live_bytes += size;
     free_start = free_end + size;

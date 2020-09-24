@@ -32,7 +32,7 @@ void MemoryChunk::InitializationMemoryFence() {
   // Since TSAN does not process memory fences, we use the following annotation
   // to tell TSAN that there is no data race when emitting a
   // InitializationMemoryFence. Note that the other thread still needs to
-  // perform MemoryChunk::synchronized_heap().
+  // perform MemoryChunk::acquire_heap().
   base::Release_Store(reinterpret_cast<base::AtomicWord*>(&heap_),
                       reinterpret_cast<base::AtomicWord>(heap_));
 #endif

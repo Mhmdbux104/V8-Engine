@@ -353,8 +353,8 @@ class ScriptContextTable : public FixedArray {
     MaybeAssignedFlag maybe_assigned_flag;
   };
 
-  inline int synchronized_used() const;
-  inline void synchronized_set_used(int used);
+  inline int acquire_used() const;
+  inline void release_set_used(int used);
 
   static inline Handle<Context> GetContext(Isolate* isolate,
                                            Handle<ScriptContextTable> table,
@@ -443,9 +443,9 @@ class Context : public HeapObject {
   // Setter with explicit barrier mode.
   V8_INLINE void set(int index, Object value, WriteBarrierMode mode);
   // Setter and getter with synchronization semantics.
-  V8_INLINE Object synchronized_get(int index) const;
-  V8_INLINE Object synchronized_get(const Isolate* isolate, int index) const;
-  V8_INLINE void synchronized_set(int index, Object value);
+  V8_INLINE Object acquire_get(int index) const;
+  V8_INLINE Object acquire_get(const Isolate* isolate, int index) const;
+  V8_INLINE void release_set(int index, Object value);
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 TORQUE_GENERATED_CONTEXT_FIELDS)
@@ -666,9 +666,9 @@ class NativeContext : public Context {
   DECL_GETTER(microtask_queue, MicrotaskQueue*)
   inline void set_microtask_queue(Isolate* isolate, MicrotaskQueue* queue);
 
-  inline void synchronized_set_script_context_table(
+  inline void release_set_script_context_table(
       ScriptContextTable script_context_table);
-  inline ScriptContextTable synchronized_script_context_table() const;
+  inline ScriptContextTable acquire_script_context_table() const;
 
   // Dispatched behavior.
   DECL_PRINTER(NativeContext)

@@ -40,13 +40,13 @@ class HeapObject : public Object {
   inline void set_map_no_write_barrier(Map value);
 
   // Access the map using acquire load and release store.
-  DECL_GETTER(synchronized_map, Map)
-  inline void synchronized_set_map(Map value);
+  DECL_GETTER(acquire_map, Map)
+  inline void release_set_map(Map value);
 
   // Compare-and-swaps map word using release store, returns true if the map
   // word was actually swapped.
-  inline bool synchronized_compare_and_swap_map_word(MapWord old_map_word,
-                                                     MapWord new_map_word);
+  inline bool acquire_compare_and_swap_map_word(MapWord old_map_word,
+                                                MapWord new_map_word);
 
   // Initialize the map immediately after the object is allocated.
   // Do not use this outside Heap.
@@ -59,8 +59,8 @@ class HeapObject : public Object {
   inline void set_map_word(MapWord map_word);
 
   // Access the map word using acquire load and release store.
-  DECL_GETTER(synchronized_map_word, MapWord)
-  inline void synchronized_set_map_word(MapWord map_word);
+  DECL_GETTER(acquire_map_word, MapWord)
+  inline void release_set_map_word(MapWord map_word);
 
   // This method exists to help remove GetIsolate/GetHeap from HeapObject, in a
   // way that doesn't require passing Isolate/Heap down huge call chains or to
