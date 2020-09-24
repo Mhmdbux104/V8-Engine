@@ -719,8 +719,7 @@ class FixedDoubleArrayRef : public FixedArrayBaseRef {
 
   Handle<FixedDoubleArray> object() const;
 
-  double get_scalar(int i) const;
-  bool is_the_hole(int i) const;
+  uint64_t get_representation(int i) const;
 };
 
 class BytecodeArrayRef : public FixedArrayBaseRef {
