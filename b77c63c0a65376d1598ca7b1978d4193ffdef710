@@ -22,6 +22,30 @@
       "revId": "b77c63c0a65376d1598ca7b1978d4193ffdef710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8e783b8_964c0259",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-24T16:40:21Z",
+      "side": 1,
+      "message": "Oh, that\u0027s the same reason why we relaxed the condition for Liftoff (see PS2).\nOn ppc64 and s390x, Liftoff is not implemented yet, so if a Liftoff compilation unit finishes after all top-tier units (hence after the \"top tier finished\" callback), it will still increase the turbofan counter.\n\nThe fix should be identical to the one in PS2.\nDo you want to try this, and upload it as a new CL?",
+      "parentUuid": "d3475552_87d2e881",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 66
+      },
+      "revId": "b77c63c0a65376d1598ca7b1978d4193ffdef710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
