@@ -69,6 +69,303 @@
       "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5044fdc0_a88fba93",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "Ah you meant the mov, got it. I thought the C++ code.",
+      "parentUuid": "aae0be26_3758b4b3",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "478d3d0b_7e99cb2a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4552,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "Let\u0027s call this additional_pop_count.",
+      "range": {
+        "startLine": 4552,
+        "startChar": 55,
+        "endLine": 4552,
+        "endChar": 58
+      },
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd9955f_7af3af4d",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4590,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "I find it confusing to have both pop_count and pop_size but not keep them in sync (in some paths we later change only pop_count, in another we change only pop_size). Can you remove pop_size here and compute it on demand?",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5961ada_1543dfe5",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "Please move this back into the condition of the previous if.",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "120cd4f1_d61194dc",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4624,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "How about:\n\n\"In addition to the slots given by {additional_pop_count}, we must pop all arguments from the stack (including the receiver). This number of arguments is given by max(1 + argc_reg-value, pop_count).\"\n\nPlease also rename pop_count to parameter_count (const) above and introduce the variable pop_count here.",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0026a999_f0c042b1",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4626,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "How about:\n// Exclude the receiver to simplify the computation. We\u0027ll account for it at the end.",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454e9e1b_ffcd01c6",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4628,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right. I think you have to pop this extra amount no matter what (see the comment above), so you can\u0027t add it to pop_count before the comparison.",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b8eb936_d577c913",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4629,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "Even if they are the same, please write argc_reg here and add a DCHECK_EQ to remind the reader of the equality. I started at this code for minutes.",
+      "range": {
+        "startLine": 4629,
+        "startChar": 14,
+        "endLine": 4629,
+        "endChar": 21
+      },
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ec0edd_bc83452e",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4638,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "How about pop_reg_has_final_count or do_pop or something like that.",
+      "range": {
+        "startLine": 4638,
+        "startChar": 13,
+        "endLine": 4638,
+        "endChar": 33
+      },
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ead3df6_087abc3c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "Can we store this as an int in the first place?",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ac73a7_f744aa1e",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "I believe this should be checking verbose_tracing_enabled.",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd0502b_47d572a2",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "I\u0027d prefer this structure:\n\nintptr_t argc;\nif (is_bottommost) {\n  argc \u003d actual_argument_count_;\n} else {\n  ...\n}",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4502e31_88442b7c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "Is that true also in the old code (#else block)?",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b9b7785_cc274a63",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "I\u0027d prefer doing max(0, ...) here and then dropping the conditional in the next line.",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad69f20_70449913",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "verbose_tracing_enabled",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c897b6_2d24f815",
+        "filename": "src/execution/frames-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T10:29:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be something like\n  max(GetActualArgumentsCount(), ComputeParametersCount())\n(perhaps modulo receiver) since we don\u0027t update the argument count when we pad with undefined on under-application and it should be possible to access those added values.",
+      "range": {
+        "startLine": 206,
+        "startChar": 32,
+        "endLine": 206,
+        "endChar": 56
+      },
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
