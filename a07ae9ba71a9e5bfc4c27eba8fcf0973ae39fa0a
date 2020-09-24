@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98f68049_254954a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-09-24T12:11:05Z",
+      "side": 1,
+      "message": "PTAL at the CL on top of this one for a feel of how it would work.\nThanks!",
+      "revId": "a07ae9ba71a9e5bfc4c27eba8fcf0973ae39fa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
