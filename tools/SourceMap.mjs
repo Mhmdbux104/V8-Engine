@@ -30,7 +30,7 @@
 // revision: 153407
 
 // Added to make the file work without dev tools
-WebInspector = {};
+let WebInspector = {};
 WebInspector.ParsedURL = {};
 WebInspector.ParsedURL.completeURL = function(){};
 // start of original file content
@@ -379,4 +379,9 @@ WebInspector.SourceMap.StringCharIterator.prototype = {
     {
         return this._position < this._string.length;
     }
+}
+
+
+export {
+    WebInspector
 }

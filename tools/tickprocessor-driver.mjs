@@ -25,8 +25,23 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import {
+    TickProcessor, ArgumentsProcessor, UnixCppEntriesProvider,
+    MacCppEntriesProvider, WindowsCppEntriesProvider
+  } from "./tickprocessor.mjs";
+import "./SourceMap.mjs";
 
-// Tick Processor's code flow.
+/**
+ * A thin wrapper around shell's 'read' function showing a file name on error.
+ */
+function readFile(fileName) {
+  try {
+    return read(fileName);
+  } catch (e) {
+    print(fileName + ': ' + (e.message || e));
+    throw e;
+  }
+}
 
 function processArguments(args) {
   var processor = new ArgumentsProcessor(args);

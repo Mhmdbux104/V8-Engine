@@ -2,6 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import {
+    ArgumentsProcessor, UnixCppEntriesProvider,
+    MacCppEntriesProvider, WindowsCppEntriesProvider
+  } from "./tickprocessor.mjs";
+import "./SourceMap.mjs";
+import "dumpcpp.mjs";
+
 // Dump C++ symbols of shared library if possible
 
 function processArguments(args) {
@@ -10,6 +17,18 @@ function processArguments(args) {
     return processor.result();
   } else {
     processor.printUsageAndExit();
+  }
+}
+
+/**
+ * A thin wrapper around shell's 'read' function showing a file name on error.
+ */
+function readFile(fileName) {
+  try {
+    return read(fileName);
+  } catch (e) {
+    print(fileName + ': ' + (e.message || e));
+    throw e;
   }
 }
 

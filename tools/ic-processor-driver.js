@@ -1,6 +1,20 @@
 // Copyright 2017 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+import {IcProcessor, ArgumentsProcessor} from "./ic-processor.mjs";
+import "./SourceMap.mjs";
+
+/**
+ * A thin wrapper around shell's 'read' function showing a file name on error.
+ */
+function readFile(fileName) {
+  try {
+    return read(fileName);
+  } catch (e) {
+    print(fileName + ': ' + (e.message || e));
+    throw e;
+  }
+}
 
 function processArguments(args) {
   var processor = new ArgumentsProcessor(args);
