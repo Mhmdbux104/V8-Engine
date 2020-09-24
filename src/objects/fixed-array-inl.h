@@ -335,10 +335,14 @@ int Search(T* array, Name name, int valid_entries, int* out_insertion_index,
 }
 
 double FixedDoubleArray::get_scalar(int index) {
+  DCHECK(!is_the_hole(index));
+  return get_raw_value(index);
+}
+
+double FixedDoubleArray::get_raw_value(int index) {
   DCHECK(map() != GetReadOnlyRoots().fixed_cow_array_map() &&
          map() != GetReadOnlyRoots().fixed_array_map());
   DCHECK(index >= 0 && index < this->length());
-  DCHECK(!is_the_hole(index));
   return ReadField<double>(kHeaderSize + index * kDoubleSize);
 }
 

@@ -3198,23 +3198,12 @@ ObjectRef FixedArrayRef::get(int i) const {
   return ObjectRef(broker(), data()->AsFixedArray()->Get(i));
 }
 
-bool FixedDoubleArrayRef::is_the_hole(int i) const {
+double FixedDoubleArrayRef::get_raw_value(int i) const {
   if (data_->should_access_heap()) {
     AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
                                                             broker()->mode());
-    return object()->is_the_hole(i);
+    return object()->get_raw_value(i);
   } else {
-    return data()->AsFixedDoubleArray()->Get(i).is_hole_nan();
-  }
-}
-
-double FixedDoubleArrayRef::get_scalar(int i) const {
-  if (data_->should_access_heap()) {
-    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
-                                                            broker()->mode());
-    return object()->get_scalar(i);
-  } else {
-    CHECK(!data()->AsFixedDoubleArray()->Get(i).is_hole_nan());
     return data()->AsFixedDoubleArray()->Get(i).get_scalar();
   }
 }

@@ -220,6 +220,7 @@ class FixedDoubleArray
  public:
   // Setter and getter for elements.
   inline double get_scalar(int index);
+  inline double get_raw_value(int index);
   inline uint64_t get_representation(int index);
   static inline Handle<Object> get(FixedDoubleArray array, int index,
                                    Isolate* isolate);
