@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "beddfce9_8be3fffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T05:39:07Z",
+      "side": 1,
+      "message": "I have a general question: How long are you expecting the non-V8_NO_ARGUMENTS_ADAPTOR code to still be around (conservatively)?",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "daf4e457_61ba1f41",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-24T05:39:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean by \"this copy\" here.",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
