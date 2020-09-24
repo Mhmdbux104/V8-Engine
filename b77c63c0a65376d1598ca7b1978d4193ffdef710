@@ -46,6 +46,30 @@
       "revId": "b77c63c0a65376d1598ca7b1978d4193ffdef710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f553883e_bc6bda9c",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2020-09-24T16:42:05Z",
+      "side": 1,
+      "message": "Sure thing. Thanks for the tip.",
+      "parentUuid": "e8e783b8_964c0259",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 66
+      },
+      "revId": "b77c63c0a65376d1598ca7b1978d4193ffdef710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
