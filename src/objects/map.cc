@@ -1845,14 +1845,14 @@ void Map::InstallDescriptors(Isolate* isolate, Handle<Map> parent,
     Handle<LayoutDescriptor> layout_descriptor =
         LayoutDescriptor::AppendIfFastOrUseFull(isolate, parent, details,
                                                 full_layout_descriptor);
-    child->set_layout_descriptor(*layout_descriptor);
+    child->release_set_layout_descriptor(*layout_descriptor);
 #ifdef VERIFY_HEAP
     // TODO(ishell): remove these checks from VERIFY_HEAP mode.
     if (FLAG_verify_heap) {
-      CHECK(child->layout_descriptor().IsConsistentWithMap(*child));
+      CHECK(child->acquire_layout_descriptor().IsConsistentWithMap(*child));
     }
 #else
-    SLOW_DCHECK(child->layout_descriptor().IsConsistentWithMap(*child));
+    SLOW_DCHECK(child->acquire_layout_descriptor().IsConsistentWithMap(*child));
 #endif
     child->set_visitor_id(Map::GetVisitorId(*child));
   }
@@ -2572,7 +2572,7 @@ void Map::CompleteInobjectSlackTracking(Isolate* isolate) {
 
 void Map::SetInstanceDescriptors(Isolate* isolate, DescriptorArray descriptors,
                                  int number_of_own_descriptors) {
-  set_synchronized_instance_descriptors(descriptors);
+  release_set_instance_descriptors(descriptors);
   SetNumberOfOwnDescriptors(number_of_own_descriptors);
 #ifndef V8_DISABLE_WRITE_BARRIERS
   WriteBarrier::Marking(descriptors, number_of_own_descriptors);

@@ -152,7 +152,8 @@ class InterpreterTester {
     }
 
     if (!bytecode_.is_null()) {
-      function->shared().set_function_data(*bytecode_.ToHandleChecked());
+      function->shared().release_set_function_data(
+          *bytecode_.ToHandleChecked());
       is_compiled_scope = function->shared().is_compiled_scope(isolate_);
     }
     if (HasFeedbackMetadata()) {

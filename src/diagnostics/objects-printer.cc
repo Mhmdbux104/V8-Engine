@@ -1369,7 +1369,7 @@ void SharedFunctionInfo::SharedFunctionInfoPrint(std::ostream& os) {  // NOLINT
   }
   os << "\n - expected_nof_properties: " << expected_nof_properties();
   os << "\n - language_mode: " << language_mode();
-  os << "\n - data: " << Brief(function_data());
+  os << "\n - data: " << Brief(acquire_function_data());
   os << "\n - code (from data): ";
     os << Brief(GetCode());
   PrintSourceCode(os);
@@ -2450,7 +2450,7 @@ void Map::MapPrint(std::ostream& os) {  // NOLINT
      << Brief(instance_descriptors());
   if (FLAG_unbox_double_fields) {
     os << "\n - layout descriptor: ";
-    layout_descriptor().ShortPrint(os);
+    acquire_layout_descriptor().ShortPrint(os);
   }
 
   // Read-only maps can't have transitions, which is fortunate because we need
