@@ -614,7 +614,7 @@ Handle<Object> JsonParser<Char>::BuildJsonObject(
           mutable_double_address += kMutableDoubleSize;
         } else {
           DCHECK(value.IsHeapNumber());
-          HeapObject::cast(value).synchronized_set_map(
+          HeapObject::cast(value).release_set_map(
               *factory()->heap_number_map());
         }
       }

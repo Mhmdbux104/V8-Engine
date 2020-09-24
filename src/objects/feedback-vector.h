@@ -475,7 +475,7 @@ class FeedbackMetadata : public HeapObject {
   DECL_INT32_ACCESSORS(closure_feedback_cell_count)
 
   // Get slot_count using an acquire load.
-  inline int32_t synchronized_slot_count() const;
+  inline int32_t acquire_slot_count() const;
 
   // Returns number of feedback vector elements used by given slot kind.
   static inline int GetSlotSize(FeedbackSlotKind kind);

@@ -40,7 +40,7 @@ class ScriptContextTableAccessUsedThread final : public v8::base::Thread {
 
     sema_started_->Signal();
 
-    for (int i = 0; i < script_context_table_->synchronized_used(); ++i) {
+    for (int i = 0; i < script_context_table_->acquire_used(); ++i) {
       Context context = script_context_table_->get_context(i);
       CHECK(context.IsScriptContext());
     }
@@ -82,7 +82,7 @@ class AccessScriptContextTableThread final : public v8::base::Thread {
       while (i >= g_initialized_entries.load(std::memory_order_relaxed)) {
       }
       auto script_context_table = Handle<ScriptContextTable>(
-          native_context_->synchronized_script_context_table(), &local_heap);
+          native_context_->acquire_script_context_table(), &local_heap);
       Handle<Context> context(script_context_table->get_context(i),
                               &local_heap);
       CHECK(!context.is_null());
@@ -193,8 +193,7 @@ TEST(ScriptContextTable_AccessScriptContextTable) {
         factory->NewScriptContext(native_context, scope_info);
     script_context_table =
         ScriptContextTable::Extend(script_context_table, context);
-    native_context->synchronized_set_script_context_table(
-        *script_context_table);
+    native_context->release_set_script_context_table(*script_context_table);
     // Update with relaxed semantics to not introduce ordering constraints.
     g_initialized_entries.store(initialized_entries, std::memory_order_relaxed);
   }
