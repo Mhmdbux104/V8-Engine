@@ -180,6 +180,7 @@ bool ConcurrentMarkerBase::MutatorIncrementalStep() {
 }
 
 void ConcurrentMarkerBase::IncreaseMarkingPriorityIfNeeded() {
+  if (!concurrent_marking_handle_->UpdatePriorityEnabled()) return;
   if (concurrent_marking_priority_increased_) return;
   // If concurrent tasks aren't executed, it might delay GC finalization.
   // As long as GC is active so is the write barrier, which incurs a
@@ -201,9 +202,8 @@ void ConcurrentMarkerBase::IncreaseMarkingPriorityIfNeeded() {
                  .InMilliseconds() >
              kMarkingScheduleRatioBeforeConcurrentPriorityIncrease *
                  IncrementalMarkingSchedule::kEstimatedMarkingTimeMs) {
-    // TODO(chromium:1056170): enable priority update after it is added to the
-    // platform.
-    // concurrent_marking_handle_.UpdatePriority(v8::TaskPriority::USER_BLOCKING);
+    concurrent_marking_handle_->UpdatePriority(
+        cppgc::TaskPriority::kUserBlocking);
     concurrent_marking_priority_increased_ = true;
   }
 }
