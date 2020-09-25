@@ -25,6 +25,11 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import { WebInspector} from "./sourcemap.mjs";
+import {
+    ArgumentsProcessor, TickProcessor, UnixCppEntriesProvider,
+    WindowsCppEntriesProvider, MacCppEntriesProvider, readFile,
+  } from "./tickprocessor.mjs";
 
 // Tick Processor's code flow.
 

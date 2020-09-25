@@ -25,7 +25,13 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-function inherits(childCtor, parentCtor) {
+import { LogReader, parseString, parseVarArgs } from "./logreader.mjs";
+import { BaseArgumentsProcessor, parseBool } from "./arguments.mjs";
+import { Profile, JsonProfile } from "./profile.mjs";
+import { ViewBuilder } from "./profile_view.mjs";
+
+
+export function inherits(childCtor, parentCtor) {
   childCtor.prototype.__proto__ = parentCtor.prototype;
 };
 
@@ -60,7 +66,7 @@ V8Profile.STUBS_RE = /^(Stub: )/
 /**
  * A thin wrapper around shell's 'read' function showing a file name on error.
  */
-function readFile(fileName) {
+export function readFile(fileName) {
   try {
     return read(fileName);
   } catch (e) {
@@ -83,7 +89,7 @@ function parseState(s) {
 }
 
 
-function TickProcessor(
+export function TickProcessor(
     cppEntriesProvider,
     separateIc,
     separateBytecodes,
@@ -485,7 +491,7 @@ TickProcessor.prototype.printStatistics = function() {
     var c_entry_functions = this.profile_.getCEntryProfile();
     var total_c_entry = c_entry_functions[0].ticks;
     for (var i = 1; i < c_entry_functions.length; i++) {
-      c = c_entry_functions[i];
+      const c = c_entry_functions[i];
       this.printLine(c.name, c.ticks, total_c_entry, totalTicks);
     }
 
@@ -706,7 +712,7 @@ CppEntriesProvider.prototype.parseNextLine = function() {
 };
 
 
-function UnixCppEntriesProvider(nmExec, objdumpExec, targetRootFS, apkEmbeddedLibrary) {
+export function UnixCppEntriesProvider(nmExec, objdumpExec, targetRootFS, apkEmbeddedLibrary) {
   this.symbols = [];
   // File offset of a symbol minus the virtual address of a symbol found in
   // the symbol table.
@@ -775,7 +781,7 @@ UnixCppEntriesProvider.prototype.parseNextLine = function() {
 };
 
 
-function MacCppEntriesProvider(nmExec, objdumpExec, targetRootFS, apkEmbeddedLibrary) {
+export function MacCppEntriesProvider(nmExec, objdumpExec, targetRootFS, apkEmbeddedLibrary) {
   UnixCppEntriesProvider.call(this, nmExec, objdumpExec, targetRootFS, apkEmbeddedLibrary);
   // Note an empty group. It is required, as UnixCppEntriesProvider expects 3 groups.
   this.FUNC_RE = /^([0-9a-fA-F]{8,16})() (.*)$/;
@@ -798,7 +804,7 @@ MacCppEntriesProvider.prototype.loadSymbols = function(libName) {
 };
 
 
-function WindowsCppEntriesProvider(_ignored_nmExec, _ignored_objdumpExec, targetRootFS,
+export function WindowsCppEntriesProvider(_ignored_nmExec, _ignored_objdumpExec, targetRootFS,
                                    _ignored_apkEmbeddedLibrary) {
   this.targetRootFS = targetRootFS;
   this.symbols = '';
@@ -882,7 +888,7 @@ WindowsCppEntriesProvider.prototype.unmangleName = function(name) {
 };
 
 
-class ArgumentsProcessor extends BaseArgumentsProcessor {
+export class ArgumentsProcessor extends BaseArgumentsProcessor {
   getArgsDispatch() {
     let dispatch = {
       '-j': ['stateFilter', TickProcessor.VmStates.JS,

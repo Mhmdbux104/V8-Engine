@@ -29,7 +29,7 @@
 /**
  * Creates a CSV lines parser.
  */
-class CsvParser {
+export class CsvParser {
   /**
    * Converts \x00 and \u0000 escape sequences in the given string.
    *

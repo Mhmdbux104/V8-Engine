@@ -30,7 +30,7 @@
 // revision: 153407
 
 // Added to make the file work without dev tools
-WebInspector = {};
+export let WebInspector = {};
 WebInspector.ParsedURL = {};
 WebInspector.ParsedURL.completeURL = function(){};
 // start of original file content
