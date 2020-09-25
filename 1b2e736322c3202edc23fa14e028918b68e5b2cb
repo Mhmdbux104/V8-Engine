@@ -366,6 +366,24 @@
     },
     {
       "key": {
+        "uuid": "863d8f47_301634fb",
+        "filename": "src/heap/cppgc/default-platform.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-25T14:16:41Z",
+      "side": 1,
+      "message": "cool, thanks for the clarification. dcheck sgtm",
+      "parentUuid": "a5dc0d87_b18317f0",
+      "revId": "1b2e736322c3202edc23fa14e028918b68e5b2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "609358a5_411f6c62",
         "filename": "src/heap/cppgc/default-platform.cc",
         "patchSetId": 6

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "551d2bd1_e78f79cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-25T14:16:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "86696fc9165f9cfc934fc7158b2774b749957379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1a35f38_e5117f7e",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-25T14:16:41Z",
+      "side": 1,
+      "message": "nit: maybe \u0026 to avoid extra counting",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "86696fc9165f9cfc934fc7158b2774b749957379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7b99f8_764ad70a",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-09-25T14:16:41Z",
+      "side": 1,
+      "message": "Thanks for fixing this (and the rest).",
+      "range": {
+        "startLine": 387,
+        "startChar": 41,
+        "endLine": 387,
+        "endChar": 46
+      },
+      "revId": "86696fc9165f9cfc934fc7158b2774b749957379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
