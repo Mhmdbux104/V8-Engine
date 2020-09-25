@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "336c726f_c45b923e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-25T14:50:22Z",
+      "side": 1,
+      "message": "nit: Let\u0027s only mention what\u0027s new, i.e. f32 and f64.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ae6907e_660a65fe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -30,6 +53,23 @@
       "writtenOn": "2020-09-25T13:17:19Z",
       "side": 1,
       "message": "Wow, impressive work! Mostly nits.",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fa7e83_f6357eab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-25T14:50:22Z",
+      "side": 1,
+      "message": "Very nice! LGTM after Andreas comments are addressed.",
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "94247199_df695884",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-25T14:50:22Z",
+      "side": 1,
+      "message": "+1 with nit: the last spill slot name changes often, so I would suggest using \"kLastSpillOffset\" instead.",
+      "parentUuid": "fe39d051_9c1bbee2",
+      "range": {
+        "startLine": 3434,
+        "startChar": 6,
+        "endLine": 3434,
+        "endChar": 69
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f3d4339_3de7163b",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -116,6 +180,30 @@
       "writtenOn": "2020-09-25T13:17:19Z",
       "side": 1,
       "message": "What does \"insertion pointer\" mean here?\n\nCan you draw a picture of the stack layout here, and which register points to where in the layout?",
+      "range": {
+        "startLine": 3436,
+        "startChar": 37,
+        "endLine": 3436,
+        "endChar": 54
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6fac683_4094a625",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-25T14:50:22Z",
+      "side": 1,
+      "message": "+1, the diagram in your design doc was very helpful to understand the stack layout. It would be nice to have something similar in the code.",
+      "parentUuid": "2f3d4339_3de7163b",
       "range": {
         "startLine": 3436,
         "startChar": 37,
@@ -353,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "8d6dabf1_9c9dd815",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-25T14:50:22Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7c001f84_6721c02e",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5778e7c7_72ed4fdb",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -570,6 +676,23 @@
         "endLine": 3852,
         "endChar": 9
       },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27314112_6d419a5e",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-25T14:50:22Z",
+      "side": 1,
+      "message": "What is tested here that wasn\u0027t covered by the existing i32/i64 tests? Same question below.",
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
