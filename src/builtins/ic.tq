@@ -85,7 +85,7 @@ macro PerformMapAndHandlerCheck(
   }
 }
 
-builtin DynamicMapChecks(implicit context: Context)(
+macro PolymorphicAccessCheck(
     expectedPolymorphicArray: HeapObject, actualMap: Map,
     actualHandler: Object): int32 {
   typeswitch (expectedPolymorphicArray) {
@@ -135,6 +135,56 @@ builtin DynamicMapChecks(implicit context: Context)(
       return kDeopt;
     }
   }
+}
+
+macro PerformMonomorphicCheck(
+    feedbackVector: FeedbackVector, slotIndex: intptr, actualValue: HeapObject,
+    actualMap: Map, actualHandler: Object): int32 labels Fail {
+  if (IsWeakReferenceTo(feedback, actualMap)) {
+    const handlerIndex = slotIndex + kTaggedSize;
+    const maybeHandler = feedbackVector[handlerIndex];
+    if (actualHandler == maybeHandler) {
+      return kSuccess;
+    }
+
+    goto Fail;
+  }
+
+  goto Fail;
+}
+
+builtin DynamicMapChecks(implicit context: Context)(
+    feedbackVector: FeedbackVector, slotIndex: intptr, actualValue: HeapObject,
+    actualMap: Map, actualHandler: Object): int32 {
+  const feedback = feedbackVector[slotIndex];
+  try {
+    return PerformMonomorphicCheck(
+        feedbackVector, slotIndex, actualMap, actualHandler)
+        otherwise DoPolyCheck;
+  } label DoPolyCheck {
+    if (IsStrong(feedback)) {
+      return PolymorphicAccessCheck(feedback, actualMap, actualHandler);
+    }
+
+    if (IsDeprecatedMap(actualMap)) {
+      const result = runtime::TryMigrateInstance(actualMap);
+      if (TaggedIsSmi(result)) {
+        return kDeopt;
+      }
+
+      const newActualMap = actualValue.map;
+      try {
+        return PerformMonomorphicCheck(
+            feedbackVector, slotIndex, newActualMap, actualHandler)
+            otherwise Deopt;
+      }
+          labels Deopt {
+        return kDeopt;
+      }
+    }
+  }
+
+  return kBailout;
 }
 
 }  // namespace ic
