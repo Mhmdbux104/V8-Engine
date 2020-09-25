@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8d84b1c_d77f2f50",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-25T09:01:03Z",
+      "side": 0,
+      "message": "I missed this change. We need to use NumberOfScavengeTasks to avoid spawning too many tasks (e.g. near OOM)",
+      "range": {
+        "startLine": 254,
+        "startChar": 33,
+        "endLine": 254,
+        "endChar": 54
+      },
+      "revId": "230da091d4f8abc67618ffa2d9ed8c671989db80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
