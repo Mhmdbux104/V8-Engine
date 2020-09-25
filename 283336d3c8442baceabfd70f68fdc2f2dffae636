@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e942070_a6a092b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-09-25T16:24:24Z",
+      "side": 1,
+      "message": "using kAlreadyBoolean failed in the verifier so I\u0027ll leave that to future efforts",
+      "revId": "283336d3c8442baceabfd70f68fdc2f2dffae636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
