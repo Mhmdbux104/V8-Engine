@@ -65,6 +65,54 @@
     },
     {
       "key": {
+        "uuid": "ad7367a8_29244fb0",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4598,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aaf427d_4fdbf6a2",
+      "range": {
+        "startLine": 4598,
+        "startChar": 31,
+        "endLine": 4598,
+        "endChar": 34
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acbf6af5_2232469d",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4598,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa95339a_d662fb33",
+      "range": {
+        "startLine": 4598,
+        "startChar": 72,
+        "endLine": 4598,
+        "endChar": 76
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcb1ac91_fcb45aa0",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 14
@@ -79,6 +127,24 @@
       "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9bff65_d9e8f114",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Builtins declared with kDontAdaptArgumentsSentinel didn\u0027t use the arguments adaptor frame, so V8_NO_ARGUMENTS_ADAPTOR does not change anything for them.",
+      "parentUuid": "dcb1ac91_fcb45aa0",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "65cca891_5be8dc2b",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4671,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46e01f7_c21baad9",
+      "range": {
+        "startLine": 4671,
+        "startChar": 4,
+        "endLine": 4671,
+        "endChar": 12
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773fc790_4b582281",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 14
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "d3f85332_55919bb7",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Discussed offline. tl;dr overapplication can use the default path, just push all the arguments and do the call.",
+      "parentUuid": "773fc790_4b582281",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9a49190_72655d7b",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 14
@@ -136,6 +244,24 @@
       "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7983a667_307b1a56",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "No, this faster-calls-with-arguments-mismatch optimisation is subsumed by no arguments adaptor frame.",
+      "parentUuid": "a9a49190_72655d7b",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +288,30 @@
     },
     {
       "key": {
+        "uuid": "7174d8d5_18114c42",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5666973a_5016189d",
+      "range": {
+        "startLine": 1103,
+        "startChar": 2,
+        "endLine": 1103,
+        "endChar": 10
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f47d2caf_314a34c6",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 14
@@ -182,6 +332,30 @@
       "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c22db603_cf48ce31",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f47d2caf_314a34c6",
+      "range": {
+        "startLine": 1268,
+        "startChar": 12,
+        "endLine": 1268,
+        "endChar": 44
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -208,6 +382,30 @@
     },
     {
       "key": {
+        "uuid": "9fd82960_6c6e2287",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Arguments declared by the formal parameters. I will update the comment.",
+      "parentUuid": "c951dd60_dadcdafd",
+      "range": {
+        "startLine": 1302,
+        "startChar": 28,
+        "endLine": 1302,
+        "endChar": 44
+      },
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40ae51a4_7e7e4d74",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 14
@@ -225,6 +423,24 @@
     },
     {
       "key": {
+        "uuid": "24228948_1dfb0bf9",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "As discussed, as far as I understand, it cannot be bottom most either. I moved the check out of the #ifdef.",
+      "parentUuid": "40ae51a4_7e7e4d74",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f58d8dd_c5806a2f",
         "filename": "src/execution/frames-inl.h",
         "patchSetId": 14
@@ -239,6 +455,24 @@
       "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee01b93c_cde686f4",
+        "filename": "src/execution/frames-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f58d8dd_c5806a2f",
+      "revId": "3085e9484e6a87012af78594798ebc13d2e024fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

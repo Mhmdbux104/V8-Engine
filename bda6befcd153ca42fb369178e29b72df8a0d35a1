@@ -564,6 +564,24 @@
     },
     {
       "key": {
+        "uuid": "55b19aa9_ea67521b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e7cf35_eec38a17",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b9b7785_cc274a63",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 13
@@ -614,6 +632,24 @@
       "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415b5c6b_ce14dfb4",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T11:58:33Z",
+      "side": 1,
+      "message": "Okay, I renamed that to extra_argument_count. That\u0027s the arguments that the adaptor fake frame should push.",
+      "parentUuid": "90f5460b_dd91ef0e",
+      "revId": "bda6befcd153ca42fb369178e29b72df8a0d35a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
