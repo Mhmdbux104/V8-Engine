@@ -22,6 +22,30 @@
       "revId": "230da091d4f8abc67618ffa2d9ed8c671989db80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24949031_13a3d16d",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-25T12:53:25Z",
+      "side": 0,
+      "message": "Ah good point. I didn\u0027t realized that was used to prevent OOM.",
+      "parentUuid": "a8d84b1c_d77f2f50",
+      "range": {
+        "startLine": 254,
+        "startChar": 33,
+        "endLine": 254,
+        "endChar": 54
+      },
+      "revId": "230da091d4f8abc67618ffa2d9ed8c671989db80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
