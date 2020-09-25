@@ -25,8 +25,11 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import { CodeMap } from "./codemap.mjs";
+import { ConsArray } from "./consarray.mjs";
+
 // TODO: move to separate modules
-class SourcePosition {
+export class SourcePosition {
   constructor(script, line, column) {
     this.script = script;
     this.line = line;
@@ -38,7 +41,7 @@ class SourcePosition {
   }
 }
 
-class Script {
+export class Script {
 
   constructor(id, name, source) {
     this.id = id;
@@ -78,7 +81,7 @@ class Script {
  *
  * @constructor
  */
-function Profile() {
+export function Profile() {
   this.codeMap_ = new CodeMap();
   this.topDownTree_ = new CallTree();
   this.bottomUpTree_ = new CallTree();
@@ -924,7 +927,7 @@ CallTree.Node.prototype.descendToChild = function (
   return curr;
 };
 
-function JsonProfile() {
+export function JsonProfile() {
   this.codeMap_ = new CodeMap();
   this.codeEntries_ = [];
   this.functionEntries_ = [];

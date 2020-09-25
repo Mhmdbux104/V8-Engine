@@ -25,6 +25,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import { ConsArray } from "./consarray.mjs";
 
 /**
  * Creates a Profile View builder object.
@@ -32,7 +33,7 @@
  * @param {number} samplingRate Number of ms between profiler ticks.
  * @constructor
  */
-function ViewBuilder(samplingRate) {
+export function ViewBuilder(samplingRate) {
   this.samplingRate = samplingRate;
 };
 
@@ -109,7 +110,7 @@ ViewBuilder.prototype.createViewNode = function(
  * @param {ProfileView.Node} head Head (root) node.
  * @constructor
  */
-function ProfileView(head) {
+export function ProfileView(head) {
   this.head = head;
 };
 

@@ -34,7 +34,7 @@
  *
  * @constructor
  */
-function SplayTree() {
+export function SplayTree() {
 };
 
 
