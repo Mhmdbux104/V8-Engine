@@ -2,6 +2,18 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+
+import "helper.mjs";
+import "../splaytree.mjs";
+import "../codemap.mjs";
+import "../csvparser.mjs";
+import "../consarray.mjs";
+import "../profile.mjs";
+import "../profile_view.mjs";
+import "../logreader.mjs";
+import "../arguments.mjs";
+import "../SourceMap.mjs";
+
 import { SelectionEvent, FocusEvent, SelectTimeEvent } from "./events.mjs";
 import { State } from "./app-model.mjs";
 import { MapLogEvent } from "./log/map.mjs";
@@ -13,6 +25,8 @@ import "./timeline-panel.mjs";
 import "./map-panel.mjs";
 import "./log-file-reader.mjs";
 import "./source-panel.mjs";
+
+
 class App {
   #state;
   #view;

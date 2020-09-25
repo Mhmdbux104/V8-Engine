@@ -25,6 +25,8 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import { CodeMap } from "./codemap.mjs";
+
 // TODO: move to separate modules
 class SourcePosition {
   constructor(script, line, column) {
@@ -78,7 +80,7 @@ class Script {
  *
  * @constructor
  */
-function Profile() {
+export function Profile() {
   this.codeMap_ = new CodeMap();
   this.topDownTree_ = new CallTree();
   this.bottomUpTree_ = new CallTree();

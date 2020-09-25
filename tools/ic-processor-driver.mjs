@@ -1,8 +1,9 @@
-// Copyright 2016 the V8 project authors. All rights reserved.
+// Copyright 2017 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Dump C++ symbols of shared library if possible
+import { IcProcessor, ArgumentsProcessor, readFile } from "./ic-processor.mjs";
+import "./SourceMap.mjs";
 
 function processArguments(args) {
   var processor = new ArgumentsProcessor(args);
@@ -25,22 +26,11 @@ function initSourceMapSupport() {
   };
 }
 
-var entriesProviders = {
-  'unix': UnixCppEntriesProvider,
-  'windows': WindowsCppEntriesProvider,
-  'mac': MacCppEntriesProvider
-};
-
 var params = processArguments(arguments);
 var sourceMap = null;
 if (params.sourceMap) {
   initSourceMapSupport();
   sourceMap = SourceMap.load(params.sourceMap);
 }
-
-var cppProcessor = new CppProcessor(
-  new (entriesProviders[params.platform])(params.nm, params.targetRootFS,
-                                          params.apkEmbeddedLibrary),
-  params.timedRange, params.pairwiseTimedRange);
-cppProcessor.processLogFile(params.logFileName);
-cppProcessor.dumpCppSymbols();
+var icProcessor = new IcProcessor();
+icProcessor.processLogFile(params.logFileName);
