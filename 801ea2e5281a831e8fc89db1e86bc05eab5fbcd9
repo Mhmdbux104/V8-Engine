@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "57546707_d14c388a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "336c726f_c45b923e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ae6907e_660a65fe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -99,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "4ed641b7_e7902b92",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3399,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b17aa6c2_d429381a",
+      "range": {
+        "startLine": 3399,
+        "startChar": 5,
+        "endLine": 3399,
+        "endChar": 6
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63811498_0956a2e4",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -110,6 +158,30 @@
       "writtenOn": "2020-09-25T13:17:19Z",
       "side": 1,
       "message": "I think it would be still better to just call it kFunctionDataOffset, even if we don\u0027t always set it. You can add a comment about when it is set.",
+      "range": {
+        "startLine": 3400,
+        "startChar": 16,
+        "endLine": 3400,
+        "endChar": 37
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f45229f_12dc7c90",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3400,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Ok, I renamed it and added a comment.\nBtw, I thought about naming it this way, but there\u0027s already SharedFunctionInfo::kFunctionDataOffset, so I was just wondering if it may cause confusion (?)",
+      "parentUuid": "63811498_0956a2e4",
       "range": {
         "startLine": 3400,
         "startChar": 16,
@@ -169,6 +241,30 @@
     },
     {
       "key": {
+        "uuid": "8cc82dd7_126b152f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Yes. \nI added \nconstexpr int kLastSpillOffset \u003d kFunctionDataOffset;\nwhen defining constants",
+      "parentUuid": "fe39d051_9c1bbee2",
+      "range": {
+        "startLine": 3434,
+        "startChar": 6,
+        "endLine": 3434,
+        "endChar": 69
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f3d4339_3de7163b",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -216,6 +312,30 @@
     },
     {
       "key": {
+        "uuid": "81c22402_66937110",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Sure, I added a picture.\nI meant it like \"current_int_param_slot (\u003dinsertion pointer)\".",
+      "parentUuid": "2f3d4339_3de7163b",
+      "range": {
+        "startLine": 3436,
+        "startChar": 37,
+        "endLine": 3436,
+        "endChar": 54
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a2b6a50_5d834693",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -236,6 +356,30 @@
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98bd649d_3f7c3e6c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2b6a50_5d834693",
+      "range": {
+        "startLine": 3439,
+        "startChar": 2,
+        "endLine": 3440,
+        "endChar": 65
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -262,6 +406,30 @@
     },
     {
       "key": {
+        "uuid": "6f862e2c_bfe2c9f1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3441,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4db36f_f83ca041",
+      "range": {
+        "startLine": 3441,
+        "startChar": 25,
+        "endLine": 3441,
+        "endChar": 36
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b16f6902_c4ff3e35",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -282,6 +450,30 @@
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9a6c1ba_3b4d842a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3446,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16f6902_c4ff3e35",
+      "range": {
+        "startLine": 3446,
+        "startChar": 39,
+        "endLine": 3446,
+        "endChar": 56
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -308,6 +500,30 @@
     },
     {
       "key": {
+        "uuid": "29ae4a97_6456ce56",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3450,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6117d20b_9548e9f5",
+      "range": {
+        "startLine": 3449,
+        "startChar": 2,
+        "endLine": 3450,
+        "endChar": 67
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ab79ed1_16be5701",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -322,6 +538,24 @@
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccae15f3_1fa9a07a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3453,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ab79ed1_16be5701",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -360,6 +594,24 @@
     },
     {
       "key": {
+        "uuid": "af3054fd_6812ad0b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3517,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Yes, I didn\u0027t do it, because the builtin always expects the value to be in register param\u003drax.",
+      "parentUuid": "0704fe3d_25a04a48",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10f24bb1_057bcba2",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -380,6 +632,30 @@
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b301756e_12e88163",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3536,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "yes.. 😄",
+      "parentUuid": "10f24bb1_057bcba2",
+      "range": {
+        "startLine": 3536,
+        "startChar": 5,
+        "endLine": 3536,
+        "endChar": 9
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -459,6 +735,48 @@
     },
     {
       "key": {
+        "uuid": "f09b6be5_2f61794a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d6dabf1_9c9dd815",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d6544d7_ca35af18",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96d3c83_7b31759b",
+      "range": {
+        "startLine": 3551,
+        "startChar": 5,
+        "endLine": 3551,
+        "endChar": 8
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5778e7c7_72ed4fdb",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -505,6 +823,54 @@
     },
     {
       "key": {
+        "uuid": "08a751ca_357014c9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3604,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5778e7c7_72ed4fdb",
+      "range": {
+        "startLine": 3604,
+        "startChar": 13,
+        "endLine": 3604,
+        "endChar": 21
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b237515c_7799eb53",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3604,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d5a907_de84c785",
+      "range": {
+        "startLine": 3604,
+        "startChar": 54,
+        "endLine": 3604,
+        "endChar": 73
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca9a9f2e_f196c871",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -522,6 +888,24 @@
     },
     {
       "key": {
+        "uuid": "41972903_66eee26f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3650,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca9a9f2e_f196c871",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38f5315b_15695670",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -536,6 +920,24 @@
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89bf0bb4_52bc669c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3660,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f5315b_15695670",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -562,6 +964,30 @@
     },
     {
       "key": {
+        "uuid": "c79581fb_3457478e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3816,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e472f81_45557d6e",
+      "range": {
+        "startLine": 3816,
+        "startChar": 5,
+        "endLine": 3816,
+        "endChar": 9
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e41f436_7033b832",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -582,6 +1008,30 @@
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4854e537_bace7027",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3825,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e41f436_7033b832",
+      "range": {
+        "startLine": 3825,
+        "startChar": 5,
+        "endLine": 3825,
+        "endChar": 9
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -619,6 +1069,42 @@
     },
     {
       "key": {
+        "uuid": "e9c669e7_87e12540",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ef667b_1563ba36",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ae1b14_a492af2a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Oh, yes. \n(Now I remember that you said that register code of xmm0 should be the same as of rax)",
+      "parentUuid": "e6939d90_7f945915",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4561cbd3_5fd55292",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -642,6 +1128,30 @@
     },
     {
       "key": {
+        "uuid": "e881825b_81d8789b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3841,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4561cbd3_5fd55292",
+      "range": {
+        "startLine": 3841,
+        "startChar": 5,
+        "endLine": 3841,
+        "endChar": 9
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4610c802_448a5b5f",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -656,6 +1166,24 @@
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d0a45d_fc424a21",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3845,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4610c802_448a5b5f",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -682,6 +1210,30 @@
     },
     {
       "key": {
+        "uuid": "5bcb4d82_427c3636",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3852,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5afbc4ec_f767fbc0",
+      "range": {
+        "startLine": 3852,
+        "startChar": 5,
+        "endLine": 3852,
+        "endChar": 9
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27314112_6d419a5e",
         "filename": "test/mjsunit/wasm/generic-wrapper.js",
         "patchSetId": 6
@@ -693,6 +1245,24 @@
       "writtenOn": "2020-09-25T14:50:22Z",
       "side": 1,
       "message": "What is tested here that wasn\u0027t covered by the existing i32/i64 tests? Same question below.",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e52e942_29c06cd8",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T15:42:57Z",
+      "side": 1,
+      "message": "Yes. \nBy adding floats I had to change the way of param processing. First, I wanted to create a separate CL just for this (then decided it\u0027s not worth it). \nI wanted to cover these corner cases (when all params fit into registers and there\u0027s one remaining).\nShould I delete them?",
+      "parentUuid": "27314112_6d419a5e",
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
