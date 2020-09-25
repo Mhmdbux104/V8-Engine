@@ -16,6 +16,46 @@
       "revId": "b72bf766166eb638eafb5c06a9e751a8f7ecc6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea384422_62a0c9c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-25T14:53:45Z",
+      "side": 1,
+      "message": "Wow, I\u0027m very impressed, thank you! Before I do a detailed review, I have one architectural question.",
+      "revId": "b72bf766166eb638eafb5c06a9e751a8f7ecc6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e51690_2b1e3d82",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-25T14:53:45Z",
+      "side": 1,
+      "message": "Is it really necessary to create copies of the Macro declarables? I can see that it avoids restructuring the processing of declarables in this big loop because the copy is a new entry in the big list, but if the generation of CC macros had it\u0027s own queue, it should be possible to avoid this.",
+      "range": {
+        "startLine": 188,
+        "startChar": 26,
+        "endLine": 188,
+        "endChar": 46
+      },
+      "revId": "b72bf766166eb638eafb5c06a9e751a8f7ecc6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
