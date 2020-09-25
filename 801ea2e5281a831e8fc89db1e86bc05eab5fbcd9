@@ -19,6 +19,224 @@
     },
     {
       "key": {
+        "uuid": "eca69b40_8b619f71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "Wow, impressive work! Mostly nits.",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b17aa6c2_d429381a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3399,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "We",
+      "range": {
+        "startLine": 3399,
+        "startChar": 5,
+        "endLine": 3399,
+        "endChar": 6
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63811498_0956a2e4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3400,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "I think it would be still better to just call it kFunctionDataOffset, even if we don\u0027t always set it. You can add a comment about when it is set.",
+      "range": {
+        "startLine": 3400,
+        "startChar": 16,
+        "endLine": 3400,
+        "endChar": 37
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe39d051_9c1bbee2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "Why don\u0027t you use kFirstFreeSlotOffset - kSystemPointerSize here?",
+      "range": {
+        "startLine": 3434,
+        "startChar": 6,
+        "endLine": 3434,
+        "endChar": 69
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f3d4339_3de7163b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "What does \"insertion pointer\" mean here?\n\nCan you draw a picture of the stack layout here, and which register points to where in the layout?",
+      "range": {
+        "startLine": 3436,
+        "startChar": 37,
+        "endLine": 3436,
+        "endChar": 54
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a2b6a50_5d834693",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3440,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "You could use __ leq(MemOperand(rsp, -kSystemPointerSize)); I think, this saves 1 instruction.",
+      "range": {
+        "startLine": 3439,
+        "startChar": 2,
+        "endLine": 3440,
+        "endChar": 65
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4db36f_f83ca041",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3441,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "Set {param_count} to no_reg after this.",
+      "range": {
+        "startLine": 3441,
+        "startChar": 25,
+        "endLine": 3441,
+        "endChar": 36
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b16f6902_c4ff3e35",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3446,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 3446,
+        "startChar": 39,
+        "endLine": 3446,
+        "endChar": 56
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6117d20b_9548e9f5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3450,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 3449,
+        "startChar": 2,
+        "endLine": 3450,
+        "endChar": 67
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ab79ed1_16be5701",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3453,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "I think it\u0027s good to reset the param_count register above, and set it again here.",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf3d030f_df6b7260",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -30,6 +248,47 @@
       "writtenOn": "2020-09-25T10:56:52Z",
       "side": 1,
       "message": "I was considering moving the parameter into register param only after valuetypechecks and if it\u0027s an integer param. \nWhat do you think?",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0704fe3d_25a04a48",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3517,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "Sounds like a good idea, if you don\u0027t need it in all cases.",
+      "parentUuid": "cf3d030f_df6b7260",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f24bb1_057bcba2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3536,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "just use __ subq ;-)",
+      "range": {
+        "startLine": 3536,
+        "startChar": 5,
+        "endLine": 3536,
+        "endChar": 9
+      },
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +335,150 @@
     },
     {
       "key": {
+        "uuid": "7c001f84_6721c02e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "This is a very good idea.",
+      "parentUuid": "13795e71_bd263c66",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5778e7c7_72ed4fdb",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3604,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "through",
+      "range": {
+        "startLine": 3604,
+        "startChar": 13,
+        "endLine": 3604,
+        "endChar": 21
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d5a907_de84c785",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3604,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "Can you also write why you iterate through the parameters, and why you do it in reversed order?",
+      "range": {
+        "startLine": 3604,
+        "startChar": 54,
+        "endLine": 3604,
+        "endChar": 73
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9a9f2e_f196c871",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3650,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "Can you add a comment there that this push copies the value from the integer area to the actual parameter area?",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38f5315b_15695670",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3660,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e472f81_45557d6e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3816,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "subq",
+      "range": {
+        "startLine": 3816,
+        "startChar": 5,
+        "endLine": 3816,
+        "endChar": 9
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e41f436_7033b832",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3825,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "subq",
+      "range": {
+        "startLine": 3825,
+        "startChar": 5,
+        "endLine": 3825,
+        "endChar": 9
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0ef667b_1563ba36",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
@@ -87,6 +490,86 @@
       "writtenOn": "2020-09-25T10:56:52Z",
       "side": 1,
       "message": "I was wondering if there\u0027s a proper move to move into XMMregister from GeneralPurposeRegiser\n\nMemOperand(rbp, current_param, times_1, 0) is param",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6939d90_7f945915",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "Are you sure that that this instruction is actually necessary here? The builtin takes a HeapObject as parameter, and produces the result in xmm0. I would be surprised if the parameter is not actually passed in through the {param}\u003d{rax} register here.\n\ntldr; I think you can just delete this Movss instruction.",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4561cbd3_5fd55292",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3841,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "subq",
+      "range": {
+        "startLine": 3841,
+        "startChar": 5,
+        "endLine": 3841,
+        "endChar": 9
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4610c802_448a5b5f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3845,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "Same here, I think this Movsd is not needed.",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5afbc4ec_f767fbc0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3852,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-25T13:17:19Z",
+      "side": 1,
+      "message": "subq",
+      "range": {
+        "startLine": 3852,
+        "startChar": 5,
+        "endLine": 3852,
+        "endChar": 9
+      },
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
