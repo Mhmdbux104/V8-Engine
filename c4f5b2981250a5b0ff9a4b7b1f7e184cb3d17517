@@ -236,6 +236,24 @@
     },
     {
       "key": {
+        "uuid": "a771107d_80a29ce3",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-25T05:50:02Z",
+      "side": 1,
+      "message": "I see elsewhere in this file that the convention is to just repeat the condition, i.e. \"// V8_TARGET_OS_WIN\". I find that unintuitive but let\u0027s stick to it.",
+      "parentUuid": "1c994dac_ceba715d",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3fc7d84_ed4d8aba",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 6
