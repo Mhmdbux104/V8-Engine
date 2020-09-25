@@ -139,10 +139,10 @@ TNode<JSFunction> ProxiesCodeStubAssembler::AllocateProxyRevokeFunction(
 }
 
 TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
-  Node* argc = Parameter(Descriptor::kActualArgumentsCount);
+  Node* argc = UntypedParameter(Descriptor::kActualArgumentsCount);
   TNode<IntPtrT> argc_ptr = ChangeInt32ToIntPtr(argc);
-  TNode<JSProxy> proxy = CAST(Parameter(Descriptor::kFunction));
-  Node* context = Parameter(Descriptor::kContext);
+  auto proxy = Parameter<JSProxy>(Descriptor::kFunction);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   CSA_ASSERT(this, IsCallable(proxy));
 
@@ -193,11 +193,11 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
 }
 
 TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
-  Node* argc = Parameter(Descriptor::kActualArgumentsCount);
+  Node* argc = UntypedParameter(Descriptor::kActualArgumentsCount);
   TNode<IntPtrT> argc_ptr = ChangeInt32ToIntPtr(argc);
-  Node* proxy = Parameter(Descriptor::kTarget);
-  Node* new_target = Parameter(Descriptor::kNewTarget);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* proxy = UntypedParameter(Descriptor::kTarget);
+  Node* new_target = UntypedParameter(Descriptor::kNewTarget);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   CSA_ASSERT(this, IsJSProxy(proxy));
   CSA_ASSERT(this, IsCallable(proxy));

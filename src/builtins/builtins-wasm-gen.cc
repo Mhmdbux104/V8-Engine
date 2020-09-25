@@ -18,10 +18,6 @@ class WasmBuiltinsAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
  protected:
-  TNode<Object> UncheckedParameter(int index) {
-    return UncheckedCast<Object>(Parameter(index));
-  }
-
   TNode<Object> LoadInstanceFromFrame() {
     return UncheckedCast<Object>(
         LoadFromParentFrame(WasmCompiledFrameConstants::kWasmInstanceOffset));
@@ -48,23 +44,22 @@ TF_BUILTIN(WasmStackOverflow, WasmBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WasmThrow, WasmBuiltinsAssembler) {
-  TNode<Object> exception = UncheckedParameter(Descriptor::kException);
+  TNode<Object> exception = Parameter(Descriptor::kException);
   TNode<Object> instance = LoadInstanceFromFrame();
   TNode<Object> context = LoadContextFromInstance(instance);
   TailCallRuntime(Runtime::kThrow, context, exception);
 }
 
 TF_BUILTIN(WasmRethrow, WasmBuiltinsAssembler) {
-  TNode<Object> exception = UncheckedParameter(Descriptor::kException);
+  TNode<Object> exception = Parameter(Descriptor::kException);
   TNode<Object> instance = LoadInstanceFromFrame();
   TNode<Object> context = LoadContextFromInstance(instance);
   TailCallRuntime(Runtime::kReThrow, context, exception);
 }
 
 TF_BUILTIN(WasmAtomicNotify, WasmBuiltinsAssembler) {
-  TNode<Uint32T> address =
-      UncheckedCast<Uint32T>(Parameter(Descriptor::kAddress));
-  TNode<Uint32T> count = UncheckedCast<Uint32T>(Parameter(Descriptor::kCount));
+  TNode<Uint32T> address = UncheckedParameter<Uint32T>(Descriptor::kAddress);
+  auto count = UncheckedParameter<Uint32T>(Descriptor::kCount);
 
   TNode<Object> instance = LoadInstanceFromFrame();
 
@@ -81,12 +76,9 @@ TF_BUILTIN(WasmAtomicNotify, WasmBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WasmI32AtomicWait, WasmBuiltinsAssembler) {
-  TNode<Uint32T> address =
-      UncheckedCast<Uint32T>(Parameter(Descriptor::kAddress));
-  TNode<Int32T> expected_value =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kExpectedValue));
-  TNode<Float64T> timeout =
-      UncheckedCast<Float64T>(Parameter(Descriptor::kTimeout));
+  auto address = UncheckedParameter<Uint32T>(Descriptor::kAddress);
+  auto expected_value = UncheckedParameter<Int32T>(Descriptor::kExpectedValue);
+  auto timeout = UncheckedParameter<Float64T>(Descriptor::kTimeout);
 
   TNode<Object> instance = LoadInstanceFromFrame();
 
@@ -104,14 +96,12 @@ TF_BUILTIN(WasmI32AtomicWait, WasmBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WasmI64AtomicWait, WasmBuiltinsAssembler) {
-  TNode<Uint32T> address =
-      UncheckedCast<Uint32T>(Parameter(Descriptor::kAddress));
-  TNode<Uint32T> expected_value_high =
-      UncheckedCast<Uint32T>(Parameter(Descriptor::kExpectedValueHigh));
-  TNode<Uint32T> expected_value_low =
-      UncheckedCast<Uint32T>(Parameter(Descriptor::kExpectedValueLow));
-  TNode<Float64T> timeout =
-      UncheckedCast<Float64T>(Parameter(Descriptor::kTimeout));
+  auto address = UncheckedParameter<Uint32T>(Descriptor::kAddress);
+  auto expected_value_high =
+      UncheckedParameter<Uint32T>(Descriptor::kExpectedValueHigh);
+  auto expected_value_low =
+      UncheckedParameter<Uint32T>(Descriptor::kExpectedValueLow);
+  auto timeout = UncheckedParameter<Float64T>(Descriptor::kTimeout);
 
   TNode<Object> instance = LoadInstanceFromFrame();
 
@@ -131,8 +121,7 @@ TF_BUILTIN(WasmI64AtomicWait, WasmBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WasmMemoryGrow, WasmBuiltinsAssembler) {
-  TNode<Int32T> num_pages =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kNumPages));
+  auto num_pages = UncheckedParameter<Int32T>(Descriptor::kNumPages);
   Label num_pages_out_of_range(this, Label::kDeferred);
 
   TNode<BoolT> num_pages_fits_in_smi =
@@ -152,8 +141,7 @@ TF_BUILTIN(WasmMemoryGrow, WasmBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WasmTableGet, WasmBuiltinsAssembler) {
-  TNode<Int32T> entry_index =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kEntryIndex));
+  auto entry_index = UncheckedParameter<Int32T>(Descriptor::kEntryIndex);
   TNode<Object> instance = LoadInstanceFromFrame();
   TNode<Object> context = LoadContextFromInstance(instance);
   Label entry_index_out_of_range(this, Label::kDeferred);
@@ -163,8 +151,7 @@ TF_BUILTIN(WasmTableGet, WasmBuiltinsAssembler) {
   GotoIfNot(entry_index_fits_in_smi, &entry_index_out_of_range);
 
   TNode<Smi> entry_index_smi = SmiFromInt32(entry_index);
-  TNode<Smi> table_index_smi =
-      UncheckedCast<Smi>(Parameter(Descriptor::kTableIndex));
+  auto table_index_smi = UncheckedParameter<Smi>(Descriptor::kTableIndex);
 
   TailCallRuntime(Runtime::kWasmFunctionTableGet, context, instance,
                   table_index_smi, entry_index_smi);
@@ -177,8 +164,7 @@ TF_BUILTIN(WasmTableGet, WasmBuiltinsAssembler) {
 }
 
 TF_BUILTIN(WasmTableSet, WasmBuiltinsAssembler) {
-  TNode<Int32T> entry_index =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kEntryIndex));
+  auto entry_index = UncheckedParameter<Int32T>(Descriptor::kEntryIndex);
   TNode<Object> instance = LoadInstanceFromFrame();
   TNode<Object> context = LoadContextFromInstance(instance);
   Label entry_index_out_of_range(this, Label::kDeferred);
@@ -188,9 +174,8 @@ TF_BUILTIN(WasmTableSet, WasmBuiltinsAssembler) {
   GotoIfNot(entry_index_fits_in_smi, &entry_index_out_of_range);
 
   TNode<Smi> entry_index_smi = SmiFromInt32(entry_index);
-  TNode<Smi> table_index_smi =
-      UncheckedCast<Smi>(Parameter(Descriptor::kTableIndex));
-  TNode<Object> value = UncheckedCast<Object>(Parameter(Descriptor::kValue));
+  auto table_index_smi = UncheckedParameter<Smi>(Descriptor::kTableIndex);
+  auto value = UncheckedParameter<Object>(Descriptor::kValue);
   TailCallRuntime(Runtime::kWasmFunctionTableSet, context, instance,
                   table_index_smi, entry_index_smi, value);
 

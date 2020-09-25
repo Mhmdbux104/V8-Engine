@@ -79,35 +79,35 @@ void ConversionBuiltinsAssembler::Generate_NonPrimitiveToPrimitive(
 }
 
 TF_BUILTIN(NonPrimitiveToPrimitive_Default, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
 
   Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kDefault);
 }
 
 TF_BUILTIN(NonPrimitiveToPrimitive_Number, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
 
   Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kNumber);
 }
 
 TF_BUILTIN(NonPrimitiveToPrimitive_String, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
 
   Generate_NonPrimitiveToPrimitive(context, input, ToPrimitiveHint::kString);
 }
 
 TF_BUILTIN(StringToNumber, CodeStubAssembler) {
-  TNode<String> input = CAST(Parameter(Descriptor::kArgument));
+  auto input = Parameter<String>(Descriptor::kArgument);
 
   Return(StringToNumber(input));
 }
 
 TF_BUILTIN(ToName, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
 
   TVARIABLE(Object, var_input, input);
   Label loop(this, &var_input);
@@ -168,22 +168,22 @@ TF_BUILTIN(ToName, CodeStubAssembler) {
 }
 
 TF_BUILTIN(NonNumberToNumber, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<HeapObject> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto input = Parameter<HeapObject>(Descriptor::kArgument);
 
   Return(NonNumberToNumber(context, input));
 }
 
 TF_BUILTIN(NonNumberToNumeric, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<HeapObject> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto input = Parameter<HeapObject>(Descriptor::kArgument);
 
   Return(NonNumberToNumeric(context, input));
 }
 
 TF_BUILTIN(ToNumeric, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
 
   Return(Select<Numeric>(
       IsNumber(input), [=] { return CAST(input); },
@@ -195,23 +195,23 @@ TF_BUILTIN(ToNumber, CodeStubAssembler) {
   // TODO(solanes, v8:6949): Changing this to a TNode<Context> crashes with the
   // empty context. Context might not be needed, but it is propagated all over
   // the place and hard to pull out.
-  Node* context = Parameter(Descriptor::kContext);
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  Node* context = UntypedParameter(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
 
   Return(ToNumber(context, input));
 }
 
 // Like ToNumber, but also converts BigInts.
 TF_BUILTIN(ToNumberConvertBigInt, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
 
   Return(ToNumber(context, input, BigIntHandling::kConvertToNumber));
 }
 
 // ES section #sec-tostring-applied-to-the-number-type
 TF_BUILTIN(NumberToString, CodeStubAssembler) {
-  TNode<Number> input = CAST(Parameter(Descriptor::kArgument));
+  auto input = Parameter<Number>(Descriptor::kArgument);
 
   Return(NumberToString(input));
 }
@@ -271,22 +271,22 @@ void ConversionBuiltinsAssembler::Generate_OrdinaryToPrimitive(
 }
 
 TF_BUILTIN(OrdinaryToPrimitive_Number, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
   Generate_OrdinaryToPrimitive(context, input,
                                OrdinaryToPrimitiveHint::kNumber);
 }
 
 TF_BUILTIN(OrdinaryToPrimitive_String, ConversionBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
   Generate_OrdinaryToPrimitive(context, input,
                                OrdinaryToPrimitiveHint::kString);
 }
 
 // ES6 section 7.1.2 ToBoolean ( argument )
 TF_BUILTIN(ToBoolean, CodeStubAssembler) {
-  TNode<Object> value = CAST(Parameter(Descriptor::kArgument));
+  TNode<Object> value = Parameter(Descriptor::kArgument);
 
   Label return_true(this), return_false(this);
   BranchIfToBooleanIsTrue(value, &return_true, &return_false);
@@ -302,7 +302,7 @@ TF_BUILTIN(ToBoolean, CodeStubAssembler) {
 // Requires parameter on stack so that it can be used as a continuation from a
 // LAZY deopt.
 TF_BUILTIN(ToBooleanLazyDeoptContinuation, CodeStubAssembler) {
-  TNode<Object> value = CAST(Parameter(Descriptor::kArgument));
+  TNode<Object> value = Parameter(Descriptor::kArgument);
 
   Label return_true(this), return_false(this);
   BranchIfToBooleanIsTrue(value, &return_true, &return_false);
@@ -315,10 +315,10 @@ TF_BUILTIN(ToBooleanLazyDeoptContinuation, CodeStubAssembler) {
 }
 
 TF_BUILTIN(ToLength, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   // We might need to loop once for ToNumber conversion.
-  TVARIABLE(Object, var_len, CAST(Parameter(Descriptor::kArgument)));
+  TVARIABLE(Object, var_len, Parameter(Descriptor::kArgument));
   Label loop(this, &var_len);
   Goto(&loop);
   BIND(&loop);
@@ -382,15 +382,15 @@ TF_BUILTIN(ToLength, CodeStubAssembler) {
 }
 
 TF_BUILTIN(ToInteger, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
 
   Return(ToInteger(context, input, kNoTruncation));
 }
 
 TF_BUILTIN(ToInteger_TruncateMinusZero, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kArgument);
 
   Return(ToInteger(context, input, kTruncateMinusZero));
 }
@@ -401,8 +401,8 @@ TF_BUILTIN(ToObject, CodeStubAssembler) {
       if_noconstructor(this, Label::kDeferred),
       if_wrapjs_primitive_wrapper(this);
 
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> object = CAST(Parameter(Descriptor::kArgument));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> object = Parameter(Descriptor::kArgument);
 
   TVARIABLE(IntPtrT, constructor_function_index_var);
 
@@ -453,7 +453,7 @@ TF_BUILTIN(ToObject, CodeStubAssembler) {
 
 // ES6 section 12.5.5 typeof operator
 TF_BUILTIN(Typeof, CodeStubAssembler) {
-  TNode<Object> object = CAST(Parameter(Descriptor::kObject));
+  TNode<Object> object = Parameter(Descriptor::kObject);
 
   Return(Typeof(object));
 }

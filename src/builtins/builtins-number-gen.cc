@@ -22,9 +22,9 @@ class NumberBuiltinsAssembler : public CodeStubAssembler {
  protected:
   template <typename Descriptor>
   void EmitBitwiseOp(Operation op) {
-    TNode<Object> left = CAST(Parameter(Descriptor::kLeft));
-    TNode<Object> right = CAST(Parameter(Descriptor::kRight));
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+    TNode<Object> left = CheckedParameter(Descriptor::kLeft);
+    TNode<Object> right = CheckedParameter(Descriptor::kRight);
+    auto context = CheckedParameter<Context>(Descriptor::kContext);
 
     TVARIABLE(Word32T, var_left_word32);
     TVARIABLE(Word32T, var_right_word32);
@@ -53,9 +53,9 @@ class NumberBuiltinsAssembler : public CodeStubAssembler {
 
   template <typename Descriptor>
   void RelationalComparisonBuiltin(Operation op) {
-    TNode<Object> lhs = CAST(Parameter(Descriptor::kLeft));
-    TNode<Object> rhs = CAST(Parameter(Descriptor::kRight));
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+    TNode<Object> lhs = CheckedParameter(Descriptor::kLeft);
+    TNode<Object> rhs = CheckedParameter(Descriptor::kRight);
+    auto context = CheckedParameter<Context>(Descriptor::kContext);
 
     Return(RelationalComparison(op, lhs, rhs, context));
   }
@@ -73,7 +73,7 @@ class NumberBuiltinsAssembler : public CodeStubAssembler {
 
 // ES6 #sec-number.isfinite
 TF_BUILTIN(NumberIsFinite, CodeStubAssembler) {
-  TNode<Object> number = CAST(Parameter(Descriptor::kNumber));
+  TNode<Object> number = Parameter(Descriptor::kNumber);
 
   Label return_true(this), return_false(this);
 
@@ -103,13 +103,13 @@ TF_BUILTIN(AllocateHeapNumber, CodeStubAssembler) {
 
 // ES6 #sec-number.isinteger
 TF_BUILTIN(NumberIsInteger, CodeStubAssembler) {
-  TNode<Object> number = CAST(Parameter(Descriptor::kNumber));
+  TNode<Object> number = Parameter(Descriptor::kNumber);
   Return(SelectBooleanConstant(IsInteger(number)));
 }
 
 // ES6 #sec-number.isnan
 TF_BUILTIN(NumberIsNaN, CodeStubAssembler) {
-  TNode<Object> number = CAST(Parameter(Descriptor::kNumber));
+  TNode<Object> number = Parameter(Descriptor::kNumber);
 
   Label return_true(this), return_false(this);
 
@@ -133,16 +133,16 @@ TF_BUILTIN(NumberIsNaN, CodeStubAssembler) {
 
 // ES6 #sec-number.issafeinteger
 TF_BUILTIN(NumberIsSafeInteger, CodeStubAssembler) {
-  TNode<Object> number = CAST(Parameter(Descriptor::kNumber));
+  TNode<Object> number = Parameter(Descriptor::kNumber);
   Return(SelectBooleanConstant(IsSafeInteger(number)));
 }
 
 // ES6 #sec-number.parsefloat
 TF_BUILTIN(NumberParseFloat, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   // We might need to loop once for ToString conversion.
-  TVARIABLE(Object, var_input, CAST(Parameter(Descriptor::kString)));
+  TVARIABLE(Object, var_input, Parameter<Object>(Descriptor::kString));
   Label loop(this, &var_input);
   Goto(&loop);
   BIND(&loop);
@@ -232,9 +232,9 @@ TF_BUILTIN(NumberParseFloat, CodeStubAssembler) {
 
 // ES6 #sec-number.parseint
 TF_BUILTIN(ParseInt, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kString));
-  TNode<Object> radix = CAST(Parameter(Descriptor::kRadix));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kString);
+  TNode<Object> radix = Parameter(Descriptor::kRadix);
 
   // Check if {radix} is treated as 10 (i.e. undefined, 0 or 10).
   Label if_radix10(this), if_generic(this, Label::kDeferred);
@@ -312,16 +312,16 @@ TF_BUILTIN(ParseInt, CodeStubAssembler) {
 
 // ES6 #sec-number.parseint
 TF_BUILTIN(NumberParseInt, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> input = CAST(Parameter(Descriptor::kString));
-  TNode<Object> radix = CAST(Parameter(Descriptor::kRadix));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> input = Parameter(Descriptor::kString);
+  TNode<Object> radix = Parameter(Descriptor::kRadix);
   Return(CallBuiltin(Builtins::kParseInt, context, input, radix));
 }
 
 // ES6 #sec-number.prototype.valueof
 TF_BUILTIN(NumberPrototypeValueOf, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> receiver = Parameter(Descriptor::kReceiver);
 
   TNode<Object> result = ToThisValue(context, receiver, PrimitiveType::kNumber,
                                      "Number.prototype.valueOf");
@@ -364,9 +364,9 @@ class AddStubAssembler : public CodeStubAssembler {
 };
 
 TF_BUILTIN(Add, AddStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TVARIABLE(Object, var_left, CAST(Parameter(Descriptor::kLeft)));
-  TVARIABLE(Object, var_right, CAST(Parameter(Descriptor::kRight)));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TVARIABLE(Object, var_left, Parameter(Descriptor::kLeft));
+  TVARIABLE(Object, var_right, Parameter(Descriptor::kRight));
 
   // Shared entry for floating point addition.
   Label do_double_add(this);
@@ -565,8 +565,8 @@ void NumberBuiltinsAssembler::UnaryOp(TVariable<Object>* var_input,
                                       Label* do_smi, Label* do_double,
                                       TVariable<Float64T>* var_input_double,
                                       Label* do_bigint) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  *var_input = CAST(Parameter(Descriptor::kValue));
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
+  *var_input = CheckedParameter(Descriptor::kValue);
 
   // We might need to loop for ToNumeric conversion.
   Label loop(this, {var_input});
@@ -598,9 +598,9 @@ void NumberBuiltinsAssembler::BinaryOp(Label* smis, TVariable<Object>* var_left,
                                        Label* bigints) {
   DCHECK_EQ(var_left_double == nullptr, var_right_double == nullptr);
 
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  *var_left = CAST(Parameter(Descriptor::kLeft));
-  *var_right = CAST(Parameter(Descriptor::kRight));
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
+  *var_left = CheckedParameter(Descriptor::kLeft);
+  *var_right = CheckedParameter(Descriptor::kRight);
 
   // We might need to loop for ToNumeric conversions.
   Label loop(this, {var_left, var_right});
@@ -712,14 +712,14 @@ TF_BUILTIN(Subtract, NumberBuiltinsAssembler) {
 
   BIND(&do_bigint_sub);
   {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+    auto context = Parameter<Context>(Descriptor::kContext);
     Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
                        var_right.value(), SmiConstant(Operation::kSubtract)));
   }
 }
 
 TF_BUILTIN(BitwiseNot, NumberBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto context = Parameter<Context>(Descriptor::kContext);
   TVARIABLE(Object, var_input);
   Label do_number(this), do_bigint(this);
 
@@ -739,7 +739,7 @@ TF_BUILTIN(BitwiseNot, NumberBuiltinsAssembler) {
 }
 
 TF_BUILTIN(Decrement, NumberBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto context = Parameter<Context>(Descriptor::kContext);
   TVARIABLE(Object, var_input);
   Label do_number(this), do_bigint(this);
 
@@ -759,7 +759,7 @@ TF_BUILTIN(Decrement, NumberBuiltinsAssembler) {
 }
 
 TF_BUILTIN(Increment, NumberBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto context = Parameter<Context>(Descriptor::kContext);
   TVARIABLE(Object, var_input);
   Label do_number(this), do_bigint(this);
 
@@ -797,7 +797,7 @@ TF_BUILTIN(Negate, NumberBuiltinsAssembler) {
 
   BIND(&do_bigint);
   {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+    auto context = Parameter<Context>(Descriptor::kContext);
     Return(CallRuntime(Runtime::kBigIntUnaryOp, context, var_input.value(),
                        SmiConstant(Operation::kNegate)));
   }
@@ -824,7 +824,7 @@ TF_BUILTIN(Multiply, NumberBuiltinsAssembler) {
 
   BIND(&do_bigint_mul);
   {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+    auto context = Parameter<Context>(Descriptor::kContext);
     Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
                        var_right.value(), SmiConstant(Operation::kMultiply)));
   }
@@ -910,7 +910,7 @@ TF_BUILTIN(Divide, NumberBuiltinsAssembler) {
 
   BIND(&do_bigint_div);
   {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+    auto context = Parameter<Context>(Descriptor::kContext);
     Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
                        var_right.value(), SmiConstant(Operation::kDivide)));
   }
@@ -936,7 +936,7 @@ TF_BUILTIN(Modulus, NumberBuiltinsAssembler) {
 
   BIND(&do_bigint_mod);
   {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+    auto context = Parameter<Context>(Descriptor::kContext);
     Return(CallRuntime(Runtime::kBigIntBinaryOp, context, var_left.value(),
                        var_right.value(), SmiConstant(Operation::kModulus)));
   }
@@ -946,7 +946,7 @@ TF_BUILTIN(Exponentiate, NumberBuiltinsAssembler) {
   TVARIABLE(Object, var_left);
   TVARIABLE(Object, var_right);
   Label do_number_exp(this), do_bigint_exp(this);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   BinaryOp<Descriptor>(&do_number_exp, &var_left, &var_right, &do_number_exp,
                        nullptr, nullptr, &do_bigint_exp);
@@ -1003,16 +1003,16 @@ TF_BUILTIN(GreaterThanOrEqual, NumberBuiltinsAssembler) {
 }
 
 TF_BUILTIN(Equal, CodeStubAssembler) {
-  TNode<Object> lhs = CAST(Parameter(Descriptor::kLeft));
-  TNode<Object> rhs = CAST(Parameter(Descriptor::kRight));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> lhs = Parameter(Descriptor::kLeft);
+  TNode<Object> rhs = Parameter(Descriptor::kRight);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   Return(Equal(lhs, rhs, context));
 }
 
 TF_BUILTIN(StrictEqual, CodeStubAssembler) {
-  TNode<Object> lhs = CAST(Parameter(Descriptor::kLeft));
-  TNode<Object> rhs = CAST(Parameter(Descriptor::kRight));
+  TNode<Object> lhs = Parameter(Descriptor::kLeft);
+  TNode<Object> rhs = Parameter(Descriptor::kRight);
 
   Return(StrictEqual(lhs, rhs));
 }

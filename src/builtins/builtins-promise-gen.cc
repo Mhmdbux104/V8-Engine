@@ -356,14 +356,11 @@ void PromiseBuiltinsAssembler::PerformPromiseThen(
 
 // ES #sec-performpromisethen
 TF_BUILTIN(PerformPromiseThen, PromiseBuiltinsAssembler) {
-  const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  const TNode<JSPromise> promise = CAST(Parameter(Descriptor::kPromise));
-  const TNode<HeapObject> on_fulfilled =
-      CAST(Parameter(Descriptor::kOnFulfilled));
-  const TNode<HeapObject> on_rejected =
-      CAST(Parameter(Descriptor::kOnRejected));
-  const TNode<HeapObject> result_promise =
-      CAST(Parameter(Descriptor::kResultPromise));
+  const auto context = Parameter<Context>(Descriptor::kContext);
+  const auto promise = Parameter<JSPromise>(Descriptor::kPromise);
+  const auto on_fulfilled = Parameter<HeapObject>(Descriptor::kOnFulfilled);
+  const auto on_rejected = Parameter<HeapObject>(Descriptor::kOnRejected);
+  const auto result_promise = Parameter<HeapObject>(Descriptor::kResultPromise);
 
   CSA_ASSERT(
       this, Word32Or(IsJSPromise(result_promise), IsUndefined(result_promise)));
@@ -632,8 +629,8 @@ void PromiseBuiltinsAssembler::SetPromiseHandledByIfTrue(
 
 // ES #sec-promise-reject-functions
 TF_BUILTIN(PromiseCapabilityDefaultReject, PromiseBuiltinsAssembler) {
-  Node* const reason = Parameter(Descriptor::kReason);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const reason = UntypedParameter(Descriptor::kReason);
+  Node* const context = UntypedParameter(Descriptor::kContext);
 
   // 2. Let promise be F.[[Promise]].
   const TNode<Object> promise =
@@ -666,8 +663,8 @@ TF_BUILTIN(PromiseCapabilityDefaultReject, PromiseBuiltinsAssembler) {
 
 // ES #sec-promise-resolve-functions
 TF_BUILTIN(PromiseCapabilityDefaultResolve, PromiseBuiltinsAssembler) {
-  Node* const resolution = Parameter(Descriptor::kResolution);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const resolution = UntypedParameter(Descriptor::kResolution);
+  Node* const context = UntypedParameter(Descriptor::kContext);
 
   // 2. Let promise be F.[[Promise]].
   const TNode<Object> promise =
@@ -697,10 +694,10 @@ TF_BUILTIN(PromiseCapabilityDefaultResolve, PromiseBuiltinsAssembler) {
 }
 
 TF_BUILTIN(PromiseConstructorLazyDeoptContinuation, PromiseBuiltinsAssembler) {
-  Node* promise = Parameter(Descriptor::kPromise);
-  Node* reject = Parameter(Descriptor::kReject);
-  Node* exception = Parameter(Descriptor::kException);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* promise = UntypedParameter(Descriptor::kPromise);
+  Node* reject = UntypedParameter(Descriptor::kReject);
+  Node* exception = UntypedParameter(Descriptor::kException);
+  Node* const context = UntypedParameter(Descriptor::kContext);
 
   Label finally(this);
 
@@ -715,9 +712,9 @@ TF_BUILTIN(PromiseConstructorLazyDeoptContinuation, PromiseBuiltinsAssembler) {
 
 // ES6 #sec-promise-executor
 TF_BUILTIN(PromiseConstructor, PromiseBuiltinsAssembler) {
-  TNode<Object> executor = CAST(Parameter(Descriptor::kExecutor));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> executor = Parameter(Descriptor::kExecutor);
+  TNode<Object> new_target = Parameter(Descriptor::kJSNewTarget);
+  auto context = Parameter<Context>(Descriptor::kContext);
   Isolate* isolate = this->isolate();
 
   Label if_targetisundefined(this, Label::kDeferred);
@@ -830,10 +827,10 @@ TF_BUILTIN(PromiseConstructor, PromiseBuiltinsAssembler) {
 // Promise.prototype.then ( onFulfilled, onRejected )
 TF_BUILTIN(PromisePrototypeThen, PromiseBuiltinsAssembler) {
   // 1. Let promise be the this value.
-  const TNode<Object> maybe_promise = CAST(Parameter(Descriptor::kReceiver));
-  const TNode<Object> on_fulfilled = CAST(Parameter(Descriptor::kOnFulfilled));
-  const TNode<Object> on_rejected = CAST(Parameter(Descriptor::kOnRejected));
-  const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  const TNode<Object> maybe_promise = Parameter(Descriptor::kReceiver);
+  const TNode<Object> on_fulfilled = Parameter(Descriptor::kOnFulfilled);
+  const TNode<Object> on_rejected = Parameter(Descriptor::kOnRejected);
+  const auto context = Parameter<Context>(Descriptor::kContext);
 
   // 2. If IsPromise(promise) is false, throw a TypeError exception.
   ThrowIfNotInstanceType(context, maybe_promise, JS_PROMISE_TYPE,
@@ -925,10 +922,10 @@ TF_BUILTIN(PromisePrototypeThen, PromiseBuiltinsAssembler) {
 // Promise.prototype.catch ( onRejected )
 TF_BUILTIN(PromisePrototypeCatch, PromiseBuiltinsAssembler) {
   // 1. Let promise be the this value.
-  Node* const receiver = Parameter(Descriptor::kReceiver);
+  Node* const receiver = UntypedParameter(Descriptor::kReceiver);
   const TNode<Oddball> on_fulfilled = UndefinedConstant();
-  Node* const on_rejected = Parameter(Descriptor::kOnRejected);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const on_rejected = UntypedParameter(Descriptor::kOnRejected);
+  Node* const context = UntypedParameter(Descriptor::kContext);
 
   // 2. Return ? Invoke(promise, "then", « undefined, onRejected »).
   const TNode<NativeContext> native_context = LoadNativeContext(context);
@@ -937,11 +934,10 @@ TF_BUILTIN(PromisePrototypeCatch, PromiseBuiltinsAssembler) {
 
 // ES #sec-promiseresolvethenablejob
 TF_BUILTIN(PromiseResolveThenableJob, PromiseBuiltinsAssembler) {
-  TNode<NativeContext> native_context = CAST(Parameter(Descriptor::kContext));
-  TNode<JSPromise> promise_to_resolve =
-      CAST(Parameter(Descriptor::kPromiseToResolve));
-  TNode<JSReceiver> thenable = CAST(Parameter(Descriptor::kThenable));
-  TNode<Object> then = CAST(Parameter(Descriptor::kThen));
+  auto native_context = Parameter<NativeContext>(Descriptor::kContext);
+  auto promise_to_resolve = Parameter<JSPromise>(Descriptor::kPromiseToResolve);
+  auto thenable = Parameter<JSReceiver>(Descriptor::kThenable);
+  TNode<Object> then = Parameter(Descriptor::kThen);
 
   // We can use a simple optimization here if we know that {then} is the initial
   // Promise.prototype.then method, and {thenable} is a JSPromise whose
@@ -997,7 +993,7 @@ TF_BUILTIN(PromiseResolveThenableJob, PromiseBuiltinsAssembler) {
 
   BIND(&if_slow);
   {
-    TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+    auto context = Parameter<Context>(Descriptor::kContext);
     PromiseResolvingFunctions funcs = CreatePromiseResolvingFunctions(
         context, promise_to_resolve, FalseConstant(), native_context);
     Node *resolve = funcs.resolve, *reject = funcs.reject;
@@ -1138,11 +1134,11 @@ void PromiseBuiltinsAssembler::PromiseReactionJob(Node* context, Node* argument,
 
 // ES #sec-promisereactionjob
 TF_BUILTIN(PromiseFulfillReactionJob, PromiseBuiltinsAssembler) {
-  Node* const context = Parameter(Descriptor::kContext);
-  Node* const value = Parameter(Descriptor::kValue);
-  Node* const handler = Parameter(Descriptor::kHandler);
+  Node* const context = UntypedParameter(Descriptor::kContext);
+  Node* const value = UntypedParameter(Descriptor::kValue);
+  Node* const handler = UntypedParameter(Descriptor::kHandler);
   Node* const promise_or_capability =
-      Parameter(Descriptor::kPromiseOrCapability);
+      UntypedParameter(Descriptor::kPromiseOrCapability);
 
   PromiseReactionJob(context, value, handler, promise_or_capability,
                      PromiseReaction::kFulfill);
@@ -1150,11 +1146,11 @@ TF_BUILTIN(PromiseFulfillReactionJob, PromiseBuiltinsAssembler) {
 
 // ES #sec-promisereactionjob
 TF_BUILTIN(PromiseRejectReactionJob, PromiseBuiltinsAssembler) {
-  Node* const context = Parameter(Descriptor::kContext);
-  Node* const reason = Parameter(Descriptor::kReason);
-  Node* const handler = Parameter(Descriptor::kHandler);
+  Node* const context = UntypedParameter(Descriptor::kContext);
+  Node* const reason = UntypedParameter(Descriptor::kReason);
+  Node* const handler = UntypedParameter(Descriptor::kHandler);
   Node* const promise_or_capability =
-      Parameter(Descriptor::kPromiseOrCapability);
+      UntypedParameter(Descriptor::kPromiseOrCapability);
 
   PromiseReactionJob(context, reason, handler, promise_or_capability,
                      PromiseReaction::kReject);
@@ -1162,9 +1158,9 @@ TF_BUILTIN(PromiseRejectReactionJob, PromiseBuiltinsAssembler) {
 
 TF_BUILTIN(PromiseResolveTrampoline, PromiseBuiltinsAssembler) {
   //  1. Let C be the this value.
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* value = Parameter(Descriptor::kValue);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   // 2. If Type(C) is not Object, throw a TypeError exception.
   ThrowIfNotJSReceiver(context, CAST(receiver),
@@ -1175,9 +1171,9 @@ TF_BUILTIN(PromiseResolveTrampoline, PromiseBuiltinsAssembler) {
 }
 
 TF_BUILTIN(PromiseResolve, PromiseBuiltinsAssembler) {
-  TNode<JSReceiver> constructor = CAST(Parameter(Descriptor::kConstructor));
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto constructor = Parameter<JSReceiver>(Descriptor::kConstructor);
+  TNode<Object> value = Parameter(Descriptor::kValue);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   TNode<NativeContext> native_context = LoadNativeContext(context);
   TNode<JSFunction> promise_fun =
@@ -1253,9 +1249,9 @@ TF_BUILTIN(PromiseResolve, PromiseBuiltinsAssembler) {
 
 // ES6 #sec-getcapabilitiesexecutor-functions
 TF_BUILTIN(PromiseGetCapabilitiesExecutor, PromiseBuiltinsAssembler) {
-  Node* const resolve = Parameter(Descriptor::kResolve);
-  Node* const reject = Parameter(Descriptor::kReject);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const resolve = UntypedParameter(Descriptor::kResolve);
+  Node* const reject = UntypedParameter(Descriptor::kReject);
+  Node* const context = UntypedParameter(Descriptor::kContext);
 
   const TNode<PromiseCapability> capability =
       CAST(LoadContextElement(context, PromiseBuiltins::kCapabilitySlot));
@@ -1279,9 +1275,9 @@ TF_BUILTIN(PromiseGetCapabilitiesExecutor, PromiseBuiltinsAssembler) {
 
 TF_BUILTIN(PromiseReject, PromiseBuiltinsAssembler) {
   // 1. Let C be the this value.
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> reason = CAST(Parameter(Descriptor::kReason));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> receiver = Parameter(Descriptor::kReceiver);
+  TNode<Object> reason = Parameter(Descriptor::kReason);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   // 2. If Type(C) is not Object, throw a TypeError exception.
   ThrowIfNotJSReceiver(context, receiver, MessageTemplate::kCalledOnNonObject,
@@ -1346,7 +1342,7 @@ std::pair<Node*, Node*> PromiseBuiltinsAssembler::CreatePromiseFinallyFunctions(
 }
 
 TF_BUILTIN(PromiseValueThunkFinally, PromiseBuiltinsAssembler) {
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const context = UntypedParameter(Descriptor::kContext);
 
   const TNode<Object> value =
       LoadContextElement(context, PromiseBuiltins::kValueSlot);
@@ -1372,8 +1368,8 @@ Node* PromiseBuiltinsAssembler::CreateValueThunkFunction(Node* value,
 TF_BUILTIN(PromiseThenFinally, PromiseBuiltinsAssembler) {
   CSA_ASSERT_JS_ARGC_EQ(this, 1);
 
-  Node* const value = Parameter(Descriptor::kValue);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const value = UntypedParameter(Descriptor::kValue);
+  Node* const context = UntypedParameter(Descriptor::kContext);
 
   // 1. Let onFinally be F.[[OnFinally]].
   const TNode<HeapObject> on_finally =
@@ -1407,7 +1403,7 @@ TF_BUILTIN(PromiseThenFinally, PromiseBuiltinsAssembler) {
 }
 
 TF_BUILTIN(PromiseThrowerFinally, PromiseBuiltinsAssembler) {
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const context = UntypedParameter(Descriptor::kContext);
 
   const TNode<Object> reason =
       LoadContextElement(context, PromiseBuiltins::kValueSlot);
@@ -1434,8 +1430,8 @@ Node* PromiseBuiltinsAssembler::CreateThrowerFunction(Node* reason,
 TF_BUILTIN(PromiseCatchFinally, PromiseBuiltinsAssembler) {
   CSA_ASSERT_JS_ARGC_EQ(this, 1);
 
-  Node* const reason = Parameter(Descriptor::kReason);
-  Node* const context = Parameter(Descriptor::kContext);
+  Node* const reason = UntypedParameter(Descriptor::kReason);
+  Node* const context = UntypedParameter(Descriptor::kContext);
 
   // 1. Let onFinally be F.[[OnFinally]].
   const TNode<HeapObject> on_finally =
@@ -1472,9 +1468,9 @@ TF_BUILTIN(PromisePrototypeFinally, PromiseBuiltinsAssembler) {
   CSA_ASSERT_JS_ARGC_EQ(this, 1);
 
   // 1.  Let promise be the this value.
-  Node* const receiver = Parameter(Descriptor::kReceiver);
-  Node* const on_finally = Parameter(Descriptor::kOnFinally);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* const receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* const on_finally = UntypedParameter(Descriptor::kOnFinally);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   // 2. If Type(promise) is not Object, throw a TypeError exception.
   ThrowIfNotJSReceiver(context, CAST(receiver),
@@ -1547,9 +1543,9 @@ TF_BUILTIN(PromisePrototypeFinally, PromiseBuiltinsAssembler) {
 
 // ES #sec-promise-resolve-functions
 TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
-  const TNode<JSPromise> promise = CAST(Parameter(Descriptor::kPromise));
-  const TNode<Object> resolution = CAST(Parameter(Descriptor::kResolution));
-  const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  const auto promise = Parameter<JSPromise>(Descriptor::kPromise);
+  const TNode<Object> resolution = Parameter(Descriptor::kResolution);
+  const auto context = Parameter<Context>(Descriptor::kContext);
 
   Label do_enqueue(this), if_fulfill(this), if_reject(this, Label::kDeferred),
       if_runtime(this, Label::kDeferred);
@@ -1970,9 +1966,9 @@ void PromiseBuiltinsAssembler::Generate_PromiseAll(
 // ES#sec-promise.all
 // Promise.all ( iterable )
 TF_BUILTIN(PromiseAll, PromiseBuiltinsAssembler) {
-  TNode<Object> receiver = Cast(Parameter(Descriptor::kReceiver));
-  TNode<Context> context = Cast(Parameter(Descriptor::kContext));
-  TNode<Object> iterable = Cast(Parameter(Descriptor::kIterable));
+  TNode<Object> receiver = Parameter(Descriptor::kReceiver);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> iterable = Parameter(Descriptor::kIterable);
   Generate_PromiseAll(
       context, receiver, iterable,
       [this](TNode<Context> context, TNode<Smi> index,
@@ -1992,9 +1988,9 @@ TF_BUILTIN(PromiseAll, PromiseBuiltinsAssembler) {
 // ES#sec-promise.allsettled
 // Promise.allSettled ( iterable )
 TF_BUILTIN(PromiseAllSettled, PromiseBuiltinsAssembler) {
-  TNode<Object> receiver = Cast(Parameter(Descriptor::kReceiver));
-  TNode<Context> context = Cast(Parameter(Descriptor::kContext));
-  TNode<Object> iterable = Cast(Parameter(Descriptor::kIterable));
+  TNode<Object> receiver = Parameter(Descriptor::kReceiver);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> iterable = Parameter(Descriptor::kIterable);
   Generate_PromiseAll(
       context, receiver, iterable,
       [this](TNode<Context> context, TNode<Smi> index,
@@ -2130,9 +2126,9 @@ void PromiseBuiltinsAssembler::Generate_PromiseAllResolveElementClosure(
 }
 
 TF_BUILTIN(PromiseAllResolveElementClosure, PromiseBuiltinsAssembler) {
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<JSFunction> function = CAST(Parameter(Descriptor::kJSTarget));
+  TNode<Object> value = Parameter(Descriptor::kValue);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto function = Parameter<JSFunction>(Descriptor::kJSTarget);
 
   Generate_PromiseAllResolveElementClosure(
       context, value, function,
@@ -2142,9 +2138,9 @@ TF_BUILTIN(PromiseAllResolveElementClosure, PromiseBuiltinsAssembler) {
 }
 
 TF_BUILTIN(PromiseAllSettledResolveElementClosure, PromiseBuiltinsAssembler) {
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<JSFunction> function = CAST(Parameter(Descriptor::kJSTarget));
+  TNode<Object> value = Parameter(Descriptor::kValue);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto function = Parameter<JSFunction>(Descriptor::kJSTarget);
 
   Generate_PromiseAllResolveElementClosure(
       context, value, function,
@@ -2172,9 +2168,9 @@ TF_BUILTIN(PromiseAllSettledResolveElementClosure, PromiseBuiltinsAssembler) {
 }
 
 TF_BUILTIN(PromiseAllSettledRejectElementClosure, PromiseBuiltinsAssembler) {
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<JSFunction> function = CAST(Parameter(Descriptor::kJSTarget));
+  TNode<Object> value = Parameter(Descriptor::kValue);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto function = Parameter<JSFunction>(Descriptor::kJSTarget);
 
   Generate_PromiseAllResolveElementClosure(
       context, value, function,
@@ -2207,8 +2203,8 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
   IteratorBuiltinsAssembler iter_assembler(state());
   VARIABLE(var_exception, MachineRepresentation::kTagged, TheHoleConstant());
 
-  Node* const receiver = Parameter(Descriptor::kReceiver);
-  const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* const receiver = UntypedParameter(Descriptor::kReceiver);
+  const auto context = Parameter<Context>(Descriptor::kContext);
   ThrowIfNotJSReceiver(context, CAST(receiver),
                        MessageTemplate::kCalledOnNonObject, "Promise.race");
 
@@ -2233,7 +2229,7 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
 
   // Let iterator be GetIterator(iterable).
   // IfAbruptRejectPromise(iterator, promiseCapability).
-  Node* const iterable = Parameter(Descriptor::kIterable);
+  Node* const iterable = UntypedParameter(Descriptor::kIterable);
   IteratorRecord iterator = iter_assembler.GetIterator(
       context, iterable, &reject_promise, &var_exception);
 

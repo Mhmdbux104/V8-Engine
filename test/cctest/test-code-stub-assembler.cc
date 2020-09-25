@@ -133,7 +133,7 @@ TEST(NumberToString) {
   CodeStubAssembler m(asm_tester.state());
 
   {
-    TNode<Number> input = m.CAST(m.Parameter(0));
+    TNode<Number> input = m.CheckedParameter<Number>(0);
 
     Label bailout(&m);
     m.Return(m.NumberToString(input, &bailout));
@@ -213,8 +213,8 @@ TEST(ToUint32) {
   CodeStubAssembler m(asm_tester.state());
 
   const int kContextOffset = 2;
-  Node* const context = m.Parameter(kNumParams + kContextOffset);
-  Node* const input = m.Parameter(0);
+  Node* const context = m.UntypedParameter(kNumParams + kContextOffset);
+  Node* const input = m.UntypedParameter(0);
   m.Return(m.ToUint32(context, input));
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
@@ -335,9 +335,9 @@ TEST(ConvertToRelativeIndex) {
 
   enum Result { kFound, kNotFound };
   {
-    TNode<Number> index = m.CAST(m.Parameter(0));
-    TNode<Number> length_number = m.CAST(m.Parameter(1));
-    TNode<Number> expected_relative_index = m.CAST(m.Parameter(2));
+    TNode<Number> index = m.CheckedParameter<Number>(0);
+    TNode<Number> length_number = m.CheckedParameter<Number>(1);
+    TNode<Number> expected_relative_index = m.CheckedParameter<Number>(2);
 
     TNode<UintPtrT> length = m.ChangeUintPtrNumberToUintPtr(length_number);
     TNode<UintPtrT> expected =
@@ -484,7 +484,7 @@ TEST(JSFunction) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   CodeStubAssembler m(asm_tester.state());
   m.Return(m.SmiFromInt32(
-      m.Int32Add(m.SmiToInt32(m.Parameter(1)), m.SmiToInt32(m.Parameter(2)))));
+      m.Int32Add(m.SmiToInt32(m.UntypedParameter(1)), m.SmiToInt32(m.UntypedParameter(2)))));
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
@@ -500,7 +500,7 @@ TEST(ComputeIntegerHash) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   CodeStubAssembler m(asm_tester.state());
 
-  m.Return(m.SmiFromInt32(m.ComputeSeededHash(m.SmiUntag(m.Parameter(0)))));
+  m.Return(m.SmiFromInt32(m.ComputeSeededHash(m.SmiUntag(m.UntypedParameter(0)))));
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
@@ -523,8 +523,8 @@ TEST(ToString) {
   const int kNumParams = 1;
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   CodeStubAssembler m(asm_tester.state());
-  m.Return(m.ToStringImpl(m.CAST(m.Parameter(kNumParams + 2)),
-                          m.CAST(m.Parameter(0))));
+  m.Return(m.ToStringImpl(m.CheckedParameter<Context>(kNumParams + 2),
+                          m.CheckedParameter<Object>((0))));
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
@@ -585,10 +585,9 @@ TEST(TryToName) {
 
   enum Result { kKeyIsIndex, kKeyIsUnique, kBailout };
   {
-    Node* key = m.Parameter(0);
-    TNode<MaybeObject> expected_result =
-        m.UncheckedCast<MaybeObject>(m.Parameter(1));
-    TNode<Object> expected_arg = m.CAST(m.Parameter(2));
+    Node* key = m.UntypedParameter(0);
+    TNode<MaybeObject> expected_result = m.UncheckedParameter<MaybeObject>(1);
+    TNode<Object> expected_arg = m.CheckedParameter<Object>(2);
 
     Label passed(&m), failed(&m);
     Label if_keyisindex(&m), if_keyisunique(&m), if_bailout(&m);
@@ -803,7 +802,7 @@ void TestEntryToIndex() {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   CodeStubAssembler m(asm_tester.state());
   {
-    TNode<IntPtrT> entry = m.SmiUntag(m.Parameter(0));
+    TNode<IntPtrT> entry = m.SmiUntag(m.UntypedParameter(0));
     TNode<IntPtrT> result = m.EntryToIndex<Dictionary>(entry);
     m.Return(m.SmiTag(result));
   }
@@ -837,10 +836,10 @@ void TestNameDictionaryLookup() {
 
   enum Result { kFound, kNotFound };
   {
-    TNode<Dictionary> dictionary = m.CAST(m.Parameter(0));
-    TNode<Name> unique_name = m.CAST(m.Parameter(1));
-    TNode<Smi> expected_result = m.CAST(m.Parameter(2));
-    TNode<Object> expected_arg = m.CAST(m.Parameter(3));
+    TNode<Dictionary> dictionary = m.CAST(m.UntypedParameter(0));
+    TNode<Name> unique_name = m.CAST(m.UntypedParameter(1));
+    TNode<Smi> expected_result = m.CAST(m.UntypedParameter(2));
+    TNode<Object> expected_arg = m.CAST(m.UntypedParameter(3));
 
     Label passed(&m), failed(&m);
     Label if_found(&m), if_not_found(&m);
@@ -940,10 +939,10 @@ TEST(NumberDictionaryLookup) {
 
   enum Result { kFound, kNotFound };
   {
-    TNode<NumberDictionary> dictionary = m.CAST(m.Parameter(0));
-    TNode<IntPtrT> key = m.SmiUntag(m.Parameter(1));
-    TNode<Smi> expected_result = m.CAST(m.Parameter(2));
-    TNode<Object> expected_arg = m.CAST(m.Parameter(3));
+    TNode<NumberDictionary> dictionary = m.CAST(m.UntypedParameter(0));
+    TNode<IntPtrT> key = m.SmiUntag(m.UntypedParameter(1));
+    TNode<Smi> expected_result = m.CAST(m.UntypedParameter(2));
+    TNode<Object> expected_arg = m.CAST(m.UntypedParameter(3));
 
     Label passed(&m), failed(&m);
     Label if_found(&m), if_not_found(&m);
@@ -1030,10 +1029,10 @@ TEST(TransitionLookup) {
         : CodeStubAssembler(state) {}
 
     void Generate() {
-      TNode<TransitionArray> transitions = CAST(Parameter(0));
-      TNode<Name> name = CAST(Parameter(1));
-      TNode<Smi> expected_result = CAST(Parameter(2));
-      TNode<Object> expected_arg = CAST(Parameter(3));
+      auto transitions = CheckedParameter<TransitionArray>(0);
+      auto name = CheckedParameter<Name>(1);
+      auto expected_result = CheckedParameter<Smi>(2);
+      TNode<Object> expected_arg = CheckedParameter(3);
 
       Label passed(this), failed(this);
       Label if_found(this), if_not_found(this);
@@ -1204,10 +1203,10 @@ TEST(TryHasOwnProperty) {
 
   enum Result { kFound, kNotFound, kBailout };
   {
-    Node* object = m.Parameter(0);
-    Node* unique_name = m.Parameter(1);
+    Node* object = m.UntypedParameter(0);
+    Node* unique_name = m.UntypedParameter(1);
     TNode<MaybeObject> expected_result =
-        m.UncheckedCast<MaybeObject>(m.Parameter(2));
+        m.UncheckedCast<MaybeObject>(m.UntypedParameter(2));
 
     Label passed(&m), failed(&m);
     Label if_found(&m), if_not_found(&m), if_bailout(&m);
@@ -1398,9 +1397,9 @@ TEST(TryGetOwnProperty) {
   Handle<Symbol> not_found_symbol = factory->NewSymbol();
   Handle<Symbol> bailout_symbol = factory->NewSymbol();
   {
-    Node* object = m.Parameter(0);
-    Node* unique_name = m.Parameter(1);
-    Node* context = m.Parameter(kNumParams + 2);
+    Node* object = m.UntypedParameter(0);
+    Node* unique_name = m.UntypedParameter(1);
+    Node* context = m.UntypedParameter(kNumParams + 2);
 
     Variable var_value(&m, MachineRepresentation::kTagged);
     Label if_found(&m), if_not_found(&m), if_bailout(&m);
@@ -1618,10 +1617,10 @@ TEST(TryLookupElement) {
 
   enum Result { kFound, kAbsent, kNotFound, kBailout };
   {
-    Node* object = m.Parameter(0);
-    TNode<IntPtrT> index = m.SmiUntag(m.Parameter(1));
+    Node* object = m.UntypedParameter(0);
+    TNode<IntPtrT> index = m.SmiUntag(m.UntypedParameter(1));
     TNode<MaybeObject> expected_result =
-        m.UncheckedCast<MaybeObject>(m.Parameter(2));
+        m.UncheckedCast<MaybeObject>(m.UntypedParameter(2));
 
     Label passed(&m), failed(&m);
     Label if_found(&m), if_not_found(&m), if_bailout(&m), if_absent(&m);
@@ -1849,9 +1848,9 @@ TEST(AllocateJSObjectFromMap) {
   CodeStubAssembler m(asm_tester.state());
 
   {
-    Node* map = m.Parameter(0);
-    Node* properties = m.Parameter(1);
-    Node* elements = m.Parameter(2);
+    Node* map = m.UntypedParameter(0);
+    Node* properties = m.UntypedParameter(1);
+    Node* elements = m.UntypedParameter(2);
 
     TNode<JSObject> result =
         m.AllocateJSObjectFromMap(map, properties, elements);
@@ -1923,7 +1922,7 @@ TEST(AllocateNameDictionary) {
   CodeStubAssembler m(asm_tester.state());
 
   {
-    Node* capacity = m.Parameter(0);
+    Node* capacity = m.UntypedParameter(0);
     TNode<NameDictionary> result =
         m.AllocateNameDictionary(m.SmiUntag(capacity));
     m.Return(result);
@@ -1982,7 +1981,7 @@ TEST(PopAndReturnVariable) {
   // to those specified by the static descriptor. |kNumProgramaticParams| is
   // passed in as a parameter to the function so that it can't be recongized as
   // a constant.
-  m.PopAndReturn(m.SmiUntag(m.Parameter(1)), m.SmiConstant(Smi::FromInt(1234)));
+  m.PopAndReturn(m.SmiUntag(m.UntypedParameter(1)), m.SmiConstant(Smi::FromInt(1234)));
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   Handle<Object> result;
@@ -2003,7 +2002,7 @@ TEST(OneToTwoByteStringCopy) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   StringBuiltinsAssembler m(asm_tester.state());
 
-  m.CopyStringCharacters(m.Parameter(0), m.Parameter(1), m.IntPtrConstant(0),
+  m.CopyStringCharacters(m.UntypedParameter(0), m.UntypedParameter(1), m.IntPtrConstant(0),
                          m.IntPtrConstant(0), m.IntPtrConstant(5),
                          String::ONE_BYTE_ENCODING, String::TWO_BYTE_ENCODING);
   m.Return(m.SmiConstant(Smi::FromInt(0)));
@@ -2035,7 +2034,7 @@ TEST(OneToOneByteStringCopy) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   StringBuiltinsAssembler m(asm_tester.state());
 
-  m.CopyStringCharacters(m.Parameter(0), m.Parameter(1), m.IntPtrConstant(0),
+  m.CopyStringCharacters(m.UntypedParameter(0), m.UntypedParameter(1), m.IntPtrConstant(0),
                          m.IntPtrConstant(0), m.IntPtrConstant(5),
                          String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
   m.Return(m.SmiConstant(Smi::FromInt(0)));
@@ -2067,7 +2066,7 @@ TEST(OneToOneByteStringCopyNonZeroStart) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   StringBuiltinsAssembler m(asm_tester.state());
 
-  m.CopyStringCharacters(m.Parameter(0), m.Parameter(1), m.IntPtrConstant(0),
+  m.CopyStringCharacters(m.UntypedParameter(0), m.UntypedParameter(1), m.IntPtrConstant(0),
                          m.IntPtrConstant(3), m.IntPtrConstant(2),
                          String::ONE_BYTE_ENCODING, String::ONE_BYTE_ENCODING);
   m.Return(m.SmiConstant(Smi::FromInt(0)));
@@ -2096,7 +2095,7 @@ TEST(TwoToTwoByteStringCopy) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   StringBuiltinsAssembler m(asm_tester.state());
 
-  m.CopyStringCharacters(m.Parameter(0), m.Parameter(1), m.IntPtrConstant(0),
+  m.CopyStringCharacters(m.UntypedParameter(0), m.UntypedParameter(1), m.IntPtrConstant(0),
                          m.IntPtrConstant(0), m.IntPtrConstant(5),
                          String::TWO_BYTE_ENCODING, String::TWO_BYTE_ENCODING);
   m.Return(m.SmiConstant(Smi::FromInt(0)));
@@ -2455,7 +2454,7 @@ TEST(AllocateAndInitJSPromise) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  Node* const context = m.Parameter(kNumParams + 2);
+  Node* const context = m.UntypedParameter(kNumParams + 2);
   const TNode<JSPromise> promise = m.AllocateAndInitJSPromise(m.CAST(context));
   m.Return(promise);
 
@@ -2472,7 +2471,7 @@ TEST(AllocateAndSetJSPromise) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  Node* const context = m.Parameter(kNumParams + 2);
+  Node* const context = m.UntypedParameter(kNumParams + 2);
   const TNode<JSPromise> promise = m.AllocateAndSetJSPromise(
       m.CAST(context), v8::Promise::kRejected, m.SmiConstant(1));
   m.Return(promise);
@@ -2494,7 +2493,7 @@ TEST(IsSymbol) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   CodeStubAssembler m(asm_tester.state());
 
-  Node* const symbol = m.Parameter(0);
+  Node* const symbol = m.UntypedParameter(0);
   m.Return(m.SelectBooleanConstant(m.IsSymbol(symbol)));
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
@@ -2513,7 +2512,7 @@ TEST(IsPrivateSymbol) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   CodeStubAssembler m(asm_tester.state());
 
-  Node* const symbol = m.Parameter(0);
+  Node* const symbol = m.UntypedParameter(0);
   m.Return(m.SelectBooleanConstant(m.IsPrivateSymbol(symbol)));
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
@@ -2535,7 +2534,7 @@ TEST(PromiseHasHandler) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  Node* const context = m.Parameter(kNumParams + 2);
+  Node* const context = m.UntypedParameter(kNumParams + 2);
   const TNode<JSPromise> promise =
       m.AllocateAndInitJSPromise(m.CAST(context), m.UndefinedConstant());
   m.Return(m.SelectBooleanConstant(m.PromiseHasHandler(promise)));
@@ -2553,7 +2552,7 @@ TEST(CreatePromiseResolvingFunctionsContext) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  Node* const context = m.Parameter(kNumParams + 2);
+  Node* const context = m.UntypedParameter(kNumParams + 2);
   const TNode<NativeContext> native_context = m.LoadNativeContext(context);
   const TNode<JSPromise> promise =
       m.AllocateAndInitJSPromise(m.CAST(context), m.UndefinedConstant());
@@ -2581,7 +2580,7 @@ TEST(CreatePromiseResolvingFunctions) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  Node* const context = m.Parameter(kNumParams + 2);
+  Node* const context = m.UntypedParameter(kNumParams + 2);
   const TNode<NativeContext> native_context = m.LoadNativeContext(context);
   const TNode<JSPromise> promise =
       m.AllocateAndInitJSPromise(m.CAST(context), m.UndefinedConstant());
@@ -2609,7 +2608,7 @@ TEST(NewElementsCapacity) {
   CodeAssemblerTester asm_tester(isolate, 1);
   CodeStubAssembler m(asm_tester.state());
   m.Return(m.SmiTag(m.CalculateNewElementsCapacity(
-      m.SmiUntag(m.Parameter(0)), CodeStubAssembler::INTPTR_PARAMETERS)));
+      m.SmiUntag(m.UntypedParameter(0)), CodeStubAssembler::INTPTR_PARAMETERS)));
 
   FunctionTester ft(asm_tester.GenerateCode(), 1);
   Handle<Smi> test_value = Handle<Smi>(Smi::FromInt(0), isolate);
@@ -2638,7 +2637,7 @@ TEST(NewElementsCapacitySmi) {
   Isolate* isolate(CcTest::InitIsolateOnce());
   CodeAssemblerTester asm_tester(isolate, 1);
   CodeStubAssembler m(asm_tester.state());
-  m.Return(m.CalculateNewElementsCapacity(m.Parameter(0),
+  m.Return(m.CalculateNewElementsCapacity(m.UntypedParameter(0),
                                           CodeStubAssembler::SMI_PARAMETERS));
 
   FunctionTester ft(asm_tester.GenerateCode(), 1);
@@ -2671,7 +2670,7 @@ TEST(AllocateFunctionWithMapAndContext) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  Node* const context = m.Parameter(kNumParams + 2);
+  Node* const context = m.UntypedParameter(kNumParams + 2);
   const TNode<NativeContext> native_context = m.LoadNativeContext(context);
   const TNode<JSPromise> promise =
       m.AllocateAndInitJSPromise(m.CAST(context), m.UndefinedConstant());
@@ -2709,7 +2708,7 @@ TEST(CreatePromiseGetCapabilitiesExecutorContext) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   PromiseBuiltinsAssembler m(asm_tester.state());
 
-  Node* const context = m.Parameter(kNumParams + 2);
+  Node* const context = m.UntypedParameter(kNumParams + 2);
   const TNode<NativeContext> native_context = m.LoadNativeContext(context);
 
   const TNode<Map> map = m.PromiseCapabilityMapConstant();
@@ -2744,7 +2743,7 @@ TEST(NewPromiseCapability) {
     CodeAssemblerTester asm_tester(isolate, kNumParams);
     PromiseBuiltinsAssembler m(asm_tester.state());
 
-    Node* const context = m.Parameter(kNumParams + 2);
+    Node* const context = m.UntypedParameter(kNumParams + 2);
     const TNode<NativeContext> native_context = m.LoadNativeContext(context);
     const TNode<Object> promise_constructor =
         m.LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
@@ -2789,9 +2788,9 @@ TEST(NewPromiseCapability) {
     CodeAssemblerTester asm_tester(isolate, kNumParams);
     PromiseBuiltinsAssembler m(asm_tester.state());
 
-    Node* const context = m.Parameter(kNumParams + 2);
+    Node* const context = m.UntypedParameter(kNumParams + 2);
 
-    Node* const constructor = m.Parameter(1);
+    Node* const constructor = m.UntypedParameter(1);
     const TNode<Oddball> debug_event = m.TrueConstant();
     const TNode<Object> capability = m.CallBuiltin(
         Builtins::kNewPromiseCapability, context, constructor, debug_event);
@@ -3029,9 +3028,9 @@ TEST(LoadJSArrayElementsMap) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    Node* context = m.Parameter(kNumParams + 2);
+    Node* context = m.UntypedParameter(kNumParams + 2);
     TNode<NativeContext> native_context = m.LoadNativeContext(context);
-    TNode<Int32T> kind = m.SmiToInt32(m.Parameter(0));
+    TNode<Int32T> kind = m.SmiToInt32(m.UntypedParameter(0));
     m.Return(m.LoadJSArrayElementsMap(kind, native_context));
   }
 
@@ -3055,7 +3054,7 @@ TEST(AllocateStruct) {
   CodeStubAssembler m(asm_tester.state());
 
   {
-    Node* map = m.Parameter(0);
+    Node* map = m.UntypedParameter(0);
     Node* result = m.AllocateStruct(map);
 
     m.Return(result);
@@ -3091,7 +3090,7 @@ TEST(GotoIfNotWhiteSpaceOrLineTerminator) {
   {  // Returns true if whitespace, false otherwise.
     Label if_not_whitespace(&m);
 
-    m.GotoIfNotWhiteSpaceOrLineTerminator(m.SmiToInt32(m.Parameter(0)),
+    m.GotoIfNotWhiteSpaceOrLineTerminator(m.SmiToInt32(m.UntypedParameter(0)),
                                           &if_not_whitespace);
     m.Return(m.TrueConstant());
 
@@ -3119,7 +3118,7 @@ TEST(BranchIfNumberRelationalComparison) {
     CodeStubAssembler m(asm_tester.state());
     Label return_true(&m), return_false(&m);
     m.BranchIfNumberRelationalComparison(Operation::kGreaterThanOrEqual,
-                                         m.Parameter(0), m.Parameter(1),
+                                         m.UntypedParameter(0), m.UntypedParameter(1),
                                          &return_true, &return_false);
     m.BIND(&return_true);
     m.Return(m.BooleanConstant(true));
@@ -3147,7 +3146,7 @@ TEST(IsNumberArrayIndex) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    TNode<Number> number = m.CAST(m.Parameter(0));
+    TNode<Number> number = m.CAST(m.UntypedParameter(0));
     m.Return(
         m.SmiFromInt32(m.UncheckedCast<Int32T>(m.IsNumberArrayIndex(number))));
   }
@@ -3195,14 +3194,14 @@ TEST(NumberMinMax) {
   CodeAssemblerTester asm_tester_min(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester_min.state());
-    m.Return(m.NumberMin(m.Parameter(0), m.Parameter(1)));
+    m.Return(m.NumberMin(m.UntypedParameter(0), m.UntypedParameter(1)));
   }
   FunctionTester ft_min(asm_tester_min.GenerateCode(), kNumParams);
 
   CodeAssemblerTester asm_tester_max(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester_max.state());
-    m.Return(m.NumberMax(m.Parameter(0), m.Parameter(1)));
+    m.Return(m.NumberMax(m.UntypedParameter(0), m.UntypedParameter(1)));
   }
   FunctionTester ft_max(asm_tester_max.GenerateCode(), kNumParams);
 
@@ -3251,14 +3250,14 @@ TEST(NumberAddSub) {
   CodeAssemblerTester asm_tester_add(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester_add.state());
-    m.Return(m.NumberAdd(m.Parameter(0), m.Parameter(1)));
+    m.Return(m.NumberAdd(m.UntypedParameter(0), m.UntypedParameter(1)));
   }
   FunctionTester ft_add(asm_tester_add.GenerateCode(), kNumParams);
 
   CodeAssemblerTester asm_tester_sub(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester_sub.state());
-    m.Return(m.NumberSub(m.Parameter(0), m.Parameter(1)));
+    m.Return(m.NumberSub(m.UntypedParameter(0), m.UntypedParameter(1)));
   }
   FunctionTester ft_sub(asm_tester_sub.GenerateCode(), kNumParams);
 
@@ -3295,7 +3294,7 @@ TEST(CloneEmptyFixedArray) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    m.Return(m.CloneFixedArray(m.CAST(m.Parameter(0))));
+    m.Return(m.CloneFixedArray(m.CAST(m.UntypedParameter(0))));
   }
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
@@ -3312,7 +3311,7 @@ TEST(CloneFixedArray) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    m.Return(m.CloneFixedArray(m.CAST(m.Parameter(0))));
+    m.Return(m.CloneFixedArray(m.CAST(m.UntypedParameter(0))));
   }
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
@@ -3334,7 +3333,7 @@ TEST(CloneFixedArrayCOW) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    m.Return(m.CloneFixedArray(m.CAST(m.Parameter(0))));
+    m.Return(m.CloneFixedArray(m.CAST(m.UntypedParameter(0))));
   }
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
@@ -3354,7 +3353,7 @@ TEST(ExtractFixedArrayCOWForceCopy) {
     CodeStubAssembler m(asm_tester.state());
     CodeStubAssembler::ExtractFixedArrayFlags flags;
     flags |= CodeStubAssembler::ExtractFixedArrayFlag::kAllFixedArrays;
-    m.Return(m.ExtractFixedArray(m.Parameter(0), m.SmiConstant(0), nullptr,
+    m.Return(m.ExtractFixedArray(m.UntypedParameter(0), m.SmiConstant(0), nullptr,
                                  nullptr, flags,
                                  CodeStubAssembler::SMI_PARAMETERS));
   }
@@ -3383,7 +3382,7 @@ TEST(ExtractFixedArraySimple) {
     CodeStubAssembler::ExtractFixedArrayFlags flags;
     flags |= CodeStubAssembler::ExtractFixedArrayFlag::kAllFixedArrays;
     flags |= CodeStubAssembler::ExtractFixedArrayFlag::kDontCopyCOW;
-    m.Return(m.ExtractFixedArray(m.Parameter(0), m.Parameter(1), m.Parameter(2),
+    m.Return(m.ExtractFixedArray(m.UntypedParameter(0), m.UntypedParameter(1), m.UntypedParameter(2),
                                  nullptr, flags,
                                  CodeStubAssembler::SMI_PARAMETERS));
   }
@@ -3410,7 +3409,7 @@ TEST(ExtractFixedArraySimpleSmiConstant) {
     CodeStubAssembler::ExtractFixedArrayFlags flags;
     flags |= CodeStubAssembler::ExtractFixedArrayFlag::kAllFixedArrays;
     flags |= CodeStubAssembler::ExtractFixedArrayFlag::kDontCopyCOW;
-    m.Return(m.ExtractFixedArray(m.Parameter(0), m.SmiConstant(1),
+    m.Return(m.ExtractFixedArray(m.UntypedParameter(0), m.SmiConstant(1),
                                  m.SmiConstant(2), nullptr, flags,
                                  CodeStubAssembler::SMI_PARAMETERS));
   }
@@ -3434,7 +3433,7 @@ TEST(ExtractFixedArraySimpleIntPtrConstant) {
     CodeStubAssembler::ExtractFixedArrayFlags flags;
     flags |= CodeStubAssembler::ExtractFixedArrayFlag::kAllFixedArrays;
     flags |= CodeStubAssembler::ExtractFixedArrayFlag::kDontCopyCOW;
-    m.Return(m.ExtractFixedArray(m.Parameter(0), m.IntPtrConstant(1),
+    m.Return(m.ExtractFixedArray(m.UntypedParameter(0), m.IntPtrConstant(1),
                                  m.IntPtrConstant(2), nullptr, flags,
                                  CodeStubAssembler::INTPTR_PARAMETERS));
   }
@@ -3456,7 +3455,7 @@ TEST(ExtractFixedArraySimpleIntPtrConstantNoDoubles) {
   {
     CodeStubAssembler m(asm_tester.state());
     m.Return(m.ExtractFixedArray(
-        m.Parameter(0), m.IntPtrConstant(1), m.IntPtrConstant(2), nullptr,
+        m.UntypedParameter(0), m.IntPtrConstant(1), m.IntPtrConstant(2), nullptr,
         CodeStubAssembler::ExtractFixedArrayFlag::kFixedArrays,
         CodeStubAssembler::INTPTR_PARAMETERS));
   }
@@ -3477,9 +3476,9 @@ TEST(ExtractFixedArraySimpleIntPtrParameters) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    TNode<IntPtrT> p1_untagged = m.SmiUntag(m.Parameter(1));
-    TNode<IntPtrT> p2_untagged = m.SmiUntag(m.Parameter(2));
-    m.Return(m.ExtractFixedArray(m.Parameter(0), p1_untagged, p2_untagged));
+    TNode<IntPtrT> p1_untagged = m.SmiUntag(m.UntypedParameter(1));
+    TNode<IntPtrT> p2_untagged = m.SmiUntag(m.UntypedParameter(2));
+    m.Return(m.ExtractFixedArray(m.UntypedParameter(0), p1_untagged, p2_untagged));
   }
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
@@ -3521,13 +3520,13 @@ TEST(SingleInputPhiElimination) {
     Variable temp2(&m, MachineRepresentation::kTagged);
     Label temp_label(&m, {&temp1, &temp2});
     Label end_label(&m, {&temp1, &temp2});
-    temp1.Bind(m.Parameter(1));
-    temp2.Bind(m.Parameter(1));
-    m.Branch(m.TaggedEqual(m.UncheckedCast<Object>(m.Parameter(0)),
-                           m.UncheckedCast<Object>(m.Parameter(1))),
+    temp1.Bind(m.UntypedParameter(1));
+    temp2.Bind(m.UntypedParameter(1));
+    m.Branch(m.TaggedEqual(m.UncheckedCast<Object>(m.UntypedParameter(0)),
+                           m.UncheckedCast<Object>(m.UntypedParameter(1))),
              &end_label, &temp_label);
-    temp1.Bind(m.Parameter(2));
-    temp2.Bind(m.Parameter(2));
+    temp1.Bind(m.UntypedParameter(2));
+    temp2.Bind(m.UntypedParameter(2));
     m.BIND(&temp_label);
     m.Goto(&end_label);
     m.BIND(&end_label);
@@ -3544,7 +3543,7 @@ TEST(SmallOrderedHashMapAllocate) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    TNode<Smi> capacity = m.CAST(m.Parameter(0));
+    TNode<Smi> capacity = m.CAST(m.UntypedParameter(0));
     m.Return(m.AllocateSmallOrderedHashTable<SmallOrderedHashMap>(
         m.SmiToIntPtr(capacity)));
   }
@@ -3583,7 +3582,7 @@ TEST(SmallOrderedHashSetAllocate) {
   CodeAssemblerTester asm_tester(isolate, kNumParams);
   {
     CodeStubAssembler m(asm_tester.state());
-    TNode<Smi> capacity = m.CAST(m.Parameter(0));
+    TNode<Smi> capacity = m.CAST(m.UntypedParameter(0));
     m.Return(m.AllocateSmallOrderedHashTable<SmallOrderedHashSet>(
         m.SmiToIntPtr(capacity)));
   }
@@ -3623,7 +3622,7 @@ TEST(IsDoubleElementsKind) {
   {
     CodeStubAssembler m(ft_tester.state());
     m.Return(m.SmiFromInt32(m.UncheckedCast<Int32T>(
-        m.IsDoubleElementsKind(m.SmiToInt32(m.Parameter(0))))));
+        m.IsDoubleElementsKind(m.SmiToInt32(m.UntypedParameter(0))))));
   }
   FunctionTester ft(ft_tester.GenerateCode(), kNumParams);
   CHECK_EQ(
@@ -3672,8 +3671,8 @@ TEST(TestCallBuiltinInlineTrampoline) {
   CodeStubAssembler m(asm_tester.state());
 
   const int kContextOffset = 2;
-  Node* str = m.Parameter(0);
-  Node* context = m.Parameter(kNumParams + kContextOffset);
+  Node* str = m.UntypedParameter(0);
+  Node* context = m.UntypedParameter(kNumParams + kContextOffset);
 
   TNode<Smi> index = m.SmiConstant(2);
 
@@ -3698,8 +3697,8 @@ DISABLED_TEST(TestCallBuiltinIndirectLoad) {
   CodeStubAssembler m(asm_tester.state());
 
   const int kContextOffset = 2;
-  Node* str = m.Parameter(0);
-  Node* context = m.Parameter(kNumParams + kContextOffset);
+  Node* str = m.UntypedParameter(0);
+  Node* context = m.UntypedParameter(kNumParams + kContextOffset);
 
   TNode<Smi> index = m.SmiConstant(2);
 
@@ -3728,7 +3727,7 @@ TEST(InstructionSchedulingCallerSavedRegisters) {
   CodeStubAssembler m(asm_tester.state());
 
   {
-    Node* x = m.SmiUntag(m.Parameter(0));
+    Node* x = m.SmiUntag(m.UntypedParameter(0));
     Node* y = m.WordOr(m.WordShr(x, 1), m.IntPtrConstant(1));
     TNode<ExternalReference> isolate_ptr =
         m.ExternalConstant(ExternalReference::isolate_address(isolate));

@@ -187,20 +187,20 @@ compiler::Node* HandlerBuiltinsAssembler::EmitKeyedSloppyArguments(
 }
 
 TF_BUILTIN(LoadIC_StringLength, CodeStubAssembler) {
-  Node* string = Parameter(Descriptor::kReceiver);
+  Node* string = UntypedParameter(Descriptor::kReceiver);
   Return(LoadStringLengthAsSmi(string));
 }
 
 TF_BUILTIN(LoadIC_StringWrapperLength, CodeStubAssembler) {
-  TNode<JSPrimitiveWrapper> value = CAST(Parameter(Descriptor::kReceiver));
+  auto value = Parameter<JSPrimitiveWrapper>(Descriptor::kReceiver);
   TNode<String> string = CAST(LoadJSPrimitiveWrapperValue(value));
   Return(LoadStringLengthAsSmi(string));
 }
 
 TF_BUILTIN(KeyedLoadIC_Slow, CodeStubAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* name = Parameter(Descriptor::kName);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* name = UntypedParameter(Descriptor::kName);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   TailCallRuntime(Runtime::kGetProperty, context, receiver, name);
 }
@@ -219,10 +219,10 @@ void Builtins::Generate_StoreIC_NoFeedback(
 // descriptor.
 void HandlerBuiltinsAssembler::Generate_KeyedStoreIC_Slow() {
   using Descriptor = StoreWithVectorDescriptor;
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* name = Parameter(Descriptor::kName);
-  Node* value = Parameter(Descriptor::kValue);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* name = UntypedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   // The slow case calls into the runtime to complete the store without causing
   // an IC miss that would otherwise cause a transition to the generic stub.
@@ -252,10 +252,10 @@ TF_BUILTIN(KeyedStoreIC_Slow_NoTransitionHandleCOW, HandlerBuiltinsAssembler) {
 
 void HandlerBuiltinsAssembler::Generate_StoreInArrayLiteralIC_Slow() {
   using Descriptor = StoreWithVectorDescriptor;
-  Node* array = Parameter(Descriptor::kReceiver);
-  Node* index = Parameter(Descriptor::kName);
-  Node* value = Parameter(Descriptor::kValue);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* array = UntypedParameter(Descriptor::kReceiver);
+  Node* index = UntypedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  Node* context = UntypedParameter(Descriptor::kContext);
   TailCallRuntime(Runtime::kStoreInArrayLiteralIC_Slow, context, value, array,
                   index);
 }
@@ -350,13 +350,13 @@ void HandlerBuiltinsAssembler::DispatchForElementsKindTransition(
 void HandlerBuiltinsAssembler::Generate_ElementsTransitionAndStore(
     KeyedAccessStoreMode store_mode) {
   using Descriptor = StoreTransitionDescriptor;
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* key = Parameter(Descriptor::kName);
-  Node* value = Parameter(Descriptor::kValue);
-  Node* map = Parameter(Descriptor::kMap);
-  Node* slot = Parameter(Descriptor::kSlot);
-  Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* key = UntypedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  Node* map = UntypedParameter(Descriptor::kMap);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Comment("ElementsTransitionAndStore: store_mode=", store_mode);
 
@@ -482,12 +482,12 @@ void HandlerBuiltinsAssembler::DispatchByElementsKind(
 void HandlerBuiltinsAssembler::Generate_StoreFastElementIC(
     KeyedAccessStoreMode store_mode) {
   using Descriptor = StoreWithVectorDescriptor;
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* key = Parameter(Descriptor::kName);
-  Node* value = Parameter(Descriptor::kValue);
-  Node* slot = Parameter(Descriptor::kSlot);
-  Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* key = UntypedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Comment("StoreFastElementStub: store_mode=", store_mode);
 
@@ -533,11 +533,11 @@ TF_BUILTIN(StoreFastElementIC_NoTransitionHandleCOW, HandlerBuiltinsAssembler) {
 }
 
 TF_BUILTIN(LoadIC_FunctionPrototype, CodeStubAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* name = Parameter(Descriptor::kName);
-  Node* slot = Parameter(Descriptor::kSlot);
-  Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* name = UntypedParameter(Descriptor::kName);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Label miss(this, Label::kDeferred);
   Return(LoadJSFunctionPrototype(CAST(receiver), &miss));
@@ -547,12 +547,12 @@ TF_BUILTIN(LoadIC_FunctionPrototype, CodeStubAssembler) {
 }
 
 TF_BUILTIN(StoreGlobalIC_Slow, CodeStubAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* name = Parameter(Descriptor::kName);
-  Node* value = Parameter(Descriptor::kValue);
-  Node* slot = Parameter(Descriptor::kSlot);
-  Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* name = UntypedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   // The slow case calls into the runtime to complete the store without causing
   // an IC miss that would otherwise cause a transition to the generic stub.
@@ -561,11 +561,11 @@ TF_BUILTIN(StoreGlobalIC_Slow, CodeStubAssembler) {
 }
 
 TF_BUILTIN(KeyedLoadIC_SloppyArguments, HandlerBuiltinsAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* key = Parameter(Descriptor::kName);
-  Node* slot = Parameter(Descriptor::kSlot);
-  Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* key = UntypedParameter(Descriptor::kName);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Label miss(this);
 
@@ -582,12 +582,12 @@ TF_BUILTIN(KeyedLoadIC_SloppyArguments, HandlerBuiltinsAssembler) {
 
 void HandlerBuiltinsAssembler::Generate_KeyedStoreIC_SloppyArguments() {
   using Descriptor = StoreWithVectorDescriptor;
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* key = Parameter(Descriptor::kName);
-  Node* value = Parameter(Descriptor::kValue);
-  Node* slot = Parameter(Descriptor::kSlot);
-  Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* key = UntypedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Label miss(this);
 
@@ -619,11 +619,11 @@ TF_BUILTIN(KeyedStoreIC_SloppyArguments_NoTransitionHandleCOW,
 }
 
 TF_BUILTIN(LoadIndexedInterceptorIC, CodeStubAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* key = Parameter(Descriptor::kName);
-  Node* slot = Parameter(Descriptor::kSlot);
-  Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* key = UntypedParameter(Descriptor::kName);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Label if_keyispositivesmi(this), if_keyisinvalid(this);
   Branch(TaggedIsPositiveSmi(key), &if_keyispositivesmi, &if_keyisinvalid);
@@ -636,11 +636,11 @@ TF_BUILTIN(LoadIndexedInterceptorIC, CodeStubAssembler) {
 }
 
 TF_BUILTIN(KeyedHasIC_SloppyArguments, HandlerBuiltinsAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* key = Parameter(Descriptor::kName);
-  Node* slot = Parameter(Descriptor::kSlot);
-  Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* key = UntypedParameter(Descriptor::kName);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Label miss(this);
 
@@ -656,11 +656,11 @@ TF_BUILTIN(KeyedHasIC_SloppyArguments, HandlerBuiltinsAssembler) {
 }
 
 TF_BUILTIN(HasIndexedInterceptorIC, CodeStubAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* key = Parameter(Descriptor::kName);
-  Node* slot = Parameter(Descriptor::kSlot);
-  Node* vector = Parameter(Descriptor::kVector);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* key = UntypedParameter(Descriptor::kName);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Label if_keyispositivesmi(this), if_keyisinvalid(this);
   Branch(TaggedIsPositiveSmi(key), &if_keyispositivesmi, &if_keyisinvalid);
@@ -673,9 +673,9 @@ TF_BUILTIN(HasIndexedInterceptorIC, CodeStubAssembler) {
 }
 
 TF_BUILTIN(HasIC_Slow, CodeStubAssembler) {
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  Node* name = Parameter(Descriptor::kName);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  Node* name = UntypedParameter(Descriptor::kName);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   TailCallRuntime(Runtime::kHasProperty, context, receiver, name);
 }

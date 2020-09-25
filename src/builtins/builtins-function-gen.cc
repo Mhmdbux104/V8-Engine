@@ -16,9 +16,9 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
   Label slow(this);
 
   TNode<Int32T> argc =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+      UncheckedParameter<Int32T>(Descriptor::kJSActualArgumentsCount);
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> new_target = Parameter(Descriptor::kJSNewTarget);
 
   CodeStubArguments args(this, argc);
 
@@ -191,9 +191,9 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
 
 // ES6 #sec-function.prototype-@@hasinstance
 TF_BUILTIN(FunctionPrototypeHasInstance, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> f = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> v = CAST(Parameter(Descriptor::kV));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> f = Parameter(Descriptor::kReceiver);
+  TNode<Object> v = Parameter(Descriptor::kV);
   TNode<Oddball> result = OrdinaryHasInstance(context, f, v);
   Return(result);
 }

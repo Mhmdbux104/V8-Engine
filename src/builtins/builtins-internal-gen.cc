@@ -29,7 +29,7 @@ void Builtins::Generate_StackCheck(MacroAssembler* masm) {
 // TurboFan support builtins.
 
 TF_BUILTIN(CopyFastSmiOrObjectElements, CodeStubAssembler) {
-  TNode<JSObject> js_object = CAST(Parameter(Descriptor::kObject));
+  auto js_object = Parameter<JSObject>(Descriptor::kObject);
 
   // Load the {object}s elements.
   TNode<FixedArrayBase> source =
@@ -41,9 +41,9 @@ TF_BUILTIN(CopyFastSmiOrObjectElements, CodeStubAssembler) {
 }
 
 TF_BUILTIN(GrowFastDoubleElements, CodeStubAssembler) {
-  Node* object = Parameter(Descriptor::kObject);
-  Node* key = Parameter(Descriptor::kKey);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* object = UntypedParameter(Descriptor::kObject);
+  Node* key = UntypedParameter(Descriptor::kKey);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Label runtime(this, Label::kDeferred);
   TNode<FixedArrayBase> elements = LoadElements(object);
@@ -56,9 +56,9 @@ TF_BUILTIN(GrowFastDoubleElements, CodeStubAssembler) {
 }
 
 TF_BUILTIN(GrowFastSmiOrObjectElements, CodeStubAssembler) {
-  Node* object = Parameter(Descriptor::kObject);
-  Node* key = Parameter(Descriptor::kKey);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* object = UntypedParameter(Descriptor::kObject);
+  Node* key = UntypedParameter(Descriptor::kKey);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   Label runtime(this, Label::kDeferred);
   TNode<FixedArrayBase> elements = LoadElements(object);
@@ -71,10 +71,10 @@ TF_BUILTIN(GrowFastSmiOrObjectElements, CodeStubAssembler) {
 }
 
 TF_BUILTIN(NewArgumentsElements, CodeStubAssembler) {
-  Node* frame = Parameter(Descriptor::kFrame);
-  TNode<IntPtrT> length = SmiToIntPtr(Parameter(Descriptor::kLength));
+  Node* frame = UntypedParameter(Descriptor::kFrame);
+  TNode<IntPtrT> length = SmiToIntPtr(Parameter<Smi>(Descriptor::kLength));
   TNode<IntPtrT> mapped_count =
-      SmiToIntPtr(Parameter(Descriptor::kMappedCount));
+      SmiToIntPtr(Parameter<Smi>(Descriptor::kMappedCount));
 
   // Check if we can allocate in new space.
   ElementsKind kind = PACKED_ELEMENTS;
@@ -173,11 +173,10 @@ TF_BUILTIN(ReturnReceiver, CodeStubAssembler) {
 
 TF_BUILTIN(DebugBreakTrampoline, CodeStubAssembler) {
   Label tailcall_to_shared(this);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
-  TNode<Int32T> arg_count =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount));
-  TNode<JSFunction> function = CAST(Parameter(Descriptor::kJSTarget));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> new_target = Parameter(Descriptor::kJSNewTarget);
+  auto arg_count = UncheckedParameter<Int32T>(Descriptor::kJSActualArgumentsCount);
+  auto function = Parameter<JSFunction>(Descriptor::kJSTarget);
 
   // Check break-at-entry flag on the debug info.
   TNode<SharedFunctionInfo> shared =
@@ -401,7 +400,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
   Label incremental_wb(this);
   Label exit(this);
 
-  Node* remembered_set = Parameter(Descriptor::kRememberedSet);
+  Node* remembered_set = UntypedParameter(Descriptor::kRememberedSet);
   Branch(ShouldEmitRememberSet(remembered_set), &generational_wb,
          &incremental_wb);
 
@@ -416,7 +415,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
     // `kPointersToHereAreInterestingMask` in
     // `src/compiler/<arch>/code-generator-<arch>.cc` before calling this stub,
     // which serves as the cross generation checking.
-    TNode<IntPtrT> slot = UncheckedCast<IntPtrT>(Parameter(Descriptor::kSlot));
+    TNode<IntPtrT> slot = UncheckedParameter<IntPtrT>(Descriptor::kSlot);
     Branch(IsMarking(), &test_old_to_young_flags, &store_buffer_exit);
 
     BIND(&test_old_to_young_flags);
@@ -440,7 +439,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
 
     BIND(&store_buffer_exit);
     {
-      Node* fp_mode = Parameter(Descriptor::kFPMode);
+      Node* fp_mode = UntypedParameter(Descriptor::kFPMode);
       TNode<IntPtrT> object =
           BitcastTaggedToWord(Parameter(Descriptor::kObject));
       InsertIntoRememberedSetAndGoto(object, slot, fp_mode, &exit);
@@ -448,7 +447,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
 
     BIND(&store_buffer_incremental_wb);
     {
-      Node* fp_mode = Parameter(Descriptor::kFPMode);
+      Node* fp_mode = UntypedParameter(Descriptor::kFPMode);
       TNode<IntPtrT> object =
           BitcastTaggedToWord(Parameter(Descriptor::kObject));
       InsertIntoRememberedSetAndGoto(object, slot, fp_mode, &incremental_wb);
@@ -459,7 +458,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
   {
     Label call_incremental_wb(this);
 
-    TNode<IntPtrT> slot = UncheckedCast<IntPtrT>(Parameter(Descriptor::kSlot));
+    TNode<IntPtrT> slot = UncheckedParameter<IntPtrT>(Descriptor::kSlot);
     TNode<IntPtrT> value =
         BitcastTaggedToWord(Load(MachineType::TaggedPointer(), slot));
 
@@ -483,7 +482,7 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
           ExternalReference::incremental_marking_record_write_function());
       TNode<ExternalReference> isolate_constant =
           ExternalConstant(ExternalReference::isolate_address(isolate()));
-      Node* fp_mode = Parameter(Descriptor::kFPMode);
+      Node* fp_mode = UntypedParameter(Descriptor::kFPMode);
       TNode<IntPtrT> object =
           BitcastTaggedToWord(Parameter(Descriptor::kObject));
       CallCFunction3WithCallerSavedRegistersMode(
@@ -505,9 +504,9 @@ TF_BUILTIN(EphemeronKeyBarrier, RecordWriteCodeStubAssembler) {
       ExternalReference::ephemeron_key_write_barrier_function());
   TNode<ExternalReference> isolate_constant =
       ExternalConstant(ExternalReference::isolate_address(isolate()));
-  Node* address = Parameter(Descriptor::kSlotAddress);
+  Node* address = UntypedParameter(Descriptor::kSlotAddress);
   TNode<IntPtrT> object = BitcastTaggedToWord(Parameter(Descriptor::kObject));
-  Node* fp_mode = Parameter(Descriptor::kFPMode);
+  Node* fp_mode = UntypedParameter(Descriptor::kFPMode);
   CallCFunction3WithCallerSavedRegistersMode(
       MachineType::Int32(), MachineType::Pointer(), MachineType::Pointer(),
       MachineType::Pointer(), function, object, address, isolate_constant,
@@ -570,10 +569,10 @@ class DeletePropertyBaseAssembler : public AccessorAssembler {
 };
 
 TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kObject));
-  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
-  TNode<Smi> language_mode = CAST(Parameter(Descriptor::kLanguageMode));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> receiver = Parameter(Descriptor::kObject);
+  TNode<Object> key = Parameter(Descriptor::kKey);
+  auto language_mode = Parameter<Smi>(Descriptor::kLanguageMode);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   TVARIABLE(IntPtrT, var_index);
   TVARIABLE(Name, var_unique);
@@ -735,9 +734,9 @@ class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
 
 // ES #sec-copydataproperties
 TF_BUILTIN(CopyDataProperties, SetOrCopyDataPropertiesAssembler) {
-  TNode<JSObject> target = CAST(Parameter(Descriptor::kTarget));
-  TNode<Object> source = CAST(Parameter(Descriptor::kSource));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto target = Parameter<JSObject>(Descriptor::kTarget);
+  TNode<Object> source = Parameter(Descriptor::kSource);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   CSA_ASSERT(this, TaggedNotEqual(target, source));
 
@@ -749,9 +748,9 @@ TF_BUILTIN(CopyDataProperties, SetOrCopyDataPropertiesAssembler) {
 }
 
 TF_BUILTIN(SetDataProperties, SetOrCopyDataPropertiesAssembler) {
-  TNode<JSReceiver> target = CAST(Parameter(Descriptor::kTarget));
-  TNode<Object> source = CAST(Parameter(Descriptor::kSource));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto target = Parameter<JSReceiver>(Descriptor::kTarget);
+  TNode<Object> source = Parameter(Descriptor::kSource);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   Label if_runtime(this, Label::kDeferred);
   Return(SetOrCopyDataProperties(context, target, source, &if_runtime, true));
@@ -761,8 +760,8 @@ TF_BUILTIN(SetDataProperties, SetOrCopyDataPropertiesAssembler) {
 }
 
 TF_BUILTIN(ForInEnumerate, CodeStubAssembler) {
-  TNode<HeapObject> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto receiver = Parameter<HeapObject>(Descriptor::kReceiver);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   Label if_empty(this), if_runtime(this, Label::kDeferred);
   TNode<Map> receiver_map = CheckEnumCache(receiver, &if_empty, &if_runtime);
@@ -776,9 +775,9 @@ TF_BUILTIN(ForInEnumerate, CodeStubAssembler) {
 }
 
 TF_BUILTIN(ForInFilter, CodeStubAssembler) {
-  Node* key = Parameter(Descriptor::kKey);
-  Node* object = Parameter(Descriptor::kObject);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* key = UntypedParameter(Descriptor::kKey);
+  Node* object = UntypedParameter(Descriptor::kObject);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   CSA_ASSERT(this, IsString(key));
 
@@ -794,8 +793,8 @@ TF_BUILTIN(ForInFilter, CodeStubAssembler) {
 }
 
 TF_BUILTIN(SameValue, CodeStubAssembler) {
-  Node* lhs = Parameter(Descriptor::kLeft);
-  Node* rhs = Parameter(Descriptor::kRight);
+  Node* lhs = UntypedParameter(Descriptor::kLeft);
+  Node* rhs = UntypedParameter(Descriptor::kRight);
 
   Label if_true(this), if_false(this);
   BranchIfSameValue(lhs, rhs, &if_true, &if_false);
@@ -808,8 +807,8 @@ TF_BUILTIN(SameValue, CodeStubAssembler) {
 }
 
 TF_BUILTIN(SameValueNumbersOnly, CodeStubAssembler) {
-  Node* lhs = Parameter(Descriptor::kLeft);
-  Node* rhs = Parameter(Descriptor::kRight);
+  Node* lhs = UntypedParameter(Descriptor::kLeft);
+  Node* rhs = UntypedParameter(Descriptor::kRight);
 
   Label if_true(this), if_false(this);
   BranchIfSameValue(lhs, rhs, &if_true, &if_false, SameValueMode::kNumbersOnly);
@@ -822,10 +821,9 @@ TF_BUILTIN(SameValueNumbersOnly, CodeStubAssembler) {
 }
 
 TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
-  TNode<JSFunction> target = CAST(Parameter(Descriptor::kTarget));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
-  TNode<WordT> c_function =
-      UncheckedCast<WordT>(Parameter(Descriptor::kCFunction));
+  auto target = Parameter<JSFunction>(Descriptor::kTarget);
+  TNode<Object> new_target = Parameter(Descriptor::kNewTarget);
+  auto c_function = UncheckedParameter<WordT>(Descriptor::kCFunction);
 
   // The logic contained here is mirrored for TurboFan inlining in
   // JSTypedLowering::ReduceJSCall{Function,Construct}. Keep these in sync.
@@ -839,8 +837,7 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
 
   // Update arguments count for CEntry to contain the number of arguments
   // including the receiver and the extra arguments.
-  TNode<Int32T> argc =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
+  auto argc = UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
   argc = Int32Add(
       argc,
       Int32Constant(BuiltinExitFrameConstants::kNumExtraArgsWithReceiver));
@@ -861,8 +858,7 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
 }
 
 TF_BUILTIN(AllocateInYoungGeneration, CodeStubAssembler) {
-  TNode<IntPtrT> requested_size =
-      UncheckedCast<IntPtrT>(Parameter(Descriptor::kRequestedSize));
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
   CSA_CHECK(this, IsValidPositiveSmi(requested_size));
 
   TNode<Smi> allocation_flags =
@@ -873,8 +869,7 @@ TF_BUILTIN(AllocateInYoungGeneration, CodeStubAssembler) {
 }
 
 TF_BUILTIN(AllocateRegularInYoungGeneration, CodeStubAssembler) {
-  TNode<IntPtrT> requested_size =
-      UncheckedCast<IntPtrT>(Parameter(Descriptor::kRequestedSize));
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
   CSA_CHECK(this, IsValidPositiveSmi(requested_size));
 
   TNode<Smi> allocation_flags =
@@ -885,8 +880,7 @@ TF_BUILTIN(AllocateRegularInYoungGeneration, CodeStubAssembler) {
 }
 
 TF_BUILTIN(AllocateInOldGeneration, CodeStubAssembler) {
-  TNode<IntPtrT> requested_size =
-      UncheckedCast<IntPtrT>(Parameter(Descriptor::kRequestedSize));
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
   CSA_CHECK(this, IsValidPositiveSmi(requested_size));
 
   TNode<Smi> runtime_flags =
@@ -897,8 +891,7 @@ TF_BUILTIN(AllocateInOldGeneration, CodeStubAssembler) {
 }
 
 TF_BUILTIN(AllocateRegularInOldGeneration, CodeStubAssembler) {
-  TNode<IntPtrT> requested_size =
-      UncheckedCast<IntPtrT>(Parameter(Descriptor::kRequestedSize));
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
   CSA_CHECK(this, IsValidPositiveSmi(requested_size));
 
   TNode<Smi> runtime_flags =
@@ -909,12 +902,12 @@ TF_BUILTIN(AllocateRegularInOldGeneration, CodeStubAssembler) {
 }
 
 TF_BUILTIN(Abort, CodeStubAssembler) {
-  TNode<Smi> message_id = CAST(Parameter(Descriptor::kMessageOrMessageId));
+  auto message_id = Parameter<Smi>(Descriptor::kMessageOrMessageId);
   TailCallRuntime(Runtime::kAbort, NoContextConstant(), message_id);
 }
 
 TF_BUILTIN(AbortCSAAssert, CodeStubAssembler) {
-  TNode<String> message = CAST(Parameter(Descriptor::kMessageOrMessageId));
+  auto message = Parameter<String>(Descriptor::kMessageOrMessageId);
   TailCallRuntime(Runtime::kAbortCSAAssert, NoContextConstant(), message);
 }
 
@@ -984,9 +977,9 @@ void Builtins::Generate_MemMove(MacroAssembler* masm) {
 
 // ES6 [[Get]] operation.
 TF_BUILTIN(GetProperty, CodeStubAssembler) {
-  Node* object = Parameter(Descriptor::kObject);
-  Node* key = Parameter(Descriptor::kKey);
-  Node* context = Parameter(Descriptor::kContext);
+  Node* object = UntypedParameter(Descriptor::kObject);
+  Node* key = UntypedParameter(Descriptor::kKey);
+  Node* context = UntypedParameter(Descriptor::kContext);
   // TODO(duongn): consider tailcalling to GetPropertyWithReceiver(object,
   // object, key, OnNonExistent::kReturnUndefined).
   Label if_notfound(this), if_proxy(this, Label::kDeferred),
@@ -1039,11 +1032,11 @@ TF_BUILTIN(GetProperty, CodeStubAssembler) {
 
 // ES6 [[Get]] operation with Receiver.
 TF_BUILTIN(GetPropertyWithReceiver, CodeStubAssembler) {
-  Node* object = Parameter(Descriptor::kObject);
-  Node* key = Parameter(Descriptor::kKey);
-  Node* context = Parameter(Descriptor::kContext);
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> on_non_existent = CAST(Parameter(Descriptor::kOnNonExistent));
+  Node* object = UntypedParameter(Descriptor::kObject);
+  Node* key = UntypedParameter(Descriptor::kKey);
+  Node* context = UntypedParameter(Descriptor::kContext);
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> on_non_existent = Parameter(Descriptor::kOnNonExistent);
   Label if_notfound(this), if_proxy(this, Label::kDeferred),
       if_slow(this, Label::kDeferred);
 
@@ -1107,10 +1100,10 @@ TF_BUILTIN(GetPropertyWithReceiver, CodeStubAssembler) {
 
 // ES6 [[Set]] operation.
 TF_BUILTIN(SetProperty, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> receiver = Parameter(Descriptor::kReceiver);
+  TNode<Object> key = Parameter(Descriptor::kKey);
+  TNode<Object> value = Parameter(Descriptor::kValue);
 
   KeyedStoreGenericGenerator::SetProperty(state(), context, receiver, key,
                                           value, LanguageMode::kStrict);
@@ -1121,10 +1114,10 @@ TF_BUILTIN(SetProperty, CodeStubAssembler) {
 // any operation here should be unobservable until after the object has been
 // returned.
 TF_BUILTIN(SetPropertyInLiteral, CodeStubAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<JSObject> receiver = CAST(Parameter(Descriptor::kReceiver));
-  TNode<Object> key = CAST(Parameter(Descriptor::kKey));
-  TNode<Object> value = CAST(Parameter(Descriptor::kValue));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto receiver = Parameter<JSObject>(Descriptor::kReceiver);
+  TNode<Object> key = Parameter(Descriptor::kKey);
+  TNode<Object> value = Parameter(Descriptor::kValue);
 
   KeyedStoreGenericGenerator::SetPropertyInLiteral(state(), context, receiver,
                                                    key, value);

@@ -18,7 +18,7 @@ namespace internal {
 
 // ES6 #sec-math.abs
 TF_BUILTIN(MathAbs, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = UntypedParameter(Descriptor::kContext);
 
   // We might need to loop once for ToNumber conversion.
   VARIABLE(var_x, MachineRepresentation::kTagged);
@@ -162,23 +162,23 @@ void MathBuiltinsAssembler::MathMaxMin(
 
 // ES6 #sec-math.ceil
 TF_BUILTIN(MathCeil, MathBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* x = Parameter(Descriptor::kX);
+  Node* context = UntypedParameter(Descriptor::kContext);
+  Node* x = UntypedParameter(Descriptor::kX);
   MathRoundingOperation(context, x, &CodeStubAssembler::Float64Ceil);
 }
 
 // ES6 #sec-math.floor
 TF_BUILTIN(MathFloor, MathBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* x = Parameter(Descriptor::kX);
+  Node* context = UntypedParameter(Descriptor::kContext);
+  Node* x = UntypedParameter(Descriptor::kX);
   MathRoundingOperation(context, x, &CodeStubAssembler::Float64Floor);
 }
 
 // ES6 #sec-math.imul
 TF_BUILTIN(MathImul, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* x = Parameter(Descriptor::kX);
-  Node* y = Parameter(Descriptor::kY);
+  Node* context = UntypedParameter(Descriptor::kContext);
+  Node* x = UntypedParameter(Descriptor::kX);
+  Node* y = UntypedParameter(Descriptor::kY);
   TNode<Word32T> x_value = TruncateTaggedToWord32(context, x);
   TNode<Word32T> y_value = TruncateTaggedToWord32(context, y);
   TNode<Int32T> value = Signed(Int32Mul(x_value, y_value));
@@ -203,7 +203,7 @@ TF_BUILTIN(MathPow, MathBuiltinsAssembler) {
 
 // ES6 #sec-math.random
 TF_BUILTIN(MathRandom, CodeStubAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
+  Node* context = UntypedParameter(Descriptor::kContext);
   TNode<NativeContext> native_context = LoadNativeContext(context);
 
   // Load cache index.
@@ -244,31 +244,31 @@ TF_BUILTIN(MathRandom, CodeStubAssembler) {
 
 // ES6 #sec-math.round
 TF_BUILTIN(MathRound, MathBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* x = Parameter(Descriptor::kX);
+  Node* context = UntypedParameter(Descriptor::kContext);
+  Node* x = UntypedParameter(Descriptor::kX);
   MathRoundingOperation(context, x, &CodeStubAssembler::Float64Round);
 }
 
 // ES6 #sec-math.trunc
 TF_BUILTIN(MathTrunc, MathBuiltinsAssembler) {
-  Node* context = Parameter(Descriptor::kContext);
-  Node* x = Parameter(Descriptor::kX);
+  Node* context = UntypedParameter(Descriptor::kContext);
+  Node* x = UntypedParameter(Descriptor::kX);
   MathRoundingOperation(context, x, &CodeStubAssembler::Float64Trunc);
 }
 
 // ES6 #sec-math.max
 TF_BUILTIN(MathMax, MathBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto context = Parameter<Context>(Descriptor::kContext);
   TNode<Int32T> argc =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount));
+      UncheckedParameter<Int32T>(Descriptor::kJSActualArgumentsCount);
   MathMaxMin(context, argc, &CodeStubAssembler::Float64Max, -1.0 * V8_INFINITY);
 }
 
 // ES6 #sec-math.min
 TF_BUILTIN(MathMin, MathBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto context = Parameter<Context>(Descriptor::kContext);
   TNode<Int32T> argc =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount));
+      UncheckedParameter<Int32T>(Descriptor::kJSActualArgumentsCount);
   MathMaxMin(context, argc, &CodeStubAssembler::Float64Min, V8_INFINITY);
 }
 

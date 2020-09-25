@@ -37,31 +37,29 @@ void Builtins::Generate_ConstructFunctionForwardVarargs(MacroAssembler* masm) {
 }
 
 TF_BUILTIN(ConstructWithArrayLike, CallOrConstructBuiltinsAssembler) {
-  TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
-  SloppyTNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
-  TNode<Object> arguments_list = CAST(Parameter(Descriptor::kArgumentsList));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> target = Parameter(Descriptor::kTarget);
+  SloppyTNode<Object> new_target = Parameter(Descriptor::kNewTarget);
+  TNode<Object> arguments_list = Parameter(Descriptor::kArgumentsList);
+  auto context = Parameter<Context>(Descriptor::kContext);
   CallOrConstructWithArrayLike(target, new_target, arguments_list, context);
 }
 
 TF_BUILTIN(ConstructWithSpread, CallOrConstructBuiltinsAssembler) {
-  TNode<Object> target = CAST(Parameter(Descriptor::kTarget));
-  SloppyTNode<Object> new_target = CAST(Parameter(Descriptor::kNewTarget));
-  TNode<Object> spread = CAST(Parameter(Descriptor::kSpread));
+  TNode<Object> target = Parameter(Descriptor::kTarget);
+  SloppyTNode<Object> new_target = Parameter(Descriptor::kNewTarget);
+  TNode<Object> spread = Parameter(Descriptor::kSpread);
   TNode<Int32T> args_count =
-      UncheckedCast<Int32T>(Parameter(Descriptor::kActualArgumentsCount));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+      UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
+  auto context = Parameter<Context>(Descriptor::kContext);
   CallOrConstructWithSpread(target, new_target, spread, args_count, context);
 }
 
 using Node = compiler::Node;
 
 TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
-  TNode<SharedFunctionInfo> shared_function_info =
-      CAST(Parameter(Descriptor::kSharedFunctionInfo));
-  TNode<FeedbackCell> feedback_cell =
-      CAST(Parameter(Descriptor::kFeedbackCell));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto shared_function_info = Parameter<SharedFunctionInfo>(Descriptor::kSharedFunctionInfo);
+  auto feedback_cell = Parameter<FeedbackCell>(Descriptor::kFeedbackCell);
+  auto context = Parameter<Context>(Descriptor::kContext);
 
   IncrementCounter(isolate()->counters()->fast_new_closure_total(), 1);
 
@@ -145,9 +143,9 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
 }
 
 TF_BUILTIN(FastNewObject, ConstructorBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<JSFunction> target = CAST(Parameter(Descriptor::kTarget));
-  TNode<JSReceiver> new_target = CAST(Parameter(Descriptor::kNewTarget));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto target = Parameter<JSFunction>(Descriptor::kTarget);
+  auto new_target = Parameter<JSReceiver>(Descriptor::kNewTarget);
 
   Label call_runtime(this);
 
@@ -269,17 +267,17 @@ TNode<Context> ConstructorBuiltinsAssembler::EmitFastNewFunctionContext(
 }
 
 TF_BUILTIN(FastNewFunctionContextEval, ConstructorBuiltinsAssembler) {
-  TNode<ScopeInfo> scope_info = CAST(Parameter(Descriptor::kScopeInfo));
-  TNode<Uint32T> slots = UncheckedCast<Uint32T>(Parameter(Descriptor::kSlots));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto scope_info = Parameter<ScopeInfo>(Descriptor::kScopeInfo);
+  TNode<Uint32T> slots = UncheckedParameter<Uint32T>(Descriptor::kSlots);
+  auto context = Parameter<Context>(Descriptor::kContext);
   Return(EmitFastNewFunctionContext(scope_info, slots, context,
                                     ScopeType::EVAL_SCOPE));
 }
 
 TF_BUILTIN(FastNewFunctionContextFunction, ConstructorBuiltinsAssembler) {
-  TNode<ScopeInfo> scope_info = CAST(Parameter(Descriptor::kScopeInfo));
-  TNode<Uint32T> slots = UncheckedCast<Uint32T>(Parameter(Descriptor::kSlots));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto scope_info = Parameter<ScopeInfo>(Descriptor::kScopeInfo);
+  TNode<Uint32T> slots = UncheckedParameter<Uint32T>(Descriptor::kSlots);
+  auto context = Parameter<Context>(Descriptor::kContext);
   Return(EmitFastNewFunctionContext(scope_info, slots, context,
                                     ScopeType::FUNCTION_SCOPE));
 }
@@ -321,12 +319,11 @@ TNode<JSRegExp> ConstructorBuiltinsAssembler::EmitCreateRegExpLiteral(
 }
 
 TF_BUILTIN(CreateRegExpLiteral, ConstructorBuiltinsAssembler) {
-  TNode<HeapObject> maybe_feedback_vector =
-      CAST(Parameter(Descriptor::kFeedbackVector));
-  TNode<UintPtrT> slot = Unsigned(SmiUntag(Parameter(Descriptor::kSlot)));
-  TNode<Object> pattern = CAST(Parameter(Descriptor::kPattern));
-  TNode<Smi> flags = CAST(Parameter(Descriptor::kFlags));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto maybe_feedback_vector = Parameter<HeapObject>(Descriptor::kFeedbackVector);
+  TNode<UintPtrT> slot = Unsigned(SmiUntag(Parameter<Smi>(Descriptor::kSlot)));
+  TNode<Object> pattern = Parameter(Descriptor::kPattern);
+  auto flags = Parameter<Smi>(Descriptor::kFlags);
+  auto context = Parameter<Context>(Descriptor::kContext);
   TNode<JSRegExp> result = EmitCreateRegExpLiteral(maybe_feedback_vector, slot,
                                                    pattern, flags, context);
   Return(result);
@@ -355,12 +352,10 @@ TNode<JSArray> ConstructorBuiltinsAssembler::EmitCreateShallowArrayLiteral(
 }
 
 TF_BUILTIN(CreateShallowArrayLiteral, ConstructorBuiltinsAssembler) {
-  TNode<FeedbackVector> feedback_vector =
-      CAST(Parameter(Descriptor::kFeedbackVector));
-  TNode<UintPtrT> slot = Unsigned(SmiUntag(Parameter(Descriptor::kSlot)));
-  TNode<ArrayBoilerplateDescription> constant_elements =
-      CAST(Parameter(Descriptor::kConstantElements));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto feedback_vector = Parameter<FeedbackVector>(Descriptor::kFeedbackVector);
+  TNode<UintPtrT> slot = Unsigned(SmiUntag(Parameter<Smi>(Descriptor::kSlot)));
+  auto constant_elements = Parameter<ArrayBoilerplateDescription>(Descriptor::kConstantElements);
+  auto context = Parameter<Context>(Descriptor::kContext);
   Label call_runtime(this, Label::kDeferred);
   Return(EmitCreateShallowArrayLiteral(feedback_vector, slot, context,
                                        &call_runtime,
@@ -419,10 +414,9 @@ TNode<JSArray> ConstructorBuiltinsAssembler::EmitCreateEmptyArrayLiteral(
 }
 
 TF_BUILTIN(CreateEmptyArrayLiteral, ConstructorBuiltinsAssembler) {
-  TNode<FeedbackVector> feedback_vector =
-      CAST(Parameter(Descriptor::kFeedbackVector));
-  TNode<UintPtrT> slot = Unsigned(SmiUntag(Parameter(Descriptor::kSlot)));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto feedback_vector = Parameter<FeedbackVector>(Descriptor::kFeedbackVector);
+  TNode<UintPtrT> slot = Unsigned(SmiUntag(Parameter<Smi>(Descriptor::kSlot)));
+  auto context = Parameter<Context>(Descriptor::kContext);
   TNode<JSArray> result =
       EmitCreateEmptyArrayLiteral(feedback_vector, slot, context);
   Return(result);
@@ -607,18 +601,16 @@ TNode<HeapObject> ConstructorBuiltinsAssembler::EmitCreateShallowObjectLiteral(
 
 TF_BUILTIN(CreateShallowObjectLiteral, ConstructorBuiltinsAssembler) {
   Label call_runtime(this);
-  TNode<FeedbackVector> feedback_vector =
-      CAST(Parameter(Descriptor::kFeedbackVector));
-  TNode<UintPtrT> slot = Unsigned(SmiUntag(Parameter(Descriptor::kSlot)));
+  auto feedback_vector = Parameter<FeedbackVector>(Descriptor::kFeedbackVector);
+  TNode<UintPtrT> slot = Unsigned(SmiUntag(Parameter<Smi>(Descriptor::kSlot)));
   TNode<HeapObject> copy =
       EmitCreateShallowObjectLiteral(feedback_vector, slot, &call_runtime);
   Return(copy);
 
   BIND(&call_runtime);
-  TNode<ObjectBoilerplateDescription> object_boilerplate_description =
-      CAST(Parameter(Descriptor::kObjectBoilerplateDescription));
-  TNode<Smi> flags = CAST(Parameter(Descriptor::kFlags));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto object_boilerplate_description = Parameter<ObjectBoilerplateDescription>(Descriptor::kObjectBoilerplateDescription);
+  auto flags = Parameter<Smi>(Descriptor::kFlags);
+  auto context = Parameter<Context>(Descriptor::kContext);
   TailCallRuntime(Runtime::kCreateObjectLiteral, context, feedback_vector,
                   SmiTag(Signed(slot)), object_boilerplate_description, flags);
 }
@@ -644,17 +636,17 @@ TNode<JSObject> ConstructorBuiltinsAssembler::EmitCreateEmptyObjectLiteral(
 // ES #sec-object-constructor
 TF_BUILTIN(ObjectConstructor, ConstructorBuiltinsAssembler) {
   int const kValueArg = 0;
-  TNode<IntPtrT> argc =
-      ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
+  TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
+      UncheckedParameter<Word32T>(Descriptor::kJSActualArgumentsCount));
   CodeStubArguments args(this, argc);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<Object> new_target = Parameter(Descriptor::kJSNewTarget);
 
   TVARIABLE(Object, var_result);
   Label if_subclass(this, Label::kDeferred), if_notsubclass(this),
       return_result(this);
   GotoIf(IsUndefined(new_target), &if_notsubclass);
-  TNode<JSFunction> target = CAST(Parameter(Descriptor::kJSTarget));
+  auto target = Parameter<JSFunction>(Descriptor::kJSTarget);
   Branch(TaggedEqual(new_target, target), &if_notsubclass, &if_subclass);
 
   BIND(&if_subclass);
@@ -693,9 +685,9 @@ TF_BUILTIN(ObjectConstructor, ConstructorBuiltinsAssembler) {
 
 // ES #sec-number-constructor
 TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<IntPtrT> argc =
-      ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
+  auto context = Parameter<Context>(Descriptor::kContext);
+  TNode<IntPtrT> argc = ChangeInt32ToIntPtr(
+      UncheckedParameter<Word32T>(Descriptor::kJSActualArgumentsCount));
   CodeStubArguments args(this, argc);
 
   // 1. If no arguments were passed to this function invocation, let n be +0.
@@ -715,7 +707,7 @@ TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
   {
     // 3. If NewTarget is undefined, return n.
     TNode<Number> n_value = var_n.value();
-    TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
+    TNode<Object> new_target = Parameter(Descriptor::kJSNewTarget);
     Label return_n(this), constructnumber(this, Label::kDeferred);
     Branch(IsUndefined(new_target), &return_n, &constructnumber);
 
@@ -742,7 +734,7 @@ TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
 }
 
 TF_BUILTIN(GenericLazyDeoptContinuation, ConstructorBuiltinsAssembler) {
-  TNode<Object> result = CAST(Parameter(Descriptor::kResult));
+  TNode<Object> result = Parameter(Descriptor::kResult);
   Return(result);
 }
 

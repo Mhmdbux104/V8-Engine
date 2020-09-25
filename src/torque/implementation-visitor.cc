@@ -425,8 +425,8 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
             .Position(signature.parameter_names[signature.implicit_count]->pos);
       }
 
-      source_out()
-          << "  Node* argc = Parameter(Descriptor::kJSActualArgumentsCount);\n";
+      source_out() << "  TNode<Word32T> argc = UncheckedParameter<Word32T>("
+                   << "Descriptor::kJSActualArgumentsCount);\n";
       source_out()
           << "  TNode<IntPtrT> arguments_length(ChangeInt32ToIntPtr(argc));\n";
       source_out() << "  TNode<RawPtrT> arguments_frame = "
@@ -456,8 +456,8 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
       const Type* expected_type;
       if (param_name == "context") {
         source_out() << "  TNode<Context> " << generated_name
-                     << " = UncheckedCast<Context>(Parameter("
-                     << "Descriptor::kContext));\n";
+                     << " = UncheckedParameter<Context>("
+                     << "Descriptor::kContext);\n";
         source_out() << "  USE(" << generated_name << ");\n";
         expected_type = TypeOracle::GetContextType();
       } else if (param_name == "receiver") {
@@ -465,20 +465,20 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
             << "  TNode<Object> " << generated_name << " = "
             << (builtin->IsVarArgsJavaScript()
                     ? "arguments.GetReceiver()"
-                    : "UncheckedCast<Object>(Parameter(Descriptor::kReceiver))")
+                    : "UncheckedParameter<Object>(Descriptor::kReceiver)")
             << ";\n";
         source_out() << "USE(" << generated_name << ");\n";
         expected_type = TypeOracle::GetJSAnyType();
       } else if (param_name == "newTarget") {
         source_out() << "  TNode<Object> " << generated_name
-                     << " = UncheckedCast<Object>(Parameter("
-                     << "Descriptor::kJSNewTarget));\n";
+                     << " = UncheckedParameter<Object>("
+                     << "Descriptor::kJSNewTarget);\n";
         source_out() << "USE(" << generated_name << ");\n";
         expected_type = TypeOracle::GetJSAnyType();
       } else if (param_name == "target") {
         source_out() << "  TNode<JSFunction> " << generated_name
-                     << " = UncheckedCast<JSFunction>(Parameter("
-                     << "Descriptor::kJSTarget));\n";
+                     << " = UncheckedParameter<JSFunction>("
+                     << "Descriptor::kJSTarget);\n";
         source_out() << "USE(" << generated_name << ");\n";
         expected_type = TypeOracle::GetJSFunctionType();
       } else {
@@ -506,9 +506,9 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
                                      &parameter_bindings, mark_as_used);
       source_out() << "  " << type->GetGeneratedTypeName() << " " << var
                    << " = "
-                   << "UncheckedCast<" << type->GetGeneratedTNodeTypeName()
-                   << ">(Parameter(Descriptor::k"
-                   << CamelifyString(parameter_name) << "));\n";
+                   << "UncheckedParameter<" << type->GetGeneratedTNodeTypeName()
+                   << ">(Descriptor::k"
+                   << CamelifyString(parameter_name) << ");\n";
       source_out() << "  USE(" << var << ");\n";
     }
 
@@ -521,8 +521,8 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
         AddParameter(0, builtin, &parameters, &parameter_types,
                      &parameter_bindings, context_is_implicit);
     source_out() << "  TNode<Context> " << parameter0
-                 << " = UncheckedCast<Context>(Parameter("
-                 << "Descriptor::kContext));\n";
+                 << " = UncheckedParameter<Context>("
+                 << "Descriptor::kContext);\n";
     source_out() << "  USE(" << parameter0 << ");\n";
 
     for (size_t i = 1; i < signature.parameter_names.size(); ++i) {
@@ -532,9 +532,9 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
                                      &parameter_bindings, mark_as_used);
       source_out() << "  " << type->GetGeneratedTypeName() << " " << var
                    << " = "
-                   << "UncheckedCast<" << type->GetGeneratedTNodeTypeName()
-                   << ">(Parameter(Descriptor::ParameterIndex<" << (i - 1)
-                   << ">()));\n";
+                   << "UncheckedParameter<" << type->GetGeneratedTNodeTypeName()
+                   << ">(Descriptor::ParameterIndex<" << (i - 1)
+                   << ">());\n";
       source_out() << "  USE(" << var << ");\n";
     }
   }

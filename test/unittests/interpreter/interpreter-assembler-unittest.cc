@@ -434,7 +434,7 @@ TARGET_TEST_F(InterpreterAssemblerTest, LoadConstantPoolEntry) {
       }
     }
     {
-      Node* index = m.Parameter(2);
+      Node* index = m.UntypedParameter(2);
       TNode<Object> load_constant =
           m.LoadConstantPoolEntry(m.ReinterpretCast<IntPtrT>(index));
       if (COMPRESS_POINTERS_BOOL && FLAG_turbo_decompression_elimination) {

@@ -249,9 +249,9 @@ AsyncFromSyncBuiltinsAssembler::LoadIteratorResult(
 // https://tc39.github.io/proposal-async-iteration/
 // Section #sec-%asyncfromsynciteratorprototype%.next
 TF_BUILTIN(AsyncFromSyncIteratorPrototypeNext, AsyncFromSyncBuiltinsAssembler) {
-  const TNode<Object> iterator = CAST(Parameter(Descriptor::kReceiver));
-  const TNode<Object> value = CAST(Parameter(Descriptor::kValue));
-  const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  const TNode<Object> iterator = Parameter(Descriptor::kReceiver);
+  const TNode<Object> value = Parameter(Descriptor::kValue);
+  const auto context = Parameter<Context>(Descriptor::kContext);
 
   auto get_method = [=](const TNode<JSReceiver> unused) {
     return LoadObjectField(CAST(iterator),
@@ -266,9 +266,9 @@ TF_BUILTIN(AsyncFromSyncIteratorPrototypeNext, AsyncFromSyncBuiltinsAssembler) {
 // Section #sec-%asyncfromsynciteratorprototype%.return
 TF_BUILTIN(AsyncFromSyncIteratorPrototypeReturn,
            AsyncFromSyncBuiltinsAssembler) {
-  const TNode<Object> iterator = CAST(Parameter(Descriptor::kReceiver));
-  const TNode<Object> value = CAST(Parameter(Descriptor::kValue));
-  const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  const TNode<Object> iterator = Parameter(Descriptor::kReceiver);
+  const TNode<Object> value = Parameter(Descriptor::kValue);
+  const auto context = Parameter<Context>(Descriptor::kContext);
 
   auto if_return_undefined = [=](const TNode<NativeContext> native_context,
                                  const TNode<JSPromise> promise,
@@ -294,9 +294,9 @@ TF_BUILTIN(AsyncFromSyncIteratorPrototypeReturn,
 // Section #sec-%asyncfromsynciteratorprototype%.throw
 TF_BUILTIN(AsyncFromSyncIteratorPrototypeThrow,
            AsyncFromSyncBuiltinsAssembler) {
-  const TNode<Object> iterator = CAST(Parameter(Descriptor::kReceiver));
-  const TNode<Object> reason = CAST(Parameter(Descriptor::kReason));
-  const TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  const TNode<Object> iterator = Parameter(Descriptor::kReceiver);
+  const TNode<Object> reason = Parameter(Descriptor::kReason);
+  const auto context = Parameter<Context>(Descriptor::kContext);
 
   auto if_throw_undefined = [=](const TNode<NativeContext> native_context,
                                 const TNode<JSPromise> promise,

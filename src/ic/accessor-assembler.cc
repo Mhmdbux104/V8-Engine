@@ -3607,11 +3607,11 @@ void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
 void AccessorAssembler::GenerateLoadIC() {
   using Descriptor = LoadWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
   LoadIC(&p);
@@ -3620,11 +3620,11 @@ void AccessorAssembler::GenerateLoadIC() {
 void AccessorAssembler::GenerateLoadIC_Megamorphic() {
   using Descriptor = LoadWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   ExitPoint direct_exit(this);
   TVARIABLE(MaybeObject, var_handler);
@@ -3646,11 +3646,11 @@ void AccessorAssembler::GenerateLoadIC_Megamorphic() {
 void AccessorAssembler::GenerateLoadIC_Noninlined() {
   using Descriptor = LoadWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  TNode<FeedbackVector> vector = CAST(Parameter(Descriptor::kVector));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  auto vector = CheckedParameter<FeedbackVector>(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   ExitPoint direct_exit(this);
   TVARIABLE(MaybeObject, var_handler);
@@ -3679,10 +3679,10 @@ void AccessorAssembler::GenerateLoadIC_Noninlined() {
 void AccessorAssembler::GenerateLoadIC_NoFeedback() {
   using Descriptor = LoadNoFeedbackDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Smi> ic_kind = CAST(Parameter(Descriptor::kICKind));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
+  auto ic_kind = CheckedParameter<Smi>(Descriptor::kICKind);
 
   LoadICParameters p(
       context, receiver, name,
@@ -3694,10 +3694,10 @@ void AccessorAssembler::GenerateLoadIC_NoFeedback() {
 void AccessorAssembler::GenerateLoadICTrampoline() {
   using Descriptor = LoadDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  Node* slot = Parameter(Descriptor::kSlot);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kLoadIC, context, receiver, name, slot, vector);
@@ -3706,10 +3706,10 @@ void AccessorAssembler::GenerateLoadICTrampoline() {
 void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
   using Descriptor = LoadDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  Node* slot = Parameter(Descriptor::kSlot);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kLoadIC_Megamorphic, context, receiver, name, slot,
@@ -3719,9 +3719,9 @@ void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {
 void AccessorAssembler::GenerateLoadGlobalIC_NoFeedback() {
   using Descriptor = LoadGlobalNoFeedbackDescriptor;
 
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
-  TNode<Smi> ic_kind = CAST(Parameter(Descriptor::kICKind));
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
+  auto ic_kind = CheckedParameter<Smi>(Descriptor::kICKind);
 
   LoadGlobalIC_NoFeedback(context, name, ic_kind);
 }
@@ -3729,10 +3729,10 @@ void AccessorAssembler::GenerateLoadGlobalIC_NoFeedback() {
 void AccessorAssembler::GenerateLoadGlobalIC(TypeofMode typeof_mode) {
   using Descriptor = LoadGlobalWithVectorDescriptor;
 
-  TNode<Name> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  TNode<HeapObject> vector = CAST(Parameter(Descriptor::kVector));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  auto name = CheckedParameter<Name>(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  auto vector = CheckedParameter<HeapObject>(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   ExitPoint direct_exit(this);
   LoadGlobalIC(
@@ -3750,9 +3750,9 @@ void AccessorAssembler::GenerateLoadGlobalIC(TypeofMode typeof_mode) {
 void AccessorAssembler::GenerateLoadGlobalICTrampoline(TypeofMode typeof_mode) {
   using Descriptor = LoadGlobalDescriptor;
 
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  Node* slot = Parameter(Descriptor::kSlot);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  Node* slot = UntypedParameter(Descriptor::kSlot);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   Callable callable =
@@ -3763,11 +3763,11 @@ void AccessorAssembler::GenerateLoadGlobalICTrampoline(TypeofMode typeof_mode) {
 void AccessorAssembler::GenerateKeyedLoadIC() {
   using Descriptor = LoadWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
   KeyedLoadIC(&p, LoadAccessMode::kLoad);
@@ -3776,11 +3776,11 @@ void AccessorAssembler::GenerateKeyedLoadIC() {
 void AccessorAssembler::GenerateKeyedLoadIC_Megamorphic() {
   using Descriptor = LoadWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
   KeyedLoadICGeneric(&p);
@@ -3789,10 +3789,10 @@ void AccessorAssembler::GenerateKeyedLoadIC_Megamorphic() {
 void AccessorAssembler::GenerateKeyedLoadICTrampoline() {
   using Descriptor = LoadDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kKeyedLoadIC, context, receiver, name, slot,
@@ -3802,10 +3802,10 @@ void AccessorAssembler::GenerateKeyedLoadICTrampoline() {
 void AccessorAssembler::GenerateKeyedLoadICTrampoline_Megamorphic() {
   using Descriptor = LoadDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kKeyedLoadIC_Megamorphic, context, receiver, name,
@@ -3815,11 +3815,11 @@ void AccessorAssembler::GenerateKeyedLoadICTrampoline_Megamorphic() {
 void AccessorAssembler::GenerateKeyedLoadIC_PolymorphicName() {
   using Descriptor = LoadWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
   KeyedLoadICPolymorphicName(&p, LoadAccessMode::kLoad);
@@ -3828,11 +3828,11 @@ void AccessorAssembler::GenerateKeyedLoadIC_PolymorphicName() {
 void AccessorAssembler::GenerateStoreGlobalIC() {
   using Descriptor = StoreGlobalWithVectorDescriptor;
 
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  Node* value = Parameter(Descriptor::kValue);
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, nullptr, name, value, slot, vector);
   StoreGlobalIC(&p);
@@ -3841,10 +3841,10 @@ void AccessorAssembler::GenerateStoreGlobalIC() {
 void AccessorAssembler::GenerateStoreGlobalICTrampoline() {
   using Descriptor = StoreGlobalDescriptor;
 
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  Node* value = Parameter(Descriptor::kValue);
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kStoreGlobalIC, context, name, value, slot, vector);
@@ -3853,12 +3853,12 @@ void AccessorAssembler::GenerateStoreGlobalICTrampoline() {
 void AccessorAssembler::GenerateStoreIC() {
   using Descriptor = StoreWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  Node* value = Parameter(Descriptor::kValue);
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, receiver, name, value, slot, vector);
   StoreIC(&p);
@@ -3867,11 +3867,11 @@ void AccessorAssembler::GenerateStoreIC() {
 void AccessorAssembler::GenerateStoreICTrampoline() {
   using Descriptor = StoreDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  Node* value = Parameter(Descriptor::kValue);
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kStoreIC, context, receiver, name, value, slot,
@@ -3881,12 +3881,12 @@ void AccessorAssembler::GenerateStoreICTrampoline() {
 void AccessorAssembler::GenerateKeyedStoreIC() {
   using Descriptor = StoreWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  Node* value = Parameter(Descriptor::kValue);
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, receiver, name, value, slot, vector);
   KeyedStoreIC(&p);
@@ -3895,11 +3895,11 @@ void AccessorAssembler::GenerateKeyedStoreIC() {
 void AccessorAssembler::GenerateKeyedStoreICTrampoline() {
   using Descriptor = StoreDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  Node* value = Parameter(Descriptor::kValue);
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   TNode<FeedbackVector> vector = LoadFeedbackVectorForStub();
 
   TailCallBuiltin(Builtins::kKeyedStoreIC, context, receiver, name, value, slot,
@@ -3909,12 +3909,12 @@ void AccessorAssembler::GenerateKeyedStoreICTrampoline() {
 void AccessorAssembler::GenerateStoreInArrayLiteralIC() {
   using Descriptor = StoreWithVectorDescriptor;
 
-  Node* array = Parameter(Descriptor::kReceiver);
-  TNode<Object> index = CAST(Parameter(Descriptor::kName));
-  Node* value = Parameter(Descriptor::kValue);
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* array = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> index = CheckedParameter(Descriptor::kName);
+  Node* value = UntypedParameter(Descriptor::kValue);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   StoreICParameters p(context, array, index, value, slot, vector);
   StoreInArrayLiteralIC(&p);
@@ -3922,9 +3922,9 @@ void AccessorAssembler::GenerateStoreInArrayLiteralIC() {
 
 void AccessorAssembler::GenerateCloneObjectIC_Slow() {
   using Descriptor = CloneObjectWithVectorDescriptor;
-  TNode<Object> source = CAST(Parameter(Descriptor::kSource));
-  TNode<Smi> flags = CAST(Parameter(Descriptor::kFlags));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> source = CheckedParameter(Descriptor::kSource);
+  auto flags = CheckedParameter<Smi>(Descriptor::kFlags);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   // The Slow case uses the same call interface as CloneObjectIC, so that it
   // can be tail called from it. However, the feedback slot and vector are not
@@ -3980,11 +3980,11 @@ void AccessorAssembler::GenerateCloneObjectIC_Slow() {
 
 void AccessorAssembler::GenerateCloneObjectIC() {
   using Descriptor = CloneObjectWithVectorDescriptor;
-  TNode<Object> source = CAST(Parameter(Descriptor::kSource));
-  TNode<Smi> flags = CAST(Parameter(Descriptor::kFlags));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  TNode<HeapObject> maybe_vector = CAST(Parameter(Descriptor::kVector));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<Object> source = CheckedParameter(Descriptor::kSource);
+  auto flags = CheckedParameter<Smi>(Descriptor::kFlags);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  auto maybe_vector = CheckedParameter<HeapObject>(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   TVARIABLE(MaybeObject, var_handler);
   Label if_handler(this, &var_handler), miss(this, Label::kDeferred),
       try_polymorphic(this, Label::kDeferred),
@@ -4144,11 +4144,11 @@ void AccessorAssembler::GenerateCloneObjectIC() {
 void AccessorAssembler::GenerateKeyedHasIC() {
   using Descriptor = LoadWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
   KeyedLoadIC(&p, LoadAccessMode::kHas);
@@ -4157,9 +4157,9 @@ void AccessorAssembler::GenerateKeyedHasIC() {
 void AccessorAssembler::GenerateKeyedHasIC_Megamorphic() {
   using Descriptor = LoadWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
   // TODO(magardn): implement HasProperty handling in KeyedLoadICGeneric
   Return(HasProperty(context, receiver, name,
                      HasPropertyLookupMode::kHasProperty));
@@ -4168,11 +4168,11 @@ void AccessorAssembler::GenerateKeyedHasIC_Megamorphic() {
 void AccessorAssembler::GenerateKeyedHasIC_PolymorphicName() {
   using Descriptor = LoadWithVectorDescriptor;
 
-  Node* receiver = Parameter(Descriptor::kReceiver);
-  TNode<Object> name = CAST(Parameter(Descriptor::kName));
-  TNode<Smi> slot = CAST(Parameter(Descriptor::kSlot));
-  Node* vector = Parameter(Descriptor::kVector);
-  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  Node* receiver = UntypedParameter(Descriptor::kReceiver);
+  TNode<Object> name = CheckedParameter(Descriptor::kName);
+  auto slot = CheckedParameter<Smi>(Descriptor::kSlot);
+  Node* vector = UntypedParameter(Descriptor::kVector);
+  auto context = CheckedParameter<Context>(Descriptor::kContext);
 
   LoadICParameters p(context, receiver, name, slot, vector);
   KeyedLoadICPolymorphicName(&p, LoadAccessMode::kHas);
