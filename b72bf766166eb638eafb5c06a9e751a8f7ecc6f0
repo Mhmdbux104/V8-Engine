@@ -56,6 +56,30 @@
       "revId": "b72bf766166eb638eafb5c06a9e751a8f7ecc6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6cf196_781f8725",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-25T16:14:06Z",
+      "side": 1,
+      "message": "No, it\u0027s not really necessary. As you noticed, this is a way to keep the VisitAllDeclarables loop simple. I tried a few variations on this and wasn\u0027t thrilled with any of them, but I don\u0027t think I tried adding a new list in the global context. I\u0027ll give that a go. The things we actually need are:\n\n1. A list of macros for C++ code generation\n2. A way to add new macros to that list if they aren\u0027t already in it, when we discover what gets called\n3. A way to know whether we\u0027re currently in C++ or CSA mode, in ImplementationVisitor and in Callable::ShouldBeInlined",
+      "parentUuid": "d6e51690_2b1e3d82",
+      "range": {
+        "startLine": 188,
+        "startChar": 26,
+        "endLine": 188,
+        "endChar": 46
+      },
+      "revId": "b72bf766166eb638eafb5c06a9e751a8f7ecc6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
