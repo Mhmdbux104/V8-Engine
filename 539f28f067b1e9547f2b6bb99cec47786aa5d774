@@ -16,6 +16,23 @@
       "revId": "539f28f067b1e9547f2b6bb99cec47786aa5d774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6faf917_116907e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T09:40:15Z",
+      "side": 1,
+      "message": "Just noticed that Leszek is not owner in src/execution/. Adding Igor. 😊",
+      "revId": "539f28f067b1e9547f2b6bb99cec47786aa5d774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
