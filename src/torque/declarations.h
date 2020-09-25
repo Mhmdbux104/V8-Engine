@@ -87,12 +87,11 @@ class Declarations {
   static const TypeAlias* PredeclareTypeAlias(const Identifier* name,
                                               TypeDeclaration* type,
                                               bool redeclaration);
-  static TorqueMacro* CreateTorqueMacro(std::string external_name,
-                                        std::string readable_name,
-                                        bool exported_to_csa,
-                                        Signature signature,
-                                        base::Optional<Statement*> body,
-                                        bool is_user_defined);
+  static TorqueMacro* CreateTorqueMacro(
+      std::string external_name, std::string readable_name,
+      bool exported_to_csa, Signature signature,
+      base::Optional<Statement*> body, bool is_user_defined,
+      MacroOutputType output_type = MacroOutputType::kCSA);
   static ExternMacro* CreateExternMacro(std::string name,
                                         std::string external_assembler_name,
                                         Signature signature);
@@ -100,7 +99,8 @@ class Declarations {
       const std::string& name, bool accessible_from_csa,
       base::Optional<std::string> external_assembler_name,
       const Signature& signature, base::Optional<Statement*> body,
-      base::Optional<std::string> op = {}, bool is_user_defined = true);
+      base::Optional<std::string> op = {}, bool is_user_defined = true,
+      MacroOutputType output_type = MacroOutputType::kCSA);
 
   static Method* CreateMethod(AggregateType* class_type,
                               const std::string& name, Signature signature,

@@ -185,6 +185,23 @@ const Type* TypeAlias::Resolve() const {
   return *type_;
 }
 
+TorqueMacro* TorqueMacro::GetOrCreateCCVersion() {
+  if (ShouldOutputCC()) return this;
+  if (cc_version_) return cc_version_;
+  TorqueMacro* result = RegisterDeclarable(Clone());
+  result->output_type_ = MacroOutputType::kCC;
+  cc_version_ = result;
+  return result;
+}
+
+std::unique_ptr<TorqueMacro> TorqueMacro::Clone() {
+  return std::unique_ptr<TorqueMacro>(new TorqueMacro(*this));
+}
+
+std::unique_ptr<TorqueMacro> Method::Clone() {
+  return std::unique_ptr<TorqueMacro>(new Method(*this));
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8

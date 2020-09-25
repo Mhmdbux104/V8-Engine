@@ -10,6 +10,7 @@
 
 #include "src/base/optional.h"
 #include "src/common/globals.h"
+#include "src/torque/cc-generator.h"
 #include "src/torque/constants.h"
 #include "src/torque/csa-generator.h"
 #include "src/torque/declaration-visitor.h"
@@ -108,6 +109,46 @@ void ImplementationVisitor::EndCSAFiles() {
            << "\n";
     header << "#endif  // " << headerDefine << "\n";
   }
+}
+
+void ImplementationVisitor::BeginRuntimeMacrosFile() {
+  std::ostream& source = runtime_macros_cc_;
+  std::ostream& header = runtime_macros_h_;
+
+  source << "#include \"torque-generated/runtime-macros.h\"\n\n";
+  source << "#include \"src/torque/runtime-macro-shims.h\"\n";
+  for (const std::string& include_path : GlobalContext::CppIncludes()) {
+    source << "#include " << StringLiteralQuote(include_path) << "\n";
+  }
+  source << "\n";
+
+  source << "namespace v8 {\n"
+         << "namespace internal {\n"
+         << "\n";
+
+  const char* kHeaderDefine = "V8_GEN_TORQUE_GENERATED_RUNTIME_MACROS_H_";
+  header << "#ifndef " << kHeaderDefine << "\n";
+  header << "#define " << kHeaderDefine << "\n\n";
+  header << "#include \"src/builtins/torque-csa-header-includes.h\"\n";
+  header << "\n";
+
+  header << "namespace v8 {\n"
+         << "namespace internal {\n"
+         << "\n";
+}
+
+void ImplementationVisitor::EndRuntimeMacrosFile() {
+  std::ostream& source = runtime_macros_cc_;
+  std::ostream& header = runtime_macros_h_;
+
+  source << "}  // namespace internal\n"
+         << "}  // namespace v8\n"
+         << "\n";
+
+  header << "\n}  // namespace internal\n"
+         << "}  // namespace v8\n"
+         << "\n";
+  header << "#endif  // V8_GEN_TORQUE_GENERATED_RUNTIME_MACROS_H_\n";
 }
 
 void ImplementationVisitor::Visit(NamespaceConstant* decl) {
@@ -273,15 +314,26 @@ void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
   bool can_return = return_type != TypeOracle::GetNeverType();
   bool has_return_value =
       can_return && return_type != TypeOracle::GetVoidType();
+  bool cc_not_csa = macro->ShouldOutputCC();
+  MacroOutputType output_type =
+      cc_not_csa ? MacroOutputType::kCC : MacroOutputType::kCSA;
+  const char* prefix = cc_not_csa ? "TqRuntime" : "";
 
-  GenerateMacroFunctionDeclaration(header_out(), "", macro);
+  GenerateMacroFunctionDeclaration(header_out(), prefix, macro, output_type);
   header_out() << ";\n";
 
-  GenerateMacroFunctionDeclaration(source_out(), "", macro);
+  GenerateMacroFunctionDeclaration(source_out(), prefix, macro, output_type);
   source_out() << " {\n";
-  source_out() << "  compiler::CodeAssembler ca_(state_);\n";
-  source_out()
-      << "  compiler::CodeAssembler::SourcePositionScope pos_scope(&ca_);\n";
+
+  if (cc_not_csa) {
+    // For now, generated C++ is only for field offset computations. If we ever
+    // generate C++ code that can allocate, then it should be handlified.
+    source_out() << "  DisallowHeapAllocation no_gc;\n";
+  } else {
+    source_out() << "  compiler::CodeAssembler ca_(state_);\n";
+    source_out()
+        << "  compiler::CodeAssembler::SourcePositionScope pos_scope(&ca_);\n";
+  }
 
   Stack<std::string> lowered_parameters;
   Stack<const Type*> lowered_parameter_types;
@@ -363,15 +415,24 @@ void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
     assembler().Bind(end);
   }
 
-  CSAGenerator csa_generator{assembler().Result(), source_out()};
-  base::Optional<Stack<std::string>> values =
-      csa_generator.EmitGraph(lowered_parameters);
+  base::Optional<Stack<std::string>> values;
+  if (cc_not_csa) {
+    CCGenerator cc_generator{assembler().Result(), source_out()};
+    values = cc_generator.EmitGraph(lowered_parameters);
+  } else {
+    CSAGenerator csa_generator{assembler().Result(), source_out()};
+    values = csa_generator.EmitGraph(lowered_parameters);
+  }
 
   assembler_ = base::nullopt;
 
   if (has_return_value) {
     source_out() << "  return ";
-    CSAGenerator::EmitCSAValue(return_value, *values, source_out());
+    if (cc_not_csa) {
+      CCGenerator::EmitCCValue(return_value, *values, source_out());
+    } else {
+      CSAGenerator::EmitCSAValue(return_value, *values, source_out());
+    }
     source_out() << ";\n";
   }
   source_out() << "}\n\n";
@@ -1638,23 +1699,31 @@ void ImplementationVisitor::GenerateImplementation(const std::string& dir) {
     std::string header_file_name = dir + "/" + path_from_root + "-tq-csa.h";
     WriteFile(header_file_name, new_header);
   }
+
+  WriteFile(dir + "/runtime-macros.h", runtime_macros_h_.str());
+  WriteFile(dir + "/runtime-macros.cc", runtime_macros_cc_.str());
 }
 
 void ImplementationVisitor::GenerateMacroFunctionDeclaration(
-    std::ostream& o, const std::string& macro_prefix, Macro* macro) {
+    std::ostream& o, const std::string& macro_prefix, Macro* macro,
+    MacroOutputType output_type) {
   GenerateFunctionDeclaration(o, macro_prefix, macro->ExternalName(),
-                              macro->signature(), macro->parameter_names());
+                              macro->signature(), macro->parameter_names(),
+                              output_type == MacroOutputType::kCSA,
+                              output_type);
 }
 
 std::vector<std::string> ImplementationVisitor::GenerateFunctionDeclaration(
     std::ostream& o, const std::string& macro_prefix, const std::string& name,
     const Signature& signature, const NameVector& parameter_names,
-    bool pass_code_assembler_state) {
+    bool pass_code_assembler_state, MacroOutputType output_type) {
   std::vector<std::string> generated_parameter_names;
   if (signature.return_type->IsVoidOrNever()) {
     o << "void";
   } else {
-    o << signature.return_type->GetGeneratedTypeName();
+    o << (output_type == MacroOutputType::kCC
+              ? signature.return_type->GetRuntimeType()
+              : signature.return_type->GetGeneratedTypeName());
   }
   o << " " << macro_prefix << name << "(";
 
@@ -1662,6 +1731,9 @@ std::vector<std::string> ImplementationVisitor::GenerateFunctionDeclaration(
   if (pass_code_assembler_state) {
     first = false;
     o << "compiler::CodeAssemblerState* state_";
+  } else if (output_type == MacroOutputType::kCC) {
+    first = false;
+    o << "Isolate* isolate";
   }
 
   DCHECK_GE(signature.types().size(), parameter_names.size());
@@ -1670,7 +1742,9 @@ std::vector<std::string> ImplementationVisitor::GenerateFunctionDeclaration(
     first = false;
     const Type* parameter_type = signature.types()[i];
     const std::string& generated_type_name =
-        parameter_type->GetGeneratedTypeName();
+        output_type == MacroOutputType::kCC
+            ? parameter_type->GetRuntimeType()
+            : parameter_type->GetGeneratedTypeName();
 
     generated_parameter_names.push_back(ExternalParameterName(
         i < parameter_names.size() ? parameter_names[i]->value
@@ -1679,6 +1753,9 @@ std::vector<std::string> ImplementationVisitor::GenerateFunctionDeclaration(
   }
 
   for (const LabelDeclaration& label_info : signature.labels) {
+    if (output_type == MacroOutputType::kCC) {
+      ReportError("Macros that generate runtime code can't have label exits");
+    }
     if (!first) o << ", ";
     first = false;
     generated_parameter_names.push_back(
@@ -2594,7 +2671,23 @@ VisitResult ImplementationVisitor::GenerateCall(
     if (is_tailcall) {
       ReportError("can't tail call a macro");
     }
+
     macro->SetUsed();
+
+    // If we're currently generating a C++ macro and it's calling another macro,
+    // then we need to make sure to use the version of that called macro that is
+    // marked as generating C++ output. This accomplishes two things:
+    // 1. If the called macro is inlinable,
+    //    CurrentCallable::Get()->ShouldOutputCC() must remain true during
+    //    inlining.
+    // 2. Otherwise, the called macro must exist in the global list of
+    //    declarables so code gets generated for it.
+    if (CurrentCallable::Get() && CurrentCallable::Get()->ShouldOutputCC()) {
+      if (auto* torque_macro = TorqueMacro::DynamicCast(macro)) {
+        macro = torque_macro->GetOrCreateCCVersion();
+      }
+    }
+
     if (return_type->IsConstexpr()) {
       DCHECK_EQ(0, arguments.labels.size());
       std::stringstream result;
@@ -3065,6 +3158,7 @@ void ImplementationVisitor::VisitAllDeclarables() {
   CurrentCallable::Scope current_callable(nullptr);
   const std::vector<std::unique_ptr<Declarable>>& all_declarables =
       GlobalContext::AllDeclarables();
+
   // This has to be an index-based loop because all_declarables can be extended
   // during the loop.
   for (size_t i = 0; i < all_declarables.size(); ++i) {
@@ -3082,8 +3176,15 @@ void ImplementationVisitor::Visit(Declarable* declarable) {
   CurrentFileStreams::Scope current_file_streams(
       &GlobalContext::GeneratedPerFile(declarable->Position().source));
   if (Callable* callable = Callable::DynamicCast(declarable)) {
-    if (!callable->ShouldGenerateExternalCode())
+    if (!callable->ShouldGenerateExternalCode()) {
+      if (callable->ShouldOutputCC()) {
+        // Macros that generate inlined C++ might use features such as labeled
+        // exits that would be considered incorrect in a non-inlined C++
+        // output. Skip them.
+        return;
+      }
       CurrentFileStreams::Get() = nullptr;
+    }
   }
   switch (declarable->kind()) {
     case Declarable::kExternMacro:
@@ -4828,7 +4929,8 @@ void ImplementationVisitor::GenerateExportedMacrosAssembler(
 
     for (auto& declarable : GlobalContext::AllDeclarables()) {
       TorqueMacro* macro = TorqueMacro::DynamicCast(declarable.get());
-      if (!(macro && macro->IsExportedToCSA())) continue;
+      if (!(macro && macro->IsExportedToCSA() && !macro->ShouldOutputCC()))
+        continue;
 
       h_contents << "  ";
       GenerateFunctionDeclaration(h_contents, "", macro->ReadableName(),
