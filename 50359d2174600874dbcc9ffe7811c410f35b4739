@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcccb436_a2c213dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-25T14:02:53Z",
+      "side": 1,
+      "message": "PTAL\n\nThe tests of run_perf are painful...",
+      "revId": "50359d2174600874dbcc9ffe7811c410f35b4739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba87c59e_820834f1",
+        "filename": "tools/unittests/run_perf_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-25T14:02:53Z",
+      "side": 1,
+      "message": "this is needed to coexist with the tests in line 110",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "50359d2174600874dbcc9ffe7811c410f35b4739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221d214a_407d537b",
+        "filename": "tools/unittests/run_perf_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-25T14:02:53Z",
+      "side": 1,
+      "message": "This old mocking is quite a pain :(",
+      "revId": "50359d2174600874dbcc9ffe7811c410f35b4739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
