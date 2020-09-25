@@ -187,6 +187,30 @@
       "revId": "ff29aafc9392358afb0a84d75b91295dab1d7da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1962be_2c71218c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-09-25T08:45:15Z",
+      "side": 1,
+      "message": "Looks good! Since we have DisallowHeapAllocation, GC cannot finalize between set_map and the write-barrier, so caching is not needed.\n\nAlso relaxed set_map is okay because we are setting a root map.",
+      "parentUuid": "a18f8db1_d1d1b675",
+      "range": {
+        "startLine": 195,
+        "startChar": 3,
+        "endLine": 195,
+        "endChar": 53
+      },
+      "revId": "ff29aafc9392358afb0a84d75b91295dab1d7da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
