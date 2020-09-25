@@ -16,6 +16,114 @@
       "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6f433c_5dd9f59a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4597,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-25T16:38:26Z",
+      "side": 1,
+      "message": "This means just argc_reg \u003d scratch_reg.",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a25a55e2_2acf04ad",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4600,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-25T16:38:26Z",
+      "side": 1,
+      "message": ", which takes care of JS arguments popping itself.",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca130bda_e95f4bfa",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-25T16:38:26Z",
+      "side": 1,
+      "message": "It might be nicer to uncoditionally define this bool to false here and to set it to true in the respective cases/#ifdefs below.\nThis will also simplify the return code below.",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d073d6be_a154214b",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4654,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-25T16:38:26Z",
+      "side": 1,
+      "message": "kSystemPointerSize));  // Also pop the receiver.",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad188806_e7f9c310",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4656,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-25T16:38:26Z",
+      "side": 1,
+      "message": "Starting from \"if (\" this is exactly the same as in #else part. If the \"drop_actual_js_args\" boolean was always available then #ifdefs around the if (drop_actual_js_args) would not be needed and the whole code will look simpler.",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9252e5c_3e3d8373",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4660,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-25T16:38:26Z",
+      "side": 1,
+      "message": "Maybe just scratch_reg here to make it clear.",
+      "range": {
+        "startLine": 4660,
+        "startChar": 39,
+        "endLine": 4660,
+        "endChar": 42
+      },
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
