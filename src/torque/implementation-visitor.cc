@@ -1322,30 +1322,43 @@ LocationReference ImplementationVisitor::GenerateFieldReference(
     offset = GenerateImplicitConvert(TypeOracle::GetIntPtrType(), offset);
   } else {
     StackScope stack_scope(this);
-    for (const Field& f : class_type->ComputeAllFields()) {
-      if (f.offset) {
-        offset =
-            VisitResult(TypeOracle::GetConstInt31Type(), ToString(*f.offset));
-      }
-      if (f.name_and_type.name == field.name_and_type.name) break;
-      if (f.index) {
-        if (!offset.IsOnStack()) {
-          offset = GenerateImplicitConvert(TypeOracle::GetIntPtrType(), offset);
-        }
-        VisitResult array_length = GenerateArrayLength(object, f);
-        size_t element_size;
-        std::string element_size_string;
-        std::tie(element_size, element_size_string) =
-            *SizeOf(f.name_and_type.type);
-        VisitResult array_element_size =
-            VisitResult(TypeOracle::GetConstInt31Type(), element_size_string);
-        // In contrast to the code used for allocation, we don't need overflow
-        // checks here because we already know all the offsets fit into memory.
-        VisitResult array_size =
-            GenerateCall("*", {{array_length, array_element_size}, {}});
-        offset = GenerateCall("+", {{offset, array_size}, {}});
+    const std::vector<Field> all_fields = class_type->ComputeAllFields();
+    size_t field_number = 0;
+    for (size_t i = 0; i < all_fields.size(); ++i) {
+      if (all_fields[i].name_and_type.name == field.name_and_type.name) {
+        field_number = i;
+        break;
       }
     }
+
+    // It doesn't make any sense for the first field to not know its offset.
+    DCHECK_GT(field_number, 0);
+
+    const Field& previous = all_fields[field_number - 1];
+
+    // If we decide to allow non-indexed fields after indexed fields, this needs
+    // to be updated to support both Reference and Slice options.
+    CHECK(previous.index.has_value());
+
+    // Get the previous field's offset and length.
+    Arguments args;
+    VisitResult slice =
+        GenerateCall("FieldRef" + class_type->name() +
+                         CamelifyString(previous.name_and_type.name),
+                     {{object}, {}});
+    offset = ProjectStructField(slice, "offset");
+    VisitResult array_length = ProjectStructField(slice, "length");
+
+    std::string element_size_string;
+    std::tie(std::ignore, element_size_string) =
+        *SizeOf(previous.name_and_type.type);
+    VisitResult array_element_size =
+        VisitResult(TypeOracle::GetConstInt31Type(), element_size_string);
+    // In contrast to the code used for allocation, we don't need overflow
+    // checks here because we already know all the offsets fit into memory.
+    VisitResult array_size =
+        GenerateCall("*", {{array_length, array_element_size}, {}});
+    offset = GenerateCall("+", {{offset, array_size}, {}});
     DCHECK(offset.IsOnStack());
     offset = stack_scope.Yield(offset);
   }
