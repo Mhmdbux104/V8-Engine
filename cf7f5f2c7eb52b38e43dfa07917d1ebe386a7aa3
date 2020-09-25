@@ -70,6 +70,30 @@
       "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5134f3f9_e2bc55bc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10221,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-25T09:14:43Z",
+      "side": 1,
+      "message": "Tag dispatch is convenient if we wanted non-synchronized overloads, e.g. have both \n\n    int used() { return *FIELD_ADDR(this,kUsedOffset); }\n    int used(AcquireLoadTag) { return AcquireLoad(this, kUsedOffset); }\n\nWithout those overloads I can see why they seem a bit unnecessary.\n\nTemplates work too, I see them as pretty much equivalent (and they have the same issue of \"only one value works\"); I\u0027d consider them a bit more awkward since you can\u0027t specialize templated methods, and I imagine the error messages for an incorrect template parameter to be tricker to decipher, but it\u0027s small differences really. I was mostly suggesting an extra parameter to somewhat parallel the std::atomic\u003cT\u003e::load/store method signatures.",
+      "parentUuid": "c040001b_f45da53d",
+      "range": {
+        "startLine": 10221,
+        "startChar": 22,
+        "endLine": 10221,
+        "endChar": 41
+      },
+      "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
