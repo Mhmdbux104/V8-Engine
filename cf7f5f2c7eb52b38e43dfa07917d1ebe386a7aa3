@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59dd38ae_cb39a62f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10221,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-25T06:29:13Z",
+      "side": 1,
+      "message": "I don\u0027t wanna bikeshed too hard, but these names make me double take a bit; for example, to me this kinda sounds like a getter that calculates \"used\".\n\nI wonder if it\u0027d be clearer to require \"acquire\" and \"release\" as a dummy parameter; you could even use std::memory_order for this, e.g.\n\n  class ScriptContextTable {\n    int used(std::memory_order order) {\n      DCHECK_EQ(order, std::memory_order_acquire);\n      ...\n    }\n\n    int set_used(int val, std::memory_order order) {\n      DCHECK_EQ(order, std::memory_order_release);\n      ...\n    }\n    ...\n  };\n\nso that this is then just\n\n  table-\u003eused(std::memory_order_acquire)\n\nAlternatively we could do some tagged dispatch to avoid the DCHECK, e.g.\n\n  struct AcquireLoadTag {};\n  struct ReleaseStoreTag {};\n  static constexpr AcquireLoadTag kAcquireLoad;\n  static constexpr ReleaseStoreTag kReleaseStore;\n\n  class ScriptContextTable {\n    int used(AcquireLoadTag) { ... }\n    int set_used(int val, ReleaseStoreTag) { ... }\n    ...\n  };\n\n  table-\u003eused(kAcquireLoad)\n\nWDYT?",
+      "range": {
+        "startLine": 10221,
+        "startChar": 22,
+        "endLine": 10221,
+        "endChar": 41
+      },
+      "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
