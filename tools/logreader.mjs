@@ -28,7 +28,8 @@
 /**
  * @fileoverview Log Reader is used to process log file produced by V8.
  */
-
+ 
+ import { CsvParser } from "./csvparser.mjs";
 
 /**
  * Base class for processing log files.
@@ -40,7 +41,7 @@
  *     markers.
  * @constructor
  */
-function LogReader(dispatchTable, timedRange, pairwiseTimedRange) {
+export function LogReader(dispatchTable, timedRange, pairwiseTimedRange) {
   /**
    * @type {Array.<Object>}
    */
@@ -176,8 +177,8 @@ LogReader.prototype.skipDispatch = function(dispatch) {
 };
 
 // Parses dummy variable for readability;
-const parseString = 'parse-string';
-const parseVarArgs = 'parse-var-args';
+export const parseString = 'parse-string';
+export const parseVarArgs = 'parse-var-args';
 
 /**
  * Does a dispatch of a log record.

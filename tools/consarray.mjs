@@ -36,7 +36,7 @@
  *
  * @constructor
  */
-function ConsArray() {
+export function ConsArray() {
   this.tail_ = new ConsArray.Cell(null, null);
   this.currCell_ = this.tail_;
   this.currCellPos_ = 0;
