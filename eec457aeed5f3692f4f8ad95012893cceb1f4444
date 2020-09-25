@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "f7b22f55_b087caf3",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46c28389_4a9d3fff",
+      "range": {
+        "startLine": 68,
+        "startChar": 50,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "774e04cd_51f25a13",
         "filename": "src/heap/cppgc/default-job.h",
         "patchSetId": 8
@@ -62,6 +86,30 @@
       "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0811aa67_36b5d2b5",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-25T13:16:47Z",
+      "side": 1,
+      "message": "Sorry, that was left over from a previous version. job_thread_id is acquired on demand when you call GetTaskId.",
+      "parentUuid": "774e04cd_51f25a13",
+      "range": {
+        "startLine": 88,
+        "startChar": 11,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +159,54 @@
     },
     {
       "key": {
+        "uuid": "db121d27_4d06399a",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-25T13:16:47Z",
+      "side": 1,
+      "message": "Stale comment from previous version. Removed.",
+      "parentUuid": "fee695d4_1aa01054",
+      "range": {
+        "startLine": 105,
+        "startChar": 50,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be9ed005_a8e87c21",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7f9b79_802fc1fc",
+      "range": {
+        "startLine": 105,
+        "startChar": 31,
+        "endLine": 105,
+        "endChar": 34
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5af8ae6_d8e12ec0",
         "filename": "test/unittests/heap/cppgc/test-platform.cc",
         "patchSetId": 8
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "ac7c1b7e_feab3d7e",
+        "filename": "test/unittests/heap/cppgc/test-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5af8ae6_d8e12ec0",
+      "range": {
+        "startLine": 16,
+        "startChar": 19,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8662db2_70f8e29c",
         "filename": "test/unittests/heap/cppgc/test-platform.cc",
         "patchSetId": 8
@@ -154,6 +274,30 @@
       "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1baaecd_5aaa86a8",
+        "filename": "test/unittests/heap/cppgc/test-platform.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8662db2_70f8e29c",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "eec457aeed5f3692f4f8ad95012893cceb1f4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
