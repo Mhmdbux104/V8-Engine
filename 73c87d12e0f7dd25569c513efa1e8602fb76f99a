@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "704151c2_bbda2f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-25T17:25:43Z",
+      "side": 1,
+      "message": "Ptal.\nThis is the majority of concurrent marking (I don\u0027t think it makes sense to split it down to smaller CLs due to lack of context).\nThis CL doesn\u0027t yet include the bailout mechanism or concurrent tracing of JSMember. These will be addressed in followup CLs.",
+      "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
