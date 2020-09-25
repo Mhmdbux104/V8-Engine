@@ -6770,8 +6770,8 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {
 }
 
 TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
-    TNode<Context> context, TNode<HeapObject> input, Object::Conversion mode,
-    BigIntHandling bigint_handling) {
+    base::Optional<TNode<Context>> context, TNode<HeapObject> input,
+    Object::Conversion mode, BigIntHandling bigint_handling) {
   CSA_ASSERT(this, Word32BinaryNot(IsHeapNumber(input)));
 
   // We might need to loop once here due to ToPrimitive conversions.
@@ -6791,11 +6791,16 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
         if_inputisbigint(this), if_inputisreceiver(this, Label::kDeferred),
         if_inputisother(this, Label::kDeferred);
     GotoIf(IsStringInstanceType(input_instance_type), &if_inputisstring);
-    GotoIf(IsBigIntInstanceType(input_instance_type), &if_inputisbigint);
-    GotoIf(InstanceTypeEqual(input_instance_type, ODDBALL_TYPE),
-           &if_inputisoddball);
-    Branch(IsJSReceiverInstanceType(input_instance_type), &if_inputisreceiver,
-           &if_inputisother);
+    if (context) {
+      GotoIf(InstanceTypeEqual(input_instance_type, ODDBALL_TYPE),
+             &if_inputisoddball);
+      GotoIf(IsBigIntInstanceType(input_instance_type), &if_inputisbigint);
+      Branch(IsJSReceiverInstanceType(input_instance_type), &if_inputisreceiver,
+             &if_inputisother);
+    } else {
+      CSA_ASSERT(this, InstanceTypeEqual(input_instance_type, ODDBALL_TYPE));
+      Goto(&if_inputisoddball);
+    }
 
     BIND(&if_inputisstring);
     {
@@ -6805,19 +6810,69 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
       Goto(&end);
     }
 
-    BIND(&if_inputisbigint);
-    CSA_ASSERT(this, Word32And(TaggedIsNotSmi(context), IsContext(context)));
-    if (mode == Object::Conversion::kToNumeric) {
-      var_result = CAST(input);
-      Goto(&end);
-    } else {
-      DCHECK_EQ(mode, Object::Conversion::kToNumber);
-      if (bigint_handling == BigIntHandling::kThrow) {
-        Goto(&if_inputisother);
+    if (context) {
+      BIND(&if_inputisbigint);
+      if (mode == Object::Conversion::kToNumeric) {
+        var_result = CAST(input);
+        Goto(&end);
       } else {
-        DCHECK_EQ(bigint_handling, BigIntHandling::kConvertToNumber);
-        var_result =
-            CAST(CallRuntime(Runtime::kBigIntToNumber, context, input));
+        DCHECK_EQ(mode, Object::Conversion::kToNumber);
+        if (bigint_handling == BigIntHandling::kThrow) {
+          Goto(&if_inputisother);
+        } else {
+          DCHECK_EQ(bigint_handling, BigIntHandling::kConvertToNumber);
+          var_result =
+              CAST(CallRuntime(Runtime::kBigIntToNumber, *context, input));
+          Goto(&end);
+        }
+      }
+
+      BIND(&if_inputisreceiver);
+      {
+        // The {input} is a JSReceiver, we need to convert it to a Primitive
+        // first using the ToPrimitive type conversion, preferably yielding a
+        // Number.
+        Callable callable = CodeFactory::NonPrimitiveToPrimitive(
+            isolate(), ToPrimitiveHint::kNumber);
+        TNode<Object> result = CallStub(callable, *context, input);
+
+        // Check if the {result} is already a Number/Numeric.
+        Label if_done(this), if_notdone(this);
+        Branch(mode == Object::Conversion::kToNumber ? IsNumber(result)
+                                                     : IsNumeric(result),
+               &if_done, &if_notdone);
+
+        BIND(&if_done);
+        {
+          // The ToPrimitive conversion already gave us a Number/Numeric, so
+          // we're done.
+          var_result = CAST(result);
+          Goto(&end);
+        }
+
+        BIND(&if_notdone);
+        {
+          // We now have a Primitive {result}, but it's not yet a
+          // Number/Numeric.
+          var_input = CAST(result);
+          Goto(&loop);
+        }
+      }
+
+      BIND(&if_inputisother);
+      {
+        CSA_ASSERT(this,
+                   Word32And(TaggedIsNotSmi(*context), IsContext(*context)));
+        // The {input} is something else (e.g. Symbol), let the runtime figure
+        // out the correct exception.
+        // Note: We cannot tail call to the runtime here, as js-to-wasm
+        // trampolines also use this code currently, and they declare all
+        // outgoing parameters as untagged, while we would push a tagged
+        // object here.
+        auto function_id = mode == Object::Conversion::kToNumber
+                               ? Runtime::kToNumber
+                               : Runtime::kToNumeric;
+        var_result = CAST(CallRuntime(function_id, *context, input));
         Goto(&end);
       }
     }
@@ -6826,53 +6881,6 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
     {
       // The {input} is an Oddball, we just need to load the Number value of it.
       var_result = LoadObjectField<Number>(input, Oddball::kToNumberOffset);
-      Goto(&end);
-    }
-
-    BIND(&if_inputisreceiver);
-    {
-      CSA_ASSERT(this, Word32And(TaggedIsNotSmi(context), IsContext(context)));
-      // The {input} is a JSReceiver, we need to convert it to a Primitive first
-      // using the ToPrimitive type conversion, preferably yielding a Number.
-      Callable callable = CodeFactory::NonPrimitiveToPrimitive(
-          isolate(), ToPrimitiveHint::kNumber);
-      TNode<Object> result = CallStub(callable, context, input);
-
-      // Check if the {result} is already a Number/Numeric.
-      Label if_done(this), if_notdone(this);
-      Branch(mode == Object::Conversion::kToNumber ? IsNumber(result)
-                                                   : IsNumeric(result),
-             &if_done, &if_notdone);
-
-      BIND(&if_done);
-      {
-        // The ToPrimitive conversion already gave us a Number/Numeric, so we're
-        // done.
-        var_result = CAST(result);
-        Goto(&end);
-      }
-
-      BIND(&if_notdone);
-      {
-        // We now have a Primitive {result}, but it's not yet a Number/Numeric.
-        var_input = CAST(result);
-        Goto(&loop);
-      }
-    }
-
-    BIND(&if_inputisother);
-    {
-      CSA_ASSERT(this, Word32And(TaggedIsNotSmi(context), IsContext(context)));
-      // The {input} is something else (e.g. Symbol), let the runtime figure
-      // out the correct exception.
-      // Note: We cannot tail call to the runtime here, as js-to-wasm
-      // trampolines also use this code currently, and they declare all
-      // outgoing parameters as untagged, while we would push a tagged
-      // object here.
-      auto function_id = mode == Object::Conversion::kToNumber
-                             ? Runtime::kToNumber
-                             : Runtime::kToNumeric;
-      var_result = CAST(CallRuntime(function_id, context, input));
       Goto(&end);
     }
   }
@@ -6887,14 +6895,14 @@ TNode<Numeric> CodeStubAssembler::NonNumberToNumberOrNumeric(
 }
 
 TNode<Number> CodeStubAssembler::NonNumberToNumber(
-    SloppyTNode<Context> context, SloppyTNode<HeapObject> input,
+    base::Optional<TNode<Context>> context, SloppyTNode<HeapObject> input,
     BigIntHandling bigint_handling) {
   return CAST(NonNumberToNumberOrNumeric(
       context, input, Object::Conversion::kToNumber, bigint_handling));
 }
 
 TNode<Numeric> CodeStubAssembler::NonNumberToNumeric(
-    SloppyTNode<Context> context, SloppyTNode<HeapObject> input) {
+    TNode<Context> context, SloppyTNode<HeapObject> input) {
   return NonNumberToNumberOrNumeric(context, input,
                                     Object::Conversion::kToNumeric);
 }
@@ -6923,9 +6931,9 @@ TNode<Number> CodeStubAssembler::ToNumber_Inline(SloppyTNode<Context> context,
   return var_result.value();
 }
 
-TNode<Number> CodeStubAssembler::ToNumber(SloppyTNode<Context> context,
-                                          SloppyTNode<Object> input,
-                                          BigIntHandling bigint_handling) {
+TNode<Number> CodeStubAssembler::ToNumber(
+    base::Optional<TNode<Context>> context, SloppyTNode<Object> input,
+    BigIntHandling bigint_handling) {
   TVARIABLE(Number, var_result);
   Label end(this);
 

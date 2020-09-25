@@ -2462,17 +2462,17 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // Convert a Non-Number object to a Number.
   TNode<Number> NonNumberToNumber(
-      SloppyTNode<Context> context, SloppyTNode<HeapObject> input,
+      base::Optional<TNode<Context>> context, SloppyTNode<HeapObject> input,
       BigIntHandling bigint_handling = BigIntHandling::kThrow);
   // Convert a Non-Number object to a Numeric.
-  TNode<Numeric> NonNumberToNumeric(SloppyTNode<Context> context,
+  TNode<Numeric> NonNumberToNumeric(TNode<Context> context,
                                     SloppyTNode<HeapObject> input);
   // Convert any object to a Number.
   // Conforms to ES#sec-tonumber if {bigint_handling} == kThrow.
   // With {bigint_handling} == kConvertToNumber, matches behavior of
   // tc39.github.io/proposal-bigint/#sec-number-constructor-number-value.
   TNode<Number> ToNumber(
-      SloppyTNode<Context> context, SloppyTNode<Object> input,
+      base::Optional<TNode<Context>> context, SloppyTNode<Object> input,
       BigIntHandling bigint_handling = BigIntHandling::kThrow);
   TNode<Number> ToNumber_Inline(SloppyTNode<Context> context,
                                 SloppyTNode<Object> input);
@@ -3619,7 +3619,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   // {convert_bigint} is only meaningful when {mode} == kToNumber.
   TNode<Numeric> NonNumberToNumberOrNumeric(
-      TNode<Context> context, TNode<HeapObject> input, Object::Conversion mode,
+      base::Optional<TNode<Context>> context, TNode<HeapObject> input,
+      Object::Conversion mode,
       BigIntHandling bigint_handling = BigIntHandling::kThrow);
 
   void TaggedToNumeric(TNode<Context> context, TNode<Object> value,
