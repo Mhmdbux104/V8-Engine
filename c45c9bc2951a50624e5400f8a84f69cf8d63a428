@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "535f699f_5c071dfd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T10:56:52Z",
+      "side": 0,
+      "message": "I added this in the beginning of my internship, but I realized I don\u0027t need it",
+      "revId": "c45c9bc2951a50624e5400f8a84f69cf8d63a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

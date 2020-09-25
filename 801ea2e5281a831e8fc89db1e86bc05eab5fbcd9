@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ae6907e_660a65fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T10:56:52Z",
+      "side": 1,
+      "message": "Hi!\n\nCould you please review this change?\nI\u0027ve already added some comments for you to consider.\n\nI think it\u0027s not that hard to read through this change. \nThe Register aliasing changes that I did were mainly because I don\u0027t want to create new aliases. There are some aliases I want to use after filling the parameter registers (so they shouldn\u0027t be assigned to parameter registers).\n\nAlso, when creating the sections, I do NOT reserve those +5 stackslots like before. I can just always move the top 5 (6 for fp registers) slots of the sections into the parameter registers. \nThere\u0027s a comment about it in the code too. ",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf3d030f_df6b7260",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3517,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T10:56:52Z",
+      "side": 1,
+      "message": "I was considering moving the parameter into register param only after valuetypechecks and if it\u0027s an integer param. \nWhat do you think?",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96d3c83_7b31759b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T10:56:52Z",
+      "side": 1,
+      "message": "Move",
+      "range": {
+        "startLine": 3551,
+        "startChar": 5,
+        "endLine": 3551,
+        "endChar": 8
+      },
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13795e71_bd263c66",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T10:56:52Z",
+      "side": 1,
+      "message": "I was wondering about adding a comment which registers are used for what. \nWe cannot use those 5 GP parameter registers inside this part (when we move the params into the param registers), so I had to even store function data on the stack to have enough registers. Maybe later more registers will be needed, so maybe a comment like this could be useful:\n\n  // ----------- S t a t e -------------\n  //  -- r8  : start_int_section\n  //  -- rdi : start_float_section\n  //  -- r14 : current_int_param_slot\n  //  -- r15 : current_float_param_slot\n  //  -- r11 : valuetypes_array_ptr\n  //  -- r12 : valuetype\n  //  -- r12 : valuetype\n  //  -- rsi : wasm_instance\n  //  -- GpParamRegisters \u003d rax, rdx, rcx, rbx, r9\n  // -----------------------------------\n\nWhat do you think?",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ef667b_1563ba36",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-25T10:56:52Z",
+      "side": 1,
+      "message": "I was wondering if there\u0027s a proper move to move into XMMregister from GeneralPurposeRegiser\n\nMemOperand(rbp, current_param, times_1, 0) is param",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
