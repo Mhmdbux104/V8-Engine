@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-class BaseArgumentsProcessor {
+export class BaseArgumentsProcessor {
   constructor(args) {
     this.args_ = args;
     this.result_ = this.getDefaultResults();
@@ -72,7 +72,7 @@ class BaseArgumentsProcessor {
   }
 }
 
-function parseBool(str) {
+export function parseBool(str) {
   if (str == "true" || str == "1") return true;
   return false;
 }

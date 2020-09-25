@@ -25,13 +25,14 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import { SplayTree } from "./splaytree.mjs";
 
 /**
  * Constructs a mapper that maps addresses into code entries.
  *
  * @constructor
  */
-function CodeMap() {
+export function CodeMap() {
   /**
    * Dynamic code entries. Used for JIT compiled code.
    */
