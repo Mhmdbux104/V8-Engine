@@ -99,10 +99,10 @@ DEFINE_DEOPT_ELEMENT_ACCESSORS(SharedFunctionInfo, Object)
 
 SYNCHRONIZED_ACCESSORS(SharedFunctionInfo, function_data, Object,
                        kFunctionDataOffset)
-ACCESSORS(SharedFunctionInfo, name_or_scope_info, Object,
-          kNameOrScopeInfoOffset)
-ACCESSORS(SharedFunctionInfo, script_or_debug_info, HeapObject,
-          kScriptOrDebugInfoOffset)
+SYNCHRONIZED_ACCESSORS(SharedFunctionInfo, name_or_scope_info, Object,
+                       kNameOrScopeInfoOffset)
+SYNCHRONIZED_ACCESSORS(SharedFunctionInfo, script_or_debug_info, HeapObject,
+                       kScriptOrDebugInfoOffset)
 
 INT32_ACCESSORS(SharedFunctionInfo, function_literal_id,
                 kFunctionLiteralIdOffset)
