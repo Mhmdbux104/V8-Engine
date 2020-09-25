@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76b0dea0_43c6ea35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-25T06:45:22Z",
+      "side": 1,
+      "message": "Nice fix, LGTM with a suggestion",
+      "revId": "eaf6d2e2ba7e2d91ecd96f1c381c94534e71f457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "444b39d2_c117ddc3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3815,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-25T06:45:22Z",
+      "side": 1,
+      "message": "You know, looking at this, I think the \"done\" register is guaranteed to be a boolean already (we manually store true and false into it, not the result of iterator.next().done), so _I think_ both here and above we can use kAlreadyBoolean",
+      "range": {
+        "startLine": 3815,
+        "startChar": 47,
+        "endLine": 3815,
+        "endChar": 64
+      },
+      "revId": "eaf6d2e2ba7e2d91ecd96f1c381c94534e71f457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
