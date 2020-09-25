@@ -13,6 +13,7 @@
 #include "src/base/iterator.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/objects/js-proxy.h"
 #include "src/wasm/value-type.h"
 
 namespace v8 {
@@ -153,8 +154,11 @@ class V8_EXPORT_PRIVATE DebugInfo {
   WasmValue GetLocalValue(int local, Address pc, Address fp,
                           Address debug_break_fp);
   int GetStackDepth(Address pc);
+
   WasmValue GetStackValue(int index, Address pc, Address fp,
                           Address debug_break_fp);
+
+  Handle<JSProxy> GetAPIObject(WasmFrame* frame);
 
   Handle<JSObject> GetLocalScopeObject(Isolate*, Address pc, Address fp,
                                        Address debug_break_fp);
@@ -183,6 +187,7 @@ class V8_EXPORT_PRIVATE DebugInfo {
   void RemoveIsolate(Isolate*);
 
  private:
+  friend class DebugInfoImpl;
   std::unique_ptr<DebugInfoImpl> impl_;
 };
 
