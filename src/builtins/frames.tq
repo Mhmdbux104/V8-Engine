@@ -30,10 +30,10 @@ Cast<FrameType>(o: Object): FrameType
 }
 
 type FrameBase extends RawPtr constexpr 'void*';
-type StandardFrame extends FrameBase constexpr 'void*';
+type CommonFrame extends FrameBase constexpr 'void*';
 type ArgumentsAdaptorFrame extends FrameBase constexpr 'void*';
 type StubFrame extends FrameBase constexpr 'void*';
-type FrameWithArguments = StandardFrame|ArgumentsAdaptorFrame;
+type FrameWithArguments = CommonFrame|ArgumentsAdaptorFrame;
 type Frame = FrameWithArguments|StubFrame;
 
 extern macro LoadFramePointer(): Frame;
@@ -116,8 +116,8 @@ operator '==' macro FrameTypeEquals(f1: FrameType, f2: FrameType): bool {
 
 macro Cast<A : type extends Frame>(implicit context: Context)(o: Frame):
     A labels CastError;
-Cast<StandardFrame>(implicit context: Context)(f: Frame):
-    StandardFrame labels CastError {
+Cast<CommonFrame>(implicit context: Context)(f: Frame):
+    CommonFrame labels CastError {
   const o: HeapObject =
       Cast<HeapObject>(f.context_or_frame_type) otherwise CastError;
   // StandardFrames (which include interpreted and JIT-compiled frames),
@@ -125,12 +125,12 @@ Cast<StandardFrame>(implicit context: Context)(f: Frame):
   // the frame, but rather have the function's context stored where the
   // type marker is stored for other frame types. From Torque, it would
   // be quite expensive to do the test required to distinguish interpreter
-  // frames from JITted ones (and other StandardFrame types), so
-  // StandardFrame is the level of granularity support when iterating the
+  // frames from JITted ones (and other CommonFrame types), so
+  // CommonFrame is the level of granularity support when iterating the
   // stack from generated code.
   // See the descriptions and frame layouts in src/frame-constants.h.
   if (IsContext(o)) {
-    return %RawDownCast<StandardFrame>(f);
+    return %RawDownCast<CommonFrame>(f);
   }
   goto CastError;
 }

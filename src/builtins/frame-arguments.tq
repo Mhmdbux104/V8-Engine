@@ -43,7 +43,7 @@ struct FrameWithArgumentsInfo {
 macro GetFrameWithArgumentsInfo(implicit context: Context)():
     FrameWithArgumentsInfo {
   const frame =
-      Cast<StandardFrame>(LoadParentFramePointer()) otherwise unreachable;
+      Cast<CommonFrame>(LoadParentFramePointer()) otherwise unreachable;
   const f: JSFunction = frame.function;
 
   const shared: SharedFunctionInfo = f.shared_function_info;

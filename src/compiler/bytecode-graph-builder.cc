@@ -857,7 +857,7 @@ void BytecodeGraphBuilder::Environment::FillWithOsrValues() {
       common()->OsrValue(Linkage::kOsrContextSpillSlotIndex), start));
   int size = static_cast<int>(values()->size());
   for (int i = 0; i < size; i++) {
-    int idx = i;  // Indexing scheme follows {StandardFrame}, adapt accordingly.
+    int idx = i;  // Indexing scheme follows {CommonFrame}, adapt accordingly.
     if (i >= register_base()) idx += InterpreterFrameConstants::kExtraSlotCount;
     if (i >= accumulator_base()) idx = Linkage::kOsrAccumulatorRegisterIndex;
     values()->at(i) = graph()->NewNode(common()->OsrValue(idx), start);

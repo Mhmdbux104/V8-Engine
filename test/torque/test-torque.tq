@@ -708,7 +708,7 @@ macro TestFrame1(implicit context: Context)() {
   assert(frameType == STUB_FRAME);
   assert(f.caller == LoadParentFramePointer());
   typeswitch (f) {
-    case (_f: StandardFrame): {
+    case (_f: CommonFrame): {
       unreachable;
     }
     case (_f: ArgumentsAdaptorFrame): {
@@ -805,7 +805,7 @@ macro TestConstInStructs() {
 @export
 macro TestParentFrameArguments(implicit context: Context)() {
   const parentFrame = LoadParentFramePointer();
-  const castFrame = Cast<StandardFrame>(parentFrame) otherwise unreachable;
+  const castFrame = Cast<CommonFrame>(parentFrame) otherwise unreachable;
   const arguments = GetFrameArguments(castFrame, 1);
   ArgumentsIterator{arguments, current: 0};
 }
