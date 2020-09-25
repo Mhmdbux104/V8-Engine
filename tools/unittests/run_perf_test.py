@@ -113,6 +113,10 @@ class PerfTest(unittest.TestCase):
     if os.path.exists(TEST_WORKSPACE):
       shutil.rmtree(TEST_WORKSPACE)
     os.makedirs(TEST_WORKSPACE)
+    #os.makedirs(os.path.join(TEST_WORKSPACE, 'out'))
+    #os.makedirs(os.path.join(TEST_WORKSPACE, 'out', 'x64.release'))
+    #with open(os.path.join(TEST_WORKSPACE, 'out', 'x64.release', 'd8'), 'w') as f:
+    #  f.write('test')
 
   def tearDown(self):
     mock.patch.stopall()
@@ -141,6 +145,8 @@ class PerfTest(unittest.TestCase):
     mock.patch.object(
         run_perf.command, 'PosixCommand',
         mock.MagicMock(side_effect=create_cmd)).start()
+
+    run_perf.find_build_directory = mock.MagicMock(return_value=None)
 
     # Check that d8 is called from the correct cwd for each test run.
     dirs = [os.path.join(TEST_WORKSPACE, arg) for arg in args[0]]
