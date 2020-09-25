@@ -87,6 +87,178 @@
     },
     {
       "key": {
+        "uuid": "ba2408cc_830cf19d",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-25T05:48:05Z",
+      "side": 1,
+      "message": "I didn\u0027t get the impression that his is specific to MSVC.",
+      "range": {
+        "startLine": 145,
+        "startChar": 3,
+        "endLine": 145,
+        "endChar": 7
+      },
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95edb711_310f9c95",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-25T05:48:05Z",
+      "side": 1,
+      "message": "Name it: {num_params}",
+      "range": {
+        "startLine": 147,
+        "startChar": 19,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9794abb1_7721ba51",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-25T05:48:05Z",
+      "side": 1,
+      "message": "There\u0027s no need to change types. Keep this at size_t and make your loop variable i size_t too, which is what GetParam expects anyways.",
+      "range": {
+        "startLine": 154,
+        "startChar": 12,
+        "endLine": 154,
+        "endChar": 27
+      },
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bce1729_fe18c1ba",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-25T05:48:05Z",
+      "side": 1,
+      "message": "Nit: I\u0027d define the positive \"spill\" rather than the negative \"dont_spill\".",
+      "range": {
+        "startLine": 163,
+        "startChar": 9,
+        "endLine": 163,
+        "endChar": 19
+      },
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dacfd4b_4b086672",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-25T05:48:05Z",
+      "side": 1,
+      "message": "Why isn\u0027t this just i, the current parameter index? The meaning of num_params is unclear to me. It\u0027s certainly not the number of parameters.",
+      "range": {
+        "startLine": 164,
+        "startChar": 29,
+        "endLine": 164,
+        "endChar": 39
+      },
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9baf32c0_47f0205f",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-25T05:48:05Z",
+      "side": 1,
+      "message": "Since the two constants are the same, you don\u0027t need to care about the representation (but put a static_assert there). The code wouldn\u0027t make sense if the constants were different anyways, since there is only one counter.",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c994dac_ceba715d",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-25T05:48:05Z",
+      "side": 1,
+      "message": "How about adding  \"// not V8_TARGET_OS_WIN\" as a reminder behind the #else.",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3fc7d84_ed4d8aba",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-25T05:48:05Z",
+      "side": 1,
+      "message": "Nit: described",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 13
+      },
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66dc58d8_4f8a6847",
         "filename": "src/compiler/c-linkage.cc",
         "patchSetId": 6
