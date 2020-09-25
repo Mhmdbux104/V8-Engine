@@ -46,6 +46,30 @@
       "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c040001b_f45da53d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10221,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-25T08:45:54Z",
+      "side": 1,
+      "message": "Yeah I agree with Santiago\u0027s point that forcing a developer to explicitly pass a parameter that should only be a single value doesn\u0027t seem great, but also agree that using acquire_ and release_ naming is confusing.\n\nWould templates make this feel more like an extension of the method name rather than a parameter that could be changed, i.e.: \n\ntable-\u003eused\u003cAcquire\u003e(..)\ntable-\u003eset_used\u003cRelease\u003e(..)\n\nThat way it would be a compile time error if the wrong template was used, and we could easily define multiple versions if we want unsynchronized as well as release/acquire and synchronized options, i.e.: \n\ntable-\u003eused\u003cRelaxed\u003e(..)\ntable-\u003eused\u003cAcquire\u003e(..)\ntable-\u003eused\u003cSequentialConsistent\u003e(..)",
+      "parentUuid": "300c4666_670a89a2",
+      "range": {
+        "startLine": 10221,
+        "startChar": 22,
+        "endLine": 10221,
+        "endChar": 41
+      },
+      "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
