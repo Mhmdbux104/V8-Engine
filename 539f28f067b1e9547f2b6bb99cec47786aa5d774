@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f6080ae_483ba6fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-25T09:35:38Z",
+      "side": 1,
+      "message": "I think the class hierarchy in frame-constants.h miss the link between InterpreterFrames and StandardFrames. I also liked how TypeFrames were clearly created to shared code, so I did the same to the InterpreterFrame. 😊",
+      "revId": "539f28f067b1e9547f2b6bb99cec47786aa5d774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
