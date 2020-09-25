@@ -50,11 +50,14 @@ macro IsUninitialized(feedback: MaybeObject): bool {
 }
 
 extern macro LoadFeedbackVectorSlot(FeedbackVector, uintptr): MaybeObject;
+extern operator '[]' macro LoadFeedbackVectorSlot(
+    FeedbackVector, intptr): MaybeObject;
 extern macro StoreFeedbackVectorSlot(
     FeedbackVector, uintptr, MaybeObject): void;
 extern macro StoreWeakReferenceInFeedbackVector(
     FeedbackVector, uintptr, HeapObject): MaybeObject;
 extern macro ReportFeedbackUpdate(FeedbackVector, uintptr, constexpr string);
+extern runtime TryMigrateInstance(implicit context: Context)(Object): Object;
 
 const kSuccess: constexpr int32
     generates 'static_cast<int>(DynamicMapChecksStatus::kSuccess)';
@@ -85,7 +88,7 @@ macro PerformMapAndHandlerCheck(
   }
 }
 
-builtin DynamicMapChecks(implicit context: Context)(
+macro PolymorphicAccessCheck(
     expectedPolymorphicArray: HeapObject, actualMap: Map,
     actualHandler: Object): int32 {
   typeswitch (expectedPolymorphicArray) {
@@ -135,6 +138,59 @@ builtin DynamicMapChecks(implicit context: Context)(
       return kDeopt;
     }
   }
+}
+
+macro PerformMonomorphicCheck(
+    feedbackVector: FeedbackVector, slotIndex: intptr, maybeMap: MaybeObject,
+    actualMap: Map, actualHandler: Object): int32 labels Fail {
+  if (IsWeakReferenceToObject(maybeMap, actualMap)) {
+    const handlerIndex = slotIndex + kTaggedSize;
+    const maybeHandler =
+        Cast<Object>(feedbackVector[handlerIndex]) otherwise unreachable;
+    if (TaggedEqual(actualHandler, maybeHandler)) {
+      return kSuccess;
+    }
+
+    goto Fail;
+  }
+
+  goto Fail;
+}
+
+builtin DynamicMapChecks(implicit context: Context)(
+    feedbackVector: FeedbackVector, slotIndex: intptr, actualValue: HeapObject,
+    actualMap: Map, actualHandler: Object): int32 {
+  const feedback = feedbackVector[slotIndex];
+  try {
+    return PerformMonomorphicCheck(
+        feedbackVector, slotIndex, feedback, actualMap, actualHandler)
+        otherwise DoPolyCheck;
+  } label DoPolyCheck {
+    if (IsStrong(feedback)) {
+      const maybePolymorphicArray =
+          Cast<HeapObject>(feedback) otherwise unreachable;
+      return PolymorphicAccessCheck(
+          maybePolymorphicArray, actualMap, actualHandler);
+    }
+
+    if (IsDeprecatedMap(actualMap)) {
+      const result = TryMigrateInstance(actualMap);
+      if (TaggedIsSmi(result)) {
+        return kDeopt;
+      }
+
+      const newActualMap = actualValue.map;
+      try {
+        return PerformMonomorphicCheck(
+            feedbackVector, slotIndex, feedback, newActualMap, actualHandler)
+            otherwise Deopt;
+      } label Deopt {
+        return kDeopt;
+      }
+    }
+  }
+
+  return kBailout;
 }
 
 }  // namespace ic
