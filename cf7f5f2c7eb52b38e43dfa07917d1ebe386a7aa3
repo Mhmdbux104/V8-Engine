@@ -22,6 +22,30 @@
       "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "300c4666_670a89a2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10221,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-25T08:24:26Z",
+      "side": 1,
+      "message": "I\u0027d rather bikeshed now than do a second cleanup CL. From those two options, the tagged dispatch sounds better to me.\n\nHaving said that, I am worried that we are adding an extra forced parameter to synchronized loads and stores. In essence, if the only tag allowed in `used(tag)` is AcquireLoadTag, why am I as a developer forced to explicitly state it?",
+      "parentUuid": "59dd38ae_cb39a62f",
+      "range": {
+        "startLine": 10221,
+        "startChar": 22,
+        "endLine": 10221,
+        "endChar": 41
+      },
+      "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
