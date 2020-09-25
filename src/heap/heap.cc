@@ -1212,6 +1212,8 @@ void Heap::HandleGCRequest() {
   } else if (HighMemoryPressure()) {
     incremental_marking()->reset_request_type();
     CheckMemoryPressure();
+  } else if (CollectionRequested()) {
+    CheckCollectionRequested();
   } else if (incremental_marking()->request_type() ==
              IncrementalMarking::COMPLETE_MARKING) {
     incremental_marking()->reset_request_type();
@@ -2007,7 +2009,7 @@ void Heap::EnsureFromSpaceIsCommitted() {
 
 void Heap::CollectionBarrier::CollectionPerformed() {
   base::MutexGuard guard(&mutex_);
-  gc_requested_ = false;
+  gc_requested_.store(false, std::memory_order_relaxed);
   cond_.NotifyAll();
 }
 
@@ -2017,14 +2019,34 @@ void Heap::CollectionBarrier::ShutdownRequested() {
   cond_.NotifyAll();
 }
 
-void Heap::CollectionBarrier::Wait() {
+class BackgroundCollectionInterruptTask : public CancelableTask {
+ public:
+  explicit BackgroundCollectionInterruptTask(Heap* heap)
+      : CancelableTask(heap->isolate()), heap_(heap) {}
+
+  ~BackgroundCollectionInterruptTask() override = default;
+
+ private:
+  // v8::internal::CancelableTask overrides.
+  void RunInternal() override { heap_->CheckCollectionRequested(); }
+
+  Heap* heap_;
+  DISALLOW_COPY_AND_ASSIGN(BackgroundCollectionInterruptTask);
+};
+
+void Heap::CollectionBarrier::WaitBackground() {
   base::MutexGuard guard(&mutex_);
 
   if (shutdown_requested_) return;
 
-  if (!gc_requested_) {
-    heap_->MemoryPressureNotification(MemoryPressureLevel::kCritical, false);
-    gc_requested_ = true;
+  if (!gc_requested_.exchange(true, std::memory_order_relaxed)) {
+    Isolate* isolate = heap_->isolate();
+    ExecutionAccess access(isolate);
+    isolate->stack_guard()->RequestGC();
+    auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+        reinterpret_cast<v8::Isolate*>(isolate));
+    taskrunner->PostTask(
+        std::make_unique<BackgroundCollectionInterruptTask>(heap_));
   }
 
   while (gc_requested_ && !shutdown_requested_) {
@@ -2032,7 +2054,18 @@ void Heap::CollectionBarrier::Wait() {
   }
 }
 
-void Heap::RequestAndWaitForCollection() { collection_barrier_.Wait(); }
+void Heap::RequestCollectionBackground() {
+  TRACE_GC(tracer(), GCTracer::Scope::BACKGROUND_REQUEST_COLLECTION);
+  collection_barrier_.WaitBackground();
+}
+
+void Heap::CheckCollectionRequested() {
+  if (!collection_barrier_.CheckCollectionRequested()) return;
+
+  CollectAllGarbage(current_gc_flags_,
+                    GarbageCollectionReason::kAllocationFailure,
+                    current_gc_callback_flags_);
+}
 
 void Heap::UpdateSurvivalStatistics(int start_new_space_size) {
   if (start_new_space_size == 0) return;
@@ -4929,6 +4962,9 @@ bool Heap::ShouldExpandOldGenerationOnSlowAllocation(LocalHeap* local_heap) {
 
   // Ensure that retry of allocation on background thread succeeds
   if (IsRetryOfFailedAllocation(local_heap)) return true;
+
+  // Background thread requested GC, allocation should fail
+  if (CollectionRequested()) return false;
 
   if (ShouldOptimizeForMemoryUsage()) return false;
 
