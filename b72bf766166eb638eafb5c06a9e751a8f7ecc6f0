@@ -80,6 +80,30 @@
       "revId": "b72bf766166eb638eafb5c06a9e751a8f7ecc6f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b3f04b1_1363c9fd",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-25T20:44:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e6cf196_781f8725",
+      "range": {
+        "startLine": 188,
+        "startChar": 26,
+        "endLine": 188,
+        "endChar": 46
+      },
+      "revId": "b72bf766166eb638eafb5c06a9e751a8f7ecc6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
