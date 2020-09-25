@@ -16,6 +16,57 @@
       "revId": "cf454629c1fba33e092737a174a986d0d37f8533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65bf3fad_5be311df",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6794,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-25T16:18:22Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on this structure of two different if (context) blocks (and e.g., the loop isn\u0027t used for the non-context case, which isn\u0027t clear from this code). Could you instead structure it by pulling out the non-context checks into a separate function i.e., something like:\n   CodeStubAssembler::TryPrimitiveToNumber(TNode\u003cHeapObject\u003e input, Label* done) { .... } \n\nthen here this could be called as:\n  TryPrimitiveToNumber(input, \u0026end);\n  // If TryPrimitiveToNumber fallthrough we need to convert a non-primitive\n  GotoIf(InstanceTypeEqual(input_instance_type, ODDBALL_TYPE), ....\n\nAnd for cases without contexts supplied we do:\n  TryPrimitiveToNumber(input, \u0026end);\n  Unreachable();",
+      "revId": "cf454629c1fba33e092737a174a986d0d37f8533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea69120_519b9694",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-25T16:18:22Z",
+      "side": 1,
+      "message": "How about making the functions with base::Optional\u003c...\u003e internal helper functions and only expose PlainPrimiveToNumber(SloppyTNode\u003cHeapObject\u003e input...) and NonNumberToNumber(TNode\u003cContext\u003e\u003e context, SloppyTNode\u003cHeapObject\u003e input...) to make it clear when either should be called?",
+      "revId": "cf454629c1fba33e092737a174a986d0d37f8533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f4770de_f8465c76",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2475,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-25T16:18:22Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "cf454629c1fba33e092737a174a986d0d37f8533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
