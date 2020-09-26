@@ -669,7 +669,8 @@ class Heap {
   // Returns false if not able to reserve.
   bool ReserveSpace(Reservation* reservations, std::vector<Address>* maps);
 
-  void RequestAndWaitForCollection();
+  // Requests collection and blocks until GC is finished.
+  void RequestCollectionBackground();
 
   //
   // Support for the API.
@@ -770,8 +771,15 @@ class Heap {
   V8_EXPORT_PRIVATE bool ShouldOptimizeForMemoryUsage();
 
   bool HighMemoryPressure() {
-    return memory_pressure_level_ != MemoryPressureLevel::kNone;
+    return memory_pressure_level_.load(std::memory_order_relaxed) !=
+           MemoryPressureLevel::kNone;
   }
+
+  bool CollectionRequested() {
+    return collection_barrier_.CollectionRequested();
+  }
+
+  void CheckCollectionRequested();
 
   void RestoreHeapLimit(size_t heap_limit) {
     // Do not set the limit lower than the live size + some slack.
@@ -1578,16 +1586,33 @@ class Heap {
     Heap* heap_;
     base::Mutex mutex_;
     base::ConditionVariable cond_;
-    bool gc_requested_;
+
+    // True when one of the background threads requested a GC.
+    std::atomic<bool> gc_requested_;
+
+    // True when Isolate tear down was started, all allocations need to succeed
+    // then.
     bool shutdown_requested_;
 
    public:
     explicit CollectionBarrier(Heap* heap)
         : heap_(heap), gc_requested_(false), shutdown_requested_(false) {}
 
-    void CollectionPerformed();
+    bool CollectionRequested() {
+      return gc_requested_.load(std::memory_order_relaxed);
+    }
+
+    void ClearCollectionRequested() {
+      gc_requested_.store(false, std::memory_order_relaxed);
+    }
+
+    bool CheckCollectionRequested() {
+      return gc_requested_.exchange(false, std::memory_order_relaxed);
+    }
+
+    void ResumeThreadsAwaitingCollection();
     void ShutdownRequested();
-    void Wait();
+    void AwaitCollectionBackground();
   };
 
   struct StringTypeTable {
