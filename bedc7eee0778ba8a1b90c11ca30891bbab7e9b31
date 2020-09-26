@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b3b5ff5_fea61bb4",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-09-26T18:23:45Z",
+      "side": 1,
+      "message": "Would it make sense to move the logic from RegExpInstruction::ConsumeAnyChar and RegExpInstruction::Fail into the bytecode builder here?",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
