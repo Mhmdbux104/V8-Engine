@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "430f6f4b_6e023931",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-27T13:34:56Z",
+      "side": 1,
+      "message": "Hi Jakob,\nHere is the adjustment we discussed. My hope is that as Reducer context requirements change or enlarge, we can use this mechanism to be sure that the GraphAssembler always plays nicely. Thx for comments!\n--Michael\n",
+      "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
