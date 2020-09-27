@@ -330,11 +330,13 @@ BasicBlock* GraphAssembler::BasicBlockUpdater::Finalize(BasicBlock* original) {
 }
 
 GraphAssembler::GraphAssembler(MachineGraph* mcgraph, Zone* zone,
+                               base::Optional<GraphUpdateCallback> callback,
                                Schedule* schedule, bool mark_loop_exits)
     : temp_zone_(zone),
       mcgraph_(mcgraph),
       effect_(nullptr),
       control_(nullptr),
+      callback_(callback),
       block_updater_(schedule != nullptr
                          ? new BasicBlockUpdater(schedule, mcgraph->graph(),
                                                  mcgraph->common(), zone)
@@ -917,6 +919,9 @@ void GraphAssembler::ConnectUnreachableToEnd() {
   if (!block_updater_) {
     Node* throw_node = graph()->NewNode(common()->Throw(), effect(), control());
     NodeProperties::MergeControlToEnd(graph(), common(), throw_node);
+    if (callback_.has_value()) {
+      (*callback_)(graph()->end());
+    }
     effect_ = control_ = mcgraph()->Dead();
   }
 }

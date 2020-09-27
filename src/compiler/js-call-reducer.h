@@ -241,6 +241,8 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Flags const flags_;
   CompilationDependencies* const dependencies_;
   std::set<Node*> waitlist_;
+
+  friend class JSCallReducerAssembler;
 };
 
 }  // namespace compiler
