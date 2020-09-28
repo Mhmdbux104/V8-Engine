@@ -80,6 +80,24 @@
       "revId": "8d8bd033bd0e0457e600a5be64c977772d2428e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82be1c98_09451981",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6895,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-28T12:39:04Z",
+      "side": 1,
+      "message": "Moved it to private.\nTried to de-duplicated the code, but I had to change NonNumberToNumberOrNumeric a lot. I added a TODO since I think the loop is not needed. We only loop for JSReceiver, and we should only do it once since its result will be a primitive.\nTaking this into account, what we actually want is have a branch first of JSReceivers to extract that primitive. Once we know we don\u0027t have JSReceivers it\u0027s just a fact of converting to Number or Numeric.\nAdded a TODO and I think this will be best addressed in a follow-up. WDYT?",
+      "parentUuid": "83609a07_4cf4064e",
+      "revId": "8d8bd033bd0e0457e600a5be64c977772d2428e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
