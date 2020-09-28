@@ -5062,7 +5062,6 @@ Reduction JSCallReducer::ReduceArrayPrototypePush(Node* node) {
   if (!dependencies()->DependOnNoElementsProtector()) UNREACHABLE();
   inference.RelyOnMapsPreferStability(dependencies(), jsgraph(), &effect,
                                       control, p.feedback());
-
   std::vector<Node*> controls_to_merge;
   std::vector<Node*> effects_to_merge;
   std::vector<Node*> values_to_merge;
