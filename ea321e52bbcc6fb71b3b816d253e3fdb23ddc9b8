@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51ab86c0_19616b3f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4368,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-09-28T23:19:51Z",
+      "side": 1,
+      "message": "The CallOrigin parameter doesn\u0027t seem to be used. Can we remove it?",
+      "range": {
+        "startLine": 4368,
+        "startChar": 34,
+        "endLine": 4368,
+        "endChar": 51
+      },
+      "revId": "ea321e52bbcc6fb71b3b816d253e3fdb23ddc9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf3457e_8b5fb9bc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7607,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-09-28T23:19:51Z",
+      "side": 1,
+      "message": "nit: ++i to match file",
+      "range": {
+        "startLine": 7607,
+        "startChar": 31,
+        "endLine": 7607,
+        "endChar": 34
+      },
+      "revId": "ea321e52bbcc6fb71b3b816d253e3fdb23ddc9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ece75a_795a0bc4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7614,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-09-28T23:19:51Z",
+      "side": 1,
+      "message": "nit: ret -\u003e param?",
+      "range": {
+        "startLine": 7614,
+        "startChar": 14,
+        "endLine": 7614,
+        "endChar": 17
+      },
+      "revId": "ea321e52bbcc6fb71b3b816d253e3fdb23ddc9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0036ddc3_5c551f33",
+        "filename": "test/cctest/wasm/test-run-wasm-simd-scalar-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-09-28T23:19:51Z",
+      "side": 1,
+      "message": "nit: indices?",
+      "range": {
+        "startLine": 254,
+        "startChar": 15,
+        "endLine": 254,
+        "endChar": 20
+      },
+      "revId": "ea321e52bbcc6fb71b3b816d253e3fdb23ddc9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
