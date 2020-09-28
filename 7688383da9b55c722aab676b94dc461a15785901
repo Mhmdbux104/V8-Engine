@@ -16,6 +16,69 @@
       "revId": "7688383da9b55c722aab676b94dc461a15785901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eea61bb1_84d1265d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-28T11:06:54Z",
+      "side": 1,
+      "message": "+1 with additional check required.",
+      "revId": "7688383da9b55c722aab676b94dc461a15785901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27c9da03_762f682c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2610,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-28T11:06:54Z",
+      "side": 1,
+      "message": "maybe extract to a bool?",
+      "range": {
+        "startLine": 2610,
+        "startChar": 6,
+        "endLine": 2610,
+        "endChar": 71
+      },
+      "revId": "7688383da9b55c722aab676b94dc461a15785901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7296a6_cbcb3a47",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2678,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-28T11:06:54Z",
+      "side": 1,
+      "message": "also disable here.",
+      "range": {
+        "startLine": 2678,
+        "startChar": 25,
+        "endLine": 2678,
+        "endChar": 34
+      },
+      "revId": "7688383da9b55c722aab676b94dc461a15785901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
