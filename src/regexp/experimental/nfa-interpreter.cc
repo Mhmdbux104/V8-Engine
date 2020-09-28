@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/regexp/experimental/experimental-interpreter.h"
+#include "src/regexp/experimental/nfa-interpreter.h"
 
 #include "src/base/optional.h"
 #include "src/regexp/experimental/experimental.h"
@@ -432,7 +432,7 @@ class NfaInterpreter {
 
 }  // namespace
 
-int ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
+int RegExpNfaInterpreter::FindMatchesOneByte(
     Vector<const RegExpInstruction> bytecode, int register_count_per_match,
     Vector<const uint8_t> input, int start_index, int32_t* output_registers,
     int output_register_count, Zone* zone) {
@@ -441,7 +441,7 @@ int ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
   return interpreter.FindMatches(output_registers, output_register_count);
 }
 
-int ExperimentalRegExpInterpreter::FindMatchesNfaTwoByte(
+int RegExpNfaInterpreter::FindMatchesTwoByte(
     Vector<const RegExpInstruction> bytecode, int register_count_per_match,
     Vector<const uc16> input, int start_index, int32_t* output_registers,
     int output_register_count, Zone* zone) {
