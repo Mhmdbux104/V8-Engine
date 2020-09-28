@@ -87,6 +87,23 @@
     },
     {
       "key": {
+        "uuid": "101fb55e_9e4a6907",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4655,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-28T07:14:08Z",
+      "side": 1,
+      "message": "Please instead do:\n PushReturnAddressFrom(scratch_reg);\n Ret();\n\nI\u0027ve learned that this is much better for performance because of return address prediction.\n\nSame in line 4665.",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad188806_e7f9c310",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 15
