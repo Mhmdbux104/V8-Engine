@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d705272_934ee455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-28T15:58:23Z",
+      "side": 1,
+      "message": "Thanks Sathya! ",
+      "revId": "1bb3b903a6c5f3133cc6064e1b190c09f25e604b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c425dc4b_8901f53e",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-28T15:58:23Z",
+      "side": 1,
+      "message": "Here we should deopt right since the handler didn\u0027t match. If we return Fail here and Fail from  line 157 how do we differentiate these cases? I think from 157 we should go to polymorphic checks right?",
+      "revId": "1bb3b903a6c5f3133cc6064e1b190c09f25e604b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6737712_ee1f4c02",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-28T15:58:23Z",
+      "side": 1,
+      "message": "do we want to bailout here or deopt? This is when the incoming map is deprecated and we successfully migrated but it doesn\u0027t match the one in feedback vector right? Should we just bailout and see if IC turns polymorphic here? If it\u0027s handler match fail then we should deopt. I am not sure what is this case.",
+      "revId": "1bb3b903a6c5f3133cc6064e1b190c09f25e604b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
