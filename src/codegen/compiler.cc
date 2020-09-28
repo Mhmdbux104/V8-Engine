@@ -2604,10 +2604,10 @@ MaybeHandle<SharedFunctionInfo> Compiler::GetSharedFunctionInfoForScript(
   LanguageMode language_mode = construct_language_mode(FLAG_use_strict);
   CompilationCache* compilation_cache = isolate->compilation_cache();
 
-  // Do a lookup in the compilation cache but not for extensions.
+  // Do a lookup in the compilation cache but not for extensions or REPL mode.
   MaybeHandle<SharedFunctionInfo> maybe_result;
   IsCompiledScope is_compiled_scope;
-  if (extension == nullptr) {
+  if (extension == nullptr && script_details.repl_mode == REPLMode::kNo) {
     bool can_consume_code_cache =
         compile_options == ScriptCompiler::kConsumeCodeCache;
     if (can_consume_code_cache) {
