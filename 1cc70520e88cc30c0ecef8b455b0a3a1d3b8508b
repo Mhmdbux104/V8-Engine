@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f75e136f_b5f83655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-28T17:11:48Z",
+      "side": 1,
+      "message": "WDYT about this alternative approach that avoids changing signatures of public API functions?",
+      "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
