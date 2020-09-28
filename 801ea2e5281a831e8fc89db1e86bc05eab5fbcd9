@@ -1266,6 +1266,24 @@
       "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f846a3_3c36771e",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-28T10:13:50Z",
+      "side": 1,
+      "message": "OK, no need to move it in a separate CL, thanks for the clarification.",
+      "parentUuid": "4e52e942_29c06cd8",
+      "revId": "801ea2e5281a831e8fc89db1e86bc05eab5fbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
