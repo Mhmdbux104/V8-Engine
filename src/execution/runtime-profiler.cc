@@ -237,7 +237,9 @@ bool RuntimeProfiler::MaybeOSR(JSFunction function, InterpretedFrame* frame) {
 
 OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
                                                    BytecodeArray bytecode) {
-  if (function.ActiveTierIsTurbofan()) {
+  // TODO(turboprop): Implement tier up from Turboprop.
+  if (function.ActiveTierIsTurbofan() ||
+      (FLAG_turboprop && function.ActiveTierIsTurboprop())) {
     return OptimizationReason::kDoNotOptimize;
   }
   int ticks = function.feedback_vector().profiler_ticks();

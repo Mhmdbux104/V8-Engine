@@ -83,6 +83,7 @@ static const char* ComputeMarker(SharedFunctionInfo shared, AbstractCode code) {
       return shared.optimization_disabled() ? "" : "~";
     case CodeKind::OPTIMIZED_FUNCTION:
     case CodeKind::NATIVE_CONTEXT_INDEPENDENT:
+    case CodeKind::TURBOPROP:
       return "*";
     default:
       return "";
@@ -2164,6 +2165,7 @@ void ExistingCodeLogger::LogCodeObject(Object object) {
     case CodeKind::INTERPRETED_FUNCTION:
     case CodeKind::OPTIMIZED_FUNCTION:
     case CodeKind::NATIVE_CONTEXT_INDEPENDENT:
+    case CodeKind::TURBOPROP:
       return;  // We log this later using LogCompiledFunctions.
     case CodeKind::BYTECODE_HANDLER:
       return;  // We log it later by walking the dispatch table.

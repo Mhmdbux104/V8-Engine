@@ -69,6 +69,7 @@ void JSFunction::MarkForOptimization(ConcurrencyMode mode) {
     mode = ConcurrencyMode::kNotConcurrent;
   }
 
+  // TODO(turboprop): The active tier shouldn't be turboprop at this point.
   DCHECK(!is_compiled() || ActiveTierIsIgnition() || ActiveTierIsNCI());
   DCHECK(!ActiveTierIsTurbofan());
   DCHECK(shared().IsInterpreted());
