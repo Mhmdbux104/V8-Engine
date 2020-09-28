@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "caa5a919_2ed69760",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4597,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-28T09:05:55Z",
+      "side": 1,
+      "message": "Not quite. We must have pop_reg \u003d argc_reg when additional_pop_count is immediate. See DCHECK in 4644.",
+      "parentUuid": "bc6f433c_5dd9f59a",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a25a55e2_2acf04ad",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 15
@@ -50,6 +68,24 @@
       "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae9bbd1_46c5d1db",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4600,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-28T09:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a25a55e2_2acf04ad",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "3c066abd_611b5323",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4603,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-28T09:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca130bda_e95f4bfa",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d073d6be_a154214b",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 15
@@ -84,6 +138,24 @@
       "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7fb1497_903e025f",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4654,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-28T09:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d073d6be_a154214b",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "7b3289dc_51cf7b2a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4655,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-28T09:05:55Z",
+      "side": 1,
+      "message": "For some reason, if I change in the else branch (register additional_pop_count), the cctest test-code-stub-assembler.cc:PopAndReturnVariable fails. Since this is not related to the adaptor frame (it fails with gn flags gn_disable_adaptor_frame \u003d false), it\u0027s out of the scope of this cl, let\u0027s investigate this in another cl.",
+      "parentUuid": "101fb55e_9e4a6907",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad188806_e7f9c310",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 15
@@ -118,6 +208,24 @@
       "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec20c8c9_c532b6c3",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4656,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-28T09:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad188806_e7f9c310",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +249,30 @@
       "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6434343e_180a3a1d",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4660,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-28T09:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9252e5c_3e3d8373",
+      "range": {
+        "startLine": 4660,
+        "startChar": 39,
+        "endLine": 4660,
+        "endChar": 42
+      },
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
