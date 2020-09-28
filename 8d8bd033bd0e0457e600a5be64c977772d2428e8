@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4a7bf717_4442b1b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-28T10:37:35Z",
+      "side": 1,
+      "message": "LGTM with a suggestion to avoid code duplication.",
+      "revId": "8d8bd033bd0e0457e600a5be64c977772d2428e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac5550c1_2e4a3628",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 6
@@ -13,6 +30,47 @@
       "writtenOn": "2020-09-28T09:36:24Z",
       "side": 1,
       "message": "There is no need to have the \"...OrNumeric\" since we will always convert to Number in this path.",
+      "range": {
+        "startLine": 6895,
+        "startChar": 33,
+        "endLine": 6895,
+        "endChar": 64
+      },
+      "revId": "8d8bd033bd0e0457e600a5be64c977772d2428e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83609a07_4cf4064e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6895,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-28T10:37:35Z",
+      "side": 1,
+      "message": "This function isn\u0027t used by anything other than PlainPrimitiveToNumber. I think we could make it private, and also could we make use of it in the NonNumberToNumberOrNumeric as I mentioned above (e.g., by adding a label parameter either for \u0026done or the fallthrough case?",
+      "revId": "8d8bd033bd0e0457e600a5be64c977772d2428e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c5fd74d_0372584a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6895,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-28T10:37:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac5550c1_2e4a3628",
       "range": {
         "startLine": 6895,
         "startChar": 33,
