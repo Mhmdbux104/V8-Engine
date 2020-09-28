@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31b85f10_dc097d13",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-09-28T21:30:42Z",
+      "side": 1,
+      "message": "This confused me, as input_count doesn\u0027t change. Maybe rename it \u0027old_input_count\u0027?",
+      "range": {
+        "startLine": 1383,
+        "startChar": 0,
+        "endLine": 1383,
+        "endChar": 46
+      },
+      "revId": "a9efd2ae93cf209c9440be148348e45e6e10b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
