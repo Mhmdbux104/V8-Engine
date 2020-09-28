@@ -755,6 +755,18 @@ struct LoadTransformOperator : public Operator1<LoadTransformParameters> {
                   LoadTransformParameters{kind, type}) {}
 };
 
+// Partially specialize on LoadKind::kProtected, which requires that this load
+// *not* be eliminated.
+template <LoadTransformation type>
+struct LoadTransformOperator<LoadKind::kProtected, type>
+    : public Operator1<LoadTransformParameters> {
+  LoadTransformOperator()
+      : Operator1(IrOpcode::kLoadTransform,
+                  Operator::kNoDeopt | Operator::kNoThrow, "LoadTransform", 2,
+                  1, 1, 1, 1, 0,
+                  LoadTransformParameters{LoadKind::kProtected, type}) {}
+};
+
 template <MachineRepresentation rep, WriteBarrierKind write_barrier_kind>
 struct StoreOperator : public Operator1<StoreRepresentation> {
   StoreOperator()
