@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "67030a6e_cc94ede9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-09-28T08:14:03Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "09a4cec5df23f95aa923ef508275e9536492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce3cbac9_7d50128a",
         "filename": "lib/lib.star",
         "patchSetId": 2
@@ -39,6 +56,30 @@
       "revId": "09a4cec5df23f95aa923ef508275e9536492fa43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "562e3fdf_152084a7",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-09-28T08:14:03Z",
+      "side": 1,
+      "message": "Yes, I can take a look into this.",
+      "parentUuid": "ce3cbac9_7d50128a",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 203,
+        "endChar": 26
+      },
+      "revId": "09a4cec5df23f95aa923ef508275e9536492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
