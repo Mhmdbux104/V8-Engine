@@ -96,8 +96,8 @@ class CharacterRange {
     return CharacterRange(value, value);
   }
   static inline CharacterRange Range(uc32 from, uc32 to) {
-    DCHECK(0 <= from && to <= String::kMaxCodePoint);
-    DCHECK(static_cast<uint32_t>(from) <= static_cast<uint32_t>(to));
+    // DCHECK(0 <= from && to <= String::kMaxCodePoint);
+    // DCHECK(static_cast<uint32_t>(from) <= static_cast<uint32_t>(to));
     return CharacterRange(from, to);
   }
   static inline CharacterRange Everything() {

@@ -25,7 +25,9 @@ class ExperimentalRegExpCompiler final : public AllStatic {
   // the experimental engine; see`CanBeHandled`.  The program is returned as a
   // ZoneList backed by the same Zone that is used in the RegExpTree argument.
   static ZoneList<RegExpInstruction> Compile(RegExpTree* tree,
-                                             JSRegExp::Flags flags, Zone* zone);
+                                             JSRegExp::Flags flags,
+                                             RegExpOrientation orientation,
+                                             Zone* zone);
 };
 
 }  // namespace internal

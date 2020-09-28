@@ -271,30 +271,39 @@ class CompileVisitor : private RegExpVisitor {
  public:
   static ZoneList<RegExpInstruction> Compile(RegExpTree* tree,
                                              JSRegExp::Flags flags,
+                                             RegExpOrientation orientation,
                                              Zone* zone) {
-    CompileVisitor compiler(zone);
+    CompileVisitor compiler(zone, orientation);
 
-    if ((flags & JSRegExp::kSticky) == 0 && !tree->IsAnchoredAtStart()) {
-      // The match is not anchored, i.e. may start at any input position, so we
-      // emit a preamble corresponding to /.*?/.  This skips an arbitrary
-      // prefix in the input non-greedily.
+    if (orientation == RegExpOrientation::FORWARD &&
+        (flags & JSRegExp::kSticky) == 0 && !tree->IsAnchoredAtStart()) {
       compiler.CompileNonGreedyStar([&]() {
         compiler.code_.Add(RegExpInstruction::ConsumeAnyChar(), zone);
       });
     }
 
-    compiler.code_.Add(RegExpInstruction::SetRegisterToCp(0), zone);
-    tree->Accept(&compiler, nullptr);
-    compiler.code_.Add(RegExpInstruction::SetRegisterToCp(1), zone);
-    compiler.code_.Add(RegExpInstruction::Accept(), zone);
+    switch (orientation) {
+      case RegExpOrientation::FORWARD:
+        compiler.code_.Add(RegExpInstruction::SetRegisterToCp(0), zone);
+        tree->Accept(&compiler, nullptr);
+        compiler.code_.Add(RegExpInstruction::SetRegisterToCp(1), zone);
+        break;
+      case RegExpOrientation::BACKWARD:
+        compiler.code_.Add(RegExpInstruction::SetRegisterToCp(1), zone);
+        tree->Accept(&compiler, nullptr);
+        compiler.code_.Add(RegExpInstruction::SetRegisterToCp(0), zone);
+        break;
+    }
 
+    compiler.code_.Add(RegExpInstruction::Accept(), zone);
     return std::move(compiler.code_);
   }
 
  private:
   // TODO(mbid,v8:10765): Use some upper bound for code_ capacity computed from
   // the `tree` size we're going to compile?
-  explicit CompileVisitor(Zone* zone) : zone_(zone), code_(0, zone) {}
+  explicit CompileVisitor(Zone* zone, RegExpOrientation orientation)
+      : zone_(zone), code_(0, zone), orientation_(orientation) {}
 
   // Generate a disjunction of code fragments compiled by a function `alt_gen`.
   // `alt_gen` is called repeatedly with argument `int i = 0, 1, ..., alt_num -
@@ -352,8 +361,17 @@ class CompileVisitor : private RegExpVisitor {
   }
 
   void* VisitAlternative(RegExpAlternative* node, void*) override {
-    for (RegExpTree* child : *node->nodes()) {
-      child->Accept(this, nullptr);
+    switch (orientation_) {
+      case RegExpOrientation::FORWARD:
+        for (RegExpTree* child : *node->nodes()) {
+          child->Accept(this, nullptr);
+        }
+        break;
+      case RegExpOrientation::BACKWARD:
+        for (int i = node->nodes()->length() - 1; i >= 0; --i) {
+          (*node->nodes())[i]->Accept(this, nullptr);
+        }
+        break;
     }
     return nullptr;
   }
@@ -397,10 +415,20 @@ class CompileVisitor : private RegExpVisitor {
   }
 
   void* VisitAtom(RegExpAtom* node, void*) override {
-    for (uc16 c : node->data()) {
-      code_.Add(
-          RegExpInstruction::ConsumeRange(RegExpInstruction::Uc16Range{c, c}),
-          zone_);
+    switch (orientation_) {
+      case RegExpOrientation::FORWARD:
+        for (uc16 c : node->data()) {
+          RegExpInstruction::Uc16Range singleton_range{c, c};
+          code_.Add(RegExpInstruction::ConsumeRange(singleton_range), zone_);
+        }
+        break;
+      case RegExpOrientation::BACKWARD:
+        for (int i = node->data().length() - 1; i >= 0; --i) {
+          uc16 c = node->data()[i];
+          RegExpInstruction::Uc16Range singleton_range{c, c};
+          code_.Add(RegExpInstruction::ConsumeRange(singleton_range), zone_);
+        }
+        break;
     }
     return nullptr;
   }
@@ -571,9 +599,17 @@ class CompileVisitor : private RegExpVisitor {
     int index = node->index();
     int start_register = RegExpCapture::StartRegister(index);
     int end_register = RegExpCapture::EndRegister(index);
-    code_.Add(RegExpInstruction::SetRegisterToCp(start_register), zone_);
-    node->body()->Accept(this, nullptr);
-    code_.Add(RegExpInstruction::SetRegisterToCp(end_register), zone_);
+    switch (orientation_) {
+      case RegExpOrientation::FORWARD:
+        code_.Add(RegExpInstruction::SetRegisterToCp(start_register), zone_);
+        node->body()->Accept(this, nullptr);
+        code_.Add(RegExpInstruction::SetRegisterToCp(end_register), zone_);
+        break;
+      case RegExpOrientation::BACKWARD:
+        code_.Add(RegExpInstruction::SetRegisterToCp(end_register), zone_);
+        node->body()->Accept(this, nullptr);
+        code_.Add(RegExpInstruction::SetRegisterToCp(start_register), zone_);
+    }
     return nullptr;
   }
 
@@ -594,8 +630,18 @@ class CompileVisitor : private RegExpVisitor {
   void* VisitEmpty(RegExpEmpty* node, void*) override { return nullptr; }
 
   void* VisitText(RegExpText* node, void*) override {
-    for (TextElement& text_el : *node->elements()) {
-      text_el.tree()->Accept(this, nullptr);
+    switch (orientation_) {
+      case RegExpOrientation::FORWARD:
+        for (TextElement& el : *node->elements()) {
+          el.tree()->Accept(this, nullptr);
+        }
+        break;
+      case RegExpOrientation::BACKWARD:
+        for (int i = node->elements()->length() - 1; i >= 0; --i) {
+          TextElement& el = (*node->elements())[i];
+          el.tree()->Accept(this, nullptr);
+        }
+        break;
     }
     return nullptr;
   }
@@ -603,13 +649,15 @@ class CompileVisitor : private RegExpVisitor {
  private:
   Zone* zone_;
   ZoneList<RegExpInstruction> code_;
+  RegExpOrientation orientation_;
 };
 
 }  // namespace
 
 ZoneList<RegExpInstruction> ExperimentalRegExpCompiler::Compile(
-    RegExpTree* tree, JSRegExp::Flags flags, Zone* zone) {
-  return CompileVisitor::Compile(tree, flags, zone);
+    RegExpTree* tree, JSRegExp::Flags flags, RegExpOrientation orientation,
+    Zone* zone) {
+  return CompileVisitor::Compile(tree, flags, orientation, zone);
 }
 
 }  // namespace internal
