@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97781970_98279501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-28T17:20:11Z",
+      "side": 1,
+      "message": "This script has bitrotted years ago, and should be terminally obsolete with the arrival of our new system analyzer.\n\nSathya: PTAL.\n\nToon, Camillo: FYI.",
+      "revId": "af29bed3846b0eb208939e57b527041003a05529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
