@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f59663e_b7a83148",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-28T16:16:59Z",
+      "side": 1,
+      "message": "This sentence makes me think that we always have a FeedbackVector here since if we didn\u0027t, we would have had a base::nullopt and crashed on .value(). Then, the `if (feedback_cell.value().IsFeedbackVector()) {` is not needed.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 53
+      },
+      "revId": "c253f86a6031a44633d42a14edcd3ba8244976d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

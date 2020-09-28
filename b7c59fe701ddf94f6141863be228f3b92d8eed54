@@ -33,6 +33,24 @@
       "revId": "b7c59fe701ddf94f6141863be228f3b92d8eed54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddcfd43e_dbda1540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-28T16:16:59Z",
+      "side": 1,
+      "message": "You could rename value() to synchronized_value() in the FeedbackCellRef and FeedbackCellData and use the macro. We currently don\u0027t have a macro for when the Ref and the Data have different names.",
+      "parentUuid": "7e270a17_5408da29",
+      "revId": "b7c59fe701ddf94f6141863be228f3b92d8eed54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
