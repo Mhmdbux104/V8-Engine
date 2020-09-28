@@ -628,6 +628,24 @@
     },
     {
       "key": {
+        "uuid": "dbf5b157_72d73091",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-28T07:31:14Z",
+      "side": 1,
+      "message": "You moved it a little further down, it\u0027s still in the middle of the function now.",
+      "parentUuid": "7f728cce_10cb6f9b",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79cd213c_d5a1acb1",
         "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
         "patchSetId": 6
@@ -762,6 +780,24 @@
       "side": 1,
       "message": "Because it\u0027s the default one. The type doesn\u0027t actually matter here. Which one would you suggest instead?",
       "parentUuid": "5ff72c8c_655c3f39",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83f4bc5_19380644",
+        "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-28T07:31:14Z",
+      "side": 1,
+      "message": "If it doesn\u0027t matter please make that clear, e.g. by calling the variable dummy_type.",
+      "parentUuid": "cf063f2c_941e1c33",
       "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
