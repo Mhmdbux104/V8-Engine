@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4a66ca7_38ff1eec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-28T11:20:28Z",
+      "side": 1,
+      "message": "Hi Santiago,\nI was able to remove shared_function_info(). If there is a feedback vector in the cell, then we have serialized it in concurrent-inlining, as per the following code:\n\nSerializerForBackgroundCompilation::ProcessCallOrConstruct()\n...\n    // Call; target is feedback cell or callee.\n    if (target-\u003eIsFeedbackCell() \u0026\u0026\n        target-\u003eAsFeedbackCell().value().IsFeedbackVector()) {\n      FeedbackVectorRef vector \u003d\n          target-\u003eAsFeedbackCell().value().AsFeedbackVector();\n---\u003e  vector.Serialize();\n...\n\nTherefore, the vector can subsequently be queried for it\u0027s shared_function_info() safely.",
+      "revId": "b7c59fe701ddf94f6141863be228f3b92d8eed54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
