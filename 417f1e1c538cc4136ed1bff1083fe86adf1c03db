@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4d9981f0_c22eb32a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-28T10:22:50Z",
+      "side": 1,
+      "message": "Great, thank you!",
+      "parentUuid": "e1c95e0b_4eeba633",
+      "revId": "417f1e1c538cc4136ed1bff1083fe86adf1c03db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17440301_a8df674e",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 10
@@ -67,6 +85,24 @@
       "revId": "417f1e1c538cc4136ed1bff1083fe86adf1c03db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d65d845_cb9392a8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-28T10:22:50Z",
+      "side": 1,
+      "message": "Ok, I changed it to Final stack parameters for the Wasm call.",
+      "parentUuid": "17440301_a8df674e",
+      "revId": "417f1e1c538cc4136ed1bff1083fe86adf1c03db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -90,6 +126,30 @@
       "revId": "417f1e1c538cc4136ed1bff1083fe86adf1c03db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4444e73_274fbc83",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3642,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2020-09-28T10:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f4a3ea_ca29aee9",
+      "range": {
+        "startLine": 3642,
+        "startChar": 22,
+        "endLine": 3642,
+        "endChar": 34
+      },
+      "revId": "417f1e1c538cc4136ed1bff1083fe86adf1c03db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
