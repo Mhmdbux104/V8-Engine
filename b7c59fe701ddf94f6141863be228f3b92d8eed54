@@ -16,6 +16,23 @@
       "revId": "b7c59fe701ddf94f6141863be228f3b92d8eed54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e270a17_5408da29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-28T16:09:31Z",
+      "side": 1,
+      "message": "Hi Santiago, one question:\n\nI think I should access the FeedbackCell::value as synchronized_value(). Is there a pattern for making that work with the BIMODAL accessors?\n\nThanks,\n--Michael\n",
+      "revId": "b7c59fe701ddf94f6141863be228f3b92d8eed54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
