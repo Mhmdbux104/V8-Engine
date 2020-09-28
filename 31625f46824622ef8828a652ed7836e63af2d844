@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cace1f31_b7df9dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-28T19:02:10Z",
+      "side": 1,
+      "message": "How about also a fake follow up change where you bump the beta/stable version?",
+      "revId": "31625f46824622ef8828a652ed7836e63af2d844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
