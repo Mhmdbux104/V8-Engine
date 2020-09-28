@@ -2,14 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "include/cppgc/persistent.h"
-
 #include <vector>
 
 #include "include/cppgc/allocation.h"
+#include "include/cppgc/cross-thread-persistent.h"
 #include "include/cppgc/garbage-collected.h"
 #include "include/cppgc/internal/pointer-policies.h"
 #include "include/cppgc/member.h"
+#include "include/cppgc/persistent.h"
 #include "include/cppgc/type-traits.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/liveness-broker.h"
@@ -33,11 +33,39 @@ struct DerivedGCed : GCed {
 };
 
 template <template <typename> class PersistentType>
+struct PersistentRegionTrait;
+
+template <>
+struct PersistentRegionTrait<Persistent> {
+  static PersistentRegion& Get(cppgc::Heap* heap) {
+    return internal::Heap::From(heap)->GetStrongPersistentRegion();
+  }
+};
+
+template <>
+struct PersistentRegionTrait<WeakPersistent> {
+  static PersistentRegion& Get(cppgc::Heap* heap) {
+    return internal::Heap::From(heap)->GetWeakPersistentRegion();
+  }
+};
+
+template <>
+struct PersistentRegionTrait<subtle::CrossThreadPersistent> {
+  static PersistentRegion& Get(cppgc::Heap* heap) {
+    return internal::Heap::From(heap)->GetStrongCrossThreadPersistentRegion();
+  }
+};
+
+template <>
+struct PersistentRegionTrait<subtle::WeakCrossThreadPersistent> {
+  static PersistentRegion& Get(cppgc::Heap* heap) {
+    return internal::Heap::From(heap)->GetWeakCrossThreadPersistentRegion();
+  }
+};
+
+template <template <typename> class PersistentType>
 PersistentRegion& GetRegion(cppgc::Heap* heap) {
-  auto* heap_impl = internal::Heap::From(heap);
-  return IsWeak<PersistentType<GCed>>::value
-             ? heap_impl->GetWeakPersistentRegion()
-             : heap_impl->GetStrongPersistentRegion();
+  return PersistentRegionTrait<PersistentType>::Get(heap);
 }
 
 template <typename T>
@@ -112,6 +140,8 @@ TEST_F(PersistentTest, NullStateCtor) {
   auto* heap = GetHeap();
   NullStateCtor<Persistent>(heap);
   NullStateCtor<WeakPersistent>(heap);
+  NullStateCtor<subtle::CrossThreadPersistent>(heap);
+  NullStateCtor<subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -136,6 +166,8 @@ TEST_F(PersistentTest, RawCtor) {
   auto* heap = GetHeap();
   RawCtor<Persistent>(heap);
   RawCtor<WeakPersistent>(heap);
+  RawCtor<subtle::CrossThreadPersistent>(heap);
+  RawCtor<subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -191,6 +223,8 @@ TEST_F(PersistentTest, CopyCtor) {
   auto* heap = GetHeap();
   CopyCtor<Persistent>(heap);
   CopyCtor<WeakPersistent>(heap);
+  CopyCtor<subtle::CrossThreadPersistent>(heap);
+  CopyCtor<subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>

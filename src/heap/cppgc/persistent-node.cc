@@ -8,6 +8,7 @@
 #include <numeric>
 
 #include "include/cppgc/persistent.h"
+#include "src/base/platform/mutex.h"
 
 namespace cppgc {
 namespace internal {
@@ -67,6 +68,12 @@ void PersistentRegion::Trace(Visitor* visitor) {
                               [](const auto& ptr) { return !ptr; }),
                nodes_.end());
 }
+
+static v8::base::LazyMutex g_ctp_mutex = LAZY_MUTEX_INITIALIZER;
+
+CrossThreadPersistentRegion::Lock::Lock() { g_ctp_mutex.Pointer()->Lock(); }
+
+CrossThreadPersistentRegion::Lock::~Lock() { g_ctp_mutex.Pointer()->Unlock(); }
 
 }  // namespace internal
 }  // namespace cppgc
