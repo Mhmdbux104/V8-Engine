@@ -1387,7 +1387,9 @@ class FeedbackCellData : public HeapObjectData {
 FeedbackCellData::FeedbackCellData(JSHeapBroker* broker, ObjectData** storage,
                                    Handle<FeedbackCell> object)
     : HeapObjectData(broker, storage, object),
-      value_(broker->GetOrCreateData(object->value())) {}
+      value_(broker->GetOrCreateData(object->value())) {
+  DCHECK(!FLAG_turbo_direct_heap_access);
+}
 
 class FeedbackVectorData : public HeapObjectData {
  public:
@@ -4030,17 +4032,6 @@ ObjectData* FixedArrayData::Get(int i) const {
 Float64 FixedDoubleArrayData::Get(int i) const {
   CHECK_LT(i, static_cast<int>(contents_.size()));
   return contents_[i];
-}
-
-base::Optional<SharedFunctionInfoRef> FeedbackCellRef::shared_function_info()
-    const {
-  if (value().IsFeedbackVector()) {
-    FeedbackVectorRef vector = value().AsFeedbackVector();
-    if (vector.serialized()) {
-      return value().AsFeedbackVector().shared_function_info();
-    }
-  }
-  return base::nullopt;
 }
 
 void FeedbackVectorRef::Serialize() {

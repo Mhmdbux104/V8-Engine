@@ -68,7 +68,8 @@ enum class OddballType : uint8_t {
   V(BigInt)                                         \
   V(Cell)                                           \
   V(HeapNumber)                                     \
-  V(TemplateObjectDescription)
+  V(TemplateObjectDescription)                      \
+  V(FeedbackCell)
 
 // This list is sorted such that subtypes appear before their supertypes.
 // DO NOT VIOLATE THIS PROPERTY!
@@ -101,7 +102,6 @@ enum class OddballType : uint8_t {
   V(CallHandlerInfo)                          \
   V(Code)                                     \
   V(DescriptorArray)                          \
-  V(FeedbackCell)                             \
   V(FeedbackVector)                           \
   V(FixedArrayBase)                           \
   V(FunctionTemplateInfo)                     \
@@ -501,7 +501,6 @@ class FeedbackCellRef : public HeapObjectRef {
   DEFINE_REF_CONSTRUCTOR(FeedbackCell, HeapObjectRef)
 
   Handle<FeedbackCell> object() const;
-  base::Optional<SharedFunctionInfoRef> shared_function_info() const;
   HeapObjectRef value() const;
 };
 
