@@ -2,6 +2,125 @@
   "comments": [
     {
       "key": {
+        "uuid": "97b7ccab_eb4bfa59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "Hi Gus, thanks for your CL, looks great! Could you also add a few lines to the commit message explaining the reason for the CL (encapsulate code assembly, merge Label and DeferredLabel into a single class to make it more similar to how V8 handles labels elsewhere)?",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5aa5cff_e49c6a14",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "Please preserve the original comment here:  The user must `Bind` the Label object precisely once before it goes out of scope/is destroyed.",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c35b1b3_038702b4",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "The new Label class can be in one of two states: Either it is defined, or it\u0027s not defined yet. I suggest we encode this as\n- An enum { UNDEFINED, DEFINED } state field for the current state of the label\n- A union { int undefined_patch_list_begin, int defined_index } data field for the two \n  states.  The union is redundant here, but I think it\u0027d make it clear that the semantics of \n  the field are dependent on the current state.\n\nThe two constants `kEmptyList` and `kLabelWasDefined` can then be removed.  Please also add a comment explaining which field belongs to which state.\n\n(I think an std::variant would\u0027ve been even nicer here, but we can\u0027t use that in C++14).",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd2e2d7b_e353dd73",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "Please keep the old comment about copy/move constructors.",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de39a1a_43a2347d",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "I think V8 calls classes like this some kind of \"Assembler\", so I suggest we call this a \"BytecodeAssembler\".",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "417ab7ef_4276e504",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "From the name and signature of this function I\u0027d expect that it doesn\u0027t change the RegExpBuilder/Assembler object, which is not the case here.\n\nLet\u0027s change this to either\n- ZoneList\u003cRegExpInstruction\u003e IntoCode() \u0026\u0026 so that it\u0027s clear that we must not use the \n  bytecode builder after calling this.\n- Vector\u003cconst RegExpInstruction\u003e Code() const, so only allowing read-only access. (@jgruber: \n  I\u0027m not sure I understand the naming conventions for getters entirely; should it be lower-\n  case code()?) Also document here that the we don\u0027t guarantee that the returned \n  Vector remains valid if we call a non-const member method.\n\nor maybe both.  I think we only really need the second version to copy the bytecode over to a ByteArray, so I\u0027d prefer that one.",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd5d58a_384e61c0",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "Could you also change the signature of `RegExpBytecode::ConsumeRange` to take two parameters `from` and `to` instead of a single `RegExpInstruction::Uc16Range`? This will make it more obvious that this just forwards to the RegExpInstruction method.",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b3b5ff5_fea61bb4",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 2
@@ -13,6 +132,75 @@
       "writtenOn": "2020-09-26T18:23:45Z",
       "side": 1,
       "message": "Would it make sense to move the logic from RegExpInstruction::ConsumeAnyChar and RegExpInstruction::Fail into the bytecode builder here?",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f5cbe2_bd1c3f5c",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "I think we should consider the encoding of the `Fail` instruction as a ConsumeRange instruction as a detail of the instruction format, so I\u0027d suggest we keep it as it is. (Likewise for ConsumeAnyChar.)",
+      "parentUuid": "5b3b5ff5_fea61bb4",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68f289c7_efbd2080",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "Let\u0027s call this `Jmp` instead, that\u0027s more consistent with the opcode enum.",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d4450a_e1606675",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "As this getter is not public anway, would it be much worse to just refer to the builder directly instead of via the getter?",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cdf133c_b03ed10d",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-28T11:43:44Z",
+      "side": 1,
+      "message": "As builder_ already has a Zone pointer, can we remove the pointer here?",
       "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
