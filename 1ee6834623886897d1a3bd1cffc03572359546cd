@@ -194,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "300e93ce_fa38a0c3",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4655,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-28T15:45:48Z",
+      "side": 1,
+      "message": "Fixed on https://chromium-review.googlesource.com/c/v8/v8/+/2435369",
+      "parentUuid": "7b3289dc_51cf7b2a",
+      "revId": "1ee6834623886897d1a3bd1cffc03572359546cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad188806_e7f9c310",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 15
