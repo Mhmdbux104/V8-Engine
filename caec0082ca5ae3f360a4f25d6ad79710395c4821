@@ -16,6 +16,46 @@
       "revId": "caec0082ca5ae3f360a4f25d6ad79710395c4821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4865caa3_dc562a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-28T15:05:13Z",
+      "side": 1,
+      "message": "LGTM with a comment.\n\n(Sorry for the delay; it appears I got distracted and forgot to hit \u0027reply\u0027 earlier.)",
+      "revId": "caec0082ca5ae3f360a4f25d6ad79710395c4821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "561d47f1_bb75a5b9",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-28T15:05:13Z",
+      "side": 1,
+      "message": "\u003e\u003d",
+      "range": {
+        "startLine": 1708,
+        "startChar": 36,
+        "endLine": 1708,
+        "endChar": 37
+      },
+      "revId": "caec0082ca5ae3f360a4f25d6ad79710395c4821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
