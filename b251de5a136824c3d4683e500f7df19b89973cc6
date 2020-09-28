@@ -16,6 +16,69 @@
       "revId": "b251de5a136824c3d4683e500f7df19b89973cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48ea6363_bbb32398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-28T08:55:38Z",
+      "side": 1,
+      "message": "Please add a DCHECK(!FLAG_turbo_direct_heap_access) to FeedbackCellData\u0027s constructor in js-heap-broker.cc.",
+      "revId": "b251de5a136824c3d4683e500f7df19b89973cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f812045_4c0d71ad",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-28T08:55:38Z",
+      "side": 1,
+      "message": "Do we want comments like this in the code? I imagine we might have a lot by the time we finish.",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 77
+      },
+      "revId": "b251de5a136824c3d4683e500f7df19b89973cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d3920f_69ec88f7",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-28T08:55:38Z",
+      "side": 1,
+      "message": "The FeedbackCell can be a SharedFunctionInfo, that we are not skipping serialization yet and we are not serializing if it is kNeverSerialized. Not sure this is possible before SFI skips serialization.",
+      "range": {
+        "startLine": 504,
+        "startChar": 2,
+        "endLine": 504,
+        "endChar": 69
+      },
+      "revId": "b251de5a136824c3d4683e500f7df19b89973cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
