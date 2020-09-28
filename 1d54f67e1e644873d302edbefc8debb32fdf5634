@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4f6bf22_329427ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-28T13:38:59Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "1d54f67e1e644873d302edbefc8debb32fdf5634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7ec6a1d_37d98228",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-28T13:38:59Z",
+      "side": 1,
+      "message": "nit: Can we drop the \"std::\" part of \"std::uint8_t\". I don\u0027t think it\u0027s needed and we don\u0027t generally use that in the v8 repo.",
+      "range": {
+        "startLine": 104,
+        "startChar": 14,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "1d54f67e1e644873d302edbefc8debb32fdf5634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
