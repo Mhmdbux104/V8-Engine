@@ -204,6 +204,11 @@ std::ostream& operator<<(std::ostream& os, const RegExpInstruction& inst);
 std::ostream& operator<<(std::ostream& os,
                          Vector<const RegExpInstruction> insts);
 
+enum class RegExpOrientation {
+  FORWARD = 1,
+  BACKWARD = -1,
+};
+
 }  // namespace internal
 }  // namespace v8
 
