@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "075e1c78_661a1bf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-28T21:35:43Z",
+      "side": 1,
+      "message": "You are right. It is still limited. However, it would help reduce many cases already. Something like:\nif (x \u003c 2 \u0026\u0026 y \u003e 3) { \n  if (x \u003c y) { ... } // Always true\n}\n\nBut it doesn\u0027t solve anything like\nif (x \u003c 2 \u0026\u0026 y \u003e 3) { \n  if (x \u003c y + 1) { ... } // Always true\n}\n\nIf we still have typer, it would be possible but it is untyper here AFAIK.\n\nPlease let me know if you have any suggestion to improve it.\n\nLet me try to run it though some benchmarks. @Georg: might have some inputs?",
+      "parentUuid": "397bd5dd_b94a3091",
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca244969_4089fb6a",
         "filename": "src/compiler/branch-elimination.cc",
         "patchSetId": 11
@@ -56,6 +74,30 @@
       "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "523ff191_bfa5b6dd",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-28T21:35:43Z",
+      "side": 1,
+      "message": "If we can\u0027t find the exact condition in the outer branches of the dependent path, it would reach here. Just to make sure this change can only results in better code, not worse.",
+      "parentUuid": "ca244969_4089fb6a",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 36
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "52155190_db20dd93",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-28T21:35:43Z",
+      "side": 1,
+      "message": "At this point, all foldable ones should have been reduced by MachineOperatorReducer IMO. Anyway, we can continue and it would still works 😊",
+      "parentUuid": "f010c34d_f3f6b38a",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 37
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af4c40ac_4d28eb85",
         "filename": "src/compiler/branch-elimination.cc",
         "patchSetId": 11
@@ -102,6 +168,30 @@
       "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3edc6957_c004570f",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-28T21:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af4c40ac_4d28eb85",
+      "range": {
+        "startLine": 337,
+        "startChar": 26,
+        "endLine": 337,
+        "endChar": 27
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "f932e278_de33ce14",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-28T21:35:43Z",
+      "side": 1,
+      "message": "We don\u0027t want to update upper/lower bound of a constant since it should have been updated before.",
+      "parentUuid": "22ddb6aa_4a8e1c0a",
+      "range": {
+        "startLine": 341,
+        "startChar": 12,
+        "endLine": 341,
+        "endChar": 36
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c10217f7_d9c4b27a",
         "filename": "test/mjsunit/compiler/branch-elimination.js",
         "patchSetId": 11
@@ -151,6 +265,30 @@
     },
     {
       "key": {
+        "uuid": "f4e036c3_8db5428d",
+        "filename": "test/mjsunit/compiler/branch-elimination.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-28T21:35:43Z",
+      "side": 1,
+      "message": "you are right. I only want to check that the result is still correct.",
+      "parentUuid": "c10217f7_d9c4b27a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 38
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a76c723e_18d05dbe",
         "filename": "test/unittests/compiler/branch-elimination-unittest.cc",
         "patchSetId": 11
@@ -171,6 +309,30 @@
       "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168c1c40_d4174d58",
+        "filename": "test/unittests/compiler/branch-elimination-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-28T21:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a76c723e_18d05dbe",
+      "range": {
+        "startLine": 208,
+        "startChar": 30,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
