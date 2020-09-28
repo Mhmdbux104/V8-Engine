@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ca37058_d59fc96c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-28T12:52:45Z",
+      "side": 1,
+      "message": "Georg, PTAL. This cl prevents using dynamic map checks for Array.prototype.* loads. For a.push etc., they are loading from prototype, so currently we don\u0027t use dynamic map checks for them anyway.\n\nThanks,\nMythri.",
+      "revId": "66a7f1b27554f934537dd5e26aadbb5ea02f9135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
