@@ -16,6 +16,23 @@
       "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79ca98d5_1b7002d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-28T17:13:07Z",
+      "side": 1,
+      "message": "Forgot to mention:\n- if this finds reviewer agreement, it would replace https://chromium-review.googlesource.com/c/v8/v8/+/2404778\n\n- I\u0027ve tested this on a DTK device.",
+      "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
