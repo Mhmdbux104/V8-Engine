@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c23c4d2d_657ce0f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-28T19:44:13Z",
+      "side": 1,
+      "message": "+Tobias for machine-operator OWNERS, ptal, thanks!",
+      "revId": "1e1a95cd852192b256978c4729f43275879e3391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
