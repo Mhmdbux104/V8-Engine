@@ -646,6 +646,42 @@
     },
     {
       "key": {
+        "uuid": "fb72ea50_f535d7c6",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-28T08:48:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf5b157_72d73091",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7308db59_44e1a9c5",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-28T08:48:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf5b157_72d73091",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79cd213c_d5a1acb1",
         "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
         "patchSetId": 6
@@ -801,6 +837,24 @@
       "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3da1ea6_873c087a",
+        "filename": "test/cctest/compiler/test-run-calls-to-external-references.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-28T08:48:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c83f4bc5_19380644",
+      "revId": "c4f5b2981250a5b0ff9a4b7b1f7e184cb3d17517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
