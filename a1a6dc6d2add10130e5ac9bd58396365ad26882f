@@ -16,6 +16,29 @@
       "revId": "a1a6dc6d2add10130e5ac9bd58396365ad26882f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "832988de_68d1722e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-28T12:23:45Z",
+      "side": 1,
+      "message": "nit: use_compilation_cache. Code cache is the external one provided by the embedder.",
+      "range": {
+        "startLine": 2613,
+        "startChar": 6,
+        "endLine": 2613,
+        "endChar": 20
+      },
+      "revId": "a1a6dc6d2add10130e5ac9bd58396365ad26882f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
