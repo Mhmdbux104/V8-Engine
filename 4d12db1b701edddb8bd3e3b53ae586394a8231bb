@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d72a5f6_5d313d91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-28T10:42:05Z",
+      "side": 1,
+      "message": "needs formatting!\n\nlgtm",
+      "revId": "4d12db1b701edddb8bd3e3b53ae586394a8231bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ca33d77_b7a7265d",
+        "filename": "tools/SourceMap.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-28T10:42:05Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "4d12db1b701edddb8bd3e3b53ae586394a8231bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "207acba0_44a85f51",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-28T10:42:05Z",
+      "side": 1,
+      "message": "why mix script and module?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 9
+      },
+      "revId": "4d12db1b701edddb8bd3e3b53ae586394a8231bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
