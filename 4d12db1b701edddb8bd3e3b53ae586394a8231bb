@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "79c2ce8f_ea3c15f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-28T13:53:28Z",
+      "side": 1,
+      "message": "I\u0027ll wait with formatting until I have everything converted to ES6 classes.\n\nOtherwise reviewing will become a nightmare.",
+      "parentUuid": "8d72a5f6_5d313d91",
+      "revId": "4d12db1b701edddb8bd3e3b53ae586394a8231bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ca33d77_b7a7265d",
         "filename": "tools/SourceMap.mjs",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6a38fdcd_4a28f58d",
+        "filename": "tools/SourceMap.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-28T13:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca33d77_b7a7265d",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "4d12db1b701edddb8bd3e3b53ae586394a8231bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "207acba0_44a85f51",
         "filename": "tools/parse-processor.html",
         "patchSetId": 7
@@ -62,6 +104,30 @@
       "revId": "4d12db1b701edddb8bd3e3b53ae586394a8231bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ec18d0_56b8668a",
+        "filename": "tools/parse-processor.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-09-28T13:53:28Z",
+      "side": 1,
+      "message": "used DOMContentLoaded which is fired after loading modules.",
+      "parentUuid": "207acba0_44a85f51",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 9
+      },
+      "revId": "4d12db1b701edddb8bd3e3b53ae586394a8231bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
