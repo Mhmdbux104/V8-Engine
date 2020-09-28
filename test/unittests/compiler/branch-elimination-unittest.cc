@@ -205,6 +205,193 @@ TEST_F(BranchEliminationTest, BranchInsideLoopSame) {
   EXPECT_THAT(ret1, IsReturn(IsInt32Constant(2), effect, loop));
 }
 
+TEST_F(BranchEliminationTest, RedundantInnerBranchRequireComputeBounds) {
+  // { if (x < 5) { if (x < 7) return 1; return 2; } return 3; }
+  // should be reduced to
+  // { if (x < 5) { return 1; } return 3; }
+  Node* const x = Parameter(0);
+  Node* const effect = graph()->start();
+  Node* outer_condition =
+      graph()->NewNode(machine()->Int32LessThan(), x, Int32Constant(5));
+  Node* outer_branch =
+      graph()->NewNode(common()->Branch(), outer_condition, graph()->start());
+
+  Node* outer_if_true = graph()->NewNode(common()->IfTrue(), outer_branch);
+  Node* inner_condition =
+      graph()->NewNode(machine()->Int32LessThan(), x, Int32Constant(7));
+  Node* inner_branch = graph()->NewNode(
+      common()->Branch(BranchHint::kNone, IsSafetyCheck::kNoSafetyCheck),
+      inner_condition, outer_if_true);
+  Node* inner_if_true = graph()->NewNode(common()->IfTrue(), inner_branch);
+  Node* zero = graph()->NewNode(common()->Int32Constant(0));
+  Node* ret1 = graph()->NewNode(common()->Return(), zero, Int32Constant(1),
+                                effect, inner_if_true);
+
+  Node* inner_if_false = graph()->NewNode(common()->IfFalse(), inner_branch);
+  Node* ret2 = graph()->NewNode(common()->Return(), zero, Int32Constant(2),
+                                effect, inner_if_false);
+
+  Node* outer_if_false = graph()->NewNode(common()->IfFalse(), outer_branch);
+  Node* ret3 = graph()->NewNode(common()->Return(), zero, Int32Constant(3),
+                                effect, outer_if_false);
+
+  graph()->SetEnd(graph()->NewNode(common()->End(3), ret1, ret2, ret3));
+
+  Reduce();
+
+  // Outer branch should not be rewritten, the inner branch should be discarded.
+  EXPECT_THAT(outer_branch, IsBranch(outer_condition, graph()->start()));
+  EXPECT_THAT(ret1, IsReturn(IsInt32Constant(1), effect, outer_if_true));
+  EXPECT_THAT(ret2, IsReturn(IsInt32Constant(2), effect, IsDead()));
+  EXPECT_THAT(ret3, IsReturn(IsInt32Constant(3), effect, outer_if_false));
+}
+
+TEST_F(BranchEliminationTest, NestedBranchSameTrueRequireComputeBounds) {
+  // { return (x < 5 ? (x < 7 ? 1 : 2) : 3; }
+  // should be reduced to
+  // { return (x < 5 ? 1 : 3; }
+  Node* const x = Parameter(0);
+  Node* outer_condition =
+      graph()->NewNode(machine()->Int32LessThan(), x, Int32Constant(5));
+  Node* outer_branch =
+      graph()->NewNode(common()->Branch(), outer_condition, graph()->start());
+
+  Node* outer_if_true = graph()->NewNode(common()->IfTrue(), outer_branch);
+  Node* inner_condition =
+      graph()->NewNode(machine()->Int32LessThan(), x, Int32Constant(7));
+  Node* inner_branch = graph()->NewNode(
+      common()->Branch(BranchHint::kNone, IsSafetyCheck::kNoSafetyCheck),
+      inner_condition, outer_if_true);
+  Node* inner_if_true = graph()->NewNode(common()->IfTrue(), inner_branch);
+  Node* inner_if_false = graph()->NewNode(common()->IfFalse(), inner_branch);
+  Node* inner_merge =
+      graph()->NewNode(common()->Merge(2), inner_if_true, inner_if_false);
+  Node* inner_phi =
+      graph()->NewNode(common()->Phi(MachineRepresentation::kWord32, 2),
+                       Int32Constant(1), Int32Constant(2), inner_merge);
+
+  Node* outer_if_false = graph()->NewNode(common()->IfFalse(), outer_branch);
+  Node* outer_merge =
+      graph()->NewNode(common()->Merge(2), inner_merge, outer_if_false);
+  Node* outer_phi =
+      graph()->NewNode(common()->Phi(MachineRepresentation::kWord32, 2),
+                       inner_phi, Int32Constant(3), outer_merge);
+
+  Node* zero = graph()->NewNode(common()->Int32Constant(0));
+  Node* ret = graph()->NewNode(common()->Return(), zero, outer_phi,
+                               graph()->start(), outer_merge);
+  graph()->SetEnd(graph()->NewNode(common()->End(1), ret));
+
+  Reduce();
+
+  // Outer branch should not be rewritten, the inner branch should be discarded.
+  EXPECT_THAT(outer_branch, IsBranch(outer_condition, graph()->start()));
+  EXPECT_THAT(inner_phi,
+              IsPhi(MachineRepresentation::kWord32, IsInt32Constant(1),
+                    IsInt32Constant(2), IsMerge(outer_if_true, IsDead())));
+}
+
+TEST_F(BranchEliminationTest, NestedBranchSameFalseRequireComputeBounds) {
+  // { return (x < 5 ? 1 : (x < 3 ? 2 : 3); }
+  // should be reduced to
+  // { return (x < 5 ? 1 : 3; }
+  Node* const x = Parameter(0);
+  Node* outer_condition =
+      graph()->NewNode(machine()->Int32LessThan(), x, Int32Constant(5));
+  Node* outer_branch =
+      graph()->NewNode(common()->Branch(), outer_condition, graph()->start());
+
+  Node* outer_if_true = graph()->NewNode(common()->IfTrue(), outer_branch);
+
+  Node* outer_if_false = graph()->NewNode(common()->IfFalse(), outer_branch);
+
+  Node* inner_condition =
+      graph()->NewNode(machine()->Int32LessThan(), x, Int32Constant(3));
+  Node* inner_branch = graph()->NewNode(
+      common()->Branch(BranchHint::kNone, IsSafetyCheck::kNoSafetyCheck),
+      inner_condition, outer_if_false);
+  Node* inner_if_true = graph()->NewNode(common()->IfTrue(), inner_branch);
+  Node* inner_if_false = graph()->NewNode(common()->IfFalse(), inner_branch);
+  Node* inner_merge =
+      graph()->NewNode(common()->Merge(2), inner_if_true, inner_if_false);
+  Node* inner_phi =
+      graph()->NewNode(common()->Phi(MachineRepresentation::kWord32, 2),
+                       Int32Constant(2), Int32Constant(3), inner_merge);
+
+  Node* outer_merge =
+      graph()->NewNode(common()->Merge(2), outer_if_true, inner_merge);
+  Node* outer_phi =
+      graph()->NewNode(common()->Phi(MachineRepresentation::kWord32, 2),
+                       Int32Constant(1), inner_phi, outer_merge);
+
+  Node* zero = graph()->NewNode(common()->Int32Constant(0));
+  Node* ret = graph()->NewNode(common()->Return(), zero, outer_phi,
+                               graph()->start(), outer_merge);
+  graph()->SetEnd(graph()->NewNode(common()->End(1), ret));
+
+  Reduce();
+
+  // Outer branch should not be rewritten, the inner branch should be discarded.
+  EXPECT_THAT(outer_branch, IsBranch(outer_condition, graph()->start()));
+  EXPECT_THAT(inner_phi,
+              IsPhi(MachineRepresentation::kWord32, IsInt32Constant(2),
+                    IsInt32Constant(3), IsMerge(IsDead(), outer_if_false)));
+}
+
+TEST_F(BranchEliminationTest, BranchInsideLoopSameRequireComputeBounds) {
+  // if (x < 5) while (x < 7) { return 2; } else { return 1; }
+  // should be rewritten to
+  // if (x < 5) while (true) { return 2; } else { return 1; }
+
+  Node* const x = Parameter(0);
+  Node* outer_condition =
+      graph()->NewNode(machine()->Int32LessThan(), x, Int32Constant(5));
+
+  Node* outer_branch = graph()->NewNode(
+      common()->Branch(BranchHint::kNone, IsSafetyCheck::kNoSafetyCheck),
+      outer_condition, graph()->start());
+  Node* outer_if_true = graph()->NewNode(common()->IfTrue(), outer_branch);
+
+  Node* loop = graph()->NewNode(common()->Loop(1), outer_if_true);
+  Node* effect =
+      graph()->NewNode(common()->EffectPhi(1), graph()->start(), loop);
+
+  Node* inner_condition =
+      graph()->NewNode(machine()->Int32LessThan(), x, Int32Constant(7));
+  Node* inner_branch = graph()->NewNode(
+      common()->Branch(BranchHint::kNone, IsSafetyCheck::kNoSafetyCheck),
+      inner_condition, loop);
+
+  Node* inner_if_true = graph()->NewNode(common()->IfTrue(), inner_branch);
+  Node* zero = graph()->NewNode(common()->Int32Constant(0));
+  Node* ret1 = graph()->NewNode(common()->Return(), zero, Int32Constant(2),
+                                effect, inner_if_true);
+
+  Node* inner_if_false = graph()->NewNode(common()->IfFalse(), inner_branch);
+  loop->AppendInput(zone(), inner_if_false);
+  NodeProperties::ChangeOp(loop, common()->Loop(2));
+  effect->InsertInput(zone(), 1, effect);
+  NodeProperties::ChangeOp(effect, common()->EffectPhi(2));
+
+  Node* outer_if_false = graph()->NewNode(common()->IfFalse(), outer_branch);
+  Node* outer_merge =
+      graph()->NewNode(common()->Merge(2), loop, outer_if_false);
+  Node* outer_ephi = graph()->NewNode(common()->EffectPhi(2), effect,
+                                      graph()->start(), outer_merge);
+
+  Node* ret2 = graph()->NewNode(common()->Return(), zero, Int32Constant(1),
+                                outer_ephi, outer_merge);
+
+  Node* terminate = graph()->NewNode(common()->Terminate(), effect, loop);
+  graph()->SetEnd(graph()->NewNode(common()->End(3), ret1, ret2, terminate));
+
+  Reduce();
+
+  // Outer branch should not be rewritten, the inner branch should be discarded.
+  EXPECT_THAT(outer_branch, IsBranch(outer_condition, graph()->start()));
+  EXPECT_THAT(ret1, IsReturn(IsInt32Constant(2), effect, loop));
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
