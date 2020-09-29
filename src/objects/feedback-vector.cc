@@ -940,6 +940,39 @@ void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
   }
 }
 
+// static
+MaybeObjectHandle FeedbackNexus::TryGetMinimorphicHandler(
+    Isolate* isolate, std::vector<MapAndHandler> const& maps_and_handlers,
+    FeedbackSlotKind kind, InlineCacheState state) {
+  if (!FLAG_dynamic_map_checks || !IsLoadICKind(kind))
+    return MaybeObjectHandle();
+
+  MaybeObjectHandle initial_handler;
+  for (MapAndHandler map_and_handler : maps_and_handlers) {
+    auto map = map_and_handler.first;
+    MaybeObjectHandle handler = map_and_handler.second;
+    if (handler.is_null()) return MaybeObjectHandle();
+    DCHECK(!handler->IsCleared());
+    // TODO(mythria): extend this to DataHandlers too
+    if (!handler.object()->IsSmi()) return MaybeObjectHandle();
+    if (LoadHandler::GetHandlerKind(handler.object()->ToSmi()) !=
+        LoadHandler::Kind::kField) {
+      return MaybeObjectHandle();
+    }
+    CHECK(!map->IsJSGlobalProxyMap());
+    if (initial_handler.is_null()) {
+      initial_handler = handler;
+    } else if (handler.object()->ToSmi() != initial_handler.object()->ToSmi()) {
+      return MaybeObjectHandle();
+    }
+  }
+  if (initial_handler.is_null()) return initial_handler;
+  DCHECK(initial_handler.object()->IsSmi());
+  if (state == MONOMORPHIC) return initial_handler;
+  return MaybeObjectHandle(LoadHandler::MarkPolymorphicBits(
+      isolate, initial_handler.object()->ToSmi()));
+}
+
 void FeedbackNexus::ConfigurePolymorphic(
     Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
   int receiver_count = static_cast<int>(maps_and_handlers.size());
@@ -955,8 +988,14 @@ void FeedbackNexus::ConfigurePolymorphic(
   }
   if (name.is_null()) {
     SetFeedback(*array);
-    SetFeedbackExtra(*FeedbackVector::UninitializedSentinel(GetIsolate()),
-                     SKIP_WRITE_BARRIER);
+    MaybeObjectHandle handler = TryGetMinimorphicHandler(
+        GetIsolate(), maps_and_handlers, kind(), InlineCacheState::POLYMORPHIC);
+    if (!handler.is_null()) {
+      SetFeedbackExtra(*handler);
+    } else {
+      SetFeedbackExtra(*FeedbackVector::UninitializedSentinel(GetIsolate()),
+                       SKIP_WRITE_BARRIER);
+    }
   } else {
     SetFeedback(*name);
     SetFeedbackExtra(*array);
