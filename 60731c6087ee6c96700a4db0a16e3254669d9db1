@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5360572_cfa15c45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T06:23:09Z",
+      "side": 1,
+      "message": "Looking good, just some comments on comments.",
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8234fa9c_cd7947be",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T06:23:09Z",
+      "side": 1,
+      "message": "parameter",
+      "range": {
+        "startLine": 4608,
+        "startChar": 49,
+        "endLine": 4608,
+        "endChar": 58
+      },
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c487f541_2dd49973",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4611,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T06:23:09Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this comment.",
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccda7a35_a73f071c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4632,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T06:23:09Z",
+      "side": 1,
+      "message": "The choice of terminology suggests that the actual argument count is the number of arguments meant by drop_actual_js_args. But that\u0027s not true in the case of under-application. Maybe remove the \"actual\" part from \"drop_actual_js_args\"?",
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a05b9d_be565a5c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T06:23:09Z",
+      "side": 1,
+      "message": "Please move this comment into the header above the member declaration.",
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1c795c9_1727dfe8",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T06:23:09Z",
+      "side": 1,
+      "message": "parameter",
+      "range": {
+        "startLine": 1305,
+        "startChar": 62,
+        "endLine": 1305,
+        "endChar": 72
+      },
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98262937_a7cee7ac",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T06:23:09Z",
+      "side": 1,
+      "message": "Here and above you refer to the fact that this is not a real frame. That won\u0027t be clear to the reader. Please explain this idea somewhere, perhaps at the top of DoComputeArgumentsAdaptorFrame in the header file.",
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
