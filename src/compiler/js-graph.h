@@ -49,6 +49,9 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
   // Creates a HeapConstant node, possibly canonicalized.
   Node* HeapConstant(Handle<HeapObject> value);
 
+  // Doesn't look at the heap.
+  Node* HeapOrSmiConstant(Handle<Object> value);
+
   // Creates a Constant node of the appropriate type for the given object.
   // Inspect the (serialized) object and determine whether one of the
   // canonicalized globals or a number constant should be returned.

@@ -46,6 +46,16 @@ Node* JSGraph::CEntryStubConstant(int result_size, SaveFPRegsMode save_doubles,
                                           argv_mode, builtin_exit_frame));
 }
 
+// TODO(mvstanton): How far are we away from being able to look at the map
+// and canonicalize? How about HeapNumber?
+Node* JSGraph::HeapOrSmiConstant(Handle<Object> value) {
+  if (value->IsSmi()) {
+    Smi smi_value = value->ToSmi();
+    return SmiConstant(Smi::ToInt(smi_value));
+  }
+  return HeapConstant(Handle<HeapObject>::cast(value));
+}
+
 Node* JSGraph::Constant(const ObjectRef& ref) {
   if (ref.IsSmi()) return Constant(ref.AsSmi());
   OddballType oddball_type =

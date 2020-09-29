@@ -71,6 +71,14 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     outermost_catch_scope_.set_gasm(this);
   }
 
+  Node* HeapOrSmiConstant(Handle<Object> value) {
+    if (value->IsSmi()) {
+      Smi smi_value = value->ToSmi();
+      return SmiConstant(Smi::ToInt(smi_value));
+    }
+    return HeapConstant(Handle<HeapObject>::cast(value));
+  }
+
   TNode<Object> ReduceMathUnary(const Operator* op);
   TNode<Object> ReduceMathBinary(const Operator* op);
   TNode<String> ReduceStringPrototypeSubstring();
@@ -955,7 +963,7 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     inputs[cursor++] = HeapConstant(call_api_callback.code());
     inputs[cursor++] = ExternalConstant(function_reference);
     inputs[cursor++] = NumberConstant(arity_);
-    inputs[cursor++] = Constant(call_handler_info.data());
+    inputs[cursor++] = HeapOrSmiConstant(call_handler_info.data());
     inputs[cursor++] = holder_;
     inputs[cursor++] = receiver_;
     for (int i = 0; i < arity_; ++i) {
@@ -3656,7 +3664,7 @@ Reduction JSCallReducer::ReduceCallApiFunction(
   node->ReplaceInput(1, jsgraph()->ExternalConstant(function_reference));
   node->InsertInput(graph()->zone(), 2, jsgraph()->Constant(argc));
   node->InsertInput(graph()->zone(), 3,
-                    jsgraph()->Constant(call_handler_info.data()));
+                    jsgraph()->HeapOrSmiConstant(call_handler_info.data()));
   node->InsertInput(graph()->zone(), 4, holder);
   node->ReplaceInput(5, receiver);  // Update receiver input.
   // 6 + argc is context input.
