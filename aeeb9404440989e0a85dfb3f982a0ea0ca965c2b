@@ -16,6 +16,40 @@
       "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36af2fa8_84f44f24",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T06:50:09Z",
+      "side": 1,
+      "message": "Please keep (each group) sorted.",
+      "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "684eb246_b389a994",
+        "filename": "src/ic/call-optimization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T06:50:09Z",
+      "side": 1,
+      "message": "The changes in this file and some others are not necessary unless you want to get rid of the non-synchronized call_code() getter. Did you forget to remove that getter?",
+      "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
