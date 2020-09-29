@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec8ddbf8_c143bde2",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T11:39:50Z",
+      "side": 1,
+      "message": "Emitted instructions:\n\n 0x1d4900084f19    59  448b4b07       movl r9,[rbx+0x7]\n 0x1d4900084f1d    5d  4183c101       addl r9,0x1\n 0x1d4900084f21    61  44894b07       movl [rbx+0x7],r9\n\nCould be improved but seems fine for now.",
+      "revId": "11c8e16ecd53d3cccb5128c3332825071064afd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
