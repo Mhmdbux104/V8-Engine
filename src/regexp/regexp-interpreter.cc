@@ -521,8 +521,7 @@ IrregexpInterpreter::Result RawMatch(
     BYTECODE(POP_BT) {
       STATIC_ASSERT(JSRegExp::kNoBacktrackLimit == 0);
       if (++backtrack_count == backtrack_limit) {
-        // Exceeded limits are treated as a failed match.
-        return IrregexpInterpreter::FAILURE;
+        return IrregexpInterpreter::BACKTRACK_LIMIT_EXCEEDED;
       }
 
       IrregexpInterpreter::Result return_code =

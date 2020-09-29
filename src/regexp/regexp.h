@@ -97,11 +97,13 @@ class RegExp final : public AllStatic {
   static constexpr int kInternalRegExpSuccess = 1;
   static constexpr int kInternalRegExpException = -1;
   static constexpr int kInternalRegExpRetry = -2;
+  static constexpr int kInternalRegExpBacktrackLimitExceeded = -3;
 
   enum IrregexpResult : int32_t {
     RE_FAILURE = kInternalRegExpFailure,
     RE_SUCCESS = kInternalRegExpSuccess,
     RE_EXCEPTION = kInternalRegExpException,
+    RE_BACKTRACK_LIMIT_EXCEEDED = kInternalRegExpBacktrackLimitExceeded,
   };
 
   // Set last match info.  If match is nullptr, then setting captures is

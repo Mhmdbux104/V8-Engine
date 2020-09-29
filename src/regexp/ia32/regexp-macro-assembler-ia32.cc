@@ -149,7 +149,8 @@ void RegExpMacroAssemblerIA32::Backtrack() {
     __ j(not_equal, &next);
 
     // Exceeded limits are treated as a failed match.
-    Fail();
+    __ Move(eax, Immediate(BACKTRACK_LIMIT_EXCEEDED));
+    __ jmp(&exit_label_);
 
     __ bind(&next);
   }
