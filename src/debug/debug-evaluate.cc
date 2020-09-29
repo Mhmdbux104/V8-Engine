@@ -106,6 +106,10 @@ MaybeHandle<Object> DebugEvaluate::WebAssembly(
 
   StackTraceFrameIterator it(isolate, frame_id);
   if (!it.is_wasm()) return isolate->factory()->undefined_value();
+  WasmFrame* frame = WasmFrame::cast(it.frame());
+
+  Handle<JSProxy> receiver =
+      frame->native_module()->GetDebugInfo()->GetAPIObject(frame);
 
   DisableBreak disable_break_scope(isolate->debug(), /*disable=*/true);
 
@@ -114,8 +118,10 @@ MaybeHandle<Object> DebugEvaluate::WebAssembly(
     return {};
   }
 
-  Handle<Context> context = isolate->native_context();
-  Handle<JSObject> receiver(context->global_proxy(), isolate);
+  Handle<ScopeInfo> scope_info =
+      ScopeInfo::CreateForWithScope(isolate, Handle<ScopeInfo>::null());
+  Handle<Context> context = isolate->factory()->NewWithContext(
+      isolate->native_context(), scope_info, receiver);
 
   Handle<Object> result;
   if (!DebugEvaluate::Evaluate(isolate, shared_info, context, receiver, source,
