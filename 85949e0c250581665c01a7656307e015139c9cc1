@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f7ee0c9_89905108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T13:22:28Z",
+      "side": 1,
+      "message": "Thanks Georg, thanks Nico. Moving to land with your suggested adjustments.\n--Michael",
+      "revId": "85949e0c250581665c01a7656307e015139c9cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

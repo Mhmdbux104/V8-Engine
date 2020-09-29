@@ -53,6 +53,47 @@
     },
     {
       "key": {
+        "uuid": "28f174cc_95acf3b4",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T13:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36af2fa8_84f44f24",
+      "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fcc98c_aa450021",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T13:22:28Z",
+      "side": 1,
+      "message": "Self-nit: this should be call_code(), because by definition, if we are serializing something we are on the main thread.",
+      "range": {
+        "startLine": 333,
+        "startChar": 54,
+        "endLine": 333,
+        "endChar": 76
+      },
+      "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22bbd99f_77a6cc85",
         "filename": "src/ic/call-optimization.cc",
         "patchSetId": 1
@@ -100,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "b4cb3ea9_7c50dc9d",
+        "filename": "src/ic/call-optimization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T13:22:28Z",
+      "side": 1,
+      "message": "It was, but no longer! I\u0027ll switch back to call_code() at this point.",
+      "parentUuid": "a09e53f1_da18b47e",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "684eb246_b389a994",
         "filename": "src/ic/call-optimization.cc",
         "patchSetId": 1
@@ -114,6 +179,24 @@
       "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16cc55a1_62635272",
+        "filename": "src/ic/call-optimization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T13:22:28Z",
+      "side": 1,
+      "message": "Thanks, per your comment and our subsequent discussion, my thought here was that CallOptimization will *eventually* be called on the background thread, even though now it\u0027s only customers are the IC system (main thread) and the bytecode serializer (main thread).\n\nIt makes sense to do the work to \"harden\" this CallOptimization helper class to background thread access all at once, ideally when we do move the use of CallOptimization in the compiler to the background thread. So I\u0027ll switch back to call_code().",
+      "parentUuid": "684eb246_b389a994",
+      "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +220,30 @@
       "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e6e30e_083e1e6d",
+        "filename": "src/ic/call-optimization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T13:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf998bd7_e4e374bf",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
