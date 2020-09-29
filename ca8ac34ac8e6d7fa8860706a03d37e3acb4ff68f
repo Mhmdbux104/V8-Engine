@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cc669a41_f3a86006",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-29T16:13:30Z",
+      "side": 1,
+      "message": "It is not always true that IsCompleted \u003d\u003d !IsRunning, so this implementation differs from other embedders. (Meanwhile, I think IsRunning now has a correct implementation).\n\nI added IsCompleted for use in ConcurrentMarkingStep. In that case, we never Join() the job, but we want to peek to see if there are workers still active. IsCompleted \u003d\u003d true guarantees no active or pending workers (but might return true even if we didn\u0027t Join).\nThe implementation usually looks like:\n\nbase::MutexGuard guard(\u0026mutex_);\nreturn job_task_-\u003eGetMaxConcurrency(active_workers_) \u003d\u003d 0 \u0026\u0026\n       active_workers_ \u003d\u003d 0;",
+      "parentUuid": "3e324735_603b0f3a",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "ca8ac34ac8e6d7fa8860706a03d37e3acb4ff68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b090073c_f1207491",
         "filename": "src/heap/cppgc/default-job.h",
         "patchSetId": 1
