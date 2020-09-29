@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "bcf7a1f7_d1db6ff1",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-29T13:30:36Z",
+      "side": 1,
+      "message": "Good point. I meant the irregexp code, where it\u0027s called \"RegExpMacroAssembler\", not the general JS interpreter.  I\u0027d stick to some kind of \"Assembler\". It would\u0027ve been great if the terminology inside the regexp engine was consistent with the JS interpreter, but that\u0027d be a big change with little gain imo. Let\u0027s try to be consistent within the regexp engine at least.",
+      "parentUuid": "551f1b27_9e379bf1",
+      "revId": "bedc7eee0778ba8a1b90c11ca30891bbab7e9b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "417ab7ef_4276e504",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 2
