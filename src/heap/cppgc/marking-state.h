@@ -71,6 +71,10 @@ class MarkingState {
   MarkingWorklists::WriteBarrierWorklist::Local& write_barrier_worklist() {
     return write_barrier_worklist_;
   }
+  MarkingWorklists::ExternallyMarkedInConstructionObjects&
+  externally_marked_in_construction_objects() {
+    return externally_marked_in_construction_objects_;
+  }
 
  private:
 #ifdef DEBUG
@@ -84,6 +88,8 @@ class MarkingState {
       previously_not_fully_constructed_worklist_;
   MarkingWorklists::WeakCallbackWorklist::Local weak_callback_worklist_;
   MarkingWorklists::WriteBarrierWorklist::Local write_barrier_worklist_;
+  MarkingWorklists::ExternallyMarkedInConstructionObjects&
+      externally_marked_in_construction_objects_;
 
   size_t marked_bytes_ = 0;
 };
@@ -99,7 +105,9 @@ MarkingState::MarkingState(HeapBase& heap, MarkingWorklists& marking_worklists)
       previously_not_fully_constructed_worklist_(
           marking_worklists.previously_not_fully_constructed_worklist()),
       weak_callback_worklist_(marking_worklists.weak_callback_worklist()),
-      write_barrier_worklist_(marking_worklists.write_barrier_worklist()) {
+      write_barrier_worklist_(marking_worklists.write_barrier_worklist()),
+      externally_marked_in_construction_objects_(
+          marking_worklists.externally_marked_in_construction_objects()) {
 }
 
 void MarkingState::MarkAndPush(const void* object, TraceDescriptor desc) {
@@ -112,11 +120,14 @@ void MarkingState::MarkAndPush(const void* object, TraceDescriptor desc) {
 void MarkingState::MarkAndPush(HeapObjectHeader& header, TraceDescriptor desc) {
   DCHECK_NOT_NULL(desc.callback);
 
-  if (!MarkNoPush(header)) return;
-
   if (header.IsInConstruction<HeapObjectHeader::AccessMode::kNonAtomic>()) {
+    if (externally_marked_in_construction_objects_.IsInConstructionObjectMarked(
+            &header))
+      return;
+    externally_marked_in_construction_objects_.MarkInConstructionObject(
+        &header);
     not_fully_constructed_worklist_.Push(&header);
-  } else {
+  } else if (MarkNoPush(header)) {
     marking_worklist_.Push(desc);
   }
 }

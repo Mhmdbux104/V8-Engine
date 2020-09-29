@@ -5,7 +5,10 @@
 #ifndef V8_HEAP_CPPGC_MARKING_WORKLISTS_H_
 #define V8_HEAP_CPPGC_MARKING_WORKLISTS_H_
 
+#include <unordered_set>
+
 #include "include/cppgc/visitor.h"
+#include "src/base/platform/mutex.h"
 #include "src/heap/base/worklist.h"
 
 namespace cppgc {
@@ -34,6 +37,23 @@ class MarkingWorklists {
   using WriteBarrierWorklist =
       heap::base::Worklist<HeapObjectHeader*, 64 /*local entries */>;
 
+  class V8_EXPORT_PRIVATE ExternallyMarkedInConstructionObjects {
+   public:
+    void MarkInConstructionObject(const HeapObjectHeader*);
+    bool IsInConstructionObjectMarked(const HeapObjectHeader*);
+    void Clear();
+    bool IsEmpty();
+
+   private:
+    void* operator new(size_t) = delete;
+    void* operator new[](size_t) = delete;
+    void operator delete(void*) = delete;
+    void operator delete[](void*) = delete;
+
+    v8::base::Mutex lock_;
+    std::unordered_set<const HeapObjectHeader*> objects_;
+  };
+
   MarkingWorklist* marking_worklist() { return &marking_worklist_; }
   NotFullyConstructedWorklist* not_fully_constructed_worklist() {
     return &not_fully_constructed_worklist_;
@@ -47,8 +67,16 @@ class MarkingWorklists {
   WeakCallbackWorklist* weak_callback_worklist() {
     return &weak_callback_worklist_;
   }
+  ExternallyMarkedInConstructionObjects&
+  externally_marked_in_construction_objects() {
+    return externally_marked_in_construction_objects_;
+  }
 
   void ClearForTesting();
+
+  ~MarkingWorklists() {
+    DCHECK(externally_marked_in_construction_objects_.IsEmpty());
+  }
 
  private:
   MarkingWorklist marking_worklist_;
@@ -56,6 +84,8 @@ class MarkingWorklists {
   NotFullyConstructedWorklist previously_not_fully_constructed_worklist_;
   WriteBarrierWorklist write_barrier_worklist_;
   WeakCallbackWorklist weak_callback_worklist_;
+  ExternallyMarkedInConstructionObjects
+      externally_marked_in_construction_objects_;
 };
 
 }  // namespace internal
