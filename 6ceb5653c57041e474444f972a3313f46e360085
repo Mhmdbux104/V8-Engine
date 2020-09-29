@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d4d35fc_31af72b1",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-29T16:02:17Z",
+      "side": 1,
+      "message": "I opted not to put the memset inside Finalize or SET_MEMORY_INACCESIBLE because:\n1) Finalize is called for large object as well, for which the page is destroyed and memsetting them is redundant and costly.\n2) SET_MEMORY_INACCESIBLE is called also for free blocks (see line 196) which should have already been memset\u0027ed.",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 10
+      },
+      "revId": "6ceb5653c57041e474444f972a3313f46e360085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
