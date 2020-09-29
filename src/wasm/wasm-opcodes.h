@@ -396,6 +396,7 @@ bool IsJSCompatibleSignature(const FunctionSig* sig, const WasmModule* module,
   V(I16x8MaxS, 0xfd98, s_ss)                 \
   V(I16x8MaxU, 0xfd99, s_ss)                 \
   V(I16x8RoundingAverageU, 0xfd9b, s_ss)     \
+  V(I16x8Q15MulRSatS, 0xfd9c, s_ss)          \
   V(I32x4Abs, 0xfda0, s_s)                   \
   V(I32x4Neg, 0xfda1, s_s)                   \
   V(V32x4AnyTrue, 0xfda2, i_s)               \
