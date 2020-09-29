@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cd4bf50_ae082c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-29T12:47:15Z",
+      "side": 1,
+      "message": "PTAL! In particular, I am not 100% sure about the change in GenericJSToWasmWrapper. As I understand, if the adaptor frame is present, we will always have rax \u003d\u003d param_count. Without the adaptor frame, rax \u003e\u003d param_count. If the number of arguments passed is below the formal parameter count, the frame will be filled with undefined.",
+      "revId": "7b6d79aec66824202077a28ff9539786d2f8d59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
