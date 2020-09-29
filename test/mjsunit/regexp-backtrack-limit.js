@@ -29,3 +29,13 @@ const re1 = %NewRegExpWithBacktrackLimit("(\\d+)+x", "", 50);
   let s = "3333ax3333x";
   assertArrayEquals(["ax"], re.exec(s));
 }
+
+// If irregexp suffers from catastrophic backtracking, we should fall back to
+// the experimental engine if possible.
+{
+  const re = %NewRegExpWithBacktrackLimit("(:?x*)*a", "", 50);
+  assertEquals(%RegexpTypeTag(re), "IRREGEXP");
+  let s = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+  assertEquals(null, re.exec(s));
+  assertEquals(%RegexpTypeTag(re), "EXPERIMENTAL");
+}

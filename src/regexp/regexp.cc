@@ -595,6 +595,7 @@ int RegExpImpl::IrregexpExecRaw(Isolate* isolate, Handle<JSRegExp> regexp,
         case IrregexpInterpreter::SUCCESS:
         case IrregexpInterpreter::EXCEPTION:
         case IrregexpInterpreter::FAILURE:
+        case IrregexpInterpreter::BACKTRACKING_LIMIT_EXCEEDED:
           return result;
         case IrregexpInterpreter::RETRY:
           // The string has changed representation, and we must restart the
@@ -665,6 +666,10 @@ MaybeHandle<Object> RegExpImpl::IrregexpExec(
     int capture_count = regexp->CaptureCount();
     return RegExp::SetLastMatchInfo(isolate, last_match_info, subject,
                                     capture_count, output_registers);
+  }
+  if (res == RegExp::RE_BACKTRACKING_LIMIT_EXCEEDED) {
+    return ExperimentalRegExp::ForceExperimentalAndExec(
+        isolate, regexp, subject, previous_index, last_match_info);
   }
   if (res == RegExp::RE_EXCEPTION) {
     DCHECK(isolate->has_pending_exception());

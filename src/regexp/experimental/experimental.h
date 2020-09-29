@@ -43,6 +43,16 @@ class ExperimentalRegExp final : public AllStatic {
                          int32_t* output_registers,
                          int32_t output_register_count, int32_t subject_index);
 
+  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
+  ForceExperimentalAndExec(Isolate* isolate, Handle<JSRegExp> regexp,
+                           Handle<String> subject, int index,
+                           Handle<RegExpMatchInfo> last_match_info);
+
+  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static int
+  ForceExperimentalAndExecRaw(Isolate* isolate, Handle<JSRegExp> regexp,
+                              Handle<String> subject, int32_t* output_registers,
+                              int32_t output_register_count, int subject_index);
+
   static constexpr bool kSupportsUnicode = false;
 };
 
