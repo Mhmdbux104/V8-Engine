@@ -16,6 +16,74 @@
       "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07244faf_2832a31b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T06:36:38Z",
+      "side": 1,
+      "message": "LGTM with comments, thanks!",
+      "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50dd6044_0bd695b0",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T06:36:38Z",
+      "side": 1,
+      "message": "nit: please call this graph_update_callback here and below. (Or node_changed_callback if we change the typename, see next comment.)",
+      "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7658bd_36810345",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T06:36:38Z",
+      "side": 1,
+      "message": "Please comment how this is used (i.e. when gasm changes an \u0027unrelated\u0027 node such as `end`).\n\nMaybe we could even reflect that in the callback type \u0026 name? Something like NodeChangedCallback.",
+      "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08007d31_a53dc699",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T06:36:38Z",
+      "side": 1,
+      "message": "Could you expose the needed method instead? Adding a friend decl for just one method is throwing a wide net. I\u0027d suggest something like\n\n JSCallReducer::RevisitForGraphAssembler(...)",
+      "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
