@@ -205,6 +205,11 @@ class V8_EXPORT_PRIVATE Marker final : public MarkerBase {
 };
 
 void MarkerBase::WriteBarrierForInConstructionObject(HeapObjectHeader& header) {
+  if (mutator_marking_state_.externally_marked_in_construction_objects()
+          .IsInConstructionObjectMarked(&header))
+    return;
+  mutator_marking_state_.externally_marked_in_construction_objects()
+      .MarkInConstructionObject(&header);
   mutator_marking_state_.not_fully_constructed_worklist().Push(&header);
 }
 

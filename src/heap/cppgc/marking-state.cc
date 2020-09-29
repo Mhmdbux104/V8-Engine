@@ -12,6 +12,7 @@ void MarkingState::FlushNotFullyConstructedObjects() {
   if (!not_fully_constructed_worklist_.IsGlobalEmpty()) {
     previously_not_fully_constructed_worklist_.Merge(
         &not_fully_constructed_worklist_);
+    externally_marked_in_construction_objects_.Clear();
   }
   DCHECK(not_fully_constructed_worklist_.IsGlobalEmpty());
 }

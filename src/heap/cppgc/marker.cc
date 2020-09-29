@@ -192,6 +192,7 @@ MarkerBase::~MarkerBase() {
   // Such objects should have already been found through the stack scan though
   // and should thus already be marked.
   if (!marking_worklists_.not_fully_constructed_worklist()->IsEmpty()) {
+    mutator_marking_state_.externally_marked_in_construction_objects().Clear();
 #if DEBUG
     DCHECK_NE(MarkingConfig::StackState::kNoHeapPointers, config_.stack_state);
     HeapObjectHeader* header;
@@ -347,6 +348,7 @@ bool MarkerBase::ProcessWorklistsWithDeadline(
             mutator_marking_state_, marked_bytes_deadline, time_deadline,
             mutator_marking_state_.previously_not_fully_constructed_worklist(),
             [this](HeapObjectHeader* header) {
+              if (!mutator_marking_state_.MarkNoPush(*header)) return;
               TraceMarkedObject(&visitor(), header);
               mutator_marking_state_.AccountMarkedBytes(*header);
             })) {
@@ -393,6 +395,7 @@ void MarkerBase::MarkNotFullyConstructedObjects() {
     // or trace conservatively and call AccountMarkedBytes.
     conservative_visitor().TraceConservativelyIfNeeded(*header);
   }
+  mutator_marking_state_.externally_marked_in_construction_objects().Clear();
 }
 
 void MarkerBase::ClearAllWorklistsForTesting() {

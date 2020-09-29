@@ -16,6 +16,29 @@ void MarkingWorklists::ClearForTesting() {
   previously_not_fully_constructed_worklist_.Clear();
   write_barrier_worklist_.Clear();
   weak_callback_worklist_.Clear();
+  externally_marked_in_construction_objects_.Clear();
+}
+
+void MarkingWorklists::ExternallyMarkedInConstructionObjects::
+    MarkInConstructionObject(const HeapObjectHeader* object) {
+  v8::base::MutexGuard guard(&lock_);
+  objects_.insert(object);
+}
+
+bool MarkingWorklists::ExternallyMarkedInConstructionObjects::
+    IsInConstructionObjectMarked(const HeapObjectHeader* object) {
+  v8::base::MutexGuard guard(&lock_);
+  return objects_.find(object) != objects_.end();
+}
+
+void MarkingWorklists::ExternallyMarkedInConstructionObjects::Clear() {
+  v8::base::MutexGuard guard(&lock_);
+  objects_.clear();
+}
+
+bool MarkingWorklists::ExternallyMarkedInConstructionObjects::IsEmpty() {
+  v8::base::MutexGuard guard(&lock_);
+  return objects_.empty();
 }
 
 }  // namespace internal
