@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d58799a7_30346f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-09-29T07:08:37Z",
+      "side": 1,
+      "message": "Simon, PTAL at the evaluateOnCallFrame integration and context setup.\nBenedikt, am I setting upt the JS Proxy correctly?\nClemens, does the proxy setup look good from the wasm perspective?",
+      "revId": "e263ba4eaf5d9bbd1a73838f7ed4f4f5ae16f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
