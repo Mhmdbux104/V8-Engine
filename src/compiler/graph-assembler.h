@@ -49,6 +49,7 @@ class BasicBlock;
   V(RoundFloat64ToInt32)                 \
   V(TruncateFloat64ToInt64)              \
   V(TruncateFloat64ToWord32)             \
+  V(TruncateFloat64ToFloat32)            \
   V(TruncateInt64ToInt32)                \
   V(Word32ReverseBytes)                  \
   V(Word64ReverseBytes)
