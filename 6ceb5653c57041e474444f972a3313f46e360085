@@ -93,6 +93,30 @@
       "revId": "6ceb5653c57041e474444f972a3313f46e360085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b21d2c0_c9c3543a",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-29T22:28:55Z",
+      "side": 1,
+      "message": "Thanks, I now realized that the part here is also used for coalescing free entries.\n\nI think we should also zero the memory here, which also means that SET_MEMORY_INACCESSIBLE should contain the memset(). The header that we set as inaccessible here should be zeroed because if it is going to be a header in the free list again we anyways write the proper free list header. If it\u0027s not going to be a free list header because we coalesce, then we want the zeroed memory.\n\nDrive-by: Can we fix the typo in SET_MEMORY_INACCESSIBLE as well?",
+      "parentUuid": "b6cb980e_cd71cdb4",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "6ceb5653c57041e474444f972a3313f46e360085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
