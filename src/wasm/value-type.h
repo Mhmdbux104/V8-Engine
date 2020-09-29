@@ -68,15 +68,15 @@ class HeapType {
 
   static constexpr HeapType from_code(uint8_t code) {
     switch (code) {
-      case ValueTypeCode::kFuncRefCode:
+      case ValueTypeCode::kLocalFuncRef:
         return HeapType(kFunc);
-      case ValueTypeCode::kExternRefCode:
+      case ValueTypeCode::kLocalExternRef:
         return HeapType(kExtern);
-      case ValueTypeCode::kEqRefCode:
+      case ValueTypeCode::kLocalEqRef:
         return HeapType(kEq);
-      case ValueTypeCode::kExnRefCode:
+      case ValueTypeCode::kLocalExnRef:
         return HeapType(kExn);
-      case ValueTypeCode::kI31RefCode:
+      case ValueTypeCode::kLocalI31Ref:
         return HeapType(kI31);
       default:
         return HeapType(kBottom);
@@ -137,20 +137,20 @@ class HeapType {
 
   // Returns the code that represents this heap type in the wasm binary format.
   constexpr int32_t code() const {
-    // Type codes represent the first byte of the LEB128 encoding. To get the
+    // kLocal* codes represent the first byte of the LEB128 encoding. To get the
     // int32 represented by a code, we need to sign-extend it from 7 to 32 bits.
     int32_t mask = 0xFFFFFF80;
     switch (representation_) {
       case kFunc:
-        return mask | kFuncRefCode;
+        return mask | kLocalFuncRef;
       case kExn:
-        return mask | kExnRefCode;
+        return mask | kLocalExnRef;
       case kExtern:
-        return mask | kExternRefCode;
+        return mask | kLocalExternRef;
       case kEq:
-        return mask | kEqRefCode;
+        return mask | kLocalEqRef;
       case kI31:
-        return mask | kI31RefCode;
+        return mask | kLocalI31Ref;
       default:
         return static_cast<int32_t>(representation_);
     }
@@ -321,38 +321,38 @@ class ValueType {
   // For compatibility with the reftypes and exception-handling proposals, this
   // function prioritizes shorthand encodings
   // (e.g., Ref(HeapType::kFunc, kNullable).value_type_code will return
-  // kFuncrefCode and not kOptRefCode).
+  // kLocalFuncref and not kLocalOptRef).
   constexpr ValueTypeCode value_type_code() const {
     CONSTEXPR_DCHECK(kind() != kBottom);
     switch (kind()) {
       case kOptRef:
         switch (heap_representation()) {
           case HeapType::kFunc:
-            return kFuncRefCode;
+            return kLocalFuncRef;
           case HeapType::kExtern:
-            return kExternRefCode;
+            return kLocalExternRef;
           case HeapType::kEq:
-            return kEqRefCode;
+            return kLocalEqRef;
           case HeapType::kExn:
-            return kExnRefCode;
+            return kLocalExnRef;
           default:
-            return kOptRefCode;
+            return kLocalOptRef;
         }
       case kRef:
-        if (heap_representation() == HeapType::kI31) return kI31RefCode;
-        return kRefCode;
+        if (heap_representation() == HeapType::kI31) return kLocalI31Ref;
+        return kLocalRef;
       case kStmt:
-        return kVoidCode;
+        return kLocalVoid;
       case kRtt:
-        return kRttCode;
+        return kLocalRtt;
 #define NUMERIC_TYPE_CASE(kind, ...) \
   case k##kind:                      \
-    return k##kind##Code;
+    return kLocal##kind;
         FOREACH_NUMERIC_VALUE_TYPE(NUMERIC_TYPE_CASE)
 #undef NUMERIC_TYPE_CASE
       case kBottom:
         // Unreachable code
-        return kVoidCode;
+        return kLocalVoid;
     }
   }
 
