@@ -601,6 +601,10 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
         (vector.is_null()) ? FeedbackSlotKind::kInvalid : vector.GetKind(slot);
   }
 
+  static MaybeObjectHandle TryGetMinimorphicHandler(
+      Isolate* isolate, std::vector<MapAndHandler> const& maps_and_handlers,
+      FeedbackSlotKind kind, InlineCacheState state);
+
   Handle<FeedbackVector> vector_handle() const {
     DCHECK(vector_.is_null());
     return vector_handle_;
