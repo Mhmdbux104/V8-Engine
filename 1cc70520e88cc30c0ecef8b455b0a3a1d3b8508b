@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "f9e11f65_68f661cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T07:48:29Z",
+      "side": 1,
+      "message": "Nice solution! LGTM from my side.",
+      "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77cfb213_11bbb6f5",
         "filename": "include/v8-platform.h",
         "patchSetId": 2
