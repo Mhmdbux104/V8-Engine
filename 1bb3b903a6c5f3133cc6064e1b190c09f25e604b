@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a62dffe2_dda3ab4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T07:37:28Z",
+      "side": 1,
+      "message": "\u0027monomorphic\u0027, and please add a CL description + bug.",
+      "revId": "1bb3b903a6c5f3133cc6064e1b190c09f25e604b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d705272_934ee455",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -13,6 +30,23 @@
       "writtenOn": "2020-09-28T15:58:23Z",
       "side": 1,
       "message": "Thanks Sathya! ",
+      "revId": "1bb3b903a6c5f3133cc6064e1b190c09f25e604b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf150872_0c0aef5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T07:37:28Z",
+      "side": 1,
+      "message": "Will take a look at the CL in a bit once the parent CL has stabilized/landed.",
       "revId": "1bb3b903a6c5f3133cc6064e1b190c09f25e604b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
