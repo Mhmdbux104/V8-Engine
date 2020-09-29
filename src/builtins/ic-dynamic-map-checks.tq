@@ -13,7 +13,8 @@ const kDeopt: constexpr int32
 
 macro PerformMapAndHandlerCheck(
     entry: constexpr int32, polymorphicArray: WeakFixedArray,
-    weakActualMap: WeakHeapObject, actualHandler: Object): void labels Next,
+    weakActualMap: WeakHeapObject,
+    actualHandler: Smi|DataHandler): void labels Next,
     Deopt {
   const mapIndex = FeedbackIteratorMapIndexForEntry(entry);
   assert(mapIndex < polymorphicArray.length_intptr);
@@ -33,7 +34,7 @@ macro PerformMapAndHandlerCheck(
   }
 }
 
-builtin DynamicMapChecks(implicit context: Context)(
+macro PolymorphicAccessCheck(
     expectedPolymorphicArray: HeapObject, actualMap: Map,
     actualHandler: Smi|DataHandler): int32 {
   if (!Is<WeakFixedArray>(expectedPolymorphicArray)) {
@@ -80,4 +81,58 @@ builtin DynamicMapChecks(implicit context: Context)(
     return kDeopt;
   }
 }
+
+macro PerformMonomorphicCheck(
+    feedbackVector: FeedbackVector, slotIndex: intptr, maybeMap: MaybeObject,
+    actualMap: Map, actualHandler: Smi|DataHandler): int32 labels MapCheckFail {
+  if (IsWeakReferenceToObject(maybeMap, actualMap)) {
+    const handlerIndex = slotIndex + 1;
+    const maybeHandler =
+        Cast<Object>(feedbackVector[handlerIndex]) otherwise unreachable;
+    if (TaggedEqual(actualHandler, maybeHandler)) {
+      return kSuccess;
+    }
+
+    return kDeopt;
+  }
+
+  goto MapCheckFail;
 }
+
+builtin DynamicMapChecks(implicit context: Context)(
+    feedbackVector: FeedbackVector, slotIndex: intptr, actualValue: HeapObject,
+    actualMap: Map, actualHandler: Smi|DataHandler): int32 {
+  const feedback = feedbackVector[slotIndex];
+  try {
+    return PerformMonomorphicCheck(
+        feedbackVector, slotIndex, feedback, actualMap, actualHandler)
+        otherwise DoPolyCheck;
+  } label DoPolyCheck {
+    if (IsStrong(feedback)) {
+      const maybePolymorphicArray =
+          Cast<HeapObject>(feedback) otherwise unreachable;
+      return PolymorphicAccessCheck(
+          maybePolymorphicArray, actualMap, actualHandler);
+    }
+
+    if (IsDeprecatedMap(actualMap)) {
+      const result = TryMigrateInstance(actualMap);
+      if (TaggedIsSmi(result)) {
+        return kDeopt;
+      }
+
+      const newActualMap = actualValue.map;
+      try {
+        return PerformMonomorphicCheck(
+            feedbackVector, slotIndex, feedback, newActualMap, actualHandler)
+            otherwise Bailout;
+      } label Bailout {
+        return kBailout;
+      }
+    }
+  }
+
+  return kBailout;
+}
+
+}  // namespace ic
