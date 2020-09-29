@@ -4,7 +4,9 @@
 
 #include "src/inspector/v8-console.h"
 
+#include "include/v8-inspector.h"
 #include "src/base/macros.h"
+#include "src/debug/debug-interface.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/string-util.h"
@@ -16,8 +18,6 @@
 #include "src/inspector/v8-runtime-agent-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
 #include "src/inspector/v8-value-utils.h"
-
-#include "include/v8-inspector.h"
 
 namespace v8_inspector {
 
@@ -769,6 +769,7 @@ v8::Local<v8::Object> V8Console::createCommandLineAPI(
                               &V8Console::call<&V8Console::inspectedObject4>,
                               nullptr, v8::SideEffectType::kHasNoSideEffect);
 
+  v8::debug::DisableBreakScope disable_break(context->GetIsolate());
   m_inspector->client()->installAdditionalCommandLineAPI(context,
                                                          commandLineAPI);
   return commandLineAPI;
