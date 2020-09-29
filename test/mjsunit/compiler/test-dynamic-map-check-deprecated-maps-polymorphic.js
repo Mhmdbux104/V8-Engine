@@ -24,12 +24,12 @@ f(o);
 
 // Deprecates O's map.
 o1.b = 10.23;
-// Deoptimizes but retains code.
+// Bailout when we see a new map.
 f(o1);
 assertOptimized(f);
 
-// Continues to use optimized code since deprecated map is still in the
-// feedback. ICs don't drop deprecated maps in the polymoprhic case.
+// ICs don't drop deprecated maps in the polymoprhic case, so the IC has two
+// different handlers, one for the old deprecated map and the other for new map.
+// So the IC won't be minimorphic anymore and we deoptimize here.
 f(o);
-f(o);
-assertOptimized(f);
+assertUnoptimized(f);
