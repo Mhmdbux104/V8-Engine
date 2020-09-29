@@ -69,6 +69,30 @@
       "revId": "6ceb5653c57041e474444f972a3313f46e360085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6cb980e_cd71cdb4",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-09-29T21:52:07Z",
+      "side": 1,
+      "message": "That is a great question. I tried to make it crash and couldn\u0027t and it took me awhile to figure out why.\nWe have 2 cases where SET_MEMORY_INACCESSIBLE does anything: msan and asan.\nLet\u0027s start with the msan case. msan searches for reads from uninitialized memory. SET_MEMORY_INACCESSIBLE marks the header as uninitialized. We later add this header to the freelist. Doing so writes a free HeapObjectHeader or a FreeList::Entry to header (in [1]) and so the memory is no longer uninitialized and msan sees no issues.\nThe asan case is similar. SET_MEMORY_INACCESSIBLE poisons the memory in asan. The we again reach [1] which unpoisons the header and it remains unpoisoned until we poison it here again.\nThus in both cases we reach this method with unpoisoned HeapObjectHeader and therefore can safely read both the size (in line 193) and the gc info index (in line 195).\nBased on how our allocator works, I think this is actually working as intended. Leaving the HeapObjectHeader poisoned/uninitialized after we add it to the freelist means we would not be able to traverse the freelist during allocations.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/cppgc/free-list.cc;bpv\u003d1;bpt\u003d1;l\u003d63?q\u003dFreeList::Add\u0026ss\u003dchromium\u0026gsn\u003dAdd\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fv8%2Fsrc%2Fheap%2Fcppgc%2Ffree-list.cc%23j1lqkLcmqOPlCuiL-Qmd6bw1vXPCO5o8uluAO1FP-Rk\u0026gs\u003dkythe%3A%2F%2Fchromium.googlesource.com%2Fchromium%2Fsrc%3Flang%3Dc%252B%252B%3Fpath%3Dsrc%2Fv8%2Fsrc%2Fheap%2Fcppgc%2Ffree-list.h%23wnGWV09ylKlgoiF3AHZVXrGzFpFA8-H4KvYqm0y9Wvo",
+      "parentUuid": "821f04ae_443fc59d",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "6ceb5653c57041e474444f972a3313f46e360085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
