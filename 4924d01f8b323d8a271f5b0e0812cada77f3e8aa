@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "031a214b_561dceb6",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-29T09:14:09Z",
+      "side": 0,
+      "message": "We have exactly the same check in EnsureInitialMap, so I removed this one from here.",
+      "revId": "4924d01f8b323d8a271f5b0e0812cada77f3e8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
