@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deaedf68_271a01a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T09:00:56Z",
+      "side": 1,
+      "message": "Thanks very much, resolved comments, submittin\u0027.",
+      "revId": "d1e3ad5698b62fb4fe3b6683c89c94202186e68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4c3f0c3e_9d2ec6dc",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T09:00:56Z",
+      "side": 1,
+      "message": "Great idea, done.",
+      "parentUuid": "50dd6044_0bd695b0",
+      "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd7658bd_36810345",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 2
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "9efc02f9_d8fd859c",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T09:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd7658bd_36810345",
+      "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08007d31_a53dc699",
         "filename": "src/compiler/js-call-reducer.h",
         "patchSetId": 2
@@ -84,6 +120,24 @@
       "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b8541e3_e5864914",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T09:00:56Z",
+      "side": 1,
+      "message": "Excellent idea. I had to expose 3 methods in total, which only underscores the need for an interface.",
+      "parentUuid": "08007d31_a53dc699",
+      "revId": "17c918197c85e283f2f6b5f27a4f2f8c25382d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
