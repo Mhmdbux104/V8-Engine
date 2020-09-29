@@ -157,8 +157,9 @@ void RegExpMacroAssemblerX64::Backtrack() {
     __ cmpq(Operand(rbp, kBacktrackCount), Immediate(backtrack_limit()));
     __ j(not_equal, &next);
 
-    // Exceeded limits are treated as a failed match.
-    Fail();
+    // Limit exceeded. Return the appropriate error code.
+    __ Set(rax, BACKTRACK_LIMIT_EXCEEDED);
+    __ jmp(&exit_label_);
 
     __ bind(&next);
   }

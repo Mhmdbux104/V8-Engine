@@ -21,7 +21,6 @@ bool ExperimentalRegExp::CanBeHandled(RegExpTree* tree, JSRegExp::Flags flags,
 void ExperimentalRegExp::Initialize(Isolate* isolate, Handle<JSRegExp> re,
                                     Handle<String> source,
                                     JSRegExp::Flags flags, int capture_count) {
-  DCHECK(FLAG_enable_experimental_regexp_engine);
   if (FLAG_trace_experimental_regexp_engine) {
     StdoutStream{} << "Initializing experimental regexp " << *source
                    << std::endl;
@@ -32,8 +31,6 @@ void ExperimentalRegExp::Initialize(Isolate* isolate, Handle<JSRegExp> re,
 }
 
 bool ExperimentalRegExp::IsCompiled(Handle<JSRegExp> re, Isolate* isolate) {
-  DCHECK(FLAG_enable_experimental_regexp_engine);
-
   DCHECK_EQ(re->TypeTag(), JSRegExp::EXPERIMENTAL);
 #ifdef VERIFY_HEAP
   re->JSRegExpVerify(isolate);
@@ -108,8 +105,6 @@ int32_t ExperimentalRegExp::ExecRaw(Isolate* isolate, JSRegExp regexp,
                                     int32_t subject_index) {
   DisallowHeapAllocation no_gc;
 
-  DCHECK(FLAG_enable_experimental_regexp_engine);
-
   if (FLAG_trace_experimental_regexp_engine) {
     String source = String::cast(regexp.DataAt(JSRegExp::kSourceIndex));
     StdoutStream{} << "Executing experimental regexp " << source << std::endl;
@@ -147,8 +142,6 @@ int32_t ExperimentalRegExp::MatchForCallFromJs(
     Address input_end, int* output_registers, int32_t output_register_count,
     Address backtrack_stack, RegExp::CallOrigin call_origin, Isolate* isolate,
     Address regexp) {
-  DCHECK(FLAG_enable_experimental_regexp_engine);
-
   DCHECK_NOT_NULL(isolate);
   DCHECK_NOT_NULL(output_registers);
   DCHECK(call_origin == RegExp::CallOrigin::kFromJs);
@@ -169,8 +162,6 @@ int32_t ExperimentalRegExp::MatchForCallFromJs(
 MaybeHandle<Object> ExperimentalRegExp::Exec(
     Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject,
     int subject_index, Handle<RegExpMatchInfo> last_match_info) {
-  DCHECK(FLAG_enable_experimental_regexp_engine);
-
   DCHECK_EQ(regexp->TypeTag(), JSRegExp::EXPERIMENTAL);
 #ifdef VERIFY_HEAP
   regexp->JSRegExpVerify(isolate);
@@ -208,6 +199,52 @@ MaybeHandle<Object> ExperimentalRegExp::Exec(
                                     capture_count, output_registers);
     return last_match_info;
   }
+}
+
+V8_WARN_UNUSED_RESULT
+bool ExperimentalRegExp::ReinitializeAsExperimental(Isolate* isolate,
+                                                    Handle<JSRegExp> regexp) {
+  DCHECK_NE(regexp->TypeTag(), JSRegExp::NOT_COMPILED);
+
+  Handle<String> source(regexp->Pattern(), isolate);
+  JSRegExp::Flags flags = regexp->GetFlags();
+
+  if (FLAG_trace_experimental_regexp_engine) {
+    StdoutStream{} << "Reinitializing as experimental regexp: " << *source
+                   << std::endl;
+  }
+
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  RegExpCompileData parse_result;
+  FlatStringReader reader(isolate, source);
+  DCHECK(!isolate->has_pending_exception());
+  bool parse_success =
+      RegExpParser::ParseRegExp(isolate, &zone, &reader, flags, &parse_result);
+  if (!parse_success) {
+    // The pattern was already parsed successfully during previous
+    // initialization, so the only way parsing can fail now is because of
+    // stack overflow.
+    CHECK_EQ(parse_result.error, RegExpError::kStackOverflow);
+    return false;
+  }
+
+  if (!CanBeHandled(parse_result.tree, flags, parse_result.capture_count)) {
+    return false;
+  }
+
+  isolate->factory()->SetRegExpExperimentalData(regexp, source, flags,
+                                                parse_result.capture_count);
+
+  return true;
+}
+
+MaybeHandle<Object> ExperimentalRegExp::ForceExperimentalAndExec(
+    Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject,
+    int index, Handle<RegExpMatchInfo> last_match_info) {
+  if (!ReinitializeAsExperimental(isolate, regexp)) {
+    return isolate->factory()->null_value();
+  }
+  return Exec(isolate, regexp, subject, index, last_match_info);
 }
 
 }  // namespace internal

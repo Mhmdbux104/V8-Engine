@@ -201,8 +201,9 @@ void RegExpMacroAssemblerMIPS::Backtrack() {
     __ Sd(a0, MemOperand(frame_pointer(), kBacktrackCount));
     __ Branch(&next, ne, a0, Operand(backtrack_limit()));
 
-    // Exceeded limits are treated as a failed match.
-    Fail();
+    // Limit exceeded. Return the appropriate error code.
+    __ li(v0, Operand(BACKTRACK_LIMIT_EXCEEDED));
+    __ jmp(&exit_label_);
 
     __ bind(&next);
   }
