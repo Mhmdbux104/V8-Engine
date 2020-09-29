@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15238447_c21bac47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-29T11:25:41Z",
+      "side": 1,
+      "message": "Thanks, looks good overall!",
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f5918d_e5d89bb7",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-29T11:25:41Z",
+      "side": 1,
+      "message": "This looks like the automatic naming-apart scheme I introduced for generated CSA macros. This was never intended to surface in exported macros, since the numbering is more or less random. Could we somehow avoid emitting those and produce an error if there is a naming conflict?\nWe have an existing export mechanism for CSA macros that defines aliases without the _0 suffix. Either CC macros could participate in this or we could introduce two separate export annotations, @exportToCSA and @exportToRuntime or something like that.",
+      "range": {
+        "startLine": 1206,
+        "startChar": 51,
+        "endLine": 1206,
+        "endChar": 53
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f798f97f_b37881e1",
+        "filename": "src/torque/cc-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-29T11:25:41Z",
+      "side": 1,
+      "message": "I think it would be much nicer if args was the return value of this function instead of a pointer argument, also in the CSA version.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 77
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45fda1e_3267ddfa",
+        "filename": "src/torque/cc-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-29T11:25:41Z",
+      "side": 1,
+      "message": "ReturnInstruction is just for builtins and the like, this is likely dead code, so I think we should report an error instead.",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 1
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e1ad2e_be06ae04",
+        "filename": "src/torque/cc-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-29T11:25:41Z",
+      "side": 1,
+      "message": "I think it\u0027s safe to not emit USE here, it\u0027s always used.",
+      "range": {
+        "startLine": 377,
+        "startChar": 62,
+        "endLine": 378,
+        "endChar": 31
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b4d4a9_432987c1",
+        "filename": "src/torque/cc-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-29T11:25:41Z",
+      "side": 1,
+      "message": "As above, I think we can omit this USE too.",
+      "range": {
+        "startLine": 417,
+        "startChar": 40,
+        "endLine": 417,
+        "endChar": 67
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
