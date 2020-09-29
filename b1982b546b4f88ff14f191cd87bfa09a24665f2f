@@ -16,6 +16,40 @@
       "revId": "b1982b546b4f88ff14f191cd87bfa09a24665f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f593515b_da304f17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-29T09:35:35Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "b1982b546b4f88ff14f191cd87bfa09a24665f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5f7276d_f1262b95",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3860,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-09-29T09:35:35Z",
+      "side": 1,
+      "message": "We don\u0027t have any conditions in this case, I guess it we could just\n  return arguments_length;\nhere instead of creating labels, gotos and phis.",
+      "revId": "b1982b546b4f88ff14f191cd87bfa09a24665f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
