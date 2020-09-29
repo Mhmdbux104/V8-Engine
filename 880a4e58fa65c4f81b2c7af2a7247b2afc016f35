@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "551b7ed7_f98b82a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T10:16:59Z",
+      "side": 1,
+      "message": "What\u0027s the reason for doing this change? I think the reason why the int64 vector was used as input was precisely because other values would fail the test.",
+      "revId": "880a4e58fa65c4f81b2c7af2a7247b2afc016f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
