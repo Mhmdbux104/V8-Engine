@@ -16,6 +16,23 @@
       "revId": "fea521ffae2cb3120ee9399690c6eb757cec9edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "406a4464_0b5fe906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-29T15:12:15Z",
+      "side": 1,
+      "message": "Looks like there are some failures on the non-pointer compression trybots (confusingly called *_pointer_compression_*), I guess because SMIs are actually 32-bits there?",
+      "revId": "fea521ffae2cb3120ee9399690c6eb757cec9edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
