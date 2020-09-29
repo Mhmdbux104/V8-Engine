@@ -158,6 +158,30 @@
     },
     {
       "key": {
+        "uuid": "c221aac9_514ae19a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2020-09-29T04:34:42Z",
+      "side": 1,
+      "message": "Thanks for the advice! Revised in patchset 9.",
+      "parentUuid": "db694dc9_9508c41e",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 54
+      },
+      "revId": "d0dc0469cf6556700fc53003b07bc22a6435ebaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd778389_64d94039",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 8
