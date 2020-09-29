@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "a09e53f1_da18b47e",
+        "filename": "src/ic/call-optimization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T08:21:06Z",
+      "side": 1,
+      "message": "Is this CL trying to make this function thread-safe? I didn\u0027t realize that. It might be better to do that in the CL that will actually call the function from the background thread.",
+      "parentUuid": "22bbd99f_77a6cc85",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "aeeb9404440989e0a85dfb3f982a0ea0ca965c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "684eb246_b389a994",
         "filename": "src/ic/call-optimization.cc",
         "patchSetId": 1
