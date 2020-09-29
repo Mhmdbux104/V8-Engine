@@ -101,6 +101,30 @@
     },
     {
       "key": {
+        "uuid": "ab0a83af_e7d5fed4",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2020-09-29T01:29:29Z",
+      "side": 1,
+      "message": "In the run_mksnapshot_default step, it would reach here (to compute bounds) ~20 times.",
+      "parentUuid": "523ff191_bfa5b6dd",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 36
+      },
+      "revId": "2740b606824a802c30a13fc9f940d53f79169fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f010c34d_f3f6b38a",
         "filename": "src/compiler/branch-elimination.cc",
         "patchSetId": 11
