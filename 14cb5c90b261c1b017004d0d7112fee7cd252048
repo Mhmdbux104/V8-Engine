@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3412232c_cf414019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-29T12:41:35Z",
+      "side": 1,
+      "message": "This is now ready for a full review -- I know it\u0027s sort of been half reviewed already, so apologies for the noise. The biggest diff since the last discussion is:\n\n* ReadObject() now returns a Handle, which it tries to get directly from the bytecode handler (e.g. backrefs are already handles). This is to reduce the number of handle allocations. It introduces a new slot accessor (for a \"Handle slot\") with a Write(Handle\u003cHeapObject\u003e) method that re-uses the handle it\u0027s given.\n\n* RelocInfo iteration isn\u0027t allowed to allocate, so there\u0027s a RelocInfo pre-walk in the serializer that serializes referenced objects and terminates those with a kSynchronize bytecode. The deserializer deserializes those into a vector on handles, and reads that vector in the RelocInfo iteration.",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
