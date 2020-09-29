@@ -1712,3 +1712,5 @@ extern macro FeedbackIteratorMapIndexForEntry(constexpr int32): intptr;
 extern macro FeedbackIteratorHandlerIndexForEntry(constexpr int32): intptr;
 extern operator '[]' macro LoadWeakFixedArrayElement(
     WeakFixedArray, intptr): MaybeObject;
+extern macro IsStrong(MaybeObject): bool;
+extern macro IsDeprecatedMap(Map): bool;
