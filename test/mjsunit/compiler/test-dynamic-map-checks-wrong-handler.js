@@ -24,7 +24,7 @@ load(obj);
 
 // change the object's representation.
 obj.x = 2.3;
-load(obj);
+print(load(obj));
 // deoptimizes on a wrong map but retains the code
 assertOptimized(load);
 
