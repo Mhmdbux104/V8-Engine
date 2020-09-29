@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29d1c4f0_7186dc03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-29T15:20:13Z",
+      "side": 1,
+      "message": "PTAL at this CL adding support for floats and doubles for the fast API calls. It\u0027s using the already existing machinery and the main code change is simply new tests. Thanks!",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
