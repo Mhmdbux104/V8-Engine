@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "f99b927d_756ae4bc",
+        "filename": "src/codegen/optimized-compilation-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T09:24:41Z",
+      "side": 1,
+      "message": "Moved to below.",
+      "parentUuid": "489bf2dc_8930e622",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf525bd5_747a9bf3",
         "filename": "src/diagnostics/perf-jit.cc",
         "patchSetId": 1
@@ -103,6 +121,24 @@
       "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc695b21_745285e8",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T09:24:41Z",
+      "side": 1,
+      "message": "Added the NCI type.",
+      "parentUuid": "4289a1da_50311053",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "999822b7_0ed9042e",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T09:24:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "653d4b9e_c6dc63a3",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "308bff79_f4a88b73",
         "filename": "src/logging/log.cc",
         "patchSetId": 1
@@ -173,6 +227,24 @@
       "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab8d229_aff54043",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T09:24:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "968a51cc_2ce82453",
+      "revId": "37104b3ee25f9daffe52ba95a263e533cb085f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

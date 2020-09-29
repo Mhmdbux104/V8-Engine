@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5519b619_199a17d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T09:24:41Z",
+      "side": 1,
+      "message": "Thanks for the investigation Mythri, cleaned up the CL and it should be ready for review now.",
+      "revId": "5e43775889cb629fcdd408357dbf25566a8dd67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
