@@ -284,8 +284,7 @@ class EffectControlLinearizer {
                               DeoptimizeReason reason);
 
   // Helper functions used in LowerDynamicCheckMaps
-  void PerformPolymorphicCheckInline(Node* expected_polymorphic_array,
-                                     Node* actual_map, Node* actual_handler,
+  void PerformPolymorphicCheckInline(Node* polymorphic_array, Node* actual_map,
                                      GraphAssemblerLabel<0>* done,
                                      Node* frame_state);
   bool should_maintain_schedule() const {
@@ -1881,18 +1880,8 @@ void EffectControlLinearizer::LowerCheckMaps(Node* node, Node* frame_state) {
 }
 
 void EffectControlLinearizer::PerformPolymorphicCheckInline(
-    Node* expected_polymorphic_array, Node* actual_map, Node* actual_handler,
-    GraphAssemblerLabel<0>* done, Node* frame_state) {
-  Node* expected_polymorphic_array_map =
-      __ LoadField(AccessBuilder::ForMap(), expected_polymorphic_array);
-  Node* is_weak_fixed_array = __ TaggedEqual(expected_polymorphic_array_map,
-                                             __ WeakFixedArrayMapConstant());
-  __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMegamorphicIC,
-                     FeedbackSource(), is_weak_fixed_array, frame_state,
-                     IsSafetyCheck::kCriticalSafetyCheck);
-
-  Node* polymorphic_array = expected_polymorphic_array;
-
+    Node* polymorphic_array, Node* actual_map, GraphAssemblerLabel<0>* done,
+    Node* frame_state) {
   // This is now a weak pointer that we're holding in the register, we
   // need to be careful about spilling and reloading it (as it could
   // get cleared in between). There's no runtime call here that could
@@ -1900,11 +1889,9 @@ void EffectControlLinearizer::PerformPolymorphicCheckInline(
   Node* weak_actual_map = MakeWeakForComparison(actual_map);
   Node* length = ChangeSmiToInt32(__ LoadField(
       AccessBuilder::ForWeakFixedArrayLength(), polymorphic_array));
-  auto do_handler_check = __ MakeLabel(MachineRepresentation::kWord32);
 
   GraphAssemblerLabel<0> labels[] = {__ MakeLabel(), __ MakeLabel(),
                                      __ MakeLabel(), __ MakeLabel()};
-
   STATIC_ASSERT(FLAG_max_minimorphic_map_checks == arraysize(labels));
   DCHECK_GE(FLAG_max_minimorphic_map_checks,
             FLAG_max_valid_polymorphic_map_count);
@@ -1936,19 +1923,19 @@ void EffectControlLinearizer::PerformPolymorphicCheckInline(
   //
   // labels[3]:
   //   maybe_map = load(polymorphic_array, i)
-  //   if weak_actual_map == maybe_map goto handler_check
+  //   if weak_actual_map == maybe_map goto done
   //   goto labels[2]
   // labels[2]:
   //   maybe_map = load(polymorphic_array, i - 1)
-  //   if weak_actual_map == maybe_map goto handler_check
+  //   if weak_actual_map == maybe_map goto done
   //   goto labels[1]
   // labels[1]:
   //   maybe_map = load(polymorphic_array, i - 2)
-  //   if weak_actual_map == maybe_map goto handler_check
+  //   if weak_actual_map == maybe_map goto done
   //   goto labels[0]
   // labels[0]:
   //   maybe_map = load(polymorphic_array, i - 3)
-  //   if weak_actual_map == maybe_map goto handler_check
+  //   if weak_actual_map == maybe_map goto done
   //   bailout
   for (int i = arraysize(labels) - 1; i >= 0; i--) {
     __ Bind(&labels[i]);
@@ -1957,8 +1944,7 @@ void EffectControlLinearizer::PerformPolymorphicCheckInline(
                                    polymorphic_array);
     Node* map_check = __ TaggedEqual(maybe_map, weak_actual_map);
 
-    int handler_index = FeedbackIterator::HandlerIndexForEntry(i);
-    __ GotoIf(map_check, &do_handler_check, __ Int32Constant(handler_index));
+    __ GotoIf(map_check, done);
     if (i > 0) {
       __ Goto(&labels[i - 1]);
     } else {
@@ -1969,16 +1955,6 @@ void EffectControlLinearizer::PerformPolymorphicCheckInline(
       __ Unreachable(done);
     }
   }
-
-  __ Bind(&do_handler_check);
-  Node* handler_index = do_handler_check.PhiAt(0);
-  Node* maybe_handler =
-      __ LoadElement(AccessBuilder::ForWeakFixedArrayElement(),
-                     polymorphic_array, handler_index);
-  __ DeoptimizeIfNot(DeoptimizeReason::kWrongHandler, FeedbackSource(),
-                     __ TaggedEqual(maybe_handler, actual_handler), frame_state,
-                     IsSafetyCheck::kCriticalSafetyCheck);
-  __ Goto(done);
 }
 
 void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
@@ -2033,19 +2009,18 @@ void EffectControlLinearizer::LowerDynamicCheckMaps(Node* node,
     }
   } else {
     DCHECK_EQ(p.state(), DynamicCheckMapsParameters::kPolymorphic);
+    Node* feedback_slot_handler =
+        __ LoadField(AccessBuilder::ForFeedbackVectorSlot(feedback.index() + 1),
+                     feedback_vector);
+    Node* poly_check = __ TaggedEqual(actual_handler, feedback_slot_handler);
+    __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedFromMinimorphicIC,
+                       FeedbackSource(), poly_check, frame_state,
+                       IsSafetyCheck::kCriticalSafetyCheck);
     Node* feedback_slot =
         __ LoadField(AccessBuilder::ForFeedbackVectorSlot(feedback.index()),
                      feedback_vector);
-    // If the IC state at code generation time is not monomorphic, we don't
-    // handle monomorphic states and just deoptimize if IC transitions to
-    // monomorphic. For polymorphic ICs it is not required to migrate deprecated
-    // maps since ICs don't discard deprecated maps from feedback.
-    Node* is_poly_or_megamorphic = BuildIsStrongReference(feedback_slot);
-    __ DeoptimizeIfNot(DeoptimizeReason::kTransitionedToMonomorphicIC,
-                       FeedbackSource(), is_poly_or_megamorphic, frame_state,
-                       IsSafetyCheck::kCriticalSafetyCheck);
-    PerformPolymorphicCheckInline(feedback_slot, actual_value_map,
-                                  actual_handler, &done, frame_state);
+    PerformPolymorphicCheckInline(feedback_slot, actual_value_map, &done,
+                                  frame_state);
   }
   __ Bind(&done);
 }
