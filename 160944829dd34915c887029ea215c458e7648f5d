@@ -16,6 +16,69 @@
       "revId": "160944829dd34915c887029ea215c458e7648f5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eebd9a5_ccc92214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-09-29T11:57:49Z",
+      "side": 1,
+      "message": "thanks! lgtm % nits",
+      "revId": "160944829dd34915c887029ea215c458e7648f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0e762cb_8b196b76",
+        "filename": "src/debug/debug-evaluate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-09-29T11:57:49Z",
+      "side": 1,
+      "message": "This needs a V8_EXPORT (I think), to be usable in tests.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 68
+      },
+      "revId": "160944829dd34915c887029ea215c458e7648f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d1ba1e6_19a4151b",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-09-29T11:57:49Z",
+      "side": 1,
+      "message": "this needs to go into an `else` path, otherwise it will also be run for wasm.",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 34
+      },
+      "revId": "160944829dd34915c887029ea215c458e7648f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
