@@ -16,6 +16,74 @@
       "revId": "4b9047fd3e76ba38bf4a91ec1a4568ddcee848fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec06cd52_8161d4d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-29T17:21:45Z",
+      "side": 1,
+      "message": "LGTM with some comments.",
+      "revId": "4b9047fd3e76ba38bf4a91ec1a4568ddcee848fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81c5d17f_62831f96",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-29T17:21:45Z",
+      "side": 1,
+      "message": "Maybe pass CodeKind in here directly rather than two booleans (since we shouldn\u0027t ever have both is_native_context_independent\u003dtrue and is_turboprop\u003dtrue.",
+      "revId": "4b9047fd3e76ba38bf4a91ec1a4568ddcee848fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3d1924b_b2192917",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-29T17:21:45Z",
+      "side": 1,
+      "message": "Could you add a TODO to have different markers for each of the code kinds (e.g., so we can determine the time spent in each execution tier in profview)",
+      "revId": "4b9047fd3e76ba38bf4a91ec1a4568ddcee848fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0a06acd_47fcc195",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-09-29T17:21:45Z",
+      "side": 1,
+      "message": "Should we do the same for NCI code here?",
+      "revId": "4b9047fd3e76ba38bf4a91ec1a4568ddcee848fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
