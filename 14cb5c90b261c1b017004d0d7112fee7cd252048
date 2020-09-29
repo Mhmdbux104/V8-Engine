@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0e5750d0_7421bc6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T14:28:01Z",
+      "side": 1,
+      "message": "s/getter/accessor/ in this paragraph",
+      "range": {
+        "startLine": 42,
+        "startChar": 34,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3412232c_cf414019",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 18
@@ -16,6 +39,154 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3895f196_70a0c232",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T14:28:01Z",
+      "side": 1,
+      "message": "Looked at everything except serializer/deserializer.cc, a few comments so far. This is reaching a size though where I\u0027m no longer confident I can understand the change fully, so some skimming + trust is involved. Will look at the rest tomorrow.",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2485fe9_ec7bffd4",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T14:28:01Z",
+      "side": 1,
+      "message": "not your change but since we\u0027re here: forbidding :)",
+      "range": {
+        "startLine": 132,
+        "startChar": 34,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "436ae98c_12f4a43f",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T14:28:01Z",
+      "side": 1,
+      "message": "Perhaps worth a comment to explain when the macro should be used vs. the (debug-only) scope. Alternatively, just do the #ifdef DEBUG at the single use site.",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2cf3320_128b7c04",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4007,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T14:28:01Z",
+      "side": 1,
+      "message": "\u0027allow-listing\u0027 ? or is blocklisting the new PC recommendation? :P",
+      "range": {
+        "startLine": 4007,
+        "startChar": 5,
+        "endLine": 4007,
+        "endChar": 17
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffd1d0bf_115f48cf",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T14:28:01Z",
+      "side": 1,
+      "message": "leftover? or if not, could it be moved to the .cc file?",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc0f653_5e65a9d7",
+        "filename": "src/snapshot/deserializer-allocator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T14:28:01Z",
+      "side": 1,
+      "message": "q: Does the Allocator class still make sense now that has no contents except these fields in debug mode? If not we could just move the remaining logic over to the deserializer itself.",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c6a6fd_c92d18f8",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T14:28:01Z",
+      "side": 1,
+      "message": "q: is this correct? we are explicitly setting kMap \u003d MAP_SPACE above, so assigned values may not be contiguous..",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc44c949_02858a4c",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-29T14:28:01Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
