@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "0f3318cb_b238222e",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-09-29T18:56:42Z",
+      "side": 1,
+      "message": "That would require including debug.h, though, and from what I can see, we\u0027re trying to avoid exposing it to the clients.",
+      "parentUuid": "08395196_cd0248ad",
+      "range": {
+        "startLine": 551,
+        "startChar": 2,
+        "endLine": 551,
+        "endChar": 17
+      },
+      "revId": "d465a807201bc38a934e62ede4a1adc8dd855039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f34781e_cadd3945",
         "filename": "src/inspector/v8-console.cc",
         "patchSetId": 2
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "31dac8d2_99c9a939",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-09-29T18:56:42Z",
+      "side": 1,
+      "message": "Fair point, moved to the caller!",
+      "parentUuid": "6f34781e_cadd3945",
+      "range": {
+        "startLine": 772,
+        "startChar": 31,
+        "endLine": 772,
+        "endChar": 44
+      },
+      "revId": "d465a807201bc38a934e62ede4a1adc8dd855039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a3c6467_68288afe",
         "filename": "test/inspector/debugger/destory-in-break-program2.js",
         "patchSetId": 2
@@ -85,6 +133,30 @@
       "revId": "d465a807201bc38a934e62ede4a1adc8dd855039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8305bcd6_915d81e3",
+        "filename": "test/inspector/debugger/destory-in-break-program2.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-09-29T18:56:42Z",
+      "side": 1,
+      "message": "Ah, thanks for spotting, this was a clone of another test with similar name, so fixed spelling for both of them now.",
+      "parentUuid": "6a3c6467_68288afe",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 0
+      },
+      "revId": "d465a807201bc38a934e62ede4a1adc8dd855039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
