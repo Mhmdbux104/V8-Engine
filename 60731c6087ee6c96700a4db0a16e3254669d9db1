@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "235946f2_6571939c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-29T08:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8234fa9c_cd7947be",
+      "range": {
+        "startLine": 4608,
+        "startChar": 49,
+        "endLine": 4608,
+        "endChar": 58
+      },
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c487f541_2dd49973",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 18
@@ -56,6 +80,24 @@
       "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ef7364_89785fcc",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4611,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-29T08:14:17Z",
+      "side": 1,
+      "message": "It means that builtins with kDontAdaptArgumentsSentinel don\u0027t need to the machinery to take the argument count from the stack. They will take care of popping the arguments themselves or passing it in the additional_pop_count.",
+      "parentUuid": "c487f541_2dd49973",
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "509bff34_487aed7f",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4632,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-29T08:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccda7a35_a73f071c",
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2a05b9d_be565a5c",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 18
@@ -90,6 +150,24 @@
       "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159e3c0a_d1069da1",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-29T08:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2a05b9d_be565a5c",
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +194,30 @@
     },
     {
       "key": {
+        "uuid": "fe8d92be_1031c027",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-29T08:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1c795c9_1727dfe8",
+      "range": {
+        "startLine": 1305,
+        "startChar": 62,
+        "endLine": 1305,
+        "endChar": 72
+      },
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98262937_a7cee7ac",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 18
@@ -130,6 +232,24 @@
       "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93c0b7a1_04f45c77",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-09-29T08:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98262937_a7cee7ac",
+      "revId": "60731c6087ee6c96700a4db0a16e3254669d9db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
