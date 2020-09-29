@@ -16,6 +16,23 @@
       "revId": "65cf71748cdae1648f7de07df4c62dfc1c5a0524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "315ec098_89127040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-29T12:03:09Z",
+      "side": 1,
+      "message": "Failing tests will always make builders red. The question is, do you want or not want to close the tree? And do you want or not want to block CQ on test failures. Also, every test added should be on a pair of trybot/CI bot.\n\nBuilder options:\nNot close tree/not block CQ:\nV8 Linux64 - fyi\nV8 Linux64 - debug - fyi\nv8_linux64_fyi_rel_ng_triggered (has dchecks on)\n\nClose tree and block CQ:\nV8 Linux64 - debug\nv8_linux64_dbg_ng_triggered\n\nFor tsan we have only an optional trybot. But the CI bot closes the tree:\nV8 Linux64 TSAN\nv8_linux64_tsan_rel_ng_triggered\n\nIf you need an optional tsan bot we could either add that or just try to keep the bot green (e.g. by skipping tests that don\u0027t work in that variant).\n\nOnce you add tests to a trybot in this builders.pyl file, you can trigger that trybot on this CL already and see if there are failures.",
+      "revId": "65cf71748cdae1648f7de07df4c62dfc1c5a0524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
