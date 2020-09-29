@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3a7d782_47049834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-09-29T17:53:20Z",
+      "side": 1,
+      "message": "Hi Zhi An,\n\nAfter this CL, inspector/debugger/wasm-scope-info.js failed on mips platform:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8867855245021095696/+/steps/Check/0/logs/wasm-scope-info/0\nI\u0027m working on it, but I don\u0027t know how does the inspector work.\n\nAnd I want know that should this test pass on machines that don\u0027t support WasmSimd128? Since mips got \"Liftoff compilation failed\" due to CheckSupportedType return false when value type is kWasmS128 and machine doesn\u0027t support simd128.\n\nThanks!",
+      "revId": "ebe43399b16e58c148f4224333b8f9fb75c1db03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
