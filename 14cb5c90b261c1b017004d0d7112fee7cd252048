@@ -122,6 +122,30 @@
     },
     {
       "key": {
+        "uuid": "00005e54_31c6efc7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4007,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-29T15:40:19Z",
+      "side": 1,
+      "message": "Blocklisting (previously blacklisting) is the opposite of allowlisting (whitelisting), so it\u0027s the current recommendation :)",
+      "parentUuid": "b2cf3320_128b7c04",
+      "range": {
+        "startLine": 4007,
+        "startChar": 5,
+        "endLine": 4007,
+        "endChar": 17
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffd1d0bf_115f48cf",
         "filename": "src/snapshot/code-serializer.h",
         "patchSetId": 18
@@ -156,6 +180,24 @@
     },
     {
       "key": {
+        "uuid": "99721d5b_cdb82dd2",
+        "filename": "src/snapshot/deserializer-allocator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-29T15:40:19Z",
+      "side": 1,
+      "message": "Good point, it probably doesn\u0027t make sense. I\u0027ll remove it.",
+      "parentUuid": "adc0f653_5e65a9d7",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3c6a6fd_c92d18f8",
         "filename": "src/snapshot/references.h",
         "patchSetId": 18
@@ -167,6 +209,24 @@
       "writtenOn": "2020-09-29T14:28:01Z",
       "side": 1,
       "message": "q: is this correct? we are explicitly setting kMap \u003d MAP_SPACE above, so assigned values may not be contiguous..",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af6ff117_f048533f",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-29T15:40:19Z",
+      "side": 1,
+      "message": "It\u0027s correct, but you\u0027re right that it\u0027s fragile. I could STATIC_ASSERT that the values are contiguous?",
+      "parentUuid": "d3c6a6fd_c92d18f8",
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
