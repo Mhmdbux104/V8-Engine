@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "452cab46_33c02b51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T08:01:20Z",
+      "side": 1,
+      "message": "Thanks Santiago. I\u0027ve added Georg to review as well because of the alteration to CheckClosure params.",
+      "revId": "c16e67e7abe3c1158bff3840bd3b37b523435bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

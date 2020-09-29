@@ -51,6 +51,24 @@
       "revId": "b7c59fe701ddf94f6141863be228f3b92d8eed54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2529fd27_63148c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T08:01:20Z",
+      "side": 1,
+      "message": "Makes sense, though I decided to just implement the accessor instead, because it feels wrong to elevate \"synchronized_\" to something everyone has to deal with from the ref. It\u0027s just an attribute of how the value is read. It might be worth expanding the macros later to have a different name possible (I could do this too, if you think it\u0027s warranted now?).",
+      "parentUuid": "ddcfd43e_dbda1540",
+      "revId": "b7c59fe701ddf94f6141863be228f3b92d8eed54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

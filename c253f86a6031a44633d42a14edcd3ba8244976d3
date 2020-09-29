@@ -22,6 +22,30 @@
       "revId": "c253f86a6031a44633d42a14edcd3ba8244976d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ce97810_35c59024",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-29T08:01:20Z",
+      "side": 1,
+      "message": "Good find! Indeed, we only create a CheckClosure node in js-call-reducer after checking if we have a vector in the cell. So the vector is definitely there.\n\nMy only pause in removing this check comes from the world going forward: we\u0027ll re-read the cell \"live\" at this point. Could it change on the foreground thread?\n\nIt looks like not. The only thing in that direction I see is that the feedback vector can be \"flushed,\" in which case the cell contents are replaced with the closure array (that non-feedbacky, \"structural\" component of the vector that must survive). I don\u0027t believe we can flush the bytecode while compiling, so we are \"safe.\" However, in the interest of safety and predictability, I will expand the CheckClosure parameters to hold a handle to the feedback cell as well as the feedback vector found there at creation time.\n\nThis eliminates various checks, and reduces the chance of confusing ourselves by reading different values. WDYT?",
+      "parentUuid": "7f59663e_b7a83148",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 53
+      },
+      "revId": "c253f86a6031a44633d42a14edcd3ba8244976d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
