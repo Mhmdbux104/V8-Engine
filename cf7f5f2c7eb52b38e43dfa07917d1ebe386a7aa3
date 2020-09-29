@@ -118,6 +118,30 @@
       "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9537bc8_3fdb25bd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10221,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-29T09:30:54Z",
+      "side": 1,
+      "message": "IMO acquire_foo is an improvement over synchronized_foo. I\u0027m also okay with something templatized as long as it\u0027s not so verbose.",
+      "parentUuid": "e30c7092_0030e851",
+      "range": {
+        "startLine": 10221,
+        "startChar": 22,
+        "endLine": 10221,
+        "endChar": 41
+      },
+      "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
