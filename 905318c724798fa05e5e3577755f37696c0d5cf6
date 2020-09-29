@@ -34,6 +34,92 @@
       "revId": "905318c724798fa05e5e3577755f37696c0d5cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3220486_5cce3eae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-29T14:26:08Z",
+      "side": 1,
+      "message": "Late chime in.",
+      "revId": "905318c724798fa05e5e3577755f37696c0d5cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88013528_359d5047",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-29T14:26:08Z",
+      "side": 1,
+      "message": "This might be racy, while in other impls it is thread safe (taking a lock):\n- starts with 0 active_threads_, but GetMaxConcurrency() \u003e 0\n- Thread A loads active_threads_ \u003d\u003d 0\n- Thread B calls NotifyJobThreadStart()\n- Thread B does work\n- Thread A reads GetMaxConcurrency() \u003d\u003d 0\n- At this point thread B might be holding local work not globally visible and we lied about IsCompleted().\n\nThis was important in oilpan ConcurrentMarkingStep(), and I got it wrong a few times.\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/thread_state.cc;l\u003d1217;drc\u003da8fc7dfbb2f6fcff219915fa385fd3f1cfae933b\n\nI think it\u0027s worth protecting |active_threads_| with a lock for all writes and this particular read.",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "905318c724798fa05e5e3577755f37696c0d5cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df7c29d6_02de0548",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-29T14:26:08Z",
+      "side": 1,
+      "message": "FYI: IsRunning in other impls returns false only after Join() or Cancel(), and is implemented in JobHandle. It\u0027s useful to re-schedule the job if it was previously Join()ed.\n\nI\u0027m not sure what\u0027s the impact of doing it like this.",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "905318c724798fa05e5e3577755f37696c0d5cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642d7b84_e8cbfe6e",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-29T14:26:08Z",
+      "side": 1,
+      "message": "Let\u0027s have destructor DCHECK that the job was Join()ed or Cancel()ed.",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 3
+      },
+      "revId": "905318c724798fa05e5e3577755f37696c0d5cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
