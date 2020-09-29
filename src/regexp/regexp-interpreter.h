@@ -19,6 +19,8 @@ class V8_EXPORT_PRIVATE IrregexpInterpreter : public AllStatic {
     SUCCESS = RegExp::kInternalRegExpSuccess,
     EXCEPTION = RegExp::kInternalRegExpException,
     RETRY = RegExp::kInternalRegExpRetry,
+    BACKTRACKING_LIMIT_EXCEEDED =
+        RegExp::kInternalRegExpBacktrackingLimitExceeded,
   };
 
   // In case a StackOverflow occurs, a StackOverflowException is created and

@@ -238,6 +238,8 @@ class NativeRegExpMacroAssembler: public RegExpMacroAssembler {
     SUCCESS = RegExp::kInternalRegExpSuccess,
     EXCEPTION = RegExp::kInternalRegExpException,
     RETRY = RegExp::kInternalRegExpRetry,
+    BACKTRACKING_LIMIT_EXCEEDED =
+        RegExp::kInternalRegExpBacktrackingLimitExceeded,
   };
 
   NativeRegExpMacroAssembler(Isolate* isolate, Zone* zone);

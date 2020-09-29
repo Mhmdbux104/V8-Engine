@@ -179,8 +179,9 @@ void RegExpMacroAssemblerPPC::Backtrack() {
     __ cmpi(r3, Operand(backtrack_limit()));
     __ bne(&next);
 
-    // Exceeded limits are treated as a failed match.
-    Fail();
+    // Limit exceeded. Return the appropriate error code.
+    __ li(r3, Operand(BACKTRACKING_LIMIT_EXCEEDED));
+    __ b(&exit_label_);
 
     __ bind(&next);
   }
