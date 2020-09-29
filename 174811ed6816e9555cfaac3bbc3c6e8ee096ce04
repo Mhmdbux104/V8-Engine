@@ -16,6 +16,69 @@
       "revId": "174811ed6816e9555cfaac3bbc3c6e8ee096ce04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab763df6_2d27a350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-29T15:06:24Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "174811ed6816e9555cfaac3bbc3c6e8ee096ce04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2554584e_3b9f36dc",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-29T15:06:24Z",
+      "side": 1,
+      "message": "nit: {} around multi-line `if` please. (Anything that doesn\u0027t fit entirely onto one line, as in \n\n  if (foo) bar;\n\ncounts as multi-line.)",
+      "range": {
+        "startLine": 1958,
+        "startChar": 4,
+        "endLine": 1958,
+        "endChar": 17
+      },
+      "revId": "174811ed6816e9555cfaac3bbc3c6e8ee096ce04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b00d04bb_afb4adb7",
+        "filename": "test/mjsunit/wasm/imported-function-types.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-29T15:06:24Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 16,
+        "startChar": 80,
+        "endLine": 16,
+        "endChar": 84
+      },
+      "revId": "174811ed6816e9555cfaac3bbc3c6e8ee096ce04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
