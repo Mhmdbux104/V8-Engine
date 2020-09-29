@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ef0c4e4_47e385da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-09-29T07:44:21Z",
+      "side": 1,
+      "message": "suggestion: You could link the design doc here :)",
+      "revId": "e263ba4eaf5d9bbd1a73838f7ed4f4f5ae16f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d58799a7_30346f9c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -16,6 +33,115 @@
       "revId": "e263ba4eaf5d9bbd1a73838f7ed4f4f5ae16f094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffa79f13_ca75d06c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-09-29T07:44:21Z",
+      "side": 1,
+      "message": "src/debug looks mostly good, modulo some (optional) nits and cleanups.\n\nAs stated on the Design doc, the overall \u0027with\u0027 context approach is fine. As I am not that familiar with wasm, I can\u0027t tell if the proxy object is constructed and hooked up correctly.\n\nThe CL is rather large. Could we land this in pieces? Add the src/debug changes + plus an empty proxy object and then add the Proxy API piece-by-piece? Could potentially make reviewing easier.",
+      "revId": "e263ba4eaf5d9bbd1a73838f7ed4f4f5ae16f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25165d04_93c38a83",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-09-29T07:44:21Z",
+      "side": 1,
+      "message": "super-nit:\n\n Handle\u003cContext\u003e context \u003d isolate-\u003efactory()-\u003eNewWithContext(isolate-\u003enative_context(), \n                                                              scope_info, receiver);\n\nDirectly reassigning feels weird.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 78
+      },
+      "revId": "e263ba4eaf5d9bbd1a73838f7ed4f4f5ae16f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8342113e_1329dc73",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-09-29T07:44:21Z",
+      "side": 1,
+      "message": "This seems to be shared 1:1 with `Global` (modulo the REPL flag), could we extract this into a small helper?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 61
+      },
+      "revId": "e263ba4eaf5d9bbd1a73838f7ed4f4f5ae16f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f33eb042_d01e5ba0",
+        "filename": "src/debug/debug-evaluate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-09-29T07:44:21Z",
+      "side": 1,
+      "message": "q: I skimmed the CL and didn\u0027t find the use-site. Left-over or is this now called externally?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 65
+      },
+      "revId": "e263ba4eaf5d9bbd1a73838f7ed4f4f5ae16f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfbafefc_fcfc8136",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-09-29T07:44:21Z",
+      "side": 1,
+      "message": "nit: We could reduce code duplication slightly, and make it easier to keep the error condition consistent by:\n\n bool evaluation_success;\n if (iterator_.is_wasm()) {\n    // ...\n    evaluation_success \u003d DebugEvaluate::WebAssembly(...).ToHandle(\u0026value);\n } else {\n    evaluation_success \u003d DebugEvaluate::Local(...).ToHandle(\u0026value);\n }\n\n if (!evaluation_success) {\n   isolate_-\u003eOptionalRescheduleException(false);\n   return v8::MaybeLocal\u003cv8::Value\u003e();\n }\n return Utils::ToLocal(value);\n\nNo strong opinion on this one though.",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 31
+      },
+      "revId": "e263ba4eaf5d9bbd1a73838f7ed4f4f5ae16f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
