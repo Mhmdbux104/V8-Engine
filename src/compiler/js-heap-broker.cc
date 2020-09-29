@@ -1387,7 +1387,9 @@ class FeedbackCellData : public HeapObjectData {
 FeedbackCellData::FeedbackCellData(JSHeapBroker* broker, ObjectData** storage,
                                    Handle<FeedbackCell> object)
     : HeapObjectData(broker, storage, object),
-      value_(broker->GetOrCreateData(object->value())) {}
+      value_(broker->GetOrCreateData(object->value())) {
+  DCHECK(!FLAG_turbo_direct_heap_access);
+}
 
 class FeedbackVectorData : public HeapObjectData {
  public:
@@ -3531,7 +3533,18 @@ BROKER_SFI_FIELDS(DEF_SFI_ACCESSOR)
 
 BIMODAL_ACCESSOR_C(String, int, length)
 
-BIMODAL_ACCESSOR(FeedbackCell, HeapObject, value)
+HeapObjectRef FeedbackCellRef::value() const {
+  if (data_->should_access_heap()) {
+    AllowHandleAllocationIfNeeded handle_allocation(data_->kind(),
+                                                    broker()->mode());
+    AllowHandleDereferenceIfNeeded handle_dereference(data_->kind(),
+                                                      broker()->mode());
+    // Note that we use the synchronized accessor.
+    return HeapObjectRef(broker(), broker()->CanonicalPersistentHandle(
+                                       object()->synchronized_value()));
+  }
+  return HeapObjectRef(broker(), ObjectRef::data()->AsFeedbackCell()->value());
+}
 
 base::Optional<ObjectRef> MapRef::GetStrongValue(
     InternalIndex descriptor_index) const {
@@ -4030,17 +4043,6 @@ ObjectData* FixedArrayData::Get(int i) const {
 Float64 FixedDoubleArrayData::Get(int i) const {
   CHECK_LT(i, static_cast<int>(contents_.size()));
   return contents_[i];
-}
-
-base::Optional<SharedFunctionInfoRef> FeedbackCellRef::shared_function_info()
-    const {
-  if (value().IsFeedbackVector()) {
-    FeedbackVectorRef vector = value().AsFeedbackVector();
-    if (vector.serialized()) {
-      return value().AsFeedbackVector().shared_function_info();
-    }
-  }
-  return base::nullopt;
 }
 
 void FeedbackVectorRef::Serialize() {
