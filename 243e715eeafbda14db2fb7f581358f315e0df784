@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "d2fe6262_6e4f14c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T12:28:46Z",
+      "side": 1,
+      "message": "I think this CL needs a major revision. There is now code in wasm-js.{h,cc} which is not needed for implementing the Wasm JS API, and there is API code in wasm-debug.cc. See comments below. Let me know if you want to discuss this in a VC.\nNote that I did not review all changes in detail yet, I will take another look once the overall design looks good.",
+      "revId": "243e715eeafbda14db2fb7f581358f315e0df784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ed89466_fae85ef9",
         "filename": "src/debug/debug-evaluate.cc",
         "patchSetId": 5
@@ -36,6 +53,137 @@
         "endLine": 111,
         "endChar": 26
       },
+      "revId": "243e715eeafbda14db2fb7f581358f315e0df784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4408bed2_ba19ed28",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T12:28:46Z",
+      "side": 1,
+      "message": "This can lose some bits, if the number does not fit in a Smi (it\u0027s casted to a double in that case, and double only has 53 bits of precision). Can we use BigInt here, or does the frontend not support that yet?",
+      "revId": "243e715eeafbda14db2fb7f581358f315e0df784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81041eb3_358b94bf",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T12:28:46Z",
+      "side": 1,
+      "message": "Please make this a proper TODO, either for yourself, or for Zhi.",
+      "range": {
+        "startLine": 345,
+        "startChar": 17,
+        "endLine": 345,
+        "endChar": 22
+      },
+      "revId": "243e715eeafbda14db2fb7f581358f315e0df784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea52a3ad_d0f45c49",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T12:28:46Z",
+      "side": 1,
+      "message": "Can we implement this via the internal API? Going back and forth between internal and external is error-prone, especially around pending exceptions.",
+      "revId": "243e715eeafbda14db2fb7f581358f315e0df784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9629290c_eac8dc5d",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T12:28:46Z",
+      "side": 1,
+      "message": "nit: this cast is redundant.",
+      "range": {
+        "startLine": 394,
+        "startChar": 24,
+        "endLine": 394,
+        "endChar": 48
+      },
+      "revId": "243e715eeafbda14db2fb7f581358f315e0df784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c04dbb4_1ae0e16b",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T12:28:46Z",
+      "side": 1,
+      "message": "{Maybe} is an API object, please don\u0027t use it in internal code. {base::Optional} might be an alternative.",
+      "revId": "243e715eeafbda14db2fb7f581358f315e0df784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf2dd1e_2f0e0773",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T12:28:46Z",
+      "side": 1,
+      "message": "There is a big mess-up between Local and Handle all over the added code. All code in wasm-debug.cc should only deal with Handles, and all API stuff should be implemented somewhere else (either in wasm-js.cc, or even better in another file alongside that, like wasm-js-debug.cc).\n\nAlso see the comment below (on wasm-js.h).",
+      "revId": "243e715eeafbda14db2fb7f581358f315e0df784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a6ad45_0ff930c1",
+        "filename": "src/wasm/wasm-js.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-29T12:28:46Z",
+      "side": 1,
+      "message": "This method does not belong here. I still have to wrap my head around the exact interplay between objects/callbacks here.\n\nGenerally, WasmJs should be the place where we expose the WebAssembly API for JS. Even though the proxy object is not part of that API, there are certain similarities, so we should implement is similarly. There needs to be a split between API functionality, and implementation. Installing the callbacks, and translating between API objects (Local) and internal objects (Handle) should be done here (in WasmJs or a similar namespace), since that\u0027s part of the boundary implementation. The callbacks in WasmJs would then call out to an API in wasm-debug to get the actual values.\nThat would follow the same design as the existing JS API.\n\nDoes that split make sense to you?",
       "revId": "243e715eeafbda14db2fb7f581358f315e0df784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
