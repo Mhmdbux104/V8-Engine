@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efad7e38_bad12efa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-29T08:36:35Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "ac3b6100aa1cd05364e3d88300beccdc16a5ccf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b72d96e7_fad76e10",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-29T08:36:35Z",
+      "side": 1,
+      "message": "Why not just replace this with\n\n  kind \u003d\u003d LoadKind::kProtected ? Operator::kNoDeopt | Operator::kNoThrow : Operator::kEliminatable",
+      "range": {
+        "startLine": 753,
+        "startChar": 44,
+        "endLine": 753,
+        "endChar": 67
+      },
+      "revId": "ac3b6100aa1cd05364e3d88300beccdc16a5ccf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
