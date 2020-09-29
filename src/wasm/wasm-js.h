@@ -6,6 +6,8 @@
 #define V8_WASM_WASM_JS_H_
 
 #include "src/common/globals.h"
+#include "src/handles/maybe-handles.h"
+#include "src/objects/property-details.h"
 
 namespace v8 {
 namespace internal {
@@ -19,6 +21,12 @@ class WasmJs {
  public:
   V8_EXPORT_PRIVATE static void Install(Isolate* isolate,
                                         bool exposed_on_global_object);
+
+  V8_EXPORT_PRIVATE static Handle<JSFunction> InstallFunc(
+      Isolate* isolate, Handle<JSObject> object, const char* str,
+      FunctionCallback func, int length, bool has_prototype = false,
+      PropertyAttributes attributes = NONE,
+      MaybeHandle<Object> data = MaybeHandle<Object>());
 };
 
 }  // namespace internal
