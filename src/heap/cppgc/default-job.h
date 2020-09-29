@@ -48,7 +48,10 @@ class DefaultJobImpl {
 
   ~DefaultJobImpl() {
     Cancel();
-    DCHECK_EQ(0, active_threads_.load(std::memory_order_relaxed));
+    {
+      v8::base::MutexGuard guard(&active_threads_lock_);
+      DCHECK_EQ(0, active_threads_);
+    }
   }
 
   void NotifyConcurrencyIncrease();
@@ -56,21 +59,19 @@ class DefaultJobImpl {
   void Join() {
     for (std::shared_ptr<Thread>& thread : job_threads_) thread->Join();
     job_threads_.clear();
-    can_run_.store(false, std::memory_order_relaxed);
+    is_joined_.store(true, std::memory_order_relaxed);
   }
 
   void Cancel() {
-    can_run_.store(false, std::memory_order_relaxed);
+    is_cancelled_.store(true, std::memory_order_relaxed);
     Join();
   }
 
-  bool IsCompleted() const { return !IsRunning(); }
-  bool IsRunning() const {
-    uint8_t active_threads = active_threads_.load(std::memory_order_relaxed);
-    return (active_threads + job_task_->GetMaxConcurrency(active_threads)) > 0;
+  bool IsCompleted() {
+    v8::base::MutexGuard guard(&active_threads_lock_);
+    return active_threads_ == 0;
   }
-
-  bool CanRun() const { return can_run_.load(std::memory_order_relaxed); }
+  bool IsRunning() { return !is_joined_.load(std::memory_order_relaxed); }
 
   void RunJobTask() {
     DCHECK_NOT_NULL(job_task_);
@@ -83,11 +84,18 @@ class DefaultJobImpl {
  protected:
   virtual std::shared_ptr<Thread> CreateThread(DefaultJobImpl*) = 0;
 
+  bool IsCancelled() const {
+    return is_cancelled_.load(std::memory_order_relaxed);
+  }
+  bool IsJoined() const { return is_joined_.load(std::memory_order_relaxed); }
+
   void NotifyJobThreadStart() {
-    active_threads_.fetch_add(1, std::memory_order_relaxed);
+    v8::base::MutexGuard guard(&active_threads_lock_);
+    ++active_threads_;
   }
   void NotifyJobThreadEnd() {
-    active_threads_.fetch_sub(1, std::memory_order_relaxed);
+    v8::base::MutexGuard guard(&active_threads_lock_);
+    --active_threads_;
   }
 
   void GuaranteeAvailableIds(uint8_t max_threads) {
@@ -100,8 +108,12 @@ class DefaultJobImpl {
 
   std::unique_ptr<cppgc::JobTask> job_task_;
   std::vector<std::shared_ptr<Thread>> job_threads_;
-  std::atomic_bool can_run_{true};
-  std::atomic<uint8_t> active_threads_{0};
+  std::atomic_bool is_cancelled_{false};
+  std::atomic_bool is_joined_{false};
+
+  // Active threads accounting.
+  v8::base::Mutex active_threads_lock_;
+  uint8_t active_threads_ = 0;
 
   // Task id management.
   v8::base::Mutex ids_lock_;
@@ -114,7 +126,10 @@ class DefaultJobImpl<Thread>::JobDelegate final : public cppgc::JobDelegate {
  public:
   explicit JobDelegate(DefaultJobImpl* job) : job_(job) {}
   ~JobDelegate() { ReleaseTaskId(); }
-  bool ShouldYield() override { return !job_->CanRun(); }
+  bool ShouldYield() override {
+    DCHECK(!job_->IsJoined());
+    return job_->IsCancelled();
+  }
   void NotifyConcurrencyIncrease() override {
     job_->NotifyConcurrencyIncrease();
   }
@@ -144,12 +159,17 @@ class DefaultJobImpl<Thread>::JobDelegate final : public cppgc::JobDelegate {
 
 template <typename Thread>
 void DefaultJobImpl<Thread>::NotifyConcurrencyIncrease() {
-  DCHECK(CanRun());
+  DCHECK(!IsCancelled());
+  DCHECK(!IsJoined());
   static const size_t kMaxThreads = Thread::GetMaxSupportedConcurrency();
-  uint8_t current_active_threads =
-      active_threads_.load(std::memory_order_relaxed);
-  size_t max_threads = std::min(
-      kMaxThreads, job_task_->GetMaxConcurrency(current_active_threads));
+  uint8_t current_active_threads;
+  size_t max_threads;
+  {
+    v8::base::MutexGuard guard(&active_threads_lock_);
+    current_active_threads = active_threads_;
+    max_threads = std::min(
+        kMaxThreads, job_task_->GetMaxConcurrency(current_active_threads));
+  }
   if (current_active_threads >= max_threads) return;
   DCHECK_LT(max_threads, std::numeric_limits<uint8_t>::max());
   GuaranteeAvailableIds(max_threads);
@@ -166,6 +186,9 @@ class DefaultJobImpl<Thread>::JobHandle final : public cppgc::JobHandle {
   explicit JobHandle(std::shared_ptr<DefaultJobImpl> job)
       : job_(std::move(job)) {
     DCHECK_NOT_NULL(job_);
+  }
+  ~JobHandle() {
+    if (job_) DCHECK(job_->IsJoined());
   }
 
   void NotifyConcurrencyIncrease() override {
