@@ -76,8 +76,9 @@ void CompilationCacheScript::Age() { AgeCustom(this); }
 void CompilationCacheEval::Age() { AgeCustom(this); }
 void CompilationCacheRegExp::Age() { AgeByGeneration(this); }
 void CompilationCacheCode::Age() {
-  if (FLAG_trace_turbo_nci) CompilationCacheCode::TraceAgeing();
-  AgeByGeneration(this);
+  // TODO(jgruber): Enable an ageing strategy.
+  // if (FLAG_trace_turbo_nci) CompilationCacheCode::TraceAgeing();
+  // AgeByGeneration(this);
 }
 
 void CompilationSubCache::Iterate(RootVisitor* v) {
