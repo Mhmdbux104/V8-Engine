@@ -16,6 +16,29 @@
       "revId": "e279e861c696ecebe55d40234f436d77fe19aa97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33eed7d9_4933ab7f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-09-29T14:00:10Z",
+      "side": 1,
+      "message": "I\u0027d expect this to be related to collecting full feedback, so ideally the same predicate (generate_full_feedback_collection?) used to determine if CallICs still increment call counts.",
+      "range": {
+        "startLine": 1167,
+        "startChar": 7,
+        "endLine": 1167,
+        "endChar": 39
+      },
+      "revId": "e279e861c696ecebe55d40234f436d77fe19aa97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
