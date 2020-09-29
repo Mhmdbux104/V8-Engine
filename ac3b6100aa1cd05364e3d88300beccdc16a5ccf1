@@ -39,6 +39,30 @@
       "revId": "ac3b6100aa1cd05364e3d88300beccdc16a5ccf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b297d5d7_a88396db",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-29T16:36:17Z",
+      "side": 1,
+      "message": "Good suggestion, fixed!",
+      "parentUuid": "b72d96e7_fad76e10",
+      "range": {
+        "startLine": 753,
+        "startChar": 44,
+        "endLine": 753,
+        "endChar": 67
+      },
+      "revId": "ac3b6100aa1cd05364e3d88300beccdc16a5ccf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
