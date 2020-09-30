@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b20afbf_3b52c289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-30T12:30:05Z",
+      "side": 1,
+      "message": "PTAL.\nNot including a regression test because it would be quite slow: to trigger the bug, we need both a very long string (a ~handful of characters less than the maximum) and near-stack-exhaustion (to disable the parsing-based improved error message we attempt to generate). I\u0027ve verified locally that this patch fixes the reported crash.\nHappy to adjust the limit if you think 100 is not a good value.",
+      "revId": "5e68e0690a2a113f9b633dd094c0a41c9842e539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
