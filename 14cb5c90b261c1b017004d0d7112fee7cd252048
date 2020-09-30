@@ -233,6 +233,24 @@
     },
     {
       "key": {
+        "uuid": "642b2e4b_e5570f85",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T05:28:19Z",
+      "side": 1,
+      "message": "Does it matter if they\u0027re contiguous/start at 0? If it\u0027s just about getting the count right, I\u0027d either define the count manually just after the enum (i.e. here), or use a macro list to define both enum + count.",
+      "parentUuid": "af6ff117_f048533f",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc44c949_02858a4c",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 18
