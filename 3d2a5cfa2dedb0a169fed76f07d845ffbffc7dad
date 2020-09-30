@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "6d3db630_2b3e3262",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-30T21:32:22Z",
+      "side": 1,
+      "message": "Good point. For now, the existing export flag seems to be sufficient, which is convenient.",
+      "parentUuid": "00f5918d_e5d89bb7",
+      "range": {
+        "startLine": 1206,
+        "startChar": 51,
+        "endLine": 1206,
+        "endChar": 53
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f798f97f_b37881e1",
         "filename": "src/torque/cc-generator.cc",
         "patchSetId": 5
@@ -62,6 +86,30 @@
       "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0645f57d_1181f4ae",
+        "filename": "src/torque/cc-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-30T21:32:22Z",
+      "side": 1,
+      "message": "Sounds reasonable, thanks. I also took the liberty of updating constexpr_arguments to be passed by value, so the callers don\u0027t have to create a local copy which can be destructively updated during the call.",
+      "parentUuid": "f798f97f_b37881e1",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 77
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "2329b3df_ad68711c",
+        "filename": "src/torque/cc-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-30T21:32:22Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "f45fda1e_3267ddfa",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 1
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43e1ad2e_be06ae04",
         "filename": "src/torque/cc-generator.cc",
         "patchSetId": 5
@@ -99,6 +171,30 @@
       "writtenOn": "2020-09-29T11:25:41Z",
       "side": 1,
       "message": "I think it\u0027s safe to not emit USE here, it\u0027s always used.",
+      "range": {
+        "startLine": 377,
+        "startChar": 62,
+        "endLine": 378,
+        "endChar": 31
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aebfdba6_a72c7030",
+        "filename": "src/torque/cc-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-09-30T21:32:22Z",
+      "side": 1,
+      "message": "It\u0027s always assigned to, but do we guarantee that anybody reads the value? The build failures in patchset 1 were from variables that were \"set but not used [-Werror\u003dunused-but-set-variable]\". Example failure: https://ci.chromium.org/p/v8/builders/try/v8_linux_gcc_compile_rel/b8868248738959856160?",
+      "parentUuid": "43e1ad2e_be06ae04",
       "range": {
         "startLine": 377,
         "startChar": 62,
