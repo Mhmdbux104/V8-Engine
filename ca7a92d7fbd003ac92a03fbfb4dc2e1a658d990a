@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "ed562736_7700560b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-30T12:27:35Z",
+      "side": 1,
+      "message": "Good idea, we would also get rid of the second flag. I will update the CL",
+      "parentUuid": "957374bb_1beb7db4",
+      "range": {
+        "startLine": 2050,
+        "startChar": 3,
+        "endLine": 2050,
+        "endChar": 36
+      },
+      "revId": "ca7a92d7fbd003ac92a03fbfb4dc2e1a658d990a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09bac893_84664c67",
         "filename": "src/heap/heap.cc",
         "patchSetId": 9
