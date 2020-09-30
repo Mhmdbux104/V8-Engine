@@ -16,6 +16,126 @@
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe4b3f35_fc599443",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:41:13Z",
+      "side": 1,
+      "message": "LGTM with minor comments, didn\u0027t look at src/objects.",
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "490438fd_07769d96",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:41:13Z",
+      "side": 1,
+      "message": "nit: I missed this earlier, but frame_state should be passed as type FrameState.",
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcdc8232_c0132784",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:41:13Z",
+      "side": 1,
+      "message": "FeedbackIterator::kHandlerOffset",
+      "range": {
+        "startLine": 2013,
+        "startChar": 77,
+        "endLine": 2013,
+        "endChar": 78
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09726098_d41ff760",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:41:13Z",
+      "side": 1,
+      "message": "nit: {}",
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a2e6e4e_b3a39fec",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:41:13Z",
+      "side": 1,
+      "message": "nit: The `Type const\u0026 name` pattern is used in src/compiler but everywhere else `const Type\u0026 name` is way more common (out of 1481 const\u0026 occurrences 1399 are in src/compiler); please consider sticking to that to avoid increasing confusion.",
+      "range": {
+        "startLine": 605,
+        "startChar": 51,
+        "endLine": 605,
+        "endChar": 56
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347628ca_6946d4c0",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps-polymorphic.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:41:13Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 31,
+        "startChar": 41,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
