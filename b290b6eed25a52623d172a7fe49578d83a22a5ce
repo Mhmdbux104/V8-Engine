@@ -16,6 +16,80 @@
       "revId": "b290b6eed25a52623d172a7fe49578d83a22a5ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2c72fa7_b9f5099c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28153,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T10:05:23Z",
+      "side": 1,
+      "message": "This is even, it can\u0027t be 2^24 - 1.",
+      "range": {
+        "startLine": 28153,
+        "startChar": 34,
+        "endLine": 28153,
+        "endChar": 42
+      },
+      "revId": "b290b6eed25a52623d172a7fe49578d83a22a5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29e954bb_5e47622e",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28164,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T10:05:23Z",
+      "side": 1,
+      "message": "This is equivalent to the previous test.",
+      "revId": "b290b6eed25a52623d172a7fe49578d83a22a5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5374bc1d_bd1ec852",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28179,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T10:05:23Z",
+      "side": 1,
+      "message": "These int64 specific tests don\u0027t make much sense in my opinion. It\u0027s also very obfuscated what they actually test in the double world.",
+      "revId": "b290b6eed25a52623d172a7fe49578d83a22a5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ee0d7e_863f5d52",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28193,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T10:05:23Z",
+      "side": 1,
+      "message": "Please add basic tests where we pass in a double that can\u0027t be represented as float and make sure that the rounding is correct.",
+      "revId": "b290b6eed25a52623d172a7fe49578d83a22a5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
