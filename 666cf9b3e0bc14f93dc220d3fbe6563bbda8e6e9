@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bcf5569_53d7cc96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-09-30T12:53:23Z",
+      "side": 1,
+      "message": "Hi folks,\nI\u0027ve made a fix, thanks Georg for the suggestion!\n* CallHandlerInfo is never serialized.\n* However, field ::data() is always serialized.\n* To be removed when ObjectRef is never serialized.\n\nI think this makes sense, allowing us to progress and allow 1-2 field exceptions when needed.\n\nWould y\u0027all have a look?\nAll the best,\n--Michael\n",
+      "revId": "666cf9b3e0bc14f93dc220d3fbe6563bbda8e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
