@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f973e2c_1c78f283",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-30T10:27:31Z",
+      "side": 0,
+      "message": "Wdyt about an integer-valued flag --regexp-backtracks-before-experimental-engine-fallback or something so that the threshold can be set for all regexps, with a default value of 10000 or so?",
+      "parentUuid": "979ae796_2f398dae",
+      "revId": "e241c6da39e214fe5e6fd8e07eea3f8e7322c08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "199880c1_db85530c",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 8
