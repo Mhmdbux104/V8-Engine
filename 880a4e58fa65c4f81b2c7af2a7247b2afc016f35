@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6cfbea3f_945ccedc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-30T09:26:58Z",
+      "side": 1,
+      "message": "Not sure what this is referring to...",
+      "revId": "880a4e58fa65c4f81b2c7af2a7247b2afc016f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "551b7ed7_f98b82a1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -31,6 +48,23 @@
       "side": 1,
       "message": "I wanted to add new values to int64 vector, int64 min and max, and that caused the same issue that this change fixes, which is why I spotted this. I can change it back to use int vector and add a comment too.",
       "parentUuid": "551b7ed7_f98b82a1",
+      "revId": "880a4e58fa65c4f81b2c7af2a7247b2afc016f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "217cde4d_a5ad55a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-30T09:26:58Z",
+      "side": 1,
+      "message": "Oh, I see. LGTM then.",
       "revId": "880a4e58fa65c4f81b2c7af2a7247b2afc016f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
