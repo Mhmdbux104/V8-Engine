@@ -123,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "e4823cfb_9a3e9c9f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T17:31:14Z",
+      "side": 1,
+      "message": "It\u0027s a very good point. I think we\u0027d have to split the serialization code that deals with storing stuff (such as the call_code_) into FooData from the serialization code that descends into the FooRef. Let\u0027s think about it a bit more and decide the next time this comes up.",
+      "parentUuid": "80b0cc90_c136c096",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 10
+      },
+      "revId": "666cf9b3e0bc14f93dc220d3fbe6563bbda8e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "603b923d_a9eae925",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
