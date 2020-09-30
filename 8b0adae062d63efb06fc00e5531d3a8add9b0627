@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5206257a_1e2f381f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-30T15:55:02Z",
+      "side": 1,
+      "message": "Deferring to Etienne here. rubber lgtm",
+      "revId": "8b0adae062d63efb06fc00e5531d3a8add9b0627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
