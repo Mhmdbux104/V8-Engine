@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa52e5a2_95e5e7ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-30T15:48:19Z",
+      "side": 1,
+      "message": "I got this one almost ready (3 out of 3 in mark-compact!), but I have a few questions below.",
+      "revId": "fc48c428650967269e76185e5f7229f0f018e3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41469f75_418d42a2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4781,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-30T15:48:19Z",
+      "side": 1,
+      "message": "Is this necessary? It seems like each marking item has a unique MemoryChunk.",
+      "range": {
+        "startLine": 4781,
+        "startChar": 4,
+        "endLine": 4781,
+        "endChar": 44
+      },
+      "revId": "fc48c428650967269e76185e5f7229f0f018e3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "030b51ad_b688b657",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4910,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-09-30T15:48:19Z",
+      "side": 1,
+      "message": "This isn\u0027t quite the same as before, as we were using previously heap()-\u003enew_space()-\u003eCapacity(). I\u0027m not sure how this relates to number of items; what\u0027s the best way to estimate desired num workers?",
+      "range": {
+        "startLine": 4910,
+        "startChar": 8,
+        "endLine": 4910,
+        "endChar": 35
+      },
+      "revId": "fc48c428650967269e76185e5f7229f0f018e3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
