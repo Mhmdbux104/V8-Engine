@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "6efc96c9_91eee9f3",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T07:10:35Z",
+      "side": 1,
+      "message": "That\u0027s true, but if I remove this, the next expression will be called with i-1 \u003d -1, which would fail.",
+      "parentUuid": "64a1c341_5579bd06",
+      "range": {
+        "startLine": 5254,
+        "startChar": 8,
+        "endLine": 5254,
+        "endChar": 30
+      },
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f90881a_984cd51c",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 5
@@ -94,6 +118,24 @@
       "writtenOn": "2020-09-30T05:25:17Z",
       "side": 1,
       "message": "So I guess this would coerce the input to Float64 if it\u0027s not already type float64?",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb41df3_b86c4c48",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5257,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T07:10:35Z",
+      "side": 1,
+      "message": "Yes, true. But because of the change in SimplifiedLowering, the input will be coerced anyway to Float64.",
+      "parentUuid": "9f90881a_984cd51c",
       "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -120,6 +162,30 @@
       "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe19d7a_5b8f4446",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T07:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e066e2b_8debc8bf",
+      "range": {
+        "startLine": 1756,
+        "startChar": 47,
+        "endLine": 1756,
+        "endChar": 61
+      },
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
