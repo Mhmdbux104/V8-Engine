@@ -405,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "4db7785d_bdbe85c3",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T12:32:40Z",
+      "side": 1,
+      "message": "My q is what happens when isolate_ is nullptr here in L240. It sounds like that cannot happen, in that case I\u0027d prefer a DCHECK_NOT_NULL here.",
+      "parentUuid": "4674579f_2e654cf9",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8c7a393_13afb8de",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 18
@@ -894,6 +912,24 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca98c33_62c82220",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T12:32:40Z",
+      "side": 1,
+      "message": "Ack. (--stress-snapshot also deoptimizes all Code objects.)",
+      "parentUuid": "9570310a_ba32f89c",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
