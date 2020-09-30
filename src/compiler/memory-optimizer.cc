@@ -141,6 +141,7 @@ Node* EffectPhiForPhi(Node* phi) {
 
 void WriteBarrierAssertFailed(Node* node, Node* object, const char* name,
                               Zone* temp_zone) {
+  node->Print(3);
   std::stringstream str;
   str << "MemoryOptimizer could not remove write barrier for node #"
       << node->id() << "\n";
@@ -302,8 +303,18 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
 void MemoryOptimizer::VisitLoadFromObject(Node* node,
                                           AllocationState const* state) {
   DCHECK_EQ(IrOpcode::kLoadFromObject, node->opcode());
-  memory_lowering()->ReduceLoadFromObject(node);
+  auto reduction = memory_lowering()->ReduceLoadFromObject(node);
   EnqueueUses(node, state);
+#ifdef V8_MAP_PACKING
+  if (reduction.replacement() != node) {
+    NodeProperties::ReplaceUses(node, reduction.replacement(),
+                                graph_assembler_.effect(),
+                                graph_assembler_.control());
+    node->Kill();
+  }
+#else
+  USE(reduction);
+#endif
 }
 
 void MemoryOptimizer::VisitStoreToObject(Node* node,
@@ -330,8 +341,8 @@ void MemoryOptimizer::VisitLoadField(Node* node, AllocationState const* state) {
 
   // Node can be replaced only when V8_HEAP_SANDBOX_BOOL is enabled and
   // when loading an external pointer value.
-  DCHECK_IMPLIES(!V8_HEAP_SANDBOX_BOOL, reduction.replacement() == node);
-  if (V8_HEAP_SANDBOX_BOOL && reduction.replacement() != node) {
+  // DCHECK_IMPLIES(!V8_HEAP_SANDBOX_BOOL, reduction.replacement() == node);
+  if (reduction.replacement() != node) {
     // Replace all uses of node and kill the node to make sure we don't leave
     // dangling dead uses.
     NodeProperties::ReplaceUses(node, reduction.replacement(),

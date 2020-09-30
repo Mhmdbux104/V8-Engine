@@ -5594,8 +5594,8 @@ Node* WasmGraphBuilder::RefTest(Node* object, Node* rtt,
     need_done_label = true;
   }
 
-  Node* map = gasm_->Load(MachineType::TaggedPointer(), object,
-                          HeapObject::kMapOffset - kHeapObjectTag);
+  Node* map = gasm_->LoadMap(object);
+
   // TODO(7748): Add a fast path for map == rtt.
   Node* subtype_check = BuildChangeSmiToInt32(CALL_BUILTIN(
       WasmIsRttSubtype, map, rtt,
@@ -5627,8 +5627,7 @@ Node* WasmGraphBuilder::RefCast(Node* object, Node* rtt,
     TrapIfTrue(wasm::kTrapIllegalCast, gasm_->WordEqual(object, RefNull()),
                position);
   }
-  Node* map = gasm_->Load(MachineType::TaggedPointer(), object,
-                          HeapObject::kMapOffset - kHeapObjectTag);
+  Node* map = gasm_->LoadMap(object);
   // TODO(7748): Add a fast path for map == rtt.
   Node* check_result = BuildChangeSmiToInt32(CALL_BUILTIN(
       WasmIsRttSubtype, map, rtt,
@@ -5675,8 +5674,7 @@ Node* WasmGraphBuilder::BrOnCast(Node* object, Node* rtt,
   }
 
   // At this point, {object} is neither null nor an i31ref/Smi.
-  Node* map = gasm_->Load(MachineType::TaggedPointer(), object,
-                          HeapObject::kMapOffset - kHeapObjectTag);
+  Node* map = gasm_->LoadMap(object);
   // TODO(7748): Add a fast path for map == rtt.
   Node* subtype_check = BuildChangeSmiToInt32(CALL_BUILTIN(
       WasmIsRttSubtype, map, rtt,

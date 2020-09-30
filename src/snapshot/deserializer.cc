@@ -383,7 +383,7 @@ HeapObject Deserializer::ReadObject(SnapshotSpace space) {
   MaybeObjectSlot current(address);
   MaybeObjectSlot limit(address + size);
 
-  current.store(MaybeObject::FromObject(map));
+  obj.set_map_word(map.ToMapWord());
   ReadData(current + 1, limit, address);
   obj = PostProcessNewObject(obj, space);
 
@@ -411,7 +411,7 @@ HeapObject Deserializer::ReadMetaMap() {
   MaybeObjectSlot current(address);
   MaybeObjectSlot limit(address + size);
 
-  current.store(MaybeObject(current.address() + kHeapObjectTag));
+  obj.set_map_word(Map::unchecked_cast(obj).ToMapWord());
   // Set the instance-type manually, to allow backrefs to read it.
   Map::unchecked_cast(obj).set_instance_type(MAP_TYPE);
   ReadData(current + 1, limit, address);

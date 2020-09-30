@@ -78,6 +78,7 @@ class MarkingVerifier : public ObjectVisitor, public RootVisitor {
   virtual ConcurrentBitmap<AccessMode::NON_ATOMIC>* bitmap(
       const MemoryChunk* chunk) = 0;
 
+  virtual void VerifyMap(Map map) = 0;
   virtual void VerifyPointers(ObjectSlot start, ObjectSlot end) = 0;
   virtual void VerifyPointers(MaybeObjectSlot start, MaybeObjectSlot end) = 0;
   virtual void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) = 0;
@@ -101,6 +102,11 @@ class MarkingVerifier : public ObjectVisitor, public RootVisitor {
     VerifyRootPointers(start, end);
   }
 
+  void VisitMapPointer(HeapObject object) override {
+    Map map = Map::unchecked_cast(object.extract_map());
+    VerifyMap(map);
+  }
+
   void VerifyRoots();
   void VerifyMarkingOnPage(const Page* page, Address start, Address end);
   void VerifyMarking(NewSpace* new_space);
@@ -120,6 +126,7 @@ void MarkingVerifier::VerifyMarkingOnPage(const Page* page, Address start,
   Address next_object_must_be_here_or_later = start;
   for (Address current = start; current < end;) {
     object = HeapObject::FromAddress(current);
+    DCHECK(!Internals::IsMapWord(object.ptr()));
     // One word fillers at the end of a black area can be grey.
     if (IsBlackOrGrey(object) &&
         object.map() != ReadOnlyRoots(heap_).one_pointer_filler_map()) {
@@ -168,6 +175,7 @@ void MarkingVerifier::VerifyMarking(PagedSpace* space) {
 void MarkingVerifier::VerifyMarking(LargeObjectSpace* lo_space) {
   LargeObjectSpaceObjectIterator it(lo_space);
   for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+    DCHECK(!Internals::IsMapWord(obj.ptr()));
     if (IsBlackOrGrey(obj)) {
       obj.Iterate(this);
     }
@@ -206,6 +214,8 @@ class FullMarkingVerifier : public MarkingVerifier {
     return marking_state_->IsBlackOrGrey(object);
   }
 
+  void VerifyMap(Map map) override { VerifyHeapObjectImpl(map); }
+
   void VerifyPointers(ObjectSlot start, ObjectSlot end) override {
     VerifyPointersImpl(start, end);
   }
@@ -227,12 +237,14 @@ class FullMarkingVerifier : public MarkingVerifier {
     DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
     if (!host.IsWeakObject(rinfo->target_object())) {
       HeapObject object = rinfo->target_object();
+      DCHECK(!Internals::IsMapWord(object.ptr()));
       VerifyHeapObjectImpl(object);
     }
   }
 
  private:
   V8_INLINE void VerifyHeapObjectImpl(HeapObject heap_object) {
+    CHECK(!Internals::IsMapWord(heap_object.ptr()));
     CHECK(marking_state_->IsBlackOrGrey(heap_object));
   }
 
@@ -242,6 +254,7 @@ class FullMarkingVerifier : public MarkingVerifier {
       typename TSlot::TObject object = *slot;
       HeapObject heap_object;
       if (object.GetHeapObjectIfStrong(&heap_object)) {
+        DCHECK(!Internals::IsMapWord(heap_object.ptr()));
         VerifyHeapObjectImpl(heap_object);
       }
     }
@@ -269,11 +282,17 @@ class EvacuationVerifier : public ObjectVisitor, public RootVisitor {
     VerifyRootPointers(start, end);
   }
 
+  void VisitMapPointer(HeapObject object) override {
+    Map map = Map::unchecked_cast(object.extract_map());
+    VerifyMap(map);
+  }
+
  protected:
   explicit EvacuationVerifier(Heap* heap) : heap_(heap) {}
 
   inline Heap* heap() { return heap_; }
 
+  virtual void VerifyMap(Map map) = 0;
   virtual void VerifyPointers(ObjectSlot start, ObjectSlot end) = 0;
   virtual void VerifyPointers(MaybeObjectSlot start, MaybeObjectSlot end) = 0;
   virtual void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) = 0;
@@ -348,11 +367,12 @@ class FullEvacuationVerifier : public EvacuationVerifier {
       typename TSlot::TObject object = *current;
       HeapObject heap_object;
       if (object.GetHeapObjectIfStrong(&heap_object)) {
+        DCHECK(!Internals::IsMapWord(heap_object.ptr()));
         VerifyHeapObjectImpl(heap_object);
       }
     }
   }
-
+  void VerifyMap(Map map) override { VerifyHeapObjectImpl(map); }
   void VerifyPointers(ObjectSlot start, ObjectSlot end) override {
     VerifyPointersImpl(start, end);
   }
@@ -563,6 +583,7 @@ void MarkCompactCollector::VerifyMarkbitsAreDirty(ReadOnlySpace* space) {
   ReadOnlyHeapObjectIterator iterator(space);
   for (HeapObject object = iterator.Next(); !object.is_null();
        object = iterator.Next()) {
+    DCHECK(!Internals::IsMapWord(object.ptr()));
     CHECK(non_atomic_marking_state()->IsBlack(object));
   }
 }
@@ -584,6 +605,7 @@ void MarkCompactCollector::VerifyMarkbitsAreClean(NewSpace* space) {
 void MarkCompactCollector::VerifyMarkbitsAreClean(LargeObjectSpace* space) {
   LargeObjectSpaceObjectIterator it(space);
   for (HeapObject obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+    DCHECK(!Internals::IsMapWord(obj.ptr()));
     CHECK(non_atomic_marking_state()->IsWhite(obj));
     CHECK_EQ(0, non_atomic_marking_state()->live_bytes(
                     MemoryChunk::FromHeapObject(obj)));
@@ -991,12 +1013,16 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
 
   void VisitRootPointer(Root root, const char* description,
                         FullObjectSlot p) final {
+    DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
     MarkObjectByPointer(root, p);
   }
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) final {
-    for (FullObjectSlot p = start; p < end; ++p) MarkObjectByPointer(root, p);
+    for (FullObjectSlot p = start; p < end; ++p) {
+      DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
+      MarkObjectByPointer(root, p);
+    }
   }
 
  private:
@@ -1028,8 +1054,14 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
     MarkObject(host, *p);
   }
 
+  void VisitMapPointer(HeapObject host) final {
+    MarkObject(host, host.extract_map());
+  }
+
   void VisitPointers(HeapObject host, ObjectSlot start, ObjectSlot end) final {
     for (ObjectSlot p = start; p < end; ++p) {
+      DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
+      DCHECK(host.map_slot() != p);  // don't blindly iterate over the map field
       DCHECK(!HasWeakHeapObjectTag(*p));
       MarkObject(host, *p);
     }
@@ -1080,6 +1112,7 @@ class InternalizedStringTableCleaner : public RootVisitor {
     for (OffHeapObjectSlot p = start; p < end; ++p) {
       Object o = p.load(isolate);
       if (o.IsHeapObject()) {
+        DCHECK(!Internals::IsMapWord(p.Relaxed_Load(isolate).ptr()));
         HeapObject heap_object = HeapObject::cast(o);
         DCHECK(!Heap::InYoungGeneration(heap_object));
         if (marking_state->IsWhite(heap_object)) {
@@ -1111,6 +1144,7 @@ class ExternalStringTableCleaner : public RootVisitor {
     for (FullObjectSlot p = start; p < end; ++p) {
       Object o = *p;
       if (o.IsHeapObject()) {
+        DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
         HeapObject heap_object = HeapObject::cast(o);
         if (marking_state->IsWhite(heap_object)) {
           if (o.IsExternalString()) {
@@ -1177,11 +1211,15 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
         ephemeron_remembered_set_(ephemeron_remembered_set) {}
 
   inline void VisitPointer(HeapObject host, ObjectSlot p) final {
-    DCHECK(!HasWeakHeapObjectTag(*p));
-    RecordMigratedSlot(host, MaybeObject::FromObject(*p), p.address());
+    if (!p.Relaxed_Load().IsFillerMap(collector_->isolate())) {
+      DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
+      DCHECK(!HasWeakHeapObjectTag(*p));
+      RecordMigratedSlot(host, MaybeObject::FromObject(*p), p.address());
+    }
   }
 
   inline void VisitPointer(HeapObject host, MaybeObjectSlot p) final {
+    DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
     RecordMigratedSlot(host, *p, p.address());
   }
 
@@ -1431,6 +1469,7 @@ class EvacuateNewSpaceVisitor final : public EvacuateVisitorBase {
         always_promote_young_(always_promote_young) {}
 
   inline bool Visit(HeapObject object, int size) override {
+    DCHECK(!Internals::IsMapWord(object.ptr()));
     if (TryEvacuateWithoutCopy(object)) return true;
     HeapObject target_object;
 
@@ -1832,6 +1871,7 @@ size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
          local_marking_worklists()->PopOnHold(&object)) {
     // Left trimming may result in grey or black filler objects on the marking
     // worklist. Ignore these objects.
+    DCHECK(!Internals::IsMapWord(object.ptr()));
     if (object.IsFreeSpaceOrFiller()) {
       // Due to copying mark bits and the fact that grey and black have their
       // first bit set, one word fillers are always black.
@@ -2678,6 +2718,7 @@ static inline SlotCallbackResult UpdateSlot(TSlot slot,
                     std::is_same<TSlot, OffHeapObjectSlot>::value,
                 "Only [Full|OffHeap]ObjectSlot and [Full]MaybeObjectSlot are "
                 "expected here");
+  DCHECK(!Internals::IsMapWord(heap_obj.ptr()));
   MapWord map_word = heap_obj.map_word();
   if (map_word.IsForwardingAddress()) {
     DCHECK_IMPLIES(!Heap::InFromPage(heap_obj),
@@ -2747,6 +2788,9 @@ class PointersUpdatingVisitor : public ObjectVisitor, public RootVisitor {
   void VisitPointers(HeapObject host, ObjectSlot start,
                      ObjectSlot end) override {
     for (ObjectSlot p = start; p < end; ++p) {
+      DCHECK_IMPLIES(!p.Relaxed_Load().IsFillerMap(
+                         internal::GetIsolateFromWritableObject(host)),
+                     !Internals::IsMapWord((*p).ptr()));
       UpdateStrongSlotInternal(isolate_, p);
     }
   }
@@ -2754,18 +2798,21 @@ class PointersUpdatingVisitor : public ObjectVisitor, public RootVisitor {
   void VisitPointers(HeapObject host, MaybeObjectSlot start,
                      MaybeObjectSlot end) final {
     for (MaybeObjectSlot p = start; p < end; ++p) {
+      DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
       UpdateSlotInternal(isolate_, p);
     }
   }
 
   void VisitRootPointer(Root root, const char* description,
                         FullObjectSlot p) override {
+    DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
     UpdateRootSlotInternal(isolate_, p);
   }
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override {
     for (FullObjectSlot p = start; p < end; ++p) {
+      DCHECK(!Internals::IsMapWord(p.Relaxed_Load().ptr()));
       UpdateRootSlotInternal(isolate_, p);
     }
   }
@@ -4124,6 +4171,8 @@ class YoungGenerationMarkingVerifier : public MarkingVerifier {
   }
 
  protected:
+  void VerifyMap(Map map) override { VerifyHeapObjectImpl(map); }
+
   void VerifyPointers(ObjectSlot start, ObjectSlot end) override {
     VerifyPointersImpl(start, end);
   }
@@ -4155,6 +4204,7 @@ class YoungGenerationMarkingVerifier : public MarkingVerifier {
       HeapObject heap_object;
       // Minor MC treats weak references as strong.
       if (object.GetHeapObject(&heap_object)) {
+        DCHECK(!Internals::IsMapWord(object.ptr()));
         VerifyHeapObjectImpl(heap_object);
       }
     }
@@ -4188,11 +4238,12 @@ class YoungGenerationEvacuationVerifier : public EvacuationVerifier {
       typename TSlot::TObject object = *current;
       HeapObject heap_object;
       if (object.GetHeapObject(&heap_object)) {
+        DCHECK(!Internals::IsMapWord(object.ptr()));
         VerifyHeapObjectImpl(heap_object);
       }
     }
   }
-
+  void VerifyMap(Map map) override { VerifyHeapObjectImpl(map); }
   void VerifyPointers(ObjectSlot start, ObjectSlot end) override {
     VerifyPointersImpl(start, end);
   }
@@ -4269,6 +4320,9 @@ class YoungGenerationMarkingVisitor final
   template <typename TSlot>
   V8_INLINE void VisitPointersImpl(HeapObject host, TSlot start, TSlot end) {
     for (TSlot slot = start; slot < end; ++slot) {
+      DCHECK_IMPLIES(!slot.Relaxed_Load().IsFillerMap(
+                         internal::GetIsolateFromWritableObject(host)),
+                     !Internals::IsMapWord((*slot).ptr()));
       VisitPointer(host, slot);
     }
   }
@@ -4484,6 +4538,7 @@ class MinorMarkCompactCollector::RootMarkingVisitor : public RootVisitor {
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) final {
     for (FullObjectSlot p = start; p < end; ++p) {
+      DCHECK(!Internals::IsMapWord((*p).ptr()));
       MarkObjectByPointer(p);
     }
   }
@@ -4616,6 +4671,7 @@ class YoungGenerationExternalStringTableCleaner : public RootVisitor {
     for (FullObjectSlot p = start; p < end; ++p) {
       Object o = *p;
       if (o.IsHeapObject()) {
+        DCHECK(!Internals::IsMapWord(o.ptr()));
         HeapObject heap_object = HeapObject::cast(o);
         if (marking_state_->IsWhite(heap_object)) {
           if (o.IsExternalString()) {
