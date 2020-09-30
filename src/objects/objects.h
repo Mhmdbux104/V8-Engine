@@ -754,9 +754,6 @@ class MapWord {
  public:
   // Normal state: the map word contains a map pointer.
 
-  // Create a map word from a map pointer.
-  static inline MapWord FromMap(const Map map);
-
   // View this map word as a map pointer.
   inline Map ToMap() const;
 
@@ -776,13 +773,14 @@ class MapWord {
 
   inline Address ptr() { return value_; }
 
+  explicit MapWord(Address value) : value_(value) {}
+
  private:
   // HeapObject calls the private constructor and directly reads the value.
   friend class HeapObject;
   template <typename TFieldType, int kFieldOffset>
   friend class TaggedField;
 
-  explicit MapWord(Address value) : value_(value) {}
 
   Address value_;
 };
