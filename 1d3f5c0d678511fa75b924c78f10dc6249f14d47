@@ -2,6 +2,114 @@
   "comments": [
     {
       "key": {
+        "uuid": "fc55c676_c8cece75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:14:18Z",
+      "side": 1,
+      "message": "Interesting, I wonder if this could lead to cliffs where a single long execution will push all future executions (on potentially much shorter strings) onto the slow path. Intuitively I\u0027d favor attempting an IRREGEXP match first every time to avoid surprises.",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e403d61_1c04b147",
+        "filename": "src/DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:14:18Z",
+      "side": 1,
+      "message": "Please try to avoid exposing this; I\u0027d like to keep the public api in regexp.h.",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9f7c17_96a05914",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:14:18Z",
+      "side": 1,
+      "message": "Let\u0027s also make this deferred.",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c58f8ea6_b37f2e1d",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:14:18Z",
+      "side": 1,
+      "message": "What happens in this case? We should still return the correct result, regardless of whether the pattern is compatible or not. So ideally this line is \n\n CHECK(ReinitializeAsExperimental(...))",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed62224_e8492293",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:14:18Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41aa7a62_13f92eae",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:14:18Z",
+      "side": 1,
+      "message": "Briefly mentioned in another comment, we need to be careful when enabling this mechanism in production. We currently have two configs, \n\n- default, no limit is set, the returned result always matches the \u0027real\u0027 result but we potentially backtrack until eternity.\n- the embedder has called NewWithBacktrackLimit, in this case it\u0027s fine to just return \u0027no match\u0027 if the limit was exceeded.\n\nThe output behavior should be preserved. I think we\u0027ll have to distinguish between these 2 limits.. Our new limit should be provided through a runtime flag.",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a15cae3_392d07d6",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 8
@@ -13,6 +121,24 @@
       "writtenOn": "2020-09-30T09:37:57Z",
       "side": 1,
       "message": "Actually, what do you think about making `Fail` take a single parameter for a constant exit/error code, necessarily \u003c\u003d 0, and calling it from here?",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8079eb89_6fc6c857",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:14:18Z",
+      "side": 1,
+      "message": "Is that compatible with the different labels used / the special handling around global()?",
+      "parentUuid": "0a15cae3_392d07d6",
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

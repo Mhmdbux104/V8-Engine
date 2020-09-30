@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "979ae796_2f398dae",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:14:18Z",
+      "side": 0,
+      "message": "Let\u0027s initially impl this feature behind a flag, something like\n\n --enable-experimental-regexp-engine-on-excessive-backtracks\n\nAll relevant spots could then check both flags (maybe through a helper fn).",
+      "revId": "e241c6da39e214fe5e6fd8e07eea3f8e7322c08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "199880c1_db85530c",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:14:18Z",
+      "side": 0,
+      "message": "Why not keep this as \u003e\u003d BACKTRACK_LIMIT_EXCEEDED?",
+      "revId": "e241c6da39e214fe5e6fd8e07eea3f8e7322c08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
