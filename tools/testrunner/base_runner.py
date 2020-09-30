@@ -420,6 +420,11 @@ class BaseTestRunner(object):
     for outdir in self._possible_outdirs(options):
       try:
         self.build_config = self._do_load_build_config(outdir, options.verbose)
+
+        # In auto-detect mode the outdir is always where we found the build config.
+        # This ensures that we'll also take the build products from there.
+        self.outdir = outdir
+        break
       except TestRunnerError:
         pass
 
@@ -491,10 +496,6 @@ class BaseTestRunner(object):
         print("%s exists but contains invalid json. Is your build up-to-date?"
               % build_config_path)
         raise TestRunnerError()
-
-    # In auto-detect mode the outdir is always where we found the build config.
-    # This ensures that we'll also take the build products from there.
-    self.outdir = os.path.dirname(build_config_path)
 
     return BuildConfig(build_config_json)
 
