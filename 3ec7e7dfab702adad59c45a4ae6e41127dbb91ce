@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "39929700_b0ae0d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T06:45:21Z",
+      "side": 1,
+      "message": "Please incorporate the comments from https://chromium-review.googlesource.com/c/v8/v8/+/2343072/",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4abb247b_086b0ad6",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 5
@@ -42,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "64a1c341_5579bd06",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T06:45:21Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "4abb247b_086b0ad6",
+      "range": {
+        "startLine": 5254,
+        "startChar": 8,
+        "endLine": 5254,
+        "endChar": 30
+      },
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f90881a_984cd51c",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 5
@@ -53,6 +94,29 @@
       "writtenOn": "2020-09-30T05:25:17Z",
       "side": 1,
       "message": "So I guess this would coerce the input to Float64 if it\u0027s not already type float64?",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e066e2b_8debc8bf",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T06:45:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right.",
+      "range": {
+        "startLine": 1756,
+        "startChar": 47,
+        "endLine": 1756,
+        "endChar": 61
+      },
       "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
