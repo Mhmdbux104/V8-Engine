@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "b7763dac_3548b268",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T08:04:22Z",
+      "side": 1,
+      "message": "IDL",
+      "range": {
+        "startLine": 133,
+        "startChar": 47,
+        "endLine": 133,
+        "endChar": 48
+      },
+      "revId": "abe5ae838c816533bf4c07dde6060bd6383539f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28fd5563_31c159ff",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 6
@@ -30,6 +53,46 @@
       "writtenOn": "2020-09-30T07:33:00Z",
       "side": 1,
       "message": "keep sorted",
+      "revId": "abe5ae838c816533bf4c07dde6060bd6383539f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ddf66d6_49c4cd1d",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28153,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T08:04:22Z",
+      "side": 1,
+      "message": "kMaxSafeInteger is not representable as a float. I believe the max safe integer for float is 2^24 - 1. It would be more interesting to test with that.",
+      "range": {
+        "startLine": 28153,
+        "startChar": 22,
+        "endLine": 28153,
+        "endChar": 41
+      },
+      "revId": "abe5ae838c816533bf4c07dde6060bd6383539f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2df7699_1f348c9f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28157,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T08:04:22Z",
+      "side": 1,
+      "message": "After fixing your CheckEqual, this will hopefully fail since you\u0027re passing  +0 as expected value.",
       "revId": "abe5ae838c816533bf4c07dde6060bd6383539f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
