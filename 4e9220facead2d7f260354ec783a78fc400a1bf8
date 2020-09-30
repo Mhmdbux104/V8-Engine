@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fb423dc_de1deb92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:37:55Z",
+      "side": 1,
+      "message": "A power of 10 instead of a power of 2? Sacrilege!\n\nlgtm.",
+      "revId": "4e9220facead2d7f260354ec783a78fc400a1bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
