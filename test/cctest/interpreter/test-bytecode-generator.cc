@@ -2591,6 +2591,10 @@ TEST(ClassDeclarations) {
 }
 
 TEST(ClassAndSuperClass) {
+  // Different bytecodes are generated with and without --future temporarily,
+  // see crbug.com/v8/9237 . TODO(marja): enable FLAG_future for this test again
+  // once --super-ic is on by default.
+  FLAG_future = false;
   InitializedIgnitionHandleScope scope;
   BytecodeExpectationsPrinter printer(CcTest::isolate());
   printer.set_wrap(false);
