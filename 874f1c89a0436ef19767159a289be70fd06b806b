@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c2e568c0_4dc071f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T09:25:54Z",
+      "side": 1,
+      "message": "IsStrongObject",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcb33ecf_cec5d5fb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -33,6 +56,29 @@
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28551fe4_b141b6b9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T09:25:54Z",
+      "side": 1,
+      "message": "Changes here should be reflected in the builtin as well",
+      "range": {
+        "startLine": 1882,
+        "startChar": 30,
+        "endLine": 1882,
+        "endChar": 59
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -69,6 +115,29 @@
         "startChar": 77,
         "endLine": 2013,
         "endChar": 78
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eaf86ee_4caabf45",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T09:25:54Z",
+      "side": 1,
+      "message": "I think this should be a part of IC::UpdatePolymorphicIC so that we don\u0027t do a double iteration of the feedback vector.",
+      "range": {
+        "startLine": 944,
+        "startChar": 33,
+        "endLine": 944,
+        "endChar": 57
       },
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
