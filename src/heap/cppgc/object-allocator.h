@@ -118,7 +118,7 @@ void* ObjectAllocator::AllocateObjectOnSpace(NormalPageSpace* space,
   }
 
   void* raw = current_lab.Allocate(size);
-  SET_MEMORY_ACCESIBLE(raw, size);
+  SET_MEMORY_ACCESSIBLE(raw, size);
   auto* header = new (raw) HeapObjectHeader(size, gcinfo);
 
   NormalPage::From(BasePage::FromPayload(header))
