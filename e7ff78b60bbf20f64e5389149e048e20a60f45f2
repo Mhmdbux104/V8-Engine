@@ -16,6 +16,46 @@
       "revId": "e7ff78b60bbf20f64e5389149e048e20a60f45f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09c00ceb_25cea25a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-30T15:40:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e7ff78b60bbf20f64e5389149e048e20a60f45f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc3053a6_b1dde0f0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-09-30T15:40:16Z",
+      "side": 1,
+      "message": "Can this not be a STATIC_ASSERT as well? Same below.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "e7ff78b60bbf20f64e5389149e048e20a60f45f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
