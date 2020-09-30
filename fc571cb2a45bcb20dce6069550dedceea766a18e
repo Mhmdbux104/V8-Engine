@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f453300d_99a324e1",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:30:21Z",
+      "side": 1,
+      "message": "nit: please put these next to related things.. IsStrong next to the MakeWeak block of defs, and IsDeprecatedMap for example next to IsDictionaryMap.",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b47df3d1_fff098de",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:30:21Z",
+      "side": 1,
+      "message": "Why is this an below called an \u0027access check\u0027?",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171d2833_14ee26d4",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:30:21Z",
+      "side": 1,
+      "message": "note: this Cast pattern actually emits a branch and unreachable in release builds. Perhaps you want UnsafeCast\u003cObject\u003e? Same in other Cast spots.",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a231d9_842d4862",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:30:21Z",
+      "side": 1,
+      "message": "The builtin is getting complex enough for a comment describing what it does to be useful.",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473afa4e_7db57137",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:30:21Z",
+      "side": 1,
+      "message": "Please use a less generic name for this.. it\u0027s the expectedMap, right?",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247676ec_1a4703ee",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:30:21Z",
+      "side": 1,
+      "message": "I\u0027m curious why this deprecated map handling happens after mono/poly checks. Would it make sense to do it before checks and thus simplify the sequence to\n\n if deprecated: migrate\n try mono checks\n otherwise poly checks\n\nAnd if for some reason deprecation handling must happen after, another q: in that case, would it make sense to implement checks as a loop?\n\n while (true) {\n  try mono checks\n  otherwise poly checks\n  if deprecated migrate and continue\n  else break\n }",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd73d57c_85bb8198",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:30:21Z",
+      "side": 1,
+      "message": "Should this be an assert? It only returns a smi if the map isn\u0027t deprecated afaict.",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac20baf_2aa8b856",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:30:21Z",
+      "side": 1,
+      "message": "Is this of general interest? Otherwise let\u0027s declare it in the file where it\u0027s used.",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7de8d16d_59da62ac",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T06:30:21Z",
+      "side": 1,
+      "message": "As suggested previously, why not Branch instead of GotoIf/Goto?",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
