@@ -33,6 +33,70 @@
       "revId": "7b6d79aec66824202077a28ff9539786d2f8d59f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c8c92_3102cfc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-30T07:19:47Z",
+      "side": 1,
+      "message": "Hi Victor,\nI don\u0027t fully understand what you wrote. Are there now enough parameters on the stack or not? Would the wrapper have to materialize missing parameters, or is this done by the caller?",
+      "parentUuid": "4cd4bf50_ae082c7b",
+      "revId": "7b6d79aec66824202077a28ff9539786d2f8d59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4729c9c5_68b109ec",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6634,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-30T07:19:47Z",
+      "side": 1,
+      "message": "I think it would be better to define {function_context} close to where it is used.",
+      "range": {
+        "startLine": 6634,
+        "startChar": 14,
+        "endLine": 6634,
+        "endChar": 31
+      },
+      "revId": "7b6d79aec66824202077a28ff9539786d2f8d59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dc52068_835104bb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6643,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-09-30T07:19:47Z",
+      "side": 1,
+      "message": "Same here, {call_descriptor} is only use much further down.",
+      "range": {
+        "startLine": 6643,
+        "startChar": 13,
+        "endLine": 6643,
+        "endChar": 29
+      },
+      "revId": "7b6d79aec66824202077a28ff9539786d2f8d59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
