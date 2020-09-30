@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "c02e51bb_62cd300e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-09-30T06:42:17Z",
+      "side": 1,
+      "message": "I guess what could happen here theoretically is that a background thread already requested another GC at that point and then we would clear that flag again and we wouldn\u0027t stop.",
+      "parentUuid": "3b1ff304_d88450b2",
+      "range": {
+        "startLine": 1614,
+        "startChar": 26,
+        "endLine": 1614,
+        "endChar": 57
+      },
+      "revId": "ca7a92d7fbd003ac92a03fbfb4dc2e1a658d990a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dec9760d_a6026fc8",
         "filename": "src/heap/heap.cc",
         "patchSetId": 9
