@@ -53,6 +53,52 @@
     },
     {
       "key": {
+        "uuid": "5b22262e_fa5c0450",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-30T14:21:52Z",
+      "side": 1,
+      "message": "Drive-by nit: remove since it is unused.",
+      "range": {
+        "startLine": 529,
+        "startChar": 2,
+        "endLine": 529,
+        "endChar": 19
+      },
+      "revId": "666cf9b3e0bc14f93dc220d3fbe6563bbda8e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8c2fa0_d52149d3",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-09-30T14:21:52Z",
+      "side": 1,
+      "message": "When FunctionTemplateInfo starts being kNeverSerialized this code path won\u0027t run (since FunctionTemplateInfoData::SerializeCallCode won\u0027t be called) but I think we do want it to run, right?\n\nShould we move that `broker-\u003eGetOrCreateData(info.object()-\u003edata());` some place else?",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 10
+      },
+      "revId": "666cf9b3e0bc14f93dc220d3fbe6563bbda8e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "603b923d_a9eae925",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
