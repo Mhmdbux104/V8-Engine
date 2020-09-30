@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a15cae3_392d07d6",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-09-30T09:37:57Z",
+      "side": 1,
+      "message": "Actually, what do you think about making `Fail` take a single parameter for a constant exit/error code, necessarily \u003c\u003d 0, and calling it from here?",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
