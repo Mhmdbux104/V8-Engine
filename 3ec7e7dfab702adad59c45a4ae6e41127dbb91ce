@@ -179,6 +179,30 @@
     },
     {
       "key": {
+        "uuid": "98dad347_f076609f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T09:10:41Z",
+      "side": 1,
+      "message": "I handled the target outside of the loop, as Jakob suggested.",
+      "parentUuid": "2229e4cf_35064032",
+      "range": {
+        "startLine": 5254,
+        "startChar": 8,
+        "endLine": 5254,
+        "endChar": 30
+      },
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f90881a_984cd51c",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 5
@@ -250,6 +274,24 @@
     },
     {
       "key": {
+        "uuid": "bc1de8e2_a419acfa",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5257,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T09:10:41Z",
+      "side": 1,
+      "message": "How did you find that out (about the no coercion)?",
+      "parentUuid": "560a55bc_66b9ccaa",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e066e2b_8debc8bf",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 5
@@ -314,6 +356,24 @@
     },
     {
       "key": {
+        "uuid": "acdcbb6f_1abeeee3",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27707,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T09:10:41Z",
+      "side": 1,
+      "message": "As we found out, we don\u0027t normalize NaNs in TF, so your doubt is correct. That doesn\u0027t seem to be an issue though after looking into Blink: https://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/bindings/core/v8/v8_binding_for_core.cc;l\u003d507;drc\u003d420eaad2da74adf28d9fb5a596be47528ccad836\n\nLeft a comment in the API header to document this behaviour.",
+      "parentUuid": "256d776f_045ac2a4",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6147bfeb_167afa8c",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 5
@@ -328,6 +388,24 @@
       "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe9e912c_63b169b4",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27711,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T09:10:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6147bfeb_167afa8c",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -348,6 +426,24 @@
     },
     {
       "key": {
+        "uuid": "8c839886_fcdff6bf",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27938,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T09:10:41Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "fbbbee78_46266d21",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b00a831_9661e2b2",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 5
@@ -362,6 +458,24 @@
       "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0047d99_5e29a62d",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27940,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T09:10:41Z",
+      "side": 1,
+      "message": "It was a leftover from the previous #if condition that mentioned x86 and simulator explicitly. Removed now.",
+      "parentUuid": "2b00a831_9661e2b2",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
