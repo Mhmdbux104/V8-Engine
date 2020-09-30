@@ -168,6 +168,24 @@
       "revId": "b290b6eed25a52623d172a7fe49578d83a22a5ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa04650f_079a1cd5",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28193,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T15:02:22Z",
+      "side": 1,
+      "message": "How about 16777217, which should get rounded to 16777216 (not 16777218).",
+      "parentUuid": "f13a53a4_75fba5f3",
+      "revId": "b290b6eed25a52623d172a7fe49578d83a22a5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
