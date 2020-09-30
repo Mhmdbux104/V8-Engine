@@ -16,6 +16,69 @@
       "revId": "93dafac4082016d24a278604eb1adbb7e94657b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f43c198a_b5f13a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-30T19:00:55Z",
+      "side": 1,
+      "message": "Thanks for the quick fix! LGTM with minor comments.",
+      "revId": "93dafac4082016d24a278604eb1adbb7e94657b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93234d1e_afd727d0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-30T19:00:55Z",
+      "side": 1,
+      "message": "drop this, the copy two lines below is enough (and more accurately positioned).",
+      "range": {
+        "startLine": 2901,
+        "startChar": 4,
+        "endLine": 2901,
+        "endChar": 66
+      },
+      "revId": "93dafac4082016d24a278604eb1adbb7e94657b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7192d9_b1b92e00",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-09-30T19:00:55Z",
+      "side": 1,
+      "message": "I think you meant kExprRefCast here?",
+      "range": {
+        "startLine": 1138,
+        "startChar": 42,
+        "endLine": 1138,
+        "endChar": 54
+      },
+      "revId": "93dafac4082016d24a278604eb1adbb7e94657b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
