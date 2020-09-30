@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "abcc3d96_cce87b9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-30T09:42:20Z",
+      "side": 1,
+      "message": "Forgot: Please add a description that reminds us that we clear on sweep because we want the memory 0 for the in-construction state and that the sweeper lock guarantees us that.",
+      "revId": "e3073cf161a95b96dcf81258648b59a30160e4fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c616806_4bd1508d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
