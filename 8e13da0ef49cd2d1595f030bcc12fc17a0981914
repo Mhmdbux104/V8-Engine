@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc54b77c_1ef0913e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T06:34:10Z",
+      "side": 1,
+      "message": "Hi Wenyu,\n\ndo I understand correctly that the GraphAssembler changes are needed only for Wasm?\n\nSome of my comments from last time are still valid:\n\n- There are many new assertions related to maps that look plausible but are commented out at the moment. That makes me wonder which of these don\u0027t hold, and why that is not a problem (or is it?).\n\n- There are several TODOs of the kind \"we need to do foo in bar\". These also beg questions.\n\nOne that especially confuses my understanding is in access-builder.cc:\n\nFieldAccess AccessBuilder::ForMap(WriteBarrierKind write_barrier) {\n  // TODO(steveblackburn) --\u003e this should be covered in\n  // the Graph assembler, where all loads and stores\n  // with kMapOffset are intercepted.\n\n- Somewhere we have two separate new functions IsMapOffsetConstant and IsMapOffsetConstantMinusTag. In MemoryOptimizer, we have only one that does both, i.e. we are basically saying we don\u0027t know whether the tag was already subtracted or not, which can lead to incorrect classification of the load/store.\n\n- One of these IsMapOffsetConstant definitions also looks into Phi nodes. It\u0027s strange that the others don\u0027t. Moreover, this definition looks only at the first Phi input, which can\u0027t be correct in general.\n\nCould you please sort these out and also make sure that the code compiles and the bots are green?\n\nThanks!",
+      "revId": "8e13da0ef49cd2d1595f030bcc12fc17a0981914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
