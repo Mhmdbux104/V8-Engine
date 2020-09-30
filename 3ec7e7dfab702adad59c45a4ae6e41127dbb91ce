@@ -120,6 +120,74 @@
       "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "256d776f_045ac2a4",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27707,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T06:56:32Z",
+      "side": 1,
+      "message": "From https://heycam.github.io/webidl/#es-unrestricted-double\":\n\nIf x is NaN, then return the IDL unrestricted float value that represents the IEEE 754 NaN value with the bit pattern 0x7fc00000 [IEEE-754].\n\nI doubt that this is currently guaranteed.",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6147bfeb_167afa8c",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27711,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T06:56:32Z",
+      "side": 1,
+      "message": "You also need to rule out equating -0 with +0.",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbbbee78_46266d21",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27938,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T06:56:32Z",
+      "side": 1,
+      "message": "Why does this matter here?",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b00a831_9661e2b2",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27940,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T06:56:32Z",
+      "side": 1,
+      "message": "I\u0027m not getting the relevance of this either. Is this meant as an explanation for why all the tests here just use a single argument?",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
