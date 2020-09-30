@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad5669aa_a5724c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T10:38:48Z",
+      "side": 1,
+      "message": "Hi Michael, adding the flags as mentioned previously, ptal.",
+      "revId": "b437ef1ac5724c92ad365f1006111d0baffcfe91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
