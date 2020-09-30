@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "be6e9762_a20acd66",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T07:29:57Z",
+      "side": 1,
+      "message": "IMO the elegant way to solve this would be to pull target handling outside the loop. It always exists, it differs from arguments. Anyways, not a major point.",
+      "parentUuid": "6efc96c9_91eee9f3",
+      "range": {
+        "startLine": 5254,
+        "startChar": 8,
+        "endLine": 5254,
+        "endChar": 30
+      },
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f90881a_984cd51c",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 5
@@ -139,6 +163,24 @@
       "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642acb6c_40906aad",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5257,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T07:29:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "acb41df3_b86c4c48",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
