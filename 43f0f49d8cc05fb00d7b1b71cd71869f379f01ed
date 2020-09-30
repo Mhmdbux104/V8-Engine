@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f08fdc2_961d7fbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-09-30T19:51:56Z",
+      "side": 1,
+      "message": "Hi Clemens, \n\nThis CL is causing this compilation error with our gcc 8.3:\n\n error: enum constant in boolean context [-Werror\u003dint-in-bool-context]\n     const bool at_end \u003d validate \u0026\u0026 pc \u003e\u003d end_;\n\nSeems like adding an extra parameter to `ValidateFlag` has caused it (seems strange).\nIt can be reproduced with gcc 7.1 and up:\n\nhttps://wandbox.org/permlink/VhHGrghpy0eZijsA",
+      "revId": "43f0f49d8cc05fb00d7b1b71cd71869f379f01ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
