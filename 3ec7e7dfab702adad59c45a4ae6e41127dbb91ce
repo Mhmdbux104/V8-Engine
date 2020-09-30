@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "1e9c3541_7e3b6f38",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T07:33:00Z",
+      "side": 1,
+      "message": "The point is there is no need to treat the first element specially. Just look at the type of each.",
+      "parentUuid": "6efc96c9_91eee9f3",
+      "range": {
+        "startLine": 5254,
+        "startChar": 8,
+        "endLine": 5254,
+        "endChar": 30
+      },
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f90881a_984cd51c",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 5
@@ -178,6 +202,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "acb41df3_b86c4c48",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "560a55bc_66b9ccaa",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5257,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-09-30T07:33:00Z",
+      "side": 1,
+      "message": "No, this (TruncateFloat64ToFloat32) expects the input to be a Float64 already. But yes, that is ensured in simplified lowering.",
+      "parentUuid": "642acb6c_40906aad",
       "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
