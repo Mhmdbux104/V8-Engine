@@ -2,6 +2,24 @@
   "comments": [
     {
       "key": {
+        "uuid": "ad16286a_966d3e72",
+        "filename": "../../../../../../../COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "kVariableRawData is the only one that\u0027s not mentioned elsewhere I think, so updated to include that as a drive-by",
+      "parentUuid": "b2b7637e_d1c2242c",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e5750d0_7421bc6c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 18
@@ -99,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "75398158_b0d460a9",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2485fe9_ec7bffd4",
+      "range": {
+        "startLine": 132,
+        "startChar": 34,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "436ae98c_12f4a43f",
         "filename": "src/common/assert-scope.h",
         "patchSetId": 18
@@ -113,6 +155,24 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579da77c_bbc7d052",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Added documentation, and pinged Dominik about this macro vs the (more used but deprecated) DISALLOW_HEAP_ALLOCATION",
+      "parentUuid": "436ae98c_12f4a43f",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +240,24 @@
     },
     {
       "key": {
+        "uuid": "8f008489_07eb111a",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "This is needed for the below `SerializedCodeData : public SerializedData`",
+      "parentUuid": "ffd1d0bf_115f48cf",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adc0f653_5e65a9d7",
         "filename": "src/snapshot/deserializer-allocator.h",
         "patchSetId": 18
@@ -215,6 +293,24 @@
     },
     {
       "key": {
+        "uuid": "93983ad8_ee9188e8",
+        "filename": "src/snapshot/deserializer-allocator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99721d5b_cdb82dd2",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fb45d3b_1363f4b0",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 18
@@ -229,6 +325,24 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d8cbcb0_819f375e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Yeah, like 1% or so on snapshot deserialization IIRC.",
+      "parentUuid": "3fb45d3b_1363f4b0",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +363,24 @@
     },
     {
       "key": {
+        "uuid": "4674579f_2e654cf9",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "This should be paired with the register in `Deserializer::Initialize(Isolate* isolate)`, which is the only site that sets the isolate (and DCHECKs that the isolate was null before, and isn\u0027t null now), so I don\u0027t think it can go out of sync?",
+      "parentUuid": "f6c654e6_6a3e8ce2",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8c7a393_13afb8de",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 18
@@ -266,6 +398,24 @@
     },
     {
       "key": {
+        "uuid": "f8469c70_18a23484",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Added some here.",
+      "parentUuid": "c8c7a393_13afb8de",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e42b099_e4d48b92",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 18
@@ -280,6 +430,24 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4aba67_d6a16e44",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e42b099_e4d48b92",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -306,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "7629f295_3400685d",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Missed one, thanks :)",
+      "parentUuid": "e85626ca_83c31404",
+      "range": {
+        "startLine": 635,
+        "startChar": 23,
+        "endLine": 635,
+        "endChar": 29
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea55fc11_297c62ad",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 18
@@ -329,6 +521,30 @@
     },
     {
       "key": {
+        "uuid": "63398a9e_e00eb228",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea55fc11_297c62ad",
+      "range": {
+        "startLine": 872,
+        "startChar": 9,
+        "endLine": 872,
+        "endChar": 24
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5994e2a1_3d60bbad",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 18
@@ -349,6 +565,30 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e467f88_9014c85a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5994e2a1_3d60bbad",
+      "range": {
+        "startLine": 895,
+        "startChar": 31,
+        "endLine": 895,
+        "endChar": 57
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -405,6 +645,24 @@
     },
     {
       "key": {
+        "uuid": "2cf81065_731c4adb",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Yeah, there\u0027s a couple of places where we iterate 0 to kNumberOfSnapshotSpaces and cast to SnapshotSpace -- but actually, without reservations there\u0027s no need to make them equal to their AllocationSpace equivalent, so I can just make this an enum without explicit values.",
+      "parentUuid": "642b2e4b_e5570f85",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f038e7f_98a3e236",
         "filename": "src/snapshot/references.h",
         "patchSetId": 18
@@ -419,6 +677,24 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba92140b_e2e1136e",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Good point, it\u0027s not relevant without reservations.",
+      "parentUuid": "3f038e7f_98a3e236",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -439,6 +715,24 @@
     },
     {
       "key": {
+        "uuid": "0cc306dc_4623ec50",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63cb63ad_865e901c",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7df6831_4e9d103b",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 18
@@ -453,6 +747,24 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a05489ec_9a5aa9b4",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7df6831_4e9d103b",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -473,6 +785,24 @@
     },
     {
       "key": {
+        "uuid": "bf35f03f_03456c3f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "I just got rid of the comment -- after moving the Put(kCodeBody) down, it didn\u0027t add much on top of the existing RelocInfo documentation lower down.",
+      "parentUuid": "a6ab1255_3a8f7cae",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc10a7f2_68b15ad9",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 18
@@ -487,6 +817,24 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f508778_822bed35",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bc10a7f2_68b15ad9",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -507,6 +855,24 @@
     },
     {
       "key": {
+        "uuid": "9570310a_ba32f89c",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Yeah, I guess so, that plus --stress-snapshot?",
+      "parentUuid": "b2a755b7_e777fe88",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fc44c949_02858a4c",
         "filename": "src/snapshot/snapshot.cc",
         "patchSetId": 18
@@ -521,6 +887,24 @@
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08acd5b4_5efb1729",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Yeah, this is kinda redundant anyway with the prints in CreateSnapshotBlob",
+      "parentUuid": "fc44c949_02858a4c",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

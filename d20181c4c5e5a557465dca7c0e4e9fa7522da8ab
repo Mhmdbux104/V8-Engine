@@ -39,6 +39,30 @@
       "revId": "d20181c4c5e5a557465dca7c0e4e9fa7522da8ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d44f817_f7e33a62",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:25:00Z",
+      "side": 1,
+      "message": "Ha, good point. Done.",
+      "parentUuid": "0ab9db80_7b48a22f",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 25
+      },
+      "revId": "d20181c4c5e5a557465dca7c0e4e9fa7522da8ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
