@@ -4611,7 +4611,9 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
   // itself.
   const bool drop_jsargs = frame_access_state()->has_frame() &&
                            call_descriptor->IsJSFunctionCall() &&
-                           parameter_count != 0;
+                           parameter_count != 0 &&
+                           additional_pop_count->IsImmediate() &&
+                           g.ToConstant(additional_pop_count).ToInt32() == 0;
 #else
   const bool drop_jsargs = false;
 #endif
@@ -4648,16 +4650,6 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
       __ j(greater_equal, &argc_reg_has_final_count, Label::kNear);
       __ movq(argc_reg, Immediate(parameter_count_withouth_receiver));
       __ bind(&argc_reg_has_final_count);
-    }
-    // Add additional pop count.
-    if (additional_pop_count->IsImmediate()) {
-      DCHECK_EQ(pop_reg, argc_reg);
-      int additional_count = g.ToConstant(additional_pop_count).ToInt32();
-      if (additional_count != 0) {
-        __ addq(pop_reg, Immediate(additional_count));
-      }
-    } else {
-      __ addq(pop_reg, argc_reg);
     }
     __ PopReturnAddressTo(scratch_reg);
     __ leaq(rsp, Operand(rsp, pop_reg, times_system_pointer_size,
