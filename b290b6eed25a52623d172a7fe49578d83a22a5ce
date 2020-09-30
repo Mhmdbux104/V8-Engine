@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc8460f0_aeb09169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-09-30T09:14:43Z",
+      "side": 1,
+      "message": "Hi Toon, could you PTAL at the include/* change? It\u0027s only updates on the comments.",
+      "revId": "b290b6eed25a52623d172a7fe49578d83a22a5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
