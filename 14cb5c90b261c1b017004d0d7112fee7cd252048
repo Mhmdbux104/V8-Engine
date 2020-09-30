@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "b2b7637e_d1c2242c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "Thanks for the thorough message! Could you perhaps also document how bytecodes changed? There\u0027s a few subtleties, e.g. kVariableRawData now takes #tagged instead of #bytes.",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3412232c_cf414019",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 18
@@ -198,6 +215,143 @@
     },
     {
       "key": {
+        "uuid": "3fb45d3b_1363f4b0",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "q: This actually made a perf difference?",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c654e6_6a3e8ce2",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "If isolate_ is null it looks like the reference count goes out of sync.",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c7a393_13afb8de",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "Is there documentation somewhere about this pre-initialization (map + unititialized_field_value)?",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e42b099_e4d48b92",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "nit: imo this belongs to the initialization section above (i.e. move to before L490)",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e85626ca_83c31404",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "Accessor?",
+      "range": {
+        "startLine": 635,
+        "startChar": 23,
+        "endLine": 635,
+        "endChar": 29
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea55fc11_297c62ad",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "CodeBody",
+      "range": {
+        "startLine": 872,
+        "startChar": 9,
+        "endLine": 872,
+        "endChar": 24
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5994e2a1_3d60bbad",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "It already does?",
+      "range": {
+        "startLine": 895,
+        "startChar": 31,
+        "endLine": 895,
+        "endChar": 57
+      },
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3c6a6fd_c92d18f8",
         "filename": "src/snapshot/references.h",
         "patchSetId": 18
@@ -245,6 +399,108 @@
       "side": 1,
       "message": "Does it matter if they\u0027re contiguous/start at 0? If it\u0027s just about getting the count right, I\u0027d either define the count manually just after the enum (i.e. here), or use a macro list to define both enum + count.",
       "parentUuid": "af6ff117_f048533f",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f038e7f_98a3e236",
+        "filename": "src/snapshot/references.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "One more q here, do you expect #snapshot spaces and #snapshot heap spaces to differ in the future?",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63cb63ad_865e901c",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "Short comment please, or a pointer to where documentation can be found.",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7df6831_4e9d103b",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "In all these related methods, please extend to comment to clarify that the preserializer does the actual work and these methods just track bytes_processed_so_far_.",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ab1255_3a8f7cae",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "Please briefly describe \u0027such a way\u0027, or point to the thorough description below.",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc10a7f2_68b15ad9",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "nit: This could move to just before L1063 right?",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a755b7_e777fe88",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T08:19:29Z",
+      "side": 1,
+      "message": "Out of curiosity, what kind of coverage do we have for this? I guess it\u0027s everything listed in \u0027IsUnexpectedCodeObject\u0027?",
       "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
