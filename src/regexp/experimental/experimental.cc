@@ -5,8 +5,10 @@
 #include "src/regexp/experimental/experimental.h"
 
 #include "src/objects/js-regexp-inl.h"
+#include "src/regexp/experimental/dfa-machine.h"
 #include "src/regexp/experimental/experimental-compiler.h"
 #include "src/regexp/experimental/experimental-interpreter.h"
+#include "src/regexp/experimental/nfa-machine.h"
 #include "src/regexp/regexp-parser.h"
 #include "src/utils/ostreams.h"
 
@@ -43,6 +45,17 @@ bool ExperimentalRegExp::IsCompiled(Handle<JSRegExp> re, Isolate* isolate) {
          Smi::FromInt(JSRegExp::kUninitializedValue);
 }
 
+template <class T>
+Handle<ByteArray> IntoByteArray(Vector<T> data, Isolate* isolate) {
+  STATIC_ASSERT(std::is_trivially_copyable<T>::value);
+
+  int byte_length = sizeof(T) * data.length();
+  Handle<ByteArray> byte_array = isolate->factory()->NewByteArray(byte_length);
+  MemCopy(byte_array->GetDataStartAddress(), data.begin(), byte_length);
+
+  return byte_array;
+}
+
 bool ExperimentalRegExp::Compile(Isolate* isolate, Handle<JSRegExp> re) {
   DCHECK_EQ(re->TypeTag(), JSRegExp::EXPERIMENTAL);
 #ifdef VERIFY_HEAP
@@ -72,17 +85,17 @@ bool ExperimentalRegExp::Compile(Isolate* isolate, Handle<JSRegExp> re) {
     return false;
   }
 
-  ZoneList<RegExpInstruction> bytecode =
-      ExperimentalRegExpCompiler::Compile(parse_result.tree, flags, &zone);
+  ZoneList<RegExpInstruction> forward_bytecode =
+      ExperimentalRegExpCompiler::Compile(parse_result.tree, flags,
+                                          RegExpOrientation::FORWARD, &zone);
+  ZoneList<RegExpInstruction> backward_bytecode =
+      ExperimentalRegExpCompiler::Compile(parse_result.tree, flags,
+                                          RegExpOrientation::BACKWARD, &zone);
 
-  int byte_length = sizeof(RegExpInstruction) * bytecode.length();
-  Handle<ByteArray> bytecode_byte_array =
-      isolate->factory()->NewByteArray(byte_length);
-  MemCopy(bytecode_byte_array->GetDataStartAddress(), bytecode.begin(),
-          byte_length);
-
-  re->SetDataAt(JSRegExp::kIrregexpLatin1BytecodeIndex, *bytecode_byte_array);
-  re->SetDataAt(JSRegExp::kIrregexpUC16BytecodeIndex, *bytecode_byte_array);
+  re->SetDataAt(JSRegExp::kExperimentalForwardBytecodeIndex,
+                *IntoByteArray(forward_bytecode.ToVector(), isolate));
+  re->SetDataAt(JSRegExp::kExperimentalBackwardBytecodeIndex,
+                *IntoByteArray(backward_bytecode.ToVector(), isolate));
 
   Handle<Code> trampoline = BUILTIN_CODE(isolate, RegExpExperimentalTrampoline);
   re->SetDataAt(JSRegExp::kIrregexpLatin1CodeIndex, *trampoline);
@@ -115,12 +128,18 @@ int32_t ExperimentalRegExp::ExecRaw(Isolate* isolate, JSRegExp regexp,
     StdoutStream{} << "Executing experimental regexp " << source << std::endl;
   }
 
-  Vector<RegExpInstruction> bytecode = AsInstructionSequence(
-      ByteArray::cast(regexp.DataAt(JSRegExp::kIrregexpLatin1BytecodeIndex)));
+  Vector<RegExpInstruction> forward_bytecode =
+      AsInstructionSequence(ByteArray::cast(
+          regexp.DataAt(JSRegExp::kExperimentalForwardBytecodeIndex)));
+  Vector<RegExpInstruction> backward_bytecode =
+      AsInstructionSequence(ByteArray::cast(
+          regexp.DataAt(JSRegExp::kExperimentalBackwardBytecodeIndex)));
 
   if (FLAG_print_regexp_bytecode) {
-    StdoutStream{} << "Bytecode:" << std::endl;
-    StdoutStream{} << bytecode << std::endl;
+    StdoutStream{} << "Forward Bytecode:" << std::endl;
+    StdoutStream{} << forward_bytecode << std::endl;
+    StdoutStream{} << "Backward Bytecode:" << std::endl;
+    StdoutStream{} << backward_bytecode << std::endl;
   }
 
   int register_count_per_match =
@@ -132,13 +151,29 @@ int32_t ExperimentalRegExp::ExecRaw(Isolate* isolate, JSRegExp regexp,
   Zone zone(isolate->allocator(), ZONE_NAME);
 
   if (subject_content.IsOneByte()) {
-    return ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
-        bytecode, register_count_per_match, subject_content.ToOneByteVector(),
-        subject_index, output_registers, output_register_count, &zone);
+    Vector<const uint8_t> subject_vector = subject_content.ToOneByteVector();
+    if (regexp.CaptureCount() == 0 &&
+        DfaMachine<uint8_t>::CanHandle(forward_bytecode)) {
+      return ExperimentalInterpreter<uint8_t>::FindMatchesDfa(
+          forward_bytecode, backward_bytecode, subject_vector, subject_index,
+          output_registers, output_register_count);
+    } else {
+      return ExperimentalInterpreter<uint8_t>::FindMatchesNfa(
+          forward_bytecode, register_count_per_match, subject_vector,
+          subject_index, output_registers, output_register_count, &zone);
+    }
   } else {
-    return ExperimentalRegExpInterpreter::FindMatchesNfaTwoByte(
-        bytecode, register_count_per_match, subject_content.ToUC16Vector(),
-        subject_index, output_registers, output_register_count, &zone);
+    Vector<const uc16> subject_vector = subject_content.ToUC16Vector();
+    if (regexp.CaptureCount() == 0 &&
+        DfaMachine<uc16>::CanHandle(forward_bytecode)) {
+      return ExperimentalInterpreter<uc16>::FindMatchesDfa(
+          forward_bytecode, backward_bytecode, subject_vector, subject_index,
+          output_registers, output_register_count);
+    } else {
+      return ExperimentalInterpreter<uc16>::FindMatchesNfa(
+          forward_bytecode, register_count_per_match, subject_vector,
+          subject_index, output_registers, output_register_count, &zone);
+    }
   }
 }
 

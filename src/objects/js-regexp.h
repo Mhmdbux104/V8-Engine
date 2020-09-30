@@ -169,11 +169,15 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // tier-up has happened (i.e. when kIrregexpLatin1CodeIndex contains native
   // irregexp code).
   static const int kIrregexpLatin1BytecodeIndex = kDataIndex + 2;
+  static const int kExperimentalForwardBytecodeIndex =
+      kIrregexpLatin1BytecodeIndex;
   // Bytecode to interpret the regexp for UC16. Contains kUninitializedValue if
   // we haven't compiled the regxp yet, regexp are always compiled or if tier-up
   // has happened (i.e. when kIrregexpUC16CodeIndex contains native irregexp
   // code).
   static const int kIrregexpUC16BytecodeIndex = kDataIndex + 3;
+  static const int kExperimentalBackwardBytecodeIndex =
+      kIrregexpUC16BytecodeIndex;
   // Maximal number of registers used by either Latin1 or UC16.
   // Only used to check that there is enough stack space
   static const int kIrregexpMaxRegisterCountIndex = kDataIndex + 4;

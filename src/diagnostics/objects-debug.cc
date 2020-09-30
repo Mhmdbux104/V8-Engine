@@ -1235,7 +1235,6 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
         CHECK_EQ(uc16_code, latin1_code);
 
         CHECK(latin1_bytecode.IsByteArray());
-        CHECK_EQ(uc16_bytecode, latin1_bytecode);
       } else {
         CHECK_EQ(latin1_code, uninitialized);
         CHECK_EQ(uc16_code, uninitialized);
