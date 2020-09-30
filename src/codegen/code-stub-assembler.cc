@@ -1383,6 +1383,7 @@ Node* CodeStubAssembler::LoadObjectField(TNode<HeapObject> object, int offset,
 
 TNode<IntPtrT> CodeStubAssembler::LoadAndUntagObjectField(
     SloppyTNode<HeapObject> object, int offset) {
+  DCHECK(offset != HeapObject::kMapOffset);
   if (SmiValuesAre32Bits()) {
 #if V8_TARGET_LITTLE_ENDIAN
     offset += 4;
@@ -1396,6 +1397,7 @@ TNode<IntPtrT> CodeStubAssembler::LoadAndUntagObjectField(
 
 TNode<Int32T> CodeStubAssembler::LoadAndUntagToWord32ObjectField(
     SloppyTNode<HeapObject> object, int offset) {
+  DCHECK(offset != HeapObject::kMapOffset);
   if (SmiValuesAre32Bits()) {
 #if V8_TARGET_LITTLE_ENDIAN
     offset += 4;
@@ -1424,7 +1426,15 @@ TNode<Map> CodeStubAssembler::GetInstanceTypeMap(InstanceType instance_type) {
 }
 
 TNode<Map> CodeStubAssembler::LoadMap(SloppyTNode<HeapObject> object) {
-  return LoadObjectField<Map>(object, HeapObject::kMapOffset);
+  // TODO(v8:9637): Do a proper LoadObjectField<Map> and remove UncheckedCast
+  // when we can avoid making Large code objects due to TNodification.
+  CSA_ASSERT(this, IsStrong(object));
+  auto mapword =
+      LoadFromObject(MachineType::MapInHeader(), object,
+                     IntPtrConstant(HeapObject::kMapOffset - kHeapObjectTag));
+  auto map = UncheckedCast<Map>(mapword);
+  CSA_ASSERT(this, IsNotMapWord(map));
+  return map;
 }
 
 TNode<Uint16T> CodeStubAssembler::LoadInstanceType(
@@ -1794,6 +1804,36 @@ void CodeStubAssembler::DispatchMaybeObject(TNode<MaybeObject> maybe_object,
   Goto(if_strong);
 }
 
+TNode<BoolT> CodeStubAssembler::IsNotMapWord(SloppyTNode<Map> value) {
+#ifdef V8_MAP_PACKING
+  DCHECK(Is64());  // TODO(steveblackburn)
+  return WordNotEqual(WordAnd(BitcastTaggedToWord(value),
+                              IntPtrConstant(Internals::kMapWordSignature)),
+                      IntPtrConstant(Internals::kMapWordSignature));
+#else
+  return BoolConstant(true);
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::ContainsPackedMap(TNode<HeapObject> object) {
+#ifdef V8_MAP_PACKING
+  DCHECK(Is64());  // TODO(steveblackburn)
+  // LoadFromObject will unpack the value, so result of this load should be
+  // clean
+  Node* mapvalue = LoadMap(object);
+  return WordNotEqual(WordAnd(BitcastTaggedToWord(mapvalue),
+                              IntPtrConstant(Internals::kMapWordSignature)),
+                      IntPtrConstant(Internals::kMapWordSignature));
+#else
+  return BoolConstant(true);
+#endif
+}
+
+TNode<BoolT> CodeStubAssembler::IsNotMapOffset(SloppyTNode<IntPtrT> value) {
+  return Word32NotEqual(TruncateIntPtrToInt32(value),
+                        Int32Constant(HeapObject::kMapOffset));
+}
+
 TNode<BoolT> CodeStubAssembler::IsStrong(TNode<MaybeObject> value) {
   return Word32Equal(Word32And(TruncateIntPtrToInt32(
                                    BitcastTaggedToWordForTagAndSmiBits(value)),
@@ -1914,6 +1954,7 @@ TNode<TValue> CodeStubAssembler::LoadArrayElement(
                 "Only Smi, UintPtrT or IntPtrT indices are allowed");
   CSA_ASSERT(this, IntPtrGreaterThanOrEqual(ParameterToIntPtr(index_node),
                                             IntPtrConstant(0)));
+  //  CSA_ASSERT(this, ContainsPackedMap(array));
   DCHECK(IsAligned(additional_offset, kTaggedSize));
   int32_t header_size = array_header_size + additional_offset - kHeapObjectTag;
   TNode<IntPtrT> offset =
@@ -2667,12 +2708,14 @@ void CodeStubAssembler::StoreObjectField(TNode<HeapObject> object,
 
 void CodeStubAssembler::UnsafeStoreObjectFieldNoWriteBarrier(
     TNode<HeapObject> object, int offset, TNode<Object> value) {
+  DCHECK_NE(HeapObject::kMapOffset, offset);  // Use StoreMap instead.
   OptimizedStoreFieldUnsafeNoWriteBarrier(MachineRepresentation::kTagged,
                                           object, offset, value);
 }
 
 void CodeStubAssembler::StoreMap(TNode<HeapObject> object, TNode<Map> map) {
   OptimizedStoreMap(object, map);
+  CSA_ASSERT(this, ContainsPackedMap(object));
 }
 
 void CodeStubAssembler::StoreMapNoWriteBarrier(TNode<HeapObject> object,
@@ -2682,13 +2725,15 @@ void CodeStubAssembler::StoreMapNoWriteBarrier(TNode<HeapObject> object,
 
 void CodeStubAssembler::StoreMapNoWriteBarrier(TNode<HeapObject> object,
                                                TNode<Map> map) {
-  OptimizedStoreFieldAssertNoWriteBarrier(MachineRepresentation::kTaggedPointer,
-                                          object, HeapObject::kMapOffset, map);
+  OptimizedStoreMap(object, map);
+  CSA_ASSERT(this, ContainsPackedMap(UncheckedCast<HeapObject>(object)));
 }
 
 void CodeStubAssembler::StoreObjectFieldRoot(TNode<HeapObject> object,
                                              int offset, RootIndex root_index) {
-  if (RootsTable::IsImmortalImmovable(root_index)) {
+  if (offset == HeapObject::kMapOffset) {
+    StoreMap(object, TNode<Map>::UncheckedCast(LoadRoot(root_index)));
+  } else if (RootsTable::IsImmortalImmovable(root_index)) {
     StoreObjectFieldNoWriteBarrier(object, offset, LoadRoot(root_index));
   } else {
     StoreObjectField(object, offset, LoadRoot(root_index));
@@ -10151,7 +10196,12 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
   // Memento map check.
   BIND(&map_check);
   {
-    TNode<Object> memento_map = LoadObjectField(object, kMementoMapOffset);
+    auto memento_object_start = IntPtrAdd(BitcastTaggedToWord(object),
+                                          IntPtrConstant(kMementoMapOffset));
+    auto memento_object = TNode<HeapObject>::UncheckedCast(
+        BitcastWordToTaggedSigned(memento_object_start));
+    TNode<Object> memento_map = TNode<Object>::UncheckedCast(LoadObjectField(
+        memento_object, HeapObject::kMapOffset, MachineType::MapInHeader()));
     Branch(TaggedEqual(memento_map, AllocationMementoMapConstant()),
            memento_found, &no_memento_found);
   }
@@ -10365,7 +10415,14 @@ void CodeStubAssembler::InitializeFieldsWithRoot(TNode<HeapObject> object,
   CSA_SLOW_ASSERT(this, TaggedIsNotSmi(object));
   start_offset = IntPtrAdd(start_offset, IntPtrConstant(-kHeapObjectTag));
   end_offset = IntPtrAdd(end_offset, IntPtrConstant(-kHeapObjectTag));
-  TNode<Object> root_value = LoadRoot(root_index);
+  Node* root_value;
+  if (root_index == RootIndex::kOnePointerFillerMap) {
+    root_value = LoadFiller(root_index);
+  } else {
+    DCHECK(root_index != RootIndex::kTwoPointerFillerMap &&
+           root_index != RootIndex::kFreeSpaceMap);
+    root_value = LoadRoot(root_index);
+  }
   BuildFastLoop<IntPtrT>(
       end_offset, start_offset,
       [=](TNode<IntPtrT> current) {
