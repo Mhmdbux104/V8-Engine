@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "8bc639ac_57172184",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T05:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c5d17f_62831f96",
+      "revId": "4b9047fd3e76ba38bf4a91ec1a4568ddcee848fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3d1924b_b2192917",
         "filename": "src/logging/log.cc",
         "patchSetId": 6
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "e9c165e0_91e4f5e6",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T05:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3d1924b_b2192917",
+      "revId": "4b9047fd3e76ba38bf4a91ec1a4568ddcee848fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0a06acd_47fcc195",
         "filename": "src/objects/js-function.cc",
         "patchSetId": 6
@@ -84,6 +120,24 @@
       "revId": "4b9047fd3e76ba38bf4a91ec1a4568ddcee848fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dcff506_8ec9aec0",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T05:08:08Z",
+      "side": 1,
+      "message": "Good point, NCI will likely deopt in the future. Changed to CodeKindIsOptimizedJSFunction.",
+      "parentUuid": "c0a06acd_47fcc195",
+      "revId": "4b9047fd3e76ba38bf4a91ec1a4568ddcee848fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
