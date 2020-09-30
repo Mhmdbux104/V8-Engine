@@ -423,6 +423,24 @@
     },
     {
       "key": {
+        "uuid": "4cd85cea_ea46e138",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-09-30T12:43:27Z",
+      "side": 1,
+      "message": "If isolate_ is null here then Initialize never got called. I\u0027m not sure if that can happen or not...",
+      "parentUuid": "4db7785d_bdbe85c3",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8c7a393_13afb8de",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 18
