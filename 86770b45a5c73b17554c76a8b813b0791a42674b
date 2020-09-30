@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2710f824_2276497a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-30T12:09:31Z",
+      "side": 1,
+      "message": "PTAL\n\nhttps://crrev.com/c/2440337/1 makes the precedence change.\nhttps://crrev.com/c/2440337/1..4 moves a now static method out of the class.",
+      "revId": "86770b45a5c73b17554c76a8b813b0791a42674b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
