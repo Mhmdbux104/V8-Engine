@@ -34,6 +34,24 @@
       "revId": "f11cf0af46b6ba458268381db179b2c86c1d5874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccf1adcf_e3231006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-09-30T13:58:43Z",
+      "side": 1,
+      "message": "Hi Victor, thanks for your reply. I\u0027m Yu Yin\u0027s coworker, and according to our test on mips64 and x64 platforms(only disable v8_reverse_jsargs), these two tests both failed. It seems that the new added CSA_CHECK would load the parameter from wrong offset, or the offset is right, the parameters were stored to wrong address?\n\nAnd we failed to file a bug, see: https://groups.google.com/g/v8-dev/c/QG6ivqjBpuM. Could you file a bug yourself? Thanks!",
+      "parentUuid": "6cc0cb67_9209aeca",
+      "revId": "f11cf0af46b6ba458268381db179b2c86c1d5874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
