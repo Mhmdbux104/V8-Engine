@@ -691,4 +691,11 @@
   'test-compiler/OptimizedCodeSharing1': [SKIP],
 }],  # variant == nci or variant == nci_as_midtier
 
+################################################################################
+# Bytecode expectations temporarily different with --future and without: v8:9237
+['variant == future', {
+  'test-bytecode-generator/ClassAndSuperClass': [SKIP],
+}]
+
+
 ]
