@@ -56,6 +56,30 @@
       "revId": "e7ff78b60bbf20f64e5389149e048e20a60f45f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbf327c_d6bf1c6e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-09-30T15:49:22Z",
+      "side": 1,
+      "message": "Unfortunately not. The function will be instantiated also for kNoValidation, but it will be unreachable in that code (basically within an \"if (false)\" block).",
+      "parentUuid": "bc3053a6_b1dde0f0",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "e7ff78b60bbf20f64e5389149e048e20a60f45f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
