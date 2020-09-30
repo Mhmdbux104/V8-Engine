@@ -16,6 +16,46 @@
       "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4abb247b_086b0ad6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T05:25:17Z",
+      "side": 1,
+      "message": "I suppose the target can\u0027t ever have type Float32; in that case you could consider removing the condition.",
+      "range": {
+        "startLine": 5254,
+        "startChar": 8,
+        "endLine": 5254,
+        "endChar": 30
+      },
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f90881a_984cd51c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5257,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-09-30T05:25:17Z",
+      "side": 1,
+      "message": "So I guess this would coerce the input to Float64 if it\u0027s not already type float64?",
+      "revId": "3ec7e7dfab702adad59c45a4ae6e41127dbb91ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
