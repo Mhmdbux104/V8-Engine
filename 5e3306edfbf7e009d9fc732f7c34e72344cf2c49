@@ -16,6 +16,23 @@
       "revId": "5e3306edfbf7e009d9fc732f7c34e72344cf2c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d99dcd95_f01d64bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-09-30T12:18:08Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s better than skipping.",
+      "revId": "5e3306edfbf7e009d9fc732f7c34e72344cf2c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
