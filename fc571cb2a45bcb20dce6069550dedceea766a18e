@@ -116,6 +116,24 @@
     },
     {
       "key": {
+        "uuid": "360053d8_cdcb6e83",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-09-30T10:42:59Z",
+      "side": 1,
+      "message": "Two reasons why I prefer doing the deprecated checks later\n1. To keep the common case have fewer checks (possibly it doens\u0027t matter that much since this call is on deferred path).\n\n2. If the map gets deprecated after generating the optimized code and if the incoming map is deprecated and matches the one in feedback vector it is safe to reuse the code. Migrating the incoming map would install a new handler and hence we have to throw away the optimized code. So the current implementation of checking for a match first, would let us reuse optimized code more often. The trade off is that we would migrate the instances with the deprecated map later. This is the current TF behaviour for check maps too, so I thought it would be OK to keep the behaviour as is.\n\nImplementing the checks as a loop would work. Earlier (before we implemented unrolling) for Polymorphic we didn\u0027t need to migrate the instance so a re-check on polymorphic wasn\u0027t necessary. Now we only check for 4 maps now, it might help to migrate the map for polymorphic too.",
+      "parentUuid": "247676ec_1a4703ee",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd73d57c_85bb8198",
         "filename": "src/builtins/ic-dynamic-map-checks.tq",
         "patchSetId": 7
