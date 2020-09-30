@@ -141,6 +141,30 @@
       "revId": "6ceb5653c57041e474444f972a3313f46e360085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca23310d_ae910ee3",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-09-30T09:41:29Z",
+      "side": 1,
+      "message": "Would it make sense to do the following:\n- ASAN: Similar to MSAN just poison as we will anyways crash on acccess\n- Debug builds: Zap on sweep and memset(0) the payload on allocation. I think this is what happens today. We would only need to add a static_assert to the zap value that it safely preserves the lowest bit in a byte as 0 to make sure that any allocation will yield in \"in-construction\" memory.",
+      "parentUuid": "3a385ab6_cbe6e014",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "6ceb5653c57041e474444f972a3313f46e360085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
