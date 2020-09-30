@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4105accd_47c8287f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-09-30T16:54:19Z",
+      "side": 1,
+      "message": "Woops, forgot to link to the line as well.",
+      "parentUuid": "6cfbea3f_945ccedc",
+      "revId": "880a4e58fa65c4f81b2c7af2a7247b2afc016f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "551b7ed7_f98b82a1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
