@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c04fa364_66c10ad2",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T15:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f453300d_99a324e1",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b47df3d1_fff098de",
         "filename": "src/builtins/ic-dynamic-map-checks.tq",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c80ba22a_9a642016",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T15:09:07Z",
+      "side": 1,
+      "message": "Dunno I wanted something to go along with CheckPolymorphicAccess label so I went with PerformPolymorphicAccessCheck.. changed.",
+      "parentUuid": "b47df3d1_fff098de",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "171d2833_14ee26d4",
         "filename": "src/builtins/ic-dynamic-map-checks.tq",
         "patchSetId": 7
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "8e663371_c2f536a3",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T15:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "171d2833_14ee26d4",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42a231d9_842d4862",
         "filename": "src/builtins/ic-dynamic-map-checks.tq",
         "patchSetId": 7
@@ -73,6 +133,24 @@
       "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adf2a8c2_883ad1d7",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T15:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a231d9_842d4862",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -96,6 +174,30 @@
       "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d122f06c_d66d36d7",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T15:09:07Z",
+      "side": 1,
+      "message": "Nope.. It\u0027s the expectedMap, expectedPolymorphicArray or a Symbol. I kinda need something generic here.",
+      "parentUuid": "473afa4e_7db57137",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +236,24 @@
     },
     {
       "key": {
+        "uuid": "0a74a2eb_62af7a14",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T15:09:07Z",
+      "side": 1,
+      "message": "\u003e If the map gets deprecated after generating the optimized code and if the incoming map is deprecated and matches the one in feedback vector it is safe to reuse the code. Migrating the incoming map would install a new handler and hence we have to throw away the optimized code. So the current implementation of checking for a match first, would let us reuse optimized code more often.\n\nThe inlined map check (in EFL::LowerDynamicMapChecks) will handle the case where the initial map is deprecated and the incoming map is deprecated.\n\nI think we should re order this a bit",
+      "parentUuid": "247676ec_1a4703ee",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd73d57c_85bb8198",
         "filename": "src/builtins/ic-dynamic-map-checks.tq",
         "patchSetId": 7
@@ -148,6 +268,24 @@
       "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903d1c9e_b46b355d",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T15:09:07Z",
+      "side": 1,
+      "message": "I think the migration can still fail. See:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/effect-control-linearizer.cc;l\u003d1807-1810;drc\u003d84cf85ac759fedf96ddd050b88e4d8759a9054c4?q\u003dcheckmaps\u0026ss\u003dchromium",
+      "parentUuid": "cd73d57c_85bb8198",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +306,24 @@
     },
     {
       "key": {
+        "uuid": "f6c37116_8348ba23",
+        "filename": "src/builtins/ic.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T15:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac20baf_2aa8b856",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7de8d16d_59da62ac",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 7
@@ -182,6 +338,24 @@
       "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df879df3_a8e2791d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-09-30T15:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de8d16d_59da62ac",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
