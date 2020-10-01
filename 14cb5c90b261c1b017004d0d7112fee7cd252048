@@ -459,6 +459,24 @@
     },
     {
       "key": {
+        "uuid": "027a4889_ec1e9290",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T05:36:13Z",
+      "side": 1,
+      "message": "Yeah that was precisely my point; if we think it cannot happen (and I agree, Initialize must always be called), then we should DCHECK_NOT_NULL(isolate_) here instead of the `if`. The `if` suggests it *can* happen, and if that were the case the refcount would be out of sync.",
+      "parentUuid": "3cc6966c_cc703637",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8c7a393_13afb8de",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 18
