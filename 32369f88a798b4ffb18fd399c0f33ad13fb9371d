@@ -39,6 +39,52 @@
       "revId": "32369f88a798b4ffb18fd399c0f33ad13fb9371d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3659b88_5c3c8052",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28187,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-01T11:22:35Z",
+      "side": 1,
+      "message": "This value is not representable as float, so the test is very obfuscated. Please avoid tests written in such a way. I believe the result should be std::numeric_limits\u003cfloat\u003e::infinity.",
+      "range": {
+        "startLine": 28187,
+        "startChar": 22,
+        "endLine": 28187,
+        "endChar": 56
+      },
+      "revId": "32369f88a798b4ffb18fd399c0f33ad13fb9371d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c880a757_d4d9ddc8",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28190,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-01T11:22:35Z",
+      "side": 1,
+      "message": "There should be no cast to double here, that will propagate everything to double before casting back and obfuscate the test.",
+      "range": {
+        "startLine": 28190,
+        "startChar": 22,
+        "endLine": 28190,
+        "endChar": 41
+      },
+      "revId": "32369f88a798b4ffb18fd399c0f33ad13fb9371d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
