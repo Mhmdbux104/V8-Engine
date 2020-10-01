@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26ca4019_836a580f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 28191,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-01T09:30:14Z",
+      "side": 1,
+      "message": "What I suggested is the other way around.\nWhy these casts to int?\n\nYou should pass in static_cast\u003cdouble\u003e(kMaxSafeFloat) + 2.0\nand expect kMaxSafeFloat + 1.0f",
+      "revId": "670c715ce873da5e4c595b0e44d907a5908bb334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
