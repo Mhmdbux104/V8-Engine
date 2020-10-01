@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aefa6e44_3068f593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-01T16:18:46Z",
+      "side": 1,
+      "message": "Thank you for the CL.",
+      "revId": "9179483f08fcd174cbd8aafe47108427d905efdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee0acf07_d82df1da",
+        "filename": "src/builtins/array-item.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-01T16:18:46Z",
+      "side": 1,
+      "message": "For the 3 implementations, could you link to the appropriate proposal draft section above the built-in? e.g.\n\n// https://tc39.es/proposal-item-method/#sec-array.prototype.item",
+      "revId": "9179483f08fcd174cbd8aafe47108427d905efdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8c857b_56452441",
+        "filename": "src/builtins/typed-array-item.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-01T16:18:46Z",
+      "side": 1,
+      "message": "This should be a call to ValidateTypedArray (there\u0027s a CSA method for that) for the detach check.",
+      "revId": "9179483f08fcd174cbd8aafe47108427d905efdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
