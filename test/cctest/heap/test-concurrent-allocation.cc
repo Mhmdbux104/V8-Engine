@@ -28,6 +28,7 @@
 namespace v8 {
 namespace internal {
 
+namespace {
 void CreateFixedArray(Heap* heap, Address start, int size) {
   HeapObject object = HeapObject::FromAddress(start);
   object.set_map_after_allocation(ReadOnlyRoots(heap).fixed_array_map(),
@@ -38,6 +39,7 @@ void CreateFixedArray(Heap* heap, Address start, int size) {
   MemsetTagged(array.data_start(), ReadOnlyRoots(heap).undefined_value(),
                length);
 }
+}  // namespace
 
 const int kNumIterations = 2000;
 const int kSmallObjectSize = 10 * kTaggedSize;
@@ -249,6 +251,82 @@ UNINITIALIZED_TEST(ConcurrentBlackAllocation) {
     } else {
       CHECK(heap->incremental_marking()->marking_state()->IsBlack(object));
     }
+  }
+
+  isolate->Dispose();
+}
+
+namespace {
+void CreateMap(Heap* heap, Address start) {
+  HeapObject object = HeapObject::FromAddress(start);
+  object.set_map_after_allocation(ReadOnlyRoots(heap).meta_map(),
+                                  SKIP_WRITE_BARRIER);
+  Map map = Map::cast(object);
+  heap->isolate()->factory()->InitializeMap(
+      map, InstanceType::JS_OBJECT_TYPE, 100 * kTaggedSize,
+      ElementsKind::TERMINAL_FAST_ELEMENTS_KIND, 0);
+}
+}  // namespace
+
+class MapSpaceConcurrentAllocationThread final : public v8::base::Thread {
+ public:
+  explicit MapSpaceConcurrentAllocationThread(Heap* heap,
+                                              std::atomic<int>* pending)
+      : v8::base::Thread(base::Thread::Options("ThreadWithLocalHeap")),
+        heap_(heap),
+        pending_(pending) {}
+
+  void Run() override {
+    LocalHeap local_heap(heap_);
+    const int kNumIterations = 10'000;
+
+    for (int i = 0; i < kNumIterations; i++) {
+      Address address = local_heap.AllocateRawOrFail(
+          Map::kSize, AllocationType::kMap, AllocationOrigin::kRuntime,
+          AllocationAlignment::kWordAligned);
+      CreateMap(heap_, address);
+      if (i % 10 == 0) {
+        local_heap.Safepoint();
+      }
+    }
+
+    pending_->fetch_sub(1);
+  }
+
+  Heap* heap_;
+  std::atomic<int>* pending_;
+};
+
+UNINITIALIZED_TEST(ConcurrentAllocationInMapSpace) {
+  FLAG_max_old_space_size = 2;
+  FLAG_concurrent_allocation = true;
+  FLAG_local_heaps = true;
+  FLAG_stress_concurrent_allocation = false;
+
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+
+  std::vector<std::unique_ptr<MapSpaceConcurrentAllocationThread>> threads;
+
+  const int kThreads = 4;
+
+  std::atomic<int> pending(kThreads);
+
+  for (int i = 0; i < kThreads; i++) {
+    auto thread = std::make_unique<MapSpaceConcurrentAllocationThread>(
+        i_isolate->heap(), &pending);
+    CHECK(thread->Start());
+    threads.push_back(std::move(thread));
+  }
+
+  while (pending > 0) {
+    v8::platform::PumpMessageLoop(i::V8::GetCurrentPlatform(), isolate);
+  }
+
+  for (auto& thread : threads) {
+    thread->Join();
   }
 
   isolate->Dispose();
