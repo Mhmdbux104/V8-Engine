@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "234acb58_36539ce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-01T18:26:00Z",
+      "side": 1,
+      "message": "Let\u0027s put off on landing this for now. Firefox landed unflagged in Nightly and found a compat issue: https://bugzilla.mozilla.org/show_bug.cgi?id\u003d1668342",
+      "revId": "83baa7c8ac0ddc0c903836a887fc07bd42025c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
