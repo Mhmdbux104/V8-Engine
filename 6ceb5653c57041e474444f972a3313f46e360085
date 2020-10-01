@@ -189,6 +189,30 @@
       "revId": "6ceb5653c57041e474444f972a3313f46e360085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4582c1f0_13e1dd42",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-01T17:44:33Z",
+      "side": 1,
+      "message": "\u003e Yes, for ASAN we can simply poison ( \u003d memset to 0 ) and rely on crashing on access. It might affect debugging issues but it would definitely work. (Keep in mind that it diverges from from what we have to day in blink.)\n\nWhy would it affect debugging when we anyways crash due to ASAN? I think just doing the same thing as in release configuration + poison should be fine.\n\n\u003e For debug builds we can align with the current blink code and memset on allocation. Why is that better? Are we using the zapping to identify dangling references?\n\nIn Blink we do zapping. https://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/platform/heap/heap_page.h;l\u003d122?q\u003dSET_MEMORY_INACCESSIBLE\u0026ss\u003dchromium\n\nmemset(0) alone on allocation for the payload is okay. However, when we zap during sweeping we need to ensure that the zap value we write can be interpreted as an in-construction object. That is necessary because we only write the in-construction part with relaxed atomics. A write barrier may be reordered before the in-construction initialization and see the zap value to determine in-construction state.",
+      "parentUuid": "b2b8d814_735533a1",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "6ceb5653c57041e474444f972a3313f46e360085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
