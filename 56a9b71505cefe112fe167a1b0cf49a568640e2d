@@ -16,6 +16,75 @@
       "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd8f5dc_b1ce5355",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3548,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-01T14:02:55Z",
+      "side": 1,
+      "message": "Here we return a HeapObject, which is kSerialized like Object with CallHandlerInfo. Then, we need to know for a fact that either:\nA) This is a kNeverSerializedHeapObject\nB) it has been serialized\n\nThen my question is: Are we sure that all values that will either have A) or B)? See an example on the comment below.",
+      "range": {
+        "startLine": 3548,
+        "startChar": 11,
+        "endLine": 3548,
+        "endChar": 24
+      },
+      "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "676d43a9_88ad2237",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-01T14:02:55Z",
+      "side": 1,
+      "message": "For example here we would be returning a FeedbackVector and we will be peeking into it. If this value was present at the beginning, then we would have serialized it in FeedbackCellData::FeedbackCellData [1]. However, value can change after that initial serialization right? If that\u0027s the case, we might be reading a value that does not have the requirements I stated above since A) it won\u0027t be kNeverSerialized, and B) it wouldn\u0027t have been serialized before.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d1395;drc\u003dabab49d930d8455098caef31c55dbb685ab5a0e7",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 68
+      },
+      "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ac18af_2ac660bb",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-01T14:02:55Z",
+      "side": 1,
+      "message": "Can we separate the CheckClosureParameters changes to another CL? It is making it harder to see what\u0027s relevant for skipping serialization.",
+      "range": {
+        "startLine": 316,
+        "startChar": 6,
+        "endLine": 316,
+        "endChar": 28
+      },
+      "revId": "56a9b71505cefe112fe167a1b0cf49a568640e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
