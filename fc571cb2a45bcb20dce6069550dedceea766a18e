@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "9bdf5edf_df89b7a0",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T05:49:06Z",
+      "side": 1,
+      "message": "Ack. Yeah the reason I asked was that AccessCheck already has a (different) meaning in V8 so +1 for the changed name.",
+      "parentUuid": "c80ba22a_9a642016",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "171d2833_14ee26d4",
         "filename": "src/builtins/ic-dynamic-map-checks.tq",
         "patchSetId": 7
@@ -113,6 +137,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "171d2833_14ee26d4",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35e1356a_86320e56",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T05:49:06Z",
+      "side": 1,
+      "message": "(I noticed you changed other spots but left this one. On purpose?)",
+      "parentUuid": "8e663371_c2f536a3",
       "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -283,6 +325,24 @@
       "side": 1,
       "message": "I think the migration can still fail. See:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/effect-control-linearizer.cc;l\u003d1807-1810;drc\u003d84cf85ac759fedf96ddd050b88e4d8759a9054c4?q\u003dcheckmaps\u0026ss\u003dchromium",
       "parentUuid": "cd73d57c_85bb8198",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d6a5825_dbddd7e6",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T05:49:06Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "903d1c9e_b46b355d",
       "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
