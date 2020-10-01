@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3ce15f2_de25357c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-01T15:11:16Z",
+      "side": 1,
+      "message": "Thanks, this looks better. The API still seems reversed, see comment below. Also, the implementation seems quite involved, and I am not sure yet if that\u0027s because it\u0027s a hard problem, or because we are trying to be overly clever in the implementation.\nPlease also check which of the conditions (type checks etc) are actually needed, and which ones could be DCHECKs instead. DCHECKs might help flushing out bugs instead of just hiding them via dynamic checks.\n\nBefore I try further to fully understand the implementation, please address the comments below (mostly, fix the API as proposed (if possible), and add some documentation that will help me and any future reader).",
+      "revId": "4ffcda232484692617efafcf9eddca148fe3736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53b079bf_3645a8a8",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-01T15:11:16Z",
+      "side": 1,
+      "message": "You should use \"FromInt64\" to preserve negative values. The values don\u0027t have a signedness assigned to them, actually, but we also treat 32 bit values as signed values (above).",
+      "range": {
+        "startLine": 336,
+        "startChar": 21,
+        "endLine": 336,
+        "endChar": 31
+      },
+      "revId": "4ffcda232484692617efafcf9eddca148fe3736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f28628_b708fd47",
+        "filename": "src/wasm/wasm-debug.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-01T15:11:16Z",
+      "side": 1,
+      "message": "Please replace this by just a forward declaration (below).",
+      "revId": "4ffcda232484692617efafcf9eddca148fe3736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bed192c_d86e8b89",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-01T15:11:16Z",
+      "side": 1,
+      "message": "Please add some documentation to all methods added here. I am having a hard time trying to understand how they call each other and what the arguments are.",
+      "revId": "4ffcda232484692617efafcf9eddca148fe3736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa85a58d_72f2e168",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2437,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-01T15:11:16Z",
+      "side": 1,
+      "message": "Is this actually possible, or could it be a DCHECK instead? I.e., shouldn\u0027t we pass a Handle instead of MaybeHandle directly?",
+      "revId": "4ffcda232484692617efafcf9eddca148fe3736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6601185_3f939d89",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2438,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-01T15:11:16Z",
+      "side": 1,
+      "message": "Same question here: In which scenario is this actually possible?",
+      "revId": "4ffcda232484692617efafcf9eddca148fe3736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a545a75e_a8d401b6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-01T15:11:16Z",
+      "side": 1,
+      "message": "Could this be a DCHECK instead?",
+      "revId": "4ffcda232484692617efafcf9eddca148fe3736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5571e62d_9f329c3b",
+        "filename": "src/wasm/wasm-js.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-01T15:11:16Z",
+      "side": 1,
+      "message": "This API looks reversed. Can\u0027t we create the API object here (via a single call), and have it call back to the DebugInfo to get the actual data? This would mean to basically put the \"GetAPIObject\" method here (and better rename it to \"GetJSDebugProxy\", or just \"GetDebugProxy\"), receiving a pointer to the DebugInfo and a pointer to the Frame.\nAll the internal implementation details (like GetCallback and HasCallback) should not be exposed here.",
+      "revId": "4ffcda232484692617efafcf9eddca148fe3736b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
