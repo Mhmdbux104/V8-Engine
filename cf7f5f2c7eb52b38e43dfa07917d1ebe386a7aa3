@@ -142,6 +142,30 @@
       "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c51ad1a_ad82118a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10221,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-01T16:22:29Z",
+      "side": 1,
+      "message": "I gave it a second look at this today and we do have some other parameters on get (i.e. Isolate*) and set (WriteBarrierMode). For completeness sake, if we add tag dispatching we would have:\n  type foo(AcquireLoadTag) const;\n  type foo(const Isolate* isolate, AcquireLoadTag) const;\n  void set_foo(type value, ReleaseStoreTag, WriteBarrierMode mode \u003d UPDATE_WRITE_BARRIER);\n\nTemplating would be a similar situation, but moving those acquire/release to templates away from the parameter list.\n\nThe accessors in this CL are all synchronized and we do not have the non-synchronized version of them. If we have these members always synchronized xor non-synchronized, then tag dispatching wouldn\u0027t be that useful. Taking that into account, my vote goes towards having it in the name (e.g. acquire_foo), then tag dispatching, then templates (templates seem harder to reason than tag dispatching).\n\nI\u0027d like to reach a consensus before making a large change like changing to tag dispatching.",
+      "parentUuid": "d9537bc8_3fdb25bd",
+      "range": {
+        "startLine": 10221,
+        "startChar": 22,
+        "endLine": 10221,
+        "endChar": 41
+      },
+      "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
