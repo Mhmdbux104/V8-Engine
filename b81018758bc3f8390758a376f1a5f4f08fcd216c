@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6df39541_1dab1e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-01T20:12:33Z",
+      "side": 1,
+      "message": "Small cleanup to convert all int8_t immediates to uint8_t. The AVX versions were already uint8_t, and the SSE versions had a DCHECK to ensure the int8_t fits in uint8_t, so this makes things more consistent. Ptal, thanks!",
+      "revId": "b81018758bc3f8390758a376f1a5f4f08fcd216c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
