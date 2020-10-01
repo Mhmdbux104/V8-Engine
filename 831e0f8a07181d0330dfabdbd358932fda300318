@@ -56,6 +56,30 @@
       "revId": "831e0f8a07181d0330dfabdbd358932fda300318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec81050_868b77e4",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-10-01T08:47:21Z",
+      "side": 1,
+      "message": "Not all GCs were requested from background threads, so kDefault and kCollection are valid values here. I wanted to make sure with this CHECK that state doesn\u0027t change anymore as soon as we\u0027ve reached kShutdown.",
+      "parentUuid": "43d87aac_d00906a0",
+      "range": {
+        "startLine": 1627,
+        "startChar": 6,
+        "endLine": 1627,
+        "endChar": 14
+      },
+      "revId": "831e0f8a07181d0330dfabdbd358932fda300318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
