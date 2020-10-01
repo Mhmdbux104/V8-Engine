@@ -16,6 +16,69 @@
       "revId": "652c88cb94bcf1b861e17b780213e9535168ae69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2eea0ed_7d502d24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-01T07:10:04Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "652c88cb94bcf1b861e17b780213e9535168ae69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da252fa2_607b5c78",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-01T07:10:04Z",
+      "side": 1,
+      "message": "why not `it-\u003ecode_entry` here and below?",
+      "range": {
+        "startLine": 407,
+        "startChar": 17,
+        "endLine": 407,
+        "endChar": 34
+      },
+      "revId": "652c88cb94bcf1b861e17b780213e9535168ae69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b15959fb_0a225774",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-01T07:10:04Z",
+      "side": 1,
+      "message": "nit: Since we are here, lets follow code style and do\n\n using ProfileStackTrace \u003d std::vector\u003cCodeEntryAndLineNumber\u003e;",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 62
+      },
+      "revId": "652c88cb94bcf1b861e17b780213e9535168ae69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
