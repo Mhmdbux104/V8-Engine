@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45c3524b_f047fd53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-01T15:20:23Z",
+      "side": 1,
+      "message": "Thanks a lot, Georg!\n\n@Toon will you have time to look at this CL too (only the changed comments in include/*)? I\u0027ve fixed the rest of the comments from the review.",
+      "revId": "115d332778c368d1b017d1bfdeab705d80fac731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
