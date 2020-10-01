@@ -33,6 +33,23 @@
       "revId": "8a359d56b9dd77ef6445e7bf0bede6d76907c20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29827a71_22a25778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T05:37:39Z",
+      "side": 1,
+      "message": "PTAL at the comment in the initial CL.\n\nSee also the failures at https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8867724768627786608/+/steps/Mjsunit_-_stress_snapshot/0/logs/regress-487981/0.\n\nWith those addressed, lgtm.",
+      "revId": "8a359d56b9dd77ef6445e7bf0bede6d76907c20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
