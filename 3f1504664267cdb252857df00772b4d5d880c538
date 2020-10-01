@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d5e0a5b_1e262a79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-01T18:54:45Z",
+      "side": 1,
+      "message": "Hello,\n\nRecent change in https://chromium-review.googlesource.com/c/v8/v8/+/2436347 have created\ncompile time errors when using g++ 7.1 and up:\n\n error: enum constant in boolean context [-Werror\u003dint-in-bool-context]\n     const bool at_end \u003d validate \u0026\u0026 pc \u003e\u003d end_;\n\nI have created this issue on gcc bugzilla and have added a flag to disable it on gcc when building V8:\nhttps://gcc.gnu.org/bugzilla/show_bug.cgi?id\u003d97266",
+      "revId": "3f1504664267cdb252857df00772b4d5d880c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
