@@ -35,7 +35,8 @@ LocalHeap::LocalHeap(Heap* heap,
       handles_(new LocalHandles),
       persistent_handles_(std::move(persistent_handles)),
       marking_barrier_(new MarkingBarrier(this)),
-      old_space_allocator_(this, heap->old_space()) {
+      old_space_allocator_(this, heap->old_space()),
+      map_space_allocator_(this, heap->map_space()) {
   heap_->safepoint()->AddLocalHeap(this);
   if (persistent_handles_) {
     persistent_handles_->Attach(this);
@@ -136,18 +137,22 @@ void LocalHeap::EnterSafepoint() {
 
 void LocalHeap::FreeLinearAllocationArea() {
   old_space_allocator_.FreeLinearAllocationArea();
+  map_space_allocator_.FreeLinearAllocationArea();
 }
 
 void LocalHeap::MakeLinearAllocationAreaIterable() {
   old_space_allocator_.MakeLinearAllocationAreaIterable();
+  map_space_allocator_.MakeLinearAllocationAreaIterable();
 }
 
 void LocalHeap::MarkLinearAllocationAreaBlack() {
   old_space_allocator_.MarkLinearAllocationAreaBlack();
+  map_space_allocator_.MarkLinearAllocationAreaBlack();
 }
 
 void LocalHeap::UnmarkLinearAllocationArea() {
   old_space_allocator_.UnmarkLinearAllocationArea();
+  map_space_allocator_.UnmarkLinearAllocationArea();
 }
 
 Address LocalHeap::PerformCollectionAndAllocateAgain(
