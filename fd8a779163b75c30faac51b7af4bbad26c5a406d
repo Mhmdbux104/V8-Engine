@@ -33,6 +33,24 @@
       "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1da874_3baf5fcb",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-01T09:01:52Z",
+      "side": 1,
+      "message": "Thanks! Is there a way to exclude some stress flags? --no-local-heaps is incompatible with --stress-background-compile.",
+      "parentUuid": "98298f90_f667f900",
+      "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
