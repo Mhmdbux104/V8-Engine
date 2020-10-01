@@ -16,6 +16,57 @@
       "revId": "9472dbb3b393fcc59ce9944ec927c4eb9fbf2750",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d5a4a4d_1e78eadc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T05:42:49Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "9472dbb3b393fcc59ce9944ec927c4eb9fbf2750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78470cc1_c870b170",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T05:42:49Z",
+      "side": 1,
+      "message": "Should we DCHECK_EQ(instance_type, map().instance_type()) here?",
+      "revId": "9472dbb3b393fcc59ce9944ec927c4eb9fbf2750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63b96fbe_550a766e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T05:42:49Z",
+      "side": 1,
+      "message": "Also here DCHECK map \u003d\u003d obj.map if that\u0027s expected?",
+      "revId": "9472dbb3b393fcc59ce9944ec927c4eb9fbf2750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
