@@ -16,6 +16,57 @@
       "revId": "156ac073d49feb4def97c040ddb7743a90b92d41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3f39358_5414b669",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 28160,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-01T14:38:10Z",
+      "side": 1,
+      "message": "Please add a test for +0 -\u003e +0 for float and for double.",
+      "revId": "156ac073d49feb4def97c040ddb7743a90b92d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89fb1f51_51372f70",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 28188,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-01T14:38:10Z",
+      "side": 1,
+      "message": "Please add the negative version of this too (resulting in -infinity).",
+      "revId": "156ac073d49feb4def97c040ddb7743a90b92d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "771bace1_4c5fc79a",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 28215,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-01T14:38:10Z",
+      "side": 1,
+      "message": "This test is equivalent to the previous one.",
+      "revId": "156ac073d49feb4def97c040ddb7743a90b92d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
