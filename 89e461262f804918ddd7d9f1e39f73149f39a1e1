@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2088e94f_9620a80b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-01T08:32:20Z",
+      "side": 1,
+      "message": "lgtm, but some questions for my understanding :)",
+      "revId": "89e461262f804918ddd7d9f1e39f73149f39a1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb5e6027_70d82108",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-01T08:32:20Z",
+      "side": 1,
+      "message": "q: Could this now be turned into a `protocol::ListValue*` or is the boolean flag still used for something? (Or do we need \"Set\" semantics here?)",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 687,
+        "endChar": 60
+      },
+      "revId": "89e461262f804918ddd7d9f1e39f73149f39a1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d1d0c72_e15f6aa9",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-01T08:32:20Z",
+      "side": 1,
+      "message": "out of curiosity: Is this line here the reason for the additional test output of tests that weren\u0027t changed? Or where is that output now coming from?",
+      "range": {
+        "startLine": 748,
+        "startChar": 2,
+        "endLine": 748,
+        "endChar": 44
+      },
+      "revId": "89e461262f804918ddd7d9f1e39f73149f39a1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
