@@ -16,6 +16,23 @@
       "revId": "d597c9c27616d1366a412a0d6d82044768155cc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7617bed_4a811deb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T13:02:13Z",
+      "side": 1,
+      "message": "Thanks, lgtm if the fyi bot passes (just added it).",
+      "revId": "d597c9c27616d1366a412a0d6d82044768155cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
