@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31e7aefb_e0eb34be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-01T10:22:06Z",
+      "side": 1,
+      "message": "Thanks, PTAL again.",
+      "revId": "32369f88a798b4ffb18fd399c0f33ad13fb9371d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4015a1f0_069a3a9f",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28186,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-01T10:22:06Z",
+      "side": 1,
+      "message": "According to https://stackoverflow.com/a/25675721, this is benign.",
+      "range": {
+        "startLine": 28186,
+        "startChar": 2,
+        "endLine": 28186,
+        "endChar": 29
+      },
+      "revId": "32369f88a798b4ffb18fd399c0f33ad13fb9371d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
