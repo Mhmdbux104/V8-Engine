@@ -5,6 +5,7 @@
 #include "src/wasm/module-compiler.h"
 
 #include <algorithm>
+#include <atomic>
 #include <queue>
 
 #include "src/api/api-inl.h"
@@ -79,105 +80,24 @@ enum class CompileStrategy : uint8_t {
   kDefault = kEager,
 };
 
-// Background compile jobs hold a shared pointer to this token. The token is
-// used to notify them that they should stop. As soon as they see this (after
-// finishing their current compilation unit), they will stop.
-// This allows to already remove the NativeModule without having to synchronize
-// on background compile jobs.
-class BackgroundCompileToken {
- public:
-  explicit BackgroundCompileToken(
-      const std::shared_ptr<NativeModule>& native_module)
-      : native_module_(native_module) {}
-
-  void Cancel() {
-    base::SharedMutexGuard<base::kExclusive> mutex_guard(
-        &compilation_scope_mutex_);
-    native_module_.reset();
-  }
-
- private:
-  friend class BackgroundCompileScope;
-
-  std::shared_ptr<NativeModule> StartScope() {
-    compilation_scope_mutex_.LockShared();
-    return native_module_.lock();
-  }
-
-  // This private method can only be called via {BackgroundCompileScope}.
-  void SchedulePublishCode(NativeModule* native_module,
-                           std::vector<std::unique_ptr<WasmCode>> codes) {
-    {
-      base::MutexGuard guard(&publish_mutex_);
-      if (publisher_running_) {
-        // Add new code to the queue and return.
-        publish_queue_.reserve(publish_queue_.size() + codes.size());
-        for (auto& c : codes) publish_queue_.emplace_back(std::move(c));
-        return;
-      }
-      publisher_running_ = true;
-    }
-    while (true) {
-      PublishCode(native_module, VectorOf(codes));
-      codes.clear();
-
-      // Keep publishing new code that came in.
-      base::MutexGuard guard(&publish_mutex_);
-      DCHECK(publisher_running_);
-      if (publish_queue_.empty()) {
-        publisher_running_ = false;
-        return;
-      }
-      codes.swap(publish_queue_);
-    }
-  }
-
-  void PublishCode(NativeModule*, Vector<std::unique_ptr<WasmCode>>);
-
-  void ExitScope() { compilation_scope_mutex_.UnlockShared(); }
-
-  // {compilation_scope_mutex_} protects {native_module_}.
-  base::SharedMutex compilation_scope_mutex_;
-  std::weak_ptr<NativeModule> native_module_;
-
-  // {publish_mutex_} protects {publish_queue_} and {publisher_running_}.
-  base::Mutex publish_mutex_;
-  std::vector<std::unique_ptr<WasmCode>> publish_queue_;
-  bool publisher_running_ = false;
-};
-
 class CompilationStateImpl;
 
-// Keep these scopes short, as they hold the mutex of the token, which
-// sequentializes all these scopes. The mutex is also acquired from foreground
-// tasks, which should not be blocked for a long time.
 class BackgroundCompileScope {
  public:
-  explicit BackgroundCompileScope(
-      const std::shared_ptr<BackgroundCompileToken>& token)
-      : token_(token.get()), native_module_(token->StartScope()) {}
+  explicit BackgroundCompileScope(std::weak_ptr<NativeModule> native_module)
+      : native_module_(native_module.lock()) {}
 
-  ~BackgroundCompileScope() { token_->ExitScope(); }
-
-  bool cancelled() const { return native_module_ == nullptr; }
-
-  NativeModule* native_module() {
+  NativeModule* native_module() const {
     DCHECK(!cancelled());
     return native_module_.get();
   }
+  inline CompilationStateImpl* compilation_state() const;
 
-  inline CompilationStateImpl* compilation_state();
-
-  // Call {SchedulePublishCode} via the {BackgroundCompileScope} to guarantee
-  // that the {NativeModule} stays alive.
-  void SchedulePublishCode(std::vector<std::unique_ptr<WasmCode>> codes) {
-    token_->SchedulePublishCode(native_module_.get(), std::move(codes));
-  }
+  bool cancelled() const;  // { return native_module_ == nullptr ||
+                           // compilation_state()->cancelled(); }
 
  private:
-  BackgroundCompileToken* const token_;
-  // Keep the native module alive while in this scope.
-  std::shared_ptr<NativeModule> const native_module_;
+  std::shared_ptr<NativeModule> native_module_;
 };
 
 enum CompileBaselineOnly : bool {
@@ -583,6 +503,8 @@ class CompilationStateImpl {
   CompilationStateImpl(const std::shared_ptr<NativeModule>& native_module,
                        std::shared_ptr<Counters> async_counters);
 
+  bool cancelled() const { return cancelled_.load(std::memory_order_relaxed); }
+
   // Cancel all background compilation, without waiting for compile tasks to
   // finish.
   void CancelCompilation();
@@ -637,6 +559,10 @@ class CompilationStateImpl {
   // needed.
   void ScheduleCompileJobForNewUnits(int new_units);
 
+  // This private method can only be called via {BackgroundCompileScope}.
+  void SchedulePublishCode(std::vector<std::unique_ptr<WasmCode>> codes);
+  void PublishCode(Vector<std::unique_ptr<WasmCode>>);
+
   size_t NumOutstandingCompilations() const;
 
   void SetError();
@@ -685,10 +611,11 @@ class CompilationStateImpl {
   // Hold the {callbacks_mutex_} when calling this method.
   void TriggerCallbacks(base::EnumSet<CompilationEvent> additional_events = {});
 
-  NativeModule* const native_module_;
-  const std::shared_ptr<BackgroundCompileToken> background_compile_token_;
+  std::shared_ptr<NativeModule> const native_module_;
   const CompileMode compile_mode_;
   const std::shared_ptr<Counters> async_counters_;
+
+  std::atomic<bool> cancelled_{false};
 
   // Compilation error, atomically updated. This flag can be updated and read
   // using relaxed semantics.
@@ -739,6 +666,11 @@ class CompilationStateImpl {
   // End of fields protected by {mutex_}.
   //////////////////////////////////////////////////////////////////////////////
 
+  // {publish_mutex_} protects {publish_queue_} and {publisher_running_}.
+  base::Mutex publish_mutex_;
+  std::vector<std::unique_ptr<WasmCode>> publish_queue_;
+  bool publisher_running_ = false;
+
   // This mutex protects the callbacks vector, and the counters used to
   // determine which callbacks to call. The counters plus the callbacks
   // themselves need to be synchronized to ensure correct order of events.
@@ -778,21 +710,12 @@ const CompilationStateImpl* Impl(const CompilationState* compilation_state) {
   return reinterpret_cast<const CompilationStateImpl*>(compilation_state);
 }
 
-CompilationStateImpl* BackgroundCompileScope::compilation_state() {
+CompilationStateImpl* BackgroundCompileScope::compilation_state() const {
   return Impl(native_module()->compilation_state());
 }
 
-void BackgroundCompileToken::PublishCode(
-    NativeModule* native_module, Vector<std::unique_ptr<WasmCode>> code) {
-  WasmCodeRefScope code_ref_scope;
-  std::vector<WasmCode*> published_code = native_module->PublishCode(code);
-  // Defer logging code in case wire bytes were not fully received yet.
-  if (native_module->HasWireBytes()) {
-    native_module->engine()->LogCode(VectorOf(published_code));
-  }
-
-  Impl(native_module->compilation_state())
-      ->OnFinishedUnits(VectorOf(published_code));
+bool BackgroundCompileScope::cancelled() const {
+  return native_module_ == nullptr || compilation_state()->cancelled();
 }
 
 void UpdateFeatureUseCounts(Isolate* isolate, const WasmFeatures& detected) {
@@ -1216,13 +1139,12 @@ void RecordStats(const Code code, Counters* counters) {
 enum CompilationExecutionResult : int8_t { kNoMoreUnits, kYield };
 
 CompilationExecutionResult ExecuteJSToWasmWrapperCompilationUnits(
-    const std::shared_ptr<BackgroundCompileToken>& token,
-    JobDelegate* delegate) {
+    std::weak_ptr<NativeModule> native_module, JobDelegate* delegate) {
   std::shared_ptr<JSToWasmWrapperCompilationUnit> wrapper_unit = nullptr;
   int num_processed_wrappers = 0;
 
   {
-    BackgroundCompileScope compile_scope(token);
+    BackgroundCompileScope compile_scope(native_module);
     if (compile_scope.cancelled()) return kNoMoreUnits;
     wrapper_unit = compile_scope.compilation_state()
                        ->GetNextJSToWasmWrapperCompilationUnit();
@@ -1233,7 +1155,7 @@ CompilationExecutionResult ExecuteJSToWasmWrapperCompilationUnits(
     wrapper_unit->Execute();
     ++num_processed_wrappers;
     bool yield = delegate && delegate->ShouldYield();
-    BackgroundCompileScope compile_scope(token);
+    BackgroundCompileScope compile_scope(native_module);
     if (compile_scope.cancelled()) return kNoMoreUnits;
     if (yield ||
         !(wrapper_unit = compile_scope.compilation_state()
@@ -1247,14 +1169,15 @@ CompilationExecutionResult ExecuteJSToWasmWrapperCompilationUnits(
 
 // Run by the {BackgroundCompileJob} (on any thread).
 CompilationExecutionResult ExecuteCompilationUnits(
-    const std::shared_ptr<BackgroundCompileToken>& token, Counters* counters,
+    std::weak_ptr<NativeModule> native_module, Counters* counters,
     JobDelegate* delegate, CompileBaselineOnly baseline_only) {
   TRACE_EVENT0("v8.wasm", "wasm.ExecuteCompilationUnits");
 
   // Execute JS to Wasm wrapper units first, so that they are ready to be
   // finalized by the main thread when the kFinishedBaselineCompilation event is
   // triggered.
-  if (ExecuteJSToWasmWrapperCompilationUnits(token, delegate) == kYield) {
+  if (ExecuteJSToWasmWrapperCompilationUnits(native_module, delegate) ==
+      kYield) {
     return kYield;
   }
 
@@ -1283,7 +1206,7 @@ CompilationExecutionResult ExecuteCompilationUnits(
   // Preparation (synchronized): Initialize the fields above and get the first
   // compilation unit.
   {
-    BackgroundCompileScope compile_scope(token);
+    BackgroundCompileScope compile_scope(native_module);
     if (compile_scope.cancelled()) return kNoMoreUnits;
     auto* compilation_state = compile_scope.compilation_state();
     env.emplace(compile_scope.native_module()->CreateCompilationEnv());
@@ -1336,7 +1259,8 @@ CompilationExecutionResult ExecuteCompilationUnits(
       }
     }
 
-    compile_scope->SchedulePublishCode(std::move(unpublished_code));
+    compile_scope->compilation_state()->SchedulePublishCode(
+        std::move(unpublished_code));
   };
 
   bool compilation_failed = false;
@@ -1350,7 +1274,7 @@ CompilationExecutionResult ExecuteCompilationUnits(
 
     // (synchronized): Publish the compilation result and get the next unit.
     {
-      BackgroundCompileScope compile_scope(token);
+      BackgroundCompileScope compile_scope(native_module);
       if (compile_scope.cancelled()) return kNoMoreUnits;
       if (!results_to_publish.back().succeeded()) {
         // Compile error.
@@ -1385,7 +1309,10 @@ CompilationExecutionResult ExecuteCompilationUnits(
   // We only get here if compilation failed. Other exits return directly.
   DCHECK(compilation_failed);
   USE(compilation_failed);
-  token->Cancel();
+  auto shared_native_module = native_module.lock();
+  if (shared_native_module)
+    Impl(shared_native_module->compilation_state())->CancelCompilation();
+  ////////////////////////???
   return kNoMoreUnits;
 }
 
@@ -1644,18 +1571,18 @@ void CompileNativeModule(Isolate* isolate,
 class BackgroundCompileJob : public JobTask {
  public:
   explicit BackgroundCompileJob(
-      std::shared_ptr<BackgroundCompileToken> token,
+      std::weak_ptr<NativeModule> native_module,
       std::shared_ptr<Counters> async_counters,
       std::shared_ptr<std::atomic<int>> scheduled_units_approximation,
       size_t max_concurrency)
-      : token_(std::move(token)),
+      : native_module_(native_module),
         async_counters_(std::move(async_counters)),
         scheduled_units_approximation_(
             std::move(scheduled_units_approximation)),
         max_concurrency_(max_concurrency) {}
 
   void Run(JobDelegate* delegate) override {
-    if (ExecuteCompilationUnits(token_, async_counters_.get(), delegate,
+    if (ExecuteCompilationUnits(native_module_, async_counters_.get(), delegate,
                                 kBaselineOrTopTier) == kYield) {
       return;
     }
@@ -1665,7 +1592,7 @@ class BackgroundCompileJob : public JobTask {
     // back if necessary.
     scheduled_units_approximation_->store(0, std::memory_order_relaxed);
 
-    BackgroundCompileScope scope(token_);
+    BackgroundCompileScope scope(native_module_);
     if (scope.cancelled()) return;
     size_t outstanding_units =
         scope.compilation_state()->NumOutstandingCompilations();
@@ -1685,7 +1612,7 @@ class BackgroundCompileJob : public JobTask {
   }
 
  private:
-  const std::shared_ptr<BackgroundCompileToken> token_;
+  const std::weak_ptr<NativeModule> native_module_;
   const std::shared_ptr<Counters> async_counters_;
   const std::shared_ptr<std::atomic<int>> scheduled_units_approximation_;
   const size_t max_concurrency_;
@@ -2806,9 +2733,7 @@ int GetMaxCompileConcurrency() {
 CompilationStateImpl::CompilationStateImpl(
     const std::shared_ptr<NativeModule>& native_module,
     std::shared_ptr<Counters> async_counters)
-    : native_module_(native_module.get()),
-      background_compile_token_(
-          std::make_shared<BackgroundCompileToken>(native_module)),
+    : native_module_(native_module),
       compile_mode_(FLAG_wasm_tier_up &&
                             native_module->module()->origin == kWasmOrigin
                         ? CompileMode::kTiering
@@ -2821,7 +2746,8 @@ CompilationStateImpl::CompilationStateImpl(
                                native_module->num_functions()) {}
 
 void CompilationStateImpl::CancelCompilation() {
-  background_compile_token_->Cancel();
+  cancelled_.store(true, std::memory_order_relaxed);
+  // background_compile_token_->Cancel();
   // No more callbacks after abort.
   base::MutexGuard callbacks_guard(&callbacks_mutex_);
   callbacks_.clear();
@@ -2963,7 +2889,7 @@ void CompilationStateImpl::InitializeRecompilation(
                                                      : ExecutionTier::kTurbofan;
     int imported = module->num_imported_functions;
     // Generate necessary compilation units on the fly.
-    CompilationUnitBuilder builder(native_module_);
+    CompilationUnitBuilder builder(native_module_.get());
     for (int function_index : recompile_function_indexes) {
       DCHECK_LE(imported, function_index);
       int slot_index = function_index - imported;
@@ -3272,15 +3198,53 @@ void CompilationStateImpl::ScheduleCompileJobForNewUnits(int new_units) {
   if (failed()) return;
 
   std::unique_ptr<JobTask> new_compile_job =
-      std::make_unique<BackgroundCompileJob>(
-          background_compile_token_, async_counters_,
-          scheduled_units_approximation_, max_compile_concurrency_);
+      std::make_unique<BackgroundCompileJob>(native_module_, async_counters_,
+                                             scheduled_units_approximation_,
+                                             max_compile_concurrency_);
   // TODO(wasm): Lower priority for TurboFan-only jobs.
   std::shared_ptr<JobHandle> handle = V8::GetCurrentPlatform()->PostJob(
       TaskPriority::kUserVisible, std::move(new_compile_job));
   native_module_->engine()->ShepherdCompileJobHandle(handle);
   current_compile_job_ =
       std::make_unique<ThreadSafeJobHandle>(std::move(handle));
+}
+
+void CompilationStateImpl::SchedulePublishCode(
+    std::vector<std::unique_ptr<WasmCode>> codes) {
+  {
+    base::MutexGuard guard(&publish_mutex_);
+    if (publisher_running_) {
+      // Add new code to the queue and return.
+      publish_queue_.reserve(publish_queue_.size() + codes.size());
+      for (auto& c : codes) publish_queue_.emplace_back(std::move(c));
+      return;
+    }
+    publisher_running_ = true;
+  }
+  while (true) {
+    PublishCode(VectorOf(codes));
+    codes.clear();
+
+    // Keep publishing new code that came in.
+    base::MutexGuard guard(&publish_mutex_);
+    DCHECK(publisher_running_);
+    if (publish_queue_.empty()) {
+      publisher_running_ = false;
+      return;
+    }
+    codes.swap(publish_queue_);
+  }
+}
+
+void CompilationStateImpl::PublishCode(Vector<std::unique_ptr<WasmCode>> code) {
+  WasmCodeRefScope code_ref_scope;
+  std::vector<WasmCode*> published_code = native_module_->PublishCode(code);
+  // Defer logging code in case wire bytes were not fully received yet.
+  if (native_module_->HasWireBytes()) {
+    native_module_->engine()->LogCode(VectorOf(published_code));
+  }
+
+  OnFinishedUnits(VectorOf(published_code));
 }
 
 size_t CompilationStateImpl::NumOutstandingCompilations() const {
@@ -3317,8 +3281,8 @@ void CompilationStateImpl::WaitForCompilationEvent(
   }
 
   constexpr JobDelegate* kNoDelegate = nullptr;
-  ExecuteCompilationUnits(background_compile_token_, async_counters_.get(),
-                          kNoDelegate, kBaselineOnly);
+  ExecuteCompilationUnits(native_module_, async_counters_.get(), kNoDelegate,
+                          kBaselineOnly);
   compilation_event_semaphore->Wait();
 }
 
