@@ -76,6 +76,29 @@
     },
     {
       "key": {
+        "uuid": "05135506_59481fd1",
+        "filename": "src/builtins/typed-array-item.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-01T08:23:26Z",
+      "side": 1,
+      "message": "Ahm, detached typed arrays... What will item() do with a detached typed array, after the detachedness handling has been reworked on the spec side?\n\nCan you add a test for that? (Either in V8 or test262.)",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "cdb0e8cc3aaef7e3e23363e93bc78ed803db9262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "059a65ce_34c45a59",
         "filename": "test/mjsunit/harmony/item-methods.js",
         "patchSetId": 3
