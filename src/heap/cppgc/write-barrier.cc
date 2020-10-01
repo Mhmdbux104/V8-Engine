@@ -30,7 +30,6 @@ void MarkValue(const BasePage* page, MarkerBase* marker, const void* value) {
 #endif
   auto& header =
       const_cast<HeapObjectHeader&>(page->ObjectHeaderFromInnerAddress(value));
-  if (!header.TryMarkAtomic()) return;
 
   DCHECK(marker);
 
@@ -41,6 +40,7 @@ void MarkValue(const BasePage* page, MarkerBase* marker, const void* value) {
     return;
   }
 
+  if (!header.TryMarkAtomic()) return;
   marker->WriteBarrierForObject(header);
 }
 

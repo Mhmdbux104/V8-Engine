@@ -18,5 +18,40 @@ void MarkingWorklists::ClearForTesting() {
   weak_callback_worklist_.Clear();
 }
 
+void MarkingWorklists::NotFullyConstructedWorklist::Push(
+    HeapObjectHeader* object) {
+  DCHECK_NOT_NULL(object);
+  v8::base::MutexGuard guard(&lock_);
+  objects_.insert(object);
+}
+
+std::unordered_set<HeapObjectHeader*>
+MarkingWorklists::NotFullyConstructedWorklist::Extract() {
+  v8::base::MutexGuard guard(&lock_);
+  std::unordered_set<HeapObjectHeader*> extracted = std::move(objects_);
+  objects_.clear();
+  return extracted;
+}
+
+void MarkingWorklists::NotFullyConstructedWorklist::Clear() {
+  v8::base::MutexGuard guard(&lock_);
+  objects_.clear();
+}
+
+bool MarkingWorklists::NotFullyConstructedWorklist::IsEmpty() {
+  v8::base::MutexGuard guard(&lock_);
+  return objects_.empty();
+}
+
+MarkingWorklists::NotFullyConstructedWorklist::~NotFullyConstructedWorklist() {
+  DCHECK(IsEmpty());
+}
+
+bool MarkingWorklists::NotFullyConstructedWorklist::ContainsForTesting(
+    HeapObjectHeader* object) {
+  v8::base::MutexGuard guard(&lock_);
+  return objects_.find(object) != objects_.end();
+}
+
 }  // namespace internal
 }  // namespace cppgc
