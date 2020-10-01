@@ -16,6 +16,75 @@
       "revId": "c330c97ee534163d14bbd4eb6705b4ed0b17afec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eaedf80_aaa4dfc9",
+        "filename": "src/heap/cppgc/marking-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-01T17:34:58Z",
+      "side": 1,
+      "message": "Couldn\u0027t we do MarkNoPush() here to already filter them out immediately?",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "c330c97ee534163d14bbd4eb6705b4ed0b17afec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c567e7f_715abccf",
+        "filename": "src/heap/cppgc/marking-worklists.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-01T17:34:58Z",
+      "side": 1,
+      "message": "Not that it matters: Usually you see the following in the code (that does the same thing)\n  T local;\n  std::swap(local, other);\n  return local;",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "c330c97ee534163d14bbd4eb6705b4ed0b17afec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505fae6b_01e52963",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-01T17:34:58Z",
+      "side": 1,
+      "message": "Why move that below? For the write barrier we can use the regular markbit as it runs on the same thread. (That\u0027s usually the test case that let\u0027s the worklist blow up.)",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "c330c97ee534163d14bbd4eb6705b4ed0b17afec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
