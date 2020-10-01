@@ -477,6 +477,24 @@
     },
     {
       "key": {
+        "uuid": "aeb7a896_84b0e9f2",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T07:21:02Z",
+      "side": 1,
+      "message": "Offline discussion: You\u0027re right the refcount can\u0027t go out of sync since it\u0027s maintained iff the isolate!\u003dnullptr.",
+      "parentUuid": "027a4889_ec1e9290",
+      "revId": "14cb5c90b261c1b017004d0d7112fee7cd252048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8c7a393_13afb8de",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 18
