@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9f6167b_1a363125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2020-10-01T07:07:34Z",
+      "side": 1,
+      "message": "An alternative approach for implementing this would be to add a ObjectVisitor::VisitExternalPointer(host, index) method and call that from the various BodyDescriptor::IterateBody. Then, probably at least the MarkingVisitorBase and SlotSnapshottingVisitor would need to implement the VisitExternalPointer method and mark the entry as alive in the table.",
+      "revId": "97d3c13f8c0c4b8640ad6ddf2c5cd73e3bf2a838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
