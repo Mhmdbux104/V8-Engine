@@ -199,6 +199,11 @@ class Internals {
       kExternalPointerTableBufferOffset + kApiSystemPointerSize;
   static const int kExternalPointerTableCapacityOffset =
       kExternalPointerTableLengthOffset + kApiInt32Size;
+  static const int kExternalPointerTableFreelistHeadOffset =
+      kExternalPointerTableCapacityOffset + kApiInt32Size;
+  static const int kExternalPointerTableEntryPayloadOffset = 0;
+  static const int kExternalPointerTableEntryBitsOffset =
+      kExternalPointerTableEntryPayloadOffset + kApiSystemPointerSize;
 
   static const int kUndefinedValueRootIndex = 4;
   static const int kTheHoleValueRootIndex = 5;

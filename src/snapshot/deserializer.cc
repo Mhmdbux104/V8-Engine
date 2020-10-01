@@ -287,6 +287,9 @@ HeapObject Deserializer::PostProcessNewObject(HeapObject obj,
     // fields in the serializer.
     BytecodeArray bytecode_array = BytecodeArray::cast(obj);
     bytecode_array.set_osr_loop_nesting_level(0);
+  } else if (obj.IsNativeContext()) {
+    NativeContext context = NativeContext::cast(obj);
+    context.AllocateExternalPointerEntries(isolate());
   }
 #ifdef DEBUG
   if (obj.IsDescriptorArray()) {

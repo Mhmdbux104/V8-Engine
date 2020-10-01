@@ -350,6 +350,8 @@ void TurboAssembler::LoadExternalPointerField(Register destination,
   movq(kScratchRegister,
        Operand(kScratchRegister, Internals::kExternalPointerTableBufferOffset));
   movl(destination, field_operand);
+  STATIC_ASSERT(sizeof(ExternalPointerTableEntry) == 16);
+  shlq(destination, Immediate(1));
   movq(destination, Operand(kScratchRegister, destination, times_8, 0));
 #else
   movq(destination, field_operand);

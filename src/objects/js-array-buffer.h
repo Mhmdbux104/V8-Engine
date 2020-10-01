@@ -35,6 +35,7 @@ class JSArrayBuffer
   // store pointer, backing store length, etc.).
   // When sandbox is not enabled, it's a no-op.
   inline void AllocateExternalPointerEntries(Isolate* isolate);
+  inline void MarkExternalPointerTableEntry(Isolate* isolate);
 
   // [byte_length]: length in bytes
   DECL_PRIMITIVE_ACCESSORS(byte_length, size_t)
@@ -269,6 +270,7 @@ class JSTypedArray
   // pointer, offset, length, etc.).
   // When sandbox is not enabled, it's a no-op.
   inline void AllocateExternalPointerEntries(Isolate* isolate);
+  inline void MarkExternalPointerTableEntry(Isolate* isolate);
 
   // Use with care: returns raw pointer into heap.
   inline void* DataPtr();
@@ -355,6 +357,7 @@ class JSDataView
   // offset, length, etc.).
   // When sandbox is not enabled, it's a no-op.
   inline void AllocateExternalPointerEntries(Isolate* isolate);
+  inline void MarkExternalPointerTableEntry(Isolate* isolate);
 
   // Dispatched behavior.
   DECL_PRINTER(JSDataView)

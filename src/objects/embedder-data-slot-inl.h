@@ -40,6 +40,17 @@ void EmbedderDataSlot::AllocateExternalPointerEntry(Isolate* isolate) {
 #endif
 }
 
+void EmbedderDataSlot::MarkExternalPointerTableEntry(Isolate* isolate) {
+#ifdef V8_HEAP_SANDBOX
+  Address raw_value =
+      base::ReadUnalignedValue<uint32_t>(address() + kRawPayloadOffset);
+  uint32_t index = static_cast<uint32_t>(raw_value);
+  if (isolate->external_pointer_table().is_valid_index(index)) {
+    isolate->external_pointer_table().mark(index);
+  }
+#endif
+}
+
 Object EmbedderDataSlot::load_tagged() const {
   return ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Load();
 }
@@ -74,8 +85,7 @@ void EmbedderDataSlot::store_tagged(JSObject object, int embedder_field_index,
       .Relaxed_Store(value);
   WRITE_BARRIER(object, slot_offset + kTaggedPayloadOffset, value);
 #ifdef V8_COMPRESS_POINTERS
-  // See gc_safe_store() for the reasons behind two stores and why the second is
-  // only done if !V8_HEAP_SANDBOX_BOOL
+  // See gc_safe_store() for the reasons behind two stores.
   ObjectSlot(FIELD_ADDR(object, slot_offset + kRawPayloadOffset))
       .Relaxed_Store(Smi::zero());
 #endif
