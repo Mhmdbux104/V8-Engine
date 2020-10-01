@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfa6c7e7_3de2db82",
+        "filename": "src/compiler/backend/arm64/instruction-codes-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-01T19:25:56Z",
+      "side": 1,
+      "message": "Is this the spec\u0027ed name?",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 45
+      },
+      "revId": "a86c3526f6e345889f804a1bf509b4d4901e19ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af27174_7cd3dcd8",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-01T19:25:56Z",
+      "side": 1,
+      "message": "Is Q-format an ARM64 term? If so, the comment seems out of place here. Perhaps just describe the semantics.",
+      "range": {
+        "startLine": 190,
+        "startChar": 44,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "a86c3526f6e345889f804a1bf509b4d4901e19ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
