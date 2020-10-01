@@ -1101,6 +1101,7 @@ class V8_EXPORT_PRIVATE IrOpcode {
       case kJSLoadGlobal:
       case kJSLoadNamed:
       case kJSLoadProperty:
+      case kJSLoadNamedFromSuper:
       case kJSStoreDataPropertyInLiteral:
       case kJSStoreGlobal:
       case kJSStoreInArrayLiteral:

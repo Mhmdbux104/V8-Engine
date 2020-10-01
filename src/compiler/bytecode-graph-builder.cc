@@ -2042,16 +2042,53 @@ void BytecodeGraphBuilder::VisitLdaNamedPropertyNoFeedback() {
 }
 
 void BytecodeGraphBuilder::VisitLdaNamedPropertyFromSuper() {
+  printf("BytecodeGraphBuilder::VisitLdaNamedPropertyFromSuper\n");
   PrepareEagerCheckpoint();
   Node* receiver =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   Node* home_object = environment()->LookupAccumulator();
+
+  /*CallDescriptor::Flags flags = OperatorProperties::HasFrameStateInput(node->op())
+             ? CallDescriptor::kNeedsFrameState
+             : CallDescriptor::kNoFlags;
+
+
+  FrameStateFlagForCall(home_object); // FIXME: prob not right
+  */
+
+/*  CallDescriptor::Flags flags = CallDescriptor::kNeedsFrameState; // FIXME
+  Callable callable = Builtins::CallableFor(isolate(), Builtins::kObjectGetPrototypeOf);
+  const CallInterfaceDescriptor& descriptor = callable.descriptor();
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph_zone(), descriptor, descriptor.GetStackParameterCount(), flags,
+      home_object->op()->properties()); // FIXME: properties prob not right
+  Node* stub_code = jsgraph()->HeapConstant(callable.code());
+
+  Node* call_node = NewNode(common()->Call(call_descriptor), home_object);
+  call_node->InsertInput(graph_zone(), 0, stub_code);
+  Node* home_object_proto = call_node;
+*/
+
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  Node* home_object_map = graph()->NewNode(simplified()->LoadField(AccessBuilder::ForMap()),
+                               home_object);
+
+  Node* home_object_proto = graph()->NewNode(simplified()->LoadField(AccessBuilder::ForMapPrototype()),
+                                 home_object_map);
+
+
+  //auto home_object_prototype = LoadMapPrototype(LoadMap(home_object));
+
+  // FIXME: how to load the prototype?
   NameRef name(broker(),
                bytecode_iterator().GetConstantForIndexOperand(1, isolate()));
-  const Operator* op = javascript()->LoadNamedFromSuper(name.object());
-  // TODO(marja, v8:9237): Use lowering.
-
-  Node* node = NewNode(op, receiver, home_object);
+  FeedbackSource feedback =
+      CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  const Operator* op = javascript()->LoadNamedFromSuper(name.object(), feedback);
+  DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
+  Node* node = NewNode(op, home_object_proto, receiver, feedback_vector_node()); // home object proto here?
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
