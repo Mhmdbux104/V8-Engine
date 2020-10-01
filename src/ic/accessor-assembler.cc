@@ -2794,6 +2794,7 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
 }
 
 void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
+  Print("AccessorAssembler::LoadSuperIC");
   ExitPoint direct_exit(this);
 
   TVARIABLE(MaybeObject, var_handler);
