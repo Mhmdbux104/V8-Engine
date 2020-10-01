@@ -17,6 +17,7 @@
 #include "src/handles/handles.h"
 #include "src/heap/factory.h"
 #include "src/init/v8.h"
+#include "src/objects/js-collection-inl.h"
 #include "src/objects/js-promise-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/templates.h"
@@ -1581,7 +1582,7 @@ constexpr const char* kName_WasmTableObject = "WebAssembly.Table";
   }
 
 void WebAssemblyInstanceGetExports(
-  const v8::FunctionCallbackInfo<v8::Value>& args) {
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
   v8::Isolate* isolate = args.GetIsolate();
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   HandleScope scope(isolate);
@@ -1982,9 +1983,16 @@ void WebAssemblyGlobalType(const v8::FunctionCallbackInfo<v8::Value>& args) {
 // TODO(titzer): we use the API to create the function template because the
 // internal guts are too ugly to replicate here.
 static i::Handle<i::FunctionTemplateInfo> NewFunctionTemplate(
-    i::Isolate* i_isolate, FunctionCallback func, bool has_prototype) {
+    i::Isolate* i_isolate, FunctionCallback func, bool has_prototype,
+    i::MaybeHandle<i::Object> maybe_data) {
   Isolate* isolate = reinterpret_cast<Isolate*>(i_isolate);
-  Local<FunctionTemplate> templ = FunctionTemplate::New(isolate, func);
+  i::Handle<i::Object> data;
+  v8::Local<v8::Value> data_value;
+  if (maybe_data.ToHandle(&data)) {
+    data_value = Utils::ToLocal(data);
+  }
+  Local<FunctionTemplate> templ =
+      FunctionTemplate::New(isolate, func, data_value);
   has_prototype ? templ->ReadOnlyPrototype() : templ->RemovePrototype();
   return v8::Utils::OpenHandle(*templ);
 }
@@ -1998,10 +2006,11 @@ static i::Handle<i::ObjectTemplateInfo> NewObjectTemplate(
 
 namespace internal {
 
-Handle<JSFunction> CreateFunc(Isolate* isolate, Handle<String> name,
-                              FunctionCallback func, bool has_prototype) {
+Handle<JSFunction> CreateFunc(
+    Isolate* isolate, Handle<String> name, FunctionCallback func,
+    bool has_prototype, MaybeHandle<Object> data = MaybeHandle<Object>()) {
   Handle<FunctionTemplateInfo> temp =
-      NewFunctionTemplate(isolate, func, has_prototype);
+      NewFunctionTemplate(isolate, func, has_prototype, data);
   Handle<JSFunction> function =
       ApiNatives::InstantiateFunction(temp, name).ToHandleChecked();
   DCHECK(function->shared().HasSharedName());
@@ -2011,18 +2020,20 @@ Handle<JSFunction> CreateFunc(Isolate* isolate, Handle<String> name,
 Handle<JSFunction> InstallFunc(Isolate* isolate, Handle<JSObject> object,
                                const char* str, FunctionCallback func,
                                int length, bool has_prototype = false,
-                               PropertyAttributes attributes = NONE) {
+                               PropertyAttributes attributes = NONE,
+                               MaybeHandle<Object> data = {}) {
   Handle<String> name = v8_str(isolate, str);
-  Handle<JSFunction> function = CreateFunc(isolate, name, func, has_prototype);
+  Handle<JSFunction> function =
+      CreateFunc(isolate, name, func, has_prototype, data);
   function->shared().set_length(length);
   JSObject::AddProperty(isolate, object, name, function, attributes);
   return function;
 }
 
 Handle<JSFunction> InstallConstructorFunc(Isolate* isolate,
-                                         Handle<JSObject> object,
-                                         const char* str,
-                                         FunctionCallback func) {
+                                          Handle<JSObject> object,
+                                          const char* str,
+                                          FunctionCallback func) {
   return InstallFunc(isolate, object, str, func, 1, true, DONT_ENUM);
 }
 
@@ -2279,6 +2290,283 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   JSObject::AddProperty(isolate, webassembly,
                         isolate->factory()->RuntimeError_string(),
                         runtime_error, DONT_ENUM);
+}
+
+namespace {
+MaybeHandle<Object> SetMapValue(Isolate* isolate, Handle<JSMap> map,
+                                Handle<Object> key, Handle<Object> value) {
+  if (map.is_null() || key.is_null() || value.is_null()) return {};
+  Handle<Object> argv[] = {key, value};
+  return Execution::CallBuiltin(isolate, isolate->map_set(), map,
+                                arraysize(argv), argv);
+}
+
+MaybeHandle<Object> GetMapValue(Isolate* isolate, Handle<JSMap> map,
+                                Handle<Object> key) {
+  if (map.is_null() || key.is_null()) return {};
+  Handle<Object> argv[] = {key};
+  return Execution::CallBuiltin(isolate, isolate->map_get(), map,
+                                arraysize(argv), argv);
+}
+
+base::Optional<int> ResolveValueSelector(
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
+  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
+  if (args.Length() < 2) return {};
+
+  if (!args[1]->IsString()) return {};
+  Handle<String> property = Handle<String>::cast(Utils::OpenHandle(*args[1]));
+
+  // Handle<Object> index_selector;
+  // size_t index;
+  // if (Object::ToNumber(isolate, property).ToHandle(&index_selector) &&
+  //    !index_selector->IsNaN()) {
+  //  int index = NumberToInt32(*index_selector);
+  //  return index;
+  //}
+
+  size_t index = 0;
+  if (property->AsIntegerIndex(&index) && index < kMaxInt) {
+    return static_cast<int>(index);
+  }
+
+  Handle<Object> self = Utils::OpenHandle(*args.This());
+  Handle<Object> name_table;
+  if (!Object::GetProperty(isolate, self,
+                           isolate->factory()->InternalizeUtf8String("names"))
+           .ToHandle(&name_table)) {
+    return {};
+  }
+  if (!name_table->IsJSMap()) return {};
+
+  Handle<Object> object;
+  if (GetMapValue(isolate, Handle<JSMap>::cast(name_table), property)
+          .ToHandle(&object) &&
+      object->IsNumeric()) {
+    return NumberToInt32(*object);
+  }
+  return {};
+}
+
+base::Optional<StackFrameId> GetFrameId(
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
+  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
+  Handle<Object> self = Utils::OpenHandle(*args.This());
+  Handle<Object> frame_id_obj;
+  if (!Object::GetProperty(
+           isolate, self, isolate->factory()->InternalizeUtf8String("frame_id"))
+           .ToHandle(&frame_id_obj)) {
+    return {};
+  }
+  if (!frame_id_obj->IsNumeric()) return {};
+  return static_cast<StackFrameId>(NumberToInt32(*frame_id_obj));
+}
+
+static MaybeHandle<Object> GetBuiltinProperty(
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
+  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
+  Handle<Object> receiver = Utils::OpenHandle(*args[0]);
+  Handle<Object> property = Utils::OpenHandle(*args[1]);
+
+  if (!property->IsName()) return {};
+  Handle<Name> property_name = Handle<Name>::cast(property);
+  size_t index = 0;
+  if (property_name->AsIntegerIndex(&index)) return {};
+
+  Handle<Object> result;
+  if (!Object::GetProperty(isolate, receiver, Handle<Name>::cast(property))
+           .ToHandle(&result) ||
+      result->IsUndefined()) {
+    return {};
+  }
+  return result;
+}
+
+static bool HasBuiltinProperty(
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
+  Handle<Object> result;
+  if (!GetBuiltinProperty(args).ToHandle(&result)) return false;
+  return !result->IsUndefined();
+}
+
+void HandleProxyGet(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  Handle<Object> result;
+  if (GetBuiltinProperty(args).ToHandle(&result)) {
+    args.GetReturnValue().Set(Utils::ToLocal(result));
+    return;
+  }
+
+  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
+  Handle<Object> callback_obj = Utils::OpenHandle(*args.Data());
+  if (!callback_obj->IsForeign()) return;
+  auto callback = reinterpret_cast<WasmJs::GetCallback>(
+      Handle<Foreign>::cast(callback_obj)->foreign_address());
+
+  base::Optional<StackFrameId> frame_id = GetFrameId(args);
+  base::Optional<int> index = ResolveValueSelector(args);
+  if (!frame_id || !index) return;
+
+  if (callback(isolate, *frame_id, *index).ToHandle(&result)) {
+    args.GetReturnValue().Set(Utils::ToLocal(result));
+  }
+}
+
+void HandleProxyHas(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  if (HasBuiltinProperty(args)) {
+    args.GetReturnValue().Set(true);
+    return;
+  }
+
+  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
+  Handle<Object> callback_obj = Utils::OpenHandle(*args.Data());
+  if (!callback_obj->IsForeign()) return;
+  auto callback = reinterpret_cast<WasmJs::HasCallback>(
+      Handle<Foreign>::cast(callback_obj)->foreign_address());
+
+  base::Optional<StackFrameId> frame_id = GetFrameId(args);
+  base::Optional<int> index = ResolveValueSelector(args);
+  if (!frame_id || !index) return;
+
+  args.GetReturnValue().Set(callback(isolate, *frame_id, *index));
+}
+
+MaybeHandle<Object> GetPropertyFromObjectChain(
+    Isolate* isolate, Handle<Object> selector,
+    MaybeHandle<Object> object_chain) {
+  Handle<Object> objects;
+  if (!object_chain.ToHandle(&objects)) return {};
+  if (!objects->IsFixedArray()) return {};
+
+  Handle<FixedArray> objects_array = Handle<FixedArray>::cast(objects);
+
+  for (int i = 0; i < objects_array->length(); ++i) {
+    Handle<Object> object(objects_array->get(i), isolate);
+
+    Handle<Object> result;
+    if (Object::GetProperty(isolate, object, Handle<Name>::cast(selector))
+            .ToHandle(&result) &&
+        !result->IsUndefined()) {
+      return result;
+    }
+
+    if (object->IsJSProxy()) {
+      Handle<Object> handler(Handle<JSProxy>::cast(object)->handler(), isolate);
+      Handle<Object> target(Handle<JSProxy>::cast(object)->target(), isolate);
+      Handle<Object> get_trap;
+      if (!Object::GetProperty(isolate, handler,
+                               isolate->factory()->InternalizeUtf8String("get"))
+               .ToHandle(&get_trap)) {
+        continue;
+      }
+      Handle<Object> argv[] = {target, selector, object};
+      if (Execution::Call(isolate, get_trap, handler, arraysize(argv), argv)
+              .ToHandle(&result) &&
+          !result->IsUndefined()) {
+        return result;
+      }
+    }
+  }
+  return {};
+}
+
+void HandleChainingProxyGet(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  Handle<Object> result;
+  if (GetBuiltinProperty(args).ToHandle(&result)) {
+    args.GetReturnValue().Set(Utils::ToLocal(result));
+    return;
+  }
+
+  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
+  Handle<Object> self = Utils::OpenHandle(*args.This());
+  MaybeHandle<Object> object_chain = Object::GetProperty(
+      isolate, self, isolate->factory()->InternalizeUtf8String("objects"));
+
+  if (GetPropertyFromObjectChain(isolate, Utils::OpenHandle(*args[1]),
+                                 object_chain)
+          .ToHandle(&result)) {
+    args.GetReturnValue().Set(Utils::ToLocal(result));
+  }
+}
+
+void HandleChainingProxyHas(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  if (HasBuiltinProperty(args)) {
+    args.GetReturnValue().Set(true);
+    return;
+  }
+
+  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
+  Handle<Object> self = Utils::OpenHandle(*args.This());
+  MaybeHandle<Object> object_chain = Object::GetProperty(
+      isolate, self, isolate->factory()->InternalizeUtf8String("objects"));
+
+  Handle<Object> result;
+  bool has_property = GetPropertyFromObjectChain(
+                          isolate, Utils::OpenHandle(*args[1]), object_chain)
+                          .ToHandle(&result);
+  args.GetReturnValue().Set(has_property && !result->IsUndefined());
+}
+}  // namespace
+
+Handle<JSMap> WasmJs::GetNameTable(Isolate* isolate,
+                                   const std::vector<Handle<String>>& names) {
+  Factory* factory = isolate->factory();
+  Handle<JSMap> name_table = factory->NewJSMap();
+
+  for (size_t i = 0; i < names.size(); ++i) {
+    SetMapValue(isolate, name_table, names[i], factory->NewNumberFromInt64(i))
+        .Check();
+  }
+  return name_table;
+}
+
+Handle<JSProxy> WasmJs::InstallLazyPropertyProxy(
+    Isolate* isolate, StackFrameId frame_id,
+    const std::vector<Handle<Object>>& objects) {
+  Factory* factory = isolate->factory();
+  Handle<JSObject> target = factory->NewJSObjectWithNullProto();
+  Handle<JSObject> handler = factory->NewJSObjectWithNullProto();
+
+  if (objects.empty() || objects.size() > kMaxInt) {
+    return factory->NewJSProxy(target, handler);
+  }
+
+  int count = static_cast<int>(objects.size());
+  Handle<FixedArray> objects_array = factory->NewFixedArray(count);
+  for (int i = 0; i < count; ++i) {
+    objects_array->set(i, *objects[i]);
+  }
+
+  PropertyAttributes attrs =
+      static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
+  JSObject::AddProperty(isolate, handler, "frame_id",
+                        factory->NewNumberFromInt(frame_id), attrs);
+  JSObject::AddProperty(isolate, handler, "objects", objects_array, attrs);
+
+  InstallFunc(isolate, handler, "get", HandleChainingProxyGet, 3);
+  InstallFunc(isolate, handler, "has", HandleChainingProxyHas, 2);
+
+  return factory->NewJSProxy(target, handler);
+}
+
+Handle<JSProxy> WasmJs::InstallLazyPropertyProxy(
+    Isolate* isolate, StackFrameId frame_id, Handle<JSMap> names,
+    WasmJs::GetCallback get_callback, WasmJs::HasCallback has_callback) {
+  Factory* factory = isolate->factory();
+  Handle<JSObject> target = factory->NewJSObjectWithNullProto();
+  Handle<JSObject> handler = factory->NewJSObjectWithNullProto();
+
+  PropertyAttributes attrs =
+      static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
+  JSObject::AddProperty(isolate, handler, "frame_id",
+                        factory->NewNumberFromInt(frame_id), attrs);
+  JSObject::AddProperty(isolate, handler, "names", names, attrs);
+
+  InstallFunc(isolate, handler, "get", HandleProxyGet, 3, false, READ_ONLY,
+              factory->NewForeign(reinterpret_cast<Address>(get_callback)));
+  InstallFunc(isolate, handler, "has", HandleProxyHas, 2, false, READ_ONLY,
+              factory->NewForeign(reinterpret_cast<Address>(has_callback)));
+
+  return factory->NewJSProxy(target, handler);
 }
 
 #undef ASSIGN

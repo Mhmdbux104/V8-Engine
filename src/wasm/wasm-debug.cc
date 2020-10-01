@@ -10,17 +10,22 @@
 #include "src/base/optional.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/debug/debug-scopes.h"
 #include "src/debug/debug.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
+#include "src/objects/backing-store.h"
+#include "src/objects/bigint.h"
+#include "src/objects/js-collection-inl.h"
 #include "src/wasm/baseline/liftoff-compiler.h"
 #include "src/wasm/baseline/liftoff-register.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/value-type.h"
 #include "src/wasm/wasm-code-manager.h"
+#include "src/wasm/wasm-js.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects-inl.h"
@@ -49,6 +54,22 @@ Handle<String> PrintFToOneByteString(Isolate* isolate, const char* format,
   return internal
              ? isolate->factory()->InternalizeString(name)
              : isolate->factory()->NewStringFromOneByte(name).ToHandleChecked();
+}
+
+template <typename... Args>
+static Handle<String> GetNameOrDefault(Isolate* isolate,
+                                       MaybeHandle<String> maybe_string,
+                                       const char* default_value,
+                                       Args&&... args) {
+  Handle<String> name;
+  if (!maybe_string.ToHandle(&name)) {
+    name = PrintFToOneByteString<true>(isolate, default_value,
+                                       std::forward<Args>(args)...);
+  }
+
+  return isolate->factory()
+      ->NewConsString(isolate->factory()->NewStringFromAsciiChecked("$"), name)
+      .ToHandleChecked();
 }
 
 MaybeHandle<JSObject> CreateFunctionTablesObject(
@@ -305,6 +326,40 @@ Handle<JSObject> GetModuleScopeObject(Handle<WasmInstanceObject> instance) {
   return module_scope_object;
 }
 
+static MaybeHandle<Object> WasmValueToObject(Isolate* isolate,
+                                             WasmValue value) {
+  auto* factory = isolate->factory();
+  switch (value.type().kind()) {
+    case ValueType::kI32:
+      return factory->NewNumberFromInt(value.to_i32());
+    case ValueType::kI64:
+      return BigInt::FromUint64(isolate, value.to_i64());
+    case ValueType::kF32:
+      return factory->NewNumber(value.to_f32());
+    case ValueType::kF64:
+      return factory->NewNumber(value.to_f64());
+    case ValueType::kS128: {
+      Simd128 s128 = value.to_s128();
+      Handle<JSArrayBuffer> buffer;
+      if (!isolate->factory()
+               ->NewJSArrayBufferAndBackingStore(
+                   kSimd128Size, InitializedFlag::kUninitialized)
+               .ToHandle(&buffer)) {
+        break;
+      }
+
+      memcpy(buffer->allocation_base(), s128.bytes(), buffer->byte_length());
+      return isolate->factory()->NewJSTypedArray(kExternalUint8Array, buffer, 0,
+                                                 buffer->byte_length());
+    }
+    case ValueType::kRef:
+      return value.to_externref();
+    default:
+      break;
+  }
+  return {};
+}
+
 class DebugInfoImpl {
  public:
   explicit DebugInfoImpl(NativeModule* native_module)
@@ -338,6 +393,494 @@ class DebugInfoImpl {
     if (num_locals + index >= value_count) return {};
     return GetValue(scope.debug_side_table_entry, num_locals + index, fp,
                     debug_break_fp);
+  }
+
+  static bool HasLocalCallback(Isolate* isolate, StackFrameId frame_id,
+                               int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return false;
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    DebugInfo* debug_info = frame->native_module()->GetDebugInfo();
+    FrameInspectionScope scope(debug_info->impl_.get(), frame->pc());
+    int num_locals = static_cast<int>(scope.debug_side_table->num_locals());
+    return 0 <= index && index < num_locals;
+  }
+
+  static MaybeHandle<Object> GetLocalCallback(Isolate* isolate,
+                                              StackFrameId frame_id,
+                                              int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    DebugInfo* debug_info = frame->native_module()->GetDebugInfo();
+    FrameInspectionScope scope(debug_info->impl_.get(), frame->pc());
+
+    return WasmValueToObject(
+        isolate, debug_info->GetLocalValue(index, frame->pc(), frame->fp(),
+                                           frame->callee_fp()));
+  }
+
+  static bool HasGlobalCallback(Isolate* isolate, StackFrameId frame_id,
+                                int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    const std::vector<WasmGlobal>& globals =
+        frame->wasm_instance().module()->globals;
+    return globals.size() <= kMaxInt && 0 <= index &&
+           index < static_cast<int>(globals.size());
+  }
+
+  static MaybeHandle<Object> GetGlobalCallback(Isolate* isolate,
+                                               StackFrameId frame_id,
+                                               int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    Handle<WasmInstanceObject> instance(frame->wasm_instance(), isolate);
+    const std::vector<WasmGlobal>& globals = instance->module()->globals;
+    if (globals.size() > kMaxInt || 0 > index ||
+        index >= static_cast<int>(globals.size())) {
+      return {};
+    }
+
+    return WasmValueToObject(
+        isolate, WasmInstanceObject::GetGlobalValue(instance, globals[index]));
+  }
+
+  static bool HasMemoryCallback(Isolate* isolate, StackFrameId frame_id,
+                                int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    return index == 0 && frame->wasm_instance().has_memory_object();
+  }
+
+  static MaybeHandle<Object> GetMemoryCallback(Isolate* isolate,
+                                               StackFrameId frame_id,
+                                               int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    WasmInstanceObject instance = frame->wasm_instance();
+    if (index == 0 && instance.has_memory_object()) {
+      return handle(instance.memory_object(), isolate);
+    }
+    return {};
+  }
+
+  static bool HasFunctionCallback(Isolate* isolate, StackFrameId frame_id,
+                                  int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+    const std::vector<WasmFunction>& functions =
+        frame->wasm_instance().module()->functions;
+    return functions.size() <= kMaxInt && 0 <= index &&
+           index < static_cast<int>(functions.size());
+  }
+
+  static MaybeHandle<Object> GetFunctionCallback(Isolate* isolate,
+                                                 StackFrameId frame_id,
+                                                 int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    Handle<WasmInstanceObject> instance(frame->wasm_instance(), isolate);
+    const WasmModule* module = instance->module();
+    const std::vector<WasmFunction>& functions = module->functions;
+    if (functions.size() > kMaxInt || 0 > index ||
+        index > static_cast<int>(functions.size())) {
+      return {};
+    }
+
+    const WasmFunction& function = module->functions.at(index);
+
+    Handle<Code> wrapper =
+        JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
+            isolate, function.sig, module, function.imported);
+
+    Handle<Object> callable = WasmExportedFunction::New(
+        isolate, instance, function.func_index,
+        static_cast<int>(function.sig->parameter_count()), wrapper);
+    return callable;
+  }
+
+  static bool HasTableCallback(Isolate* isolate, StackFrameId frame_id,
+                               int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    Handle<FixedArray> tables(frame->wasm_instance().tables(), isolate);
+    int num_tables = tables->length();
+    if (index < 0 || index >= num_tables) return false;
+
+    Handle<WasmTableObject> func_table(
+        WasmTableObject::cast(tables->get(index)), isolate);
+    return func_table->type().is_reference_to(HeapType::kFunc);
+  }
+
+  static MaybeHandle<Object> GetTableCallback(Isolate* isolate,
+                                              StackFrameId frame_id,
+                                              int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    Handle<FixedArray> tables(frame->wasm_instance().tables(), isolate);
+    int num_tables = tables->length();
+    if (index < 0 || index >= num_tables) return {};
+
+    Handle<WasmTableObject> func_table(
+        WasmTableObject::cast(tables->get(index)), isolate);
+    if (func_table->type().is_reference_to(HeapType::kFunc)) return func_table;
+    return {};
+  }
+
+  static MaybeHandle<Object> GetImportCallback(Isolate* isolate,
+                                               StackFrameId frame_id,
+                                               int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    WasmInstanceObject instance = frame->wasm_instance();
+    const WasmModule* module = instance.module();
+    Handle<WasmModuleObject> module_object(instance.module_object(), isolate);
+    int num_imports = static_cast<int>(module->import_table.size());
+    if (0 > index || index >= num_imports) return {};
+
+    const WasmImport& imp = module->import_table[index];
+    Handle<JSObject> result = isolate->factory()->NewJSObjectWithNullProto();
+    Handle<Object> value = isolate->factory()->NewNumberFromUint(imp.index);
+    switch (imp.kind) {
+      case kExternalFunction:
+        JSObject::AddProperty(isolate, result, "func", value, NONE);
+        return result;
+      case kExternalGlobal:
+        JSObject::AddProperty(isolate, result, "global", value, NONE);
+        return result;
+      case kExternalTable:
+        JSObject::AddProperty(isolate, result, "table", value, NONE);
+        return result;
+      case kExternalMemory:
+        JSObject::AddProperty(isolate, result, "mem", value, NONE);
+        return result;
+      case kExternalException:
+        JSObject::AddProperty(isolate, result, "exn", value, NONE);
+        return result;
+    }
+    return {};
+  }
+
+  static bool HasImportCallback(Isolate* isolate, StackFrameId frame_id,
+                                int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    WasmInstanceObject instance = frame->wasm_instance();
+    const WasmModule* module = instance.module();
+    Handle<WasmModuleObject> module_object(instance.module_object(), isolate);
+    int num_imports = static_cast<int>(module->import_table.size());
+    return 0 <= index && index < num_imports;
+  }
+
+  static MaybeHandle<Object> GetExportCallback(Isolate* isolate,
+                                               StackFrameId frame_id,
+                                               int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    WasmInstanceObject instance = frame->wasm_instance();
+    const WasmModule* module = instance.module();
+    Handle<WasmModuleObject> module_object(instance.module_object(), isolate);
+    int num_exports = static_cast<int>(module->export_table.size());
+    if (0 > index || index >= num_exports) return {};
+
+    const WasmExport& exp = module->export_table[index];
+    Handle<JSObject> result = isolate->factory()->NewJSObjectWithNullProto();
+    Handle<Object> value = isolate->factory()->NewNumberFromUint(exp.index);
+    switch (exp.kind) {
+      case kExternalFunction:
+        JSObject::AddProperty(isolate, result, "func", value, NONE);
+        return result;
+      case kExternalGlobal:
+        JSObject::AddProperty(isolate, result, "global", value, NONE);
+        return result;
+      case kExternalTable:
+        JSObject::AddProperty(isolate, result, "table", value, NONE);
+        return result;
+      case kExternalMemory:
+        JSObject::AddProperty(isolate, result, "mem", value, NONE);
+        return result;
+      case kExternalException:
+        JSObject::AddProperty(isolate, result, "exn", value, NONE);
+        return result;
+    }
+    return {};
+  }
+
+  static bool HasExportCallback(Isolate* isolate, StackFrameId frame_id,
+                                int index) {
+    StackTraceFrameIterator it(isolate, frame_id);
+    if (it.done() || !it.frame()->is_wasm()) return {};
+    WasmFrame* frame = WasmFrame::cast(it.frame());
+
+    WasmInstanceObject instance = frame->wasm_instance();
+    const WasmModule* module = instance.module();
+    Handle<WasmModuleObject> module_object(instance.module_object(), isolate);
+    int num_exports = static_cast<int>(module->export_table.size());
+    return 0 <= index && index < num_exports;
+  }
+
+  Handle<JSMap> GetOrCreateNameTable(
+      Handle<WasmInstanceObject> instance, const char* name,
+      std::vector<Handle<String>> (DebugInfoImpl::*callback)(
+          Handle<WasmInstanceObject>)) {
+    Isolate* isolate = instance->GetIsolate();
+    Handle<Object> tables;
+    Handle<Object> name_table;
+    Handle<String> table_name = isolate->factory()->InternalizeUtf8String(name);
+    bool has_tables =
+        Object::GetProperty(isolate, instance,
+                            isolate->factory()->wasm_api_name_table())
+            .ToHandle(&tables) &&
+        !tables->IsUndefined();
+    if (has_tables && Object::GetProperty(isolate, tables, table_name)
+                          .ToHandle(&name_table)) {
+      if (name_table->IsJSMap()) return Handle<JSMap>::cast(name_table);
+    }
+
+    name_table = WasmJs::GetNameTable(isolate, (this->*callback)(instance));
+    if (has_tables) {
+      Object::SetProperty(isolate, tables, table_name, name_table).Check();
+    }
+    return Handle<JSMap>::cast(name_table);
+  }
+
+  Handle<JSProxy> GetAPIObject(WasmFrame* frame) {
+    Isolate* isolate = frame->isolate();
+    Handle<WasmInstanceObject> instance(frame->wasm_instance(), isolate);
+    Handle<WasmModuleObject> module_object(instance->module_object(), isolate);
+
+    auto stack =
+        PopulateStack(instance, frame->pc(), frame->fp(), frame->callee_fp());
+    auto memories = WasmJs::InstallLazyPropertyProxy(
+        isolate, frame->id(),
+        GetOrCreateNameTable(instance, "memories",
+                             &DebugInfoImpl::GetMemoryNames),
+        GetMemoryCallback, HasMemoryCallback);
+    auto tables = WasmJs::InstallLazyPropertyProxy(
+        isolate, frame->id(),
+        GetOrCreateNameTable(instance, "tables", &DebugInfoImpl::GetTableNames),
+        GetTableCallback, HasTableCallback);
+    auto globals = WasmJs::InstallLazyPropertyProxy(
+        isolate, frame->id(),
+        GetOrCreateNameTable(instance, "globals",
+                             &DebugInfoImpl::GetGlobalNames),
+        GetGlobalCallback, HasGlobalCallback);
+    auto locals = WasmJs::InstallLazyPropertyProxy(
+        isolate, frame->id(),
+        WasmJs::GetNameTable(isolate, GetLocalNames(instance, frame->pc())),
+        GetLocalCallback, HasLocalCallback);
+    auto functions = WasmJs::InstallLazyPropertyProxy(
+        isolate, frame->id(),
+        GetOrCreateNameTable(instance, "functions",
+                             &DebugInfoImpl::GetFunctionNames),
+        GetFunctionCallback, HasFunctionCallback);
+    auto imports = WasmJs::InstallLazyPropertyProxy(
+        isolate, frame->id(),
+        GetOrCreateNameTable(instance, "imports",
+                             &DebugInfoImpl::GetImportNames),
+        GetImportCallback, HasImportCallback);
+    auto exports = WasmJs::InstallLazyPropertyProxy(
+        isolate, frame->id(),
+        GetOrCreateNameTable(instance, "exports",
+                             &DebugInfoImpl::GetExportNames),
+        GetExportCallback, HasExportCallback);
+    auto proxy = WasmJs::InstallLazyPropertyProxy(
+        isolate, frame->id(), {memories, locals, tables, functions, globals});
+
+    CHECK(proxy->target().IsJSObject());
+    Handle<JSObject> target(JSObject::cast(proxy->target()), isolate);
+    JSObject::AddProperty(isolate, target, "memories", memories, READ_ONLY);
+    JSObject::AddProperty(isolate, target, "tables", tables, READ_ONLY);
+    JSObject::AddProperty(isolate, target, "globals", globals, READ_ONLY);
+    JSObject::AddProperty(isolate, target, "locals", locals, READ_ONLY);
+    JSObject::AddProperty(isolate, target, "functions", functions, READ_ONLY);
+    JSObject::AddProperty(isolate, target, "stack", stack, READ_ONLY);
+    JSObject::AddProperty(isolate, target, "imports", imports, READ_ONLY);
+    JSObject::AddProperty(isolate, target, "exports", exports, READ_ONLY);
+
+    return proxy;
+  }
+
+  Handle<JSObject> PopulateStack(Handle<WasmInstanceObject> instance,
+                                 Address pc, Address fp,
+                                 Address debug_break_fp) {
+    FrameInspectionScope scope(this, pc);
+    Isolate* isolate = instance->GetIsolate();
+    Handle<JSObject> stack = isolate->factory()->NewJSObjectWithNullProto();
+
+    if (!scope.is_inspectable()) return stack;
+
+    int num_locals = static_cast<int>(scope.debug_side_table->num_locals());
+    int value_count = scope.debug_side_table_entry->num_values();
+    for (int i = num_locals; i < value_count; ++i) {
+      Handle<Object> value_obj;
+      if (!WasmValueToObject(isolate, GetValue(scope.debug_side_table_entry, i,
+                                               fp, debug_break_fp))
+               .ToHandle(&value_obj)) {
+        continue;
+      }
+      JSObject::AddDataElement(stack, static_cast<uint32_t>(i - num_locals),
+                               value_obj, NONE);
+    }
+    return stack;
+  }
+
+  std::vector<Handle<String>> GetLocalNames(Handle<WasmInstanceObject> instance,
+                                            Address pc) {
+    FrameInspectionScope scope(this, pc);
+    auto* function = &instance->module()->functions[scope.code->index()];
+    int num_locals = static_cast<int>(scope.debug_side_table->num_locals());
+    auto* isolate = instance->GetIsolate();
+
+    std::vector<Handle<String>> names;
+    DCHECK_LE(static_cast<int>(function->sig->parameter_count()), num_locals);
+    for (int i = 0; i < num_locals; ++i) {
+      names.emplace_back(GetNameOrDefault(
+          isolate,
+          GetLocalNameString(isolate, native_module_, function->func_index, i),
+          "var%d", i));
+    }
+
+    return names;
+  }
+
+  std::vector<Handle<String>> GetMemoryNames(
+      Handle<WasmInstanceObject> instance) {
+    Isolate* isolate = instance->GetIsolate();
+
+    std::vector<Handle<String>> names;
+    uint32_t memory_count = instance->has_memory_object() ? 1 : 0;
+    for (uint32_t memory_index = 0; memory_index < memory_count;
+         ++memory_index) {
+      names.emplace_back(
+          GetNameOrDefault(isolate,
+                           WasmInstanceObject::GetMemoryNameOrNull(
+                               isolate, instance, memory_index),
+                           "memory%d", memory_index));
+    }
+
+    return names;
+  }
+
+  std::vector<Handle<String>> GetTableNames(
+      Handle<WasmInstanceObject> instance) {
+    Isolate* isolate = instance->GetIsolate();
+    auto tables = handle(instance->tables(), isolate);
+
+    std::vector<Handle<String>> names;
+    for (int table_index = 0; table_index < tables->length(); ++table_index) {
+      auto func_table =
+          handle(WasmTableObject::cast(tables->get(table_index)), isolate);
+      if (!func_table->type().is_reference_to(HeapType::kFunc)) continue;
+
+      names.emplace_back(
+          GetNameOrDefault(isolate,
+                           WasmInstanceObject::GetTableNameOrNull(
+                               isolate, instance, table_index),
+                           "table%d", table_index));
+    }
+    return names;
+  }
+
+  std::vector<Handle<String>> GetGlobalNames(
+      Handle<WasmInstanceObject> instance) {
+    Isolate* isolate = instance->GetIsolate();
+    auto& globals = instance->module()->globals;
+
+    std::vector<Handle<String>> names;
+    for (uint32_t i = 0; i < globals.size(); ++i) {
+      names.emplace_back(GetNameOrDefault(
+          isolate,
+          WasmInstanceObject::GetGlobalNameOrNull(isolate, instance, i),
+          "global%d", i));
+    }
+
+    return names;
+  }
+
+  std::vector<Handle<String>> GetFunctionNames(
+      Handle<WasmInstanceObject> instance) {
+    Isolate* isolate = instance->GetIsolate();
+    auto* module = instance->module();
+
+    wasm::ModuleWireBytes wire_bytes(
+        instance->module_object().native_module()->wire_bytes());
+
+    std::vector<Handle<String>> names(module->functions.size());
+    for (auto& function : module->functions) {
+      CHECK(function.func_index < names.size());
+      WireBytesRef name_ref = module->lazily_generated_names.LookupFunctionName(
+          wire_bytes, function.func_index, VectorOf(module->export_table));
+      DCHECK(wire_bytes.BoundsCheck(name_ref));
+      Vector<const char> name_vec = wire_bytes.GetNameOrNull(name_ref);
+      names[function.func_index] = GetNameOrDefault(
+          isolate,
+          name_vec.empty() ? MaybeHandle<String>()
+                           : isolate->factory()->NewStringFromUtf8(name_vec),
+          "func%d", function.func_index);
+    }
+
+    return names;
+  }
+
+  std::vector<Handle<String>> GetImportNames(
+      Handle<WasmInstanceObject> instance) {
+    Isolate* isolate = instance->GetIsolate();
+    const WasmModule* module = instance->module();
+    Handle<WasmModuleObject> module_object(instance->module_object(), isolate);
+    int num_imports = static_cast<int>(module->import_table.size());
+
+    std::vector<Handle<String>> names;
+
+    for (int index = 0; index < num_imports; ++index) {
+      const WasmImport& import = module->import_table[index];
+
+      names.emplace_back(WasmModuleObject::ExtractUtf8StringFromModuleBytes(
+          isolate, module_object, import.field_name, kInternalize));
+    }
+    return names;
+  }
+
+  std::vector<Handle<String>> GetExportNames(
+      Handle<WasmInstanceObject> instance) {
+    Isolate* isolate = instance->GetIsolate();
+    const WasmModule* module = instance->module();
+    Handle<WasmModuleObject> module_object(instance->module_object(), isolate);
+    int num_exports = static_cast<int>(module->export_table.size());
+
+    std::vector<Handle<String>> names;
+
+    for (int index = 0; index < num_exports; ++index) {
+      const WasmExport& exp = module->export_table[index];
+
+      names.emplace_back(WasmModuleObject::ExtractUtf8StringFromModuleBytes(
+          isolate, module_object, exp.name, kInternalize));
+    }
+    return names;
   }
 
   Handle<JSObject> GetLocalScopeObject(Isolate* isolate, Address pc, Address fp,
@@ -907,6 +1450,10 @@ int DebugInfo::GetStackDepth(Address pc) { return impl_->GetStackDepth(pc); }
 WasmValue DebugInfo::GetStackValue(int index, Address pc, Address fp,
                                    Address debug_break_fp) {
   return impl_->GetStackValue(index, pc, fp, debug_break_fp);
+}
+
+Handle<JSProxy> DebugInfo::GetAPIObject(WasmFrame* frame) {
+  return impl_->GetAPIObject(frame);
 }
 
 Handle<JSObject> DebugInfo::GetLocalScopeObject(Isolate* isolate, Address pc,
