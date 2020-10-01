@@ -454,3 +454,6 @@ function forceDictionaryMode(obj) {
   obj1.x = "added";
   assertEquals("added", obj1.x);
 })();
+
+
+// FIXME: add a test where the home object's proto changes after optimizing

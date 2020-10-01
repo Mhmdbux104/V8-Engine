@@ -2043,16 +2043,35 @@ void BytecodeGraphBuilder::VisitLdaNamedPropertyNoFeedback() {
 
 void BytecodeGraphBuilder::VisitLdaNamedPropertyFromSuper() {
   PrepareEagerCheckpoint();
+
+  Environment* env = environment();
+  Node* control = env->GetControlDependency();
+  Node* effect = env->GetEffectDependency();
+
   Node* receiver =
-      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+      env->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   Node* home_object = environment()->LookupAccumulator();
+
+  // FIXME: how to load the prototype?
+
+  Node* home_object_map = effect =
+      graph()->NewNode(simplified()->LoadField(AccessBuilder::ForMap()),
+                       home_object, effect, control);
+
+  Node* home_object_proto = effect = graph()->NewNode(
+      simplified()->LoadField(AccessBuilder::ForMapPrototype()),
+      home_object_map, effect, control);
+  env->UpdateEffectDependency(effect);
+
   NameRef name(broker(),
                bytecode_iterator().GetConstantForIndexOperand(1, isolate()));
-  const Operator* op = javascript()->LoadNamedFromSuper(name.object());
-  // TODO(marja, v8:9237): Use lowering.
-
-  Node* node = NewNode(op, receiver, home_object);
-  environment()->BindAccumulator(node, Environment::kAttachFrameState);
+  FeedbackSource feedback =
+      CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  const Operator* op =
+      javascript()->LoadNamedFromSuper(name.object(), feedback);
+  DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
+  Node* node = effect = NewNode(op, home_object_proto, receiver, feedback_vector_node()); // FIXME: effect here?
+  env->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::VisitLdaKeyedProperty() {
