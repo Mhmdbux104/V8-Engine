@@ -316,6 +316,7 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
 }
 
 void JSGenericLowering::LowerJSLoadNamedFromSuper(Node* node) {
+  printf("JSGenericLowering::LowerJSLoadNamedFromSuper\n");
   JSLoadNamedFromSuperNode n(node);
   NamedAccess const& p = n.Parameters();
   node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.name()));
