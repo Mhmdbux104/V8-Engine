@@ -147,6 +147,30 @@
     },
     {
       "key": {
+        "uuid": "dd6ce2b6_f192d724",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-01T12:06:22Z",
+      "side": 1,
+      "message": "If we do that split it may be applied to BytecodeArray\u0027s constant pool. The constant pool itself will not change and if we do GetOrCreateData on all of its entries, we should be able to read it concurrently.",
+      "parentUuid": "e4823cfb_9a3e9c9f",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 10
+      },
+      "revId": "666cf9b3e0bc14f93dc220d3fbe6563bbda8e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "603b923d_a9eae925",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 5
