@@ -50,6 +50,24 @@
       "revId": "8a359d56b9dd77ef6445e7bf0bede6d76907c20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "075be19e_6a644cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-01T05:38:37Z",
+      "side": 1,
+      "message": "(We don\u0027t have a debug fyi bot on cq unfortunately :()",
+      "parentUuid": "29827a71_22a25778",
+      "revId": "8a359d56b9dd77ef6445e7bf0bede6d76907c20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
