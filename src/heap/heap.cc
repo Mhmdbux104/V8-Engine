@@ -5529,6 +5529,11 @@ void Heap::StartTearDown() {
 void Heap::TearDown() {
   DCHECK_EQ(gc_state(), TEAR_DOWN);
 
+  if (FLAG_concurrent_marking || FLAG_parallel_marking) {
+    concurrent_marking_->Join();
+    concurrent_marking_->FlushWeakObjects();
+  }
+
   // It's too late for Heap::Verify() here, as parts of the Isolate are
   // already gone by the time this is called.
 
@@ -5586,6 +5591,7 @@ void Heap::TearDown() {
   scavenger_collector_.reset();
   array_buffer_sweeper_.reset();
   incremental_marking_.reset();
+
   concurrent_marking_.reset();
 
   gc_idle_time_handler_.reset();
