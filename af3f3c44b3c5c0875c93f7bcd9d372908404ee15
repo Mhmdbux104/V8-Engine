@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d06ba75b_f5c919e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-01T15:03:07Z",
+      "side": 1,
+      "message": "So close :p \nDo you think we can have DefaultJobTest-like for this?",
+      "revId": "af3f3c44b3c5c0875c93f7bcd9d372908404ee15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f05107f_c77ea425",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-01T15:03:07Z",
+      "side": 1,
+      "message": "GetMaxConcurrency \u003d\u003d 0",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 56
+      },
+      "revId": "af3f3c44b3c5c0875c93f7bcd9d372908404ee15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
