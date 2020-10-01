@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "2775b0b5_d140b14a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-10-01T14:23:09Z",
+      "side": 1,
+      "message": "Yep, item tests from test262 pass. As for optimization, I am currently planning to benchmark and maybe add some reducer paths after this lands.",
+      "parentUuid": "a20d805d_5bf48329",
+      "revId": "cdb0e8cc3aaef7e3e23363e93bc78ed803db9262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "300e1420_186c95e1",
         "filename": "src/builtins/array-item.tq",
         "patchSetId": 3
@@ -64,6 +82,30 @@
       "writtenOn": "2020-10-01T08:08:59Z",
       "side": 1,
       "message": "Since there\u0027s quite a bit code repetition, I was thinking about how overkill it would be to organize this like:\n\n... ItemFunction(length_getter, value_getter, index) {\n  // Common logic here\n}\n\nArrayPrototypeItem(...) {\n  return ItemFunction(...);\n}\n\nNot sure if that\u0027s possible or how ugly it is with Torque. What do you think?",
+      "range": {
+        "startLine": 6,
+        "startChar": 33,
+        "endLine": 6,
+        "endChar": 51
+      },
+      "revId": "cdb0e8cc3aaef7e3e23363e93bc78ed803db9262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a049386_9ff4e0d6",
+        "filename": "src/builtins/array-item.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-10-01T14:23:09Z",
+      "side": 1,
+      "message": "I considered this, but it\u0027s only like three lines of code that all these have in common, I figured all the setup of a macro wasn\u0027t worth it.",
+      "parentUuid": "300e1420_186c95e1",
       "range": {
         "startLine": 6,
         "startChar": 33,
@@ -99,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "b74fb561_a5093949",
+        "filename": "src/builtins/typed-array-item.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-10-01T14:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05135506_59481fd1",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "cdb0e8cc3aaef7e3e23363e93bc78ed803db9262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "059a65ce_34c45a59",
         "filename": "test/mjsunit/harmony/item-methods.js",
         "patchSetId": 3
@@ -119,6 +185,30 @@
       "revId": "cdb0e8cc3aaef7e3e23363e93bc78ed803db9262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4493f5_1309131b",
+        "filename": "test/mjsunit/harmony/item-methods.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-10-01T14:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "059a65ce_34c45a59",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "cdb0e8cc3aaef7e3e23363e93bc78ed803db9262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
