@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "c7fb3765_5b2d3912",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-10-01T15:23:07Z",
+      "side": 1,
+      "message": "Yes, though your original question is still relevant, as this dictionary just becomes nested into the context one. We do need a \"Set\" semantics, yes, and ListValue would be an option, but it doesn\u0027t offer a remove() method at the moment. IMO abusing dictionary for set is not a big deal considering this is not exposed in the interface -- we just need something that would conveniently round-trip through JSON. BTW, we have some dedicated classes for state management in Blink now (that offer efficient incremental updates as state changes), and would probably like to migrate v8 to these one day, but that would be a different story.",
+      "parentUuid": "fb445d25_f2c5886f",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 687,
+        "endChar": 60
+      },
+      "revId": "89e461262f804918ddd7d9f1e39f73149f39a1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d1d0c72_e15f6aa9",
         "filename": "src/inspector/v8-runtime-agent-impl.cc",
         "patchSetId": 2
@@ -86,6 +110,30 @@
       "revId": "89e461262f804918ddd7d9f1e39f73149f39a1e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc906d2a_8389b961",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2020-10-01T15:23:07Z",
+      "side": 1,
+      "message": "I haven\u0027t checked the test output before doing this, but I hope it is affected -- this is necessary for removeBinding to work and is essentially a replacement for L749 in the old code, but note that we do not use the dictionary in m_state for some of the binding names that wouldn\u0027t make sense after the state transfer to the new process. So this set is essentially a process-local version of state[\"bindings\"].",
+      "parentUuid": "9d1d0c72_e15f6aa9",
+      "range": {
+        "startLine": 748,
+        "startChar": 2,
+        "endLine": 748,
+        "endChar": 44
+      },
+      "revId": "89e461262f804918ddd7d9f1e39f73149f39a1e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
