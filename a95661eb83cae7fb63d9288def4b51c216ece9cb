@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1b7158a1_e9d18d5f",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-02T16:45:46Z",
+      "side": 1,
+      "message": "It\u0027s unsafe because the cast doesn\u0027t to the check (we do the check manually).. the operation itself is safe.",
+      "parentUuid": "5aebb63c_7dd20b0e",
+      "revId": "a95661eb83cae7fb63d9288def4b51c216ece9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f2a4995_8d40b338",
         "filename": "src/builtins/ic-dynamic-map-checks.tq",
         "patchSetId": 10
@@ -50,6 +68,24 @@
       "revId": "a95661eb83cae7fb63d9288def4b51c216ece9cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "805b6092_35cf10d0",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-02T16:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f2a4995_8d40b338",
+      "revId": "a95661eb83cae7fb63d9288def4b51c216ece9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

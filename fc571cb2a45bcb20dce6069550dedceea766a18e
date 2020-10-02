@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "36864797_e85e6206",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-02T16:45:46Z",
+      "side": 1,
+      "message": "\u003e (I noticed you changed other spots but left this one. On purpose?)\n\nI don\u0027t think this is easy to do. Just converting this Cast to UnsafeCast crashes the torque compiler.",
+      "parentUuid": "35e1356a_86320e56",
+      "revId": "fc571cb2a45bcb20dce6069550dedceea766a18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42a231d9_842d4862",
         "filename": "src/builtins/ic-dynamic-map-checks.tq",
         "patchSetId": 7
