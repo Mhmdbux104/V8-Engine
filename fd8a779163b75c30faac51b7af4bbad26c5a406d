@@ -51,6 +51,24 @@
       "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7efc3b3_cc365a0e",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-02T08:04:30Z",
+      "side": 1,
+      "message": "Is it possible to resolve this with an implication in flag definitions? \n\nOtherwise we could add the feature to pass multiple flags in one trial on numfuzz e.g.:\n(0.X, \u0027--no-local-heaps --no-stress-background-compile\u0027),\n\nThat\u0027d require to change this https://source.chromium.org/chromium/chromium/src/+/master:v8/tools/testrunner/testproc/fuzzer.py;l\u003d54?q\u003dtestproc%2Ffuzzer\n\nMaybe into:\nflag_lists \u003d [flags for prob, flags in EXTRA_FLAGS if rng.random() \u003c prob]\nreturn [flag for flags in flag_lists for flag in flags.split()]\n\nTebbie\u0027s feature to fail on incompatible flags is turned off on numfuzz. So the combination --stress-background-compile --no-stress-background-compile should work. It might be useful to add the new double flag in the end of the list, so that it overwrites the other one when it is selected (breaks the alphabetical order, maybe add a comment).",
+      "parentUuid": "9a1da874_3baf5fcb",
+      "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
