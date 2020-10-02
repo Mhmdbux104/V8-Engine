@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "4a780e7c_c7e0f1ce",
+        "filename": "src/heap/cppgc/marking-worklists.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-02T12:39:27Z",
+      "side": 1,
+      "message": "TIL (after some searching): There\u0027s actually a difference with swap: objects_ is guaranteed to be empty not take up space.\n\nclear() does not guarantee resetting capacity, so it may (or may not) clear() the vector to the previous capacity.",
+      "parentUuid": "ff70b7e5_298020fd",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "c330c97ee534163d14bbd4eb6705b4ed0b17afec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "505fae6b_01e52963",
         "filename": "src/heap/cppgc/write-barrier.cc",
         "patchSetId": 4
