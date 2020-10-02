@@ -2901,7 +2901,7 @@ Node* WasmGraphBuilder::BuildIndirectCall(uint32_t table_index,
   // $t <: funcref for all $t: function_type.
   // TODO(7748): Expand this with function subtyping.
   if (env_->module->tables[table_index].type == wasm::kWasmFuncRef) {
-    int32_t expected_sig_id = env_->module->signature_ids[sig_index];
+    int32_t expected_sig_id = env_->module->canonicalized_type_ids[sig_index];
 
     Node* loaded_sig = SetEffect(
         graph()->NewNode(machine->Load(MachineType::Int32()), ift_sig_ids,
