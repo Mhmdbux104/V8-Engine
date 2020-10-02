@@ -283,9 +283,12 @@ struct V8_EXPORT_PRIVATE WasmModule {
   uint32_t num_declared_data_segments = 0;  // From the DataCount section.
   WireBytesRef code = {0, 0};
   WireBytesRef name = {0, 0};
-  std::vector<TypeDefinition> types;    // by type index
-  std::vector<uint8_t> type_kinds;      // by type index
-  std::vector<uint32_t> signature_ids;  // by signature index
+  std::vector<TypeDefinition> types;  // by type index
+  std::vector<uint8_t> type_kinds;    // by type index
+  // Map from each type index to the index of its corresponding canonical type.
+  // Note: right now, only functions are canonicalized, and arrays and structs
+  // map to themselves.
+  std::vector<uint32_t> canonicalized_type_ids;
 
   bool has_type(uint32_t index) const { return index < types.size(); }
 
@@ -293,7 +296,8 @@ struct V8_EXPORT_PRIVATE WasmModule {
     types.push_back(TypeDefinition(sig));
     type_kinds.push_back(kWasmFunctionTypeCode);
     uint32_t canonical_id = sig ? signature_map.FindOrInsert(*sig) : 0;
-    signature_ids.push_back(canonical_id);
+    canonicalized_type_ids.push_back(canonical_id);
+    DCHECK_EQ(types.size(), canonicalized_type_ids.size());
   }
   const FunctionSig* signature(uint32_t index) const {
     DCHECK(type_kinds[index] == kWasmFunctionTypeCode);
@@ -305,6 +309,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
   void add_struct_type(const StructType* type) {
     types.push_back(TypeDefinition(type));
     type_kinds.push_back(kWasmStructTypeCode);
+    canonicalized_type_ids.push_back(static_cast<uint32_t>(types.size() - 1));
   }
   const StructType* struct_type(uint32_t index) const {
     DCHECK(type_kinds[index] == kWasmStructTypeCode);
@@ -316,6 +321,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
   void add_array_type(const ArrayType* type) {
     types.push_back(TypeDefinition(type));
     type_kinds.push_back(kWasmArrayTypeCode);
+    canonicalized_type_ids.push_back(static_cast<uint32_t>(types.size() - 1));
   }
   const ArrayType* array_type(uint32_t index) const {
     DCHECK(type_kinds[index] == kWasmArrayTypeCode);
