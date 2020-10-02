@@ -653,6 +653,23 @@ bool ClassType::HasIndexedFieldsIncludingInParents() const {
   return false;
 }
 
+const Field* ClassType::GetFieldPreceding(size_t field_index) const {
+  if (field_index > 0) {
+    return &fields_[field_index - 1];
+  }
+  if (const ClassType* parent = GetSuperClass()) {
+    return parent->GetFieldPreceding(parent->fields_.size());
+  }
+  return nullptr;
+}
+
+const ClassType* ClassType::GetClassDeclaringField(const Field& f) const {
+  for (const Field& field : fields_) {
+    if (f.name_and_type.name == field.name_and_type.name) return this;
+  }
+  return GetSuperClass()->GetClassDeclaringField(f);
+}
+
 void ClassType::GenerateAccessors() {
   bool at_or_after_indexed_field = false;
   if (const ClassType* parent = GetSuperClass()) {
@@ -660,7 +677,8 @@ void ClassType::GenerateAccessors() {
   }
   // For each field, construct AST snippets that implement a CSA accessor
   // function. The implementation iterator will turn the snippets into code.
-  for (auto& field : fields_) {
+  for (size_t field_index = 0; field_index < fields_.size(); ++field_index) {
+    Field& field = fields_[field_index];
     if (field.name_and_type.type == TypeOracle::GetVoidType()) {
       continue;
     }
@@ -676,34 +694,15 @@ void ClassType::GenerateAccessors() {
     std::string camel_field_name = CamelifyString(field.name_and_type.name);
 
     if (at_or_after_indexed_field) {
-      // Generate a C++ function for getting a slice or reference to this field.
-      // In Torque, this function would be written as
-      // FieldRefClassNameFieldName(o: ClassName) {
-      //   return &o.field_name;
-      // }
-      std::string ref_macro_name = "FieldRef" + this->name() + camel_field_name;
-      Signature ref_signature;
-      ref_signature.parameter_names.push_back(MakeNode<Identifier>("o"));
-      ref_signature.parameter_types.types.push_back(this);
-      ref_signature.parameter_types.var_args = false;
-      // It doesn't really matter whether we say this reference is mutable or
-      // const, because that information is not exposed to the calling C++ code.
-      ref_signature.return_type =
-          field.index
-              ? TypeOracle::GetSliceType(field.name_and_type.type)
-              : TypeOracle::GetConstReferenceType(field.name_and_type.type);
-      Expression* ref_expression = MakeNode<FieldAccessExpression>(
-          parameter, MakeNode<Identifier>(field.name_and_type.name));
-      ref_expression = MakeNode<CallExpression>(
-          MakeNode<IdentifierExpression>(
-              std::vector<std::string>{},
-              MakeNode<Identifier>(std::string{"&"})),
-          std::vector<Expression*>{ref_expression}, std::vector<Identifier*>{});
-      Statement* ref_body = MakeNode<ReturnStatement>(ref_expression);
-      Macro* ref_macro =
-          Declarations::DeclareMacro(ref_macro_name, true, base::nullopt,
-                                     ref_signature, ref_body, base::nullopt);
-      GlobalContext::EnsureInCCOutputList(TorqueMacro::cast(ref_macro));
+      if (!field.index.has_value()) {
+        // There's no fundamental reason we couldn't generate functions to get
+        // references instead of slices, but it's not yet implemented.
+        ReportError(
+            "Torque doesn't yet support non-indexed fields after indexed "
+            "fields");
+      }
+
+      GenerateSliceAccessor(field_index);
     }
 
     // For now, only generate indexed accessors for simple types
@@ -765,6 +764,156 @@ void ClassType::GenerateAccessors() {
                                  false);
     }
   }
+}
+
+void ClassType::GenerateSliceAccessor(size_t field_index) {
+  // Generate a Torque macro for getting a Slice to this field. This macro can
+  // be called by the dot operator for this field. In Torque, this function for
+  // class "ClassName" and field "field_name" and field type "FieldType" would
+  // be written as one of the following:
+  //
+  // If the field has a known offset (in this example, 16):
+  // FieldSliceClassNameFieldName(o: ClassName) {
+  //   return torque_internal::Slice<FieldType> {
+  //     object: o,
+  //     offset: 16,
+  //     length: torque_internal::%IndexedFieldLength<ClassName>(
+  //                 o, "field_name")),
+  //     unsafeMarker: torque_internal::Unsafe {}
+  //   };
+  // }
+  //
+  // If the field has an unknown offset, and the previous field is named p, and
+  // an item in the previous field has size 4:
+  // FieldSliceClassNameFieldName(o: ClassName) {
+  //   const previous = &o.p;
+  //   return torque_internal::Slice<FieldType> {
+  //     object: o,
+  //     offset: previous.offset + 4 * previous.length,
+  //     length: torque_internal::%IndexedFieldLength<ClassName>(
+  //                 o, "field_name")),
+  //     unsafeMarker: torque_internal::Unsafe {}
+  //   };
+  // }
+  const Field& field = fields_[field_index];
+  std::string macro_name =
+      "FieldSlice" + this->name() + CamelifyString(field.name_and_type.name);
+  Signature signature;
+  signature.parameter_names.push_back(MakeNode<Identifier>("o"));
+  IdentifierExpression* parameter =
+      MakeNode<IdentifierExpression>(MakeNode<Identifier>(std::string{"o"}));
+  signature.parameter_types.types.push_back(this);
+  signature.parameter_types.var_args = false;
+  signature.return_type = TypeOracle::GetSliceType(field.name_and_type.type);
+
+  std::vector<Statement*> statements;
+  Expression* offset_expression = nullptr;
+
+  if (field.offset.has_value()) {
+    offset_expression =
+        MakeNode<NumberLiteralExpression>(static_cast<double>(*field.offset));
+  } else {
+    const Field* previous = GetFieldPreceding(field_index);
+    DCHECK_NOT_NULL(previous);
+
+    // o.p
+    Expression* previous_expression = MakeNode<FieldAccessExpression>(
+        parameter, MakeNode<Identifier>(previous->name_and_type.name));
+
+    // &o.p
+    previous_expression = MakeNode<CallExpression>(
+        MakeNode<IdentifierExpression>(std::vector<std::string>{},
+                                       MakeNode<Identifier>("&")),
+        std::vector<Expression*>{previous_expression},
+        std::vector<Identifier*>{});
+
+    // const previous = &o.p;
+    Statement* define_previous = MakeNode<VarDeclarationStatement>(
+        /*const_qualified=*/true, MakeNode<Identifier>("previous"),
+        base::Optional<TypeExpression*>{}, previous_expression);
+    statements.push_back(define_previous);
+
+    // 4
+    size_t previous_element_size;
+    std::tie(previous_element_size, std::ignore) =
+        *SizeOf(previous->name_and_type.type);
+    Expression* previous_element_size_expression =
+        MakeNode<NumberLiteralExpression>(
+            static_cast<double>(previous_element_size));
+
+    // previous.length
+    Expression* previous_length_expression = MakeNode<FieldAccessExpression>(
+        MakeNode<IdentifierExpression>(std::vector<std::string>{},
+                                       MakeNode<Identifier>("previous")),
+        MakeNode<Identifier>("length"));
+
+    // previous.offset
+    Expression* previous_offset_expression = MakeNode<FieldAccessExpression>(
+        MakeNode<IdentifierExpression>(std::vector<std::string>{},
+                                       MakeNode<Identifier>("previous")),
+        MakeNode<Identifier>("offset"));
+
+    // 4 * previous.length
+    // In contrast to the code used for allocation, we don't need overflow
+    // checks here because we already know all the offsets fit into memory.
+    offset_expression = MakeNode<CallExpression>(
+        MakeNode<IdentifierExpression>(std::vector<std::string>{},
+                                       MakeNode<Identifier>("*")),
+        std::vector<Expression*>{previous_element_size_expression,
+                                 previous_length_expression},
+        std::vector<Identifier*>{});
+
+    // previous.offset + 4 * previous.length
+    offset_expression = MakeNode<CallExpression>(
+        MakeNode<IdentifierExpression>(std::vector<std::string>{},
+                                       MakeNode<Identifier>("+")),
+        std::vector<Expression*>{previous_offset_expression, offset_expression},
+        std::vector<Identifier*>{});
+  }
+
+  // torque_internal::%IndexedFieldLength<ClassName>(o, "field_name")
+  Expression* length_expression = MakeNode<CallExpression>(
+      MakeNode<IdentifierExpression>(
+          std::vector<std::string>{"torque_internal"},
+          MakeNode<Identifier>("%IndexedFieldLength"),
+          std::vector<TypeExpression*>{
+              MakeNode<PrecomputedTypeExpression>(this)}),
+      std::vector<Expression*>{
+          parameter, MakeNode<StringLiteralExpression>(
+                         StringLiteralQuote(field.name_and_type.name))},
+      std::vector<Identifier*>{});
+
+  // torque_internal::Unsafe {}
+  Expression* unsafe_expression = MakeNode<StructExpression>(
+      MakeNode<BasicTypeExpression>(std::vector<std::string>{"torque_internal"},
+                                    "Unsafe", std::vector<TypeExpression*>{}),
+      std::vector<NameAndExpression>{});
+
+  // torque_internal::Slice<FieldType> {
+  //   object: o,
+  //   offset: <<offset_expression>>,
+  //   length: torque_internal::%IndexedFieldLength<ClassName>(
+  //               o, "field_name")),
+  //   unsafeMarker: torque_internal::Unsafe {}
+  // }
+  Expression* slice_expression = MakeNode<StructExpression>(
+      MakeNode<BasicTypeExpression>(
+          std::vector<std::string>{"torque_internal"}, "Slice",
+          std::vector<TypeExpression*>{
+              MakeNode<PrecomputedTypeExpression>(field.name_and_type.type)}),
+      std::vector<NameAndExpression>{
+          {MakeNode<Identifier>("object"), parameter},
+          {MakeNode<Identifier>("offset"), offset_expression},
+          {MakeNode<Identifier>("length"), length_expression},
+          {MakeNode<Identifier>("unsafeMarker"), unsafe_expression}});
+
+  statements.push_back(MakeNode<ReturnStatement>(slice_expression));
+  Statement* block =
+      MakeNode<BlockStatement>(/*deferred=*/false, std::move(statements));
+
+  Macro* macro = Declarations::DeclareMacro(macro_name, true, base::nullopt,
+                                            signature, block, base::nullopt);
+  GlobalContext::EnsureInCCOutputList(TorqueMacro::cast(macro));
 }
 
 bool ClassType::HasStaticSize() const {
