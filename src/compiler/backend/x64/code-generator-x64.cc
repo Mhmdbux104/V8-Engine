@@ -379,6 +379,30 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
   }
 }
 
+template <void (TurboAssembler::*f)(XMMRegister, XMMRegister, Register,
+                                    uint8_t),
+          void (TurboAssembler::*g)(XMMRegister, XMMRegister, Operand, uint8_t)>
+void EmitZZZ(Zone* zone, CodeGenerator* codegen, InstructionCode opcode,
+             Instruction* instr, X64OperandConverter i) {
+  TurboAssembler* tasm = codegen->tasm();
+  EmitOOLTrapIfNeeded(zone, codegen, opcode, instr, tasm->pc_offset());
+  XMMRegister dst = i.OutputSimd128Register();
+  XMMRegister src = i.InputSimd128Register(0);
+  uint8_t laneidx = i.InputUint8(1);
+  if (HasAddressingMode(instr)) {
+    (tasm->*g)(dst, src, i.MemoryOperand(2), laneidx);
+    return;
+  }
+  if (instr->InputAt(2)->IsFPRegister()) {
+    tasm->Movq(kScratchRegister, i.InputDoubleRegister(2));
+    (tasm->*f)(dst, src, kScratchRegister, laneidx);
+  } else if (instr->InputAt(2)->IsRegister()) {
+    (tasm->*f)(dst, src, i.InputRegister(2), laneidx);
+  } else {
+    (tasm->*g)(dst, src, i.InputOperand(2), laneidx);
+  }
+}
+
 }  // namespace
 
 #define ASSEMBLE_PINSR(ASM_INSTR)                                     \
@@ -3377,6 +3401,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64Pinsrb: {
+      EmitZZZ<&TurboAssembler::Pinsrb, &TurboAssembler::Pinsrb>(
+          zone(), this, opcode, instr, i);
       ASSEMBLE_PINSR(Pinsrb);
       break;
     }
