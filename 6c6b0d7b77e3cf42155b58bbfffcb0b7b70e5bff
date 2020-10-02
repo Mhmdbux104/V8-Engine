@@ -98,6 +98,24 @@
       "revId": "6c6b0d7b77e3cf42155b58bbfffcb0b7b70e5bff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f85fff8e_954f799b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-02T08:36:17Z",
+      "side": 1,
+      "message": "Yea, feel free to skip them just in the new variant. Or add in the // Flags line the negated version of your flag to neuter these tests.",
+      "parentUuid": "ce46e7c1_945178b6",
+      "revId": "6c6b0d7b77e3cf42155b58bbfffcb0b7b70e5bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
