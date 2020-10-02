@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "705cacf4_9a67bb55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-02T06:45:55Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "3f1504664267cdb252857df00772b4d5d880c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d5e0a5b_1e262a79",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -30,6 +53,23 @@
       "writtenOn": "2020-10-02T05:18:17Z",
       "side": 1,
       "message": "Clemens PTAL",
+      "revId": "3f1504664267cdb252857df00772b4d5d880c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033c38b_ac4bf58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-02T06:45:55Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
       "revId": "3f1504664267cdb252857df00772b4d5d880c538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
