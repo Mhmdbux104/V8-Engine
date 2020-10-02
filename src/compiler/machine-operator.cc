@@ -99,6 +99,25 @@ bool operator!=(LoadTransformParameters lhs, LoadTransformParameters rhs) {
   return !(lhs == rhs);
 }
 
+size_t hash_value(LoadLaneParameters params) {
+  return base::hash_combine(params.kind, params.rep, params.laneidx);
+}
+
+std::ostream& operator<<(std::ostream& os, LoadLaneParameters params) {
+  return os << "(" << params.kind << " " << params.rep << " " << params.laneidx
+            << ")";
+}
+
+LoadLaneParameters const& LoadLaneParametersOf(Operator const* op) {
+  DCHECK_EQ(IrOpcode::kLoadLane, op->opcode());
+  return OpParameter<LoadLaneParameters>(op);
+}
+
+bool operator==(LoadLaneParameters lhs, LoadLaneParameters rhs) {
+  return lhs.kind == rhs.kind && lhs.rep == rhs.rep &&
+         lhs.laneidx == rhs.laneidx;
+}
+
 LoadRepresentation LoadRepresentationOf(Operator const* op) {
   DCHECK(IrOpcode::kLoad == op->opcode() ||
          IrOpcode::kProtectedLoad == op->opcode() ||
@@ -1126,6 +1145,33 @@ const Operator* MachineOperatorBuilder::LoadTransform(
   LOAD_TRANSFORM_LIST(LOAD_TRANSFORM)
 #undef LOAD_TRANSFORM
 #undef LOAD_TRANSFORM_KIND
+  UNREACHABLE();
+}
+
+// TODO(zhin): should we cache this? there are quite a number of operators.
+// since laneidx is part of the operator too.
+const Operator* MachineOperatorBuilder::LoadLane(LoadKind kind,
+                                                 LoadRepresentation rep,
+                                                 uint8_t laneidx) {
+#define LOAD_LANE_KIND(TYPE, KIND)                                           \
+  return zone_->New<Operator1<LoadLaneParameters>>(                          \
+      IrOpcode::kLoadLane,                                                   \
+      kind == LoadKind::kProtected ? Operator::kNoDeopt | Operator::kNoThrow \
+                                   : Operator::kEliminatable,                \
+      "LoadLane", 3, 1, 1, 1, 1, 0, LoadLaneParameters{kind, rep, laneidx});
+
+#define LOAD_LANE(TYPE)           \
+  LOAD_LANE_KIND(TYPE, Normal)    \
+  LOAD_LANE_KIND(TYPE, Unaligned) \
+  LOAD_LANE_KIND(TYPE, Protected)
+
+  LOAD_LANE(Int8)
+  LOAD_LANE(Int16)
+  LOAD_LANE(Int32)
+  LOAD_LANE(Int64)
+
+#undef LOAD_LANE
+#undef LOAD_LANE_KIND
   UNREACHABLE();
 }
 
