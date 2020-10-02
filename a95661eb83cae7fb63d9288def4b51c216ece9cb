@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ec164c7_0a6abcb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-02T07:59:41Z",
+      "side": 1,
+      "message": "Thanks Sathya! lgtm.",
+      "revId": "a95661eb83cae7fb63d9288def4b51c216ece9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aebb63c_7dd20b0e",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-02T07:59:41Z",
+      "side": 1,
+      "message": "why is this unsafe cast? we do check if it is a weak fixedArray on line 40 right?",
+      "revId": "a95661eb83cae7fb63d9288def4b51c216ece9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2a4995_8d40b338",
+        "filename": "src/builtins/ic-dynamic-map-checks.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-02T07:59:41Z",
+      "side": 1,
+      "message": "may be just add given that we already do a map check in the effect control linearizer with the expected  map (or something similar for people like me who might forget we already do the check in ecl :)). TBH, I think we can just drop TODO and just say that it is isn\u0027t important to do a check because we already check for an expected map at the code generation time and the only case is when the newly installed map is also deprecated which shouldn\u0027t happen often. Ofcourse please retain TODO if you want to do more experiments here.",
+      "revId": "a95661eb83cae7fb63d9288def4b51c216ece9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
