@@ -439,7 +439,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
             addr == new_large_object) {
           local_marking_worklists.PushOnHold(object);
         } else {
-          Map map = object.synchronized_map(isolate);
+          Map map = object.acquire_map(isolate);
           if (is_per_context_mode) {
             Address context;
             if (native_context_inferrer.Infer(isolate, map, object, &context)) {
