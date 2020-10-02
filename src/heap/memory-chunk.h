@@ -199,7 +199,7 @@ class MemoryChunk : public BasicMemoryChunk {
   inline AllocationSpace owner_identity() const;
 
   // Emits a memory barrier. For TSAN builds the other thread needs to perform
-  // MemoryChunk::synchronized_heap() to simulate the barrier.
+  // MemoryChunk::acquire_heap() to simulate the barrier.
   void InitializationMemoryFence();
 
   V8_EXPORT_PRIVATE void SetReadable();
