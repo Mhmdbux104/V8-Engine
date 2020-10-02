@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38b36a8c_aff152a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-02T07:11:51Z",
+      "side": 1,
+      "message": "Thanks! LGTM once the comments are addressed.",
+      "revId": "177de9140f0eed7713f51a69b74b32122e4eb8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5743642e_012f8a51",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4764,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-02T07:11:51Z",
+      "side": 1,
+      "message": "As a drive-by fix could you please remove this function and use EmptyLocalMarkingWorklist because they are identical?",
+      "range": {
+        "startLine": 4764,
+        "startChar": 7,
+        "endLine": 4764,
+        "endChar": 27
+      },
+      "revId": "177de9140f0eed7713f51a69b74b32122e4eb8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab594917_60a5e8b5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4901,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-02T07:11:51Z",
+      "side": 1,
+      "message": "I think the DCHECK(worklist.IsEmpty()) is failing because of this early return.\n\nThe worklist may contain objects at the start of the job (because the root marking visitor may add objects).",
+      "range": {
+        "startLine": 4901,
+        "startChar": 4,
+        "endLine": 4901,
+        "endChar": 78
+      },
+      "revId": "177de9140f0eed7713f51a69b74b32122e4eb8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
