@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "75353299_262debd0",
+        "filename": "src/heap/cppgc/marking-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-02T12:29:09Z",
+      "side": 1,
+      "message": "I wanted to mark when popping from the worklist so that marking will be done on the concurrent thread rather than the mutator thread (as it will if we mark here).\nOn second thought, marking when popping means we will need to iterate over more objects during the pop and that we might need more segments overall (which means more locks).\nIf the number of in-construction objects in small, the diff is probably negligible.If we get more in-construction objects than we expect, I now think that not marking here might actually be more expensive overall.",
+      "parentUuid": "8eaedf80_aaa4dfc9",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "c330c97ee534163d14bbd4eb6705b4ed0b17afec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c567e7f_715abccf",
         "filename": "src/heap/cppgc/marking-worklists.cc",
         "patchSetId": 4
@@ -53,6 +77,30 @@
       "writtenOn": "2020-10-01T17:34:58Z",
       "side": 1,
       "message": "Not that it matters: Usually you see the following in the code (that does the same thing)\n  T local;\n  std::swap(local, other);\n  return local;",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "c330c97ee534163d14bbd4eb6705b4ed0b17afec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff70b7e5_298020fd",
+        "filename": "src/heap/cppgc/marking-worklists.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-02T12:29:09Z",
+      "side": 1,
+      "message": "In this case, I believe moving should be a bit faster than swapping.",
+      "parentUuid": "3c567e7f_715abccf",
       "range": {
         "startLine": 31,
         "startChar": 7,
@@ -85,6 +133,30 @@
       "revId": "c330c97ee534163d14bbd4eb6705b4ed0b17afec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2469df04_0bc6dc80",
+        "filename": "src/heap/cppgc/write-barrier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-02T12:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "505fae6b_01e52963",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "c330c97ee534163d14bbd4eb6705b4ed0b17afec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
