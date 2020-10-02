@@ -14,6 +14,7 @@
 #include "include/cppgc/platform.h"
 #include "src/base/logging.h"
 #include "src/base/platform/mutex.h"
+#include "src/base/sys-info.h"
 
 namespace cppgc {
 namespace internal {
@@ -48,73 +49,110 @@ class DefaultJobImpl {
 
   ~DefaultJobImpl() {
     Cancel();
-    DCHECK_EQ(0, active_threads_.load(std::memory_order_relaxed));
+    {
+      v8::base::MutexGuard guard(&active_threads_lock_);
+      DCHECK_EQ(0, active_threads_);
+    }
   }
 
   void NotifyConcurrencyIncrease();
 
   void Join() {
-    for (std::shared_ptr<Thread>& thread : job_threads_) thread->Join();
-    job_threads_.clear();
-    can_run_.store(false, std::memory_order_relaxed);
+    if (IsJoined()) return;
+    ++max_supported_threads_;
+    if (ComputeNumUnusedThreads() > 0) RunJobTask(true);
+    WaitOnAllThreads();
   }
 
   void Cancel() {
-    can_run_.store(false, std::memory_order_relaxed);
-    Join();
+    is_cancelled_.store(true, std::memory_order_relaxed);
+    WaitOnAllThreads();
   }
 
-  bool IsCompleted() const { return !IsRunning(); }
-  bool IsRunning() const {
-    uint8_t active_threads = active_threads_.load(std::memory_order_relaxed);
-    return (active_threads + job_task_->GetMaxConcurrency(active_threads)) > 0;
+  bool IsCompleted() {
+    v8::base::MutexGuard guard(&active_threads_lock_);
+    return (active_threads_ == 0) &&
+           (job_task_->GetMaxConcurrency(active_threads_) == 0);
   }
+  bool IsRunning() { return !is_joined_.load(std::memory_order_relaxed); }
 
-  bool CanRun() const { return can_run_.load(std::memory_order_relaxed); }
-
-  void RunJobTask() {
+  void RunJobTask(bool is_joining_thread = false) {
     DCHECK_NOT_NULL(job_task_);
-    NotifyJobThreadStart();
-    JobDelegate delegate(this);
+    JobDelegate delegate(this, is_joining_thread);
     job_task_->Run(&delegate);
-    NotifyJobThreadEnd();
+    if (!is_joining_thread) {
+      v8::base::MutexGuard guard(&active_threads_lock_);
+      --active_threads_;
+    }
   }
 
  protected:
   virtual std::shared_ptr<Thread> CreateThread(DefaultJobImpl*) = 0;
 
-  void NotifyJobThreadStart() {
-    active_threads_.fetch_add(1, std::memory_order_relaxed);
-  }
-  void NotifyJobThreadEnd() {
-    active_threads_.fetch_sub(1, std::memory_order_relaxed);
+  void WaitOnAllThreads() {
+    for (std::shared_ptr<Thread>& thread : job_threads_) thread->Join();
+    job_threads_.clear();
+    is_joined_.store(true, std::memory_order_relaxed);
   }
 
-  void GuaranteeAvailableIds(uint8_t max_threads) {
-    if (max_threads <= highest_thread_count_) return;
+  bool IsCancelled() const {
+    return is_cancelled_.load(std::memory_order_relaxed);
+  }
+  bool IsJoined() const { return is_joined_.load(std::memory_order_relaxed); }
+
+  void GuaranteeAvailableIds(size_t max_threads) {
+    if (max_threads <= available_ids_count_) return;
     v8::base::MutexGuard guard(&ids_lock_);
-    while (highest_thread_count_ < max_threads) {
-      available_ids_.push_back(++highest_thread_count_);
+    while (available_ids_count_ < max_threads) {
+      available_ids_.push_back(available_ids_count_++);
     }
+  }
+
+  size_t ComputeNumUnusedThreads() {
+    size_t current_active_threads;
+    size_t max_threads;
+    {
+      v8::base::MutexGuard guard(&active_threads_lock_);
+      current_active_threads = active_threads_;
+      max_threads =
+          std::min(max_supported_threads_,
+                   job_task_->GetMaxConcurrency(current_active_threads));
+    }
+    if (current_active_threads == 0) {
+      job_threads_.clear();
+    }
+    if (current_active_threads >= max_threads) return 0;
+    DCHECK_LT(max_threads, std::numeric_limits<size_t>::max());
+    GuaranteeAvailableIds(max_threads);
+    return max_threads - current_active_threads;
   }
 
   std::unique_ptr<cppgc::JobTask> job_task_;
   std::vector<std::shared_ptr<Thread>> job_threads_;
-  std::atomic_bool can_run_{true};
-  std::atomic<uint8_t> active_threads_{0};
+  std::atomic_bool is_cancelled_{false};
+  std::atomic_bool is_joined_{false};
+  size_t max_supported_threads_ = v8::base::SysInfo::NumberOfProcessors() - 1;
+
+  // Active threads accounting.
+  v8::base::Mutex active_threads_lock_;
+  size_t active_threads_ = 0;
 
   // Task id management.
   v8::base::Mutex ids_lock_;
   std::vector<uint8_t> available_ids_;
-  uint8_t highest_thread_count_ = -1;
+  size_t available_ids_count_ = 0;
 };
 
 template <typename Thread>
 class DefaultJobImpl<Thread>::JobDelegate final : public cppgc::JobDelegate {
  public:
-  explicit JobDelegate(DefaultJobImpl* job) : job_(job) {}
+  explicit JobDelegate(DefaultJobImpl* job, bool is_joining_thread = false)
+      : job_(job), is_joining_thread_(is_joining_thread) {}
   ~JobDelegate() { ReleaseTaskId(); }
-  bool ShouldYield() override { return !job_->CanRun(); }
+  bool ShouldYield() override {
+    DCHECK(!job_->IsJoined());
+    return job_->IsCancelled();
+  }
   void NotifyConcurrencyIncrease() override {
     job_->NotifyConcurrencyIncrease();
   }
@@ -122,11 +160,13 @@ class DefaultJobImpl<Thread>::JobDelegate final : public cppgc::JobDelegate {
     AcquireTaskId();
     return job_thread_id_;
   }
+  bool IsJoiningThread() const override { return is_joining_thread_; }
 
  private:
   void AcquireTaskId() {
     if (job_thread_id_ != kInvalidTaskId) return;
     v8::base::MutexGuard guard(&job_->ids_lock_);
+    DCHECK(!job_->available_ids_.empty());
     job_thread_id_ = job_->available_ids_.back();
     DCHECK_NE(kInvalidTaskId, job_thread_id_);
     job_->available_ids_.pop_back();
@@ -138,23 +178,21 @@ class DefaultJobImpl<Thread>::JobDelegate final : public cppgc::JobDelegate {
   }
 
   DefaultJobImpl* const job_;
+  const bool is_joining_thread_;
   static constexpr uint8_t kInvalidTaskId = std::numeric_limits<uint8_t>::max();
   uint8_t job_thread_id_ = kInvalidTaskId;
 };
 
 template <typename Thread>
 void DefaultJobImpl<Thread>::NotifyConcurrencyIncrease() {
-  DCHECK(CanRun());
-  static const size_t kMaxThreads = Thread::GetMaxSupportedConcurrency();
-  uint8_t current_active_threads =
-      active_threads_.load(std::memory_order_relaxed);
-  size_t max_threads = std::min(
-      kMaxThreads, job_task_->GetMaxConcurrency(current_active_threads));
-  if (current_active_threads >= max_threads) return;
-  DCHECK_LT(max_threads, std::numeric_limits<uint8_t>::max());
-  GuaranteeAvailableIds(max_threads);
-  for (uint8_t new_threads = max_threads - current_active_threads;
-       new_threads > 0; --new_threads) {
+  DCHECK(!IsCancelled());
+  DCHECK(!IsJoined());
+  size_t new_threads = ComputeNumUnusedThreads();
+  {
+    v8::base::MutexGuard guard(&active_threads_lock_);
+    active_threads_ += new_threads;
+  }
+  for (; new_threads > 0; --new_threads) {
     std::shared_ptr<Thread> thread = CreateThread(this);
     job_threads_.push_back(thread);
   }
@@ -166,6 +204,9 @@ class DefaultJobImpl<Thread>::JobHandle final : public cppgc::JobHandle {
   explicit JobHandle(std::shared_ptr<DefaultJobImpl> job)
       : job_(std::move(job)) {
     DCHECK_NOT_NULL(job_);
+  }
+  ~JobHandle() {
+    if (job_) DCHECK(job_->IsJoined());
   }
 
   void NotifyConcurrencyIncrease() override {

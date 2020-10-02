@@ -26,10 +26,6 @@ class DefaultJobThread final : private std::thread {
   ~DefaultJobThread() { DCHECK(!joinable()); }
 
   void Join() { join(); }
-
-  static size_t GetMaxSupportedConcurrency() {
-    return v8::base::SysInfo::NumberOfProcessors() - 1;
-  }
 };
 }  // namespace
 
