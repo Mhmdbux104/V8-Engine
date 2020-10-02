@@ -214,6 +214,30 @@
       "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a17eb68_73c2dc0f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10221,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-02T10:49:56Z",
+      "side": 1,
+      "message": "Implemented tag dispatching. Turns out we did have a case where we sometimes do relaxed and sometimes to acquire/relase: Map::instance_descriptors. So I went ahead and created the relaxed version as well.\n\nI am running in the bots, since it is passing locally for x64 release. Hopefully it will also be green for x64 relaxed 🥁.",
+      "parentUuid": "0926f3db_c3f2d357",
+      "range": {
+        "startLine": 10221,
+        "startChar": 22,
+        "endLine": 10221,
+        "endChar": 41
+      },
+      "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
