@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ab7c0d8_20cb8820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-02T11:50:10Z",
+      "side": 1,
+      "message": "Thanks for pointing out the tests. I created a version of them to the cppgc DefaultJobImpl, which revealed a couple places where the implementation didn\u0027t match with the documentation in v8-platform.h.\nEverything should be fixed now.",
+      "parentUuid": "d06ba75b_f5c919e9",
+      "revId": "af3f3c44b3c5c0875c93f7bcd9d372908404ee15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f05107f_c77ea425",
         "filename": "src/heap/cppgc/default-job.h",
         "patchSetId": 5
@@ -39,6 +57,30 @@
       "revId": "af3f3c44b3c5c0875c93f7bcd9d372908404ee15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4bc65e1_8aa9d334",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-02T11:50:10Z",
+      "side": 1,
+      "message": "Damn, I can\u0027t believe I missed that. Terribly sorry.",
+      "parentUuid": "6f05107f_c77ea425",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 56
+      },
+      "revId": "af3f3c44b3c5c0875c93f7bcd9d372908404ee15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
