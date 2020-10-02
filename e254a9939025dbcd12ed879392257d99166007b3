@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25ac12c4_44f9e57a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-02T14:53:03Z",
+      "side": 1,
+      "message": "This map is held alive by the instance we\u0027ve loaded the map from though?",
+      "revId": "e254a9939025dbcd12ed879392257d99166007b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4298d9f6_3f9ce2a6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-02T14:53:03Z",
+      "side": 1,
+      "message": "Clever! I\u0027m a little uneasy in general about all the undocumented state transitions all these various ICs can go through and requirements we place on it like here: FeedbackExtra *has* to change if we move away from minimorphic... But I guess it\u0027s nothing really new.",
+      "revId": "e254a9939025dbcd12ed879392257d99166007b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a05f77_268b272c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-02T14:53:03Z",
+      "side": 1,
+      "message": "I was a little confused that you\u0027re passing in the \"feedback_slot\" here but later use it as the \"polymorphic array\". Seems like this node is simply wrongly named and should be called either feedback or polymorphic_array.",
+      "revId": "e254a9939025dbcd12ed879392257d99166007b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f22f0a1_c5fddab5",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-02T14:53:03Z",
+      "side": 1,
+      "message": "Any reason why we need this? Isn\u0027t this a given if there\u0027s a data handler (that matches)?",
+      "revId": "e254a9939025dbcd12ed879392257d99166007b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
