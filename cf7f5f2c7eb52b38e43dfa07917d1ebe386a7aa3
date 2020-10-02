@@ -190,6 +190,30 @@
       "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0926f3db_c3f2d357",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10221,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-02T10:00:02Z",
+      "side": 1,
+      "message": "I agree with Leszek here. I\u0027m mildly against acquire_foo for the same reasons, but would probably get used to it in time. I\u0027d be fine with whichever you decide is the best fit though.",
+      "parentUuid": "a994a4f4_2fe86706",
+      "range": {
+        "startLine": 10221,
+        "startChar": 22,
+        "endLine": 10221,
+        "endChar": 41
+      },
+      "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
