@@ -112,6 +112,10 @@
   # https://crbug.com/v8/8919
   'test-platform/StackAlignment': [PASS, ['not is_clang', SKIP]],
 
+  # Confusing semantics
+  'test-code-stub-assembler/PopAndReturnConstant' : [SKIP],
+  'test-code-stub-assembler/PopAndReturnVariable' : [SKIP],
+
   ############################################################################
   # Slow tests.
   'test-debug/CallFunctionInDebugger': [PASS, ['mode == debug', SLOW]],

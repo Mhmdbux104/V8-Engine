@@ -2137,7 +2137,7 @@ TEST(Arguments) {
   CSA_ASSERT(&m, m.TaggedEqual(arguments.AtIndex(1), m.SmiConstant(13)));
   CSA_ASSERT(&m, m.TaggedEqual(arguments.AtIndex(2), m.SmiConstant(14)));
 
-  arguments.PopAndReturn(arguments.GetReceiver());
+  m.Return(arguments.GetReceiver());
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   Handle<Object> result = ft.Call(Handle<Smi>(Smi::FromInt(12), isolate),
@@ -2167,7 +2167,7 @@ TEST(ArgumentsForEach) {
     sum = m.SmiAdd(sum.value(), m.CAST(arg));
   });
 
-  arguments.PopAndReturn(sum.value());
+  m.Return(sum.value());
 
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   Handle<Object> result = ft.Call(Handle<Smi>(Smi::FromInt(12), isolate),

@@ -7,7 +7,7 @@
 load('test/mjsunit/wasm/wasm-module-builder.js');
 
 (function TestInvalidArgumentToType() {
-  ["abc", 123, {}, _ => 0].forEach(function(invalidInput) {
+  ["abc", 123, {}, () => 0].forEach(function(invalidInput) {
     assertThrows(
       () => WebAssembly.Memory.type(invalidInput), TypeError,
         "WebAssembly.Memory.type(): Argument 0 must be a WebAssembly.Memory");
@@ -340,7 +340,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
     () => new WebAssembly.Function({parameters:[], results:[]}, {}), TypeError,
     /Argument 1 must be a function/);
   assertDoesNotThrow(
-    () => new WebAssembly.Function({parameters:[], results:[]}, _ => 0));
+    () => new WebAssembly.Function({parameters:[], results:[]}, () => 0));
 })();
 
 (function TestFunctionConstructorWithWasmExportedFunction() {
@@ -364,7 +364,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 })();
 
 (function TestFunctionConstructorWithWasmJSFunction() {
-  const func = new WebAssembly.Function({parameters: [], results: []}, _ => 0);
+  const func = new WebAssembly.Function({parameters: [], results: []}, () => 0);
 
   assertDoesNotThrow(
       () => new WebAssembly.Function({parameters: [], results: []}, func));
@@ -383,14 +383,14 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
     get: function(obj, prop) { log.push(prop); return Reflect.get(obj, prop); },
     set: function(obj, prop, val) { assertUnreachable(); }
   });
-  let fun = new WebAssembly.Function({parameters:logger, results:[]}, _ => 0);
+  let fun = new WebAssembly.Function({parameters:logger, results:[]}, () => 0);
   assertArrayEquals(["i32", "f32"], WebAssembly.Function.type(fun).parameters);
   assertArrayEquals(["length", "0", "1"], log);
 })();
 
 (function TestFunctionConstructorNonArray2() {
   let throw1 = { get length() { throw new Error("cannot see length"); }};
-  let throw2 = { length: { toString: _ => { throw new Error("no length") } } };
+  let throw2 = { length: { toString: () => { throw new Error("no length") } } };
   let throw3 = { length: "not a length value, this also throws" };
   assertThrows(
     () => new WebAssembly.Function({parameters:throw1, results:[]}), Error,
@@ -413,7 +413,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 })();
 
 (function TestFunctionConstructedFunction() {
-  let fun = new WebAssembly.Function({parameters:[], results:[]}, _ => 0);
+  let fun = new WebAssembly.Function({parameters:[], results:[]}, () => 0);
   assertTrue(fun instanceof WebAssembly.Function);
   assertTrue(fun instanceof Function);
   assertTrue(fun instanceof Object);
@@ -450,7 +450,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
     {parameters:["f32"], results:["f32"]},
   ];
   testcases.forEach(function(expected) {
-    let fun = new WebAssembly.Function(expected, _ => 0);
+    let fun = new WebAssembly.Function(expected, () => 0);
     let type = WebAssembly.Function.type(fun);
     assertEquals(expected, type)
   });
@@ -513,9 +513,9 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 })();
 
 (function TestFunctionConstructedCoercions() {
-  let obj1 = { valueOf: _ => 123.45 };
-  let obj2 = { toString: _ => "456" };
-  let gcer = { valueOf: _ => gc() };
+  let obj1 = { valueOf: () => 123.45 };
+  let obj2 = { toString: () => "456" };
+  let gcer = { valueOf: () => gc() };
   let testcases = [
     { params: { sig: ["i32"],
                 val: [23.5],
@@ -551,9 +551,9 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 
 (function TestFunctionTableSetAndCall() {
   let builder = new WasmModuleBuilder();
-  let fun1 = new WebAssembly.Function({parameters:[], results:["i32"]}, _ => 7);
-  let fun2 = new WebAssembly.Function({parameters:[], results:["i32"]}, _ => 9);
-  let fun3 = new WebAssembly.Function({parameters:[], results:["f64"]}, _ => 0);
+  let fun1 = new WebAssembly.Function({parameters:[], results:["i32"]}, () => 7);
+  let fun2 = new WebAssembly.Function({parameters:[], results:["i32"]}, () => 9);
+  let fun3 = new WebAssembly.Function({parameters:[], results:["f64"]}, () => 0);
   let table = new WebAssembly.Table({element: "anyfunc", initial: 2});
   let table_index = builder.addImportedTable("m", "table", 2);
   let sig_index = builder.addType(kSig_i_v);
@@ -574,7 +574,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 
 (function TestFunctionTableSetI64() {
   let builder = new WasmModuleBuilder();
-  let fun = new WebAssembly.Function({parameters:[], results:["i64"]}, _ => 0n);
+  let fun = new WebAssembly.Function({parameters:[], results:["i64"]}, () => 0n);
   let table = new WebAssembly.Table({element: "anyfunc", initial: 2});
   let table_index = builder.addImportedTable("m", "table", 2);
   let sig_index = builder.addType(kSig_l_v);
@@ -595,7 +595,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 
 (function TestFunctionModuleImportMatchingSig() {
   let builder = new WasmModuleBuilder();
-  let fun = new WebAssembly.Function({parameters:[], results:["i32"]}, _ => 7);
+  let fun = new WebAssembly.Function({parameters:[], results:["i32"]}, () => 7);
   let fun_index = builder.addImport("m", "fun", kSig_i_v)
   builder.addFunction('main', kSig_i_v)
       .addBody([
@@ -608,9 +608,9 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 
 (function TestFunctionModuleImportMismatchingSig() {
   let builder = new WasmModuleBuilder();
-  let fun1 = new WebAssembly.Function({parameters:[], results:[]}, _ => 7);
-  let fun2 = new WebAssembly.Function({parameters:["i32"], results:[]}, _ => 8);
-  let fun3 = new WebAssembly.Function({parameters:[], results:["f32"]}, _ => 9);
+  let fun1 = new WebAssembly.Function({parameters:[], results:[]}, () => 7);
+  let fun2 = new WebAssembly.Function({parameters:["i32"], results:[]}, () => 8);
+  let fun3 = new WebAssembly.Function({parameters:[], results:["f32"]}, () => 9);
   let fun_index = builder.addImport("m", "fun", kSig_i_v)
   builder.addFunction('main', kSig_i_v)
       .addBody([
@@ -630,7 +630,7 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 
 (function TestFunctionModuleImportReExport () {
   let builder = new WasmModuleBuilder();
-  let fun = new WebAssembly.Function({parameters:[], results:["i32"]}, _ => 7);
+  let fun = new WebAssembly.Function({parameters:[], results:["i32"]}, () => 7);
   let fun_index = builder.addImport("m", "fun", kSig_i_v)
   builder.addExport("fun1", fun_index);
   builder.addExport("fun2", fun_index);

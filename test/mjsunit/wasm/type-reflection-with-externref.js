@@ -43,8 +43,8 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 
 (function TestFunctionGlobalGetAndSet() {
   let builder = new WasmModuleBuilder();
-  let fun1 = new WebAssembly.Function({parameters:[], results:["i32"]}, _ => 7);
-  let fun2 = new WebAssembly.Function({parameters:[], results:["i32"]}, _ => 9);
+  let fun1 = new WebAssembly.Function({parameters:[], results:["i32"]}, () => 7);
+  let fun2 = new WebAssembly.Function({parameters:[], results:["i32"]}, () => 9);
   builder.addGlobal(kWasmAnyFunc, true).exportAs("f");
   builder.addFunction('get_global', kSig_a_v)
       .addBody([
@@ -79,9 +79,9 @@ load('test/mjsunit/wasm/wasm-module-builder.js');
 (function TestFunctionMultiTableSetAndCall() {
   let builder = new WasmModuleBuilder();
   let v1 = 7; let v2 = 9; let v3 = 0.0;
-  let f1 = new WebAssembly.Function({parameters:[], results:["i32"]}, _ => v1);
-  let f2 = new WebAssembly.Function({parameters:[], results:["i32"]}, _ => v2);
-  let f3 = new WebAssembly.Function({parameters:[], results:["f64"]}, _ => v3);
+  let f1 = new WebAssembly.Function({parameters:[], results:["i32"]}, () => v1);
+  let f2 = new WebAssembly.Function({parameters:[], results:["i32"]}, () => v2);
+  let f3 = new WebAssembly.Function({parameters:[], results:["f64"]}, () => v3);
   let table = new WebAssembly.Table({element: "anyfunc", initial: 2});
   let table_index0 = builder.addImportedTable("m", "table", 2);
   let table_index1 = builder.addTable(kWasmAnyFunc, 1).exportAs("tbl").index;
