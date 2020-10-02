@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90e15638_52e0fce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-02T12:44:52Z",
+      "side": 1,
+      "message": "Fixed the tests. Turns out that the situation was even worse than I realized: %IsValidSmi(two_31) *should* never have returned true, but it did, because its implementation did an implicit bit-cast to signed int32, so it checked -2147483648 against the allowed Smi range.",
+      "revId": "4363e3221bed46c43010762911c5960a3c2aa4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
