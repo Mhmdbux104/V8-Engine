@@ -166,6 +166,30 @@
       "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a994a4f4_2fe86706",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 10221,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-02T08:14:37Z",
+      "side": 1,
+      "message": "I would say all of the options would have roughly the same verbosity,\n\n  type acquire_foo() const;\n  type acquire_foo(const Isolate* isolate) const;\n  void release_set_foo(type value, WriteBarrierMode mode \u003d UPDATE_WRITE_BARRIER);\n\n  type foo(AcquireLoadTag) const;\n  type foo(const Isolate* isolate, AcquireLoadTag) const;\n  void set_foo(type value, ReleaseStoreTag, WriteBarrierMode mode \u003d UPDATE_WRITE_BARRIER);\n\n  template\u003cmemory_order order\u003e type foo() const;\n  template\u003cmemory_order order\u003e type foo(const Isolate* isolate) const;\n  template\u003cmemory_order order\u003e void set_foo(type value, WriteBarrierMode mode \u003d UPDATE_WRITE_BARRIER);\n\nAs mentioned, I don\u0027t massively like \u0027acquire_foo\u0027 because it sounds like it\u0027s going to somehow go fetch or calculate \u0027foo\u0027, but maybe it\u0027s just a matter of getting used to it (similar to synchronized_).\n\nThat said, bikeshedding is easy, and naming is hard -- I trust your judgement here whichever you pick.",
+      "parentUuid": "9c51ad1a_ad82118a",
+      "range": {
+        "startLine": 10221,
+        "startChar": 22,
+        "endLine": 10221,
+        "endChar": 41
+      },
+      "revId": "cf7f5f2c7eb52b38e43dfa07917d1ebe386a7aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
