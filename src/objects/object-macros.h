@@ -53,8 +53,8 @@
   inline void set_##name(type value);
 
 #define DECL_SYNCHRONIZED_PRIMITIVE_ACCESSORS(name, type) \
-  inline type synchronized_##name() const;                \
-  inline void synchronized_set_##name(type value);
+  inline type acquire_##name() const;                     \
+  inline void release_set_##name(type value);
 
 #define DECL_BOOLEAN_ACCESSORS(name) DECL_PRIMITIVE_ACCESSORS(name, bool)
 
@@ -96,11 +96,19 @@
   inline void set_##name(type value, \
                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
-// TODO(solanes, neis): Unify naming for synchronized accessor uses.
-#define DECL_SYNCHRONIZED_ACCESSORS(name, type) \
-  DECL_GETTER(synchronized_##name, type)        \
-  inline void set_synchronized_##name(          \
-      type value, WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+#define DECL_SYNCHRONIZED_ACCESSORS_LOAD_TAG(name, type, tag_type) \
+  inline type name(tag_type tag) const;                            \
+  inline type name(const Isolate* isolate, tag_type) const;
+
+#define DECL_SYNCHRONIZED_ACCESSORS_STORE_TAG(name, type, tag_type) \
+  inline void set_##name(type value, tag_type,                      \
+                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+#define DECL_SYNCHRONIZED_ACCESSORS(name, type)                      \
+  DECL_SYNCHRONIZED_ACCESSORS_LOAD_TAG(name, type, AcquireLoadTag)   \
+  DECL_SYNCHRONIZED_ACCESSORS_LOAD_TAG(name, type, RelaxedLoadTag)   \
+  DECL_SYNCHRONIZED_ACCESSORS_STORE_TAG(name, type, ReleaseStoreTag) \
+  DECL_SYNCHRONIZED_ACCESSORS_STORE_TAG(name, type, RelaxedStoreTag)
 
 #define DECL_CAST(Type)                                 \
   V8_INLINE static Type cast(Object object);            \
@@ -164,14 +172,34 @@
 
 #define SYNCHRONIZED_ACCESSORS_CHECKED2(holder, name, type, offset,       \
                                         get_condition, set_condition)     \
-  DEF_GETTER(holder, name, type) {                                        \
+  type holder::name(AcquireLoadTag tag) const {                           \
+    const Isolate* isolate = GetIsolateForPtrCompr(*this);                \
+    return holder::name(isolate, tag);                                    \
+  }                                                                       \
+  type holder::name(const Isolate* isolate, AcquireLoadTag) const {       \
     type value = TaggedField<type, offset>::Acquire_Load(isolate, *this); \
     DCHECK(get_condition);                                                \
     return value;                                                         \
   }                                                                       \
-  void holder::set_##name(type value, WriteBarrierMode mode) {            \
+  type holder::name(RelaxedLoadTag tag) const {                           \
+    const Isolate* isolate = GetIsolateForPtrCompr(*this);                \
+    return holder::name(isolate, tag);                                    \
+  }                                                                       \
+  type holder::name(const Isolate* isolate, RelaxedLoadTag) const {       \
+    type value = TaggedField<type, offset>::load(isolate, *this);         \
+    DCHECK(get_condition);                                                \
+    return value;                                                         \
+  }                                                                       \
+  void holder::set_##name(type value, ReleaseStoreTag,                    \
+                          WriteBarrierMode mode) {                        \
     DCHECK(set_condition);                                                \
     TaggedField<type, offset>::Release_Store(*this, value);               \
+    CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);                \
+  }                                                                       \
+  void holder::set_##name(type value, RelaxedStoreTag,                    \
+                          WriteBarrierMode mode) {                        \
+    DCHECK(set_condition);                                                \
+    TaggedField<type, offset>::store(*this, value);                       \
     CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);                \
   }
 
@@ -239,11 +267,11 @@
   SMI_ACCESSORS_CHECKED(holder, name, offset, true)
 
 #define SYNCHRONIZED_SMI_ACCESSORS(holder, name, offset)                 \
-  int holder::synchronized_##name() const {                              \
+  int holder::acquire_##name() const {                                   \
     Smi value = TaggedField<Smi, offset>::Acquire_Load(*this);           \
     return value.value();                                                \
   }                                                                      \
-  void holder::synchronized_set_##name(int value) {                      \
+  void holder::release_set_##name(int value) {                           \
     TaggedField<Smi, offset>::Release_Store(*this, Smi::FromInt(value)); \
   }
 

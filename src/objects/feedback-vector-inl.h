@@ -36,7 +36,7 @@ INT32_ACCESSORS(FeedbackMetadata, slot_count, kSlotCountOffset)
 INT32_ACCESSORS(FeedbackMetadata, closure_feedback_cell_count,
                 kFeedbackCellCountOffset)
 
-int32_t FeedbackMetadata::synchronized_slot_count() const {
+int32_t FeedbackMetadata::acquire_slot_count() const {
   return base::Acquire_Load(reinterpret_cast<const base::Atomic32*>(
       FIELD_ADDR(*this, kSlotCountOffset)));
 }

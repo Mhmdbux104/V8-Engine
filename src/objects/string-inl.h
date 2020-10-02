@@ -24,12 +24,12 @@
 namespace v8 {
 namespace internal {
 
-int String::synchronized_length() const {
+int String::acquire_length() const {
   return base::AsAtomic32::Acquire_Load(
       reinterpret_cast<const int32_t*>(FIELD_ADDR(*this, kLengthOffset)));
 }
 
-void String::synchronized_set_length(int value) {
+void String::release_set_length(int value) {
   base::AsAtomic32::Release_Store(
       reinterpret_cast<int32_t*>(FIELD_ADDR(*this, kLengthOffset)), value);
 }
@@ -584,10 +584,10 @@ void SeqTwoByteString::SeqTwoByteStringSet(int index, uint16_t value) {
 // Due to ThinString rewriting, concurrent visitors need to read the length with
 // acquire semantics.
 inline int SeqOneByteString::AllocatedSize() {
-  return SizeFor(synchronized_length());
+  return SizeFor(acquire_length());
 }
 inline int SeqTwoByteString::AllocatedSize() {
-  return SizeFor(synchronized_length());
+  return SizeFor(acquire_length());
 }
 
 void SlicedString::set_parent(String parent, WriteBarrierMode mode) {
