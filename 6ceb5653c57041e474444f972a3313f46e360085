@@ -213,6 +213,30 @@
       "revId": "6ceb5653c57041e474444f972a3313f46e360085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18cd515_b4f9780c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-02T12:00:02Z",
+      "side": 1,
+      "message": "Done\ndebug zaps header an payload on sweep and memset only payload on allocation (memsetting header will introduce races).",
+      "parentUuid": "4582c1f0_13e1dd42",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "6ceb5653c57041e474444f972a3313f46e360085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
