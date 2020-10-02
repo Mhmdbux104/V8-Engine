@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "71c36269_f63d1ab7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-02T07:41:38Z",
+      "side": 1,
+      "message": "nit: Maybe remove this line.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "6c6b0d7b77e3cf42155b58bbfffcb0b7b70e5bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "773dfdc2_aa75cc0c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -13,6 +36,23 @@
       "writtenOn": "2020-10-02T06:37:52Z",
       "side": 1,
       "message": "lgtm from my side",
+      "revId": "6c6b0d7b77e3cf42155b58bbfffcb0b7b70e5bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a33d4221_9532e4a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-02T07:41:38Z",
+      "side": 1,
+      "message": "Bot selections lgtm. They will now close tree and block CQ, which is fine. Right now it seems green and would need to be kept that way.\n\nNote there are some tsan flakes:\nhttps://ci.chromium.org/p/v8/builders/try.triggered/v8_linux64_tsan_rel_ng_triggered/b8867634451808609456?\n\nSeems like some timing sensitive tests?",
       "revId": "6c6b0d7b77e3cf42155b58bbfffcb0b7b70e5bff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
