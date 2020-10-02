@@ -16,6 +16,75 @@
       "revId": "e6841074b799ecd609f12bbd1876462ed7189553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "167e8b92_4895a173",
+        "filename": "src/strings/char-predicates-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-02T13:23:13Z",
+      "side": 1,
+      "message": "link to a source for these values?",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 8
+      },
+      "revId": "e6841074b799ecd609f12bbd1876462ed7189553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b1f1dc6_90d1ad68",
+        "filename": "src/strings/char-predicates-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-02T13:23:13Z",
+      "side": 1,
+      "message": "nit: since you\u0027re here already, I think we\u0027re now on a sufficiently new version of C++ to have more complex constexpr functions, so this could be rewritten as a list of if (x) { ret |\u003d kFoo }",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 8
+      },
+      "revId": "e6841074b799ecd609f12bbd1876462ed7189553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a653d9_8a70138c",
+        "filename": "src/strings/char-predicates-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-02T13:23:13Z",
+      "side": 1,
+      "message": "worth adding uint8_t overloads for these? or will inlining take care of it?",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "e6841074b799ecd609f12bbd1876462ed7189553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
