@@ -19,6 +19,63 @@
     },
     {
       "key": {
+        "uuid": "890abe4f_9bec3706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-02T12:06:46Z",
+      "side": 1,
+      "message": "Approach seems good to me. A couple of comments.",
+      "revId": "4adceb2a2c90f82ae113098e037d4e98742db121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8630565a_b5f331dc",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-02T12:06:46Z",
+      "side": 1,
+      "message": "Do we want these to use the same tagged scheme instead of being named aquire_ / release_ ?",
+      "revId": "4adceb2a2c90f82ae113098e037d4e98742db121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a70678_01fdeef0",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-02T12:06:46Z",
+      "side": 1,
+      "message": "Do we want to expose the relaxed operations for all objects with synchronized accessors? Maybe we should have a seperate DECL_RELAXED_ACCESSORS for only those that need the relaxed operations?",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "4adceb2a2c90f82ae113098e037d4e98742db121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad7b83c5_869ce63a",
         "filename": "src/objects/property-array-inl.h",
         "patchSetId": 12
