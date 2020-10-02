@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6eeb11f_dc145c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-02T16:40:16Z",
+      "side": 1,
+      "message": "LGTM, thanks! I just checked and we also have \u003c 20 occurrences of CodeAssembler::UntypedParameter. Here\u0027s hoping we can make it private in code-assembler some time soon.",
+      "revId": "56cc5da906d245c376cc35a1381de7f310f002fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
