@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0fc921b_2686f1f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-02T10:53:27Z",
+      "side": 1,
+      "message": "Re-reading the CL I noticed I missed a couple of cases of \"acquire_\" since this ones weren\u0027t using the macros. Please look at the general tag dispatching (in globals.h and object-macros.h) and I will update this ones in a follow-up patch if we decide to move on with this approach.",
+      "revId": "4adceb2a2c90f82ae113098e037d4e98742db121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad7b83c5_869ce63a",
+        "filename": "src/objects/property-array-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-02T10:53:27Z",
+      "side": 1,
+      "message": "Example of a missed one.",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "4adceb2a2c90f82ae113098e037d4e98742db121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
