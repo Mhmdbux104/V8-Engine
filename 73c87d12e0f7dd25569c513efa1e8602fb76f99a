@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "31147c10_25ab392e",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-02T13:06:54Z",
+      "side": 1,
+      "message": "Yes, there is a race here but since we\u0027re not using this code yet we should be fine imo.\nWe can also wait with landing this CL (after it is lgtm\u0027ed) until the bailout CL is lgtm\u0027ed and submit both one after the other.\n\nThe problem with cutting unified heap entirely out of this CL is that splitting MarkingState and MarkingVisitor to mutator thread and concurrent thread requires updating unified heap as well (otherwise the code won\u0027t build).\n\nI felt like leaving unified heap in a half updated state would be worse and more confusing than having this temporary race here.",
+      "parentUuid": "25039fe1_3f4b9218",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1512e01_34f3fa58",
         "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
         "patchSetId": 7
@@ -119,6 +143,54 @@
       "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d114586d_12f72c60",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-02T13:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e1a0547_37d79047",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff2dd089_b89a718b",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-02T13:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1512e01_34f3fa58",
+      "range": {
+        "startLine": 38,
+        "startChar": 65,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
