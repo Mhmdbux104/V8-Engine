@@ -4642,23 +4642,25 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     Label argc_reg_has_final_count;
     // Exclude the receiver to simplify the computation. We'll account for it at
     // the end.
-    int parameter_count_withouth_receiver = parameter_count - 1;
-    if (parameter_count_withouth_receiver != 0) {
-      __ cmpq(argc_reg, Immediate(parameter_count_withouth_receiver));
-      __ j(greater_equal, &argc_reg_has_final_count, Label::kNear);
-      __ movq(argc_reg, Immediate(parameter_count_withouth_receiver));
-      __ bind(&argc_reg_has_final_count);
-    }
+    const int parameter_count_withouth_receiver = parameter_count - 1;
     // Add additional pop count.
     if (additional_pop_count->IsImmediate()) {
-      DCHECK_EQ(pop_reg, argc_reg);
-      int additional_count = g.ToConstant(additional_pop_count).ToInt32();
-      if (additional_count != 0) {
-        __ addq(pop_reg, Immediate(additional_count));
+      const int pop_count = parameter_count_withouth_receiver +
+                            g.ToConstant(additional_pop_count).ToInt32();
+      if (pop_count != 0) {
+        __ cmpq(argc_reg, Immediate(pop_count));
+        __ j(greater_equal, &argc_reg_has_final_count, Label::kNear);
+        __ movq(argc_reg, Immediate(pop_count));
       }
     } else {
-      __ addq(pop_reg, argc_reg);
+      if (parameter_count_withouth_receiver != 0) {
+        __ addq(pop_reg, Immediate(parameter_count_withouth_receiver));
+      }
+      __ cmpq(argc_reg, pop_reg);
+      __ j(greater_equal, &argc_reg_has_final_count, Label::kNear);
+      __ movq(argc_reg, pop_reg);
     }
+    __ bind(&argc_reg_has_final_count);
     __ PopReturnAddressTo(scratch_reg);
     __ leaq(rsp, Operand(rsp, pop_reg, times_system_pointer_size,
                          kSystemPointerSize));  // Also pop the receiver.
