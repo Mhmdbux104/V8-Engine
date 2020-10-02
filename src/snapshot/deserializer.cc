@@ -52,7 +52,10 @@ TSlot Deserializer::WriteAddress(TSlot dest, Address value) {
 template <typename TSlot>
 TSlot Deserializer::WriteExternalPointer(TSlot dest, Address value) {
   DCHECK(!next_reference_is_weak_);
-  InitExternalPointerField(dest.address(), isolate(), value);
+  // TODO(v8:10391, saelo): using kForeignForeignAddressTag here is probably not
+  // correct?
+  InitExternalPointerField(dest.address(), isolate(), value,
+                           kForeignForeignAddressTag);
   STATIC_ASSERT(IsAligned(kExternalPointerSize, TSlot::kSlotDataSize));
   return dest + (kExternalPointerSize / TSlot::kSlotDataSize);
 }
