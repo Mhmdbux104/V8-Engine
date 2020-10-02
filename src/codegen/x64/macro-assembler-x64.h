@@ -272,7 +272,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   AVX_OP_SSE4_1(Pmulld, pmulld)
   AVX_OP_SSE4_1(Extractps, extractps)
   AVX_OP_SSE4_1(Insertps, insertps)
-  AVX_OP_SSE4_1(Pinsrq, pinsrq)
   AVX_OP_SSE4_1(Pblendw, pblendw)
   AVX_OP_SSE4_1(Ptest, ptest)
   AVX_OP_SSE4_1(Pmovsxbw, pmovsxbw)
@@ -517,12 +516,82 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Pextrd(Register dst, XMMRegister src, int8_t imm8);
   void Pextrw(Register dst, XMMRegister src, int8_t imm8);
   void Pextrb(Register dst, XMMRegister src, int8_t imm8);
-  void Pinsrd(XMMRegister dst, Register src, uint8_t imm8);
-  void Pinsrd(XMMRegister dst, Operand src, uint8_t imm8);
-  void Pinsrw(XMMRegister dst, Register src, uint8_t imm8);
-  void Pinsrw(XMMRegister dst, Operand src, uint8_t imm8);
-  void Pinsrb(XMMRegister dst, Register src, uint8_t imm8);
-  void Pinsrb(XMMRegister dst, Operand src, uint8_t imm8);
+
+  // Helper to define pinsrb/pinsrw/pinsrd/pinsrq for both AVX and non-AVX
+  // (which copies rest to dst before loading lane into dst), for both register
+  // and operand src. This implementation of a non-specialized template needs to
+  // be in a header file to be visible to all users.
+  template <typename Src>
+  void PinsrHelper(Assembler* assm,
+                   void (Assembler::*avx)(XMMRegister, XMMRegister, Src,
+                                          uint8_t),
+                   void (Assembler::*noavx)(XMMRegister, Src, uint8_t),
+                   XMMRegister dst, XMMRegister rest, Src src, uint8_t imm8,
+                   base::Optional<CpuFeature> feature = base::nullopt) {
+    if (CpuFeatures::IsSupported(AVX)) {
+      CpuFeatureScope scope(assm, AVX);
+      (assm->*avx)(dst, rest, src, imm8);
+      return;
+    }
+
+    if (dst != rest) {
+      assm->movdqu(dst, rest);
+    }
+    if (feature.has_value()) {
+      DCHECK(CpuFeatures::IsSupported(*feature));
+      CpuFeatureScope scope(assm, *feature);
+      (assm->*noavx)(dst, src, imm8);
+    } else {
+      (assm->*noavx)(dst, src, imm8);
+    }
+  }
+
+  template <typename Src>
+  void Pinsrb(XMMRegister dst, XMMRegister rest, Src src, uint8_t imm8) {
+    PinsrHelper(this, &Assembler::vpinsrb, &Assembler::pinsrb, dst, rest, src,
+                imm8, base::Optional<CpuFeature>(SSE4_1));
+  }
+
+  template <typename Src>
+  void Pinsrw(XMMRegister dst, XMMRegister rest, Src src, uint8_t imm8) {
+    PinsrHelper(this, &Assembler::vpinsrw, &Assembler::pinsrw, dst, rest, src,
+                imm8);
+  }
+
+  template <typename Src>
+  void Pinsrd(XMMRegister dst, XMMRegister rest, Src src, uint8_t imm8) {
+    // Need a fall back when SSE4_1 is unavailable. Pinsrb and Pinsrq are used
+    // only by Wasm SIMD, which requires SSE4_1 already.
+    if (CpuFeatures::IsSupported(SSE4_1)) {
+      PinsrHelper(this, &Assembler::vpinsrd, &Assembler::pinsrd, dst, rest, src,
+                  imm8, base::Optional<CpuFeature>(SSE4_1));
+      return;
+    }
+
+    Movd(kScratchDoubleReg, src);
+    if (imm8 == 1) {
+      punpckldq(dst, kScratchDoubleReg);
+    } else {
+      DCHECK_EQ(0, imm8);
+      Movss(dst, kScratchDoubleReg);
+    }
+  }
+
+  template <typename Src>
+  void Pinsrd(XMMRegister dst, Src src, uint8_t imm8) {
+    Pinsrd(dst, dst, src, imm8);
+  }
+
+  template <typename Src>
+  void Pinsrq(XMMRegister dst, XMMRegister rest, Src src, uint8_t imm8) {
+    PinsrHelper(this, &Assembler::vpinsrq, &Assembler::pinsrq, dst, rest, src,
+                imm8, base::Optional<CpuFeature>(SSE4_1));
+  }
+
+  template <typename Src>
+  void Pinsrq(XMMRegister dst, Src src, uint8_t imm8) {
+    Pinsrq(dst, dst, src, imm8);
+  }
 
   void Psllq(XMMRegister dst, int imm8) { Psllq(dst, static_cast<byte>(imm8)); }
   void Psllq(XMMRegister dst, byte imm8);
