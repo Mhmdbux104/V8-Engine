@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccb05e16_97e89062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-02T14:37:10Z",
+      "side": 1,
+      "message": "Hey all, sorry for the rapid fire patchsets. I implemented tag dispatching and scale the CL down to only SYNCHRONIZED_ACCESSORS. There\u0027s also macros for primitives and smis that can be addressed in follow-up CLs.\n\nThe non-tagged dispatch version can be seen in patchset 11.",
+      "revId": "af75b85ce30cf11c01efc082757b9e455f8d4c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
