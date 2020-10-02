@@ -318,7 +318,9 @@ base::Optional<SharedFunctionInfoRef> JSInliner::DetermineCallTarget(
   if (match.IsJSCreateClosure()) {
     JSCreateClosureNode n(target);
     FeedbackCellRef cell = n.GetFeedbackCellRefChecked(broker());
-    return cell.shared_function_info();
+    if (cell.value().IsFeedbackVector()) {
+      return cell.value().AsFeedbackVector().shared_function_info();
+    }
   } else if (match.IsCheckClosure()) {
     FeedbackVectorRef feedback_vector(
         broker(), CheckClosureParametersOf(match.op()).feedback_vector());
