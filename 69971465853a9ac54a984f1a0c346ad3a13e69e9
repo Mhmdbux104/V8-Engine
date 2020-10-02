@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d69e63b1_ab610059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-02T14:28:19Z",
+      "side": 1,
+      "message": "Still +1 for whatever I own in here.",
+      "revId": "69971465853a9ac54a984f1a0c346ad3a13e69e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21e477c6_fabb2804",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-02T14:28:19Z",
+      "side": 1,
+      "message": "did you want to keep these as before in the DECL_SYNCHRONIZED_ACCESSORS-only CL?",
+      "range": {
+        "startLine": 447,
+        "startChar": 19,
+        "endLine": 447,
+        "endChar": 30
+      },
+      "revId": "69971465853a9ac54a984f1a0c346ad3a13e69e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
