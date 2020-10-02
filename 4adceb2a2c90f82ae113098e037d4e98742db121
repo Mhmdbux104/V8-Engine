@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9dbf4481_95fba5e4",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-02T13:41:46Z",
+      "side": 1,
+      "message": "I was planning on scaling back the CL regarding these accessors and the smi ones, and focus on DECL_SYNCHRONIZED_ACCESSORS. We can deal with primitives and smi later on. WDYT?",
+      "parentUuid": "8630565a_b5f331dc",
+      "revId": "4adceb2a2c90f82ae113098e037d4e98742db121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00a70678_01fdeef0",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 12
@@ -73,6 +91,30 @@
       "revId": "4adceb2a2c90f82ae113098e037d4e98742db121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "906773c8_27cdab3a",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-02T13:41:46Z",
+      "side": 1,
+      "message": "Yeah, that sounds better. Done.",
+      "parentUuid": "00a70678_01fdeef0",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "4adceb2a2c90f82ae113098e037d4e98742db121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
