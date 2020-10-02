@@ -33,6 +33,92 @@
       "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c75a0ab_aad0aefa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-02T09:55:08Z",
+      "side": 1,
+      "message": "High-level comment below. Will check the rest in a bit.",
+      "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25039fe1_3f4b9218",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-02T09:55:08Z",
+      "side": 1,
+      "message": "Not deferring here means that we have a raceful implementation, right?\n\nCan we land the concurrent parts for C++ only and have the unified heap land with bailout at the same time?",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1512e01_34f3fa58",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-02T09:55:08Z",
+      "side": 1,
+      "message": "bailout",
+      "range": {
+        "startLine": 38,
+        "startChar": 65,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1a0547_37d79047",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-02T09:55:08Z",
+      "side": 1,
+      "message": "Defer",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
