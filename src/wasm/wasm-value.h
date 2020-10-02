@@ -46,6 +46,17 @@ class Simd128 {
 
   const uint8_t* bytes() { return val_; }
 
+  template <typename T>
+  inline T to();
+
+#define DECLARE_CAST(cType, sType, name, size) \
+  template <>                                  \
+  inline sType to() {                          \
+    return to_##name();                        \
+  }
+  FOREACH_SIMD_TYPE(DECLARE_CAST)
+#undef DECLARE_CAST
+
  private:
   uint8_t val_[16] = {0};
 };
