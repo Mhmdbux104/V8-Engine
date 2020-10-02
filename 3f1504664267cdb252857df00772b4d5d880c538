@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2a4208b0_faa60d83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-02T12:24:35Z",
+      "side": 1,
+      "message": "Thanks for reviewing.",
+      "parentUuid": "705cacf4_9a67bb55",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "3f1504664267cdb252857df00772b4d5d880c538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d5e0a5b_1e262a79",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
