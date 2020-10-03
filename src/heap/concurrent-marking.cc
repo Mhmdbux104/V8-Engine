@@ -492,19 +492,30 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
     if (ephemeron_marked) {
       set_ephemeron_marked(true);
     }
-
-    {
-      base::MutexGuard guard(&pending_lock_);
-      is_pending_[task_id] = false;
-      --pending_task_count_;
-      pending_condition_.NotifyAll();
-    }
   }
   if (FLAG_trace_concurrent_marking) {
     heap_->isolate()->PrintWithTimestamp(
         "Task %d concurrently marked %dKB in %.2fms\n", task_id,
         static_cast<int>(marked_bytes / KB), time_ms);
   }
+  {
+    base::MutexGuard guard(&pending_lock_);
+    is_pending_[task_id] = false;
+    --pending_task_count_;
+    pending_condition_.NotifyAll();
+  }
+}
+
+size_t ConcurrentMarking::GetMaxConcurrency(size_t worker_count) {
+  size_t marking_items = marking_worklists_->shared()->Size();
+  for (auto& worklist : marking_worklists_->context_worklists())
+    marking_items += worklist.worklist->Size();
+  return std::min<size_t>(
+      kMaxTasks,
+      worker_count + std::max<size_t>(
+                         {marking_items,
+                          weak_objects_->discovered_ephemerons.GlobalPoolSize(),
+                          weak_objects_->current_ephemerons.GlobalPoolSize()}));
 }
 
 void ConcurrentMarking::ScheduleTasks() {
@@ -512,23 +523,7 @@ void ConcurrentMarking::ScheduleTasks() {
   DCHECK(!heap_->IsTearingDown());
   base::MutexGuard guard(&pending_lock_);
   if (total_task_count_ == 0) {
-    static const int num_cores =
-        V8::GetCurrentPlatform()->NumberOfWorkerThreads() + 1;
-#if defined(V8_OS_MACOSX)
-    // Mac OSX 10.11 and prior seems to have trouble when doing concurrent
-    // marking on competing hyper-threads (regresses Octane/Splay). As such,
-    // only use num_cores/2, leaving one of those for the main thread.
-    // TODO(ulan): Use all cores on Mac 10.12+.
-    total_task_count_ = Max(1, Min(kMaxTasks, (num_cores / 2) - 1));
-#else   // defined(V8_OS_MACOSX)
-    // On other platforms use all logical cores, leaving one for the main
-    // thread.
-    total_task_count_ = Max(1, Min(kMaxTasks, num_cores - 2));
-#endif  // defined(V8_OS_MACOSX)
-    if (FLAG_gc_experiment_reduce_concurrent_marking_tasks) {
-      // Use at most half of the cores in the experiment.
-      total_task_count_ = Max(1, Min(kMaxTasks, (num_cores / 2) - 1));
-    }
+    total_task_count_ = static_cast<int>(GetMaxConcurrency(0));
     DCHECK_LE(total_task_count_, kMaxTasks);
   }
   // Task id 0 is for the main thread.
@@ -577,7 +572,7 @@ bool ConcurrentMarking::Stop(StopRequest stop_request) {
 
   if (pending_task_count_ == 0) return false;
 
-  if (stop_request != StopRequest::COMPLETE_TASKS_FOR_TESTING) {
+  if (stop_request == StopRequest::PREEMPT_TASKS) {
     CancelableTaskManager* task_manager =
         heap_->isolate()->cancelable_task_manager();
     for (int i = 1; i <= total_task_count_; i++) {
@@ -586,7 +581,7 @@ bool ConcurrentMarking::Stop(StopRequest stop_request) {
             TryAbortResult::kTaskAborted) {
           is_pending_[i] = false;
           --pending_task_count_;
-        } else if (stop_request == StopRequest::PREEMPT_TASKS) {
+        } else {
           task_state_[i].preemption_request = true;
         }
       }

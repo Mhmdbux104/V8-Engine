@@ -116,6 +116,7 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   };
   class Task;
   void Run(int task_id, TaskState* task_state);
+  size_t GetMaxConcurrency(size_t worker_count);
   Heap* const heap_;
   MarkingWorklists* const marking_worklists_;
   WeakObjects* const weak_objects_;
