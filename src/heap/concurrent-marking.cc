@@ -586,7 +586,7 @@ bool ConcurrentMarking::Stop(StopRequest stop_request) {
             TryAbortResult::kTaskAborted) {
           is_pending_[i] = false;
           --pending_task_count_;
-        } else if (stop_request == StopRequest::PREEMPT_TASKS) {
+        } else {
           task_state_[i].preemption_request = true;
         }
       }
