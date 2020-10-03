@@ -105,10 +105,10 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   struct TaskState {
     // The main thread sets this flag to true when it wants the concurrent
     // marker to give up the worker thread.
-    std::atomic<bool> preemption_request;
     size_t marked_bytes = 0;
     unsigned mark_compact_epoch;
     bool is_forced_gc;
+    std::atomic<bool> preemption_request;
     MemoryChunkDataMap memory_chunk_data;
     NativeContextInferrer native_context_inferrer;
     NativeContextStats native_context_stats;
@@ -116,6 +116,7 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   };
   class Task;
   void Run(int task_id, TaskState* task_state);
+  size_t GetMaxConcurrency(size_t worker_count);
   Heap* const heap_;
   MarkingWorklists* const marking_worklists_;
   WeakObjects* const weak_objects_;
