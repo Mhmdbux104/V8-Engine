@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84384f53_7b96a540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-04T14:50:24Z",
+      "side": 1,
+      "message": "TBR. Didn\u0027t anticipate this one. But it looks like the only problem after removing this Release/Debug property.",
+      "revId": "326bb8c19f5d168c52815eae5503cb06faa14777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
