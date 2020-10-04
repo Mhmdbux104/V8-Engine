@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76f2d277_ae3bb14a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002221
+      },
+      "writtenOn": "2020-10-04T18:27:40Z",
+      "side": 1,
+      "message": "(random drive-by)\n\nI\u0027m adding a builtin to clang which ought to help with this type of code:\nhttps://reviews.llvm.org/D79279\n\nThe atomic memcpy will make sure the GC doesn\u0027t see torn values, as you\u0027re attempting here.",
+      "revId": "bcb869a58d967506446b1466f69572960c1224e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
