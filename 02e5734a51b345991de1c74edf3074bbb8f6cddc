@@ -16,6 +16,24 @@
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e88eb047_f623bbf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-05T16:49:13Z",
+      "side": 1,
+      "message": "The CL looks good from my side. Since most changes are in src/snapshot, did you mean to send the review to Jakob and add me as fyi?",
+      "parentUuid": "e036382e_b1acfd1d",
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
