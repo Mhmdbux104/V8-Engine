@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ce6c7617_7c3ff6cd",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T18:49:47Z",
+      "side": 1,
+      "message": "thanks, let\u0027s leave as is for now.",
+      "parentUuid": "06d268e5_285b6987",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 34
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13afbd2b_d4f1c342",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
         "patchSetId": 10
@@ -331,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "426b367d_5cde4e8f",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T18:49:47Z",
+      "side": 1,
+      "message": "Ack.\n\nIMHO, the Chromium upstream implementation should come from the scheduler folks though.",
+      "parentUuid": "fa69538a_11ee2bab",
+      "range": {
+        "startLine": 204,
+        "startChar": 21,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbcf0dc2_79618288",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
         "patchSetId": 10
@@ -460,6 +508,30 @@
       "side": 1,
       "message": "The problem is that we can\u0027t create the visitor in advance. We have to create the visitor in ConcurrentMarkingTask::Run for each thread. That means the JobTask would need to know whether it is running a standalone gc or a unified heap gc. We could do that and use a static method but that would require templatizing ConcurrentMarkingTask and ConcurrentMarkerBase which I think is inadvisable.\nAlso, this is called once per concurrent thread and only on the concurrent thread, so I think the cost of the virtual method will be negligible.",
       "parentUuid": "3ee350af_69d0e721",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 65
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63325100_95149022",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T18:49:47Z",
+      "side": 1,
+      "message": "Thanks, yes, the code is structured inside out so this makes sense.\n\nAlternative: I think ConcurrentMarker always need a visitor to function properly, right? We can pass the std::unique_ptr\u003cVisitor\u003e into the ctor of MarkerBase. The concrete child can instantiate this one how it likes.\n\nThe reason I am suggesting this is that it\u0027s usually a bit easier to read if deps flow in from the outside instead of creating them on the inside.",
+      "parentUuid": "32fb23d4_cab07211",
       "range": {
         "startLine": 36,
         "startChar": 35,
@@ -824,6 +896,30 @@
       "side": 1,
       "message": "It\u0027s modified above in line 208 by std::exchange",
       "parentUuid": "6e778f36_c4c6277f",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04c2e07_293a3a8b",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T18:49:47Z",
+      "side": 1,
+      "message": "ugh, that\u0027s subtle, I only read this as a getter: Should we name it UpdateRecentlyMarkedBytes() and keep the same return value?",
+      "parentUuid": "a5d8c5a1_e9f200d6",
       "range": {
         "startLine": 212,
         "startChar": 9,
