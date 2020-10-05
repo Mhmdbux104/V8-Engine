@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "686530fc_ffead85c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-05T10:42:05Z",
+      "side": 1,
+      "message": "Good work! LGTM with minor comments.\n\n(The drawback of doing what you\u0027re told to do and adding a test is that you\u0027ll then get a bunch of annoying comments on that test, so you\u0027ll have to spend even more time on it... :-D )",
+      "revId": "d6d3f3062111bee07b351280e0f5a0f3cd8381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8edec5de_5e5d16f2",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-05T10:42:05Z",
+      "side": 1,
+      "message": "For simplification: just `CallCounter`.\n\nIf you look at the macro definition, you\u0027ll see that `TEST(Name)` expands to `static void Test##Name();`, so `TEST(TestFoo)` would become `static void TestTestFoo`. We like having tests, but they don\u0027t need to be TestTests ;-)",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "d6d3f3062111bee07b351280e0f5a0f3cd8381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1150972c_df9de2d9",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-05T10:42:05Z",
+      "side": 1,
+      "message": "If you wanted to get rid of the EMIT_CODE_WITH_END macro, you could simply inline it here: add `kExprEnd` as the last element of the `code[]` array, and call `f-\u003eEmitCode(code, sizeof(code));` here. Totally up to you; keeping the macro is fine too.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "d6d3f3062111bee07b351280e0f5a0f3cd8381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffbe9ebb_09751e80",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-05T10:42:05Z",
+      "side": 1,
+      "message": "Handle\u003cWasmExportedFunction\u003e main_export \u003d maybe_export.ToHandleChecked();",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 56
+      },
+      "revId": "d6d3f3062111bee07b351280e0f5a0f3cd8381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da27f5a2_dd622dd8",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-05T10:42:05Z",
+      "side": 1,
+      "message": "\"kExpectedResult\" would be slightly more descriptive.",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "d6d3f3062111bee07b351280e0f5a0f3cd8381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc3ab60_3ea272ab",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-05T10:42:05Z",
+      "side": 1,
+      "message": "naming nit: the style guide frowns upon abbreviations. In this case, \"result\" is just as short, and is not an abbreviation :-)\nI\u0027d further suggest to follow the pattern you\u0027re using above, i.e. call this MaybeHandle `maybe_result`, and rename what\u0027s currently \"retval_handle\" to `result`.",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "d6d3f3062111bee07b351280e0f5a0f3cd8381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5c8c38_9cc18226",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-05T10:42:05Z",
+      "side": 1,
+      "message": "nit: comments are good, but this one is so obvious that you may as well drop it.\n\n(If you wanted to make the code even more concise: lines 79-82 and 89 could all be combined as:\n\n  CHECK(result-\u003eIsSmi() \u0026\u0026 Smi::ToInt(*result) \u003d\u003d kExpectedResult);\n\n)",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "d6d3f3062111bee07b351280e0f5a0f3cd8381e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
