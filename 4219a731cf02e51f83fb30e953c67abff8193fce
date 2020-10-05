@@ -33,6 +33,24 @@
       "revId": "4219a731cf02e51f83fb30e953c67abff8193fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "657b354c_0c02c46a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-05T09:57:32Z",
+      "side": 1,
+      "message": "I don\u0027t expect the space savings to be very interesting/relevant, the main motivation was to reduce complexity unifying behavior across generic lowering.\n\nCurrently, loads/stores collect feedback, other operations (unary,binary,compare,...) don\u0027t. The intent was to make all operations with a related IC collect feedback. Having only a subset of these ops collect fb is a bit strange..\n\nWith some additional steps we may be able to remove non-fb-collecting builtins, such as\n\nKind, Name, Size in bytes.\nTFC Builtin, BitwiseNot, 142\nTFC Builtin, Decrement, 138\nTFC Builtin, Increment, 138\nTFC Builtin, ShiftLeft, 585\nTFC Builtin, ShiftRight, 585\nTFC Builtin, ShiftRightLogical, 593\nTFC Builtin, BitwiseAnd, 557\nTFC Builtin, BitwiseOr, 557\nTFC Builtin, BitwiseXor, 557\nTFC Builtin, LessThan, 1070\nTFC Builtin, LessThanOrEqual, 1070\nTFC Builtin, GreaterThan, 1070\nTFC Builtin, GreaterThanOrEqual, 1070\nTFC Builtin, Equal, 1004\nTFC Builtin, StrictEqual, 373",
+      "parentUuid": "ad656b53_7f0dd9f5",
+      "revId": "4219a731cf02e51f83fb30e953c67abff8193fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
