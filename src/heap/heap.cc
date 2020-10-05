@@ -3525,6 +3525,9 @@ void Heap::VerifyObjectLayoutChange(HeapObject object, Map new_map) {
   if (pending_layout_change_object_.is_null()) {
     if (object.IsJSObject()) {
       DCHECK(!object.map().TransitionRequiresSynchronizationWithGC(new_map));
+    } else if (new_map == *isolate()->factory()->thin_string_map() ||
+               new_map == *isolate()->factory()->thin_one_byte_string_map()) {
+      // it's fine
     } else {
       // Check that the set of slots before and after the transition match.
       SlotCollectingVisitor old_visitor;
