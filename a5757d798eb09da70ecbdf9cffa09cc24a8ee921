@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6df023ac_6c6cf281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-05T14:32:25Z",
+      "side": 1,
+      "message": "Thanks, Georg!\n\nMichael, does infra/* and BUILD.gn change lgty?\n\nThe remaining failing test on no-cm TSAN bot is fixed in another CL (https://chromium-review.googlesource.com/c/v8/v8/+/2449971/).",
+      "revId": "a5757d798eb09da70ecbdf9cffa09cc24a8ee921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
