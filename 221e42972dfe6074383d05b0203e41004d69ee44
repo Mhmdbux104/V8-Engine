@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f937c57_328dafff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-05T15:01:25Z",
+      "side": 1,
+      "message": "PTAL.\n\nI didn\u0027t touch the macros that still use method name prefixes instead of the tag argument.",
+      "revId": "221e42972dfe6074383d05b0203e41004d69ee44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
