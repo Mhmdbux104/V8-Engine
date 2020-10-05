@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "8c8cc990_289ac52c",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-05T11:00:29Z",
+      "side": 1,
+      "message": "Please add an assertion that these values match the corresponding internal values.",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 60
+      },
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66d3f97f_17d0d5a9",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 2
@@ -81,6 +104,29 @@
       "writtenOn": "2020-10-05T10:37:32Z",
       "side": 1,
       "message": "Let\u0027s put the new code into \n  if (tag !\u003d 0) { ... }\nto make the tagging disablable by just defining tags as zeros.",
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d58069b_2cca86cd",
+        "filename": "src/common/external-pointer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-05T11:00:29Z",
+      "side": 1,
+      "message": "An alternative would be a create an enum for all these values and move the shifting by 48 bits into encoding/decoding functions. Did you consider that option?",
+      "range": {
+        "startLine": 14,
+        "startChar": 29,
+        "endLine": 14,
+        "endChar": 56
+      },
       "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
