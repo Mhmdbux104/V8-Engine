@@ -140,4 +140,86 @@ TEST_F(TestWithHeapWithCustomSpaces, SweepCustomSpace) {
 }
 
 }  // namespace internal
+
+// Test custom space compactability.
+
+class CompactableCustomSpace
+    : public CustomSpace<CompactableCustomSpace,
+                         CustomSpaceCompactability::kCompactable> {
+ public:
+  static constexpr size_t kSpaceIndex = 0;
+};
+
+class NotCompactableCustomSpace
+    : public CustomSpace<NotCompactableCustomSpace,
+                         CustomSpaceCompactability::kNotCompactable> {
+ public:
+  static constexpr size_t kSpaceIndex = 1;
+};
+
+namespace internal {
+namespace {
+
+class TestWithHeapWithCompactableCustomSpaces
+    : public testing::TestWithPlatform {
+ protected:
+  TestWithHeapWithCompactableCustomSpaces() {
+    Heap::HeapOptions options;
+    options.custom_spaces.emplace_back(
+        std::make_unique<CompactableCustomSpace>());
+    options.custom_spaces.emplace_back(
+        std::make_unique<NotCompactableCustomSpace>());
+    heap_ = Heap::Create(platform_, std::move(options));
+    g_destructor_callcount = 0;
+  }
+
+  void PreciseGC() {
+    heap_->ForceGarbageCollectionSlow("TestWithHeapWithCompactableCustomSpaces",
+                                      "Testing",
+                                      cppgc::Heap::StackState::kNoHeapPointers);
+  }
+
+  cppgc::Heap* GetHeap() const { return heap_.get(); }
+
+ private:
+  std::unique_ptr<cppgc::Heap> heap_;
+};
+
+class CompactableGCed final : public GarbageCollected<CompactableGCed> {
+ public:
+  void Trace(Visitor*) const {}
+};
+class NotCompactableGCed final : public GarbageCollected<NotCompactableGCed> {
+ public:
+  void Trace(Visitor*) const {}
+};
+
+}  // namespace
+}  // namespace internal
+
+template <>
+struct SpaceTrait<internal::CompactableGCed> {
+  using Space = CompactableCustomSpace;
+};
+
+template <>
+struct SpaceTrait<internal::NotCompactableGCed> {
+  using Space = NotCompactableCustomSpace;
+};
+
+namespace internal {
+
+TEST_F(TestWithHeapWithCompactableCustomSpaces,
+       AllocateOnCompactableCustomSpaces) {
+  auto* compactable =
+      MakeGarbageCollected<CompactableGCed>(GetHeap()->GetAllocationHandle());
+  auto* not_compactable = MakeGarbageCollected<NotCompactableGCed>(
+      GetHeap()->GetAllocationHandle());
+  EXPECT_TRUE(NormalPage::FromPayload(compactable)->space()->is_compactable());
+  EXPECT_FALSE(
+      NormalPage::FromPayload(not_compactable)->space()->is_compactable());
+}
+
+}  // namespace internal
+
 }  // namespace cppgc
