@@ -77,6 +77,7 @@
 #include "src/objects/free-space-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/maybe-object.h"
+#include "src/objects/object-list-macros.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots-atomic-inl.h"
 #include "src/objects/slots-inl.h"
@@ -3525,6 +3526,9 @@ void Heap::VerifyObjectLayoutChange(HeapObject object, Map new_map) {
   if (pending_layout_change_object_.is_null()) {
     if (object.IsJSObject()) {
       DCHECK(!object.map().TransitionRequiresSynchronizationWithGC(new_map));
+    } else if (new_map == ReadOnlyRoots(this).thin_string_map() ||
+               new_map == ReadOnlyRoots(this).thin_one_byte_string_map()) {
+      // it's fine
     } else {
       // Check that the set of slots before and after the transition match.
       SlotCollectingVisitor old_visitor;
