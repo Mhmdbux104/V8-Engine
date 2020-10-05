@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69127189_091fb69a",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-05T21:17:24Z",
+      "side": 1,
+      "message": "Could we move the helpers into the .cc file, by declaring all the overloads in the header, and then defining the helper templates in the .cc file? It seems like it should be possible.",
+      "range": {
+        "startLine": 524,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 25
+      },
+      "revId": "cf16f3fb681a7623546ebcf095c1ff439f535a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2023fd_ee3f2a17",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-05T21:17:24Z",
+      "side": 1,
+      "message": "Was this intentional?",
+      "range": {
+        "startLine": 3094,
+        "startChar": 0,
+        "endLine": 3096,
+        "endChar": 0
+      },
+      "revId": "cf16f3fb681a7623546ebcf095c1ff439f535a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
