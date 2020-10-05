@@ -34,6 +34,24 @@
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbed16a_c0815db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-05T16:51:40Z",
+      "side": 1,
+      "message": "I mostly wanted your input on the various uses of strong root registering, potentially also your views on using this manual root management vs global handles",
+      "parentUuid": "e88eb047_f623bbf6",
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
