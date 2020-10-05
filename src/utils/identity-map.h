@@ -64,14 +64,14 @@ class V8_EXPORT_PRIVATE IdentityMapBase {
 
  private:
   // Internal implementation should not be called directly by subclasses.
-  int ScanKeysFor(Address address) const;
-  int InsertKey(Address address);
-  int Lookup(Address key) const;
-  int LookupOrInsert(Address key);
+  int ScanKeysFor(Address address, uint32_t hash) const;
+  int InsertKey(Address address, uint32_t hash);
+  int Lookup(Address key, uint32_t hash) const;
+  int LookupOrInsert(Address key, uint32_t hash);
   bool DeleteIndex(int index, uintptr_t* deleted_value);
   void Rehash();
   void Resize(int new_capacity);
-  int Hash(Address address) const;
+  uint32_t Hash(Address address) const;
 
   base::hash<uintptr_t> hasher_;
   Heap* heap_;

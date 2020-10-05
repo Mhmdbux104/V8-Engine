@@ -47,8 +47,8 @@ void IdentityMapBase::DisableIteration() {
   is_iterable_ = false;
 }
 
-int IdentityMapBase::ScanKeysFor(Address address) const {
-  int start = Hash(address) & mask_;
+int IdentityMapBase::ScanKeysFor(Address address, uint32_t hash) const {
+  int start = hash & mask_;
   Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
   for (int index = start; index < capacity_; index++) {
     if (keys_[index] == address) return index;  // Found.
@@ -61,10 +61,11 @@ int IdentityMapBase::ScanKeysFor(Address address) const {
   return -1;
 }
 
-int IdentityMapBase::InsertKey(Address address) {
+int IdentityMapBase::InsertKey(Address address, uint32_t hash) {
+  DCHECK_EQ(gc_counter_, heap_->gc_count());
   Address not_mapped = ReadOnlyRoots(heap_).not_mapped_symbol().ptr();
   while (true) {
-    int start = Hash(address) & mask_;
+    int start = hash & mask_;
     int limit = capacity_ / 2;
     // Search up to {limit} entries.
     for (int index = start; --limit > 0; index = (index + 1) & mask_) {
@@ -122,31 +123,31 @@ bool IdentityMapBase::DeleteIndex(int index, uintptr_t* deleted_value) {
   return true;
 }
 
-int IdentityMapBase::Lookup(Address key) const {
-  int index = ScanKeysFor(key);
+int IdentityMapBase::Lookup(Address key, uint32_t hash) const {
+  int index = ScanKeysFor(key, hash);
   if (index < 0 && gc_counter_ != heap_->gc_count()) {
     // Miss; rehash if there was a GC, then lookup again.
     const_cast<IdentityMapBase*>(this)->Rehash();
-    index = ScanKeysFor(key);
+    index = ScanKeysFor(key, hash);
   }
   return index;
 }
 
-int IdentityMapBase::LookupOrInsert(Address key) {
+int IdentityMapBase::LookupOrInsert(Address key, uint32_t hash) {
   // Perform an optimistic lookup.
-  int index = ScanKeysFor(key);
+  int index = ScanKeysFor(key, hash);
   if (index < 0) {
     // Miss; rehash if there was a GC, then insert.
     if (gc_counter_ != heap_->gc_count()) Rehash();
-    index = InsertKey(key);
+    index = InsertKey(key, hash);
   }
   DCHECK_GE(index, 0);
   return index;
 }
 
-int IdentityMapBase::Hash(Address address) const {
+uint32_t IdentityMapBase::Hash(Address address) const {
   CHECK_NE(address, ReadOnlyRoots(heap_).not_mapped_symbol().ptr());
-  return static_cast<int>(hasher_(address));
+  return static_cast<uint32_t>(hasher_(address));
 }
 
 // Searches this map for the given key using the object's address
@@ -170,7 +171,7 @@ IdentityMapBase::RawEntry IdentityMapBase::GetEntry(Address key) {
     strong_roots_entry_ = heap_->RegisterStrongRoots(
         FullObjectSlot(keys_), FullObjectSlot(keys_ + capacity_));
   }
-  int index = LookupOrInsert(key);
+  int index = LookupOrInsert(key, Hash(key));
   return &values_[index];
 }
 
@@ -183,7 +184,7 @@ IdentityMapBase::RawEntry IdentityMapBase::FindEntry(Address key) const {
   CHECK(!is_iterable());
   if (size_ == 0) return nullptr;
   // Remove constness since lookup might have to rehash.
-  int index = Lookup(key);
+  int index = Lookup(key, Hash(key));
   return index >= 0 ? &values_[index] : nullptr;
 }
 
@@ -193,7 +194,7 @@ IdentityMapBase::RawEntry IdentityMapBase::FindEntry(Address key) const {
 bool IdentityMapBase::DeleteEntry(Address key, uintptr_t* deleted_value) {
   CHECK(!is_iterable());  // Don't allow deletion by key while iterable.
   if (size_ == 0) return false;
-  int index = Lookup(key);
+  int index = Lookup(key, Hash(key));
   if (index < 0) return false;  // No entry found.
   return DeleteIndex(index, deleted_value);
 }
@@ -254,7 +255,7 @@ void IdentityMapBase::Rehash() {
   }
   // Reinsert all the key/value pairs that were in the wrong place.
   for (auto pair : reinsert) {
-    int index = InsertKey(pair.first);
+    int index = InsertKey(pair.first, Hash(pair.first));
     DCHECK_GE(index, 0);
     values_[index] = pair.second;
   }
@@ -281,7 +282,7 @@ void IdentityMapBase::Resize(int new_capacity) {
 
   for (int i = 0; i < old_capacity; i++) {
     if (old_keys[i] == not_mapped) continue;
-    int index = InsertKey(old_keys[i]);
+    int index = InsertKey(old_keys[i], Hash(old_keys[i]));
     DCHECK_GE(index, 0);
     values_[index] = old_values[i];
   }
