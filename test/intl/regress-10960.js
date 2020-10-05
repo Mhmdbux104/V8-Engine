@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-let d1 = new Date("2019-05-23T00:00");
+let d1 = new Date(Date.UTC(2019, 5, 23));
 
 // Ensure calendar: "japanese" under "ja" locale is correct.
 assertEquals("R1/5/23", d1.toLocaleDateString(
