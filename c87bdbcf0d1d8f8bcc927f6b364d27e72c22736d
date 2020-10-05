@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89df8e2b_13bfde01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-05T07:22:32Z",
+      "side": 1,
+      "message": "LGTM, thanks for fixing this so timely!\n\nNow I\u0027m thinking gcmole should ideally read the build location from some unified place. Is there a config file in the V8 repo that specifies the out/build location or is the build location for development purposes still arbitrary?",
+      "revId": "c87bdbcf0d1d8f8bcc927f6b364d27e72c22736d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
