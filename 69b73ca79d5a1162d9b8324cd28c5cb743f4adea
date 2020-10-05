@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6db7edaa_4661fddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-05T10:37:32Z",
+      "side": 1,
+      "message": "overall looks good to me, mostly nits.\n\nGeorg, PTAL @ compiler\nUlan, PTAL @ include\n",
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d3f97f_17d0d5a9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-05T10:37:32Z",
+      "side": 1,
+      "message": "While you are here... Just\n  \u003d Load\u003cUintPtrT\u003e(table, table_offset);",
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ca9114_29ebbe7c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-05T10:37:32Z",
+      "side": 1,
+      "message": "Please do xoring only if the tag is non-zero to make xoring easy-disablable.\n  if (external_pointer_tag !\u003d 0) { ... }",
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9887e720_4a6d4d08",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-05T10:37:32Z",
+      "side": 1,
+      "message": "RawPtrT -\u003e UintPtrT to be in sync with the LoadExternalPointerFromObject() implementation.\nAnd as in the code above, please do xoring if (external_pointer_tag !\u003d 0) { ... }",
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9a7104_93d981dd",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-05T10:37:32Z",
+      "side": 1,
+      "message": "Let\u0027s put the new code into \n  if (tag !\u003d 0) { ... }\nto make the tagging disablable by just defining tags as zeros.",
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee441b4b_18c09064",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-05T10:37:32Z",
+      "side": 1,
+      "message": "Please add\n  if (external_pointer_tag !\u003d 0) { ... }",
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc0257c_32ab501a",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-05T10:37:32Z",
+      "side": 1,
+      "message": "I think we can just add initializer to the field definition to simplify things.",
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4aee4e4_be1daf12",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-05T10:37:32Z",
+      "side": 1,
+      "message": "Currently it\u0027s correct, because we read/write only external references in Foreign objects this way. Probably it would be more explicit and convenient to pass the tag value from outside.",
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
