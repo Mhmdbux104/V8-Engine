@@ -729,7 +729,7 @@ DEFINE_BOOL(dynamic_map_checks, false,
             "if all handlers in an IC are the same")
 
 // Native context independent (NCI) code.
-DEFINE_BOOL(turbo_nci, false,
+DEFINE_BOOL(turbo_nci, true,
             "enable experimental native context independent code.")
 // TODO(v8:8888): Temporary until NCI caching is implemented or
 // feedback collection is made unconditional.
@@ -742,7 +742,7 @@ DEFINE_BOOL(turbo_collect_feedback_in_generic_lowering, true,
             "enable experimental feedback collection in generic lowering.")
 // TODO(jgruber,v8:8888): Remove this flag once we've settled on a codegen
 // strategy.
-DEFINE_BOOL(turbo_nci_delayed_codegen, true,
+DEFINE_BOOL(turbo_nci_delayed_codegen, false,
             "delay NCI codegen to reduce useless compilation work.")
 // TODO(jgruber,v8:8888): Remove this flag once we've settled on an ageing
 // strategy.
