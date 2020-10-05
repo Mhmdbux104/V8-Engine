@@ -218,18 +218,20 @@ void ScavengerCollector::JobTask::ProcessItems(JobDelegate* delegate,
 
 void ScavengerCollector::JobTask::ConcurrentScavengePages(
     Scavenger* scavenger) {
-  while (remaining_memory_chunks_.load(std::memory_order_relaxed) > 0) {
-    base::Optional<size_t> index = generator_.GetNext();
-    if (!index) return;
-    for (size_t i = *index; i < memory_chunks_.size(); ++i) {
-      auto& work_item = memory_chunks_[i];
-      if (!work_item.first.TryAcquire()) break;
-      scavenger->ScavengePage(work_item.second);
-      if (remaining_memory_chunks_.fetch_sub(1, std::memory_order_relaxed) <=
-          1) {
-        return;
-      }
+  Optional<size_t> index = generator->GetNext();
+  if (!index) return;
+  size_t i = *index;
+  while (true) {
+    auto& work_item = memory_chunks_[i];
+    if (!work_item.first.TryAcquire()) {
+      if (remaining_memory_chunks_.load(std::memory_order_relaxed) == 0) return;
+      continue;
     }
+    scavenger->ScavengePage(work_item.second);
+    if (remaining_memory_chunks_.fetch_sub(1, std::memory_order_relaxed) <= 1) {
+      return;
+    }
+    if (++i == memory_chunks_.size()) i = 0;
   }
 }
 
