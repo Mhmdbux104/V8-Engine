@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "217c72b4_908cc387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T18:57:30Z",
+      "side": 1,
+      "message": "Let\u0027s create a separate bug and block the library on it.",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "f7f47cc0e4e4541ee1711bba24e1064e122eee16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cb06d4e_97af93e3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -16,6 +39,69 @@
       "revId": "f7f47cc0e4e4541ee1711bba24e1064e122eee16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b0e6299_19bb18ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T18:57:30Z",
+      "side": 1,
+      "message": "Mainly a suggestion on the API. Rest already looks good. (And yes, IMHO, this is how we should support compaction.)",
+      "revId": "f7f47cc0e4e4541ee1711bba24e1064e122eee16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "640011f8_7be5f535",
+        "filename": "include/cppgc/custom-space.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T18:57:30Z",
+      "side": 1,
+      "message": "While the parameter works here, we should probably implement it similar to kSpaceIndex.\n\nclass CustomSpace1 : public CustomSpace\u003cCustomSpace1\u003e {\n public:\n  static constexpr CustomSpaceIndex kSpaceIndex \u003d 0;\n  static constexpr bool kSupportsCompaction \u003d true;\n}\n\nYou could refer to it through \"ConcretecustomSpace::kSupportsCompaction and it would either pick the user-provided one, or a default (false) value from a base class.",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "f7f47cc0e4e4541ee1711bba24e1064e122eee16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3d06e75_bfc33019",
+        "filename": "src/heap/cppgc/raw-heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T18:57:30Z",
+      "side": 1,
+      "message": "nit: No more explicit.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "revId": "f7f47cc0e4e4541ee1711bba24e1064e122eee16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
