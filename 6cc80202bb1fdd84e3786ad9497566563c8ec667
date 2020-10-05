@@ -33,6 +33,24 @@
       "revId": "6cc80202bb1fdd84e3786ad9497566563c8ec667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85819033_d23d3196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-05T14:05:52Z",
+      "side": 1,
+      "message": "No worries. I hope your time off was nice, and thanks for the review!",
+      "parentUuid": "9a4d0b51_f8f90c42",
+      "revId": "6cc80202bb1fdd84e3786ad9497566563c8ec667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
