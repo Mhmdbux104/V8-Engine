@@ -190,6 +190,19 @@ class StrongRootsEntry {
   friend class Heap;
 };
 
+class StrongRootBlockAllocator {
+ public:
+  typedef Address value_type;
+
+  explicit StrongRootBlockAllocator(Heap* heap) : heap_(heap) {}
+
+  Address* allocate(size_t n);
+  void deallocate(Address* p, size_t n) noexcept;
+
+ private:
+  Heap* heap_;
+};
+
 class AllocationResult {
  public:
   static inline AllocationResult Retry(AllocationSpace space = NEW_SPACE) {
