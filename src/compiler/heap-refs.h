@@ -58,6 +58,8 @@ enum class OddballType : uint8_t {
 #define HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(V) \
   /* Subtypes of FixedArray */                      \
   V(ObjectBoilerplateDescription)                   \
+  /* Subtypes of String */                          \
+  V(InternalizedString)                             \
   /* Subtypes of Name */                            \
   V(Symbol)                                         \
   /* Subtypes of HeapObject */                      \
@@ -90,7 +92,6 @@ enum class OddballType : uint8_t {
   V(FixedArray)                               \
   V(FixedDoubleArray)                         \
   /* Subtypes of Name */                      \
-  V(InternalizedString)                       \
   V(String)                                   \
   /* Subtypes of JSReceiver */                \
   V(JSObject)                                 \
@@ -933,6 +934,11 @@ class InternalizedStringRef : public StringRef {
   DEFINE_REF_CONSTRUCTOR(InternalizedString, StringRef)
 
   Handle<InternalizedString> object() const;
+
+  // GetOwnConstantElement without allocation. Returns nullopt if the character
+  // is not in the single character string cache. Checks that the internalized
+  // string is flat.
+  base::Optional<ObjectRef> GetOwnConstantElement(uint32_t index);
 };
 
 #undef DEFINE_REF_CONSTRUCTOR
