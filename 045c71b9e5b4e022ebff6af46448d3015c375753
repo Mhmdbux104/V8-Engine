@@ -50,6 +50,24 @@
       "revId": "045c71b9e5b4e022ebff6af46448d3015c375753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfaea530_97e01f42",
+        "filename": "test/inspector/debugger/wasm-scope-info.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-10-05T07:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d335d9_02f62680",
+      "revId": "045c71b9e5b4e022ebff6af46448d3015c375753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
