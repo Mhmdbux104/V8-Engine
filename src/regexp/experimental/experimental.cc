@@ -21,7 +21,6 @@ bool ExperimentalRegExp::CanBeHandled(RegExpTree* tree, JSRegExp::Flags flags,
 void ExperimentalRegExp::Initialize(Isolate* isolate, Handle<JSRegExp> re,
                                     Handle<String> source,
                                     JSRegExp::Flags flags, int capture_count) {
-  DCHECK(FLAG_enable_experimental_regexp_engine);
   if (FLAG_trace_experimental_regexp_engine) {
     StdoutStream{} << "Initializing experimental regexp " << *source
                    << std::endl;
@@ -32,8 +31,6 @@ void ExperimentalRegExp::Initialize(Isolate* isolate, Handle<JSRegExp> re,
 }
 
 bool ExperimentalRegExp::IsCompiled(Handle<JSRegExp> re, Isolate* isolate) {
-  DCHECK(FLAG_enable_experimental_regexp_engine);
-
   DCHECK_EQ(re->TypeTag(), JSRegExp::EXPERIMENTAL);
 #ifdef VERIFY_HEAP
   re->JSRegExpVerify(isolate);
@@ -101,14 +98,38 @@ Vector<RegExpInstruction> AsInstructionSequence(ByteArray raw_bytes) {
   return Vector<RegExpInstruction>(inst_begin, inst_num);
 }
 
+namespace {
+
+int32_t ExecRawImpl(Vector<const RegExpInstruction> bytecode, String subject,
+                    int capture_count, int32_t* output_registers,
+                    int32_t output_register_count, int32_t subject_index,
+                    Zone* zone) {
+  DisallowHeapAllocation no_gc;
+
+  String::FlatContent subject_content = subject.GetFlatContent(no_gc);
+
+  int register_count_per_match =
+      JSRegExp::RegistersForCaptureCount(capture_count);
+
+  if (subject_content.IsOneByte()) {
+    return ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
+        bytecode, register_count_per_match, subject_content.ToOneByteVector(),
+        subject_index, output_registers, output_register_count, zone);
+  } else {
+    return ExperimentalRegExpInterpreter::FindMatchesNfaTwoByte(
+        bytecode, register_count_per_match, subject_content.ToUC16Vector(),
+        subject_index, output_registers, output_register_count, zone);
+  }
+}
+
+}  // namespace
+
 // Returns the number of matches.
 int32_t ExperimentalRegExp::ExecRaw(Isolate* isolate, JSRegExp regexp,
                                     String subject, int32_t* output_registers,
                                     int32_t output_register_count,
                                     int32_t subject_index) {
   DisallowHeapAllocation no_gc;
-
-  DCHECK(FLAG_enable_experimental_regexp_engine);
 
   if (FLAG_trace_experimental_regexp_engine) {
     String source = String::cast(regexp.DataAt(JSRegExp::kSourceIndex));
@@ -123,23 +144,12 @@ int32_t ExperimentalRegExp::ExecRaw(Isolate* isolate, JSRegExp regexp,
     StdoutStream{} << bytecode << std::endl;
   }
 
-  int register_count_per_match =
-      JSRegExp::RegistersForCaptureCount(regexp.CaptureCount());
-
   DCHECK(subject.IsFlat());
-  String::FlatContent subject_content = subject.GetFlatContent(no_gc);
 
   Zone zone(isolate->allocator(), ZONE_NAME);
 
-  if (subject_content.IsOneByte()) {
-    return ExperimentalRegExpInterpreter::FindMatchesNfaOneByte(
-        bytecode, register_count_per_match, subject_content.ToOneByteVector(),
-        subject_index, output_registers, output_register_count, &zone);
-  } else {
-    return ExperimentalRegExpInterpreter::FindMatchesNfaTwoByte(
-        bytecode, register_count_per_match, subject_content.ToUC16Vector(),
-        subject_index, output_registers, output_register_count, &zone);
-  }
+  return ExecRawImpl(bytecode, subject, regexp.CaptureCount(), output_registers,
+                     output_register_count, subject_index, &zone);
 }
 
 int32_t ExperimentalRegExp::MatchForCallFromJs(
@@ -147,8 +157,6 @@ int32_t ExperimentalRegExp::MatchForCallFromJs(
     Address input_end, int* output_registers, int32_t output_register_count,
     Address backtrack_stack, RegExp::CallOrigin call_origin, Isolate* isolate,
     Address regexp) {
-  DCHECK(FLAG_enable_experimental_regexp_engine);
-
   DCHECK_NOT_NULL(isolate);
   DCHECK_NOT_NULL(output_registers);
   DCHECK(call_origin == RegExp::CallOrigin::kFromJs);
@@ -169,8 +177,6 @@ int32_t ExperimentalRegExp::MatchForCallFromJs(
 MaybeHandle<Object> ExperimentalRegExp::Exec(
     Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject,
     int subject_index, Handle<RegExpMatchInfo> last_match_info) {
-  DCHECK(FLAG_enable_experimental_regexp_engine);
-
   DCHECK_EQ(regexp->TypeTag(), JSRegExp::EXPERIMENTAL);
 #ifdef VERIFY_HEAP
   regexp->JSRegExpVerify(isolate);
@@ -199,6 +205,73 @@ MaybeHandle<Object> ExperimentalRegExp::Exec(
 
   int num_matches = ExecRaw(isolate, *regexp, *subject, output_registers,
                             output_register_count, subject_index);
+
+  if (num_matches == 0) {
+    return isolate->factory()->null_value();
+  } else {
+    DCHECK_EQ(num_matches, 1);
+    return RegExp::SetLastMatchInfo(isolate, last_match_info, subject,
+                                    capture_count, output_registers);
+    return last_match_info;
+  }
+}
+
+int32_t ExperimentalRegExp::OneshotExecRaw(Isolate* isolate, JSRegExp regexp,
+                                           String subject,
+                                           int32_t* output_registers,
+                                           int32_t output_register_count,
+                                           int32_t subject_index) {
+  Handle<String> source(regexp.Pattern(), isolate);
+  JSRegExp::Flags flags = regexp.GetFlags();
+
+  if (FLAG_trace_experimental_regexp_engine) {
+    StdoutStream{} << "Experimental execution (oneshot) of regexp " << *source
+                   << std::endl;
+  }
+
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  RegExpCompileData parse_result;
+  FlatStringReader reader(isolate, source);
+  DCHECK(!isolate->has_pending_exception());
+  bool parse_success =
+      RegExpParser::ParseRegExp(isolate, &zone, &reader, flags, &parse_result);
+  if (!parse_success) {
+    // The pattern was already parsed successfully during previous
+    // initialization, so the only way parsing can fail now is because of
+    // stack overflow.
+    CHECK_EQ(parse_result.error, RegExpError::kStackOverflow);
+    return RegExp::kInternalRegExpException;
+  }
+
+  DCHECK(CanBeHandled(parse_result.tree, flags, parse_result.capture_count));
+
+  ZoneList<RegExpInstruction> bytecode =
+      ExperimentalRegExpCompiler::Compile(parse_result.tree, flags, &zone);
+
+  return ExecRawImpl(bytecode.ToVector(), subject, regexp.CaptureCount(),
+                     output_registers, output_register_count, subject_index,
+                     &zone);
+}
+
+MaybeHandle<Object> ExperimentalRegExp::OneshotExec(
+    Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject,
+    int subject_index, Handle<RegExpMatchInfo> last_match_info) {
+  DCHECK_NE(regexp->TypeTag(), JSRegExp::NOT_COMPILED);
+
+  int capture_count = regexp->CaptureCount();
+  int output_register_count = JSRegExp::RegistersForCaptureCount(capture_count);
+
+  int32_t* output_registers;
+  std::unique_ptr<int32_t[]> output_registers_release;
+  if (output_register_count <= Isolate::kJSRegexpStaticOffsetsVectorSize) {
+    output_registers = isolate->jsregexp_static_offsets_vector();
+  } else {
+    output_registers = NewArray<int32_t>(output_register_count);
+    output_registers_release.reset(output_registers);
+  }
+
+  int num_matches = OneshotExecRaw(isolate, *regexp, *subject, output_registers,
+                                   output_register_count, subject_index);
 
   if (num_matches == 0) {
     return isolate->factory()->null_value();
