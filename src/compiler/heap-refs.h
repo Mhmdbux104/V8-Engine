@@ -404,6 +404,7 @@ class ContextRef : public HeapObjectRef {
 };
 
 #define BROKER_COMPULSORY_NATIVE_CONTEXT_FIELDS(V) \
+  V(HeapObject, template_weakmap)                  \
   V(JSFunction, array_function)                    \
   V(JSFunction, boolean_function)                  \
   V(JSFunction, bigint_function)                   \
@@ -782,22 +783,22 @@ class ScopeInfoRef : public HeapObjectRef {
   void SerializeScopeInfoChain();
 };
 
-#define BROKER_SFI_FIELDS(V)                             \
-  V(int, internal_formal_parameter_count)                \
-  V(bool, has_duplicate_parameters)                      \
-  V(int, function_map_index)                             \
-  V(FunctionKind, kind)                                  \
-  V(LanguageMode, language_mode)                         \
-  V(bool, native)                                        \
-  V(bool, HasBreakInfo)                                  \
-  V(bool, HasBuiltinId)                                  \
-  V(bool, construct_as_builtin)                          \
-  V(bool, HasBytecodeArray)                              \
-  V(bool, is_safe_to_skip_arguments_adaptor)             \
-  V(SharedFunctionInfo::Inlineability, GetInlineability) \
-  V(int, StartPosition)                                  \
-  V(bool, is_compiled)                                   \
-  V(bool, IsUserJavaScript)
+#define BROKER_SFI_FIELDS(V)                                    \
+  V(int, internal_formal_parameter_count)                /*ok*/ \
+  V(bool, has_duplicate_parameters)                      /*ok*/ \
+  V(int, function_map_index)                             /*ok*/ \
+  V(FunctionKind, kind)                                  /*ok*/ \
+  V(LanguageMode, language_mode)                         /*ok*/ \
+  V(bool, native)                                        /*ok*/ \
+  V(bool, HasBreakInfo)                                  /*ok*/ \
+  V(bool, HasBuiltinId)                                  /*ok*/ \
+  V(bool, construct_as_builtin)                          /*ok*/ \
+  V(bool, HasBytecodeArray)                              /*ok*/ \
+  V(bool, is_safe_to_skip_arguments_adaptor)             /*ok*/ \
+  V(SharedFunctionInfo::Inlineability, GetInlineability) /*ok*/ \
+  V(int, StartPosition)                                  /*ok*/ \
+  V(bool, is_compiled)                                   /*ok*/ \
+  V(bool, IsUserJavaScript)                              /*ok*/
 
 class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
  public:
@@ -805,30 +806,32 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
 
   Handle<SharedFunctionInfo> object() const;
 
-  int builtin_id() const;
-  int context_header_size() const;
-  BytecodeArrayRef GetBytecodeArray() const;
+  int builtin_id() const;                     // done
+  int context_header_size() const;            // done
+  BytecodeArrayRef GetBytecodeArray() const;  // done
 
 #define DECL_ACCESSOR(type, name) type name() const;
   BROKER_SFI_FIELDS(DECL_ACCESSOR)
 #undef DECL_ACCESSOR
 
-  bool IsInlineable() const {
+  bool IsInlineable() const {  // done
     return GetInlineability() == SharedFunctionInfo::kIsInlineable;
   }
 
   // Template objects may not be created at compilation time. This method
   // wraps the retrieval of the template object and creates it if
   // necessary.
-  JSArrayRef GetTemplateObject(
+  JSArrayRef
+  GetTemplateObject(  // TODO(nicohartmann@): Keep this serialized for now.
       TemplateObjectDescriptionRef description, FeedbackSource const& source,
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
 
-  void SerializeFunctionTemplateInfo();
-  base::Optional<FunctionTemplateInfoRef> function_template_info() const;
+  void SerializeFunctionTemplateInfo();  // done
+  base::Optional<FunctionTemplateInfoRef> function_template_info()
+      const;  // done
 
-  void SerializeScopeInfoChain();
-  ScopeInfoRef scope_info() const;
+  void SerializeScopeInfoChain();   // TODO(nicohartmann@)
+  ScopeInfoRef scope_info() const;  // done
 };
 
 class StringRef : public NameRef {
