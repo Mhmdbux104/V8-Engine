@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3b32b2c_4468bfc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-10-05T07:15:20Z",
+      "side": 1,
+      "message": "Hey Clemens, Kim,\n\nMake V8 compatible with conventions used in WebAssembly tools wrt. local name fallbacks. Please take a look.\n\ncheers,\nBenedikt",
+      "revId": "045c71b9e5b4e022ebff6af46448d3015c375753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
