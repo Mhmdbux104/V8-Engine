@@ -16,6 +16,23 @@
       "revId": "6fd05a2fc786b10d0772801154f7eff62c380fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1258ecba_2a133706",
+        "filename": "test/fuzzer/wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-05T14:42:22Z",
+      "side": 1,
+      "message": "What about these FlagScopes?",
+      "revId": "6fd05a2fc786b10d0772801154f7eff62c380fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
