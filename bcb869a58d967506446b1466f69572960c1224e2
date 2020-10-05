@@ -51,6 +51,41 @@
       "revId": "bcb869a58d967506446b1466f69572960c1224e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efd8fbeb_343002f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T10:31:44Z",
+      "side": 1,
+      "message": "`",
+      "revId": "bcb869a58d967506446b1466f69572960c1224e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "663e08f8_e0e33430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T10:31:44Z",
+      "side": 1,
+      "message": "Thanks!\nSince we also need to support gcc and msvc I think the SetSlotThreadSafe is unfortunately still necessary (the implementation of SetSlotThreadSafe could then vary based on compiler).",
+      "parentUuid": "f643399f_133abb15",
+      "revId": "bcb869a58d967506446b1466f69572960c1224e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
