@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c96fbb6_ab83c054",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a6bd142_e1133ba0",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6654365_706faa3c",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2020-10-05T08:51:44Z",
       "side": 1,
       "message": "Is this bailout noticable? Just falling through with empty lists will also results in the same state, right?\n\n(We should not get into a situation with lots of empty task runs in any case, which is why I am asking.)",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 34
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06d268e5_285b6987",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "We have the same bailout in blink as well, but never actually checked.\nI believe it became more significant with the jobs api but might still be insignificant (since jobs can be restarted arbitrarily).\nI think it mostly affected our metrics. The overhead of establishing a scope, creating locals and trying to pop from an empty worklist can get noticeable (especially for the \"smaller\" worklist, i.e. in-construction objects and write barrier).",
+      "parentUuid": "d6654365_706faa3c",
       "range": {
         "startLine": 72,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "54aabbca_ef5a3969",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13afbd2b_d4f1c342",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 72
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30c90a1d_a2a13608",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
         "patchSetId": 10
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "05f7ec80_3f869389",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done\n(right, it should not be contented but I didn\u0027t want to pay the cost in release builds)",
+      "parentUuid": "30c90a1d_a2a13608",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 8
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7df80ae_60c29eff",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
         "patchSetId": 10
@@ -114,6 +210,30 @@
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3eb91e_5efd7541",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7df80ae_60c29eff",
+      "range": {
+        "startLine": 187,
+        "startChar": 57,
+        "endLine": 187,
+        "endChar": 62
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,54 @@
     },
     {
       "key": {
+        "uuid": "58d6c72c_fad83d8d",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb05a41_91791926",
+      "range": {
+        "startLine": 204,
+        "startChar": 31,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa69538a_11ee2bab",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "I think enabling is on our plate. Introducing UpdatePriority is a more complex question though.\nWe will need to introduce it for our job implementation (another reason for cppgc to rely on libplatform?) so I think it\u0027s becomes easier for us to take charge of it and doesn\u0027t make us dependent on anyone else (especially considering that it wasn\u0027t/isn\u0027t on etienne\u0027s roadmap).\nI already have a followup CL for this part because, in this case, I thought it was better to just do it (https://chromium-review.googlesource.com/c/v8/v8/+/2431572).\nTo clarify, our default job implementation wouldn\u0027t actually support priorities, but it still need to have a UpdatePriority method.",
+      "parentUuid": "c0884262_29309112",
+      "range": {
+        "startLine": 204,
+        "startChar": 21,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbcf0dc2_79618288",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
         "patchSetId": 10
@@ -174,6 +342,30 @@
       "writtenOn": "2020-10-05T08:51:44Z",
       "side": 1,
       "message": "If that doesn\u0027t require a special cast, we may as well just use the ane have make_unique at the  callsite. (We only use factory methods when needed.)",
+      "range": {
+        "startLine": 213,
+        "startChar": 14,
+        "endLine": 213,
+        "endChar": 25
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c982c2_535ac5c5",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "See answer in concurrent-marker.h.",
+      "parentUuid": "dbcf0dc2_79618288",
       "range": {
         "startLine": 213,
         "startChar": 14,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "0ff5c9e6_b5e9e7d6",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd314a5_d12044d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ee350af_69d0e721",
         "filename": "src/heap/cppgc/concurrent-marker.h",
         "patchSetId": 10
@@ -220,6 +436,30 @@
       "writtenOn": "2020-10-05T08:51:44Z",
       "side": 1,
       "message": "Why virtual and not plain static function? The callsite should know which marker to create.",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 65
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32fb23d4_cab07211",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "The problem is that we can\u0027t create the visitor in advance. We have to create the visitor in ConcurrentMarkingTask::Run for each thread. That means the JobTask would need to know whether it is running a standalone gc or a unified heap gc. We could do that and use a static method but that would require templatizing ConcurrentMarkingTask and ConcurrentMarkerBase which I think is inadvisable.\nAlso, this is called once per concurrent thread and only on the concurrent thread, so I think the cost of the virtual method will be negligible.",
+      "parentUuid": "3ee350af_69d0e721",
       "range": {
         "startLine": 36,
         "startChar": 35,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "922bd5f4_10c04908",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61969866_c3b3d6c8",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16e1484d_35fec92e",
         "filename": "src/heap/cppgc/marker-utils.h",
         "patchSetId": 10
@@ -269,6 +533,24 @@
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f556d5_2ebafc5f",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "I moved it into marking-state.h but I don\u0027t think it makes sense for it to be in MarkingStateBase.",
+      "parentUuid": "16e1484d_35fec92e",
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -292,6 +574,30 @@
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea4b9e6_f1714b95",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9463719c_cdc95628",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 39
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -364,6 +670,78 @@
     },
     {
       "key": {
+        "uuid": "7ffe7952_c0a0423b",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b22db952_15e41ccd",
+      "range": {
+        "startLine": 37,
+        "startChar": 47,
+        "endLine": 37,
+        "endChar": 63
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db72395b_1d90cdcf",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fabac347_64220ae5",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "976064e3_c60baf11",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed00c100_5c2692a3",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fcc76c4_9b267b08",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 10
@@ -387,6 +765,30 @@
     },
     {
       "key": {
+        "uuid": "29bd9056_a5a90105",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcc76c4_9b267b08",
+      "range": {
+        "startLine": 395,
+        "startChar": 46,
+        "endLine": 395,
+        "endChar": 68
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e778f36_c4c6277f",
         "filename": "src/heap/cppgc/marking-state.h",
         "patchSetId": 10
@@ -398,6 +800,30 @@
       "writtenOn": "2020-10-05T08:51:44Z",
       "side": 1,
       "message": "This variable is never modified?",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d8c5a1_e9f200d6",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-05T17:40:56Z",
+      "side": 1,
+      "message": "It\u0027s modified above in line 208 by std::exchange",
+      "parentUuid": "6e778f36_c4c6277f",
       "range": {
         "startLine": 212,
         "startChar": 9,
