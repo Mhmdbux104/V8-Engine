@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "cb7f6b94_7f13e885",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T13:25:34Z",
+      "side": 1,
+      "message": "Aha, so the \"map_get\" builtin returns undefined if the element is not contained in the map? In that case, \"GetMapValue\" should not return a MaybeHandle, but a Handle, and should be:\nHandle\u003cObject\u003e GetMapValue(Isolate* isolate, Handle\u003cJSMap\u003e map,\n                           Handle\u003cObject\u003e key) {\n  DCHECK(!map.is_null() \u0026\u0026 !key.is_null());\n  Handle\u003cObject\u003e argv[] \u003d {key};\n  return Execution::CallBuiltin(isolate, isolate-\u003emap_get(), map,\n                                arraysize(argv), argv).ToHandleChecked();\n}\n\nSimilar for \"SetMapValue\", which would not return anything then.",
+      "parentUuid": "93cf320b_ccaf272d",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "921f1514_98bd6bea",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -788,6 +806,24 @@
       "side": 1,
       "message": "The integer properties would arrive here as Strings, so IsName() doesn\u0027t catch them. The with context effectively results in `with (proxy) { $foo }` being translated to proxy.$foo. That doesn\u0027t work with integer properties: `with (proxy) { 4 }` doesn\u0027t equal proxy[4] because 4 isn\u0027t an identifier. \n\nI explicitely switched off the check for integer properties in the subsequent line.",
       "parentUuid": "639a227b_05e2894f",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "726cf8e9_ae6e0237",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T13:25:34Z",
+      "side": 1,
+      "message": "Ack, I understand this better now, thanks for explaining!",
+      "parentUuid": "71c92fd4_9f31e701",
       "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
