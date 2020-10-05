@@ -73,6 +73,30 @@
       "revId": "af75b85ce30cf11c01efc082757b9e455f8d4c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cada6bec_01a64421",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-05T09:23:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7c50ec_59c7d658",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 25
+      },
+      "revId": "af75b85ce30cf11c01efc082757b9e455f8d4c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "180833f9_37986d0a",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-05T09:23:25Z",
+      "side": 1,
+      "message": "Resolving comment thread.",
+      "parentUuid": "9dbf4481_95fba5e4",
+      "revId": "4adceb2a2c90f82ae113098e037d4e98742db121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00a70678_01fdeef0",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 12
