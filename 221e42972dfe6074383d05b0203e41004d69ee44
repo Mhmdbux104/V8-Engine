@@ -16,6 +16,24 @@
       "revId": "221e42972dfe6074383d05b0203e41004d69ee44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d6da8c0_4b55afb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-05T16:28:52Z",
+      "side": 1,
+      "message": "Sgtm. Those macros are best left for a follow-up.",
+      "parentUuid": "4f937c57_328dafff",
+      "revId": "221e42972dfe6074383d05b0203e41004d69ee44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

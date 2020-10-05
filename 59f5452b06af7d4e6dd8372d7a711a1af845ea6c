@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bef25a50_06588ed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-05T16:28:52Z",
+      "side": 1,
+      "message": "LGTM.\nFYI there\u0027s a timeout in unbox double arrays which looks unrelated.",
+      "revId": "59f5452b06af7d4e6dd8372d7a711a1af845ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
