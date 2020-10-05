@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "e554e56f_e0cbd7d7",
+        "filename": "src/torque/cc-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-05T10:11:01Z",
+      "side": 1,
+      "message": "Good point, that\u0027s now much better too 😊",
+      "parentUuid": "0645f57d_1181f4ae",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 77
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f45fda1e_3267ddfa",
         "filename": "src/torque/cc-generator.cc",
         "patchSetId": 5
@@ -204,6 +228,30 @@
       "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86c9f36d_5bf28eac",
+        "filename": "src/torque/cc-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-05T10:11:01Z",
+      "side": 1,
+      "message": "Ah, allright, I thought this counts as using... Then of course we should leave it as is.",
+      "parentUuid": "aebfdba6_a72c7030",
+      "range": {
+        "startLine": 377,
+        "startChar": 62,
+        "endLine": 378,
+        "endChar": 31
+      },
+      "revId": "3d2a5cfa2dedb0a169fed76f07d845ffbffc7dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

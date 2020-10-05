@@ -16,6 +16,23 @@
       "revId": "6cc80202bb1fdd84e3786ad9497566563c8ec667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a4d0b51_f8f90c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-05T10:11:01Z",
+      "side": 1,
+      "message": "Sorry for the slow reply, I was out from Wednesday to Friday.",
+      "revId": "6cc80202bb1fdd84e3786ad9497566563c8ec667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
