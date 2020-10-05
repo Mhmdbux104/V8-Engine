@@ -121,7 +121,8 @@ class AllowHeapAllocationIfNeeded {
   explicit AllowHeapAllocationIfNeeded(ObjectDataKind kind,
                                        JSHeapBroker::BrokerMode mode) {
     DCHECK_IMPLIES(mode == JSHeapBroker::BrokerMode::kSerialized,
-                   kind == kUnserializedReadOnlyHeapObject);
+                   kind == kUnserializedReadOnlyHeapObject ||
+                       kind == kNeverSerializedHeapObject);
     if (kind == kUnserializedHeapObject) maybe_allow_handle_.emplace();
   }
 
@@ -870,12 +871,10 @@ StringData::StringData(JSHeapBroker* broker, ObjectData** storage,
 class InternalizedStringData : public StringData {
  public:
   InternalizedStringData(JSHeapBroker* broker, ObjectData** storage,
-                         Handle<InternalizedString> object);
-
-  uint32_t array_index() const { return array_index_; }
-
- private:
-  uint32_t array_index_;
+                         Handle<InternalizedString> object)
+      : StringData(broker, storage, object) {
+    DCHECK(!FLAG_turbo_direct_heap_access);
+  }
 };
 
 ObjectData* StringData::GetCharAsString(JSHeapBroker* broker, uint32_t index,
@@ -897,11 +896,6 @@ ObjectData* StringData::GetCharAsString(JSHeapBroker* broker, uint32_t index,
   chars_as_strings_.push_back({index, result});
   return result;
 }
-
-InternalizedStringData::InternalizedStringData(
-    JSHeapBroker* broker, ObjectData** storage,
-    Handle<InternalizedString> object)
-    : StringData(broker, storage, object) {}
 
 namespace {
 
@@ -3823,13 +3817,17 @@ base::Optional<ObjectRef> ObjectRef::GetOwnConstantElement(
     // TODO(neis): Once the CHECK_NE below is eliminated, i.e. once we can
     // safely read from the background thread, the special branch for read-only
     // objects can be removed as well.
-    if (data_->kind() == ObjectDataKind::kUnserializedReadOnlyHeapObject) {
+    if (data_->kind() == ObjectDataKind::kUnserializedReadOnlyHeapObject ||
+        (IsInternalizedString() &&
+         data_->kind() == ObjectDataKind::kNeverSerializedHeapObject)) {
       DCHECK(IsString());
       // TODO(mythria): For ReadOnly strings, currently we cannot access data
       // from heap without creating handles since we use LookupIterator. We
       // should have a custom implementation for read only strings that doesn't
       // create handles. Till then it is OK to disable this optimization since
       // this only impacts keyed accesses on read only strings.
+      // TODO(solanes): Also disable for InternalizedStrings if we have
+      // --turbo-direct-heap-access on.
       return base::nullopt;
     }
     CHECK_NE(data_->kind(), ObjectDataKind::kNeverSerializedHeapObject);
