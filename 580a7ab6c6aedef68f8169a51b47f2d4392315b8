@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "d1ded0f3_b0ed9910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-05T14:06:35Z",
+      "side": 1,
+      "message": "lgtm Thanks for fixing this!",
+      "revId": "580a7ab6c6aedef68f8169a51b47f2d4392315b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "622bbd8f_00486a96",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 1
