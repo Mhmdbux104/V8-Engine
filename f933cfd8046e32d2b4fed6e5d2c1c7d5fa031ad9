@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bae50f0_42931ce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-05T14:10:10Z",
+      "side": 1,
+      "message": "Ross, PTAL, locally this gives a ~2-3% serializer improvement",
+      "revId": "f933cfd8046e32d2b4fed6e5d2c1c7d5fa031ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
