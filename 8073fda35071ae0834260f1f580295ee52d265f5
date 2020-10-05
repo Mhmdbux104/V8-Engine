@@ -16,6 +16,23 @@
       "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b35e205_6f1e706d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-05T19:18:28Z",
+      "side": 1,
+      "message": "LGTM. Would it be possible to update Marker/MarkingVisitor/MarkingState class diagrams with the presence of concurrent marker and have a link to them in the code (I\u0027m a bit worried that the class structure has become too complicated)?",
+      "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
