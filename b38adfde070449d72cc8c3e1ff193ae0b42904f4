@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "a10df02b_db611c30",
+        "filename": "src/utils/identity-map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-05T16:30:06Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "f13ae5d2_670459a1",
+      "revId": "b38adfde070449d72cc8c3e1ff193ae0b42904f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c038e60_37239d13",
         "filename": "src/utils/identity-map.cc",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "revId": "b38adfde070449d72cc8c3e1ff193ae0b42904f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d574096c_b65a9f9c",
+        "filename": "src/utils/identity-map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-05T16:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c038e60_37239d13",
+      "revId": "b38adfde070449d72cc8c3e1ff193ae0b42904f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
