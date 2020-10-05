@@ -1640,6 +1640,8 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
                GCTracer::Scope::MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING);
 
       if (FLAG_parallel_marking) {
+        heap_->concurrent_marking()->Stop(
+            ConcurrentMarking::StopRequest::PREEMPT_TASKS);
         heap_->concurrent_marking()->RescheduleTasksIfNeeded();
       }
 
@@ -1963,6 +1965,8 @@ void MarkCompactCollector::MarkLiveObjects() {
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_MAIN);
     if (FLAG_parallel_marking) {
+      heap_->concurrent_marking()->Stop(
+          ConcurrentMarking::StopRequest::PREEMPT_TASKS);
       heap_->concurrent_marking()->RescheduleTasksIfNeeded();
     }
     DrainMarkingWorklist();
