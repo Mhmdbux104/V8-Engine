@@ -4668,7 +4668,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
       DCHECK_EQ(pop_reg, argc_reg);
       int additional_count = g.ToConstant(additional_pop_count).ToInt32();
       if (additional_count != 0) {
-        __ addq(pop_reg, Immediate(additional_count));
+        __ movq(pop_reg, Immediate(additional_count));
       }
     } else {
       __ addq(pop_reg, argc_reg);
