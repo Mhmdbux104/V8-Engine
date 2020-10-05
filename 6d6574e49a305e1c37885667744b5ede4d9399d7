@@ -1,0 +1,351 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e803d5ff_f8c243b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "Thanks a lot for the refactoring, this looks like the right design now!\n\nJust a bunch of nits and minor comments, generally LGTM. Will take another look at the final version (later today?).",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae67124f_803c720d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "nit: stray \"q\"",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a948a843_987cb336",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "nit: the \"!name_table-\u003eIsUndefined()\" part is already contained in \"name_table-\u003eIsJSMap()\".",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc582a0_ae5f3377",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "Is it possible that \"object\" is not numeric here? Otherwise, please make it a DCHECK.",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "921f1514_98bd6bea",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 2328,
+        "startChar": 10,
+        "endLine": 2328,
+        "endChar": 17
+      },
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a16525_693c201c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "Can we name this \"default_name_format\" to make it clear that this is a format string?",
+      "range": {
+        "startLine": 2332,
+        "startChar": 44,
+        "endLine": 2332,
+        "endChar": 56
+      },
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac81e14_6c338393",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "nit: DCHECK_LT.",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d729a708_b733e991",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "nit: This if-body needs curly braces. Alternatively, you could compute it inline (using a ternary expression) in the call below, which might be shorter overall.",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a201315_4ecba4f6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "I would prefer a \"isolate-\u003eFatalProcessOutOfHeapMemory\" call here. Otherwise, SIMD values might spuriously be missing, which will be very hard to reproduce and debug.",
+      "range": {
+        "startLine": 2427,
+        "startChar": 8,
+        "endLine": 2427,
+        "endChar": 13
+      },
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f029510_32f9e1fc",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "Isn\u0027t this dead code? The DCHECK in \"GetInstance\" ensures that we return a valid instance. Again, if this fails for some reason in a release build, it\u0027s still nicer to crash than to \"fail silently\".",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d84d1a2_25f3933f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "Can we make the \"!index.has_value()\" case explicit please? It\u0027s hard to see what would be returned in that case.",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d40ab1_633723b6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2473,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "Same as above: Should be removed IIUC.",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67032d94_b4f22f14",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2484,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "This should be \"||\" instead of \"\u0026\u0026\".",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d3bb26_4262a4ab",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2513,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "\"problem\"? Should be \"property\" I suppose.",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d4e17d_f76c09c8",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 2519,
+        "startChar": 39,
+        "endLine": 2519,
+        "endChar": 41
+      },
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "725fae29_320ce85c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "nit: the \"not undefined\" check is redundant.",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf25bdc1_e7c5a3a4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "Just for my understanding: Is the default return value \"undefined\" here?",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8faf44_076a6b50",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "Doesn\u0027t this also catch all integer properties? Is this what we want?",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "defe7234_7f20de71",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2570,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-05T10:11:16Z",
+      "side": 1,
+      "message": "Are non-existing names allowed? In which case?\nIf not: Remove this line.",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
