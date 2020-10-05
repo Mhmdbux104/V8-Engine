@@ -33,6 +33,46 @@
       "revId": "af75b85ce30cf11c01efc082757b9e455f8d4c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a0e983_20664b0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-05T06:55:42Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "af75b85ce30cf11c01efc082757b9e455f8d4c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a7c50ec_59c7d658",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-05T06:55:42Z",
+      "side": 1,
+      "message": "I\u0027d do s/SYNCHRONIZED/RELEASE_ACQUIRE/ here to be unambiguous.",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 25
+      },
+      "revId": "af75b85ce30cf11c01efc082757b9e455f8d4c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
