@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdf4f86f_bfe5debd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-05T22:20:58Z",
+      "side": 1,
+      "message": "PTAL. This is extracted from https://chromium-review.googlesource.com/c/v8/v8/+/2435365 (with your comment addressed), and is the prerequisite for the Chrome-side changes: https://chromium-review.googlesource.com/c/chromium/src/+/2450275",
+      "revId": "ec53461ee7dd2c6f2f94058a24b2c6a4d82509a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
