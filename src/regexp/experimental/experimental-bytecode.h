@@ -96,6 +96,7 @@ struct RegExpInstruction {
     ASSERTION,
     CLEAR_REGISTER,
     CONSUME_RANGE,
+    MATCH_BACKREFERENCE,
     FORK,
     JMP,
     SET_REGISTER_TO_CP,
@@ -121,6 +122,13 @@ struct RegExpInstruction {
     // This is encoded as the empty CONSUME_RANGE of characters 0xFFFF <= c <=
     // 0x0000.
     return ConsumeRange(0xFFFF, 0x0000);
+  }
+
+  static RegExpInstruction MatchBackreference(int32_t register_index) {
+    RegExpInstruction result;
+    result.opcode = MATCH_BACKREFERENCE;
+    result.payload.register_index = register_index;
+    return result;
   }
 
   static RegExpInstruction Fork(int32_t alt_index) {
