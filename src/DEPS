@@ -43,6 +43,7 @@ include_rules = [
   "+src/interpreter/interpreter-generator.h",
   "+src/interpreter/setup-interpreter.h",
   "-src/regexp",
+  "+src/regexp/experimental/experimental.h",
   "+src/regexp/regexp.h",
   "+src/regexp/regexp-stack.h",
   "+src/regexp/regexp-utils.h",
