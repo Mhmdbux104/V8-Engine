@@ -47,7 +47,9 @@ class V8_EXPORT_PRIVATE RawHeap final {
   using iterator = Spaces::iterator;
   using const_iterator = Spaces::const_iterator;
 
-  explicit RawHeap(HeapBase* heap, size_t custom_spaces);
+  explicit RawHeap(
+      HeapBase* heap,
+      std::vector<std::unique_ptr<CustomSpaceBase>>& custom_spaces);
 
   RawHeap(const RawHeap&) = delete;
   RawHeap& operator=(const RawHeap&) = delete;
