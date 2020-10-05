@@ -100,6 +100,30 @@
     },
     {
       "key": {
+        "uuid": "f9028b67_49797a4b",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Seems okay to land as it\u0027s not possible to use it yet.\n\nWe generally do not commit anything in broken state. There\u0027s too many unknowns around fixups that can arbitrarily delay CLs.",
+      "parentUuid": "31147c10_25ab392e",
+      "range": {
+        "startLine": 37,
+        "startChar": 30,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "73c87d12e0f7dd25569c513efa1e8602fb76f99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1512e01_34f3fa58",
         "filename": "src/heap/cppgc-js/unified-heap-marking-state.h",
         "patchSetId": 7

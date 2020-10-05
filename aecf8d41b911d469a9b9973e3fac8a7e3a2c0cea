@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a6bd142_e1133ba0",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Add a comment on what this checks: E.g., just global pool, or global pool + local segments",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6654365_706faa3c",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Is this bailout noticable? Just falling through with empty lists will also results in the same state, right?\n\n(We should not get into a situation with lots of empty task runs in any case, which is why I am asking.)",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 34
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13afbd2b_d4f1c342",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Let\u0027s move this into an explicit call to avoid subtleties where the ctor conditionally does stuff.",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 72
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c90a1d_a2a13608",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "This should not be contended, right? I\u0027d make this a CHECK.",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 8
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7df80ae_60c29eff",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Lets avoid the absolute numbers here and just refer to the constants, so updating is easier.",
+      "range": {
+        "startLine": 187,
+        "startChar": 57,
+        "endLine": 187,
+        "endChar": 62
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb05a41_91791926",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "nit: \"Enable\"",
+      "range": {
+        "startLine": 204,
+        "startChar": 31,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0884262_29309112",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Is that on our plate, or is the tracking bug off?",
+      "range": {
+        "startLine": 204,
+        "startChar": 21,
+        "endLine": 204,
+        "endChar": 28
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbcf0dc2_79618288",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "If that doesn\u0027t require a special cast, we may as well just use the ane have make_unique at the  callsite. (We only use factory methods when needed.)",
+      "range": {
+        "startLine": 213,
+        "startChar": 14,
+        "endLine": 213,
+        "endChar": 25
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd314a5_d12044d1",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "NotifyIncrementalMutatorStepCompleted() ?",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee350af_69d0e721",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Why virtual and not plain static function? The callsite should know which marker to create.",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 65
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61969866_c3b3d6c8",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Should be protected?",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e1484d_35fec92e",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Why not move this into marking-state.h which contains other methods that deals with related things and is also included by all relevant .cc files?",
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9463719c_cdc95628",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "deadline_check_interval",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 39
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b22db952_15e41ccd",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "const HeapObjectHeader\u0026",
+      "range": {
+        "startLine": 37,
+        "startChar": 47,
+        "endLine": 37,
+        "endChar": 63
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabac347_64220ae5",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Visitor\u0026 ?",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed00c100_5c2692a3",
+        "filename": "src/heap/cppgc/marker-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "DynamicallyTraceMarkedObject?",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcc76c4_9b267b08",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "Same as above: If we don\u0027t need inconvenient casts we can just use ctors and make_unique.",
+      "range": {
+        "startLine": 395,
+        "startChar": 46,
+        "endLine": 395,
+        "endChar": 68
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e778f36_c4c6277f",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-05T08:51:44Z",
+      "side": 1,
+      "message": "This variable is never modified?",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
