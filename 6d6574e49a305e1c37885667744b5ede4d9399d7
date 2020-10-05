@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "2c1c4d2a_f2528aa0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae67124f_803c720d",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a948a843_987cb336",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "6488d4a8_2f38d5cb",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a948a843_987cb336",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc582a0_ae5f3377",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -67,6 +103,24 @@
       "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35cea2f_d2d18cea",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc582a0_ae5f3377",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +147,30 @@
     },
     {
       "key": {
+        "uuid": "b5064d01_040e32cc",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2328,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "921f1514_98bd6bea",
+      "range": {
+        "startLine": 2328,
+        "startChar": 10,
+        "endLine": 2328,
+        "endChar": 17
+      },
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0a16525_693c201c",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -116,6 +194,30 @@
     },
     {
       "key": {
+        "uuid": "f234abbe_117b5c8b",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "named it default_name_prefix and moved the %d out of the callers so that we can compute the lengths properly here.",
+      "parentUuid": "d0a16525_693c201c",
+      "range": {
+        "startLine": 2332,
+        "startChar": 44,
+        "endLine": 2332,
+        "endChar": 56
+      },
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cac81e14_6c338393",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -133,6 +235,24 @@
     },
     {
       "key": {
+        "uuid": "8287e62e_b598a939",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cac81e14_6c338393",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d729a708_b733e991",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -147,6 +267,24 @@
       "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb14d0e3_89e38afa",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d729a708_b733e991",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +311,30 @@
     },
     {
       "key": {
+        "uuid": "d7d64f2f_40e28dc2",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a201315_4ecba4f6",
+      "range": {
+        "startLine": 2427,
+        "startChar": 8,
+        "endLine": 2427,
+        "endChar": 13
+      },
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f029510_32f9e1fc",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -187,6 +349,24 @@
       "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc47377_d56d38eb",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f029510_32f9e1fc",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -207,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "97c2fb9f_1dc26f3a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d84d1a2_25f3933f",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42d40ab1_633723b6",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -221,6 +419,24 @@
       "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "494c8115_4674c341",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2473,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d40ab1_633723b6",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -241,6 +457,24 @@
     },
     {
       "key": {
+        "uuid": "659eb509_1986c456",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2484,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67032d94_b4f22f14",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7d3bb26_4262a4ab",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -255,6 +489,24 @@
       "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "add8ea54_5cb0dad5",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2513,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d3bb26_4262a4ab",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -281,6 +533,30 @@
     },
     {
       "key": {
+        "uuid": "4244390e_8189937e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49d4e17d_f76c09c8",
+      "range": {
+        "startLine": 2519,
+        "startChar": 39,
+        "endLine": 2519,
+        "endChar": 41
+      },
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "725fae29_320ce85c",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -298,6 +574,24 @@
     },
     {
       "key": {
+        "uuid": "0356e952_98bcd755",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "725fae29_320ce85c",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf25bdc1_e7c5a3a4",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -309,6 +603,24 @@
       "writtenOn": "2020-10-05T10:11:16Z",
       "side": 1,
       "message": "Just for my understanding: Is the default return value \"undefined\" here?",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d691c3_dc784403",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Yes it is. Would this check also be a reasonable DCHECK? Can there be less than 2 args if I declare the length as 3 when installing the template?",
+      "parentUuid": "cf25bdc1_e7c5a3a4",
       "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -332,6 +644,24 @@
     },
     {
       "key": {
+        "uuid": "f7517e5f_9c4f61bf",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "It does, but since the only way to get to this proxy object is through a with context there\u0027s no way to ask for those. Added a flag anyways to make that more explicit.",
+      "parentUuid": "3f8faf44_076a6b50",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "defe7234_7f20de71",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 9
@@ -343,6 +673,24 @@
       "writtenOn": "2020-10-05T10:11:16Z",
       "side": 1,
       "message": "Are non-existing names allowed? In which case?\nIf not: Remove this line.",
+      "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6aef98_089d8101",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2570,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-05T12:30:13Z",
+      "side": 1,
+      "message": "Is WasmFunction::func_index guaranteed to be total? That\u0027s the only potential cause for an empty handle on the name list.",
+      "parentUuid": "defe7234_7f20de71",
       "revId": "6d6574e49a305e1c37885667744b5ede4d9399d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
