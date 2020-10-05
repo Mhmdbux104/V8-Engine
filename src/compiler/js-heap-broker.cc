@@ -4746,6 +4746,7 @@ const ProcessedFeedback& JSHeapBroker::NewInsufficientFeedback(
 ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
     FeedbackSource const& source, AccessMode mode,
     base::Optional<NameRef> static_name) {
+  printf("JSHeapBroker::ReadFeedbackForPropertyAccess\n");
   FeedbackNexus nexus(source.vector, source.slot);
   FeedbackSlotKind kind = nexus.kind();
   if (!CanUseFeedback(nexus)) return NewInsufficientFeedback(kind);
@@ -4754,6 +4755,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
   nexus.ExtractMapsAndFeedback(&maps_and_handlers);
   MapHandles maps;
   for (auto const& entry : maps_and_handlers) {
+    printf("Saw map\n");
+    entry.first->Print();
     maps.push_back(entry.first);
   }
 
@@ -5077,7 +5080,11 @@ ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForForIn(
 ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForPropertyAccess(
     FeedbackSource const& source, AccessMode mode,
     base::Optional<NameRef> static_name) {
-  if (HasFeedback(source)) return GetFeedback(source);
+  printf("JSHeapBroker::ProcessFeedbackForPropertyAccess\n");
+  if (HasFeedback(source)) {
+    printf("Early exit\n");
+    return GetFeedback(source);
+  }
   ProcessedFeedback const& feedback =
       ReadFeedbackForPropertyAccess(source, mode, static_name);
   SetFeedback(source, &feedback);

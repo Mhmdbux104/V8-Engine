@@ -732,6 +732,7 @@ MaybeHandle<Object> LoadFromSuper(Isolate* isolate, Handle<Object> receiver,
 }  // anonymous namespace
 
 RUNTIME_FUNCTION(Runtime_LoadFromSuper) {
+  printf("Runtime_LoadFromSuper\n");
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, receiver, 0);
