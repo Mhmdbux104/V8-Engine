@@ -33,6 +33,24 @@
       "revId": "3583fb893da2ef103b31d4d251e748bb4091aba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e57bea9b_e4f6af8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-06T13:44:31Z",
+      "side": 1,
+      "message": "This block is using \"capped_offset\" after the ifdefs but capped_offset is not declared in BE machines.\n\n  if (FLAG_trace_wasm_memory) {\n    TraceMemoryOperation(false, memtype.representation(), index, capped_offset,\n                         position);\n  }\n\nWe can alternatively move the above block inside LE ifdef.",
+      "parentUuid": "11fcda58_dd60ebbf",
+      "revId": "3583fb893da2ef103b31d4d251e748bb4091aba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
