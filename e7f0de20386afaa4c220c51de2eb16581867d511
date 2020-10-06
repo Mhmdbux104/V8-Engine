@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc9d513c_a33d3077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-06T10:35:35Z",
+      "side": 1,
+      "message": "ptal - an independent flag since we want to be able to switch this on/off irrespective of NCI.",
+      "revId": "e7f0de20386afaa4c220c51de2eb16581867d511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
