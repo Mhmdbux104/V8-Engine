@@ -16,6 +16,23 @@
       "revId": "c1dd81e9c306e36b22e444e210a9e39afda22f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "472d4032_afbc0b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-06T15:16:29Z",
+      "side": 1,
+      "message": "lgtm. Let\u0027s both try to remember to highlight this in the v8.7 release notes.",
+      "revId": "c1dd81e9c306e36b22e444e210a9e39afda22f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
