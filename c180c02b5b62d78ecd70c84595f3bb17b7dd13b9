@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5dba2a4_26549a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-06T09:43:55Z",
+      "side": 1,
+      "message": "These are the remaining index spaces; the implementation follows the same pattern as before!",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
