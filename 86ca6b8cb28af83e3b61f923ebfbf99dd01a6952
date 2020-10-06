@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5909abb_8d10afaf",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-06T04:56:41Z",
+      "side": 1,
+      "message": "In case we keep both scope_info getters, it would be nice to have only a single definition. I guess I could use a variadic template?",
+      "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5641239_b7a12494",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-06T04:56:41Z",
+      "side": 1,
+      "message": "This old getter is still used in lots of places. Do you want me to switch them all over to scope_info(kAcquireLoad)?",
+      "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1226e95e_e99fd356",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-06T04:56:41Z",
+      "side": 1,
+      "message": "I\u0027m using camel case for this one because it\u0027s doing a lot more than just writing a field.",
+      "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
