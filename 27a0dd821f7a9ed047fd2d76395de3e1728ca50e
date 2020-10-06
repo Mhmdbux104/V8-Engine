@@ -16,6 +16,69 @@
       "message": "ptal.\n+etiennep@ for the libplatform parts.\n\nNote that I added a UpdatePriorityEnabled method which doesn\u0027t exist in blink because cppgc\u0027s default platform (for non-v8-embedders) doesn\u0027t support priorities at all.",
       "revId": "27a0dd821f7a9ed047fd2d76395de3e1728ca50e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ff6d9a_c8d39091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-06T17:48:36Z",
+      "side": 1,
+      "message": "LGTM (fake because it seems I don\u0027t have permission) with comments. Thanks!",
+      "revId": "27a0dd821f7a9ed047fd2d76395de3e1728ca50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c37fb66_a4fabb13",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-06T17:48:36Z",
+      "side": 1,
+      "message": "Do you plan to make these pure virtual in the future (To force embedders to implement)?\nIf so, let\u0027s add TODO.",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 59
+      },
+      "revId": "27a0dd821f7a9ed047fd2d76395de3e1728ca50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413f5ec3_0329e91a",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-06T17:48:36Z",
+      "side": 1,
+      "message": "If concurrent_sweeper_handle_ maybe Cancel()ed, we should check IsRunning() too.\nLooking around, I think this shouldn\u0027t happen because of is_in_progress_. Maybe add a DCHECK.",
+      "range": {
+        "startLine": 507,
+        "startChar": 8,
+        "endLine": 507,
+        "endChar": 34
+      },
+      "revId": "27a0dd821f7a9ed047fd2d76395de3e1728ca50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
