@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c20dffbb_2817686a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T12:44:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "24748bb5e426ff24cd3405c15d76c1c9c6d794d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f51373f3_8a0d6157",
+        "filename": "include/cppgc/custom-space.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T12:44:47Z",
+      "side": 1,
+      "message": "Similar to GetCustomSpaceIndex() you can do a virtual method here and implement it in CustomSpace using the constant (line ~60).",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "24748bb5e426ff24cd3405c15d76c1c9c6d794d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
