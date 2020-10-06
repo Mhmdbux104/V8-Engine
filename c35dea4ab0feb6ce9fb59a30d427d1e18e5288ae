@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b106e1b_cf5b0d09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-06T14:25:22Z",
+      "side": 1,
+      "message": "Thanks for your reviews! Sorry for the delay. PTAL.",
+      "revId": "c35dea4ab0feb6ce9fb59a30d427d1e18e5288ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44de6e7_e9a3f1c2",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4700,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-06T14:25:22Z",
+      "side": 1,
+      "message": "I will address this in a followup cl so it\u0027s easier for review. I need to check if it is safe to read extra feedback slots for concurrent heap reads too.",
+      "revId": "c35dea4ab0feb6ce9fb59a30d427d1e18e5288ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

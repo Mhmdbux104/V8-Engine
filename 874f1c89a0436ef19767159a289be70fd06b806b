@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "c2e568c0_4dc071f6",
         "filename": "/COMMIT_MSG",
@@ -20,10 +21,10 @@
         "endChar": 16
       },
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "dcb33ecf_cec5d5fb",
         "filename": "/PATCHSET_LEVEL",
@@ -37,10 +38,10 @@
       "side": 1,
       "message": "Toon, PTAL at changes in src/ic/handler-configuration and feedback-vector.\n\nSathya, Jakob, PTAL.\n\nThanks,\nMythri.",
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "fe4b3f35_fc599443",
         "filename": "/PATCHSET_LEVEL",
@@ -54,10 +55,10 @@
       "side": 1,
       "message": "LGTM with minor comments, didn\u0027t look at src/objects.",
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "28551fe4_b141b6b9",
         "filename": "src/compiler/effect-control-linearizer.cc",
@@ -77,10 +78,34 @@
         "endChar": 59
       },
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77e88de_1fd8c3e0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-06T14:25:22Z",
+      "side": 1,
+      "message": "Actually for builtin it is a bit more involved and not sure if it would be a net win. Here we only check for polymorphic state, where as in builtin we should check both for monomorphic and polymorphic. While we could do that for Smi handlers, for DataHandlers it get\u0027s a bit more tricky to check both for monomorphic and polymorphic cases. \nAlso for builtin this optimisation is less important since code size / code generation time isn\u0027t a big issue. We could potentially reduce the number of checks we do, but as I said for DataHandlers we may not even save much. So, I want to wait till we extend our implementation for DataHandlers and see if this optimisation makes sense for builtin too.",
+      "parentUuid": "28551fe4_b141b6b9",
+      "range": {
+        "startLine": 1882,
+        "startChar": 30,
+        "endLine": 1882,
+        "endChar": 59
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "490438fd_07769d96",
         "filename": "src/compiler/effect-control-linearizer.cc",
@@ -94,10 +119,28 @@
       "side": 1,
       "message": "nit: I missed this earlier, but frame_state should be passed as type FrameState.",
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ac971e_dafda05b",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-06T14:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "490438fd_07769d96",
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "bcdc8232_c0132784",
         "filename": "src/compiler/effect-control-linearizer.cc",
@@ -117,10 +160,34 @@
         "endChar": 78
       },
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d6c83e_9a57b1ce",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-06T14:25:22Z",
+      "side": 1,
+      "message": "FeedbackIterator::kHandlerOffset is the offset of handler in the polymorphic array. This one\u0027s from the extra feedback slot in the feedback vector. While both of them are 1, they are a bit different. So, I am leaving it as 1 here.",
+      "parentUuid": "bcdc8232_c0132784",
+      "range": {
+        "startLine": 2013,
+        "startChar": 77,
+        "endLine": 2013,
+        "endChar": 78
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "9eaf86ee_4caabf45",
         "filename": "src/objects/feedback-vector.cc",
@@ -140,10 +207,34 @@
         "endChar": 57
       },
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefb4990_a9fabfd9",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-06T14:25:22Z",
+      "side": 1,
+      "message": "Good point. Thansk! Done.",
+      "parentUuid": "9eaf86ee_4caabf45",
+      "range": {
+        "startLine": 944,
+        "startChar": 33,
+        "endLine": 944,
+        "endChar": 57
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "09726098_d41ff760",
         "filename": "src/objects/feedback-vector.cc",
@@ -157,10 +248,28 @@
       "side": 1,
       "message": "nit: {}",
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7aebc6_7e019bfa",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-06T14:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09726098_d41ff760",
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "0a2e6e4e_b3a39fec",
         "filename": "src/objects/feedback-vector.h",
@@ -180,10 +289,34 @@
         "endChar": 56
       },
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9c93d3_70eee1e3",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-06T14:25:22Z",
+      "side": 1,
+      "message": "Done. After addressing Sathya\u0027s comments we don\u0027t need this anymore here. Moved it back to heap broker.",
+      "parentUuid": "0a2e6e4e_b3a39fec",
+      "range": {
+        "startLine": 605,
+        "startChar": 51,
+        "endLine": 605,
+        "endChar": 56
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "347628ca_6946d4c0",
         "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps-polymorphic.js",
@@ -203,8 +336,31 @@
         "endChar": 52
       },
       "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9b9f46_6e93f391",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps-polymorphic.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-06T14:25:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "347628ca_6946d4c0",
+      "range": {
+        "startLine": 31,
+        "startChar": 41,
+        "endLine": 31,
+        "endChar": 52
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
