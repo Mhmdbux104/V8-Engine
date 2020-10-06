@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2df9fd5_35e3313d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T14:22:38Z",
+      "side": 1,
+      "message": "ptal, that should preserve the current semantics and we can introduce something sane later on",
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e663aa_f8abeabb",
+        "filename": "include/cppgc/internal/pointer-policies.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T14:22:38Z",
+      "side": 1,
+      "message": "Anton: I put those here because the regular PersistentPolicies were also here. Wouldn\u0027t it be better if they moved to their handles as that\u0027s generally non-shared code?",
+      "range": {
+        "startLine": 106,
+        "startChar": 7,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
