@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e656972f_46ed28f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-06T22:08:42Z",
+      "side": 1,
+      "message": "Bill, followed your suggestion to list all the overloads. Then we can move the function template PinsrHelper into the cc file. It reduces the template usage a bit (only the helper is templated now.) Ptal again, thanks!",
+      "revId": "522a222c093423bb8099977a15ea5fefd7e77279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be9cc6c_f76af35a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-06T22:08:42Z",
+      "side": 1,
+      "message": "this is from git cl format i think",
+      "range": {
+        "startLine": 3094,
+        "startChar": 35,
+        "endLine": 3096,
+        "endChar": 0
+      },
+      "revId": "522a222c093423bb8099977a15ea5fefd7e77279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
