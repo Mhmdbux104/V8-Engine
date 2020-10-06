@@ -14,14 +14,25 @@ struct CustomSpaceIndex {
   size_t value;
 };
 
+enum class CustomSpaceCompactability { kNotCompactable, kCompactable };
+
 /**
  * Top-level base class for custom spaces. Users must inherit from CustomSpace
  * below.
  */
 class CustomSpaceBase {
  public:
+  explicit CustomSpaceBase(bool is_compactable)
+      : is_compactable_(is_compactable) {}
   virtual ~CustomSpaceBase() = default;
   virtual CustomSpaceIndex GetCustomSpaceIndex() const = 0;
+  bool IsCompactable() const { return is_compactable_; }
+
+ protected:
+  static constexpr bool kSupportsCompaction = false;
+
+ private:
+  const bool is_compactable_;
 };
 
 /**
@@ -44,6 +55,7 @@ class CustomSpaceBase {
 template <typename ConcreteCustomSpace>
 class CustomSpace : public CustomSpaceBase {
  public:
+  CustomSpace() : CustomSpaceBase(ConcreteCustomSpace::kSupportsCompaction) {}
   CustomSpaceIndex GetCustomSpaceIndex() const final {
     return ConcreteCustomSpace::kSpaceIndex;
   }
