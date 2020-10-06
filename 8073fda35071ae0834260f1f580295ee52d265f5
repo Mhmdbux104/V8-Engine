@@ -33,6 +33,41 @@
       "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f7ed9d3_f1bcc56f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T07:44:30Z",
+      "side": 1,
+      "message": "I agree that it\u0027s a little tricky to follow initially but IMHO the splits make a lot of sense:\n1. Marker: Entry point for various marking configurations. This is driving the marker.\n2. MarkingState: Implementation of actual marking routines. This fills/drains out worklists.\n3. MarkingVisitor: Forwarding to MarkingState. We avoid complex inheritance by using composition.\n\nOn those high level concepts we have the following splits to avoid that e.g. APIs that are only usable from the main thread can be accessed on the concurrent marker:\na. Mutator/Concurrent \nb. Stand-alone/Unified\n\nOnce I internalized 1.-3., I was able to navigate the code and find exactly what I was looking for. We should probably document this in the code somewhere. (Not necessarily in this CL.)",
+      "parentUuid": "6b35e205_6f1e706d",
+      "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb1f3235_9f008402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T07:44:30Z",
+      "side": 1,
+      "message": "LGTM % open comments\n\nCool stuff!",
+      "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
