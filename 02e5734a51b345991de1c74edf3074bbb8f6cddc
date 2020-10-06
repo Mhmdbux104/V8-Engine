@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "c2a9f7bd_4eeff27b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-06T09:15:36Z",
+      "side": 1,
+      "message": "I was confused since I am not an owner of src/snapshot, but I see that you are an owner.\n\nI took a close look. Comments below.",
+      "parentUuid": "9fbed16a_c0815db4",
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb42ee80_3d763daa",
         "filename": "src/snapshot/deserializer.h",
         "patchSetId": 1
@@ -101,6 +119,75 @@
       "writtenOn": "2020-10-06T08:41:22Z",
       "side": 1,
       "message": "Hm I was going to ask for deduplication between here and the serializer, but I see the classes are implemented differently. Please add a short comment at both spots explaining the difference.",
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f851eec_61d6497a",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-06T09:15:36Z",
+      "side": 1,
+      "message": "If this becomes a performance bottleneck we could do something like FOR_WITH_HANDLE_SCOPE",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 33
+      },
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a9ab14_07738e9f",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-06T09:15:36Z",
+      "side": 1,
+      "message": "This is a bit surprising. I wonder if it is possible to reflect this in the contract of GlobalHandleVector.\n\nInstead of exposing low-level back and pop_back, what if we have a Pop() method that returns a _raw_ pointer thus forcing the caller to create a handle?\n\nSimilarly, the indexing operator should probably also return a raw pointer because subsequent Pop() can invalidate the handle.",
+      "range": {
+        "startLine": 106,
+        "startChar": 51,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "179d05b6_7f94f187",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-06T09:15:36Z",
+      "side": 1,
+      "message": "This seems subtle. Why do we need to pass a raw pointer here?",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 20
+      },
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
