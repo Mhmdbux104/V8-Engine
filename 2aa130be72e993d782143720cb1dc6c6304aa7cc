@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "46e1d228_2ecbe517",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "PTAL",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "97eac0e6_2c62d197",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "Solid implementation, thanks!\nLeft some comments and a bigger question.\n\n@Ulan: Please advise if it\u0027s OK for the GC if we create potentially thousands of weak global handles with finalizers (see WeakJSToWasmWrapperHandle), or if we should refactor to use a WeakArrayList instead (and have a separate map mapping signatures to indexes into that list). Thanks!",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "e9423dbb_e4594451",
         "filename": "/PATCHSET_LEVEL",
@@ -49,10 +50,10 @@
       "message": "Global handles have higher memory and performance overhead compared to WeakArrayLists. Thousands should be okay. I think it is reasonable to start with this simple approach and change to WeakArrayList if we see a problem in practice.",
       "parentUuid": "97eac0e6_2c62d197",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "390b7cfb_9ce29250",
         "filename": "src/objects/shared-function-info.cc",
@@ -66,10 +67,28 @@
       "side": 1,
       "message": "Should this annotation be in the header instead?",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75343936_fa3509f8",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-06T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "390b7cfb_9ce29250",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "2231d9fb_38327a7c",
         "filename": "src/wasm/function-compiler.cc",
@@ -89,10 +108,34 @@
         "endChar": 19
       },
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9336ab_a3a38c3b",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-06T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2231d9fb_38327a7c",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 19
+      },
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "42c52c6f_aefa4d8c",
         "filename": "src/wasm/function-compiler.cc",
@@ -106,10 +149,28 @@
       "side": 1,
       "message": "It\u0027s a bit unfortunate to create all these compilation units which then do nothing. There will be multiple threads racing for those empty units, which might create significant contention on the compilation unit queues (especially since the wrapper queues are not optimized for performance yet).\nDo you think we could refactor this to not create the units at all if either the generic wrapper should be used, or the code already exists? I imaging that would be significant work, but maybe it\u0027s less than I think?",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea5af81_53a2490c",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-06T13:56:49Z",
+      "side": 1,
+      "message": "Ack, I was thinking of doing this in a separate CL. I think it would complexify the compilation pipeline a bit, and handling the generic wrapper in this CL also seemed out of place.",
+      "parentUuid": "42c52c6f_aefa4d8c",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "8efec094_fa7b1778",
         "filename": "src/wasm/module-compiler.cc",
@@ -123,10 +184,28 @@
       "side": 1,
       "message": "Why did you remove the reference here? Doesn\u0027t this create a copy of the shared_ptr now? Is that needed?",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5009b4_05767582",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3050,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-06T13:56:49Z",
+      "side": 1,
+      "message": "My mistake, this is not needed.",
+      "parentUuid": "8efec094_fa7b1778",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "2771ae08_1ec4f2d2",
         "filename": "src/wasm/wasm-engine.cc",
@@ -140,10 +219,28 @@
       "side": 1,
       "message": "Wouldn\u0027t it be nicer to store this as Handle\u003cCode\u003e, with a comment saying that it\u0027s a (weak) global handle?",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebfa2ba_aa339364",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-06T13:56:49Z",
+      "side": 1,
+      "message": "One issue I\u0027m hitting with this approach is that this requires accessing the address using the location() method of the handle. This is fine when the object is valid, but we also access it to Destroy() it when the isolate shuts down and the destructor of the WeakJSToWasmWrapperHandle is called.\nAt this point I get a segfault in the location() call and see that we try to access the zapped object. Destroying the raw Address* works even if the object is already collected AFAIU.\nBut since destroying is not needed in this case I can also remove the Destroy() from the destructor and move it in the finalizer instead. Ulan, do you have a recommendation here?",
+      "parentUuid": "2771ae08_1ec4f2d2",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "b18b665e_2af2cf2c",
         "filename": "src/wasm/wasm-engine.cc",
@@ -163,10 +260,34 @@
         "endChar": 32
       },
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1282b4c5_39af3af0",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-06T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b18b665e_2af2cf2c",
+      "range": {
+        "startLine": 1520,
+        "startChar": 26,
+        "endLine": 1520,
+        "endChar": 32
+      },
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "a3cdd386_d6a82b65",
         "filename": "src/wasm/wasm-engine.h",
@@ -180,10 +301,28 @@
       "side": 1,
       "message": "Please add a comment saying what this returns.",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bceb8e8_e5cf250d",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-06T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3cdd386_d6a82b65",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "6c2b1dc0_7193ec40",
         "filename": "src/wasm/wasm-engine.h",
@@ -197,8 +336,25 @@
       "side": 1,
       "message": "For consistency, you could remove the argument names here.",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6517ed2b_1d05cbbc",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-06T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c2b1dc0_7193ec40",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

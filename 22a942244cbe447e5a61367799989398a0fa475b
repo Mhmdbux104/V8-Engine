@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19900a39_9d96b942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-06T13:56:49Z",
+      "side": 1,
+      "message": "Thanks for the comments!\nI also think using a WeakArrayList could be significantly more complex. AFAIU this would require shifting the rest of the array when we want to remove a dead object from the list, and remapping the corresponding (key, index) pairs.",
+      "revId": "22a942244cbe447e5a61367799989398a0fa475b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
