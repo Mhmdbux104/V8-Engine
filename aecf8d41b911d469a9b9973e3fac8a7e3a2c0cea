@@ -569,6 +569,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87af91d4_11f6356a",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T14:46:00Z",
+      "side": 1,
+      "message": "\u003e We could create a bunch of visitors in advance and threads would access them based on their task ids, but doesn\u0027t really seems preferable to me.\n\nWhy is it not okay to tie the visitors and their states to tasks?\n\nWith jobs api we should have as many JobTask objects as we need. We can create the visitors and assign the state on creation.",
+      "parentUuid": "5da247ce_ac46d49e",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 65
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61969866_c3b3d6c8",
         "filename": "src/heap/cppgc/concurrent-marker.h",
         "patchSetId": 10
@@ -969,6 +993,30 @@
       "side": 1,
       "message": "Semantically we want this method to tell how many bytes we recently marked, where recently means since the last time we checked. You could implement that in various ways (e.g. zero marked_bytes_ each time you call it). I feel like the current name represents what we actually care about and last_marked_bytes_ is more of an implementation detail, not the core of the method. I would rather keep the name as is.",
       "parentUuid": "b04c2e07_293a3a8b",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9c7e3a_573f74cd",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T14:46:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6474cd81_8819d405",
       "range": {
         "startLine": 212,
         "startChar": 9,
