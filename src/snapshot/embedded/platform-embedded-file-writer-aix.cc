@@ -89,6 +89,11 @@ void PlatformEmbeddedFileWriterAIX::SourceInfo(int fileid, const char* filename,
 // TODO(mmarchini): investigate emitting size annotations for AIX
 void PlatformEmbeddedFileWriterAIX::DeclareFunctionBegin(const char* name,
                                                          uint32_t size) {
+  // If no code is being emitted just declare a label.
+  if (size <= 0) {
+    DeclareLabel(name);
+    return;
+  }
   Newline();
   if (ENABLE_CONTROL_FLOW_INTEGRITY_BOOL) {
     DeclareSymbolGlobal(name);
