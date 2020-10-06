@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "4fa72274_7bd9ceb9",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Nice, LGTM with final comments.",
       "revId": "40dfb28f8c0f524ec264e2b02f39423338e20ca7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "20891e8e_4bcec3aa",
         "filename": "src/wasm/wasm-js.cc",
@@ -37,10 +38,34 @@
         "endChar": 44
       },
       "revId": "40dfb28f8c0f524ec264e2b02f39423338e20ca7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce70d712_d3822092",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2675,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-06T14:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20891e8e_4bcec3aa",
+      "range": {
+        "startLine": 2675,
+        "startChar": 25,
+        "endLine": 2675,
+        "endChar": 44
+      },
+      "revId": "40dfb28f8c0f524ec264e2b02f39423338e20ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "47b77695_3470b727",
         "filename": "src/wasm/wasm-js.cc",
@@ -60,8 +85,31 @@
         "endChar": 3
       },
       "revId": "40dfb28f8c0f524ec264e2b02f39423338e20ca7",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5920fb56_7559f281",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2020-10-06T14:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b77695_3470b727",
+      "range": {
+        "startLine": 2887,
+        "startChar": 0,
+        "endLine": 2910,
+        "endChar": 3
+      },
+      "revId": "40dfb28f8c0f524ec264e2b02f39423338e20ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
