@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "899ae759_2b405a1e",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "PTAL. One interesting point here is that NCI code currently cannot OSR to TF; so by generating NCI code for functions that we know have long-running loops, we may doom ourselves to a future position where we are stuck in a long-running NCI loop without a way out.\n\nIn the future this could be solved by implementing NCI-to-TF OSR. Should be fairly easy by going back through ignition.",
       "revId": "64cac8d2eed35fde4cc40081f76d4b5734c4679e",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "bad297d0_9fdb320d",
         "filename": "src/codegen/compiler.cc",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "drive-by fix.",
       "revId": "64cac8d2eed35fde4cc40081f76d4b5734c4679e",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "54406bbf_5dd64f83",
         "filename": "src/runtime/runtime-compiler.cc",
@@ -48,10 +49,10 @@
       "side": 1,
       "message": "Just moved logic from CompileOptimized into this function.",
       "revId": "64cac8d2eed35fde4cc40081f76d4b5734c4679e",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a36a54e7_86489220",
         "filename": "src/runtime/runtime-compiler.cc",
@@ -65,8 +66,25 @@
       "side": 1,
       "message": "One q here: should we pass kNotConcurrent in some cases?",
       "revId": "64cac8d2eed35fde4cc40081f76d4b5734c4679e",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ac2600_60689bf0",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-06T13:46:33Z",
+      "side": 1,
+      "message": "I don\u0027t see why we would ever want non-concurrent compilation for NCI. The reason we use it for OSR is that we want to make sure the code object fits the current execution location.",
+      "parentUuid": "a36a54e7_86489220",
+      "revId": "64cac8d2eed35fde4cc40081f76d4b5734c4679e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
