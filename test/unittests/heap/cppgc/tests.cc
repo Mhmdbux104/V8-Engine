@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "src/base/logging.h"
 #include "src/heap/cppgc/object-allocator.h"
 #include "test/unittests/heap/cppgc/test-platform.h"
 
