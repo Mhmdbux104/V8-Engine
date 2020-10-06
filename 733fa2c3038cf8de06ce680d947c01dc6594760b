@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0d9b60_bbc36166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-06T23:51:59Z",
+      "side": 1,
+      "message": "Thanks for bearing with me, we\u0027re getting closer!",
+      "revId": "733fa2c3038cf8de06ce680d947c01dc6594760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ff94a3_201a5363",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-06T23:51:59Z",
+      "side": 1,
+      "message": "IsRunning() should return false after CancelAndDetach().\nSimilar issue arises in ~JobHandle(), which shouldn\u0027t trigger DCHECK after CancelAndDetach().\nThe easier way I see is to handle IsRunning() in JobHandle like we do in default-job: reset |job_| after Cancel/CancelAndDetach/Join.\nNote that it doesn\u0027t need to be thread safe; IsRunning is always called in sequence with Cancel/CancelAndDetach/Join.",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "733fa2c3038cf8de06ce680d947c01dc6594760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef9265a_66ca62f0",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-06T23:51:59Z",
+      "side": 1,
+      "message": "Should this be protected by ids_lock_?\nNit: for simplicity, I think ids_lock_\u0026active_threads_lock_ should be the same lock so that available_ids_.size() always equals active_threads_ (both are updated atomically)",
+      "range": {
+        "startLine": 117,
+        "startChar": 23,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "733fa2c3038cf8de06ce680d947c01dc6594760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a0b6a3_21955466",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-06T23:51:59Z",
+      "side": 1,
+      "message": "Come to think of it I think this is racy:\nSuppose you have 2 running threads and GetMAxConcurrency() is 3.\n- thread 1 calls ComputeNumUnusedThreads() and decides to create 1 thread.\n- thread 2 calls ComputeNumUnusedThreads() and decides to create 1 thread.\n- thread 1 creates a thread\n- thread 2 creates a thread\nWe might end up with too many workers because active_threads_ isn\u0027t increase right away.\n\nA fix is to update active_threads_ in the same lock scope as GetMaxConcurrency() is called:\n\nsize_t CappedMaxConcurrency(size_t worker_count) const {\n  return std::min(job_task_-\u003eGetMaxConcurrency(worker_count),\n                  max_supported_threads_);\n}\n\nvoid NotifyConcurrencyIncrease() {\n  {\n    v8::base::MutexGuard guard(\u0026active_threads_lock_);\n    const size_t max_concurrency \u003d CappedMaxConcurrency(active_workers_);\n    // Consider |pending_tasks_| to avoid posting too many tasks.\n    if (max_concurrency \u003e active_workers_) {\n      num_threads_to_create \u003d max_concurrency - active_workers_;\n      active_workers_ +\u003d num_threads_to_create;\n    }\n  }\n  GuaranteeAvailableIds(...);\n  ...\n}\n\nvoid Join() {\n  bool can_run;\n  {\n    v8::base::MutexGuard guard(\u0026active_threads_lock_);\n    ++max_supported_threads_;\n    can_run \u003d (CappedMaxConcurrency(active_threads_) \u003e active_threads_);\n    if (can_run) ++active_threads_;\n  }\n  GuaranteeAvailableIds(...);\n  if (can_run) RunJobTask(true);\n  ...\n}\n\n(intentionally splitting NotifyConcurrencyIncrease/Join since NotifyConcurrencyIncrease might decide to create multiple new workers.)",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 3
+      },
+      "revId": "733fa2c3038cf8de06ce680d947c01dc6594760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
