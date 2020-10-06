@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7767d59_5e3a9ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-06T09:49:15Z",
+      "side": 1,
+      "message": "Disabled test for platforms other than x64. Also, removed a line that\u0027s not needed anymore.",
+      "revId": "dfba336f87d23a5ac71fae5f1febfc6e60cb06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
