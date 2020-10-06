@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "14f2dd18_f2b5dc44",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Thanks, will do another round tomorrow.",
       "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "6b35e205_6f1e706d",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "LGTM. Would it be possible to update Marker/MarkingVisitor/MarkingState class diagrams with the presence of concurrent marker and have a link to them in the code (I\u0027m a bit worried that the class structure has become too complicated)?",
       "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7f7ed9d3_f1bcc56f",
         "filename": "/PATCHSET_LEVEL",
@@ -49,10 +50,10 @@
       "message": "I agree that it\u0027s a little tricky to follow initially but IMHO the splits make a lot of sense:\n1. Marker: Entry point for various marking configurations. This is driving the marker.\n2. MarkingState: Implementation of actual marking routines. This fills/drains out worklists.\n3. MarkingVisitor: Forwarding to MarkingState. We avoid complex inheritance by using composition.\n\nOn those high level concepts we have the following splits to avoid that e.g. APIs that are only usable from the main thread can be accessed on the concurrent marker:\na. Mutator/Concurrent \nb. Stand-alone/Unified\n\nOnce I internalized 1.-3., I was able to navigate the code and find exactly what I was looking for. We should probably document this in the code somewhere. (Not necessarily in this CL.)",
       "parentUuid": "6b35e205_6f1e706d",
       "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "fb1f3235_9f008402",
         "filename": "/PATCHSET_LEVEL",
@@ -66,8 +67,25 @@
       "side": 1,
       "message": "LGTM % open comments\n\nCool stuff!",
       "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39ca0c2_90ab16a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T15:46:05Z",
+      "side": 1,
+      "message": "I added diagrams for concurrent marking (link in the CL description).\nWill add a followup documentation CL.",
+      "parentUuid": "7f7ed9d3_f1bcc56f",
+      "revId": "8073fda35071ae0834260f1f580295ee52d265f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
