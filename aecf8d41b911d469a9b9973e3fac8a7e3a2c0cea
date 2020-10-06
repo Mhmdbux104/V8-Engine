@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "4a6bd142_e1133ba0",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -20,10 +21,10 @@
         "endChar": 32
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "6c96fbb6_ab83c054",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -44,10 +45,10 @@
         "endChar": 32
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d6654365_706faa3c",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -67,10 +68,10 @@
         "endChar": 34
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "06d268e5_285b6987",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -91,10 +92,10 @@
         "endChar": 34
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "ce6c7617_7c3ff6cd",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -115,10 +116,10 @@
         "endChar": 34
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "13afbd2b_d4f1c342",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -138,10 +139,10 @@
         "endChar": 72
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "54aabbca_ef5a3969",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -162,10 +163,10 @@
         "endChar": 72
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "30c90a1d_a2a13608",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -185,10 +186,10 @@
         "endChar": 8
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "05f7ec80_3f869389",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -209,10 +210,10 @@
         "endChar": 8
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d7df80ae_60c29eff",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -232,10 +233,10 @@
         "endChar": 62
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "fc3eb91e_5efd7541",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -256,10 +257,10 @@
         "endChar": 62
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9bb05a41_91791926",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -279,10 +280,10 @@
         "endChar": 32
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c0884262_29309112",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -302,10 +303,10 @@
         "endChar": 28
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "58d6c72c_fad83d8d",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -326,10 +327,10 @@
         "endChar": 32
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "fa69538a_11ee2bab",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -350,10 +351,10 @@
         "endChar": 28
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "426b367d_5cde4e8f",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -374,10 +375,10 @@
         "endChar": 28
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "dbcf0dc2_79618288",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -397,10 +398,10 @@
         "endChar": 25
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "36c982c2_535ac5c5",
         "filename": "src/heap/cppgc/concurrent-marker.cc",
@@ -421,10 +422,10 @@
         "endChar": 25
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "8fd314a5_d12044d1",
         "filename": "src/heap/cppgc/concurrent-marker.h",
@@ -444,10 +445,10 @@
         "endChar": 29
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "0ff5c9e6_b5e9e7d6",
         "filename": "src/heap/cppgc/concurrent-marker.h",
@@ -468,10 +469,10 @@
         "endChar": 29
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3ee350af_69d0e721",
         "filename": "src/heap/cppgc/concurrent-marker.h",
@@ -491,10 +492,10 @@
         "endChar": 65
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "32fb23d4_cab07211",
         "filename": "src/heap/cppgc/concurrent-marker.h",
@@ -515,10 +516,10 @@
         "endChar": 65
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "63325100_95149022",
         "filename": "src/heap/cppgc/concurrent-marker.h",
@@ -539,10 +540,34 @@
         "endChar": 65
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da247ce_ac46d49e",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T14:34:14Z",
+      "side": 1,
+      "message": "I think the problem is a bit different.\n\nThe way the job api works, we pass PostJob a std::unique_ptr\u003cJobTask\u003e and that\u0027s it. Then the threads can accesses the JobTask, but they all access the same task. The thread don\u0027t have a way to get unique parameters other than a task id. If we create a visitor in advance and pass it to the JobTask, all threads would try to use the same visitor and tsan will be sad. That is why the implementation has each thread create its own visitor (when it runs JobTask::Run). We have a similar design in blink.\n\nWe could create a bunch of visitors in advance and threads would access them based on their task ids, but doesn\u0027t really seems preferable to me.\n\nIn blink we solved this by having the concurrent thread know whether it is doing a standalone or unified heap GC and creating the correct visitor based on that information. For the library I don\u0027t think that\u0027s an appropriate solution.",
+      "parentUuid": "63325100_95149022",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 65
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "61969866_c3b3d6c8",
         "filename": "src/heap/cppgc/concurrent-marker.h",
@@ -562,10 +587,10 @@
         "endChar": 38
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "922bd5f4_10c04908",
         "filename": "src/heap/cppgc/concurrent-marker.h",
@@ -586,10 +611,10 @@
         "endChar": 38
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "16e1484d_35fec92e",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -603,10 +628,10 @@
       "side": 1,
       "message": "Why not move this into marking-state.h which contains other methods that deals with related things and is also included by all relevant .cc files?",
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "97f556d5_2ebafc5f",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -621,10 +646,10 @@
       "message": "I moved it into marking-state.h but I don\u0027t think it makes sense for it to be in MarkingStateBase.",
       "parentUuid": "16e1484d_35fec92e",
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9463719c_cdc95628",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -644,10 +669,10 @@
         "endChar": 39
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "eea4b9e6_f1714b95",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -668,10 +693,10 @@
         "endChar": 39
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b22db952_15e41ccd",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -691,10 +716,10 @@
         "endChar": 63
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "fabac347_64220ae5",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -714,10 +739,10 @@
         "endChar": 30
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "ed00c100_5c2692a3",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -737,10 +762,10 @@
         "endChar": 22
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "7ffe7952_c0a0423b",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -761,10 +786,10 @@
         "endChar": 63
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "db72395b_1d90cdcf",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -785,10 +810,10 @@
         "endChar": 30
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "976064e3_c60baf11",
         "filename": "src/heap/cppgc/marker-utils.h",
@@ -809,10 +834,10 @@
         "endChar": 22
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9fcc76c4_9b267b08",
         "filename": "src/heap/cppgc/marker.cc",
@@ -832,10 +857,10 @@
         "endChar": 68
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "29bd9056_a5a90105",
         "filename": "src/heap/cppgc/marker.cc",
@@ -856,10 +881,10 @@
         "endChar": 68
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6e778f36_c4c6277f",
         "filename": "src/heap/cppgc/marking-state.h",
@@ -879,10 +904,10 @@
         "endChar": 27
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a5d8c5a1_e9f200d6",
         "filename": "src/heap/cppgc/marking-state.h",
@@ -903,10 +928,10 @@
         "endChar": 27
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b04c2e07_293a3a8b",
         "filename": "src/heap/cppgc/marking-state.h",
@@ -927,8 +952,31 @@
         "endChar": 27
       },
       "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6474cd81_8819d405",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T14:34:14Z",
+      "side": 1,
+      "message": "Semantically we want this method to tell how many bytes we recently marked, where recently means since the last time we checked. You could implement that in various ways (e.g. zero marked_bytes_ each time you call it). I feel like the current name represents what we actually care about and last_marked_bytes_ is more of an implementation detail, not the core of the method. I would rather keep the name as is.",
+      "parentUuid": "b04c2e07_293a3a8b",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
