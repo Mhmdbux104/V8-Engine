@@ -591,6 +591,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef055803_d295583b",
+        "filename": "src/heap/cppgc/concurrent-marker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T15:41:39Z",
+      "side": 1,
+      "message": "Summary of offline discussion:\n\nJobs api works by calling PostJob with a std::unique_ptr\u003cJobTask\u003e. That single call can trigger multiple threads. Each thread doesn\u0027t have its own JobTask. The jobs implementation cannot safely duplicate the JobTask to create a copy for each thread. Furthermore, the api doesn\u0027t provide a way to give each thread a unique parameter other than the task id. That all means that the thread needs to create its own visitor and we cannot create the visitor for it in advance.\n\nAn alternative approach is to templatize ConcurrentMarkingTask such that when calling ConcurrentMarker::Start we can tell it which visitor to use. ConcurrentMarkerBase needs to remain un-templatized so that we can have pointers to it without a specific template instantiation.\nWe could templatize the Start method. However, that method needs to be called from MarkerBase::StartMarking() and MarkerBase also needs to remain untemplatized.\n\nThe remaining solutions are (in increasing order of complexity):\n(1) Keep the virtual method.\n(2) Introduce another inheritance layer between ConcurrentMarkerBase and ConcurrentMarker/UnifiedHeapConcurrentMarker that is templatized and implements the Start method (which will become virtual).\n(3) Introduce another inheritance layer between MarkerBase and Marker/UnifiedHeapMarker that is templatized and implements the StartMarking method (which will become virtual).\n\nThe virtual method solution currently seems the simplest/cleanest so we will keep that for the time being.",
+      "parentUuid": "87af91d4_11f6356a",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 65
+      },
+      "revId": "aecf8d41b911d469a9b9973e3fac8a7e3a2c0cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61969866_c3b3d6c8",
