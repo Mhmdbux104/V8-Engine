@@ -1644,8 +1644,8 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
       }
 
       work_to_do = ProcessEphemerons();
-      FinishConcurrentMarking(
-          ConcurrentMarking::StopRequest::COMPLETE_ONGOING_TASKS);
+      FinishConcurrentMarking(ConcurrentMarking::StopRequest::PREEMPT_TASKS);
+      DrainMarkingWorklist();
     }
 
     CHECK(local_weak_objects()->current_ephemerons.IsLocalAndGlobalEmpty());
@@ -1967,8 +1967,7 @@ void MarkCompactCollector::MarkLiveObjects() {
     }
     DrainMarkingWorklist();
 
-    FinishConcurrentMarking(
-        ConcurrentMarking::StopRequest::COMPLETE_ONGOING_TASKS);
+    FinishConcurrentMarking(ConcurrentMarking::StopRequest::PREEMPT_TASKS);
     DrainMarkingWorklist();
   }
 
