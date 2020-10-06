@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d336406_eeb73753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-06T07:33:38Z",
+      "side": 1,
+      "message": "ptal - the size 0 is a bit hacky but it seems to work",
+      "revId": "14110969abff14b6b20b9efdf3b44ed78573887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
