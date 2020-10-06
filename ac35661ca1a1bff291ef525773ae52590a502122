@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2edaed6a_d8513c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T20:33:52Z",
+      "side": 1,
+      "message": "Sorry, only saw this now :) ",
+      "revId": "ac35661ca1a1bff291ef525773ae52590a502122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a86f5b_9141b4e1",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T20:33:52Z",
+      "side": 1,
+      "message": "this can be shortened: https://crbug.com/v8/10989",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 43
+      },
+      "revId": "ac35661ca1a1bff291ef525773ae52590a502122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49d98f3_a1152502",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T20:33:52Z",
+      "side": 1,
+      "message": "Left over",
+      "range": {
+        "startLine": 126,
+        "startChar": 67,
+        "endLine": 126,
+        "endChar": 71
+      },
+      "revId": "ac35661ca1a1bff291ef525773ae52590a502122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
