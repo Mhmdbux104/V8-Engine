@@ -84,7 +84,8 @@ class IC {
   void ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
                             MaybeObjectHandles* handlers);
   void ConfigureVectorState(
-      Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers);
+      Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers,
+      MaybeObjectHandle minimorphic_hanlder = MaybeObjectHandle());
 
   char TransitionMarkFromState(IC::State state);
   void TraceIC(const char* type, Handle<Object> name);

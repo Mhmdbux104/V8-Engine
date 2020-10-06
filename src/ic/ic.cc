@@ -375,11 +375,12 @@ void IC::ConfigureVectorState(Handle<Name> name, MapHandles const& maps,
 }
 
 void IC::ConfigureVectorState(
-    Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
+    Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers,
+    MaybeObjectHandle minimorphic_handler) {
   DCHECK(!IsGlobalIC());
   // Non-keyed ICs don't track the name explicitly.
   if (!is_keyed()) name = Handle<Name>::null();
-  nexus()->ConfigurePolymorphic(name, maps_and_handlers);
+  nexus()->ConfigurePolymorphic(name, maps_and_handlers, minimorphic_handler);
 
   OnFeedbackChanged("Polymorphic");
 }
@@ -575,6 +576,7 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
   std::vector<MapAndHandler> maps_and_handlers;
   maps_and_handlers.reserve(FLAG_max_valid_polymorphic_map_count);
   std::vector<MapAndHandler> deprecated_maps_and_handlers;
+  bool is_minimorphic = true;
   int handler_to_overwrite = -1;
 
   {
@@ -582,8 +584,15 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
     int i = 0;
     for (FeedbackIterator it(nexus()); !it.done(); it.Advance()) {
       if (it.handler()->IsCleared()) continue;
-      MaybeObjectHandle existing_handler = handle(it.handler(), isolate());
-      Handle<Map> existing_map = handle(it.map(), isolate());
+      MaybeObjectHandle existing_handler(it.handler(), isolate());
+      Handle<Map> existing_map(it.map(), isolate());
+
+      if (is_minimorphic) {
+        if (!handler->IsSmi() || !existing_handler->IsSmi() ||
+            handler.object()->ToSmi() != existing_handler.object()->ToSmi()) {
+          is_minimorphic = false;
+        }
+      }
 
       if (existing_map->is_deprecated()) {
         // Filter out deprecated maps to ensure their instances get migrated.
@@ -655,7 +664,13 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
       maps_and_handlers.push_back(MapAndHandler(map, handler));
     }
 
-    ConfigureVectorState(name, maps_and_handlers);
+    MaybeObjectHandle minimorphic_handler;
+    // TODO(mythria): Also support DataHandlers.
+    if (is_minimorphic && handler.object()->IsSmi()) {
+      minimorphic_handler = MaybeObjectHandle(LoadHandler::MarkPolymorphicBits(
+          isolate(), handler.object()->ToSmi()));
+    }
+    ConfigureVectorState(name, maps_and_handlers, minimorphic_handler);
   }
 
   return true;
