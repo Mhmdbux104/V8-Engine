@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "3b71727d_52b860ae",
         "filename": "src/heap/cppgc/default-job.h",
@@ -20,10 +21,34 @@
         "endChar": 56
       },
       "revId": "26d636092dd77e48863165b9ae7c959cbc5893d8",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e861612e_ca38d212",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T17:58:54Z",
+      "side": 1,
+      "message": "(*) updated to increment active_threads_ and guard max_supported_threads_ with lock.\n\n(*) max_supported_threads_ is a limit on the number of threads we can have. It is initialized below to \u003cnum of processors\u003e - 1 to leave one thread free for the main thread. The increase here allows the job to use all processors. This does not mean we will definitely use all processors. It\u0027s merely a cap on number of threads in case GetMaxConcurrency returns a number than what we can actually run. If GetMaxConcurrency doesn\u0027t allow for the main thread to contribute, this implementation will just join on the other threads.\nNote that we are not aiming to reimplement libplatform here. The goal is to provide a minimal simpler implementation of the api that complies with the documentation and allows us to run/test concurrent tasks. libplatform is and will be superior to the this implementation and that\u0027s fine.",
+      "parentUuid": "3b71727d_52b860ae",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "26d636092dd77e48863165b9ae7c959cbc5893d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "27ca7053_aaec3a98",
         "filename": "src/heap/cppgc/default-job.h",
@@ -43,10 +68,34 @@
         "endChar": 78
       },
       "revId": "26d636092dd77e48863165b9ae7c959cbc5893d8",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9458abc6_266d840a",
+        "filename": "src/heap/cppgc/default-job.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T17:58:54Z",
+      "side": 1,
+      "message": "I don\u0027t think we need a lock here. This is initialization before there any other active threads to race with.",
+      "parentUuid": "27ca7053_aaec3a98",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 78
+      },
+      "revId": "26d636092dd77e48863165b9ae7c959cbc5893d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "20187a6d_506a02a6",
         "filename": "test/unittests/heap/cppgc/default-job-unittest.cc",
@@ -66,8 +115,31 @@
         "endChar": 24
       },
       "revId": "26d636092dd77e48863165b9ae7c959cbc5893d8",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a831c134_952fd2c4",
+        "filename": "test/unittests/heap/cppgc/default-job-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T17:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20187a6d_506a02a6",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "26d636092dd77e48863165b9ae7c959cbc5893d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
