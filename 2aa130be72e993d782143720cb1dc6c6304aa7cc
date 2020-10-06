@@ -170,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd5fd0f_d268472c",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T14:06:37Z",
+      "side": 1,
+      "message": "Ack, a separate CL sounds good.",
+      "parentUuid": "2ea5af81_53a2490c",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8efec094_fa7b1778",
@@ -236,6 +254,24 @@
       "side": 1,
       "message": "One issue I\u0027m hitting with this approach is that this requires accessing the address using the location() method of the handle. This is fine when the object is valid, but we also access it to Destroy() it when the isolate shuts down and the destructor of the WeakJSToWasmWrapperHandle is called.\nAt this point I get a segfault in the location() call and see that we try to access the zapped object. Destroying the raw Address* works even if the object is already collected AFAIU.\nBut since destroying is not needed in this case I can also remove the Destroy() from the destructor and move it in the finalizer instead. Ulan, do you have a recommendation here?",
       "parentUuid": "2771ae08_1ec4f2d2",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a3ebcf_d137721e",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T14:06:37Z",
+      "side": 1,
+      "message": "I see. Any solution that works is fine for me :)",
+      "parentUuid": "5ebfa2ba_aa339364",
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
