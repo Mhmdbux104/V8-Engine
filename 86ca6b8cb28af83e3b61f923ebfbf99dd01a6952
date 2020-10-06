@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0dfac062_cbe9e329",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-06T10:51:01Z",
+      "side": 1,
+      "message": "Are you talking about somtething like\n  template \u003ctypename T\u003e\n  ScopeInfo SharedFunctionInfo::scope_info(T) const \n  ...\n?\n\nIf we are going to be adding templates, wouldn\u0027t it be better to have templates across the methods? Otherwise we would be having a mix of template \u0026 tag dispatching via arguments depending on the method.",
+      "parentUuid": "b5909abb_8d10afaf",
+      "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5641239_b7a12494",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-10-06T04:56:41Z",
       "side": 1,
       "message": "This old getter is still used in lots of places. Do you want me to switch them all over to scope_info(kAcquireLoad)?",
+      "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c2b0cb_958e6b9f",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-06T10:51:01Z",
+      "side": 1,
+      "message": "I would prefer it that once we see that a member is used both with relaxed and acquire/release, have those getters and setters with either kRelaxed or kAcquire/Release (i.e. stop using the old getters and setters). If we see the tags, we will know they were a conscious effort by the developer and that they weren\u0027t just missed. WDYT?",
+      "parentUuid": "e5641239_b7a12494",
       "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8725e1f3_efdc78e2",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-06T10:51:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1226e95e_e99fd356",
+      "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
