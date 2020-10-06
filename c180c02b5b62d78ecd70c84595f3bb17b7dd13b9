@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "b2134a70_0ca95a75",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T12:18:14Z",
+      "side": 1,
+      "message": "I think that\u0027s how it is. Maybe add a DCHECK and then make that assumption.",
+      "parentUuid": "10f3ed1d_ce63866f",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d594ba9_6a833575",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 3
