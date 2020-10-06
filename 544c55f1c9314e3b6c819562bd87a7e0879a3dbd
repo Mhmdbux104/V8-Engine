@@ -56,6 +56,30 @@
       },
       "revId": "544c55f1c9314e3b6c819562bd87a7e0879a3dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940feeee_d783e41f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-06T14:14:28Z",
+      "side": 1,
+      "message": "sgtm. Slight changes (s/will/can/) and added a comment regarding --turbo-direct-heap-access. WDYT?",
+      "parentUuid": "0498d9c7_e359b0db",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "544c55f1c9314e3b6c819562bd87a7e0879a3dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
