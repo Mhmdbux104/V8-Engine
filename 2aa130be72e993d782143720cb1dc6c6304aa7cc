@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e9423dbb_e4594451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-06T11:56:16Z",
+      "side": 1,
+      "message": "Global handles have higher memory and performance overhead compared to WeakArrayLists. Thousands should be okay. I think it is reasonable to start with this simple approach and change to WeakArrayList if we see a problem in practice.",
+      "parentUuid": "97eac0e6_2c62d197",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "390b7cfb_9ce29250",
         "filename": "src/objects/shared-function-info.cc",
         "patchSetId": 6
@@ -47,6 +65,29 @@
       "writtenOn": "2020-10-06T11:06:44Z",
       "side": 1,
       "message": "Should this annotation be in the header instead?",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2231d9fb_38327a7c",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-06T11:56:16Z",
+      "side": 1,
+      "message": "Could you please call AnnotateStrongRetainer(\"JSToWasmWrapperCompilationUnit::shared_wrapper_\") for this handle to help diagnose memory leaks in DevTools? (in the case this causes the leak).",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 19
+      },
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -98,6 +139,29 @@
       "writtenOn": "2020-10-06T11:06:44Z",
       "side": 1,
       "message": "Wouldn\u0027t it be nicer to store this as Handle\u003cCode\u003e, with a comment saying that it\u0027s a (weak) global handle?",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18b665e_2af2cf2c",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-06T11:56:16Z",
+      "side": 1,
+      "message": "IIUC, the lock is needed only for isolates_. The rest of the function seems local to |isolate|.\nIs it possible to reduce the scope of the lock here and in other functions?",
+      "range": {
+        "startLine": 1520,
+        "startChar": 26,
+        "endLine": 1520,
+        "endChar": 32
+      },
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
