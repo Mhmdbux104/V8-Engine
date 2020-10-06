@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0055809b_48dabfea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T19:20:56Z",
+      "side": 1,
+      "message": "lgtm\n\nIt\u0027s a good sign that it\u0027s possible to craft tests like this :) ",
+      "revId": "0738878546e4acba7b26996a652ff2a6eaf5ecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e11c978_54ef4aac",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T19:20:56Z",
+      "side": 1,
+      "message": "nit: namespace {}",
+      "revId": "0738878546e4acba7b26996a652ff2a6eaf5ecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e108f018_55af18f8",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T19:20:56Z",
+      "side": 1,
+      "message": "nit: final",
+      "revId": "0738878546e4acba7b26996a652ff2a6eaf5ecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aebd06f_d85eb165",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T19:20:56Z",
+      "side": 1,
+      "message": "nit: no explicit",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 10
+      },
+      "revId": "0738878546e4acba7b26996a652ff2a6eaf5ecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a238226f_2b6dd59c",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T19:20:56Z",
+      "side": 1,
+      "message": "nit: You could make this a struct and remove the trailing \"_\" from field.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 5
+      },
+      "revId": "0738878546e4acba7b26996a652ff2a6eaf5ecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde1b45e_63a3c2dc",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-06T19:20:56Z",
+      "side": 1,
+      "message": "super-nit: Let\u0027s try a consistent format for regression tests. I\u0027ve used the following in Blink:\n\nTEST_F(..., ...) {\n  // Regression test: https://crbug.com/v8/...\n  //\n  // \u003cdesc\u003e\n}",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 6
+      },
+      "revId": "0738878546e4acba7b26996a652ff2a6eaf5ecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
