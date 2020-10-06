@@ -332,13 +332,13 @@ class V8_EXPORT_PRIVATE WasmEngine {
                                    const std::shared_ptr<NativeModule>&,
                                    Vector<const char> source_url = {});
 
-  // Take shared ownership of a compile job handle, such that we can synchronize
-  // on that before the engine dies.
-  void ShepherdCompileJobHandle(std::shared_ptr<JobHandle>);
-
   // Call on process start and exit.
   static void InitializeOncePerProcess();
   static void GlobalTearDown();
+
+  // Take shared ownership of a compile job handle, such that we can synchronize
+  // on that before the engine dies.
+  void ShepherdCompileJobHandle(std::shared_ptr<JobHandle>);
 
   // Returns a reference to the WasmEngine shared by the entire process. Try to
   // use {Isolate::wasm_engine} instead if it is available, which encapsulates
