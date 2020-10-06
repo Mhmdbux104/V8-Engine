@@ -51,6 +51,24 @@
       "message": "As discussed offline: LGTM after your proposed changes",
       "revId": "4d438318d685db565c7f46b744d8cd7cd08eceed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78288465_0e29c264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-06T14:33:47Z",
+      "side": 1,
+      "message": "Ok, what I actually did is:\n1. Replaced remaining uses of name_or_scope_info() with name_or_scope_info(kAcquireLoad).\n2. Replaced definition of scope_info() with that of scope_info(kAcquireLoad), and removed that latter. I didn\u0027t call it ScopeInfo since that is already the name of the class.\n3. I also did the analogue of (1) for the setter (set_name_or_scope_info).\n\nPlease take a final look (PS 5-\u003e6).",
+      "parentUuid": "6a894890_e9c85801",
+      "revId": "4d438318d685db565c7f46b744d8cd7cd08eceed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
