@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "c8959abd_a0e60aea",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "More concretely:\n\n1. I will replace remaining uses of name_or_scope_info() with name_or_scope_info(kAcquireLoad).\n\n2. replace remaining uses of scope_info() as well as all uses of scope_info(kAcquireLoad) with simply ScopeInfo(). This will internally use name_or_scope_info(kAcquireLoad). I\u0027m using CamelCase for ScopeInfo analogously to SetScopeInfo. If one day we want ScopeInfo() to behave differently depending on whether it\u0027s called on the main thread or not, then we can add an enum argument to it. For now I see no point in adding an argument.\n\nSantiago and Nico, Does that sound good to you?",
       "revId": "4d438318d685db565c7f46b744d8cd7cd08eceed",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "6a894890_e9c85801",
         "filename": "/PATCHSET_LEVEL",
@@ -32,8 +33,24 @@
       "message": "SGTM, thanks!",
       "parentUuid": "c8959abd_a0e60aea",
       "revId": "4d438318d685db565c7f46b744d8cd7cd08eceed",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb7a971_e25050ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-06T13:59:55Z",
+      "side": 1,
+      "message": "As discussed offline: LGTM after your proposed changes",
+      "revId": "4d438318d685db565c7f46b744d8cd7cd08eceed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
