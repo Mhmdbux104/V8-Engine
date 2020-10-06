@@ -871,12 +871,10 @@ StringData::StringData(JSHeapBroker* broker, ObjectData** storage,
 class InternalizedStringData : public StringData {
  public:
   InternalizedStringData(JSHeapBroker* broker, ObjectData** storage,
-                         Handle<InternalizedString> object);
-
-  uint32_t array_index() const { return array_index_; }
-
- private:
-  uint32_t array_index_;
+                         Handle<InternalizedString> object)
+      : StringData(broker, storage, object) {
+    DCHECK(!FLAG_turbo_direct_heap_access);
+  }
 };
 
 ObjectData* StringData::GetCharAsString(JSHeapBroker* broker, uint32_t index,
@@ -898,11 +896,6 @@ ObjectData* StringData::GetCharAsString(JSHeapBroker* broker, uint32_t index,
   chars_as_strings_.push_back({index, result});
   return result;
 }
-
-InternalizedStringData::InternalizedStringData(
-    JSHeapBroker* broker, ObjectData** storage,
-    Handle<InternalizedString> object)
-    : StringData(broker, storage, object) {}
 
 namespace {
 
@@ -3173,14 +3166,20 @@ uint16_t StringRef::GetFirstChar() {
 
 base::Optional<double> StringRef::ToNumber() {
   if (data_->should_access_heap()) {
-    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
+    const int kMaxLengthForDoubleConversion = 23;
+    if (object()->length() <= kMaxLengthForDoubleConversion) {
+      AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
+                                                              broker()->mode());
+      AllowHandleAllocationIfNeeded allow_handle_allocation(data()->kind(),
                                                             broker()->mode());
-    AllowHandleAllocationIfNeeded allow_handle_allocation(data()->kind(),
-                                                          broker()->mode());
-    AllowHeapAllocationIfNeeded allow_heap_allocation(data()->kind(),
-                                                      broker()->mode());
-    int flags = ALLOW_HEX | ALLOW_OCTAL | ALLOW_BINARY;
-    return StringToDouble(broker()->isolate(), object(), flags);
+      const int flags = ALLOW_HEX | ALLOW_OCTAL | ALLOW_BINARY;
+      uc16 buffer[kMaxLengthForDoubleConversion];
+      String::WriteToFlat(*object(), buffer, 0, object()->length());
+      Vector<const uc16> v(buffer, object()->length());
+      return StringToDouble(v, flags);
+    } else {
+      return base::nullopt;
+    }
   }
   return data()->AsString()->to_number();
 }
@@ -3698,6 +3697,21 @@ bool StringRef::IsSeqString() const {
   return data()->AsString()->is_seq_string();
 }
 
+base::Optional<ObjectRef> InternalizedStringRef::GetOwnConstantElement(
+    int index) {
+  CHECK_EQ(data_->kind(), ObjectDataKind::kNeverSerializedHeapObject);
+  Handle<InternalizedString> str = object();
+  CHECK(str->IsFlat());
+  if (index >= str->length()) return base::nullopt;
+
+  Factory* factory = broker()->isolate()->factory();
+  Object value = factory->single_character_string_cache()->get(str->Get(index));
+  if (value != *factory->undefined_value()) {
+    return ObjectRef(broker(), broker()->CanonicalPersistentHandle(value));
+  }
+  return base::nullopt;
+}
+
 ScopeInfoRef NativeContextRef::scope_info() const {
   if (data_->should_access_heap()) {
     AllowHandleAllocationIfNeeded allow_handle_allocation(data()->kind(),
@@ -3827,7 +3841,13 @@ base::Optional<ObjectRef> ObjectRef::GetOwnConstantElement(
     // TODO(neis): Once the CHECK_NE below is eliminated, i.e. once we can
     // safely read from the background thread, the special branch for read-only
     // objects can be removed as well.
-    if (data_->kind() == ObjectDataKind::kUnserializedReadOnlyHeapObject) {
+    // TODO(solanes): Make it always for InternalizedString no matter the kind?
+    if (IsInternalizedString() &&
+        data_->kind() == ObjectDataKind::kNeverSerializedHeapObject) {
+      InternalizedStringRef ref = this->AsInternalizedString();
+      return ref.GetOwnConstantElement(index);
+    } else if (data_->kind() ==
+               ObjectDataKind::kUnserializedReadOnlyHeapObject) {
       DCHECK(IsString());
       // TODO(mythria): For ReadOnly strings, currently we cannot access data
       // from heap without creating handles since we use LookupIterator. We
