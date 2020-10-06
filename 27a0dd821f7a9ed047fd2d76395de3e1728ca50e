@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a310d604_8f8e910b",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T18:03:08Z",
+      "side": 1,
+      "message": "I wasn\u0027t planning to make these pure virtual. I think it is equivalent to non nestable tasks in TaskRunner which are not supported by default. I think it should be overridden only by platforms that do support it (cppgc/default-job.h overrides it just because I like to be explicit).",
+      "parentUuid": "5c37fb66_a4fabb13",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 59
+      },
+      "revId": "27a0dd821f7a9ed047fd2d76395de3e1728ca50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "413f5ec3_0329e91a",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-06T17:48:36Z",
       "side": 1,
       "message": "If concurrent_sweeper_handle_ maybe Cancel()ed, we should check IsRunning() too.\nLooking around, I think this shouldn\u0027t happen because of is_in_progress_. Maybe add a DCHECK.",
+      "range": {
+        "startLine": 507,
+        "startChar": 8,
+        "endLine": 507,
+        "endChar": 34
+      },
+      "revId": "27a0dd821f7a9ed047fd2d76395de3e1728ca50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363be9f4_598bbeaa",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T18:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "413f5ec3_0329e91a",
       "range": {
         "startLine": 507,
         "startChar": 8,
