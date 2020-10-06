@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1df45112_de90b59c",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-06T12:49:47Z",
+      "side": 1,
+      "message": "I meant the variadic version of that (typename...) because in the old case we have zero arguments. Anyways, I\u0027m now planning to remove the old getter.",
+      "parentUuid": "0dfac062_cbe9e329",
+      "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5641239_b7a12494",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I would prefer it that once we see that a member is used both with relaxed and acquire/release, have those getters and setters with either kRelaxed or kAcquire/Release (i.e. stop using the old getters and setters). If we see the tags, we will know they were a conscious effort by the developer and that they weren\u0027t just missed. WDYT?",
       "parentUuid": "e5641239_b7a12494",
+      "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e873b3_35b54f41",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-06T12:49:47Z",
+      "side": 1,
+      "message": "As we discussed again today, let\u0027s try to have only the acquire-release version.",
+      "parentUuid": "f9c2b0cb_958e6b9f",
       "revId": "86ca6b8cb28af83e3b61f923ebfbf99dd01a6952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
