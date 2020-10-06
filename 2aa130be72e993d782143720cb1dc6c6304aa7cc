@@ -16,6 +16,125 @@
       "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97eac0e6_2c62d197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T11:06:44Z",
+      "side": 1,
+      "message": "Solid implementation, thanks!\nLeft some comments and a bigger question.\n\n@Ulan: Please advise if it\u0027s OK for the GC if we create potentially thousands of weak global handles with finalizers (see WeakJSToWasmWrapperHandle), or if we should refactor to use a WeakArrayList instead (and have a separate map mapping signatures to indexes into that list). Thanks!",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "390b7cfb_9ce29250",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T11:06:44Z",
+      "side": 1,
+      "message": "Should this annotation be in the header instead?",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42c52c6f_aefa4d8c",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T11:06:44Z",
+      "side": 1,
+      "message": "It\u0027s a bit unfortunate to create all these compilation units which then do nothing. There will be multiple threads racing for those empty units, which might create significant contention on the compilation unit queues (especially since the wrapper queues are not optimized for performance yet).\nDo you think we could refactor this to not create the units at all if either the generic wrapper should be used, or the code already exists? I imaging that would be significant work, but maybe it\u0027s less than I think?",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8efec094_fa7b1778",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3050,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T11:06:44Z",
+      "side": 1,
+      "message": "Why did you remove the reference here? Doesn\u0027t this create a copy of the shared_ptr now? Is that needed?",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2771ae08_1ec4f2d2",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T11:06:44Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be nicer to store this as Handle\u003cCode\u003e, with a comment saying that it\u0027s a (weak) global handle?",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3cdd386_d6a82b65",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T11:06:44Z",
+      "side": 1,
+      "message": "Please add a comment saying what this returns.",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2b1dc0_7193ec40",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T11:06:44Z",
+      "side": 1,
+      "message": "For consistency, you could remove the argument names here.",
+      "revId": "2aa130be72e993d782143720cb1dc6c6304aa7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
