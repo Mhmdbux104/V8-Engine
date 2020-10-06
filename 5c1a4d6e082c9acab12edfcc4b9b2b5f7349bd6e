@@ -16,6 +16,23 @@
       "message": "Ulan, Jakob, PTAL @ reland changes (original CL in PS1)",
       "revId": "5c1a4d6e082c9acab12edfcc4b9b2b5f7349bd6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789218f0_77243b82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-06T14:17:04Z",
+      "side": 1,
+      "message": "lgtm from my side",
+      "revId": "5c1a4d6e082c9acab12edfcc4b9b2b5f7349bd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
