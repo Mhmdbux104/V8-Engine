@@ -941,7 +941,8 @@ void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
 }
 
 void FeedbackNexus::ConfigurePolymorphic(
-    Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
+    Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers,
+    MaybeObjectHandle minimorphic_handler) {
   int receiver_count = static_cast<int>(maps_and_handlers.size());
   DCHECK_GT(receiver_count, 1);
   Handle<WeakFixedArray> array = CreateArrayOfSize(receiver_count * 2);
@@ -955,8 +956,12 @@ void FeedbackNexus::ConfigurePolymorphic(
   }
   if (name.is_null()) {
     SetFeedback(*array);
-    SetFeedbackExtra(*FeedbackVector::UninitializedSentinel(GetIsolate()),
-                     SKIP_WRITE_BARRIER);
+    if (!minimorphic_handler.is_null()) {
+      SetFeedbackExtra(*minimorphic_handler);
+    } else {
+      SetFeedbackExtra(*FeedbackVector::UninitializedSentinel(GetIsolate()),
+                       SKIP_WRITE_BARRIER);
+    }
   } else {
     SetFeedback(*name);
     SetFeedbackExtra(*array);

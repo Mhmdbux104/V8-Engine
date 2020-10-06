@@ -81,8 +81,9 @@ class LoadHandler final : public DataHandler {
   using FieldIndexBits =
       IsDoubleBits::Next<unsigned, kDescriptorIndexBitCount + 1>;
   using CompactElementsKindBits = FieldIndexBits::Next<CompactElementsKind, 3>;
+  using IsPolymorphicBits = CompactElementsKindBits::Next<bool, 1>;
   // Make sure we don't overflow the smi.
-  STATIC_ASSERT(CompactElementsKindBits::kLastUsedBit < kSmiValueSize);
+  STATIC_ASSERT(IsPolymorphicBits::kLastUsedBit < kSmiValueSize);
 
   //
   // Encoding when KindBits contains kElement or kIndexedString.
@@ -124,6 +125,7 @@ class LoadHandler final : public DataHandler {
   // Creates a Smi-handler for loading a field from fast object.
   static inline Handle<Smi> LoadField(Isolate* isolate, FieldIndex field_index,
                                       ElementsKind kind);
+  static inline Handle<Smi> MarkPolymorphicBits(Isolate* isolate, Smi handler);
 
   // Creates a Smi-handler for loading a cached constant from fast
   // prototype object.

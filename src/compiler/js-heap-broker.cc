@@ -4678,10 +4678,12 @@ void FilterRelevantReceiverMaps(Isolate* isolate, MapHandles* maps) {
 }
 
 MaybeObjectHandle TryGetMinimorphicHandler(
-    std::vector<MapAndHandler> const& maps_and_handlers, FeedbackSlotKind kind,
+    Isolate* isolate, std::vector<MapAndHandler> const& maps_and_handlers,
+    FeedbackSlotKind kind, InlineCacheState state,
     Handle<NativeContext> native_context) {
-  if (!FLAG_dynamic_map_checks || !IsLoadICKind(kind))
+  if (!FLAG_dynamic_map_checks || !IsLoadICKind(kind)) {
     return MaybeObjectHandle();
+  }
 
   // Don't use dynamic map checks when loading properties from Array.prototype.
   // Using dynamic map checks prevents constant folding and hence does not
@@ -4694,6 +4696,8 @@ MaybeObjectHandle TryGetMinimorphicHandler(
     return MaybeObjectHandle();
   }
 
+  // TODO(mythria): Use extra feedback slot to get this information instead of
+  // iterating over maps and handlers.
   MaybeObjectHandle initial_handler;
   for (MapAndHandler map_and_handler : maps_and_handlers) {
     auto map = map_and_handler.first;
@@ -4713,7 +4717,11 @@ MaybeObjectHandle TryGetMinimorphicHandler(
       return MaybeObjectHandle();
     }
   }
-  return initial_handler;
+  if (initial_handler.is_null()) return initial_handler;
+  DCHECK(initial_handler.object()->IsSmi());
+  if (state == MONOMORPHIC) return initial_handler;
+  return MaybeObjectHandle(LoadHandler::MarkPolymorphicBits(
+      isolate, initial_handler.object()->ToSmi()));
 }
 
 bool HasMigrationTargets(const MapHandles& maps) {
@@ -4752,7 +4760,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
   base::Optional<NameRef> name =
       static_name.has_value() ? static_name : GetNameFeedback(nexus);
   MaybeObjectHandle handler = TryGetMinimorphicHandler(
-      maps_and_handlers, kind, target_native_context().object());
+      isolate(), maps_and_handlers, kind, nexus.ic_state(),
+      target_native_context().object());
   if (!handler.is_null()) {
     MaybeHandle<Map> maybe_map;
     if (nexus.ic_state() == MONOMORPHIC) {

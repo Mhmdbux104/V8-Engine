@@ -58,6 +58,11 @@ Handle<Smi> LoadHandler::LoadField(Isolate* isolate, FieldIndex field_index,
   return handle(Smi::FromInt(config), isolate);
 }
 
+Handle<Smi> LoadHandler::MarkPolymorphicBits(Isolate* isolate, Smi handler) {
+  int config = handler.value() | IsPolymorphicBits::encode(true);
+  return handle(Smi::FromInt(config), isolate);
+}
+
 Handle<Smi> LoadHandler::LoadConstantFromPrototype(Isolate* isolate,
                                                    ElementsKind kind) {
   int config = KindBits::encode(kConstantFromPrototype) |
