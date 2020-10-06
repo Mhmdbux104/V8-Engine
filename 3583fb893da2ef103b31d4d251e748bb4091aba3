@@ -16,6 +16,23 @@
       "revId": "3583fb893da2ef103b31d4d251e748bb4091aba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11fcda58_dd60ebbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T13:41:28Z",
+      "side": 1,
+      "message": "What is the compilation error you are getting? Since capped_offset is not being used in the big endian path, I wonder how this change fixes it.",
+      "revId": "3583fb893da2ef103b31d4d251e748bb4091aba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
