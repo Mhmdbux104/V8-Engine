@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277e0893_b6c59989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-06T18:46:48Z",
+      "side": 1,
+      "message": "Bill for everything\nTobias for machine-operator OWNERS\nPtal, thanks!\n\nNote, had to change some opcodes in wasm-opcodes.h, those opcodes are post-mvp i.e. unstable, to make use of the proposed opcodes in https://github.com/WebAssembly/simd/pull/290.",
+      "revId": "e48da221f64715ba7da7ef1b7f752793b4996d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
