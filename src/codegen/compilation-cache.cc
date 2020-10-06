@@ -72,7 +72,20 @@ void CompilationSubCache::AgeCustom(CompilationSubCache* c) {
   CompilationCacheTable::cast(c->tables_[0]).Age();
 }
 
-void CompilationCacheScript::Age() { AgeCustom(this); }
+void CompilationCacheScript::Age() {
+  if (V8_UNLIKELY(FLAG_turbo_nci)) {
+    // The NCI code cache depends on SFI sharing / deduplication, which is
+    // implemented by the script cache. Thus cache lifetimes of the script and
+    // code caches need to match. In particular, disabling ageing for the NCI
+    // code cache is only effective if script cache ageing is also disabled.
+    // TODO(jgruber,v8:8888): Find and enable a caching strategy that
+    // implements a good tradeoff between memory use and cache effectiveness
+    // (by keeping Code objects alive until they are requested).
+    if (FLAG_turbo_nci_cache_ageing) AgeCustom(this);
+  } else {
+    AgeCustom(this);
+  }
+}
 void CompilationCacheEval::Age() { AgeCustom(this); }
 void CompilationCacheRegExp::Age() { AgeByGeneration(this); }
 void CompilationCacheCode::Age() {
