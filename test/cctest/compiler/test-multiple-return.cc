@@ -131,14 +131,13 @@ std::shared_ptr<wasm::NativeModule> AllocateNativeModule(Isolate* isolate,
   return native_module;
 }
 
-void TestReturnMultipleValues(MachineType type) {
+void TestReturnMultipleValues(MachineType type, int min_param_count,
+                              int max_param_count) {
   const int kMaxCount = 20;
-  const int kMaxParamCount = 9;
-  // Use 9 parameters as a regression test or https://crbug.com/838098.
-  for (int param_count : {2, kMaxParamCount}) {
+  for (int param_count : {min_param_count, max_param_count}) {
     for (int count = 0; count < kMaxCount; ++count) {
-      printf("\n==== type = %s, count = %d ====\n\n\n",
-             MachineReprToString(type.representation()), count);
+      printf("\n==== type = %s, parameter_count = %d, count = %d ====\n\n\n",
+             MachineReprToString(type.representation()), param_count, count);
       v8::internal::AccountingAllocator allocator;
       Zone zone(&allocator, ZONE_NAME);
       CallDescriptor* desc =
@@ -193,7 +192,7 @@ void TestReturnMultipleValues(MachineType type) {
 
       RawMachineAssemblerTester<int32_t> mt(CodeKind::JS_TO_WASM_FUNCTION);
       const int input_count = 2 + param_count;
-      Node* call_inputs[2 + kMaxParamCount];
+      Node* call_inputs[2 + max_param_count];
       call_inputs[0] = mt.PointerConstant(code_start);
       // WasmContext dummy
       call_inputs[1] = mt.PointerConstant(nullptr);
@@ -230,8 +229,15 @@ void TestReturnMultipleValues(MachineType type) {
 
 }  // namespace
 
+// Use 9 parameters as a regression test or https://crbug.com/838098.
 #define TEST_MULTI(Type, type) \
-  TEST(ReturnMultiple##Type) { TestReturnMultipleValues(type); }
+  TEST(ReturnMultiple##Type) { TestReturnMultipleValues(type, 2, 9); }
+
+// Create a frame larger than UINT16_MAX to force TF to use an extra register
+// when popping the frame.
+TEST(TestReturnMultipleValuesLargeFrame) {
+  TestReturnMultipleValues(MachineType::Int32(), 20000, 20000);
+}
 
 TEST_MULTI(Int32, MachineType::Int32())
 #if (!V8_TARGET_ARCH_32_BIT)
