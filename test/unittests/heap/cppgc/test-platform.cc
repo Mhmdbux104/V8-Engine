@@ -21,8 +21,6 @@ class TestJobThread final : public v8::base::Thread {
 
   void Run() final;
 
-  static size_t GetMaxSupportedConcurrency() { return 4u; }
-
  private:
   TestJob* const job_;
 };
