@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0542d9e_264e4493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T21:09:20Z",
+      "side": 1,
+      "message": "Addressed in https://chromium-review.googlesource.com/c/v8/v8/+/2453731",
+      "parentUuid": "2edaed6a_d8513c17",
+      "revId": "ac35661ca1a1bff291ef525773ae52590a502122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7a86f5b_9141b4e1",
