@@ -16,6 +16,159 @@
       "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49610072_e4d56970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T10:32:29Z",
+      "side": 1,
+      "message": "Looking good generally, some nits and comments.",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1c21369_d1914012",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T10:32:29Z",
+      "side": 1,
+      "message": "Why do you pre-allocate here, and use emplace_back in all other methods?",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d594ba9_6a833575",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2444,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T10:32:29Z",
+      "side": 1,
+      "message": "nit: missing punctuation here and on the next two functions.",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d7237a9_94ddb875",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2675,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T10:32:29Z",
+      "side": 1,
+      "message": "Please use WasmInstanceObject::GetOrCreateWasmExternalFunction, to avoid repeated re-compilation.",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657c8406_46a8001d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2740,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T10:32:29Z",
+      "side": 1,
+      "message": "Not sure, but it might be a tad nicer to extract this to a separate function (returning const char*). That would make the code here more readable and would share more code between the individual cases.",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db277378_8ff9cf98",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2757,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T10:32:29Z",
+      "side": 1,
+      "message": "This line is statically unreachable and can be dropped. The compiler will complain if the switch above is missing some case.",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c9be66_092123ef",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2786,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T10:32:29Z",
+      "side": 1,
+      "message": "Same here (maybe extract).",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297c4545_4525e8b6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T10:32:29Z",
+      "side": 1,
+      "message": "Same as above: unreachable.",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35b7f382_9842d5e0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2866,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-06T10:32:29Z",
+      "side": 1,
+      "message": "Just a fancy idea I want to throw out there (feel free to pick it up or not, up to you):\n\nWe could define the callback type somewhere above DelegateToplevelCall:\ntemplate \u003ctypename ReturnT\u003e\nusing DelegateCallback \u003d ReturnT (*)(Isolate*, Handle\u003cName\u003e, Handle\u003cJSObject\u003e,\n                                     bool);\n\nAnd use this here as follows:\n  constexpr std::pair\u003cconst char*, DelegateCallback\u003cbase::Optional\u003cint\u003e\u003e\u003e\n      kDelegates[] \u003d {{\"memories\", HasMemoryImpl},\n                      {\"locals\", HasLocalImpl},\n                      {\"tables\", HasTableImpl},\n                      {\"functions\", HasFunctionImpl},\n                      {\"globals\", HasGlobalImpl}};\n  for (auto\u0026 delegate: kDelegates) {\n    if (DelegateToplevelCall(isolate, target, property, delegate.first,\n                             delegate.second)) {\n      [...]",
+      "revId": "c180c02b5b62d78ecd70c84595f3bb17b7dd13b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
