@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3124fe2c_fe19db3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-06T17:02:27Z",
+      "side": 1,
+      "message": "ptal.\n+etiennep@ for the libplatform parts.\n\nNote that I added a UpdatePriorityEnabled method which doesn\u0027t exist in blink because cppgc\u0027s default platform (for non-v8-embedders) doesn\u0027t support priorities at all.",
+      "revId": "27a0dd821f7a9ed047fd2d76395de3e1728ca50e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
