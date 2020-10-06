@@ -30,6 +30,7 @@ class PersistentBase {
 
   PersistentNode* GetNode() const { return node_; }
   void SetNode(PersistentNode* node) { node_ = node; }
+  PersistentNode** GetNodeSlot() const { return &node_; }
 
   // Performs a shallow clear which assumes that internal persistent nodes are
   // destroyed elsewhere.

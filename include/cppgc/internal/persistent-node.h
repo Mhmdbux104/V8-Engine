@@ -72,13 +72,13 @@ class PersistentNode final {
   TraceCallback trace_ = nullptr;
 };
 
-class V8_EXPORT PersistentRegion final {
+class V8_EXPORT PersistentRegion {
   using PersistentNodeSlots = std::array<PersistentNode, 256u>;
 
  public:
   PersistentRegion() = default;
   // Clears Persistent fields to avoid stale pointers after heap teardown.
-  ~PersistentRegion();
+  virtual ~PersistentRegion();
 
   PersistentRegion(const PersistentRegion&) = delete;
   PersistentRegion& operator=(const PersistentRegion&) = delete;
@@ -107,6 +107,15 @@ class V8_EXPORT PersistentRegion final {
 
   std::vector<std::unique_ptr<PersistentNodeSlots>> nodes_;
   PersistentNode* free_list_head_ = nullptr;
+};
+
+class CrossThreadPersistentRegion : public PersistentRegion {
+ public:
+  class Lock final {
+   public:
+    Lock();
+    ~Lock();
+  };
 };
 
 }  // namespace internal

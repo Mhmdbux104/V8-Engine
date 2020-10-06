@@ -11,6 +11,7 @@
 #include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/prefinalizer-handler.h"
+#include "src/heap/cppgc/process-heap.h"
 
 namespace cppgc {
 
