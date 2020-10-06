@@ -16,6 +16,46 @@
       "message": "Ross, PTAL at heap and profiler.",
       "revId": "7cf8c7b623ecafc72cd5e928d38e9e41c3287f5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0792cd_638d2a3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-06T15:28:47Z",
+      "side": 1,
+      "message": "LGTM % comment.\nThanks!",
+      "revId": "7cf8c7b623ecafc72cd5e928d38e9e41c3287f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9286e31_27fd6d08",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-06T15:28:47Z",
+      "side": 1,
+      "message": "Please add `DCHECK(!FLAG_turbo_direct_heap_access);` at the constructor.",
+      "range": {
+        "startLine": 1732,
+        "startChar": 34,
+        "endLine": 1732,
+        "endChar": 35
+      },
+      "revId": "7cf8c7b623ecafc72cd5e928d38e9e41c3287f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
