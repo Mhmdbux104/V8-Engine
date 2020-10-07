@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "f9e7e086_c6770ca9",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Could you also add some message tests?\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/test/message/mjsunit/fail/assert-in-promise-fail.js\n\nDo we want to handle blocked dynamic imports as well?\nFrom a dev point of view that is interesting to know as well:\n\n  let promises \u003d [\n    import(\"blocked1.mjs\"),\n    import(\"blocked2.mjs\"),\n    ...\n  ]\n\nCurrently those would be silently ignored since they don\u0027t block the main execution.\n\n",
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "b20adde0_3da61f8e",
         "filename": "/PATCHSET_LEVEL",
@@ -32,10 +33,10 @@
       "message": "For dynamic import I think a host can just capture a stack trace in HostImportModuleDynamicallyCallback and check if the promise they return is still pending on exit, right?",
       "parentUuid": "f9e7e086_c6770ca9",
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "8a1f028e_5c14c394",
         "filename": "/PATCHSET_LEVEL",
@@ -50,10 +51,10 @@
       "message": "Yes, I agree, this is a valid solution.\n\nBut we could just provide a single api to return a FixedArray of Messages, no?\n(I don\u0027t want to block this, but we\u0027re adding a new API, so I\u0027m just wondering whether we can provide some more value)\n\nI feel this would be slightly more ergonomic (and solve the issue of returning empty handles).",
       "parentUuid": "b20adde0_3da61f8e",
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "8dac55d8_c609e33a",
         "filename": "/PATCHSET_LEVEL",
@@ -68,10 +69,10 @@
       "message": "What I think would be the most useful is\n\nTLA stalled:\nat file.mjs\n  await x\n  ^\n\nfrom other_file.mjs:\n  import(\u0027file.mjs\u0027)\n  ^\n\nand I\u0027m not sure our messages can provide that atm?",
       "parentUuid": "8a1f028e_5c14c394",
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "64589008_2ca5632c",
         "filename": "/PATCHSET_LEVEL",
@@ -86,10 +87,10 @@
       "message": "I think this currently only works by keeping track of all promises that you create and collect stack traces for them. (this is what devtools does bascially with async stack traces)",
       "parentUuid": "8dac55d8_c609e33a",
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "3a9ccf66_6b75b208",
         "filename": "/PATCHSET_LEVEL",
@@ -104,10 +105,10 @@
       "message": "Would it be alright to leave that to future work?",
       "parentUuid": "64589008_2ca5632c",
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "44294576_ac1eb218",
         "filename": "/PATCHSET_LEVEL",
@@ -122,10 +123,10 @@
       "message": "I think we have to decide now whether we somehow want to return std::pair\u003cMessage, Promise\u003e or just the message, since we cannot easily change the API afterwards.\n\nThe rest will be on the embedder side anyway, so no additional work required there IMO.",
       "parentUuid": "3a9ccf66_6b75b208",
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "63c74bad_30cb9485",
         "filename": "/PATCHSET_LEVEL",
@@ -140,10 +141,10 @@
       "message": "How about this more general interface (modulo argument order) we can extend later on:\n\n  std::unique_ptr\u003cstd::vector\u003c\n    std::tuple\u003c\n      Local\u003cModule\u003e, Local\u003cJSMessage\u003e \u003e\u003e\u003e\n\nThis way you get all the information to process stalled modules.\n\n- An empty vector suggests no stalled modules\\\n- The first value is always the module that stalled current execution\n- Values at position 1+ are for other blocked modules\n\nWe could potentially extend the API later to also include a Local\u003cPromise\u003e in the tuple.",
       "parentUuid": "44294576_ac1eb218",
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "634dc1d0_264cb2c9",
         "filename": "src/objects/source-text-module.cc",
@@ -163,10 +164,34 @@
         "endChar": 57
       },
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "906073d8_72560355",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-07T08:00:04Z",
+      "side": 1,
+      "message": "Just discovered that there is UnorderedModuleSet for this purpose",
+      "parentUuid": "634dc1d0_264cb2c9",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1172,
+        "endChar": 57
+      },
+      "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "88e35585_16567ac7",
         "filename": "src/objects/source-text-module.cc",
@@ -186,10 +211,10 @@
         "endChar": 3
       },
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2d23b6e1_490581ea",
         "filename": "src/objects/source-text-module.cc",
@@ -209,8 +234,7 @@
         "endChar": 54
       },
       "revId": "f25c8a504bab58cbb33bc4fdaa2bade4dcf7c5bc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
