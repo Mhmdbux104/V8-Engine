@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66dbc4e_f9b5e37f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T15:27:57Z",
+      "side": 1,
+      "message": "ptal.\n\nAnton, I had to make some minor changes to sweeping to have it comply if some assumptions libplatform is making. ptal.\nIn the long run I think we might want to remove these hidden assumptions (e.g. that you can\u0027t cancel and joined/cancelled job).\n\nAs for having libplatform not depend on v8::Isolate:\nI looked into that. libplatform never actually uses the isolate. It only uses it as a key to find the right foreground task runner.\nWhat I would recommend is the following:\n(1) Move libplatform to a different namespace (e.g. \"libplatform\" instead of \"v8::platform\")\n(2) Have libplatform expose an empty type such as libplatform::MainThreadId and have libplatform use a pointer to that type as the key for the foreground task runner.\n(3) Update v8::Isolate so that it inherits from libplatform::MainThreadId (or whatever we want to call the new type).\nIf we take the above 3 steps, libplatform will not have any mention of v8 (other than including v8-platform.h and v8config.h which cppgc also uses).\nThis could actually be useful for us if ever want to make cppgc multi-threaded as well. We will just need to have our LocalHeap inherit from libplatform::MainThreadId as well and we could continue using libplatform as is.",
+      "revId": "57d74c8378afd8313c39fd0fc0e46d41fd2d0686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
