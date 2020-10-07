@@ -32,6 +32,8 @@ class V8_EXPORT_PRIVATE Sweeper final {
   void Start(Config);
   void FinishIfRunning();
 
+  void WaitForConcurrentSweepingForTesting();
+
  private:
   class SweeperImpl;
   std::unique_ptr<SweeperImpl> impl_;
