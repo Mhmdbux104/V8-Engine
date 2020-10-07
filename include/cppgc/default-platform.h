@@ -9,74 +9,50 @@
 #include <vector>
 
 #include "cppgc/platform.h"
+#include "libplatform/libplatform.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 namespace cppgc {
 
-namespace internal {
-class DefaultJob;
-}  // namespace internal
-
 /**
- * Default task runner implementation. Keep posted tasks in a list that can be
- * processed by calling RunSingleTask() or RunUntilIdle().
+ * Platform used by cppgc. Can just redirect to v8::Platform for most calls.
+ * Exception: GetForegroundTaskRunner(), see below.
+ *
+ * This example uses V8's default platform implementation to drive the cppgc
+ * platform.
  */
-class V8_EXPORT DefaultTaskRunner final : public cppgc::TaskRunner {
+class V8_EXPORT DefaultPlatform : public Platform {
  public:
-  DefaultTaskRunner() = default;
+  using IdleTaskSupport = v8::platform::IdleTaskSupport;
+  DefaultPlatform(int thread_pool_size = 0, IdleTaskSupport idle_task_support =
+                                                IdleTaskSupport::kDisabled)
+      : v8_platform_(v8::platform::NewDefaultPlatform(thread_pool_size,
+                                                      idle_task_support)) {}
 
-  DefaultTaskRunner(const DefaultTaskRunner&) = delete;
-  DefaultTaskRunner& operator=(const DefaultTaskRunner&) = delete;
+  cppgc::PageAllocator* GetPageAllocator() {
+    return v8_platform_->GetPageAllocator();
+  }
 
-  void PostTask(std::unique_ptr<cppgc::Task> task) override;
-  void PostDelayedTask(std::unique_ptr<cppgc::Task> task, double) override;
+  double MonotonicallyIncreasingTime() {
+    return v8_platform_->MonotonicallyIncreasingTime();
+  }
 
-  bool NonNestableTasksEnabled() const final { return false; }
-  bool NonNestableDelayedTasksEnabled() const final { return false; }
-  void PostNonNestableTask(std::unique_ptr<cppgc::Task> task) override;
-  void PostNonNestableDelayedTask(std::unique_ptr<cppgc::Task> task,
-                                  double) override;
+  std::shared_ptr<cppgc::TaskRunner> GetForegroundTaskRunner() {
+    // V8's default platform creates a new task runner when passed the
+    // v8::Isolate pointer the first time. For non-default platforms this will
+    // require getting the appropriate task runner.
+    return v8_platform_->GetForegroundTaskRunner(kNoIsolate);
+  }
 
-  void PostIdleTask(std::unique_ptr<cppgc::IdleTask> task) override;
-  bool IdleTasksEnabled() override { return true; }
-
-  bool RunSingleTask();
-  bool RunSingleIdleTask(double duration_in_seconds);
-
-  void RunUntilIdle();
-
- private:
-  std::vector<std::unique_ptr<cppgc::Task>> tasks_;
-  std::vector<std::unique_ptr<cppgc::IdleTask>> idle_tasks_;
-};
-
-/**
- * Default platform implementation that uses std::thread for spawning job tasks.
- */
-class V8_EXPORT DefaultPlatform final : public Platform {
- public:
-  DefaultPlatform();
-  ~DefaultPlatform() noexcept override;
-
-  cppgc::PageAllocator* GetPageAllocator() final;
-
-  double MonotonicallyIncreasingTime() final;
-
-  std::shared_ptr<cppgc::TaskRunner> GetForegroundTaskRunner() final;
-
-  // DefaultPlatform does not support job priorities. All jobs would be
-  // assigned the same priority regardless of the cppgc::TaskPriority parameter.
   std::unique_ptr<cppgc::JobHandle> PostJob(
-      cppgc::TaskPriority priority,
-      std::unique_ptr<cppgc::JobTask> job_task) final;
+      cppgc::TaskPriority priority, std::unique_ptr<cppgc::JobTask> job_task) {
+    return v8_platform_->PostJob(priority, std::move(job_task));
+  }
 
-  void WaitAllForegroundTasks();
-  void WaitAllBackgroundTasks();
+ protected:
+  static constexpr v8::Isolate* kNoIsolate = nullptr;
 
- private:
-  std::unique_ptr<PageAllocator> page_allocator_;
-  std::shared_ptr<DefaultTaskRunner> foreground_task_runner_;
-  std::vector<std::shared_ptr<internal::DefaultJob>> jobs_;
+  std::unique_ptr<v8::Platform> v8_platform_;
 };
 
 }  // namespace cppgc
