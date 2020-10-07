@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "88e535a9_45b77166",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-07T14:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e93e5aa4_4447c328",
+      "revId": "30c3c8931682dcf6b9a8266288a1234cf14cd1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5466504a_5103378b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 14
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "571ef8ce_d86d054c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3178,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-07T14:41:33Z",
+      "side": 1,
+      "message": "Good point, removed.",
+      "parentUuid": "3d4f1968_43eddc43",
+      "revId": "30c3c8931682dcf6b9a8266288a1234cf14cd1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da07777f_ce18ebfa",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-10-07T08:57:47Z",
       "side": 1,
       "message": "nit: it\u0027s not clear what the \"In that case\" part refers to. Given the pretty simple condition below, I think this whole comment can just be dropped.",
+      "revId": "30c3c8931682dcf6b9a8266288a1234cf14cd1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0816e5_405c044d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3179,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-07T14:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da07777f_ce18ebfa",
       "revId": "30c3c8931682dcf6b9a8266288a1234cf14cd1a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
