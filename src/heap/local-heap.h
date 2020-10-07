@@ -115,6 +115,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
       AllocationOrigin origin = AllocationOrigin::kRuntime,
       AllocationAlignment alignment = kWordAligned);
 
+  bool on_main_thread() { return on_main_thread_; }
+
  private:
   enum class ThreadState {
     // Threads in this state need to be stopped in a safepoint.
@@ -147,6 +149,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void EnterSafepoint();
 
   Heap* heap_;
+
+  bool on_main_thread_;
 
   base::Mutex state_mutex_;
   base::ConditionVariable state_change_;

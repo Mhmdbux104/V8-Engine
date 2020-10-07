@@ -19,6 +19,7 @@
 #include "src/ast/scopes.h"
 #include "src/base/hashmap.h"
 #include "src/base/logging.h"
+#include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
 #include "src/base/sys-info.h"
 #include "src/base/utils/random-number-generator.h"
@@ -2637,10 +2638,16 @@ char* Isolate::ArchiveThread(char* to) {
 }
 
 char* Isolate::RestoreThread(char* from) {
+  base::MutexGuard guard(&main_thread_mutex_);
   MemCopy(reinterpret_cast<char*>(thread_local_top()), from,
           sizeof(ThreadLocalTop));
   DCHECK(context().is_null() || context().IsContext());
   return from + sizeof(ThreadLocalTop);
+}
+
+bool Isolate::OnMainThread() {
+  base::MutexGuard guard(&main_thread_mutex_);
+  return ThreadId::Current() == thread_id();
 }
 
 void Isolate::ReleaseSharedPtrs() {

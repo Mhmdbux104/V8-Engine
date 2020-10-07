@@ -629,6 +629,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Access to current thread id.
   THREAD_LOCAL_TOP_ACCESSOR(ThreadId, thread_id)
 
+  bool OnMainThread();
+
   // Interface to pending exception.
   inline Object pending_exception();
   inline void set_pending_exception(Object exception_obj);
@@ -1759,6 +1761,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       host_initialize_import_meta_object_callback_ = nullptr;
   base::Mutex rail_mutex_;
   double load_start_time_ms_ = 0;
+  base::Mutex main_thread_mutex_;
 
 #ifdef V8_INTL_SUPPORT
   std::string default_locale_;

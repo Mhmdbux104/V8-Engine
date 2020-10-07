@@ -26,6 +26,8 @@ void GlobalSafepoint::EnterSafepointScope() {
 
   local_heaps_mutex_.Lock();
   local_heap_of_this_thread_ = LocalHeap::Current();
+  DCHECK(!local_heap_of_this_thread_ ||
+         local_heap_of_this_thread_->on_main_thread());
 
   barrier_.Arm();
 
@@ -34,6 +36,7 @@ void GlobalSafepoint::EnterSafepointScope() {
     if (current == local_heap_of_this_thread_) {
       continue;
     }
+    DCHECK(!current->on_main_thread());
     current->RequestSafepoint();
   }
 
@@ -42,6 +45,7 @@ void GlobalSafepoint::EnterSafepointScope() {
     if (current == local_heap_of_this_thread_) {
       continue;
     }
+    DCHECK(!current->on_main_thread());
     current->state_mutex_.Lock();
 
     while (current->state_ == LocalHeap::ThreadState::Running) {
