@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d83f1fc_68f73563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-07T14:15:19Z",
+      "side": 1,
+      "message": "PTAL, not sure this really matters, but CF is having a ton of fun with it otherwise.",
+      "revId": "ce78ffa882d622e178c1a403a93566b7b8bcdbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
