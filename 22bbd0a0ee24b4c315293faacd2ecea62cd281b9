@@ -16,6 +16,24 @@
       "message": "Hey Peter, this fixes the recent breakage from the build file roll. As far as I can tell the sources_assignment_filter workaround isn\u0027t needed anymore, but I\u0027m not sure where you saw the error related to that originally.",
       "revId": "22bbd0a0ee24b4c315293faacd2ecea62cd281b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585c5cae_ac8f750c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-10-07T11:46:07Z",
+      "side": 1,
+      "message": "LGTM! Thanks. I think it was copy-pasted from another build file somewhere",
+      "parentUuid": "c20ca348_e798d305",
+      "revId": "22bbd0a0ee24b4c315293faacd2ecea62cd281b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
