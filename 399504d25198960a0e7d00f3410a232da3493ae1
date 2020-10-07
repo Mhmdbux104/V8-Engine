@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8c55f9_8752221c",
+        "filename": "testing/gtest/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2020-10-07T19:01:01Z",
+      "side": 0,
+      "message": "where did this go?",
+      "revId": "399504d25198960a0e7d00f3410a232da3493ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
