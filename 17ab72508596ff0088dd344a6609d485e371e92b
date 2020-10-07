@@ -16,6 +16,24 @@
       "message": "Many (let\u0027s hope all) of the failing trybots are about RegExpInterruptTest here: https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/test-api.cc;l\u003d21319;drc\u003de0c92eeb480cd01f26acb6a8d25ef0fa57357a44\n\nI suspect the problem here is that the experimental engine takes over and we finish too fast -- irregexp is stuck in a near-infinite loop and then interrupted. How would you go about adapting this test? Perhaps by making the subject string absurdly large, so that the experimental engine can\u0027t finish fast enough?",
       "revId": "17ab72508596ff0088dd344a6609d485e371e92b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49681184_6a4daa15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-07T12:52:11Z",
+      "side": 1,
+      "message": "Yep, at least one of the currently failing interrupt tests passes if we use an `std::string(100000, \u0027a\u0027)` as one-byte subject string; currently the size of the string is around 30 or so.\n\nThis is in debug mode, not sure about release. I suspect that the test will become very flaky if we follow this approach because it seems to depend on how fast the regexp is executed.",
+      "parentUuid": "4b93fe08_f75c8788",
+      "revId": "17ab72508596ff0088dd344a6609d485e371e92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
