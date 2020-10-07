@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "473aebc2_63c61d2f",
+        "filename": "include/cppgc/name-provider.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T16:31:10Z",
+      "side": 1,
+      "message": "It seems from the tests that we only want to hide names for official builds.\nIf that is the case then can we make the default true and have a flag CPPGC_HIDE_OBJECT_NAMES (added to official builds) that set HideInternalNames to false?\nOtherwise we basically don\u0027t have any test coverage.",
+      "parentUuid": "cf128fa8_6fa2955d",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "7d0580519f69e08d6cbc8be575489554444bd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fcb3209_448e0c95",
         "filename": "src/heap/cppgc/name-trait.cc",
         "patchSetId": 10
