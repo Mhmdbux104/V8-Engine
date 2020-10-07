@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebd9b69_3afd0a3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T13:05:45Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "7a25e11f501640d713d4682ddf6b96d306c7af96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd6db53_439b097b",
+        "filename": "test/unittests/heap/cppgc/cross-thread-persistent-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T13:05:45Z",
+      "side": 1,
+      "message": "nit: Add a comment describing what we expect will happen. It took me awhile to understand what exactly is being tested here.",
+      "range": {
+        "startLine": 82,
+        "startChar": 34,
+        "endLine": 82,
+        "endChar": 53
+      },
+      "revId": "7a25e11f501640d713d4682ddf6b96d306c7af96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

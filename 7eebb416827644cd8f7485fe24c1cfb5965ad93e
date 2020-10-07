@@ -178,6 +178,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dade456d_c25a639e",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T13:05:45Z",
+      "side": 1,
+      "message": "I assume we intentionally don\u0027t have a thread-safe version, right?",
+      "range": {
+        "startLine": 157,
+        "startChar": 13,
+        "endLine": 157,
+        "endChar": 28
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f286cda4_f3a935e2",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T13:05:45Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this make tsan sad?",
+      "range": {
+        "startLine": 164,
+        "startChar": 48,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3bcd284_893a332c",
         "filename": "include/cppgc/cross-thread-persistent.h",
         "patchSetId": 7
@@ -336,6 +382,75 @@
         "startChar": 7,
         "endLine": 106,
         "endChar": 40
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f151bbc_e1f97667",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T13:05:45Z",
+      "side": 1,
+      "message": "I think this can be a DCHECK. We never ProcessWeakness outside the atomic pause as far as I remember.",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 4
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470b4fe6_b6794187",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T13:05:45Z",
+      "side": 1,
+      "message": "Would it be wrong to trace CTPs at the start of incremental marking? I think we do that in blink currently.",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 4
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1576ba3_89421694",
+        "filename": "test/unittests/heap/cppgc/cross-thread-persistent-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T13:05:45Z",
+      "side": 1,
+      "message": "This was always false, even if the thread didn\u0027t run.",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 18
       },
       "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
