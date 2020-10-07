@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "fc55c676_c8cece75",
         "filename": "/COMMIT_MSG",
@@ -20,10 +21,34 @@
         "endChar": 20
       },
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc608179_578f2fc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-07T11:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc55c676_c8cece75",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "6e403d61_1c04b147",
         "filename": "src/DEPS",
@@ -37,10 +62,28 @@
       "side": 1,
       "message": "Please try to avoid exposing this; I\u0027d like to keep the public api in regexp.h.",
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30389f90_7b86a5f8",
+        "filename": "src/DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-07T11:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e403d61_1c04b147",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "ce9f7c17_96a05914",
         "filename": "src/builtins/builtins-regexp-gen.cc",
@@ -54,10 +97,28 @@
       "side": 1,
       "message": "Let\u0027s also make this deferred.",
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8c3ba3_4e1210bd",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-07T11:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9f7c17_96a05914",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "c58f8ea6_b37f2e1d",
         "filename": "src/regexp/experimental/experimental.cc",
@@ -71,10 +132,28 @@
       "side": 1,
       "message": "What happens in this case? We should still return the correct result, regardless of whether the pattern is compatible or not. So ideally this line is \n\n CHECK(ReinitializeAsExperimental(...))",
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe639cb_320a43a4",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-07T11:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c58f8ea6_b37f2e1d",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "1ed62224_e8492293",
         "filename": "src/regexp/regexp-macro-assembler.h",
@@ -88,10 +167,28 @@
       "side": 1,
       "message": "Please update the comment.",
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a57cd7b_1188ae29",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-07T11:59:41Z",
+      "side": 1,
+      "message": "Will do, but I think we should do something about this enum more generally: It\u0027s redefined in some fashion\n- twice in regexp.h; once as enum and once as a number of static constexpr vars\n- once here, in regexp-macro-assembler.h\n- once in regexp-interpreter.h\n\nso 4 times in total. If we wanted to be consistent with how irregexp defines/reexposes the enum, we should probably define it again in experimental engine code. How about we replace all of these enums with a single enum in regexp.h? In case the constants are needed with address somewhere (as external reference?) I\u0027d get rid of the enums and just use plain ints, perhaps with a `using RegExpResult \u003d int;` or similar.",
+      "parentUuid": "1ed62224_e8492293",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "41aa7a62_13f92eae",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
@@ -105,10 +202,28 @@
       "side": 1,
       "message": "Briefly mentioned in another comment, we need to be careful when enabling this mechanism in production. We currently have two configs, \n\n- default, no limit is set, the returned result always matches the \u0027real\u0027 result but we potentially backtrack until eternity.\n- the embedder has called NewWithBacktrackLimit, in this case it\u0027s fine to just return \u0027no match\u0027 if the limit was exceeded.\n\nThe output behavior should be preserved. I think we\u0027ll have to distinguish between these 2 limits.. Our new limit should be provided through a runtime flag.",
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23eb5a6_0290460d",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-07T11:59:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41aa7a62_13f92eae",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "0a15cae3_392d07d6",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
@@ -122,10 +237,10 @@
       "side": 1,
       "message": "Actually, what do you think about making `Fail` take a single parameter for a constant exit/error code, necessarily \u003c\u003d 0, and calling it from here?",
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "8079eb89_6fc6c857",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
@@ -140,8 +255,25 @@
       "message": "Is that compatible with the different labels used / the special handling around global()?",
       "parentUuid": "0a15cae3_392d07d6",
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "010876ab_199a46e9",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-07T11:59:41Z",
+      "side": 1,
+      "message": "Good point, it\u0027s not. Actually the fallback code wasn\u0027t even correct for global regexps; here if we matched once but backtracked too much before the second match, we would\u0027ve returned only a single result.  I\u0027ve added a new label that we jump to for fallbacks.",
+      "parentUuid": "8079eb89_6fc6c857",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
