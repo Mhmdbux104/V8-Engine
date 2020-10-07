@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21e90c8_6eeef25d",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-07T22:32:33Z",
+      "side": 1,
+      "message": "DCHECK here and other sites to make sure nobody breaks this assumption?",
+      "range": {
+        "startLine": 3124,
+        "startChar": 0,
+        "endLine": 3124,
+        "endChar": 69
+      },
+      "revId": "ed22bd23a2482c2b5c4e909527a0506ef074b1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
