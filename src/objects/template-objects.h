@@ -38,6 +38,10 @@ class TemplateObjectDescription final
       Isolate* isolate, Handle<NativeContext> native_context,
       Handle<TemplateObjectDescription> description,
       Handle<SharedFunctionInfo> shared_info, int slot_id);
+  static base::Optional<JSArray> GetTemplateObjectIfExists(
+      Isolate* isolate, Handle<NativeContext> native_context,
+      Handle<TemplateObjectDescription> description,
+      Handle<SharedFunctionInfo> shared_info, int slot_id);
 
   TQ_OBJECT_CONSTRUCTORS(TemplateObjectDescription)
 };

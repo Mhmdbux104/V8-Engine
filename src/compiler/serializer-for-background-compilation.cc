@@ -1368,10 +1368,11 @@ void SerializerForBackgroundCompilation::VisitGetTemplateObject(
   FeedbackSlot slot = iterator->GetSlotOperand(1);
   FeedbackSource source(feedback_vector(), slot);
   SharedFunctionInfoRef shared(broker(), function().shared());
-  JSArrayRef template_object = shared.GetTemplateObject(
+  base::Optional<JSArrayRef> template_object = shared.GetTemplateObject(
       description, source, SerializationPolicy::kSerializeIfNeeded);
+  DCHECK(template_object.has_value());
   environment()->accumulator_hints() =
-      Hints::SingleConstant(template_object.object(), zone());
+      Hints::SingleConstant((*template_object).object(), zone());
 }
 
 void SerializerForBackgroundCompilation::VisitLdaTrue(
