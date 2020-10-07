@@ -300,10 +300,10 @@ bool CodeStubAssembler::TryGetIntPtrOrSmiConstantValue(
 bool CodeStubAssembler::TryGetIntPtrOrSmiConstantValue(
     TNode<IntPtrT> maybe_constant, int* value) {
   int32_t int32_constant;
-    if (ToInt32Constant(maybe_constant, &int32_constant)) {
-      *value = int32_constant;
-      return true;
-    }
+  if (ToInt32Constant(maybe_constant, &int32_constant)) {
+    *value = int32_constant;
+    return true;
+  }
   return false;
 }
 
@@ -4342,18 +4342,17 @@ void CodeStubAssembler::FillFixedArrayWithValue(ElementsKind kind,
     float_value = LoadHeapNumberValue(CAST(value));
   }
 
-  BuildFastArrayForEach(
-      array, kind, from_index, to_index,
-      [this, value, float_value, kind](TNode<HeapObject> array,
-                                       TNode<IntPtrT> offset) {
-        if (IsDoubleElementsKind(kind)) {
-          StoreNoWriteBarrier(MachineRepresentation::kFloat64, array, offset,
-                              float_value);
-        } else {
-          StoreNoWriteBarrier(MachineRepresentation::kTagged, array, offset,
-                              value);
-        }
-      });
+  BuildFastArrayForEach(array, kind, from_index, to_index,
+                        [this, value, float_value, kind](
+                            TNode<HeapObject> array, TNode<IntPtrT> offset) {
+                          if (IsDoubleElementsKind(kind)) {
+                            StoreNoWriteBarrier(MachineRepresentation::kFloat64,
+                                                array, offset, float_value);
+                          } else {
+                            StoreNoWriteBarrier(MachineRepresentation::kTagged,
+                                                array, offset, value);
+                          }
+                        });
 }
 
 template V8_EXPORT_PRIVATE void
@@ -4823,23 +4822,23 @@ void CodeStubAssembler::CopyPropertyArrayValues(TNode<HeapObject> from_array,
 
   TNode<IntPtrT> start = IntPtrConstant(0);
   ElementsKind kind = PACKED_ELEMENTS;
-  BuildFastArrayForEach(
-      from_array, kind, start, property_count,
-      [this, to_array, needs_write_barrier, destroy_source](
-          TNode<HeapObject> array, TNode<IntPtrT> offset) {
-        TNode<AnyTaggedT> value = Load<AnyTaggedT>(array, offset);
+  BuildFastArrayForEach(from_array, kind, start, property_count,
+                        [this, to_array, needs_write_barrier, destroy_source](
+                            TNode<HeapObject> array, TNode<IntPtrT> offset) {
+                          TNode<AnyTaggedT> value =
+                              Load<AnyTaggedT>(array, offset);
 
-        if (destroy_source == DestroySource::kNo) {
-          value = CloneIfMutablePrimitive(CAST(value));
-        }
+                          if (destroy_source == DestroySource::kNo) {
+                            value = CloneIfMutablePrimitive(CAST(value));
+                          }
 
-        if (needs_write_barrier) {
-          Store(to_array, offset, value);
-        } else {
-          StoreNoWriteBarrier(MachineRepresentation::kTagged, to_array, offset,
-                              value);
-        }
-      });
+                          if (needs_write_barrier) {
+                            Store(to_array, offset, value);
+                          } else {
+                            StoreNoWriteBarrier(MachineRepresentation::kTagged,
+                                                to_array, offset, value);
+                          }
+                        });
 
 #ifdef DEBUG
   // Zap {from_array} if the copying above has made it invalid.
