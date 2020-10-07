@@ -468,7 +468,8 @@ class WasmCodeAllocator {
   std::shared_ptr<Counters> async_counters_;
 };
 
-class V8_EXPORT_PRIVATE NativeModule final {
+class V8_EXPORT_PRIVATE NativeModule final
+    : public std::enable_shared_from_this<NativeModule> {
  public:
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_S390X || V8_TARGET_ARCH_ARM64
   static constexpr bool kNeedsFarJumpsBetweenCodeSpaces = true;
