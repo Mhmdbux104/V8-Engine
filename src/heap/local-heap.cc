@@ -27,6 +27,7 @@ LocalHeap* LocalHeap::Current() { return current_local_heap; }
 LocalHeap::LocalHeap(Heap* heap,
                      std::unique_ptr<PersistentHandles> persistent_handles)
     : heap_(heap),
+      on_main_thread_(ThreadId::Current() == heap->isolate()->thread_id()),
       state_(ThreadState::Running),
       safepoint_requested_(false),
       allocation_failed_(false),
@@ -159,7 +160,7 @@ Address LocalHeap::PerformCollectionAndAllocateAgain(
   for (int i = 0; i < kMaxNumberOfRetries; i++) {
     {
       ParkedScope scope(this);
-      heap_->RequestCollectionBackground();
+      heap_->RequestCollectionBackground(this);
     }
 
     AllocationResult result = AllocateRaw(object_size, type, origin, alignment);

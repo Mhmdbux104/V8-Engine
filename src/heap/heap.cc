@@ -1945,8 +1945,14 @@ void Heap::CollectionBarrier::BlockUntilCollected() {
   }
 }
 
-void Heap::RequestCollectionBackground() {
-  collection_barrier_.AwaitCollectionBackground();
+void Heap::RequestCollectionBackground(LocalHeap* local_heap) {
+  if (local_heap->on_main_thread()) {
+    CollectAllGarbage(current_gc_flags_,
+                      GarbageCollectionReason::kBackgroundAllocationFailure,
+                      current_gc_callback_flags_);
+  } else {
+    collection_barrier_.AwaitCollectionBackground();
+  }
 }
 
 void Heap::CheckCollectionRequested() {

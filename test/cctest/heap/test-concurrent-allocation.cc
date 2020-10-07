@@ -43,6 +43,22 @@ const int kNumIterations = 2000;
 const int kSmallObjectSize = 10 * kTaggedSize;
 const int kMediumObjectSize = 8 * KB;
 
+void AllocationLoop(LocalHeap* local_heap) {
+  for (int i = 0; i < kNumIterations; i++) {
+    Address address = local_heap->AllocateRawOrFail(
+        kSmallObjectSize, AllocationType::kOld, AllocationOrigin::kRuntime,
+        AllocationAlignment::kWordAligned);
+    CreateFixedArray(local_heap->heap(), address, kSmallObjectSize);
+    address = local_heap->AllocateRawOrFail(
+        kMediumObjectSize, AllocationType::kOld, AllocationOrigin::kRuntime,
+        AllocationAlignment::kWordAligned);
+    CreateFixedArray(local_heap->heap(), address, kMediumObjectSize);
+    if (i % 10 == 0) {
+      local_heap->Safepoint();
+    }
+  }
+}
+
 class ConcurrentAllocationThread final : public v8::base::Thread {
  public:
   explicit ConcurrentAllocationThread(Heap* heap, std::atomic<int>* pending)
@@ -52,21 +68,7 @@ class ConcurrentAllocationThread final : public v8::base::Thread {
 
   void Run() override {
     LocalHeap local_heap(heap_);
-
-    for (int i = 0; i < kNumIterations; i++) {
-      Address address = local_heap.AllocateRawOrFail(
-          kSmallObjectSize, AllocationType::kOld, AllocationOrigin::kRuntime,
-          AllocationAlignment::kWordAligned);
-      CreateFixedArray(heap_, address, kSmallObjectSize);
-      address = local_heap.AllocateRawOrFail(
-          kMediumObjectSize, AllocationType::kOld, AllocationOrigin::kRuntime,
-          AllocationAlignment::kWordAligned);
-      CreateFixedArray(heap_, address, kMediumObjectSize);
-      if (i % 10 == 0) {
-        local_heap.Safepoint();
-      }
-    }
-
+    AllocationLoop(&local_heap);
     pending_->fetch_sub(1);
   }
 
@@ -104,6 +106,25 @@ UNINITIALIZED_TEST(ConcurrentAllocationInOldSpace) {
 
   for (auto& thread : threads) {
     thread->Join();
+  }
+
+  isolate->Dispose();
+}
+
+UNINITIALIZED_TEST(ConcurrentAllocationInOldSpaceOnMainThread) {
+  FLAG_max_old_space_size = 4;
+  FLAG_concurrent_allocation = true;
+  FLAG_local_heaps = true;
+  FLAG_stress_concurrent_allocation = false;
+
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+
+  {
+    LocalHeap local_heap(i_isolate->heap());
+    AllocationLoop(&local_heap);
   }
 
   isolate->Dispose();
