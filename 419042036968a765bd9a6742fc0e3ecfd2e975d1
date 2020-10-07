@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e3f756_d43ad6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T20:34:34Z",
+      "side": 1,
+      "message": "Thanks a lot for the review so far. I fixed the main issue, added more tests, and also made use of the infrastructure in the marking verifier.",
+      "revId": "419042036968a765bd9a6742fc0e3ecfd2e975d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

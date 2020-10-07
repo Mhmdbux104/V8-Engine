@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb61931_0f1aa72d",
+        "filename": "include/cppgc/name-provider.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T20:34:34Z",
+      "side": 1,
+      "message": "Discussed offline: I think we should have bots for these configurations.",
+      "parentUuid": "473aebc2_63c61d2f",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "7d0580519f69e08d6cbc8be575489554444bd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fcb3209_448e0c95",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "Ah damn... I refactored this into a function at the very end to \"clean up\" the CL.",
       "parentUuid": "1fcb3209_448e0c95",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "7d0580519f69e08d6cbc8be575489554444bd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de1e333_59ed7dad",
+        "filename": "src/heap/cppgc/name-trait.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T20:34:34Z",
+      "side": 1,
+      "message": "Added a bunch of more tests:\n- Test that we return different names for different objects\n- Parsing types\n- Getting the name through HoH -\u003e GCInfo",
+      "parentUuid": "59d32e34_65e78be7",
       "range": {
         "startLine": 25,
         "startChar": 2,
