@@ -58,6 +58,8 @@ enum class OddballType : uint8_t {
 #define HEAP_BROKER_NEVER_SERIALIZED_OBJECT_LIST(V) \
   /* Subtypes of FixedArray */                      \
   V(ObjectBoilerplateDescription)                   \
+  /* Subtypes of String */                          \
+  V(InternalizedString)                             \
   /* Subtypes of Name */                            \
   V(Symbol)                                         \
   /* Subtypes of HeapObject */                      \
@@ -90,7 +92,6 @@ enum class OddballType : uint8_t {
   V(FixedArray)                               \
   V(FixedDoubleArray)                         \
   /* Subtypes of Name */                      \
-  V(InternalizedString)                       \
   V(String)                                   \
   /* Subtypes of JSReceiver */                \
   V(JSObject)                                 \
@@ -836,9 +837,15 @@ class StringRef : public NameRef {
 
   Handle<String> object() const;
 
+  // length constant after it is set.
   int length() const;
+  // Safe for internalized strings. Might need more work for seq and external
+  // Strings.
   uint16_t GetFirstChar();
+  // done in another CL.
   base::Optional<double> ToNumber();
+  // These two read from the map to return the bool (in objects-inl.h). Should
+  // be safe for internalized string.
   bool IsSeqString() const;
   bool IsExternalString() const;
 };
@@ -933,6 +940,11 @@ class InternalizedStringRef : public StringRef {
   DEFINE_REF_CONSTRUCTOR(InternalizedString, StringRef)
 
   Handle<InternalizedString> object() const;
+
+  // GetOwnConstantElement without allocation. Returns nullopt if the character
+  // is not in the single character string cache. Checks that the internalized
+  // string is flat.
+  base::Optional<ObjectRef> GetOwnConstantElement(int index);
 };
 
 #undef DEFINE_REF_CONSTRUCTOR
