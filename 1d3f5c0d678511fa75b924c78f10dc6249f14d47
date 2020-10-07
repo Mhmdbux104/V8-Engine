@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c40cfca4_411587e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-07T13:04:58Z",
+      "side": 1,
+      "message": "(Don\u0027t forget to update the msg.)",
+      "parentUuid": "bc608179_578f2fc1",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e403d61_1c04b147",
         "filename": "src/DEPS",
         "patchSetId": 8
@@ -219,6 +243,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "41aa7a62_13f92eae",
+      "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9a2632_50e79afd",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-07T13:04:58Z",
+      "side": 1,
+      "message": "q: Is this the case now? I didn\u0027t look at the entire CL yet, but I\u0027m not sure how the current logic\n\n    if (can_fallback()) {\n      __ jmp(\u0026fallback_label_);\n    } else {\n      // Can\u0027t fallback, so we treat it as a failed match.\n      Fail();\n    }\n\nimplements the case where\n\n - enable_experimental_regexp_engine_on_excessive_backtracks \u003d true\n - there is *no* limit set by the embedder through the API\n - the backtrack limit was exceeded\n - but the pattern is not compatible with the experimental engine.\n\nHere we should continue execution. Is that how it behaves?",
+      "parentUuid": "a23eb5a6_0290460d",
       "revId": "1d3f5c0d678511fa75b924c78f10dc6249f14d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
