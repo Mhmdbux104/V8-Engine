@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f7f4b9_2e0d8059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T16:09:46Z",
+      "side": 1,
+      "message": "Will work on reverting the last \"clean up\" but I think the test issue can only be fully solved with a bot. Same is true for the other tests that guard on our build time flags.",
+      "revId": "7d0580519f69e08d6cbc8be575489554444bd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14452d07_87c6dd70",
@@ -14,6 +31,30 @@
       "writtenOn": "2020-10-07T15:52:44Z",
       "side": 1,
       "message": "This is never set so your unittests compare only to InternalNode.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "7d0580519f69e08d6cbc8be575489554444bd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf128fa8_6fa2955d",
+        "filename": "include/cppgc/name-provider.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T16:09:46Z",
+      "side": 1,
+      "message": "Yes, this cannot be set at runtime though because we must not compile the trait with the __PRETTY_FUNCTION__ macro to avoid blowing up binary size.",
+      "parentUuid": "14452d07_87c6dd70",
       "range": {
         "startLine": 35,
         "startChar": 4,
@@ -49,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59d32e34_65e78be7",
+        "filename": "src/heap/cppgc/name-trait.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T16:09:46Z",
+      "side": 1,
+      "message": "Ah damn... I refactored this into a function at the very end to \"clean up\" the CL.",
+      "parentUuid": "1fcb3209_448e0c95",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "7d0580519f69e08d6cbc8be575489554444bd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a3420d_e81f1ed9",
         "filename": "src/heap/cppgc/name-trait.cc",
         "patchSetId": 10
@@ -60,6 +125,30 @@
       "writtenOn": "2020-10-07T15:52:44Z",
       "side": 1,
       "message": "why is nullptr name considered a hidden name? I think we should distinguish between the 2 cases.",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "7d0580519f69e08d6cbc8be575489554444bd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16609eef_5452f977",
+        "filename": "src/heap/cppgc/name-trait.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T16:09:46Z",
+      "side": 1,
+      "message": "nullptr means we don\u0027t support fetching the C++ name. It\u0027s hidden because it doesn\u0027t matter in this case.",
+      "parentUuid": "44a3420d_e81f1ed9",
       "range": {
         "startLine": 30,
         "startChar": 58,
@@ -106,6 +195,30 @@
       "writtenOn": "2020-10-07T15:52:44Z",
       "side": 1,
       "message": "v",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "7d0580519f69e08d6cbc8be575489554444bd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902ff5fb_1aab7716",
+        "filename": "test/unittests/heap/cppgc/name-trait-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T16:09:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e78d76_8c80aad3",
       "range": {
         "startLine": 39,
         "startChar": 11,
