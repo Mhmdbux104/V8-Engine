@@ -254,6 +254,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c122f44_ee892fd5",
+        "filename": "test/unittests/heap/cppgc/gc-info-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T20:38:03Z",
+      "side": 1,
+      "message": "Done (different file though).",
+      "parentUuid": "0c810a17_e2bb102e",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "7d0580519f69e08d6cbc8be575489554444bd9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e78d76_8c80aad3",
