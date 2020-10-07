@@ -4,6 +4,8 @@
 
 #include "src/heap/cppgc/marking-verifier.h"
 
+#include <sstream>
+
 #include "src/base/logging.h"
 #include "src/heap/cppgc/gc-info-table.h"
 #include "src/heap/cppgc/heap.h"
@@ -39,7 +41,15 @@ void MarkingVerifier::VerifyChild(const void* base_object_payload) {
   const HeapObjectHeader& child_header =
       HeapObjectHeader::FromPayload(base_object_payload);
 
-  CHECK(child_header.IsMarked());
+  if (!child_header.IsMarked()) {
+    FATAL(
+        "MarkingVerifier: Encountered unmarked object.\n"
+        "#\n"
+        "# Hint:\n"
+        "#   %s\n"
+        "#     \\-> %s",
+        parent_->GetName().value, child_header.GetName().value);
+  }
 }
 
 void MarkingVerifier::VisitConservatively(
@@ -58,6 +68,8 @@ bool MarkingVerifier::VisitHeapObjectHeader(HeapObjectHeader* header) {
   if (!header->IsMarked()) return true;
 
   DCHECK(!header->IsFree());
+
+  parent_ = header;
 
   if (!header->IsInConstruction()) {
     GlobalGCInfoTable::GCInfoFromIndex(header->GetGCInfoIndex())
