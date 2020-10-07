@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b4b909_a5fc2b2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T21:16:28Z",
+      "side": 1,
+      "message": "Thanks for fixing.\n\nlgtm % 1 more comment",
+      "revId": "875e58895771aaa0e918d9f0d7f33c41aa087ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4565e8c5_aa58d3a3",
+        "filename": "include/cppgc/name-provider.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-07T21:16:28Z",
+      "side": 1,
+      "message": "Intuitively I would expect GetName to return kHiddenName if HideInternalNames is true.\nIn the current implementation GetName overrides HideInternalNames. I think we need to clarify that in the documentation.",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "875e58895771aaa0e918d9f0d7f33c41aa087ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
