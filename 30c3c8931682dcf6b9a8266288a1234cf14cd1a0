@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93e5aa4_4447c328",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-07T08:57:47Z",
+      "side": 1,
+      "message": "nit: In v8 we usually just use \"[wasm] Title\".",
+      "revId": "30c3c8931682dcf6b9a8266288a1234cf14cd1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5466504a_5103378b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-07T08:57:47Z",
+      "side": 1,
+      "message": "Nice! Thanks for also including performance numbers.\nLet\u0027s see if our v8 benchmarks confirm the improvement.\nTwo minor comments, LGTM otherwise.",
+      "revId": "30c3c8931682dcf6b9a8266288a1234cf14cd1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4f1968_43eddc43",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3178,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-07T08:57:47Z",
+      "side": 1,
+      "message": "The \"new_units\" argument is totally unused now.",
+      "revId": "30c3c8931682dcf6b9a8266288a1234cf14cd1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da07777f_ce18ebfa",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3179,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-07T08:57:47Z",
+      "side": 1,
+      "message": "nit: it\u0027s not clear what the \"In that case\" part refers to. Given the pretty simple condition below, I think this whole comment can just be dropped.",
+      "revId": "30c3c8931682dcf6b9a8266288a1234cf14cd1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
