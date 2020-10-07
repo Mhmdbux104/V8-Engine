@@ -237,11 +237,16 @@ uc32 FlatStringReader::Get(int index) {
 template <typename Char>
 Char FlatStringReader::Get(int index) {
   DCHECK_EQ(is_one_byte_, sizeof(Char) == 1);
-  DCHECK(0 <= index && index <= length_);
+  DCHECK(0 <= index && index < length_);
+  // TODO(solanes): Maybe create a macro for these acquire loads?
   if (sizeof(Char) == 1) {
-    return static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
+    const uint8_t* start_casted = static_cast<const uint8_t*>(start_);
+    return static_cast<Char>(base::Acquire_Load(
+        reinterpret_cast<const base::Atomic8*>(start_casted + index)));
   } else {
-    return static_cast<Char>(static_cast<const uc16*>(start_)[index]);
+    const uc16* start_casted = static_cast<const uc16*>(start_);
+    return static_cast<Char>(base::Acquire_Load(
+        reinterpret_cast<const base::Atomic16*>(start_casted + index)));
   }
 }
 
