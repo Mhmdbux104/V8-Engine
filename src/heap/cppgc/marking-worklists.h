@@ -73,6 +73,20 @@ class MarkingWorklists {
     return &weak_callback_worklist_;
   }
 
+  MarkingWorklist* owning_thread_marking_worklist() {
+    return &owning_thread_marking_worklist_;
+  }
+  NotFullyConstructedWorklist* owning_thread_not_fully_constructed_worklist() {
+    return &owning_thread_not_fully_constructed_worklist_;
+  }
+  PreviouslyNotFullyConstructedWorklist*
+  owning_thread_previously_not_fully_constructed_worklist() {
+    return &owning_thread_previously_not_fully_constructed_worklist_;
+  }
+  WriteBarrierWorklist* owning_thread_write_barrier_worklist() {
+    return &owning_thread_write_barrier_worklist_;
+  }
+
   void ClearForTesting();
 
  private:
@@ -82,6 +96,13 @@ class MarkingWorklists {
       previously_not_fully_constructed_worklist_;
   WriteBarrierWorklist write_barrier_worklist_;
   WeakCallbackWorklist weak_callback_worklist_;
+
+  // Worklist for object that should be traced on the owning thread.
+  MarkingWorklist owning_thread_marking_worklist_;
+  NotFullyConstructedWorklist owning_thread_not_fully_constructed_worklist_;
+  PreviouslyNotFullyConstructedWorklist
+      owning_thread_previously_not_fully_constructed_worklist_;
+  WriteBarrierWorklist owning_thread_write_barrier_worklist_;
 };
 
 }  // namespace internal

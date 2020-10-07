@@ -93,6 +93,9 @@ class HeapObjectHeader {
   inline bool IsFinalizable() const;
   void Finalize();
 
+  template <AccessMode = AccessMode::kNonAtomic>
+  inline bool CanBeTracedOnConcurrentThread() const;
+
  private:
   enum class EncodedHalf : uint8_t { kLow, kHigh };
 
@@ -249,6 +252,12 @@ bool HeapObjectHeader::IsFree() const {
 bool HeapObjectHeader::IsFinalizable() const {
   const GCInfo& gc_info = GlobalGCInfoTable::GCInfoFromIndex(GetGCInfoIndex());
   return gc_info.finalize;
+}
+
+template <HeapObjectHeader::AccessMode mode>
+bool HeapObjectHeader::CanBeTracedOnConcurrentThread() const {
+  return GlobalGCInfoTable::GCInfoFromIndex(GetGCInfoIndex<mode>())
+      .traceable_concurrently;
 }
 
 template <HeapObjectHeader::AccessMode mode, HeapObjectHeader::EncodedHalf part,

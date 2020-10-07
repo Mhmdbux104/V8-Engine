@@ -136,6 +136,11 @@ class Visitor {
   virtual void VisitWeakRoot(const void* self, TraceDescriptor, WeakCallback,
                              const void* weak_root) {}
 
+  // Default implementation for non-concurrent visitors.
+  virtual void VisitOnOwningThread(const void* self, TraceDescriptor desc) {
+    Visit(self, desc);
+  }
+
  private:
   template <typename T, void (T::*method)(const LivenessBroker&)>
   static void WeakCallbackMethodDelegate(const LivenessBroker& info,
@@ -193,7 +198,11 @@ class Visitor {
     if (!t) {
       return;
     }
-    Visit(t, TraceTrait<T>::GetTraceDescriptor(t));
+
+    if (TraceTrait<T>::kCanTraceConcurrently)
+      Visit(t, TraceTrait<T>::GetTraceDescriptor(t));
+    else
+      VisitOnOwningThread(t, TraceTrait<T>::GetTraceDescriptor(t));
   }
 
 #if V8_ENABLE_CHECKS

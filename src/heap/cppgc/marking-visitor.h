@@ -27,6 +27,7 @@ class V8_EXPORT_PRIVATE MarkingVisitorBase : public VisitorBase {
 
  protected:
   void Visit(const void*, TraceDescriptor) final;
+  void VisitOnOwningThread(const void*, TraceDescriptor) final;
   void VisitWeak(const void*, TraceDescriptor, WeakCallback, const void*) final;
   void RegisterWeakCallback(WeakCallback, const void*) final;
 
@@ -44,7 +45,8 @@ class V8_EXPORT_PRIVATE MutatorMarkingVisitor : public MarkingVisitorBase {
                      const void*) final;
 };
 
-class V8_EXPORT_PRIVATE ConcurrentMarkingVisitor : public MarkingVisitorBase {
+class V8_EXPORT_PRIVATE ConcurrentMarkingVisitor final
+    : public MarkingVisitorBase {
  public:
   ConcurrentMarkingVisitor(HeapBase&, ConcurrentMarkingState&);
   ~ConcurrentMarkingVisitor() override = default;

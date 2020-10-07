@@ -18,6 +18,11 @@ void MarkingVisitorBase::Visit(const void* object, TraceDescriptor desc) {
   marking_state_.MarkAndPush(object, desc);
 }
 
+void MarkingVisitorBase::VisitOnOwningThread(const void* object,
+                                             TraceDescriptor desc) {
+  marking_state_.MarkAndPushToOwningThread(object, desc);
+}
+
 void MarkingVisitorBase::VisitWeak(const void* object, TraceDescriptor desc,
                                    WeakCallback weak_callback,
                                    const void* weak_member) {

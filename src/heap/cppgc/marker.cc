@@ -189,6 +189,7 @@ void MarkerBase::StartMarking() {
     ScheduleIncrementalMarkingTask();
     if (config_.marking_type ==
         MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
+      mutator_marking_state_.Publish();
       concurrent_marker_->Start();
     }
   }
@@ -319,6 +320,45 @@ bool MarkerBase::AdvanceMarkingWithDeadline(v8::base::TimeDelta max_duration) {
 bool MarkerBase::ProcessWorklistsWithDeadline(
     size_t marked_bytes_deadline, v8::base::TimeTicks time_deadline) {
   do {
+    // Owning thread only worklists:
+    if (!DrainWorklistWithBytesAndTimeDeadline(
+            mutator_marking_state_, marked_bytes_deadline, time_deadline,
+            mutator_marking_state_
+                .owning_thread_previously_not_fully_constructed_worklist(),
+            [this](HeapObjectHeader* header) {
+              DynamicallyTraceMarkedObject<
+                  HeapObjectHeader::AccessMode::kNonAtomic>(visitor(), *header);
+              mutator_marking_state_.AccountMarkedBytes(*header);
+            })) {
+      return false;
+    }
+    if (!DrainWorklistWithBytesAndTimeDeadline(
+            mutator_marking_state_, marked_bytes_deadline, time_deadline,
+            mutator_marking_state_.owning_thread_marking_worklist(),
+            [this](const MarkingWorklists::MarkingItem& item) {
+              const HeapObjectHeader& header =
+                  HeapObjectHeader::FromPayload(item.base_object_payload);
+              DCHECK(!header.IsInConstruction<
+                      HeapObjectHeader::AccessMode::kNonAtomic>());
+              DCHECK(
+                  header.IsMarked<HeapObjectHeader::AccessMode::kNonAtomic>());
+              item.callback(&visitor(), item.base_object_payload);
+              mutator_marking_state_.AccountMarkedBytes(header);
+            })) {
+      return false;
+    }
+    if (!DrainWorklistWithBytesAndTimeDeadline(
+            mutator_marking_state_, marked_bytes_deadline, time_deadline,
+            mutator_marking_state_.owning_thread_write_barrier_worklist(),
+            [this](HeapObjectHeader* header) {
+              DynamicallyTraceMarkedObject<
+                  HeapObjectHeader::AccessMode::kNonAtomic>(visitor(), *header);
+              mutator_marking_state_.AccountMarkedBytes(*header);
+            })) {
+      return false;
+    }
+
+    // Concurrent worklists:
     if (!DrainWorklistWithBytesAndTimeDeadline(
             mutator_marking_state_, marked_bytes_deadline, time_deadline,
             mutator_marking_state_.previously_not_fully_constructed_worklist(),
@@ -329,7 +369,6 @@ bool MarkerBase::ProcessWorklistsWithDeadline(
             })) {
       return false;
     }
-
     if (!DrainWorklistWithBytesAndTimeDeadline(
             mutator_marking_state_, marked_bytes_deadline, time_deadline,
             mutator_marking_state_.marking_worklist(),
@@ -345,7 +384,6 @@ bool MarkerBase::ProcessWorklistsWithDeadline(
             })) {
       return false;
     }
-
     if (!DrainWorklistWithBytesAndTimeDeadline(
             mutator_marking_state_, marked_bytes_deadline, time_deadline,
             mutator_marking_state_.write_barrier_worklist(),
@@ -356,7 +394,9 @@ bool MarkerBase::ProcessWorklistsWithDeadline(
             })) {
       return false;
     }
-  } while (!mutator_marking_state_.marking_worklist().IsLocalAndGlobalEmpty());
+  } while (!mutator_marking_state_.marking_worklist().IsLocalAndGlobalEmpty() ||
+           !mutator_marking_state_.owning_thread_marking_worklist()
+                .IsLocalAndGlobalEmpty());
   return true;
 }
 
@@ -378,6 +418,10 @@ void MarkerBase::ClearAllWorklistsForTesting() {
 
 void MarkerBase::DisableIncrementalMarkingForTesting() {
   incremental_marking_disabled_for_testing_ = true;
+}
+
+void MarkerBase::WaitForConcurrentMarkingForTesting() {
+  concurrent_marker_->JoinForTesting();
 }
 
 Marker::Marker(Key key, HeapBase& heap, cppgc::Platform* platform,
