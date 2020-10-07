@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a41774_e6231d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T07:25:58Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "400519cad3bf015ae1f1235d003eafaa40aad9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a6d12c_7b437bdf",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T07:25:58Z",
+      "side": 1,
+      "message": "nit: Remove the number here, as we already refer to the constant.",
+      "range": {
+        "startLine": 200,
+        "startChar": 62,
+        "endLine": 200,
+        "endChar": 64
+      },
+      "revId": "400519cad3bf015ae1f1235d003eafaa40aad9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
