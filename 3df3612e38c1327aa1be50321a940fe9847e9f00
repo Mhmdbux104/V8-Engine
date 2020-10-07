@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdee193c_21b20c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T15:20:07Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "3df3612e38c1327aa1be50321a940fe9847e9f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab76fcb_1bf5c2a8",
+        "filename": "src/heap/cppgc/name-trait.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-07T15:20:07Z",
+      "side": 1,
+      "message": "I put this here intentionally, to avoid creating src/heap/cppgc/name-provider.cc.",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "3df3612e38c1327aa1be50321a940fe9847e9f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
