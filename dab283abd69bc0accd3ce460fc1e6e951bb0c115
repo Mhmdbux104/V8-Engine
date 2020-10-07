@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575bb155_42259038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-07T13:38:56Z",
+      "side": 1,
+      "message": "+Georg as reviewer of the previous CL.\nStill LGTM form my side.",
+      "revId": "dab283abd69bc0accd3ce460fc1e6e951bb0c115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
