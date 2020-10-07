@@ -140,6 +140,14 @@ inline Atomic32 Relaxed_Load(volatile const Atomic32* ptr) {
   return __atomic_load_n(ptr, __ATOMIC_RELAXED);
 }
 
+inline Atomic8 Acquire_Load(volatile const Atomic8* ptr) {
+  return __atomic_load_n(ptr, __ATOMIC_ACQUIRE);
+}
+
+inline Atomic16 Acquire_Load(volatile const Atomic16* ptr) {
+  return __atomic_load_n(ptr, __ATOMIC_ACQUIRE);
+}
+
 inline Atomic32 Acquire_Load(volatile const Atomic32* ptr) {
   return __atomic_load_n(ptr, __ATOMIC_ACQUIRE);
 }
