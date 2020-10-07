@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1671ce50_cecd8db1",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-07T22:30:13Z",
+      "side": 1,
+      "message": "Do we have disassembler support (and a test)?",
+      "range": {
+        "startLine": 1163,
+        "startChar": 0,
+        "endLine": 1163,
+        "endChar": 48
+      },
+      "revId": "522a222c093423bb8099977a15ea5fefd7e77279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a1de9d_b6411f11",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-07T22:30:13Z",
+      "side": 1,
+      "message": "Maybe a \u0027using\u0027 to define the callback type would improve readability of this function declaration.",
+      "range": {
+        "startLine": 1767,
+        "startChar": 0,
+        "endLine": 1767,
+        "endChar": 80
+      },
+      "revId": "522a222c093423bb8099977a15ea5fefd7e77279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1730b307_b5318538",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-07T22:30:13Z",
+      "side": 1,
+      "message": "I find the \u0027rest\u0027 name confusing. Could this be dst, src1 and src2?",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 77
+      },
+      "revId": "522a222c093423bb8099977a15ea5fefd7e77279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5be9cc6c_f76af35a",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 8
@@ -31,6 +100,30 @@
       "writtenOn": "2020-10-06T22:08:42Z",
       "side": 1,
       "message": "this is from git cl format i think",
+      "range": {
+        "startLine": 3094,
+        "startChar": 35,
+        "endLine": 3096,
+        "endChar": 0
+      },
+      "revId": "522a222c093423bb8099977a15ea5fefd7e77279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b653e0a1_671d41bb",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-07T22:30:13Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "5be9cc6c_f76af35a",
       "range": {
         "startLine": 3094,
         "startChar": 35,
