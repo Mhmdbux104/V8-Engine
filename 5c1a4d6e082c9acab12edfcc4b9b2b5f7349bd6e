@@ -33,6 +33,46 @@
       "message": "lgtm from my side",
       "revId": "5c1a4d6e082c9acab12edfcc4b9b2b5f7349bd6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d0c394_fe32b581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-07T05:50:05Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "5c1a4d6e082c9acab12edfcc4b9b2b5f7349bd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc27c46_9ccd173e",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-07T05:50:05Z",
+      "side": 1,
+      "message": "I think the last link in the logic chain is still missing, the reason it needs to be nullptr is that blink gc dereferences non-nullptrs, right?",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "5c1a4d6e082c9acab12edfcc4b9b2b5f7349bd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
