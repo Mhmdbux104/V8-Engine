@@ -218,10 +218,10 @@
 }],  # 'msan == True'
 
 ##############################################################################
-['tsan == True', {
-  # BUG(v8:6924). The test allocates a lot of memory.
-  'test-api/NewStringRangeError': [PASS, NO_VARIANTS],
-}],  # 'tsan == True'
+['ubsan_vptr == True', {
+  # Tests timeout.
+  'test-multiple-return/TestReturnMultipleValuesLargeFrame': [SKIP],
+}],  # 'ubsan_vptr == True'
 
 ##############################################################################
 ['is_full_debug', {
