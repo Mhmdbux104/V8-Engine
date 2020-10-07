@@ -103,6 +103,24 @@
       "parentUuid": "e1ac2600_60689bf0",
       "revId": "64cac8d2eed35fde4cc40081f76d4b5734c4679e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "842f205e_f8fee287",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-07T06:09:46Z",
+      "side": 1,
+      "message": "SEGV :) I added a condition on the flag.",
+      "parentUuid": "3612b8dc_02ae9bd9",
+      "revId": "64cac8d2eed35fde4cc40081f76d4b5734c4679e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
