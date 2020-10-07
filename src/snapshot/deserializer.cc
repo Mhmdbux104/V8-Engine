@@ -198,13 +198,12 @@ int Deserializer::WriteExternalPointer(TSlot dest, Address value) {
 Deserializer::Deserializer(Isolate* isolate, Vector<const byte> payload,
                            uint32_t magic_number, bool deserializing_user_code,
                            bool can_rehash)
-    : isolate_(isolate),
+    : SerializerDeserializer(isolate),
       source_(payload),
       magic_number_(magic_number),
       deserializing_user_code_(deserializing_user_code),
       can_rehash_(can_rehash) {
-  DCHECK_NOT_NULL(isolate);
-  isolate_->RegisterDeserializerStarted();
+  isolate->RegisterDeserializerStarted();
 
   // We start the indices here at 1, so that we can distinguish between an
   // actual index and a nullptr (serialized as kNullRefSentinel) in a
@@ -246,7 +245,7 @@ Deserializer::~Deserializer() {
   DCHECK_EQ(num_unresolved_forward_refs_, 0);
   DCHECK(unresolved_forward_refs_.empty());
 #endif  // DEBUG
-  isolate_->RegisterDeserializerFinished();
+  isolate()->RegisterDeserializerFinished();
 }
 
 // This is called on the roots.  It is the driver of the deserialization
@@ -1124,11 +1123,11 @@ HeapObject Deserializer::Allocate(SnapshotSpace space, int size,
   }
 #endif
 
-  HeapObject obj = isolate_->heap()->AllocateRawWith<Heap::kRetryOrFail>(
+  HeapObject obj = isolate()->heap()->AllocateRawWith<Heap::kRetryOrFail>(
       size, SpaceToType(space), AllocationOrigin::kRuntime, alignment);
 
 #ifdef DEBUG
-  previous_allocation_obj_ = handle(obj, isolate_);
+  previous_allocation_obj_ = handle(obj, isolate());
   previous_allocation_size_ = size;
 #endif
 
