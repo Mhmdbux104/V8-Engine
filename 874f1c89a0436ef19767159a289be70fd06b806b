@@ -189,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75f46d02_734250ec",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-07T07:31:09Z",
+      "side": 1,
+      "message": "Oh I see - do we have a constant or a function somewhere? I\u0027d really like to avoid \u0027+1\u0027 literals, those are not understandable for future readers, plus they lose all connection between related code (e.g. between the place where the slot is written, and here where the slot is read).",
+      "parentUuid": "74d6c83e_9a57b1ce",
+      "range": {
+        "startLine": 2013,
+        "startChar": 77,
+        "endLine": 2013,
+        "endChar": 78
+      },
+      "revId": "874f1c89a0436ef19767159a289be70fd06b806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9eaf86ee_4caabf45",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 11

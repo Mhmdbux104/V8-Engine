@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293c20c6_84b87393",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4706,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-07T07:31:09Z",
+      "side": 1,
+      "message": "Since we already have a named type, IMO it\u0027d help readability to define map/handler properties instead of first/second. This wasn\u0027t introduced in this CL, so not a blocking comment.",
+      "range": {
+        "startLine": 4706,
+        "startChar": 28,
+        "endLine": 4706,
+        "endChar": 33
+      },
+      "revId": "3ffce84625a35a5522e8d935f762ba2533200c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d44dec_a072eb47",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4715,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-07T07:31:09Z",
+      "side": 1,
+      "message": "Please spell out the type when it\u0027s not clear from context, especially if it\u0027s a simple type like here (I guess it\u0027s Handle\u003cMap\u003e?).",
+      "revId": "3ffce84625a35a5522e8d935f762ba2533200c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
