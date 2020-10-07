@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "f75e136f_b5f83655",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "WDYT about this alternative approach that avoids changing signatures of public API functions?",
       "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "79ca98d5_1b7002d6",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "Forgot to mention:\n- if this finds reviewer agreement, it would replace https://chromium-review.googlesource.com/c/v8/v8/+/2404778\n\n- I\u0027ve tested this on a DTK device.",
       "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "079bf4e1_d77a9b04",
         "filename": "/PATCHSET_LEVEL",
@@ -48,10 +49,10 @@
       "side": 1,
       "message": "lgtm from my side\n\nAs you said, the flag is orthogonal but the approach here is easier to undo when you are done with fixing up wasm.",
       "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "f9e11f65_68f661cb",
         "filename": "/PATCHSET_LEVEL",
@@ -65,10 +66,10 @@
       "side": 1,
       "message": "Nice solution! LGTM from my side.",
       "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "77cfb213_11bbb6f5",
         "filename": "include/v8-platform.h",
@@ -88,8 +89,31 @@
         "endChar": 25
       },
       "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f4cb7c_3be6da2e",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-07T11:34:19Z",
+      "side": 1,
+      "message": "Done, added a comment (in the split-out dependency: https://chromium-review.googlesource.com/c/v8/v8/+/2450056).",
+      "parentUuid": "77cfb213_11bbb6f5",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 389,
+        "endChar": 25
+      },
+      "revId": "1cc70520e88cc30c0ecef8b455b0a3a1d3b8508b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

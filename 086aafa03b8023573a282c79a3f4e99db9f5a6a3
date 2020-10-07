@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2434938f_d6601241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-07T11:34:19Z",
+      "side": 1,
+      "message": "Chrome has been prepared to support this in https://chromium-review.googlesource.com/c/chromium/src/+/2450275, so it\u0027s time to give it an other shot.",
+      "revId": "086aafa03b8023573a282c79a3f4e99db9f5a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
