@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "701aa500_8c7a503d",
         "filename": "/COMMIT_MSG",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Are you expecting more CLs on this topic in the future? If so a tracking bug would be nice to bundle all the work.",
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "948e63be_2aeca26f",
         "filename": "/COMMIT_MSG",
@@ -32,10 +33,10 @@
       "message": "Hm, I guess it fits under crbug.com/1075999, it\u0027s paying the performance \"carbon credits\" for losing performance with handlification.",
       "parentUuid": "701aa500_8c7a503d",
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "e036382e_b1acfd1d",
         "filename": "/PATCHSET_LEVEL",
@@ -49,10 +50,10 @@
       "side": 1,
       "message": "Ulan, PTAL\nJakob, FYI",
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "e88eb047_f623bbf6",
         "filename": "/PATCHSET_LEVEL",
@@ -67,10 +68,10 @@
       "message": "The CL looks good from my side. Since most changes are in src/snapshot, did you mean to send the review to Jakob and add me as fyi?",
       "parentUuid": "e036382e_b1acfd1d",
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "9fbed16a_c0815db4",
         "filename": "/PATCHSET_LEVEL",
@@ -85,10 +86,10 @@
       "message": "I mostly wanted your input on the various uses of strong root registering, potentially also your views on using this manual root management vs global handles",
       "parentUuid": "e88eb047_f623bbf6",
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "c2a9f7bd_4eeff27b",
         "filename": "/PATCHSET_LEVEL",
@@ -103,10 +104,27 @@
       "message": "I was confused since I am not an owner of src/snapshot, but I see that you are an owner.\n\nI took a close look. Comments below.",
       "parentUuid": "9fbed16a_c0815db4",
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "952c6b58_24a5b3cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-07T13:13:08Z",
+      "side": 1,
+      "message": "Thanks, comments addressed. I\u0027ve also merged the GlobalHandleVector CL into this one, so that it\u0027s clearer what it\u0027s for an how it\u0027s used.",
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "eb42ee80_3d763daa",
         "filename": "src/snapshot/deserializer.h",
@@ -120,10 +138,28 @@
       "side": 1,
       "message": "Hm I was going to ask for deduplication between here and the serializer, but I see the classes are implemented differently. Please add a short comment at both spots explaining the difference.",
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "897b507a_ac5a7803",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-07T13:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb42ee80_3d763daa",
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "3f851eec_61d6497a",
         "filename": "src/snapshot/serializer.cc",
@@ -143,10 +179,34 @@
         "endChar": 33
       },
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a85a707_158f46bd",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-07T13:13:08Z",
+      "side": 1,
+      "message": "Good idea, added WHILE_WITH_HANDLE_SCOPE",
+      "parentUuid": "3f851eec_61d6497a",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 33
+      },
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "05a9ab14_07738e9f",
         "filename": "src/snapshot/serializer.cc",
@@ -166,10 +226,34 @@
         "endChar": 29
       },
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "400f1f65_7aa138f5",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-07T13:13:08Z",
+      "side": 1,
+      "message": "sgtm, we\u0027ll break the compatibility with std::vector a bit but that\u0027s fine\n\nI want to leave the indexing operator as-is, because we may want to use that object reference as a handle after accessing it. With no separate pop_back method, this should be safer to use correctly.",
+      "parentUuid": "05a9ab14_07738e9f",
+      "range": {
+        "startLine": 106,
+        "startChar": 51,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "179d05b6_7f94f187",
         "filename": "src/snapshot/serializer.cc",
@@ -189,8 +273,31 @@
         "endChar": 20
       },
       "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70215550_90eb47b6",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-07T13:13:08Z",
+      "side": 1,
+      "message": "Because hot_objects_ does its own strong root management, independent of the handle. Indeed, this raw pointer makes it explicit that this Handle does not need to survive any longer than the end of this function (as far as hot objects are concerned).",
+      "parentUuid": "179d05b6_7f94f187",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 20
+      },
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
