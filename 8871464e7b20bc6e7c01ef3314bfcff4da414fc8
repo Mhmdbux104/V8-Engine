@@ -16,6 +16,24 @@
       "message": "Still lgtm thanks!",
       "revId": "8871464e7b20bc6e7c01ef3314bfcff4da414fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39dab8e_09fd4f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-07T23:07:56Z",
+      "side": 1,
+      "message": "Thanks for the review, Bill!",
+      "parentUuid": "624e9ed1_0f17b2db",
+      "revId": "8871464e7b20bc6e7c01ef3314bfcff4da414fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
