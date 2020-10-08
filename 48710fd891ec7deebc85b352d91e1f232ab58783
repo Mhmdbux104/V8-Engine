@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df357ffc_e16f3d1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-08T10:19:55Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "48710fd891ec7deebc85b352d91e1f232ab58783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f46f49c9_6bf24a52",
+        "filename": "include/cppgc/internal/name-trait.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-08T10:19:55Z",
+      "side": 1,
+      "message": "nit: PRETTY_FUNCTION_VALUE",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "48710fd891ec7deebc85b352d91e1f232ab58783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58b7570_477ae278",
+        "filename": "src/heap/cppgc/name-trait.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-08T10:19:55Z",
+      "side": 1,
+      "message": "random note: I think I saw a way to retrieve the typename from __PRETTY_FUNCTION__ at compile time in the Boost.TypeIndex library. This is probably not a hot path, but I guess could be considered as an opt.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "48710fd891ec7deebc85b352d91e1f232ab58783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
