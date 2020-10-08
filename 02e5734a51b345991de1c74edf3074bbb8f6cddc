@@ -253,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25282f3c_e2e2fba1",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-08T17:28:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "400f1f65_7aa138f5",
+      "range": {
+        "startLine": 106,
+        "startChar": 51,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "179d05b6_7f94f187",
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "Because hot_objects_ does its own strong root management, independent of the handle. Indeed, this raw pointer makes it explicit that this Handle does not need to survive any longer than the end of this function (as far as hot objects are concerned).",
       "parentUuid": "179d05b6_7f94f187",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 20
+      },
+      "revId": "02e5734a51b345991de1c74edf3074bbb8f6cddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01101062_be71b2ba",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-08T17:28:44Z",
+      "side": 1,
+      "message": "I see, thanks!",
+      "parentUuid": "70215550_90eb47b6",
       "range": {
         "startLine": 268,
         "startChar": 19,
