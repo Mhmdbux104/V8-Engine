@@ -16,6 +16,24 @@
       "message": "I had thought that moving the const startTime \u003d Date.now() inside the for (let pass..) loop and  changing the \u003c pass to just a \u003c 1 here would help our chances. The problem with having the const startTime outside the loop (which I did to make the total runtime more consistent) is that if the thread doesn\u0027t get dispatched for some significant amount of time (say 100 ms) then   it will quickly bail out of every iteration of the pass loop. By moving it inside the const startTime inside the loop we guarantee we\u0027ll spend ~1 ms at each iteration which should improve our chances. If we don\u0027t get dispatched for 100 ms, we\u0027ll still get a lot more chances to get some samples.",
       "revId": "637d1fc00bc3ec83ed2228de0eab30b2e2d73a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d64090d_76ca38dd",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-10-08T14:59:13Z",
+      "side": 1,
+      "message": "Ah nice that would be useful. https://chromium-review.googlesource.com/c/v8/v8/+/2461727/\nLet\u0027s discuss here",
+      "parentUuid": "ab6aace7_f5c68c2b",
+      "revId": "637d1fc00bc3ec83ed2228de0eab30b2e2d73a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
