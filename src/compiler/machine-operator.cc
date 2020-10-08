@@ -99,6 +99,25 @@ bool operator!=(LoadTransformParameters lhs, LoadTransformParameters rhs) {
   return !(lhs == rhs);
 }
 
+size_t hash_value(LoadLaneParameters params) {
+  return base::hash_combine(params.kind, params.rep, params.laneidx);
+}
+
+std::ostream& operator<<(std::ostream& os, LoadLaneParameters params) {
+  return os << "(" << params.kind << " " << params.rep << " " << params.laneidx
+            << ")";
+}
+
+LoadLaneParameters const& LoadLaneParametersOf(Operator const* op) {
+  DCHECK_EQ(IrOpcode::kLoadLane, op->opcode());
+  return OpParameter<LoadLaneParameters>(op);
+}
+
+bool operator==(LoadLaneParameters lhs, LoadLaneParameters rhs) {
+  return lhs.kind == rhs.kind && lhs.rep == rhs.rep &&
+         lhs.laneidx == rhs.laneidx;
+}
+
 LoadRepresentation LoadRepresentationOf(Operator const* op) {
   DCHECK(IrOpcode::kLoad == op->opcode() ||
          IrOpcode::kProtectedLoad == op->opcode() ||
@@ -1128,6 +1147,16 @@ const Operator* MachineOperatorBuilder::LoadTransform(
 #undef LOAD_TRANSFORM
 #undef LOAD_TRANSFORM_KIND
   UNREACHABLE();
+}
+
+const Operator* MachineOperatorBuilder::LoadLane(LoadKind kind,
+                                                 LoadRepresentation rep,
+                                                 uint8_t laneidx) {
+  return zone_->New<Operator1<LoadLaneParameters>>(
+      IrOpcode::kLoadLane,
+      kind == LoadKind::kProtected ? Operator::kNoDeopt | Operator::kNoThrow
+                                   : Operator::kEliminatable,
+      "LoadLane", 3, 1, 1, 1, 1, 0, LoadLaneParameters{kind, rep, laneidx});
 }
 
 const Operator* MachineOperatorBuilder::StackSlot(int size, int alignment) {
