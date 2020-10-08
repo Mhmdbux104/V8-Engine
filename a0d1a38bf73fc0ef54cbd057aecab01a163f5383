@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81cfaed_f2ffd7da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-08T19:04:01Z",
+      "side": 1,
+      "message": "Yes, but thanks for reminding!",
+      "parentUuid": "44b874ca_40811500",
+      "revId": "a0d1a38bf73fc0ef54cbd057aecab01a163f5383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b7b62f0_52312282",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-10-08T18:13:56Z",
       "side": 1,
       "message": "constexpr?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "a0d1a38bf73fc0ef54cbd057aecab01a163f5383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ccc55e_7f4b2496",
+        "filename": "include/cppgc/internal/name-trait.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-08T19:04:01Z",
+      "side": 1,
+      "message": "Constexpr functions can\u0027t have static declaration inside. The purpose of this function is just to return a pointer to runtime-allocated static string, which was precomputed at compile-time.",
+      "parentUuid": "4b7b62f0_52312282",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -117,6 +159,30 @@
       "writtenOn": "2020-10-08T18:57:50Z",
       "side": 1,
       "message": "+1",
+      "parentUuid": "86c5a976_ab2b5a88",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 6
+      },
+      "revId": "a0d1a38bf73fc0ef54cbd057aecab01a163f5383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97072515_850bec3b",
+        "filename": "include/cppgc/internal/name-trait.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-08T19:04:01Z",
+      "side": 1,
+      "message": "Good point, done (moved at the top).",
       "parentUuid": "86c5a976_ab2b5a88",
       "range": {
         "startLine": 89,
