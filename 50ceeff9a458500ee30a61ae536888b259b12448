@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef9bc26_5d97c2c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-08T08:46:07Z",
+      "side": 1,
+      "message": "This change now incorporates some more prepwork for better context.\nJakob: PTAL, Clemens: FYI.",
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
