@@ -325,7 +325,10 @@ void WasmCode::MaybePrint(const char* name) const {
   // Determines whether flags want this code to be printed.
   if ((FLAG_print_wasm_code && kind() == kFunction) ||
       (FLAG_print_wasm_stub_code && kind() != kFunction) || FLAG_print_code) {
-    Print(name);
+    if (FLAG_print_wasm_code_function_index == 0 ||
+        (FLAG_print_wasm_code_function_index == index())) {
+      Print(name);
+    }
   }
 }
 
