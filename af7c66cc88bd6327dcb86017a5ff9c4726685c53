@@ -16,6 +16,24 @@
       "message": "lgtm!\n\nPlease wait until https://chromium-review.googlesource.com/c/v8/v8/+/2461726 lands first and run TSAN try-jobs",
       "revId": "af7c66cc88bd6327dcb86017a5ff9c4726685c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd12765a_669596a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-08T14:38:43Z",
+      "side": 1,
+      "message": "SG, thanks!",
+      "parentUuid": "9f724577_57f84ff4",
+      "revId": "af7c66cc88bd6327dcb86017a5ff9c4726685c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
