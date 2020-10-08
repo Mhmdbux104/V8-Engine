@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33c4c27_b6ac8f5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-08T12:12:15Z",
+      "side": 1,
+      "message": "Etienne, I think the CL is okay. It uncovered an existing bug the wasm test: the mock platform was created and destroyed while the isolate was alive. This leads to UaF in concurrent marker that continues to use the destroyed mock platform.\n\n\nI will upload a fix for the wasm test.",
+      "revId": "cb0d2f44cf0516c19e14ed32b6d257c292626d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
