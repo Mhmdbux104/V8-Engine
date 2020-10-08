@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af22e61_e6ee0b0b",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T11:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef3e7cb_5dace37a",
+      "revId": "d7d4855b8e61b3530594b2718ab61356ce5c6b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3fa0acf_27619749",
@@ -66,6 +84,30 @@
       "writtenOn": "2020-10-08T11:04:02Z",
       "side": 1,
       "message": "nit (subjective): Can we make ConcurrentSweeperTest friend here and move it to the private section?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "d7d4855b8e61b3530594b2718ab61356ce5c6b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667953b7_20124f6d",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T11:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3fa0acf_27619749",
       "range": {
         "startLine": 35,
         "startChar": 0,

@@ -309,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0808fd57_9509fe27",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T11:16:39Z",
+      "side": 1,
+      "message": "IsRunning is true as long as we didn\u0027t call Join/Cancel.\nIsCompleted can become false without Join/Cancel if GetMaxConcurrency returns 0 and there are no active threads.\nA job can be completed and running at the same time. They are not mutually exclusive.\n(The naming of these methods is not the best imo; maybe if it was the other way around it would make more sense)",
+      "parentUuid": "dcba9ef5_95a43080",
+      "range": {
+        "startLine": 507,
+        "startChar": 66,
+        "endLine": 507,
+        "endChar": 75
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8df3939f_8bfed107",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 2
