@@ -744,10 +744,6 @@ Maybe<PropertyAttributes> JSReceiver::GetOwnElementAttributes(
   return GetPropertyAttributes(&it);
 }
 
-bool JSGlobalObject::IsDetached() {
-  return global_proxy().IsDetachedFrom(*this);
-}
-
 bool JSGlobalProxy::IsDetachedFrom(JSGlobalObject global) const {
   const PrototypeIterator iter(this->GetIsolate(), *this);
   return iter.GetCurrent() != global;
