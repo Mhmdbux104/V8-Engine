@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "abfe210d_3a98f1b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "How does this affect Octane/Regexp and perhaps other relevant benchmarks? Please also explain the interaction with the existing backtrack limit mechanism.",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "32324683_601d9a9c",
@@ -14,6 +31,194 @@
       "writtenOn": "2020-10-07T13:04:58Z",
       "side": 1,
       "message": "Initial comments, will finish the review tomorrow morning.",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b31ebb_8db98259",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "Is it possible to refactor the compilation methods s.t. the code in this block is shared between standard compilation and this one-shot compilation?",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6923e75d_95efdbf6",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "Let\u0027s please introduce a LAST_REGEXP_RESULT constant and use it in these spots.",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04b2302_08a3af68",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "\u0027can_fallback\u0027 needs to be documented somewhere, what would be the best spot?",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ee083d_5f043036",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "Please update 😊",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917bb143_fac9af04",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "nit: please make these all else-if\u0027s.",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f3e863_833fa66d",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "The two limit mechanisms are a bit confusing; please document where the limits come from and how they interact.\n\nAlso, let\u0027s take the (non-zero) minimum of the two limits.",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f581809d_9f9eead1",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "Not kInternalRegExpFallback?",
+      "range": {
+        "startLine": 1065,
+        "startChar": 32,
+        "endLine": 1065,
+        "endChar": 52
+      },
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c5fb49_3e4159a0",
+        "filename": "src/regexp/s390/regexp-macro-assembler-s390.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "fallback_label? In general you only need to port x64/ia32/arm/arm64. Also, for future CLs I would port only x64 first, and do remaining architectures after the main review.",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 18
+      },
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f835a3_d763b3ef",
+        "filename": "test/mjsunit/regexp-backtrack-limit.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "Please add a new test file for --enable-experimental-regexp-engine-on-excessive-backtracks. The existing test should continue to be only about %NewRegExpWithBacktrackLimit API. In that test, let\u0027s make sure to test \n\n- fallback from irregexp jit to exp\n- fallback from irregexp interpreter to exp\n- interaction with %NewRegExpWithBacktrackLimit where api-limit \u003c fallback-limit\n- interaction where fallback-limit \u003c api-limit\n\n(I didn\u0027t check in detail what the test below contains; if it\u0027s all already implemented, great.)",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f49f61d_0a654003",
+        "filename": "test/mjsunit/regexp-backtrack-limit.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T11:06:26Z",
+      "side": 1,
+      "message": "Interesting, does this syntax work? I assumed a \u0027\u003d\u0027 is needed.",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 51
+      },
       "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
