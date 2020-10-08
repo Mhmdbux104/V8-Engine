@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2a0ba8_dc21bc10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-08T13:27:34Z",
+      "side": 1,
+      "message": "Emanuel, ptal\n\nEttiene: fyi this fixes the TSAN failure observed on your CL.",
+      "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
