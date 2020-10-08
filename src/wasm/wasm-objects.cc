@@ -1975,8 +1975,6 @@ bool WasmJSFunction::IsWasmJSFunction(Object object) {
   return js_function.shared().HasWasmJSFunctionData();
 }
 
-// TODO(7748): WasmJSFunctions should compile/find and store an import wrapper
-// in case they are called from within wasm.
 Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
                                            const wasm::FunctionSig* sig,
                                            Handle<JSReceiver> callable) {
@@ -1993,6 +1991,7 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   // signature instead of compiling a new one for every instantiation.
   Handle<Code> wrapper_code =
       compiler::CompileJSToJSWrapper(isolate, sig, nullptr).ToHandleChecked();
+
   Handle<WasmJSFunctionData> function_data =
       Handle<WasmJSFunctionData>::cast(isolate->factory()->NewStruct(
           WASM_JS_FUNCTION_DATA_TYPE, AllocationType::kOld));
@@ -2001,6 +2000,30 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   function_data->set_serialized_signature(*serialized_sig);
   function_data->set_callable(*callable);
   function_data->set_wrapper_code(*wrapper_code);
+
+  if (wasm::WasmFeatures::FromIsolate(isolate).has_typed_funcref()) {
+    int expected_arity = callable->IsJSFunction()
+                             ? Handle<JSFunction>::cast(callable)
+                                   ->shared()
+                                   .internal_formal_parameter_count()
+                             : parameter_count;
+    bool safe_to_skip_argument_adaptor =
+        callable->IsJSFunction() && Handle<JSFunction>::cast(callable)
+                                        ->shared()
+                                        .is_safe_to_skip_arguments_adaptor();
+    compiler::WasmImportCallKind kind =
+        expected_arity == parameter_count
+            ? compiler::WasmImportCallKind::kJSFunctionArityMatch
+            : safe_to_skip_argument_adaptor
+                  ? compiler::WasmImportCallKind::
+                        kJSFunctionArityMismatchSkipAdaptor
+                  : compiler::WasmImportCallKind::kJSFunctionArityMismatch;
+    Handle<Code> wasm_to_js_wrapper_code =
+        compiler::CompileWasmToJSWrapper(isolate, sig, kind, expected_arity)
+            .ToHandleChecked();
+    function_data->set_wasm_to_js_wrapper_code(*wasm_to_js_wrapper_code);
+  }
+
   Handle<String> name = isolate->factory()->Function_string();
   if (callable->IsJSFunction()) {
     name = JSFunction::GetName(Handle<JSFunction>::cast(callable));
