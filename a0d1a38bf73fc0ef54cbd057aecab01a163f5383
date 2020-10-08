@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b71b28_6b810b69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T18:57:50Z",
+      "side": 1,
+      "message": "lgtm, I see you found an even simpler way then what we discussed :) ",
+      "revId": "a0d1a38bf73fc0ef54cbd057aecab01a163f5383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b7b62f0_52312282",
@@ -43,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f42d5e3_0063220d",
+        "filename": "include/cppgc/internal/name-trait.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T18:57:50Z",
+      "side": 1,
+      "message": "For now this seems okay. If that\u0027s too fragile we may need to just fall back to runtime allocation in case the prefix doesn\u0027t match.",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "a0d1a38bf73fc0ef54cbd057aecab01a163f5383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86c5a976_ab2b5a88",
         "filename": "include/cppgc/internal/name-trait.h",
         "patchSetId": 1
@@ -54,6 +94,30 @@
       "writtenOn": "2020-10-08T18:13:56Z",
       "side": 1,
       "message": "Can w have an #else so that the code below doesn\u0027t become unreachable code?",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 6
+      },
+      "revId": "a0d1a38bf73fc0ef54cbd057aecab01a163f5383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d0915d_8aa4b2af",
+        "filename": "include/cppgc/internal/name-trait.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T18:57:50Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "86c5a976_ab2b5a88",
       "range": {
         "startLine": 89,
         "startChar": 1,
