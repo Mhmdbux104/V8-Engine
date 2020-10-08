@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b61d30_1e28ffe9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-08T16:17:44Z",
+      "side": 1,
+      "message": "nit: the user-facing flag should be with \"-\" instead of \"_\".",
+      "revId": "876cccb26ab35e18127904065b95b942f1ab96c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f1cf53_b125ec86",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-08T16:17:44Z",
+      "side": 1,
+      "message": "Should we make this an int, and default to -1 for \"all functions\"?",
+      "revId": "876cccb26ab35e18127904065b95b942f1ab96c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ffd78b7_3ca04a09",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-08T16:17:44Z",
+      "side": 1,
+      "message": "This should only apply for the \"kind() \u003d\u003d kFunction\" case, right? I think we need to restructure the checks here then.",
+      "revId": "876cccb26ab35e18127904065b95b942f1ab96c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
