@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b00324_fea1ceed",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T09:35:24Z",
+      "side": 1,
+      "message": "Uses V8\u0027s DefaultPlatform provided by libplatform internally.",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 75
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939da09c_7f56b8eb",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T09:35:24Z",
+      "side": 1,
+      "message": "provided",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd788ac_7ceda561",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T09:35:24Z",
+      "side": 1,
+      "message": "override?",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5cfa64_6092bed7",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T09:35:24Z",
+      "side": 1,
+      "message": "override?",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f66c161_0ab215f5",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T09:35:24Z",
+      "side": 1,
+      "message": "override?",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07196807_8e7df667",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T09:35:24Z",
+      "side": 1,
+      "message": "We can transition from IsRunning() to IsCompleted() after checking the conditional, so I guess UpdatePriority() should also work when !IsRunning(), right?",
+      "range": {
+        "startLine": 507,
+        "startChar": 66,
+        "endLine": 507,
+        "endChar": 75
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df3939f_8bfed107",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T09:35:24Z",
+      "side": 1,
+      "message": "Not for this CL but we should remove the branches checking for platform_ because we always ought to have one",
+      "range": {
+        "startLine": 577,
+        "startChar": 9,
+        "endLine": 577,
+        "endChar": 18
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7610e1_476eed3c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T09:35:24Z",
+      "side": 1,
+      "message": "nice catch!",
+      "range": {
+        "startLine": 578,
+        "startChar": 34,
+        "endLine": 578,
+        "endChar": 50
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fc0a61_7e6c637c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T09:35:24Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 595,
+        "startChar": 66,
+        "endLine": 595,
+        "endChar": 75
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
