@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd46883_c7ddc614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-08T09:28:19Z",
+      "side": 1,
+      "message": "For the record: this is meant to address compile-time regressions caused by https://chromium-review.googlesource.com/c/v8/v8/+/863886 (which was reverted).",
+      "revId": "8f7180efd339abd6d335dab03fdad5700a292ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
