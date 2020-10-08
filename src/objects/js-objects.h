@@ -937,6 +937,7 @@ class JSGlobalProxy
     : public TorqueGeneratedJSGlobalProxy<JSGlobalProxy, JSSpecialObject> {
  public:
   inline bool IsDetachedFrom(JSGlobalObject global) const;
+  bool IsDetached() const;
 
   static int SizeWithEmbedderFields(int embedder_field_count);
 
@@ -965,7 +966,7 @@ class JSGlobalObject : public JSSpecialObject {
 
   DECL_CAST(JSGlobalObject)
 
-  inline bool IsDetached();
+  V8_EXPORT_PRIVATE inline bool IsDetached();
 
   // May be called by the concurrent GC when the global object is not
   // fully initialized.
