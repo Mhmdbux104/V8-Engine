@@ -33,6 +33,24 @@
       "message": "TIL i\u0027m owner of testing/gtest in v8",
       "revId": "915e4c12e5438666ea9a78ba4348c3f989d2d58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3ea9f2_692ae722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116027
+      },
+      "writtenOn": "2020-10-08T09:02:03Z",
+      "side": 1,
+      "message": "I think testing/gtest in v8 is a copy of the content in Chromium. They probably also copied the OWNERS file. I\u0027ll try to look for a better OWNER.",
+      "parentUuid": "7344e5d2_2fa0f9ea",
+      "revId": "915e4c12e5438666ea9a78ba4348c3f989d2d58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
