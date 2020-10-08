@@ -16,6 +16,74 @@
       "message": "Emanuel, ptal\n\nEttiene: fyi this fixes the TSAN failure observed on your CL.",
       "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb69a474_386edd55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-10-08T13:46:49Z",
+      "side": 1,
+      "message": "Thanks for fixing this! Looks mostly good, but a I have a few questions below.",
+      "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16ad970_ff52336d",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-10-08T13:46:49Z",
+      "side": 1,
+      "message": "Why are those needed?",
+      "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e79dca_d21e1c9f",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-10-08T13:46:49Z",
+      "side": 1,
+      "message": "Is this still needed? This should be covered by RUN_COMPILE.",
+      "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2ebfac_326fb633",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-10-08T13:46:49Z",
+      "side": 1,
+      "message": "This could be moved to RUN_COMPILE too.",
+      "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
