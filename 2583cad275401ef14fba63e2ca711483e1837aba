@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2244d3c_889bb253",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T10:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "939da09c_7f56b8eb",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd144e6_cd68e71a",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T10:17:29Z",
+      "side": 1,
+      "message": "Sorry, I copied it over from the sample for v8 embedders and meant to update it but forgot.\nDone",
+      "parentUuid": "a4b00324_fea1ceed",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 75
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dd788ac_7ceda561",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-10-08T09:35:24Z",
       "side": 1,
       "message": "override?",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef4089f_8cb2b9f3",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T10:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd788ac_7ceda561",
       "range": {
         "startLine": 32,
         "startChar": 24,
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02380f39_f9e90a1d",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T10:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e5cfa64_6092bed7",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f66c161_0ab215f5",
@@ -106,6 +202,30 @@
       "writtenOn": "2020-10-08T09:35:24Z",
       "side": 1,
       "message": "override?",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b81a3a2_fc894b37",
+        "filename": "include/cppgc/default-platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T10:17:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f66c161_0ab215f5",
       "range": {
         "startLine": 40,
         "startChar": 37,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0303e99_687ca0ff",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T10:17:29Z",
+      "side": 1,
+      "message": "I agree that it should, but it doesn\u0027t in the current implementation of libplatform.\nCurrently the handle resets the pointer to the job after you Join/Cancel because it assumes you can\u0027t re-cancel it. That means that, if join for the tests, IsRunning becomes true, the pointer is reset, and UpdatePriority result in a seg fault (the JobHandle implementation doesn\u0027t check for nullptr unfortunately).\nWe should raise that with Etienne and have him fix it.\nI don\u0027t think we should be forced to check IsRunning everytime we access the handle.",
+      "parentUuid": "07196807_8e7df667",
+      "range": {
+        "startLine": 507,
+        "startChar": 66,
+        "endLine": 507,
+        "endChar": 75
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8df3939f_8bfed107",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 2
@@ -152,6 +296,30 @@
       "writtenOn": "2020-10-08T09:35:24Z",
       "side": 1,
       "message": "Not for this CL but we should remove the branches checking for platform_ because we always ought to have one",
+      "range": {
+        "startLine": 577,
+        "startChar": 9,
+        "endLine": 577,
+        "endChar": 18
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ea8dbc_507ddd5e",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T10:17:29Z",
+      "side": 1,
+      "message": "Done (easy enough to do now)",
+      "parentUuid": "8df3939f_8bfed107",
       "range": {
         "startLine": 577,
         "startChar": 9,
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b475aae3_91cf0a47",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T10:17:29Z",
+      "side": 1,
+      "message": "It crashed on libplatform 😞",
+      "parentUuid": "1f7610e1_476eed3c",
+      "range": {
+        "startLine": 578,
+        "startChar": 34,
+        "endLine": 578,
+        "endChar": 50
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62fc0a61_7e6c637c",
@@ -198,6 +390,30 @@
       "writtenOn": "2020-10-08T09:35:24Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 595,
+        "startChar": 66,
+        "endLine": 595,
+        "endChar": 75
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1a46bd_bf8d0ab0",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T10:17:29Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "62fc0a61_7e6c637c",
       "range": {
         "startLine": 595,
         "startChar": 66,
