@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4bfcf3_bd7f9d05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-08T18:06:51Z",
+      "side": 1,
+      "message": "Nice, I wasn\u0027t sure this was the issue, but tsan looks happy now!\nIn general, no lock should be held when doing PostJob/CallOnWorkerThread as it easily leads to deadlocks; This was the only case that I found.",
+      "revId": "1d8cc1271d7bfecb02d9ee1b3b85d464f58f29e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
