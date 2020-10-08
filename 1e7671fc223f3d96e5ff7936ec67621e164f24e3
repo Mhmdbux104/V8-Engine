@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9adccf0_a2d6fd02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-08T13:51:37Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d16ad970_ff52336d",
@@ -48,6 +65,24 @@
       "writtenOn": "2020-10-08T13:46:49Z",
       "side": 1,
       "message": "Why are those needed?",
+      "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ecfcb8_488545c0",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-08T13:51:37Z",
+      "side": 1,
+      "message": "TaskRunner must implement these. There is an assertion that fires during isolate construction otherwise.",
+      "parentUuid": "d16ad970_ff52336d",
       "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0856dd6_2ab7bc96",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-08T13:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11e79dca_d21e1c9f",
+      "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e2ebfac_326fb633",
@@ -82,6 +135,24 @@
       "writtenOn": "2020-10-08T13:46:49Z",
       "side": 1,
       "message": "This could be moved to RUN_COMPILE too.",
+      "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d869f601_5423e1dd",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-08T13:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e2ebfac_326fb633",
       "revId": "1e7671fc223f3d96e5ff7936ec67621e164f24e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
