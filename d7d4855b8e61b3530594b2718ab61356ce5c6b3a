@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b78de49_f9fe61c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-08T11:05:23Z",
+      "side": 1,
+      "message": "btw, cool that it seems to work without splitting the libplatform class.",
+      "parentUuid": "3ca20923_3f1543e0",
+      "revId": "d7d4855b8e61b3530594b2718ab61356ce5c6b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ef3e7cb_5dace37a",
