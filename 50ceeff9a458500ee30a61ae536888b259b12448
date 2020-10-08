@@ -33,6 +33,97 @@
       "message": "Hi Clemens, I\u0027m moving you to reviewers since Jakob will be away for another week. Hopefully this CL provides enough context to make sense of the changes. ",
       "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed23d6d_07130eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-08T14:34:45Z",
+      "side": 1,
+      "message": "Thanks for putting the cleanup(s) in context, this makes a lot more sense now.\nLooking good generally, left a few comments.\n\nThibaud, can you comment on the wrapper caching question?",
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a8f970_4824bde3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-08T14:34:45Z",
+      "side": 1,
+      "message": "I think we should use kDefaultImportCallKind for the kind here. Also, the two fields could be default-initialized above, and you only need the \"if (callable-\u003eIsJSFunction())\" block.",
+      "range": {
+        "startLine": 2009,
+        "startChar": 0,
+        "endLine": 2010,
+        "endChar": 39
+      },
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb7ae11_3a77f908",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-08T14:34:45Z",
+      "side": 1,
+      "message": "Other code has this optimization disabled if reversed JS args are enabled, see https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/wasm-compiler.cc;l\u003d7308;drc\u003d9f0b3413b13dd0b141b71a7cdb3cb396ce9fc3d5. Do we need to do the same here?",
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff1afaf_82199936",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-08T14:34:45Z",
+      "side": 1,
+      "message": "Two notes about code reuse:\n1) In contrast to other wasm-to-js wrappers, these ones will not be cached or reused. I don\u0027t see an easy way to add this here, so we should leave a TODO.\n2) The wasm-to-js wrapper could at least be reused when the function is imported to a wasm module. At that point, its code could also be added to that module\u0027s wrapper cache.\n\nThibaud, does that make sense?",
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71520444_6f8443ea",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-08T14:34:45Z",
+      "side": 1,
+      "message": "You can also link to the \"Abort\" builtin, which will abort the process if it gets called. Since that\u0027s also a Code object, you could statically declare the field with type Code.",
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
