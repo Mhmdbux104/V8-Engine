@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfad5b75_4e8ba9ba",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-08T16:40:36Z",
+      "side": 1,
+      "message": "Can you add a one-liner hinting at why this is needed?",
+      "revId": "00202057663b0221cd69720f73617f706d7d63fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
