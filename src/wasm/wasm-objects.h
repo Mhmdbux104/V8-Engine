@@ -813,6 +813,8 @@ class WasmJSFunctionData : public Struct {
   DECL_ACCESSORS(serialized_signature, PodArray<wasm::ValueType>)
   DECL_ACCESSORS(callable, JSReceiver)
   DECL_ACCESSORS(wrapper_code, Code)
+  // This field is declared as HeapObject because it might be undefined.
+  DECL_ACCESSORS(wasm_to_js_wrapper_code, HeapObject)
 
   DECL_CAST(WasmJSFunctionData)
 
