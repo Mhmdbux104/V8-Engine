@@ -33,6 +33,24 @@
       "message": "Won\u0027t this result in \"undefined\" independent of whether it\u0027s detached? Seems like we should only return early if the proxy is detached?",
       "revId": "ce78ffa882d622e178c1a403a93566b7b8bcdbee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93976084_971b461e",
+        "filename": "test/mjsunit/regress/regress-crbug-1130213.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-08T13:57:04Z",
+      "side": 1,
+      "message": "I modelled this after https://source.chromium.org/chromium/chromium/src/+/master:v8/src/api/api.cc;l\u003d9517;drc\u003d448380ed0a5580984de4a24b74b25c4124088e55;bpv\u003d1;bpt\u003d1?q\u003ddebug::GetCreation\u0026ss\u003dchromium%2Fchromium%2Fsrc which does the same.\n\nProbably cleaner to id only when detached though.",
+      "parentUuid": "068e5775_fafb6bf0",
+      "revId": "ce78ffa882d622e178c1a403a93566b7b8bcdbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
