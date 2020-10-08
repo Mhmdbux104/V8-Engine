@@ -39,6 +39,30 @@
       },
       "revId": "875e58895771aaa0e918d9f0d7f33c41aa087ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911ed5db_70cb6429",
+        "filename": "include/cppgc/name-provider.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T08:52:09Z",
+      "side": 1,
+      "message": "Done: Made the class and method comments more verbose to explain that.",
+      "parentUuid": "4565e8c5_aa58d3a3",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "875e58895771aaa0e918d9f0d7f33c41aa087ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
