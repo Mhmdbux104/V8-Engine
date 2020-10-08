@@ -11454,7 +11454,8 @@ void* Object::GetAlignedPointerFromInternalField(int index) {
     offset += I::kEmbedderDataSlotRawPayloadOffset;
 #endif
     internal::Isolate* isolate = I::GetIsolateForHeapSandbox(obj);
-    A value = I::ReadExternalPointerField(isolate, obj, offset);
+    A value = I::ReadExternalPointerField(isolate, obj, offset,
+                                          I::kEmbedderDataSlotPayloadTag);
     return reinterpret_cast<void*>(value);
   }
 #endif
@@ -11486,8 +11487,8 @@ String::ExternalStringResource* String::GetExternalStringResource() const {
   ExternalStringResource* result;
   if (I::IsExternalTwoByteString(I::GetInstanceType(obj))) {
     internal::Isolate* isolate = I::GetIsolateForHeapSandbox(obj);
-    A value =
-        I::ReadExternalPointerField(isolate, obj, I::kStringResourceOffset);
+    A value = I::ReadExternalPointerField(
+        isolate, obj, I::kStringResourceOffset, I::kExternalStringResourceTag);
     result = reinterpret_cast<String::ExternalStringResource*>(value);
   } else {
     result = GetExternalStringResourceSlow();
@@ -11510,8 +11511,8 @@ String::ExternalStringResourceBase* String::GetExternalStringResourceBase(
   if (type == I::kExternalOneByteRepresentationTag ||
       type == I::kExternalTwoByteRepresentationTag) {
     internal::Isolate* isolate = I::GetIsolateForHeapSandbox(obj);
-    A value =
-        I::ReadExternalPointerField(isolate, obj, I::kStringResourceOffset);
+    A value = I::ReadExternalPointerField(
+        isolate, obj, I::kStringResourceOffset, I::kExternalStringResourceTag);
     resource = reinterpret_cast<ExternalStringResourceBase*>(value);
   } else {
     resource = GetExternalStringResourceBaseSlow(encoding_out);
@@ -12077,8 +12078,8 @@ void* Context::GetAlignedPointerFromEmbedderData(int index) {
   value_offset += I::kEmbedderDataSlotRawPayloadOffset;
 #endif
   internal::Isolate* isolate = I::GetIsolateForHeapSandbox(ctx);
-  return reinterpret_cast<void*>(
-      I::ReadExternalPointerField(isolate, embedder_data, value_offset));
+  return reinterpret_cast<void*>(I::ReadExternalPointerField(
+      isolate, embedder_data, value_offset, I::kEmbedderDataSlotPayloadTag));
 #else
   return SlowGetAlignedPointerFromEmbedderData(index);
 #endif
