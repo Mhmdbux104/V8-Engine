@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dd7f584_58b2653b",
+        "filename": "include/cppgc/internal/name-trait.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-08T19:15:44Z",
+      "side": 1,
+      "message": "Agreed. I checked that clang has never changed the naming scheme since the version 3.1, so I guess it should work well. In any case the assert will trigger if the scheme changes.",
+      "parentUuid": "0f42d5e3_0063220d",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "a0d1a38bf73fc0ef54cbd057aecab01a163f5383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86c5a976_ab2b5a88",
         "filename": "include/cppgc/internal/name-trait.h",
         "patchSetId": 1
