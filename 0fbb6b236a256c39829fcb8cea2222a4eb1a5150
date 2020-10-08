@@ -16,6 +16,29 @@
       "message": "Hi Georg, could you PTAL at the stack slot optimization? Thanks!",
       "revId": "0fbb6b236a256c39829fcb8cea2222a4eb1a5150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8573d915_9afb6bc7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-08T15:39:24Z",
+      "side": 1,
+      "message": "Let\u0027s be more concrete: fast_api_call_stack_slot_",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "0fbb6b236a256c39829fcb8cea2222a4eb1a5150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
