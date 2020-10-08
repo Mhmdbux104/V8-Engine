@@ -87,6 +87,13 @@ struct TraceTrait {
   static void Trace(Visitor* visitor, const void* self) {
     static_cast<const T*>(self)->Trace(visitor);
   }
+
+  /**
+   * Tells the GC whether instances of type T are safe to trace on a concurrent
+   * thread. Instances of types for which this flag is false can be traced only
+   * on the thread that created them.
+   */
+  static constexpr bool kCanTraceConcurrently = true;
 };
 
 namespace internal {

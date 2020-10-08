@@ -16,6 +16,9 @@ void MarkingWorklists::ClearForTesting() {
   previously_not_fully_constructed_worklist_.Clear();
   write_barrier_worklist_.Clear();
   weak_callback_worklist_.Clear();
+
+  owning_thread_marking_worklist_.Clear();
+  owning_thread_write_barrier_worklist_.Clear();
 }
 
 void MarkingWorklists::NotFullyConstructedWorklist::Push(

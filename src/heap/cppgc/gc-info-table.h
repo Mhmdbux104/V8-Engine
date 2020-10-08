@@ -24,6 +24,7 @@ struct GCInfo final {
   FinalizationCallback finalize;
   TraceCallback trace;
   bool has_v_table;
+  bool traceable_concurrently;
   // Keep sizeof(GCInfo) a power of 2.
   size_t padding = 0;
 };

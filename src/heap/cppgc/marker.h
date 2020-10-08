@@ -122,6 +122,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   void DisableIncrementalMarkingForTesting();
 
+  void WaitForConcurrentMarkingForTesting();
+
  protected:
   static constexpr v8::base::TimeDelta kMaximumIncrementalStepDuration =
       v8::base::TimeDelta::FromMilliseconds(2);
@@ -215,7 +217,12 @@ void MarkerBase::WriteBarrierForInConstructionObject(HeapObjectHeader& header) {
 }
 
 void MarkerBase::WriteBarrierForObject(HeapObjectHeader& header) {
-  mutator_marking_state_.write_barrier_worklist().Push(&header);
+  if (GlobalGCInfoTable::GCInfoFromIndex(
+          header.GetGCInfoIndex<HeapObjectHeader::AccessMode::kAtomic>())
+          .traceable_concurrently)
+    mutator_marking_state_.write_barrier_worklist().Push(&header);
+  else
+    mutator_marking_state_.owning_thread_write_barrier_worklist().Push(&header);
 }
 
 }  // namespace internal

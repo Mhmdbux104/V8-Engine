@@ -25,6 +25,7 @@ class MarkingStateBase {
 
   inline void MarkAndPush(const void*, TraceDescriptor);
   inline void MarkAndPush(HeapObjectHeader&);
+  inline void MarkAndPushToOwningThread(const void*, TraceDescriptor);
 
   inline void RegisterWeakReferenceIfNeeded(const void*, TraceDescriptor,
                                             WeakCallback, const void*);
@@ -36,8 +37,11 @@ class MarkingStateBase {
   void Publish() {
     marking_worklist_.Publish();
     previously_not_fully_constructed_worklist_.Publish();
-    weak_callback_worklist_.Publish();
     write_barrier_worklist_.Publish();
+    weak_callback_worklist_.Publish();
+
+    owning_thread_marking_worklist_.Publish();
+    owning_thread_write_barrier_worklist_.Publish();
   }
 
   MarkingWorklists::MarkingWorklist::Local& marking_worklist() {
@@ -51,11 +55,19 @@ class MarkingStateBase {
   previously_not_fully_constructed_worklist() {
     return previously_not_fully_constructed_worklist_;
   }
+  MarkingWorklists::WriteBarrierWorklist::Local& write_barrier_worklist() {
+    return write_barrier_worklist_;
+  }
   MarkingWorklists::WeakCallbackWorklist::Local& weak_callback_worklist() {
     return weak_callback_worklist_;
   }
-  MarkingWorklists::WriteBarrierWorklist::Local& write_barrier_worklist() {
-    return write_barrier_worklist_;
+
+  MarkingWorklists::MarkingWorklist::Local& owning_thread_marking_worklist() {
+    return owning_thread_marking_worklist_;
+  }
+  MarkingWorklists::WriteBarrierWorklist::Local&
+  owning_thread_write_barrier_worklist() {
+    return owning_thread_write_barrier_worklist_;
   }
 
  protected:
@@ -72,8 +84,12 @@ class MarkingStateBase {
       not_fully_constructed_worklist_;
   MarkingWorklists::PreviouslyNotFullyConstructedWorklist::Local
       previously_not_fully_constructed_worklist_;
-  MarkingWorklists::WeakCallbackWorklist::Local weak_callback_worklist_;
   MarkingWorklists::WriteBarrierWorklist::Local write_barrier_worklist_;
+  MarkingWorklists::WeakCallbackWorklist::Local weak_callback_worklist_;
+
+  MarkingWorklists::MarkingWorklist::Local owning_thread_marking_worklist_;
+  MarkingWorklists::WriteBarrierWorklist::Local
+      owning_thread_write_barrier_worklist_;
 
   size_t marked_bytes_ = 0;
 };
@@ -89,8 +105,12 @@ MarkingStateBase::MarkingStateBase(HeapBase& heap,
           *marking_worklists.not_fully_constructed_worklist()),
       previously_not_fully_constructed_worklist_(
           marking_worklists.previously_not_fully_constructed_worklist()),
+      write_barrier_worklist_(marking_worklists.write_barrier_worklist()),
       weak_callback_worklist_(marking_worklists.weak_callback_worklist()),
-      write_barrier_worklist_(marking_worklists.write_barrier_worklist()) {
+      owning_thread_marking_worklist_(
+          marking_worklists.owning_thread_marking_worklist()),
+      owning_thread_write_barrier_worklist_(
+          marking_worklists.owning_thread_write_barrier_worklist()) {
 }
 
 void MarkingStateBase::MarkAndPush(const void* object, TraceDescriptor desc) {
@@ -108,6 +128,21 @@ void MarkingStateBase::MarkAndPush(HeapObjectHeader& header,
     not_fully_constructed_worklist_.Push(&header);
   } else if (MarkNoPush(header)) {
     marking_worklist_.Push(desc);
+  }
+}
+
+void MarkingStateBase::MarkAndPushToOwningThread(const void* object,
+                                                 TraceDescriptor desc) {
+  DCHECK_NOT_NULL(object);
+  DCHECK_NOT_NULL(desc.callback);
+
+  HeapObjectHeader& header = HeapObjectHeader::FromPayload(
+      const_cast<void*>(desc.base_object_payload));
+
+  if (header.IsInConstruction<HeapObjectHeader::AccessMode::kAtomic>()) {
+    not_fully_constructed_worklist_.Push(&header);
+  } else if (MarkNoPush(header)) {
+    owning_thread_marking_worklist_.Push(desc);
   }
 }
 

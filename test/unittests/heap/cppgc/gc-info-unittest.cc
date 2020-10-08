@@ -5,6 +5,7 @@
 #include "include/cppgc/internal/gc-info.h"
 
 #include "include/cppgc/platform.h"
+#include "include/cppgc/trace-trait.h"
 #include "src/base/page-allocator.h"
 #include "src/base/platform/platform.h"
 #include "src/heap/cppgc/gc-info-table.h"
@@ -13,6 +14,12 @@
 
 namespace cppgc {
 namespace internal {
+
+namespace {
+
+constexpr GCInfo GetEmptyGCInfo() { return {nullptr, nullptr, false, true}; }
+
+}  // namespace
 
 TEST(GCInfoTableTest, InitialEmpty) {
   v8::base::PageAllocator page_allocator;
@@ -23,7 +30,7 @@ TEST(GCInfoTableTest, InitialEmpty) {
 TEST(GCInfoTableTest, ResizeToMaxIndex) {
   v8::base::PageAllocator page_allocator;
   GCInfoTable table(&page_allocator);
-  GCInfo info = {nullptr, nullptr, false};
+  GCInfo info = GetEmptyGCInfo();
   for (GCInfoIndex i = GCInfoTable::kMinIndex; i < GCInfoTable::kMaxIndex;
        i++) {
     GCInfoIndex index = table.RegisterNewGCInfo(info);
@@ -34,7 +41,7 @@ TEST(GCInfoTableTest, ResizeToMaxIndex) {
 TEST(GCInfoTableDeathTest, MoreThanMaxIndexInfos) {
   v8::base::PageAllocator page_allocator;
   GCInfoTable table(&page_allocator);
-  GCInfo info = {nullptr, nullptr, false};
+  GCInfo info = GetEmptyGCInfo();
   // Create GCInfoTable::kMaxIndex entries.
   for (GCInfoIndex i = GCInfoTable::kMinIndex; i < GCInfoTable::kMaxIndex;
        i++) {
@@ -46,7 +53,7 @@ TEST(GCInfoTableDeathTest, MoreThanMaxIndexInfos) {
 TEST(GCInfoTableDeathTest, OldTableAreaIsReadOnly) {
   v8::base::PageAllocator page_allocator;
   GCInfoTable table(&page_allocator);
-  GCInfo info = {nullptr, nullptr, false};
+  GCInfo info = GetEmptyGCInfo();
   // Use up all slots until limit.
   GCInfoIndex limit = table.LimitForTesting();
   // Bail out if initial limit is already the maximum because of large committed
@@ -76,7 +83,7 @@ class ThreadRegisteringGCInfoObjects final : public v8::base::Thread {
         num_registrations_(num_registrations) {}
 
   void Run() final {
-    GCInfo info = {nullptr, nullptr, false};
+    GCInfo info = GetEmptyGCInfo();
     for (GCInfoIndex i = 0; i < num_registrations_; i++) {
       table_->RegisterNewGCInfo(info);
     }
@@ -101,7 +108,7 @@ TEST(GCInfoTableTest, MultiThreadedResizeToMaxIndex) {
 
   v8::base::PageAllocator page_allocator;
   GCInfoTable table(&page_allocator);
-  GCInfo info = {nullptr, nullptr, false};
+  GCInfo info = GetEmptyGCInfo();
   for (size_t i = 0; i < main_thread_initialized; i++) {
     table.RegisterNewGCInfo(info);
   }
@@ -153,6 +160,59 @@ TEST_F(GCInfoTraitTest, TraitReturnsDifferentIndexForDifferentTypes) {
   const GCInfoIndex index1 = GCInfoTrait<BasicType>::Index();
   const GCInfoIndex index2 = GCInfoTrait<OtherBasicType>::Index();
   EXPECT_NE(index1, index2);
+}
+
+namespace {
+
+class TraceableConcurrently : public GarbageCollected<TraceableConcurrently> {
+ public:
+  void Trace(Visitor*) const {}
+};
+
+class NotTraceableConcurrently
+    : public GarbageCollected<NotTraceableConcurrently> {
+ public:
+  void Trace(Visitor*) const {}
+};
+
+}  // namespace
+
+}  // namespace internal
+
+template <>
+struct TraceTrait<internal::TraceableConcurrently> {
+  static void Trace(Visitor* visitor, const void* self) {
+    static_cast<const internal::TraceableConcurrently*>(self)->Trace(visitor);
+  }
+  static constexpr bool kCanTraceConcurrently = true;
+};
+
+template <>
+struct TraceTrait<internal::NotTraceableConcurrently> {
+  static void Trace(Visitor* visitor, const void* self) {
+    static_cast<const internal::NotTraceableConcurrently*>(self)->Trace(
+        visitor);
+  }
+  static constexpr bool kCanTraceConcurrently = false;
+};
+
+namespace internal {
+
+class GCInfoTest : public testing::TestWithHeap {};
+
+TEST_F(GCInfoTest, GCInfoTraceableConcurrentlyBitSetCorrectly) {
+  TraceableConcurrently* traceable_concurrently =
+      MakeGarbageCollected<TraceableConcurrently>(GetAllocationHandle());
+  NotTraceableConcurrently* not_traceable_concurrently =
+      MakeGarbageCollected<NotTraceableConcurrently>(GetAllocationHandle());
+  EXPECT_TRUE(GlobalGCInfoTable::GCInfoFromIndex(
+                  HeapObjectHeader::FromPayload(traceable_concurrently)
+                      .GetGCInfoIndex())
+                  .traceable_concurrently);
+  EXPECT_FALSE(GlobalGCInfoTable::GCInfoFromIndex(
+                   HeapObjectHeader::FromPayload(not_traceable_concurrently)
+                       .GetGCInfoIndex())
+                   .traceable_concurrently);
 }
 
 }  // namespace internal

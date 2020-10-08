@@ -38,8 +38,7 @@ bool DrainWorklistWithYielding(
 
 size_t WorkSizeForConcurrentMarking(MarkingWorklists& marking_worklists) {
   return marking_worklists.marking_worklist()->Size() +
-         marking_worklists.write_barrier_worklist()->Size() +
-         marking_worklists.previously_not_fully_constructed_worklist()->Size();
+         marking_worklists.write_barrier_worklist()->Size();
 }
 
 // Checks whether worklists' global pools hold any segment a concurrent marker
@@ -47,9 +46,7 @@ size_t WorkSizeForConcurrentMarking(MarkingWorklists& marking_worklists) {
 // no need to check local segments.
 bool HasWorkForConcurrentMarking(MarkingWorklists& marking_worklists) {
   return !marking_worklists.marking_worklist()->IsEmpty() ||
-         !marking_worklists.write_barrier_worklist()->IsEmpty() ||
-         !marking_worklists.previously_not_fully_constructed_worklist()
-              ->IsEmpty();
+         !marking_worklists.write_barrier_worklist()->IsEmpty();
 }
 
 class ConcurrentMarkingTask final : public v8::JobTask {
@@ -95,22 +92,6 @@ void ConcurrentMarkingTask::ProcessWorklists(
     JobDelegate* job_delegate, ConcurrentMarkingState& concurrent_marking_state,
     Visitor& concurrent_marking_visitor) {
   do {
-    if (!DrainWorklistWithYielding(
-            job_delegate, concurrent_marking_state,
-            concurrent_marker_.incremental_marking_schedule(),
-            concurrent_marking_state
-                .previously_not_fully_constructed_worklist(),
-            [&concurrent_marking_state,
-             &concurrent_marking_visitor](HeapObjectHeader* header) {
-              BasePage::FromPayload(header)->SynchronizedLoad();
-              DynamicallyTraceMarkedObject<
-                  HeapObjectHeader::AccessMode::kAtomic>(
-                  concurrent_marking_visitor, *header);
-              concurrent_marking_state.AccountMarkedBytes(*header);
-            })) {
-      return;
-    }
-
     if (!DrainWorklistWithYielding(
             job_delegate, concurrent_marking_state,
             concurrent_marker_.incremental_marking_schedule(),
@@ -168,7 +149,13 @@ void ConcurrentMarkerBase::Start() {
 }
 
 void ConcurrentMarkerBase::Cancel() {
-  if (concurrent_marking_handle_) concurrent_marking_handle_->Cancel();
+  if (concurrent_marking_handle_ && concurrent_marking_handle_->IsRunning())
+    concurrent_marking_handle_->Cancel();
+}
+
+void ConcurrentMarkerBase::JoinForTesting() {
+  if (concurrent_marking_handle_ && concurrent_marking_handle_->IsRunning())
+    concurrent_marking_handle_->Join();
 }
 
 ConcurrentMarkerBase::~ConcurrentMarkerBase() {
