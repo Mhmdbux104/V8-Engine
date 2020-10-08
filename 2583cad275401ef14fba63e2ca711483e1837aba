@@ -331,6 +331,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c22ea5c_c636f7c8",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T11:27:56Z",
+      "side": 1,
+      "message": "Thanks for the clarification. Since we only Join/Cancel from the main thread, we can rely on IsRunning() being a guard.",
+      "parentUuid": "0808fd57_9509fe27",
+      "range": {
+        "startLine": 507,
+        "startChar": 66,
+        "endLine": 507,
+        "endChar": 75
+      },
+      "revId": "2583cad275401ef14fba63e2ca711483e1837aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df3939f_8bfed107",
