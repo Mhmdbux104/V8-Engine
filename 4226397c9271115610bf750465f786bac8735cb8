@@ -50,6 +50,23 @@
       "message": "+hpayer for owner lgtm for samples/cppgc/cppgc-for-v8-embedders.cc",
       "revId": "4226397c9271115610bf750465f786bac8735cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679259bd_95f12079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-08T18:15:17Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "4226397c9271115610bf750465f786bac8735cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
