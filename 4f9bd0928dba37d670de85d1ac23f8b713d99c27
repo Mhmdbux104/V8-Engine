@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb63f77e_05b2b34e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-08T07:57:50Z",
+      "side": 1,
+      "message": "Tobias: ptal again, the changes are at PS1..current. Essentially it just adds the missing generic lowering implementation. For that I refactored ForInPrepare/ForInNext for code reuse between the graph builder and generic lowering.\n\nDue to complexity of ForInPrepare, support is quite adventurous in places. I\u0027m open to discussions there.\n\n(still waiting with the interpreter/ review until the compiler/ part is settled.)",
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
