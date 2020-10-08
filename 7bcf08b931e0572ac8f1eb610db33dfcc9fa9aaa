@@ -33,6 +33,24 @@
       "message": "I think I am missing the overall goal of this CL. I agree that removing dead arguments is a nice cleanup. About the other I am less sure. We generally don\u0027t reformat code without changing it, in order to make \"git blame\" and related tools more useful (e.g. ClusterFuzz also tries to find culprit CLs by looking for changes in lines that appear in the trace).\nThe third change (renaming \"ImportCallWrapper\" to \"WasmToJS\") also seems a little out of context. We generally use the terms \"import wrapper\" and \"export wrapper\" beside the more concrete \"WasmToJS\" and \"JSToWasm\". If you think this needs cleanup, we should discuss that and then clean up more holistically.",
       "revId": "7bcf08b931e0572ac8f1eb610db33dfcc9fa9aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc75810_d5016563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-08T08:49:32Z",
+      "side": 1,
+      "message": "Thanks, I will abandon this CL then and include more context for the changes.",
+      "parentUuid": "9e3504a7_f1b257a8",
+      "revId": "7bcf08b931e0572ac8f1eb610db33dfcc9fa9aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
