@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a20626_65992d03",
+        "filename": "include/cppgc/internal/name-trait.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T11:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f46f49c9_6bf24a52",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "48710fd891ec7deebc85b352d91e1f232ab58783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a58b7570_477ae278",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-08T10:19:55Z",
       "side": 1,
       "message": "random note: I think I saw a way to retrieve the typename from __PRETTY_FUNCTION__ at compile time in the Boost.TypeIndex library. This is probably not a hot path, but I guess could be considered as an opt.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "48710fd891ec7deebc85b352d91e1f232ab58783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015e3484_ffd95fec",
+        "filename": "src/heap/cppgc/name-trait.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-08T11:24:50Z",
+      "side": 1,
+      "message": "Will try as an optimization for a certain compiler config. Not sure my C++ foo is strong enough :)",
+      "parentUuid": "a58b7570_477ae278",
       "range": {
         "startLine": 28,
         "startChar": 0,
