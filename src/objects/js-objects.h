@@ -937,6 +937,7 @@ class JSGlobalProxy
     : public TorqueGeneratedJSGlobalProxy<JSGlobalProxy, JSSpecialObject> {
  public:
   inline bool IsDetachedFrom(JSGlobalObject global) const;
+  bool IsDetached() const;
 
   static int SizeWithEmbedderFields(int embedder_field_count);
 
