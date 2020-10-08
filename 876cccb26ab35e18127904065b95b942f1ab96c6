@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae45ad33_57f88e1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-08T16:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b61d30_1e28ffe9",
+      "revId": "876cccb26ab35e18127904065b95b942f1ab96c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45f1cf53_b125ec86",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "773c8a17_4d9a228e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-08T16:30:57Z",
+      "side": 1,
+      "message": "AFAICT, function indices start from 1, so 0 can stand for \"all functions\", is this wrong?",
+      "parentUuid": "45f1cf53_b125ec86",
+      "revId": "876cccb26ab35e18127904065b95b942f1ab96c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ffd78b7_3ca04a09",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-08T16:17:44Z",
       "side": 1,
       "message": "This should only apply for the \"kind() \u003d\u003d kFunction\" case, right? I think we need to restructure the checks here then.",
+      "revId": "876cccb26ab35e18127904065b95b942f1ab96c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a773a04_1b7b3d95",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-08T16:30:57Z",
+      "side": 1,
+      "message": "Yes it should, thanks!",
+      "parentUuid": "9ffd78b7_3ca04a09",
       "revId": "876cccb26ab35e18127904065b95b942f1ab96c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
