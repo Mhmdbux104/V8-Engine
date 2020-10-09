@@ -51,6 +51,24 @@
       "parentUuid": "068e5775_fafb6bf0",
       "revId": "ce78ffa882d622e178c1a403a93566b7b8bcdbee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadcbe50_18c6e769",
+        "filename": "test/mjsunit/regress/regress-crbug-1130213.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-09T09:54:16Z",
+      "side": 1,
+      "message": "I see. That\u0027s a weird implementation though.",
+      "parentUuid": "93976084_971b461e",
+      "revId": "ce78ffa882d622e178c1a403a93566b7b8bcdbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
