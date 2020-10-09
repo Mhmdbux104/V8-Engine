@@ -169,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8dceea_85baa733",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-09T09:36:08Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
+      "parentUuid": "8bba112b_010ed4a0",
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71520444_6f8443ea",
