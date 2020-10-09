@@ -135,7 +135,6 @@ void V8::ShutdownPlatform() {
   CHECK(platform_);
   v8::tracing::TracingCategoryObserver::TearDown();
   v8::base::SetPrintStackTrace(nullptr);
-  platform_ = nullptr;
 }
 
 v8::Platform* V8::GetCurrentPlatform() {
