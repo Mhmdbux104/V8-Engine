@@ -33,6 +33,29 @@
       "message": "Hmm, looks like we need to disable a couple more tests on TurboProp though.",
       "revId": "677c8ae1aa5627205d883b5a16967148934d8a9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8d036f_5dfff926",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-09T12:28:00Z",
+      "side": 1,
+      "message": "I\u0027ve landed this part of the change in https://chromium-review.googlesource.com/c/v8/v8/+/2463228",
+      "range": {
+        "startLine": 152,
+        "startChar": 7,
+        "endLine": 152,
+        "endChar": 18
+      },
+      "revId": "677c8ae1aa5627205d883b5a16967148934d8a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
