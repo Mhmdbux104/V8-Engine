@@ -14,8 +14,10 @@
 #include "src/numbers/conversions.h"
 #include "src/objects/frame-array-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/property-descriptor.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/trap-handler/trap-handler.h"
+#include "src/wasm/baseline/liftoff-assembler.h"
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/value-type.h"
 #include "src/wasm/wasm-code-manager.h"
@@ -211,6 +213,35 @@ RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
   Address entrypoint = native_module->GetCallTargetForFunction(func_index);
 
   return Object(entrypoint);
+}
+
+RUNTIME_FUNCTION(Runtime_WasmCompileWrapper) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
+  CONVERT_ARG_HANDLE_CHECKED(WasmExportedFunctionData, function_data, 1);
+  DCHECK(isolate->context().is_null());
+  isolate->set_context(instance->native_context());
+
+  const wasm::WasmModule* module = instance->module();
+  const int function_index = function_data->function_index();
+  const wasm::WasmFunction function = module->functions[function_index];
+  const wasm::FunctionSig* sig = function.sig;
+  bool is_import = function.imported;
+
+  Handle<Code> wrapper =
+      wasm::JSToWasmWrapperCompilationUnit::JSToWasmWrapperCompilationUnit::
+          CompileSpecificJSToWasmWrapper(isolate, sig, module, is_import);
+
+  function_data->set_wrapper_code(*wrapper);
+
+  MaybeHandle<WasmExternalFunction> maybe_result =
+      WasmInstanceObject::GetWasmExternalFunction(isolate, instance,
+                                                  function_index);
+  Handle<WasmExternalFunction> result = maybe_result.ToHandleChecked();
+  result->set_code(*wrapper);
+
+  return ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_WasmTriggerTierUp) {
