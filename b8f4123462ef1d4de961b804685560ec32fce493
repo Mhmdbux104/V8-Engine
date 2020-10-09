@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e707dc2_de7cbfbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-09T22:35:15Z",
+      "side": 1,
+      "message": "After I made this change I was second guessing whether this is a worthwhile change at all... since it added so many LOC. But it did help me catch a missing case, so I guess it\u0027s good.",
+      "revId": "b8f4123462ef1d4de961b804685560ec32fce493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
