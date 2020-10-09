@@ -33,6 +33,23 @@
       "message": "Hi Toon, could you PTAL at the documentation I added to the fast calls header file? Thanks!",
       "revId": "50df6810b9222bc23034ec753a2bbf337fe170ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905f96aa_2945e473",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-09T09:39:11Z",
+      "side": 1,
+      "message": "Last time we talked about this you presented this as a general fallback mechanism but here the story is again all about error handling. If the feature is meant as a general fallback, you should make that clearer in the explanation here and also change the name \"has_error\" to e.g. \"fallback\".",
+      "revId": "50df6810b9222bc23034ec753a2bbf337fe170ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
