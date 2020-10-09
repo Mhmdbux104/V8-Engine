@@ -90,7 +90,7 @@ const BuiltinMetadata builtin_metadata[] = {BUILTIN_LIST(
 
 BailoutId Builtins::GetContinuationBailoutId(Name name) {
   DCHECK(Builtins::KindOf(name) == TFJ || Builtins::KindOf(name) == TFC ||
-         Builtins::KindOf(name) == TFS);
+         Builtins::KindOf(name) == TFS || Builtins::KindOf(name) == ASM);
   return BailoutId(BailoutId::kFirstBuiltinContinuationId + name);
 }
 
@@ -98,7 +98,8 @@ Builtins::Name Builtins::GetBuiltinFromBailoutId(BailoutId id) {
   int builtin_index = id.ToInt() - BailoutId::kFirstBuiltinContinuationId;
   DCHECK(Builtins::KindOf(builtin_index) == TFJ ||
          Builtins::KindOf(builtin_index) == TFC ||
-         Builtins::KindOf(builtin_index) == TFS);
+         Builtins::KindOf(builtin_index) == TFS ||
+         Builtins::KindOf(builtin_index) == ASM);
   return static_cast<Name>(builtin_index);
 }
 

@@ -68,6 +68,8 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Reduction ReduceBooleanConstructor(Node* node);
   Reduction ReduceCallApiFunction(Node* node,
                                   const SharedFunctionInfoRef& shared);
+  Reduction ReduceCallWasmFunction(Node* node,
+                                   const SharedFunctionInfoRef& shared);
   Reduction ReduceFunctionPrototypeApply(Node* node);
   Reduction ReduceFunctionPrototypeBind(Node* node);
   Reduction ReduceFunctionPrototypeCall(Node* node);
@@ -220,6 +222,9 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
                                  Control control);
 
   bool IsBuiltinOrApiFunction(JSFunctionRef target_ref) const;
+
+  static bool CanInlineJSToWasmCall(
+      const Signature<wasm::ValueType>* wasm_signature);
 
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }

@@ -3206,10 +3206,23 @@ FrameStateDescriptor* GetFrameStateDescriptorInternal(Zone* zone, Node* state) {
     outer_state = GetFrameStateDescriptorInternal(zone, outer_node);
   }
 
-  return zone->New<FrameStateDescriptor>(
-      zone, state_info.type(), state_info.bailout_id(),
-      state_info.state_combine(), parameters, locals, stack,
-      state_info.shared_info(), outer_state);
+  if (state_info.type() == FrameStateType::kJSToWasmBuiltinContinuation) {
+    const JSToWasmFrameStateFunctionInfo* function_info =
+        static_cast<const JSToWasmFrameStateFunctionInfo*>(
+            state_info.function_info());
+    const Signature<wasm::ValueType>* wasm_signature =
+        function_info->signature();
+
+    return zone->New<JSToWasmFrameStateDescriptor>(
+        zone, state_info.type(), state_info.bailout_id(),
+        state_info.state_combine(), parameters, locals, stack,
+        state_info.shared_info(), outer_state, wasm_signature);
+  } else {
+    return zone->New<FrameStateDescriptor>(
+        zone, state_info.type(), state_info.bailout_id(),
+        state_info.state_combine(), parameters, locals, stack,
+        state_info.shared_info(), outer_state);
+  }
 }
 
 }  // namespace

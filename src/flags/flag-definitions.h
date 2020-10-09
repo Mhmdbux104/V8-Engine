@@ -694,6 +694,7 @@ DEFINE_INT(reuse_opt_code_count, 0,
 DEFINE_BOOL(dynamic_map_checks, false,
             "use dynamic map checks when generating code for property accesses "
             "if all handlers in an IC are the same")
+DEFINE_BOOL(experimental_inline_js_wasm_calls, false, "inline JS->Wasm calls")
 
 // Native context independent (NCI) code.
 DEFINE_BOOL(turbo_nci, false,

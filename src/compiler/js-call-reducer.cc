@@ -3458,6 +3458,43 @@ Reduction JSCallReducer::ReduceArraySome(Node* node,
   return ReplaceWithSubgraph(&a, subgraph);
 }
 
+bool JSCallReducer::CanInlineJSToWasmCall(
+    const Signature<wasm::ValueType>* wasm_signature) {
+#if V8_TARGET_ARCH_X64
+  if (wasm_signature->return_count() > 1) {
+    return false;
+  }
+
+  // TODO(paolosev) Is it necessary to check that return type and argument
+  // types are only I32|I64|F32|F64?
+
+  return FLAG_experimental_inline_js_wasm_calls;
+#else
+  return false;
+#endif
+}
+
+Reduction JSCallReducer::ReduceCallWasmFunction(
+    Node* node, const SharedFunctionInfoRef& shared) {
+  DisallowHeapAccessIf no_heap_access(should_disallow_heap_access());
+
+  const Signature<wasm::ValueType>* wasm_signature =
+      shared.wasm_function_signature();
+  if (CanInlineJSToWasmCall(wasm_signature)) {
+    CallParameters const& p = CallParametersOf(node->op());
+    JSWasmCallParameters parameters(wasm_signature, p.feedback());
+    Operator* op = graph()->zone()->New<Operator1<JSWasmCallParameters>>(
+        IrOpcode::kJSWasmCall, Operator::kNoProperties,  // opcode
+        "JSWasmCall",                                    // name
+        parameters.arity(), 1, 1, 1, 1, 2,               // inputs/outputs
+        parameters);                                     // parameter
+    NodeProperties::ChangeOp(node, op);
+
+    return Changed(node);
+  }
+  return NoChange();
+}
+
 Reduction JSCallReducer::ReduceCallApiFunction(
     Node* node, const SharedFunctionInfoRef& shared) {
   DisallowHeapAccessIf no_heap_access(should_disallow_heap_access());
@@ -4518,6 +4555,11 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
   if (shared.function_template_info().has_value()) {
     return ReduceCallApiFunction(node, shared);
   }
+
+  if (shared.wasm_function_signature()) {
+    return ReduceCallWasmFunction(node, shared);
+  }
+
   return NoChange();
 }
 

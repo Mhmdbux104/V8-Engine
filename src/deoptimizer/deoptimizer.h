@@ -40,6 +40,10 @@ class StrongRootsEntry;
 
 enum class BuiltinContinuationMode;
 
+enum class WasmCallReturnType { kVoid, kI32, kI64, kF32, kF64 };
+WasmCallReturnType WasmReturnTypeFromSignature(
+    const Signature<wasm::ValueType>* wasm_signature);
+
 class TranslatedValue {
  public:
   // Allocation-free getter of the value.
@@ -170,6 +174,7 @@ class TranslatedFrame {
     kArgumentsAdaptor,
     kConstructStub,
     kBuiltinContinuation,
+    kJSToWasmBuiltinContinuation,
     kJavaScriptBuiltinContinuation,
     kJavaScriptBuiltinContinuationWithCatch,
     kInvalid
@@ -244,6 +249,9 @@ class TranslatedFrame {
   reference front() { return values_.front(); }
   const_reference front() const { return values_.front(); }
 
+  // Only for Kind == kJSToWasmBuiltinContinuationFrame - TODO(paolosev) ???
+  WasmCallReturnType wasm_call_return_type() const { return return_type_; }
+
  private:
   friend class TranslatedState;
 
@@ -261,6 +269,9 @@ class TranslatedFrame {
                                             int height);
   static TranslatedFrame BuiltinContinuationFrame(
       BailoutId bailout_id, SharedFunctionInfo shared_info, int height);
+  static TranslatedFrame JSToWasmBuiltinContinuationFrame(
+      BailoutId bailout_id, SharedFunctionInfo shared_info, int height,
+      WasmCallReturnType return_type);
   static TranslatedFrame JavaScriptBuiltinContinuationFrame(
       BailoutId bailout_id, SharedFunctionInfo shared_info, int height);
   static TranslatedFrame JavaScriptBuiltinContinuationWithCatchFrame(
@@ -297,6 +308,9 @@ class TranslatedFrame {
   using ValuesContainer = std::deque<TranslatedValue>;
 
   ValuesContainer values_;
+
+  // Only for Kind == kJSToWasmBuiltinContinuationFrame - TODO(paolosev) ???
+  WasmCallReturnType return_type_;
 };
 
 // Auxiliary class for translating deoptimization values.
@@ -865,6 +879,7 @@ class TranslationIterator {
   V(BEGIN)                                             \
   V(INTERPRETED_FRAME)                                 \
   V(BUILTIN_CONTINUATION_FRAME)                        \
+  V(JS_TO_WASM_BUILTIN_CONTINUATION_FRAME)             \
   V(JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME)            \
   V(JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH_FRAME) \
   V(CONSTRUCT_STUB_FRAME)                              \
@@ -918,6 +933,9 @@ class Translation {
                                unsigned height);
   void BeginBuiltinContinuationFrame(BailoutId bailout_id, int literal_id,
                                      unsigned height);
+  void BeginJSToWasmBuiltinContinuationFrame(BailoutId bailout_id,
+                                             int literal_id, unsigned height,
+                                             WasmCallReturnType return_type);
   void BeginJavaScriptBuiltinContinuationFrame(BailoutId bailout_id,
                                                int literal_id, unsigned height);
   void BeginJavaScriptBuiltinContinuationWithCatchFrame(BailoutId bailout_id,
