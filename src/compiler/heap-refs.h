@@ -792,7 +792,6 @@ class ScopeInfoRef : public HeapObjectRef {
   V(bool, construct_as_builtin)                          \
   V(bool, HasBytecodeArray)                              \
   V(bool, is_safe_to_skip_arguments_adaptor)             \
-  V(SharedFunctionInfo::Inlineability, GetInlineability) \
   V(int, StartPosition)                                  \
   V(bool, is_compiled)                                   \
   V(bool, IsUserJavaScript)
@@ -810,6 +809,7 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
 #define DECL_ACCESSOR(type, name) type name() const;
   BROKER_SFI_FIELDS(DECL_ACCESSOR)
 #undef DECL_ACCESSOR
+  SharedFunctionInfo::Inlineability GetInlineability() const;
 
   bool IsInlineable() const {
     return GetInlineability() == SharedFunctionInfo::kIsInlineable;
