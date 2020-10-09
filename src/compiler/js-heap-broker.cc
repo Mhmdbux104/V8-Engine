@@ -4208,7 +4208,7 @@ bool JSFunctionRef::serialized() const {
   return data()->AsJSFunction()->serialized();
 }
 
-JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
+base::Optional<JSArrayRef> SharedFunctionInfoRef::GetTemplateObject(
     TemplateObjectDescriptionRef description, FeedbackSource const& source,
     SerializationPolicy policy) {
   // First, see if we have processed feedback from the vector, respecting
@@ -4222,16 +4222,22 @@ JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
     return feedback.AsTemplateObject().value();
   }
 
-  if (data_->should_access_heap()) {
-    AllowHandleAllocationIfNeeded allow_handle_allocation(data()->kind(),
-                                                          broker()->mode());
-    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
-                                                            broker()->mode());
-    Handle<JSArray> template_object =
+  // TODO(nicohartmann@): Remove FLAG once SFI is kNeverSerialized.
+  if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {
+    AllowHandleAllocationIfNeeded allow_handle_allocation(
+        data()->kind(), broker()->mode(), FLAG_turbo_direct_heap_access);
+    AllowHandleDereferenceIfNeeded allow_handle_dereference(
+        data()->kind(), broker()->mode(), FLAG_turbo_direct_heap_access);
+    base::Optional<JSArray> template_object =
         TemplateObjectDescription::GetTemplateObject(
             isolate(), broker()->target_native_context().object(),
             description.object(), object(), source.slot.ToInt());
-    return JSArrayRef(broker(), template_object);
+    if (template_object.has_value()) {
+      return JSArrayRef(broker(),
+                        broker()->CanonicalPersistentHandle(*template_object));
+    } else if (policy != SerializationPolicy::kSerializeIfNeeded) {
+      return base::nullopt;
+    }
   }
 
   ObjectData* array =
@@ -4241,11 +4247,13 @@ JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
   CHECK_EQ(policy, SerializationPolicy::kSerializeIfNeeded);
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
 
-  Handle<JSArray> template_object =
+  base::Optional<JSArray> template_object =
       TemplateObjectDescription::GetTemplateObject(
           broker()->isolate(), broker()->target_native_context().object(),
           description.object(), object(), source.slot.ToInt());
-  array = broker()->GetOrCreateData(template_object);
+  if (!template_object.has_value()) return base::nullopt;
+
+  array = broker()->GetOrCreateData(*template_object);
   data()->AsSharedFunctionInfo()->SetTemplateObject(source.slot, array);
   return JSArrayRef(broker(), array);
 }

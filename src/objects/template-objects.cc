@@ -15,7 +15,31 @@ namespace v8 {
 namespace internal {
 
 // static
-Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
+base::Optional<JSArray> TemplateObjectDescription::GetTemplateObject(
+    Isolate* isolate, Handle<NativeContext> native_context,
+    Handle<TemplateObjectDescription> description,
+    Handle<SharedFunctionInfo> shared_info, int slot_id) {
+  // Check the template weakmap to see if the template object already exists.
+  HeapObject object = native_context->template_weakmap();
+  if (object.IsUndefined(isolate)) return base::nullopt;
+  EphemeronHashTable template_weakmap = EphemeronHashTable::cast(object);
+
+  uint32_t hash = shared_info->Hash();
+  Object cached_object = template_weakmap.Lookup(shared_info, hash);
+  while (!cached_object.IsTheHole()) {
+    CachedTemplateObject cached_template =
+        CachedTemplateObject::cast(cached_object);
+    if (cached_template.slot_id() == slot_id) {
+      return cached_template.template_object();
+    }
+    cached_object = cached_template.next();
+  }
+
+  return base::nullopt;
+}
+
+// static
+Handle<JSArray> TemplateObjectDescription::GetOrCreateTemplateObject(
     Isolate* isolate, Handle<NativeContext> native_context,
     Handle<TemplateObjectDescription> description,
     Handle<SharedFunctionInfo> shared_info, int slot_id) {

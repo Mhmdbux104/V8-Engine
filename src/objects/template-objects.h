@@ -34,7 +34,11 @@ class TemplateObjectDescription final
     : public TorqueGeneratedTemplateObjectDescription<TemplateObjectDescription,
                                                       Struct> {
  public:
-  static Handle<JSArray> GetTemplateObject(
+  static base::Optional<JSArray> GetTemplateObject(
+      Isolate* isolate, Handle<NativeContext> native_context,
+      Handle<TemplateObjectDescription> description,
+      Handle<SharedFunctionInfo> shared_info, int slot_id);
+  static Handle<JSArray> GetOrCreateTemplateObject(
       Isolate* isolate, Handle<NativeContext> native_context,
       Handle<TemplateObjectDescription> description,
       Handle<SharedFunctionInfo> shared_info, int slot_id);
