@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4659b935_514d2965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-09T16:07:06Z",
+      "side": 1,
+      "message": "I know this change stemmed from my suggestion to emulate std::thread, but seeing it now in the code, I\u0027m not sure it\u0027s a good idea anymore.\nChecking IsJoinable before calling UpdatePriority or NotifiyConcurrencyIncrease feels a bit off since joinability isn\u0027t exactly what we\u0027re interested in checking I guess.\n\nAn alternative I think we should consider is reversing the names.\nCurrently IsCompleted returns true when there are active threads still running. Intuitively I would expect that to be the definition of IsRunning. Similarly, IsRunning becomes false after Join/Cancel, methods who intuitively tell me that the job is done.\n\nwdyt? ",
+      "revId": "6aab436eda7dcfc278e8879641cebfa2472bd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee3ca15_865238b2",
