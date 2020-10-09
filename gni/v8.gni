@@ -133,6 +133,7 @@ if (!is_debug) {
   v8_remove_configs += [
     # Too much performance impact, unclear security benefit.
     "//build/config/compiler:default_init_stack_vars",
+    "//build/config/compiler:cet_shadow_stack",
   ]
 }
 
