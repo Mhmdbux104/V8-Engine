@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57976bc1_6d906a84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-09T09:03:41Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "dfd680dd7499c3fd7f80161276db1a69f8970250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13874d27_0e5f7713",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-09T09:03:41Z",
+      "side": 1,
+      "message": "Please move this instruction inside the if too.",
+      "revId": "dfd680dd7499c3fd7f80161276db1a69f8970250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
