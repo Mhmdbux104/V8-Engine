@@ -103,6 +103,24 @@
       "parentUuid": "597a8d5d_b01ce1be",
       "revId": "50df6810b9222bc23034ec753a2bbf337fe170ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6322dca9_b19db75b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-09T10:21:15Z",
+      "side": 1,
+      "message": "+1 to Georg\u0027s point. If this is how it works in practice I think it makes sense to make it clear in the API. I do think there may be valid usecases where e.g., the fast path is tried first but the fallback is used when allocation ends up being necessary. An example would be an API that probes a cache and if it\u0027s absent needs to extend the cache through allocation.",
+      "parentUuid": "597a8d5d_b01ce1be",
+      "revId": "50df6810b9222bc23034ec753a2bbf337fe170ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
