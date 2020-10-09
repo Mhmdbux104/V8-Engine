@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c46cac0_be4d6323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-09T13:08:34Z",
+      "side": 1,
+      "message": "I could not land the other CL, as it is marked as Work in Progress. Can you lgtm this CL as well?",
+      "revId": "9e2fb94829c956a7091c1f2aeae081af471e3940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
