@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a288b30_55216d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-09T15:27:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6aab436eda7dcfc278e8879641cebfa2472bd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee3ca15_865238b2",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-09T15:27:09Z",
+      "side": 1,
+      "message": "Could please add comments stating the expected invariants around IsCompleted and IsJoinable to highlight the differences?",
+      "range": {
+        "startLine": 239,
+        "startChar": 15,
+        "endLine": 239,
+        "endChar": 25
+      },
+      "revId": "6aab436eda7dcfc278e8879641cebfa2472bd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
