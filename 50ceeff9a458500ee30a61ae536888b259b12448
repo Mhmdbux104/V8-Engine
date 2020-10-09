@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e32e750_e1082ba2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-09T08:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a8f970_4824bde3",
+      "range": {
+        "startLine": 2009,
+        "startChar": 0,
+        "endLine": 2010,
+        "endChar": 39
+      },
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bb7ae11_3a77f908",
@@ -88,6 +112,24 @@
       "writtenOn": "2020-10-08T14:34:45Z",
       "side": 1,
       "message": "Other code has this optimization disabled if reversed JS args are enabled, see https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/wasm-compiler.cc;l\u003d7308;drc\u003d9f0b3413b13dd0b141b71a7cdb3cb396ce9fc3d5. Do we need to do the same here?",
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d27883_8ad8be4d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-09T08:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb7ae11_3a77f908",
       "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +153,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bba112b_010ed4a0",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-09T08:52:08Z",
+      "side": 1,
+      "message": "I agree with both points, but I suggest we should work on them in a separate CL. Adding TODOs for now.",
+      "parentUuid": "5ff1afaf_82199936",
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71520444_6f8443ea",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 6
@@ -122,6 +182,24 @@
       "writtenOn": "2020-10-08T14:34:45Z",
       "side": 1,
       "message": "You can also link to the \"Abort\" builtin, which will abort the process if it gets called. Since that\u0027s also a Code object, you could statically declare the field with type Code.",
+      "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91de488_c12dc026",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-09T08:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71520444_6f8443ea",
       "revId": "50ceeff9a458500ee30a61ae536888b259b12448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
