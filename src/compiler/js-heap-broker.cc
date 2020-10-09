@@ -3333,6 +3333,16 @@ int BytecodeArrayRef::handler_table_size() const {
 
 // Like IF_ACCESS_FROM_HEAP_C but we also allow direct heap access for
 // kSerialized only for methods that we identified to be safe.
+#define IF_ACCESS_FROM_HEAP_WITH_FLAG(result, name)                            \
+  if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {          \
+    AllowHandleAllocationIfNeeded handle_allocation(                           \
+        data_->kind(), broker()->mode(), FLAG_turbo_direct_heap_access);       \
+    AllowHandleDereferenceIfNeeded allow_handle_dereference(                   \
+        data_->kind(), broker()->mode(), FLAG_turbo_direct_heap_access);       \
+    return result##Ref(broker(),                                               \
+                       broker()->CanonicalPersistentHandle(object()->name())); \
+  }
+
 #define IF_ACCESS_FROM_HEAP_WITH_FLAG_C(name)                            \
   if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {    \
     AllowHandleAllocationIfNeeded handle_allocation(                     \
@@ -3346,6 +3356,11 @@ int BytecodeArrayRef::handler_table_size() const {
 // FLAG_turbo_direct_heap_access is true (even for kSerialized). This is because
 // we identified the method to be safe to use direct heap access, but the
 // holder##Data class still needs to be serialized.
+#define BIMODAL_ACCESSOR_WITH_FLAG(holder, result, name)                   \
+  result##Ref holder##Ref::name() const {                                  \
+    IF_ACCESS_FROM_HEAP_WITH_FLAG(result, name);                           \
+    return result##Ref(broker(), ObjectRef::data()->As##holder()->name()); \
+  }
 #define BIMODAL_ACCESSOR_WITH_FLAG_C(holder, result, name) \
   result holder##Ref::name() const {                       \
     IF_ACCESS_FROM_HEAP_WITH_FLAG_C(name);                 \
@@ -3551,10 +3566,10 @@ BIMODAL_ACCESSOR_C(ScopeInfo, bool, HasContextExtensionSlot)
 BIMODAL_ACCESSOR_C(ScopeInfo, bool, HasOuterScopeInfo)
 BIMODAL_ACCESSOR(ScopeInfo, ScopeInfo, OuterScopeInfo)
 
-BIMODAL_ACCESSOR_C(SharedFunctionInfo, int, builtin_id)
-BIMODAL_ACCESSOR(SharedFunctionInfo, BytecodeArray, GetBytecodeArray)
+BIMODAL_ACCESSOR_WITH_FLAG_C(SharedFunctionInfo, int, builtin_id)
+BIMODAL_ACCESSOR_WITH_FLAG(SharedFunctionInfo, BytecodeArray, GetBytecodeArray)
 #define DEF_SFI_ACCESSOR(type, name) \
-  BIMODAL_ACCESSOR_C(SharedFunctionInfo, type, name)
+  BIMODAL_ACCESSOR_WITH_FLAG_C(SharedFunctionInfo, type, name)
 BROKER_SFI_FIELDS(DEF_SFI_ACCESSOR)
 #undef DEF_SFI_ACCESSOR
 
@@ -4208,7 +4223,7 @@ bool JSFunctionRef::serialized() const {
   return data()->AsJSFunction()->serialized();
 }
 
-JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
+base::Optional<JSArrayRef> SharedFunctionInfoRef::GetTemplateObject(
     TemplateObjectDescriptionRef description, FeedbackSource const& source,
     SerializationPolicy policy) {
   // First, see if we have processed feedback from the vector, respecting
@@ -4222,16 +4237,22 @@ JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
     return feedback.AsTemplateObject().value();
   }
 
-  if (data_->should_access_heap()) {
-    AllowHandleAllocationIfNeeded allow_handle_allocation(data()->kind(),
-                                                          broker()->mode());
-    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
-                                                            broker()->mode());
-    Handle<JSArray> template_object =
-        TemplateObjectDescription::GetTemplateObject(
+  // TODO(nicohartmann@): Remove FLAG once SFI is kNeverSerialized.
+  if (data_->should_access_heap() || FLAG_turbo_direct_heap_access) {
+    AllowHandleAllocationIfNeeded allow_handle_allocation(
+        data()->kind(), broker()->mode(), FLAG_turbo_direct_heap_access);
+    AllowHandleDereferenceIfNeeded allow_handle_dereference(
+        data()->kind(), broker()->mode(), FLAG_turbo_direct_heap_access);
+    base::Optional<JSArray> maybe_template_object =
+        TemplateObjectDescription::GetTemplateObjectIfExists(
             isolate(), broker()->target_native_context().object(),
             description.object(), object(), source.slot.ToInt());
-    return JSArrayRef(broker(), template_object);
+    if (maybe_template_object.has_value()) {
+      return JSArrayRef(broker(), broker()->CanonicalPersistentHandle(
+                                      *maybe_template_object));
+    } else if (policy != SerializationPolicy::kSerializeIfNeeded) {
+      return base::nullopt;
+    }
   }
 
   ObjectData* array =
@@ -4251,6 +4272,9 @@ JSArrayRef SharedFunctionInfoRef::GetTemplateObject(
 }
 
 void SharedFunctionInfoRef::SerializeFunctionTemplateInfo() {
+  // TODO(nicohartmann@): Remove FLAG once SharedFunctionInfo is
+  // kNeverSerialized.
+  if (FLAG_turbo_direct_heap_access) return;
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsSharedFunctionInfo()->SerializeFunctionTemplateInfo(broker());
@@ -4264,7 +4288,9 @@ void SharedFunctionInfoRef::SerializeScopeInfoChain() {
 
 base::Optional<FunctionTemplateInfoRef>
 SharedFunctionInfoRef::function_template_info() const {
-  if (data_->should_access_heap()) {
+  // TODO(nicohartmann@): Remove FLAG once SharedFunctionInfo is
+  // kNeverSerialized.
+  if (FLAG_turbo_direct_heap_access || data_->should_access_heap()) {
     if (object()->IsApiFunction()) {
       return FunctionTemplateInfoRef(
           broker(), broker()->CanonicalPersistentHandle(
@@ -4279,16 +4305,18 @@ SharedFunctionInfoRef::function_template_info() const {
 }
 
 int SharedFunctionInfoRef::context_header_size() const {
-  IF_ACCESS_FROM_HEAP_C(scope_info().ContextHeaderLength);
+  IF_ACCESS_FROM_HEAP_WITH_FLAG_C(scope_info().ContextHeaderLength);
   return data()->AsSharedFunctionInfo()->context_header_size();
 }
 
 ScopeInfoRef SharedFunctionInfoRef::scope_info() const {
-  if (data_->should_access_heap()) {
-    AllowHandleAllocationIfNeeded allow_handle_allocation(data()->kind(),
-                                                          broker()->mode());
-    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
-                                                            broker()->mode());
+  // TODO(nicohartmann@): Remove FLAG once SharedFunctionInfo is
+  // kNeverSerialized.
+  if (FLAG_turbo_direct_heap_access || data_->should_access_heap()) {
+    AllowHandleAllocationIfNeeded allow_handle_allocation(
+        data()->kind(), broker()->mode(), FLAG_turbo_direct_heap_access);
+    AllowHandleDereferenceIfNeeded allow_handle_dereference(
+        data()->kind(), broker()->mode(), FLAG_turbo_direct_heap_access);
     return ScopeInfoRef(
         broker(), broker()->CanonicalPersistentHandle(object()->scope_info()));
   }
