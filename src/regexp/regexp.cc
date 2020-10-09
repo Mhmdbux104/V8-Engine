@@ -182,9 +182,10 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
 
   bool has_been_compiled = false;
 
-  if (FLAG_enable_experimental_regexp_engine &&
-      ExperimentalRegExp::CanBeHandled(parse_result.tree, flags,
-                                       parse_result.capture_count)) {
+  if (FLAG_enable_experimental_regexp_engine || (flags & JSRegExp::kLinear)) {
+    // TODO(mbid): Generate appropriate error message for this.
+    CHECK(ExperimentalRegExp::CanBeHandled(parse_result.tree, flags,
+                                           parse_result.capture_count));
     ExperimentalRegExp::Initialize(isolate, re, pattern, flags,
                                    parse_result.capture_count);
     has_been_compiled = true;
