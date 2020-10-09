@@ -116,6 +116,24 @@
       "parentUuid": "f5661f1f_a9bcfc56",
       "revId": "730ab1aff3a89d3e802cd7431a89c11e7d8e6398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62645d4f_e31133bf",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-09T17:41:02Z",
+      "side": 1,
+      "message": "Checking `FLAG_print_wasm_code_function_index \u003d\u003d -1` is wrong, since that\u0027s the default value :)",
+      "parentUuid": "9ff524b1_e132ecef",
+      "revId": "730ab1aff3a89d3e802cd7431a89c11e7d8e6398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
