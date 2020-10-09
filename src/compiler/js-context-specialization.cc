@@ -27,6 +27,8 @@ Reduction JSContextSpecialization::Reduce(Node* node) {
       return ReduceJSStoreContext(node);
     case IrOpcode::kJSGetImportMeta:
       return ReduceJSGetImportMeta(node);
+    case IrOpcode::kJSLoadNamedFromSuper:
+      return ReduceJSLoadNamedFromSuper(node);
     default:
       break;
   }
@@ -274,6 +276,21 @@ Reduction JSContextSpecialization::ReduceJSGetImportMeta(Node* node) {
     // replace the operator with a runtime call.
     return NoChange();
   }
+}
+
+Reduction JSContextSpecialization::ReduceJSLoadNamedFromSuper(Node* node) {
+  printf("JSContextSpecialization::ReduceJSLoadNamedFromSuper\n");
+  Handle<JSFunction> function;
+  if (closure().ToHandle(&function)) {
+    const InternalIndex kHomeObjectIndex(JSFunction::kMaybeHomeObjectDescriptorIndex);
+    printf("got jsfunction\n");
+    function->Print();
+    DCHECK_EQ(function->map().instance_descriptors().GetKey(kHomeObjectIndex),
+        ReadOnlyRoots(isolate()).home_object_symbol());
+    printf("instance descriptors\n");
+    function->map().instance_descriptors().Print();
+  }
+  return NoChange();
 }
 
 Isolate* JSContextSpecialization::isolate() const {
