@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "972beb4c_0200b351",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-09T09:00:35Z",
+      "side": 1,
+      "message": "nit: compatible",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "9490125dc00b24b33ead41089cd7b1020ccff94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f722eeee_ad8c4dcc",
@@ -31,6 +54,46 @@
       "writtenOn": "2020-10-09T02:38:18Z",
       "side": 1,
       "message": "Makes sense. We could perhaps have a bug to enable it eventually?",
+      "revId": "9490125dc00b24b33ead41089cd7b1020ccff94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10fe587_be6e5dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-09T09:00:35Z",
+      "side": 1,
+      "message": "Tentative lgtm, for when the Chromium side has landed and rolled into V8.",
+      "revId": "9490125dc00b24b33ead41089cd7b1020ccff94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c7a161_0af6614e",
+        "filename": "gni/v8.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-09T09:00:35Z",
+      "side": 1,
+      "message": "Note that the CL description talks about component builds (usually in debug mode), while this affects only release, which is by default not a component build.",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 13
+      },
       "revId": "9490125dc00b24b33ead41089cd7b1020ccff94a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
