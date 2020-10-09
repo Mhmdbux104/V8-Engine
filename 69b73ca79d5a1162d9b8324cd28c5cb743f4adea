@@ -334,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f085c9_84a0b2b4",
+        "filename": "src/common/external-pointer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2020-10-09T08:44:28Z",
+      "side": 1,
+      "message": "Sounds good! I made it an enum now. Since it seems the enum must be defined in v8-internal.h, this also allows removing the duplicated constants in Internals all-together, so I did that as well.",
+      "parentUuid": "3cb97b61_eff353d3",
+      "range": {
+        "startLine": 14,
+        "startChar": 29,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee441b4b_18c09064",
