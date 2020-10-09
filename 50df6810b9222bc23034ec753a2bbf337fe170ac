@@ -121,6 +121,24 @@
       "parentUuid": "597a8d5d_b01ce1be",
       "revId": "50df6810b9222bc23034ec753a2bbf337fe170ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6470076_ca267cf1",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-09T14:31:53Z",
+      "side": 1,
+      "message": "Thanks for the comments. Renamed the flag to \"fallback\" and updated the docs, PTAL again.",
+      "parentUuid": "6322dca9_b19db75b",
+      "revId": "50df6810b9222bc23034ec753a2bbf337fe170ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
