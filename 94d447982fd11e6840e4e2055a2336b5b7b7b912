@@ -16,6 +16,23 @@
       "message": "I guess you checked debug builds :) ",
       "revId": "94d447982fd11e6840e4e2055a2336b5b7b7b912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef6cad2_fc5c2ec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-09T08:04:46Z",
+      "side": 1,
+      "message": "Thanks for fixing it!",
+      "revId": "94d447982fd11e6840e4e2055a2336b5b7b7b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
