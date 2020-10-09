@@ -16,6 +16,46 @@
       "message": "Simon PTAL, another one with a suggestion by Alex",
       "revId": "9e9f5e2306ccad42de41040e4880f0c797b2c63a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46d919f_bb4df29b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-09T05:22:50Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "9e9f5e2306ccad42de41040e4880f0c797b2c63a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1b41bd_0bec9863",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-09T05:22:50Z",
+      "side": 1,
+      "message": "nit: Wdyt about giving this a named constant? Something like `kMinIterationDuration`?",
+      "range": {
+        "startLine": 2226,
+        "startChar": 40,
+        "endLine": 2226,
+        "endChar": 41
+      },
+      "revId": "9e9f5e2306ccad42de41040e4880f0c797b2c63a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
