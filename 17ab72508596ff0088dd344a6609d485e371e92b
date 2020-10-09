@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55aa4ec8_54501129",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-09T16:51:26Z",
+      "side": 1,
+      "message": "Done, the default in patchset 24 is false.  The diff from patchset 23 to 24 is just that the default is toggled from true to false, so the tryjobs on 23 ran with the flag enabled.  If we don\u0027t flip the default to true in the near feature on a separate CL, then we should probably think about adding a test variant for the fallback mechanism.",
+      "parentUuid": "2a735eab_52c3172a",
+      "revId": "17ab72508596ff0088dd344a6609d485e371e92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bbaebb8_4ee68d2f",

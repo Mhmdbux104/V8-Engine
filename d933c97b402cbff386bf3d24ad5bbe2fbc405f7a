@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c777df3c_f2472bb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-09T16:51:26Z",
+      "side": 1,
+      "message": "About the benchmark thing:  It should barely affect those at unless they run patterns that exhibit catastrophic backtracking.  What is somewhat slower now is irregexp compilation, because it first checks whether the pattern could be handled by the experimental engine.  I haven\u0027t benchmarked though.",
+      "parentUuid": "79d878ac_2df44d5e",
+      "revId": "d933c97b402cbff386bf3d24ad5bbe2fbc405f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "32324683_601d9a9c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 17
