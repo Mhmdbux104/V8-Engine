@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f722eeee_ad8c4dcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306855
+      },
+      "writtenOn": "2020-10-09T00:46:39Z",
+      "side": 1,
+      "message": "It\u0027s red because https://chromium-review.googlesource.com/c/chromium/src/+/2454988 is not merged",
+      "revId": "9490125dc00b24b33ead41089cd7b1020ccff94a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
