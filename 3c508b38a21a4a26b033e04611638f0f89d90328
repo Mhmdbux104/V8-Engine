@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a2b87f_9f5c680c",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-09T16:13:25Z",
+      "side": 1,
+      "message": "Hello,\n\nAfter this CL we are getting a DCHECK failure on s390x in this line:\nhttps://github.com/v8/v8/blob/master/src/codegen/s390/assembler-s390-inl.h#L236\n\nrmode_ is of type \"RelativeCodeTarget\" which doesn\u0027t seem to be part of this check on any other architecture. Are there change we need to make to s390x or this behaviour is expected?",
+      "revId": "3c508b38a21a4a26b033e04611638f0f89d90328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
