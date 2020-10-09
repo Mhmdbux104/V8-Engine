@@ -56,6 +56,7 @@ class V8_EXPORT_PRIVATE JSContextSpecialization final : public AdvancedReducer {
   Reduction ReduceJSLoadContext(Node* node);
   Reduction ReduceJSStoreContext(Node* node);
   Reduction ReduceJSGetImportMeta(Node* node);
+  Reduction ReduceJSLoadNamedFromSuper(Node* node);
 
   Reduction SimplifyJSStoreContext(Node* node, Node* new_context,
                                    size_t new_depth);
