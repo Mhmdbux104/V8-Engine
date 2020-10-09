@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "394b1241_1238336c",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-09T07:51:32Z",
+      "side": 1,
+      "message": "api.cc is the right place.",
+      "parentUuid": "0fc63b6a_78fceb73",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 60
+      },
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66d3f97f_17d0d5a9",
@@ -276,6 +300,30 @@
       "side": 1,
       "message": "I had it this way at first, then changed it because I didn\u0027t really like having to do the shifting in different places (in the c++ implementations and the various compiler implementations). I don\u0027t have strong feelings about this and am happy to make it an enum + add the shifting to the encoding/decoding code. I can probably also make it `enum ExternalPointerTag : Address { kArrayBufferBackingStoreTag \u003d 1 \u003c\u003c 48; ...}` and that way have the enum values be shifted by 48 already. Then it would be pretty much how it is now but the values would be part of an enum instead of being standalone constants. Let me know what you prefer!",
       "parentUuid": "7d58069b_2cca86cd",
+      "range": {
+        "startLine": 14,
+        "startChar": 29,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "69b73ca79d5a1162d9b8324cd28c5cb743f4adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb97b61_eff353d3",
+        "filename": "src/common/external-pointer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-09T07:51:32Z",
+      "side": 1,
+      "message": "I see. Then `enum ExternalPointerTag : Address { kArrayBufferBackingStoreTag \u003d 1 \u003c\u003c 48; ...}` sounds like the best option.\n\nThe advantage of having an enum is that the values are grouped together and we get compiler support for case distinction.",
+      "parentUuid": "1f6a4b90_eef91e40",
       "range": {
         "startLine": 14,
         "startChar": 29,
