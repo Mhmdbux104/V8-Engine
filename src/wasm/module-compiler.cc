@@ -636,12 +636,12 @@ class CompilationStateImpl {
   // Events that already happened.
   base::EnumSet<CompilationEvent> finished_events_;
 
-  int outstanding_baseline_units_ = 0;
-  int outstanding_export_wrappers_ = 0;
-  int outstanding_top_tier_functions_ = 0;
+  std::atomic<size_t> outstanding_baseline_units_{0};
+  std::atomic<size_t> outstanding_export_wrappers_{0};
+  std::atomic<size_t> outstanding_top_tier_functions_{0};
   std::vector<uint8_t> compilation_progress_;
 
-  int outstanding_recompilation_functions_ = 0;
+  std::atomic<size_t> outstanding_recompilation_functions_{0};
   TieringState tiering_state_ = kTieredUp;
 
   // End of fields protected by {callbacks_mutex_}.
@@ -1316,9 +1316,9 @@ void InitializeCompilationUnits(Isolate* isolate, NativeModule* native_module) {
   int num_export_wrappers =
       AddExportWrapperUnits(isolate, isolate->wasm_engine(), native_module,
                             &builder, WasmFeatures::FromIsolate(isolate));
+  builder.Commit();
   compilation_state->InitializeCompilationProgress(
       lazy_module, num_import_wrappers, num_export_wrappers);
-  builder.Commit();
 }
 
 bool MayCompriseLazyFunctions(const WasmModule* module,
@@ -2659,9 +2659,9 @@ void CompilationStateImpl::InitializeCompilationProgress(
   auto* module = native_module_->module();
 
   base::MutexGuard guard(&callbacks_mutex_);
-  DCHECK_EQ(0, outstanding_baseline_units_);
-  DCHECK_EQ(0, outstanding_export_wrappers_);
-  DCHECK_EQ(0, outstanding_top_tier_functions_);
+  DCHECK_EQ(0U, outstanding_baseline_units_);
+  DCHECK_EQ(0U, outstanding_export_wrappers_);
+  DCHECK_EQ(0U, outstanding_top_tier_functions_);
   compilation_progress_.reserve(module->num_declared_functions);
   int start = module->num_imported_functions;
   int end = start + module->num_declared_functions;
@@ -2708,7 +2708,7 @@ void CompilationStateImpl::InitializeCompilationProgress(
   }
   DCHECK_IMPLIES(lazy_module, outstanding_baseline_units_ == 0);
   DCHECK_IMPLIES(lazy_module, outstanding_top_tier_functions_ == 0);
-  DCHECK_LE(0, outstanding_baseline_units_);
+  DCHECK_LE(0U, outstanding_baseline_units_);
   DCHECK_LE(outstanding_baseline_units_, outstanding_top_tier_functions_);
   outstanding_baseline_units_ += num_import_wrappers;
   outstanding_export_wrappers_ = num_export_wrappers;
@@ -2953,17 +2953,17 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
       // Check whether required baseline or top tier are reached.
       if (reached_tier < required_baseline_tier &&
           required_baseline_tier <= code->tier()) {
-        DCHECK_GT(outstanding_baseline_units_, 0);
+        DCHECK_GT(outstanding_baseline_units_, 0U);
         outstanding_baseline_units_--;
       }
       if (reached_tier < required_top_tier &&
           required_top_tier <= code->tier()) {
-        DCHECK_GT(outstanding_top_tier_functions_, 0);
+        DCHECK_GT(outstanding_top_tier_functions_, 0U);
         outstanding_top_tier_functions_--;
       }
 
       if (V8_UNLIKELY(MissingRecompilationField::decode(function_progress))) {
-        DCHECK_LT(0, outstanding_recompilation_functions_);
+        DCHECK_LT(0U, outstanding_recompilation_functions_.load());
         // If tiering up, accept any TurboFan code. For tiering down, look at
         // the {for_debugging} flag. The tier can be Liftoff or TurboFan and is
         // irrelevant here. In particular, we want to ignore any outstanding
@@ -2986,7 +2986,7 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
         compilation_progress_[slot_index] = ReachedTierField::update(
             compilation_progress_[slot_index], code->tier());
       }
-      DCHECK_LE(0, outstanding_baseline_units_);
+      DCHECK_LE(0U, outstanding_baseline_units_);
     }
   }
 
@@ -2996,7 +2996,7 @@ void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
 void CompilationStateImpl::OnFinishedJSToWasmWrapperUnits(int num) {
   if (num == 0) return;
   base::MutexGuard guard(&callbacks_mutex_);
-  DCHECK_GE(outstanding_export_wrappers_, num);
+  DCHECK_GE(outstanding_export_wrappers_, static_cast<size_t>(num));
   outstanding_export_wrappers_ -= num;
   TriggerCallbacks();
 }
@@ -3172,13 +3172,10 @@ void CompilationStateImpl::ScheduleCompileJobForNewUnits() {
 }
 
 size_t CompilationStateImpl::NumOutstandingCompilations() const {
-  size_t next_wrapper = js_to_wasm_wrapper_id_.load(std::memory_order_relaxed);
-  size_t outstanding_wrappers =
-      next_wrapper >= js_to_wasm_wrapper_units_.size()
-          ? 0
-          : js_to_wasm_wrapper_units_.size() - next_wrapper;
-  size_t outstanding_functions = compilation_unit_queues_.GetTotalSize();
-  return outstanding_wrappers + outstanding_functions;
+  return outstanding_recompilation_functions_.load(std::memory_order_relaxed) +
+         outstanding_baseline_units_.load(std::memory_order_relaxed) +
+         outstanding_export_wrappers_.load(std::memory_order_relaxed) +
+         outstanding_top_tier_functions_.load(std::memory_order_relaxed);
 }
 
 void CompilationStateImpl::SetError() {
