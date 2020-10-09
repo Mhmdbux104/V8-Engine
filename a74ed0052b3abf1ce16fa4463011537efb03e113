@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3244eb8a_15c6398c",
+        "filename": "src/builtins/accessors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-09T11:07:26Z",
+      "side": 1,
+      "message": "Now that you\u0027re passing around the isolate you could also use it here.",
+      "revId": "a74ed0052b3abf1ce16fa4463011537efb03e113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
