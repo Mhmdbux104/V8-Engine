@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4ad345_6ab851a7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-09T12:07:10Z",
+      "side": 1,
+      "message": "To fix the gc-stress issue, just move this (unconditionally) before the check for typed ref. Otherwise there is a point in time where the function_data object is not fully set up, but GC might be triggered which will validate that there is a Code object in the wasm_to_js_wrapper field.",
+      "revId": "da3c731894d3b15b39e3928e7c3d6aa804293236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
