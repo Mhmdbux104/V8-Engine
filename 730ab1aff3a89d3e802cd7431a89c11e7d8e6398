@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2266f6_4fff98d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-09T09:14:02Z",
+      "side": 1,
+      "message": "Thanks, LGTM with last suggestions.",
+      "revId": "730ab1aff3a89d3e802cd7431a89c11e7d8e6398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e53e39b_2081468f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-09T09:14:02Z",
+      "side": 1,
+      "message": "nit: other comments are lower case. Please also fix the one above and the one below while you are at it.",
+      "range": {
+        "startLine": 879,
+        "startChar": 12,
+        "endLine": 879,
+        "endChar": 17
+      },
+      "revId": "730ab1aff3a89d3e802cd7431a89c11e7d8e6398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efa6a6e_e959c4cf",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-09T09:14:02Z",
+      "side": 1,
+      "message": "Ok, last suggestion on this CL ;)\nWouldn\u0027t it be nicer if --print-wasm-code-function-index would work stand-alone, without also adding --print-wasm-code? So the logic could be:\n\nif (FLAG_print_code || (kind() \u003d\u003d kFunction\n      ? (FLAG_print_wasm_code || FLAG_print_wasm_code_function_index \u003d\u003d index())\n      : FLAG_print_wasm_stub_code)) {\n  Print(name);\n}\n\nI.e. --print-code prints everything, --print-wasm-code prints all wasm functions, --print-wasm-code-function-index prints a selected wasm function.",
+      "revId": "730ab1aff3a89d3e802cd7431a89c11e7d8e6398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
