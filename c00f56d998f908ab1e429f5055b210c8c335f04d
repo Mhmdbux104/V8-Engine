@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47735f6_b8eacf14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-09T09:11:16Z",
+      "side": 1,
+      "message": "ptal\n\nIt was one of the two CLs reverted speculatively due to canary crashes.\n\nI think this one is safe because it just moves code without any changes.",
+      "revId": "c00f56d998f908ab1e429f5055b210c8c335f04d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
