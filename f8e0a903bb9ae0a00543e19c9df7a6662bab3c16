@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dbfb41d_61b0648a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-09T09:20:32Z",
+      "side": 1,
+      "message": "This makes tools on beta compatible with the current infra side.",
+      "revId": "f8e0a903bb9ae0a00543e19c9df7a6662bab3c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
