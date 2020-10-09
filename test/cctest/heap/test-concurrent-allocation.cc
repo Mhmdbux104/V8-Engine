@@ -51,7 +51,7 @@ class ConcurrentAllocationThread final : public v8::base::Thread {
         pending_(pending) {}
 
   void Run() override {
-    LocalHeap local_heap(heap_);
+    LocalHeap local_heap(heap_, LocalHeap::ThreadKind::Background);
     UnparkedScope unparked_scope(&local_heap);
 
     for (int i = 0; i < kNumIterations; i++) {
@@ -119,7 +119,7 @@ class LargeObjectConcurrentAllocationThread final : public v8::base::Thread {
         pending_(pending) {}
 
   void Run() override {
-    LocalHeap local_heap(heap_);
+    LocalHeap local_heap(heap_, LocalHeap::ThreadKind::Background);
     UnparkedScope unparked_scope(&local_heap);
     const size_t kLargeObjectSize = kMaxRegularHeapObjectSize * 2;
 
@@ -187,7 +187,7 @@ class ConcurrentBlackAllocationThread final : public v8::base::Thread {
         sema_marking_started_(sema_marking_started) {}
 
   void Run() override {
-    LocalHeap local_heap(heap_);
+    LocalHeap local_heap(heap_, LocalHeap::ThreadKind::Background);
     UnparkedScope unparked_scope(&local_heap);
 
     for (int i = 0; i < kNumIterations; i++) {
@@ -267,7 +267,7 @@ class ConcurrentWriteBarrierThread final : public v8::base::Thread {
         value_(value) {}
 
   void Run() override {
-    LocalHeap local_heap(heap_);
+    LocalHeap local_heap(heap_, LocalHeap::ThreadKind::Background);
     UnparkedScope unparked_scope(&local_heap);
     fixed_array_.set(0, value_);
   }
@@ -329,7 +329,7 @@ class ConcurrentRecordRelocSlotThread final : public v8::base::Thread {
         value_(value) {}
 
   void Run() override {
-    LocalHeap local_heap(heap_);
+    LocalHeap local_heap(heap_, LocalHeap::ThreadKind::Background);
     UnparkedScope unparked_scope(&local_heap);
     int mode_mask = RelocInfo::EmbeddedObjectModeMask();
     for (RelocIterator it(code_, mode_mask); !it.done(); it.next()) {

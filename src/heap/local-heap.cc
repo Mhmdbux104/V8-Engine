@@ -24,9 +24,10 @@ thread_local LocalHeap* current_local_heap = nullptr;
 
 LocalHeap* LocalHeap::Current() { return current_local_heap; }
 
-LocalHeap::LocalHeap(Heap* heap,
+LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
                      std::unique_ptr<PersistentHandles> persistent_handles)
     : heap_(heap),
+      is_main_thread_(kind == LocalHeap::ThreadKind::Main),
       state_(ThreadState::Parked),
       safepoint_requested_(false),
       allocation_failed_(false),
