@@ -18,6 +18,36 @@
  *                              &v8::CFunction::Make(FastMethod));
  * \endcode
  *
+ * By default, fast calls are limited by the following requirements, which
+ * the embedder should enforce themselves:
+ *   - they should not allocate on the JS heap;
+ *   - they should not trigger JS execution.
+ * To enforce them, the embedder could use the existing
+ * v8::Isolate::DisallowJavascriptExecutionScope and a utility similar to
+ * Blink's NoAllocationScope:
+ * https://source.chromium.org/chromium/chromium/src/+/master:v8/src/heap/cppgc/object-allocator.h;l=34
+ *
+ * Due to these limitations, it's not directly possible to report errors by
+ * throwing a JS exception. There is an alternative way of creating fast calls
+ * that supports error reporting. When one creates the fast method by using
+ * CFunction::MakeWithErrorSupport instead of CFunction::Make, the fast
+ * callback gets as last parameter an output variable, which is capable of
+ * reporting errors back to V8. So one might declare their method like:
+ *
+ * \code
+ *    void FastMethodWithPossibleError(int param, bool* has_error);
+ * \endcode
+ *
+ * If the callback wants to signal an error condition, it must write a non-zero
+ * value to the has_error output variable and do an early return from the fast
+ * method. Then V8 checks the value of has_error and if it contains a non-zero,
+ * V8 falls back to executing the SlowCallback, which is capable of
+ * reporting the error (either by throwing a JS exception or logging to the
+ * console). It's the embedder's responsibility to ensure that the fast
+ * callback is idempotent up to the point where error conditions are checked,
+ * because otherwise executing the slow callback might produce visible
+ * side-effects twice.
+ *
  * An example for custom embedder type support might employ a way to wrap/
  * unwrap various C++ types in JSObject instances, e.g:
  *
