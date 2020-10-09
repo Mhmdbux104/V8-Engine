@@ -85,6 +85,24 @@
       "parentUuid": "905f96aa_2945e473",
       "revId": "50df6810b9222bc23034ec753a2bbf337fe170ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97030b99_307c4ab2",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-09T10:20:59Z",
+      "side": 1,
+      "message": "Okay, I take my words back.\n\nAfter discussing this further with Toon, we realised there is a realistic scenario where an embedder might want to have a fast path that doesn\u0027t allocate, and a slow fallback path that does. So my plan now is to rename the flag to `fallback` and the `MakeWithErrorSupport` to `MakeWithFallbackSupport`, WDYT?",
+      "parentUuid": "597a8d5d_b01ce1be",
+      "revId": "50df6810b9222bc23034ec753a2bbf337fe170ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
