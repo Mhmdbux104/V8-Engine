@@ -794,8 +794,7 @@ constexpr base::AddressRegion WasmCodeAllocator::kUnrestrictedRegion;
 NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
                            VirtualMemory code_space,
                            std::shared_ptr<const WasmModule> module,
-                           std::shared_ptr<Counters> async_counters,
-                           std::shared_ptr<NativeModule>* shared_this)
+                           std::shared_ptr<Counters> async_counters)
     : code_allocator_(engine->code_manager(), std::move(code_space),
                       async_counters),
       enabled_features_(enabled),
@@ -805,13 +804,7 @@ NativeModule::NativeModule(WasmEngine* engine, const WasmFeatures& enabled,
       engine_(engine),
       use_trap_handler_(trap_handler::IsTrapHandlerEnabled() ? kUseTrapHandler
                                                              : kNoTrapHandler) {
-  // We receive a pointer to an empty {std::shared_ptr}, and install ourselve
-  // there.
-  DCHECK_NOT_NULL(shared_this);
-  DCHECK_NULL(*shared_this);
-  shared_this->reset(this);
-  compilation_state_ =
-      CompilationState::New(*shared_this, std::move(async_counters));
+  compilation_state_ = CompilationState::New(this, std::move(async_counters));
   DCHECK_NOT_NULL(module_);
   if (module_->num_declared_functions > 0) {
     code_table_ =
@@ -1827,11 +1820,9 @@ std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   Address start = code_space.address();
   size_t size = code_space.size();
   Address end = code_space.end();
-  std::shared_ptr<NativeModule> ret;
-  new NativeModule(engine, enabled, std::move(code_space), std::move(module),
-                   isolate->async_counters(), &ret);
-  // The constructor initialized the shared_ptr.
-  DCHECK_NOT_NULL(ret);
+  std::shared_ptr<NativeModule> ret = std::make_shared<NativeModule>(
+      engine, enabled, std::move(code_space), std::move(module),
+      isolate->async_counters());
   TRACE_HEAP("New NativeModule %p: Mem: %" PRIuPTR ",+%zu\n", ret.get(), start,
              size);
 
