@@ -672,14 +672,14 @@ class CompilationStateImpl {
   std::vector<std::shared_ptr<JSToWasmWrapperCompilationUnit>>
       js_to_wasm_wrapper_units_;
 
+  std::unique_ptr<JobHandle> current_compile_job_;
+
   // This mutex protects all information of this {CompilationStateImpl} which is
   // being accessed concurrently.
   mutable base::Mutex mutex_;
 
   //////////////////////////////////////////////////////////////////////////////
   // Protected by {mutex_}:
-
-  std::shared_ptr<JobHandle> current_compile_job_;
 
   // Features detected to be used in this module. Features can be detected
   // as a module is being compiled.
@@ -2747,6 +2747,8 @@ CompilationStateImpl::CompilationStateImpl(
 
 void CompilationStateImpl::CancelCompilation() {
   background_compile_token_->Cancel();
+  if (current_compile_job_ && current_compile_job_->IsRunning())
+    current_compile_job_->CancelAndDetach();
   // No more callbacks after abort.
   base::MutexGuard callbacks_guard(&callbacks_mutex_);
   callbacks_.clear();
@@ -3191,7 +3193,6 @@ void CompilationStateImpl::ScheduleCompileJobForNewUnits() {
   // TODO(wasm): Lower priority for TurboFan-only jobs.
   current_compile_job_ = V8::GetCurrentPlatform()->PostJob(
       TaskPriority::kUserVisible, std::move(new_compile_job));
-  native_module_->engine()->ShepherdCompileJobHandle(current_compile_job_);
 }
 
 size_t CompilationStateImpl::NumOutstandingCompilations() const {

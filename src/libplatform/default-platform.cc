@@ -103,13 +103,7 @@ DefaultPlatform::DefaultPlatform(
   }
 }
 
-DefaultPlatform::~DefaultPlatform() {
-  base::MutexGuard guard(&lock_);
-  if (worker_threads_task_runner_) worker_threads_task_runner_->Terminate();
-  for (const auto& it : foreground_task_runner_map_) {
-    it.second->Terminate();
-  }
-}
+DefaultPlatform::~DefaultPlatform() { TearDown(); }
 
 namespace {
 
@@ -137,6 +131,16 @@ void DefaultPlatform::SetTimeFunctionForTesting(
   time_function_for_testing_ = time_function;
   // The time function has to be right after the construction of the platform.
   DCHECK(foreground_task_runner_map_.empty());
+}
+
+void DefaultPlatform::TearDown() {
+  base::MutexGuard guard(&lock_);
+  if (worker_threads_task_runner_) worker_threads_task_runner_->Terminate();
+  worker_threads_task_runner_.reset();
+  for (const auto& it : foreground_task_runner_map_) {
+    it.second->Terminate();
+  }
+  foreground_task_runner_map_.clear();
 }
 
 bool DefaultPlatform::PumpMessageLoop(v8::Isolate* isolate,
