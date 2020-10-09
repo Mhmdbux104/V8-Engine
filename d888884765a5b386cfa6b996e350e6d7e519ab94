@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4c6bc0_07ccdf88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-09T14:57:32Z",
+      "side": 1,
+      "message": "Nico PTAL\nAdded some folks in CC as an FYI since it is a change cross-test",
+      "revId": "d888884765a5b386cfa6b996e350e6d7e519ab94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
