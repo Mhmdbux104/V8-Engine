@@ -39,6 +39,30 @@
       },
       "revId": "7a25e11f501640d713d4682ddf6b96d306c7af96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21519a6c_b356f113",
+        "filename": "test/unittests/heap/cppgc/cross-thread-persistent-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-09T12:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd6db53_439b097b",
+      "range": {
+        "startLine": 82,
+        "startChar": 34,
+        "endLine": 82,
+        "endChar": 53
+      },
+      "revId": "7a25e11f501640d713d4682ddf6b96d306c7af96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

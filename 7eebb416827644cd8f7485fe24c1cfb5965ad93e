@@ -199,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "303ded01_53aadb0a",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-09T12:07:01Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the original design of CTP.",
+      "parentUuid": "dade456d_c25a639e",
+      "range": {
+        "startLine": 157,
+        "startChar": 13,
+        "endLine": 157,
+        "endChar": 28
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f286cda4_f3a935e2",
@@ -212,6 +236,30 @@
       "writtenOn": "2020-10-07T13:05:45Z",
       "side": 1,
       "message": "Why doesn\u0027t this make tsan sad?",
+      "range": {
+        "startLine": 164,
+        "startChar": 48,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9c6db5_829b30c7",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-09T12:07:01Z",
+      "side": 1,
+      "message": "Because there should be no usages that call Get() without external synchronization. If we would have plain Get() calls, TSAN would be very sad.\n\nThere\u0027s maybe violations of this in Blink but we preserve existing behavior here.",
+      "parentUuid": "f286cda4_f3a935e2",
       "range": {
         "startLine": 164,
         "startChar": 48,
@@ -410,6 +458,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8505050f_310247cf",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-09T12:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f151bbc_e1f97667",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 4
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "470b4fe6_b6794187",
@@ -433,6 +505,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13eeb1d_df9bc09f",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-09T12:07:01Z",
+      "side": 1,
+      "message": "It would not be wrong but would require taking the process-global lock which I would try to avoid.\n\nIn practice, we also don\u0027t really expect a whole lot of roots through CTP.",
+      "parentUuid": "470b4fe6_b6794187",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 4
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1576ba3_89421694",
@@ -446,6 +542,30 @@
       "writtenOn": "2020-10-07T13:05:45Z",
       "side": 1,
       "message": "This was always false, even if the thread didn\u0027t run.",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "7eebb416827644cd8f7485fe24c1cfb5965ad93e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26944bd6_dd0f488b",
+        "filename": "test/unittests/heap/cppgc/cross-thread-persistent-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-09T12:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1576ba3_89421694",
       "range": {
         "startLine": 79,
         "startChar": 15,
