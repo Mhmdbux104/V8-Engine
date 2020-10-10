@@ -5,7 +5,7 @@ import "./stats-panel.mjs";
 import "./map-panel/map-details.mjs";
 import "./map-panel/map-transitions.mjs";
 import { FocusEvent } from './events.mjs';
-import { MapLogEvent } from "./log/map.mjs";
+import { MapLogEntry } from "./log/map.mjs";
 import { defineCustomElement, V8CustomElement } from './helper.mjs';
 
 defineCustomElement('map-panel', (templateText) =>
