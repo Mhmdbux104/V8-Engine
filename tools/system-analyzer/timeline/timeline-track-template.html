@@ -6,9 +6,12 @@ found in the LICENSE file. -->
   <link href="./index.css" rel="stylesheet">
 </head>
 <style>
+  :root {
+    --timeline-height: 200px;
+  }
   #timeline {
     position: relative;
-    height: 300px;
+    height: var(--timeline-height);
     overflow-y: hidden;
     overflow-x: scroll;
     user-select: none;
@@ -27,13 +30,13 @@ found in the LICENSE file. -->
   }
 
   #timelineChunks {
-    height: 250px;
+    height: var(--timeline-height);
     position: absolute;
     margin-right: 100px;
   }
 
   #timelineCanvas {
-    height: 250px;
+    height: var(--timeline-height);
     position: relative;
     overflow: visible;
     pointer-events: none;
@@ -50,20 +53,18 @@ found in the LICENSE file. -->
   }
 
   .timestamp {
-    height: 250px;
+    height: var(--timeline-height);
     width: 100px;
     border-left: 1px var(--surface-color) dashed;
     padding-left: 4px;
     position: absolute;
     pointer-events: none;
     font-size: 10px;
-    opacity: 0.5;
   }
 
   #legend {
     position: relative;
     float: right;
-    text-align: center;
     width: 100%;
     max-width: 280px;
     padding-left: 20px;
@@ -73,8 +74,14 @@ found in the LICENSE file. -->
   th,
   td {
     width: 200px;
-    text-align: center;
-    padding: 5px;
+    text-align: left;
+    padding-bottom: 1px;
+  }
+  
+  /* right align numbers */
+  #legend td:nth-of-type(4n+3),
+  #legend td:nth-of-type(4n+4) {
+    text-align: right;
   }
 
   .timeline {
@@ -99,20 +106,18 @@ found in the LICENSE file. -->
   }
 </style>
 <div class="timeline">
-  <div id="legend">
-    <table>
-      <thead>
-        <tr>
-          <td>Color</td>
-          <td>Type</td>
-          <td>Count</td>
-          <td>Percent</td>
-        </tr>
-      </thead>
-      <tbody id="legendContent">
-      </tbody>
-    </table>
-  </div>
+  <table id="legend">
+    <thead>
+      <tr>
+        <td></td>
+        <td>Type</td>
+        <td>Count</td>
+        <td>Percent</td>
+      </tr>
+    </thead>
+    <tbody id="legendContent">
+    </tbody>
+  </table>
   <div id="timeline">
     <div class="leftHandle"></div>
     <div class="selection"></div>
