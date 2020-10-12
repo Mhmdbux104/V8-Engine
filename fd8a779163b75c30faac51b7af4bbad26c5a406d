@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "a0f02b71_4bb298d5",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "ptal, following up on your comment on the bug.\n\nIs the usage of \"variant\" correct here? I see that other entries use \"test_args\".",
       "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "98298f90_f667f900",
         "filename": "infra/testing/builders.pyl",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "Numfuzz needs to select one ore more of its stress flags. If you want no-local-heaps to be passed on those fuzzers in combination with everything else, the best option is to add it as a trial here:\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/tools/testrunner/testproc/fuzzer.py;l\u003d13?q\u003dtestproc%2Ffuzzer",
       "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9a1da874_3baf5fcb",
         "filename": "infra/testing/builders.pyl",
@@ -49,10 +50,10 @@
       "message": "Thanks! Is there a way to exclude some stress flags? --no-local-heaps is incompatible with --stress-background-compile.",
       "parentUuid": "98298f90_f667f900",
       "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b7efc3b3_cc365a0e",
         "filename": "infra/testing/builders.pyl",
@@ -67,8 +68,25 @@
       "message": "Is it possible to resolve this with an implication in flag definitions? \n\nOtherwise we could add the feature to pass multiple flags in one trial on numfuzz e.g.:\n(0.X, \u0027--no-local-heaps --no-stress-background-compile\u0027),\n\nThat\u0027d require to change this https://source.chromium.org/chromium/chromium/src/+/master:v8/tools/testrunner/testproc/fuzzer.py;l\u003d54?q\u003dtestproc%2Ffuzzer\n\nMaybe into:\nflag_lists \u003d [flags for prob, flags in EXTRA_FLAGS if rng.random() \u003c prob]\nreturn [flag for flags in flag_lists for flag in flags.split()]\n\nTebbie\u0027s feature to fail on incompatible flags is turned off on numfuzz. So the combination --stress-background-compile --no-stress-background-compile should work. It might be useful to add the new double flag in the end of the list, so that it overwrites the other one when it is selected (breaks the alphabetical order, maybe add a comment).",
       "parentUuid": "9a1da874_3baf5fcb",
       "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e84fe4_17162bae",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-12T10:34:07Z",
+      "side": 1,
+      "message": "After thinking more about this, I think it is better to not run --no-local-heaps in fuzzer because it is going to disable other useful stress modes and thus reduce overall coverage.\n\nAbandoning the CL.",
+      "parentUuid": "b7efc3b3_cc365a0e",
+      "revId": "fd8a779163b75c30faac51b7af4bbad26c5a406d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
