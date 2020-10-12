@@ -105,30 +105,25 @@ bool AddressIsInStack(const void* address, const void* stack_base,
   return address <= stack_base && address >= stack_top;
 }
 
-}  // namespace
-
-bool Unwinder::TryUnwindV8Frames(const JSEntryStubs& entry_stubs,
-                                 size_t code_pages_length,
-                                 const MemoryRange* code_pages,
-                                 RegisterState* register_state,
-                                 const void* stack_base) {
+bool TryUnwindV8FramesInternal(const JSEntryStubs& entry_stubs,
+                               size_t code_pages_length,
+                               const MemoryRange* code_pages,
+                               RegisterState* register_state,
+                               const void* stack_base) {
   const void* stack_top = register_state->sp;
-
   void* pc = register_state->pc;
-  if (PCIsInV8(code_pages_length, code_pages, pc) &&
-      !IsInUnsafeJSEntryRange(entry_stubs, pc)) {
-    void* current_fp = register_state->fp;
-    if (!AddressIsInStack(current_fp, stack_base, stack_top)) return false;
+  void* current_fp = register_state->fp;
+  if (!AddressIsInStack(current_fp, stack_base, stack_top)) return false;
 
-    // Peek at the return address that the caller pushed. If it's in V8, then we
-    // assume the caller frame is a JS frame and continue to unwind.
-    void* next_pc = GetReturnAddressFromFP(current_fp, pc, entry_stubs);
-    while (PCIsInV8(code_pages_length, code_pages, next_pc)) {
-      current_fp = GetCallerFPFromFP(current_fp, pc, entry_stubs);
-      if (!AddressIsInStack(current_fp, stack_base, stack_top)) return false;
-      pc = next_pc;
-      next_pc = GetReturnAddressFromFP(current_fp, pc, entry_stubs);
-    }
+  // Peek at the return address that the caller pushed. If it's in V8, then we
+  // assume the caller frame is a JS frame and continue to unwind.
+  void* next_pc = GetReturnAddressFromFP(current_fp, pc, entry_stubs);
+  while (Unwinder::PCIsInV8(code_pages_length, code_pages, next_pc)) {
+    current_fp = GetCallerFPFromFP(current_fp, pc, entry_stubs);
+    if (!AddressIsInStack(current_fp, stack_base, stack_top)) return false;
+    pc = next_pc;
+    next_pc = GetReturnAddressFromFP(current_fp, pc, entry_stubs);
+  }
 
     void* final_sp = GetCallerSPFromFP(current_fp, pc, entry_stubs);
     if (!AddressIsInStack(final_sp, stack_base, stack_top)) return false;
@@ -146,6 +141,36 @@ bool Unwinder::TryUnwindV8Frames(const JSEntryStubs& entry_stubs,
     // Link register no longer valid after unwinding.
     register_state->lr = nullptr;
     return true;
+}
+
+}  // namespace
+
+bool Unwinder::TryUnwindV8Frames(const JSEntryStubs& entry_stubs,
+                                 size_t code_pages_length,
+                                 const MemoryRange* code_pages,
+                                 RegisterState* register_state,
+                                 const void* stack_base) {
+  void* pc = register_state->pc;
+  if (PCIsInV8(code_pages_length, code_pages, pc) &&
+      !IsInUnsafeJSEntryRange(entry_stubs, pc)) {
+    return TryUnwindV8FramesInternal(entry_stubs, code_pages_length, code_pages,
+                                     register_state, stack_base);
+  }
+  return false;
+}
+
+// For our arm tests we want to start unwinding with the pc in the JSEntryRange.
+// This goes against of what we do in the wild and should be used only for
+// testing said unwinding in Arm32/64.
+bool Unwinder::TryUnwindV8FramesForTestingOnArm(const JSEntryStubs& entry_stubs,
+                                                size_t code_pages_length,
+                                                const MemoryRange* code_pages,
+                                                RegisterState* register_state,
+                                                const void* stack_base) {
+  void* pc = register_state->pc;
+  if (PCIsInV8(code_pages_length, code_pages, pc)) {
+    return TryUnwindV8FramesInternal(entry_stubs, code_pages_length, code_pages,
+                                     register_state, stack_base);
   }
   return false;
 }

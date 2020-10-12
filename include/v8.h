@@ -10748,6 +10748,16 @@ class V8_EXPORT Unwinder {
                                 RegisterState* register_state,
                                 const void* stack_base);
 
+  /** Same as TryUnwindV8Frames but it will not require the PC to be outside of
+   * the JSEntry range before starting to unwind. This is needed due to how the
+   * stack works and how we unwind in Arm32/64.
+   * Used only in testing. */
+  static bool TryUnwindV8FramesForTestingOnArm(const JSEntryStubs& entry_stubs,
+                                               size_t code_pages_length,
+                                               const MemoryRange* code_pages,
+                                               RegisterState* register_state,
+                                               const void* stack_base);
+
   /**
    * Whether the PC is within the V8 code range represented by code_pages.
    *
