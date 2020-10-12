@@ -611,7 +611,7 @@ RUNTIME_FUNCTION(Runtime_GetTemplateObject) {
 
   Handle<NativeContext> native_context(isolate->context().native_context(),
                                        isolate);
-  return *TemplateObjectDescription::GetTemplateObject(
+  return *TemplateObjectDescription::GetOrCreateTemplateObject(
       isolate, native_context, description, shared_info, slot_id);
 }
 
