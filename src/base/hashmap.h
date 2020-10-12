@@ -11,6 +11,7 @@
 
 #include <stdlib.h>
 
+#include "absl/container/flat_hash_set.h"
 #include "src/base/bits.h"
 #include "src/base/hashmap-entry.h"
 #include "src/base/logging.h"
@@ -20,6 +21,14 @@ namespace base {
 
 class DefaultAllocationPolicy {
  public:
+  template <typename T>
+  using Allocator = std::allocator<T>;
+
+  template <typename T>
+  Allocator<T> MakeAllocator() {
+    return Allocator<T>();
+  }
+
   template <typename T, typename TypeTag = T[]>
   V8_INLINE T* NewArray(size_t length) {
     return static_cast<T*>(malloc(length * sizeof(T)));
@@ -34,7 +43,34 @@ template <typename Key, typename Value, class MatchFun, class AllocationPolicy>
 class TemplateHashMapImpl {
  public:
   using Entry = TemplateHashMapEntry<Key, Value>;
+  using Allocator = typename AllocationPolicy::template Allocator<Entry>;
 
+ private:
+  struct LookupHelper {
+    const Key& key;
+    uint32_t hash;
+  };
+  struct InnerHasher {
+    using is_transparent = void;
+    uint32_t operator()(const LookupHelper& e) const { return e.hash; }
+    uint32_t operator()(const Entry& e) const { return e.hash; }
+  };
+  struct InnerMatcher : private MatchFun {
+    using is_transparent = void;
+    InnerMatcher() = default;
+    explicit InnerMatcher(MatchFun&& match) : MatchFun(std::move(match)) {}
+    bool operator()(const Entry& e1, const LookupHelper& e2) const {
+      return static_cast<const MatchFun*>(this)->operator()(e1.hash, e2.hash,
+                                                            e1.key, e2.key);
+    }
+    bool operator()(const Entry& e1, const Entry& e2) const {
+      return static_cast<const MatchFun*>(this)->operator()(e1.hash, e2.hash,
+                                                            e1.key, e2.key);
+    }
+  };
+  using Impl = absl::flat_hash_set<Entry, InnerHasher, InnerMatcher, Allocator>;
+
+ public:
   // The default capacity.  This is used by the call sites which want
   // to pass in a non-default AllocationPolicy but want to use the
   // default value of capacity specified by the implementation.
@@ -51,8 +87,6 @@ class TemplateHashMapImpl {
                                AllocationPolicy allocator = AllocationPolicy());
 
   TemplateHashMapImpl(TemplateHashMapImpl&& other) V8_NOEXCEPT = default;
-
-  ~TemplateHashMapImpl();
 
   TemplateHashMapImpl& operator=(TemplateHashMapImpl&& other)
       V8_NOEXCEPT = default;
@@ -80,86 +114,37 @@ class TemplateHashMapImpl {
   Value Remove(const Key& key, uint32_t hash);
 
   // Empties the hash map (occupancy() == 0).
-  void Clear();
+  void Clear() { impl_.clear(); }
 
   // Empties the map and makes it unusable for allocation.
   void Invalidate() {
-    DCHECK_NOT_NULL(impl_.map_);
-    impl_.allocator().DeleteArray(impl_.map_, capacity());
-    impl_ = Impl(impl_.match(), AllocationPolicy());
+    impl_.clear();
+    impl_ = Impl(AllocationPolicy().template MakeAllocator<Entry>());
   }
 
   // The number of (non-empty) entries in the table.
-  uint32_t occupancy() const { return impl_.occupancy_; }
+  uint32_t occupancy() const { return static_cast<uint32_t>(impl_.size()); }
 
   // The capacity of the table. The implementation
   // makes sure that occupancy is at most 80% of
   // the table capacity.
-  uint32_t capacity() const { return impl_.capacity_; }
+  uint32_t capacity() const { return static_cast<uint32_t>(impl_.capacity()); }
 
   // Iteration
   //
-  // for (Entry* p = map.Start(); p != nullptr; p = map.Next(p)) {
+  // for (const Entry& p : map) {
   //   ...
   // }
   //
-  // If entries are inserted during iteration, the effect of
-  // calling Next() is undefined.
-  Entry* Start() const;
-  Entry* Next(Entry* entry) const;
+  // If entries are inserted during iteration, the effect of continued iteration
+  // is undefined.
+  typename Impl::const_iterator begin() const { return impl_.begin(); }
+  typename Impl::const_iterator end() const { return impl_.end(); }
 
-  AllocationPolicy allocator() const { return impl_.allocator(); }
-
- protected:
-  void Initialize(uint32_t capacity);
+  Allocator allocator() const { return impl_.get_allocator(); }
 
  private:
-  Entry* map_end() const { return impl_.map_ + impl_.capacity_; }
-  Entry* Probe(const Key& key, uint32_t hash) const;
-  Entry* FillEmptyEntry(Entry* entry, const Key& key, const Value& value,
-                        uint32_t hash);
-  void Resize();
-
-  // To support matcher and allocator that may not be possible to
-  // default-construct, we have to store their instances. Using this to store
-  // all internal state of the hash map and using private inheritance to store
-  // matcher and allocator lets us take advantage of an empty base class
-  // optimization to avoid extra space in the common case when MatchFun and
-  // AllocationPolicy have no state.
-  // TODO(ishell): Once we reach C++20, consider removing the Impl struct and
-  // adding match and allocator as [[no_unique_address]] fields.
-  struct Impl : private MatchFun, private AllocationPolicy {
-    Impl(MatchFun match, AllocationPolicy allocator)
-        : MatchFun(std::move(match)), AllocationPolicy(std::move(allocator)) {}
-
-    Impl() = default;
-    Impl(const Impl&) V8_NOEXCEPT = default;
-    Impl(Impl&& other) V8_NOEXCEPT { *this = std::move(other); }
-
-    Impl& operator=(const Impl& other) V8_NOEXCEPT = default;
-    Impl& operator=(Impl&& other) V8_NOEXCEPT {
-      MatchFun::operator=(std::move(other));
-      AllocationPolicy::operator=(std::move(other));
-      map_ = other.map_;
-      capacity_ = other.capacity_;
-      occupancy_ = other.occupancy_;
-
-      other.map_ = nullptr;
-      other.capacity_ = 0;
-      other.occupancy_ = 0;
-      return *this;
-    }
-
-    const MatchFun& match() const { return *this; }
-    MatchFun& match() { return *this; }
-
-    const AllocationPolicy& allocator() const { return *this; }
-    AllocationPolicy& allocator() { return *this; }
-
-    Entry* map_ = nullptr;
-    uint32_t capacity_ = 0;
-    uint32_t occupancy_ = 0;
-  } impl_;
+  Impl impl_;
 
   DISALLOW_COPY_AND_ASSIGN(TemplateHashMapImpl);
 };
@@ -168,36 +153,24 @@ template <typename Key, typename Value, typename MatchFun,
 TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::
     TemplateHashMapImpl(uint32_t initial_capacity, MatchFun match,
                         AllocationPolicy allocator)
-    : impl_(std::move(match), std::move(allocator)) {
-  Initialize(initial_capacity);
-}
+    : impl_(initial_capacity, InnerHasher(), InnerMatcher(std::move(match)),
+            allocator.template MakeAllocator<Entry>()) {}
 
 template <typename Key, typename Value, typename MatchFun,
           class AllocationPolicy>
 TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::
     TemplateHashMapImpl(const TemplateHashMapImpl* original,
                         AllocationPolicy allocator)
-    : impl_(original->impl_.match(), std::move(allocator)) {
-  impl_.capacity_ = original->capacity();
-  impl_.occupancy_ = original->occupancy();
-  impl_.map_ = impl_.allocator().template NewArray<Entry>(capacity());
-  memcpy(impl_.map_, original->impl_.map_, capacity() * sizeof(Entry));
-}
-
-template <typename Key, typename Value, typename MatchFun,
-          class AllocationPolicy>
-TemplateHashMapImpl<Key, Value, MatchFun,
-                    AllocationPolicy>::~TemplateHashMapImpl() {
-  if (impl_.map_) impl_.allocator().DeleteArray(impl_.map_, capacity());
-}
+    : impl_(original->impl_, allocator.template MakeAllocator<Entry>()) {}
 
 template <typename Key, typename Value, typename MatchFun,
           class AllocationPolicy>
 typename TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Entry*
 TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Lookup(
     const Key& key, uint32_t hash) const {
-  Entry* entry = Probe(key, hash);
-  return entry->exists() ? entry : nullptr;
+  auto it = impl_.find(LookupHelper{key, hash});
+  if (it == impl_.end()) return nullptr;
+  return const_cast<Entry*>(&*it);
 }
 
 template <typename Key, typename Value, typename MatchFun,
@@ -214,13 +187,13 @@ template <typename Func>
 typename TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Entry*
 TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::LookupOrInsert(
     const Key& key, uint32_t hash, const Func& value_func) {
-  // Find a matching entry.
-  Entry* entry = Probe(key, hash);
-  if (entry->exists()) {
-    return entry;
-  }
-
-  return FillEmptyEntry(entry, key, value_func(), hash);
+  // TODO(leszeks): This const-cast is here because we're using a set rather
+  // than a map as the backing. Remove the const-cast by making this a 'proper'
+  // map.
+  return const_cast<Entry*>(&*impl_.lazy_emplace(
+      LookupHelper{key, hash}, [&](const typename Impl::constructor& cstr) {
+        cstr(key, value_func(), hash);
+      }));
 }
 
 template <typename Key, typename Value, typename MatchFun,
@@ -228,178 +201,18 @@ template <typename Key, typename Value, typename MatchFun,
 typename TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Entry*
 TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::InsertNew(
     const Key& key, uint32_t hash) {
-  Entry* entry = Probe(key, hash);
-  return FillEmptyEntry(entry, key, Value(), hash);
+  return const_cast<Entry*>(&*impl_.emplace(key, Value(), hash).first);
 }
 
 template <typename Key, typename Value, typename MatchFun,
           class AllocationPolicy>
 Value TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Remove(
     const Key& key, uint32_t hash) {
-  // Lookup the entry for the key to remove.
-  Entry* p = Probe(key, hash);
-  if (!p->exists()) {
-    // Key not found nothing to remove.
-    return nullptr;
-  }
-
-  Value value = p->value;
-  // To remove an entry we need to ensure that it does not create an empty
-  // entry that will cause the search for another entry to stop too soon. If all
-  // the entries between the entry to remove and the next empty slot have their
-  // initial position inside this interval, clearing the entry to remove will
-  // not break the search. If, while searching for the next empty entry, an
-  // entry is encountered which does not have its initial position between the
-  // entry to remove and the position looked at, then this entry can be moved to
-  // the place of the entry to remove without breaking the search for it. The
-  // entry made vacant by this move is now the entry to remove and the process
-  // starts over.
-  // Algorithm from http://en.wikipedia.org/wiki/Open_addressing.
-
-  // This guarantees loop termination as there is at least one empty entry so
-  // eventually the removed entry will have an empty entry after it.
-  DCHECK(occupancy() < capacity());
-
-  // p is the candidate entry to clear. q is used to scan forwards.
-  Entry* q = p;  // Start at the entry to remove.
-  while (true) {
-    // Move q to the next entry.
-    q = q + 1;
-    if (q == map_end()) {
-      q = impl_.map_;
-    }
-
-    // All entries between p and q have their initial position between p and q
-    // and the entry p can be cleared without breaking the search for these
-    // entries.
-    if (!q->exists()) {
-      break;
-    }
-
-    // Find the initial position for the entry at position q.
-    Entry* r = impl_.map_ + (q->hash & (capacity() - 1));
-
-    // If the entry at position q has its initial position outside the range
-    // between p and q it can be moved forward to position p and will still be
-    // found. There is now a new candidate entry for clearing.
-    if ((q > p && (r <= p || r > q)) || (q < p && (r <= p && r > q))) {
-      *p = *q;
-      p = q;
-    }
-  }
-
-  // Clear the entry which is allowed to en emptied.
-  p->clear();
-  impl_.occupancy_--;
-  return value;
-}
-
-template <typename Key, typename Value, typename MatchFun,
-          class AllocationPolicy>
-void TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Clear() {
-  // Mark all entries as empty.
-  for (size_t i = 0; i < capacity(); ++i) {
-    impl_.map_[i].clear();
-  }
-  impl_.occupancy_ = 0;
-}
-
-template <typename Key, typename Value, typename MatchFun,
-          class AllocationPolicy>
-typename TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Entry*
-TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Start() const {
-  return Next(impl_.map_ - 1);
-}
-
-template <typename Key, typename Value, typename MatchFun,
-          class AllocationPolicy>
-typename TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Entry*
-TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Next(
-    Entry* entry) const {
-  const Entry* end = map_end();
-  DCHECK(impl_.map_ - 1 <= entry && entry < end);
-  for (entry++; entry < end; entry++) {
-    if (entry->exists()) {
-      return entry;
-    }
-  }
-  return nullptr;
-}
-
-template <typename Key, typename Value, typename MatchFun,
-          class AllocationPolicy>
-typename TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Entry*
-TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Probe(
-    const Key& key, uint32_t hash) const {
-  DCHECK(base::bits::IsPowerOfTwo(capacity()));
-  size_t i = hash & (capacity() - 1);
-  DCHECK(i < capacity());
-
-  DCHECK(occupancy() < capacity());  // Guarantees loop termination.
-  Entry* map = impl_.map_;
-  while (map[i].exists() &&
-         !impl_.match()(hash, map[i].hash, key, map[i].key)) {
-    i = (i + 1) & (capacity() - 1);
-  }
-
-  return &map[i];
-}
-
-template <typename Key, typename Value, typename MatchFun,
-          class AllocationPolicy>
-typename TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Entry*
-TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::FillEmptyEntry(
-    Entry* entry, const Key& key, const Value& value, uint32_t hash) {
-  DCHECK(!entry->exists());
-
-  new (entry) Entry(key, value, hash);
-  impl_.occupancy_++;
-
-  // Grow the map if we reached >= 80% occupancy.
-  if (occupancy() + occupancy() / 4 >= capacity()) {
-    Resize();
-    entry = Probe(key, hash);
-  }
-
-  return entry;
-}
-
-template <typename Key, typename Value, typename MatchFun,
-          class AllocationPolicy>
-void TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Initialize(
-    uint32_t capacity) {
-  DCHECK(base::bits::IsPowerOfTwo(capacity));
-  impl_.map_ = impl_.allocator().template NewArray<Entry>(capacity);
-  if (impl_.map_ == nullptr) {
-    FATAL("Out of memory: HashMap::Initialize");
-    return;
-  }
-  impl_.capacity_ = capacity;
-  Clear();
-}
-
-template <typename Key, typename Value, typename MatchFun,
-          class AllocationPolicy>
-void TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Resize() {
-  Entry* old_map = impl_.map_;
-  uint32_t old_capacity = capacity();
-  uint32_t n = occupancy();
-
-  // Allocate larger map.
-  Initialize(capacity() * 2);
-
-  // Rehash all current entries.
-  for (Entry* entry = old_map; n > 0; entry++) {
-    if (entry->exists()) {
-      Entry* new_entry = Probe(entry->key, entry->hash);
-      new_entry =
-          FillEmptyEntry(new_entry, entry->key, entry->value, entry->hash);
-      n--;
-    }
-  }
-
-  // Delete old map.
-  impl_.allocator().DeleteArray(old_map, old_capacity);
+  auto it = impl_.find(LookupHelper{key, hash});
+  if (it == impl_.end()) return nullptr;
+  Value v = it->value;
+  impl_.erase(it);
+  return v;
 }
 
 // Match function which compares hashes before executing a (potentially

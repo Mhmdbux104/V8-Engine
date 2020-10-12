@@ -5,6 +5,7 @@
 #ifndef V8_ZONE_ZONE_ALLOCATOR_H_
 #define V8_ZONE_ZONE_ALLOCATOR_H_
 #include <limits>
+#include <type_traits>
 
 #include "src/zone/zone.h"
 
@@ -25,28 +26,24 @@ class ZoneAllocator {
   struct rebind {
     using other = ZoneAllocator<O>;
   };
+  using propagate_on_container_move_assignment = std::true_type;
+  using propagate_on_container_swap = std::true_type;
 
-#ifdef V8_OS_WIN
-  // The exported class ParallelMove derives from ZoneVector, which derives
-  // from std::vector.  On Windows, the semantics of dllexport mean that
-  // a class's superclasses that are not explicitly exported themselves get
-  // implicitly exported together with the subclass, and exporting a class
-  // exports all its functions -- including the std::vector() constructors
-  // that don't take an explicit allocator argument, which in turn reference
-  // the vector allocator's default constructor. So this constructor needs
-  // to exist for linking purposes, even if it's never called.
-  // Other fixes would be to disallow subclasses of ZoneVector (etc) to be
-  // exported, or using composition instead of inheritance for either
-  // ZoneVector and friends or for ParallelMove.
-  ZoneAllocator() : ZoneAllocator(nullptr) { UNREACHABLE(); }
-#endif
-  explicit ZoneAllocator(Zone* zone) : zone_(zone) {
+  ZoneAllocator() : zone_(nullptr) {}
+  // Define an implicit constructor from Zone* to ZoneAllocator, so that we
+  // can directly pass the Zone* to a container constructor needing a
+  // ZoneAllocator.
+  // NOLINTNEXTLINE
+  ZoneAllocator(Zone* zone) : zone_(zone) {
     // If we are going to allocate compressed pointers in the zone it must
     // support compression.
     DCHECK_IMPLIES(is_compressed_pointer<T>::value,
                    zone_->supports_compression());
   }
+  // Implicit copy constructor from ZoneAllocators with a different type
+  // required by std containers.
   template <typename U>
+  // NOLINTNEXTLINE
   ZoneAllocator(const ZoneAllocator<U>& other) V8_NOEXCEPT
       : ZoneAllocator<T>(other.zone_) {
     // If we are going to allocate compressed pointers in the zone it must

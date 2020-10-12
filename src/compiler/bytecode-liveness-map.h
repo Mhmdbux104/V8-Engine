@@ -7,6 +7,7 @@
 
 #include "src/base/hashmap.h"
 #include "src/utils/bit-vector.h"
+#include "src/zone/zone-allocator.h"
 #include "src/zone/zone.h"
 
 namespace v8 {
