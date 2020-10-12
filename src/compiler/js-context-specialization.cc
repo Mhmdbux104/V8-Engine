@@ -27,6 +27,8 @@ Reduction JSContextSpecialization::Reduce(Node* node) {
       return ReduceJSStoreContext(node);
     case IrOpcode::kJSGetImportMeta:
       return ReduceJSGetImportMeta(node);
+    case IrOpcode::kJSLoadNamedFromSuper:
+      return ReduceJSLoadNamedFromSuper(node);
     default:
       break;
   }
@@ -274,6 +276,46 @@ Reduction JSContextSpecialization::ReduceJSGetImportMeta(Node* node) {
     // replace the operator with a runtime call.
     return NoChange();
   }
+}
+
+Reduction JSContextSpecialization::ReduceJSLoadNamedFromSuper(Node* node) {
+  printf("JSContextSpecialization::ReduceJSLoadNamedFromSuper\n");
+  // Retrieve the feedback.
+  JSLoadNamedFromSuperNode n(node);
+  NamedAccess const& p = n.Parameters();
+  if (!p.feedback().IsValid()) {
+    return NoChange();
+  }
+  NameRef name(broker(), p.name());
+  ProcessedFeedback const& feedback =
+    broker()->GetFeedbackForPropertyAccess(FeedbackSource(p.feedback()), AccessMode::kLoad, name);
+  if (feedback.IsInsufficient()) {
+    return NoChange();
+  }
+  Handle<JSFunction> function;
+  if (!closure().ToHandle(&function)) {
+    return NoChange();
+  }
+  ZoneVector<Handle<Map>> maps = feedback.AsNamedAccess().maps();
+
+  // Get the home object from the JSFunction and get the home object's __proto__.
+  Handle<JSObject> home_object(function->GetHomeObject(isolate()), isolate());
+  Handle<HeapObject> home_object_proto(home_object->map().prototype(), isolate());
+  if (home_object_proto->IsNull(isolate())) {
+    return NoChange();
+  }
+  // Find the relevant map from the feedback.
+  for (const auto& map : maps) {
+    if (*map == home_object_proto->map()) {
+      printf("found relevant map\n");
+      // Get the relevant handler from the IC
+      // Embed the check that the home object's prototype is still what we expect it to be.
+    }
+  }
+
+  // FIXME: remember to handle the receiver.
+
+  return NoChange();
 }
 
 Isolate* JSContextSpecialization::isolate() const {

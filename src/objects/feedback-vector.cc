@@ -977,6 +977,7 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
 
 int FeedbackNexus::ExtractMapsAndFeedback(
     std::vector<MapAndFeedback>* maps_and_feedback) const {
+  printf("extracting feedback from slot %d\n", slot_.ToInt());
   DisallowHeapAllocation no_gc;
   Isolate* isolate = GetIsolate();
   int found = 0;

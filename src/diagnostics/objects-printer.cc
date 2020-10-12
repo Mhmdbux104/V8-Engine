@@ -2318,6 +2318,8 @@ void TaggedImpl<kRefType, StorageType>::Print() {
   this->Print(os);
   os << std::flush;
 }
+template void TaggedImpl<HeapObjectReferenceType::WEAK, Address>::Print();
+template void TaggedImpl<HeapObjectReferenceType::STRONG, Address>::Print();
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
 void TaggedImpl<kRefType, StorageType>::Print(std::ostream& os) {
