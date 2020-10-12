@@ -33,6 +33,24 @@
       "message": "For my understanding, why are we expecting a non-null result here? If we reach the 5000 limit, wouldn\u0027t we expect null?",
       "revId": "dfcff24e04eaa03d7ea3c3907cef1c0f24a83f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b8de02_df440035",
+        "filename": "test/mjsunit/regexp-fallback-large-default.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-12T08:29:21Z",
+      "side": 1,
+      "message": "No, I think we wanted to fall back if the experimental engine can handle the execution and we either\na) exceed the --regexp-backtracks-before-fallback limit, or\nb) exceed an explicit backtrack limit set via %NewRegExpWithBacktrackLimit or the API.\n\nIn case b) we used to return null, so there\u0027s an observable difference there.",
+      "parentUuid": "d2e5cf46_0679d080",
+      "revId": "dfcff24e04eaa03d7ea3c3907cef1c0f24a83f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
