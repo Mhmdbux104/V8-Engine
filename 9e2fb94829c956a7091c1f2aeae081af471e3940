@@ -16,6 +16,23 @@
       "message": "I could not land the other CL, as it is marked as Work in Progress. Can you lgtm this CL as well?",
       "revId": "9e2fb94829c956a7091c1f2aeae081af471e3940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2d2e57_3e240f3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-12T20:23:21Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9e2fb94829c956a7091c1f2aeae081af471e3940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
