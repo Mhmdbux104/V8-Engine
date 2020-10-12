@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee6a980_a8622e0c",
+        "filename": "src/builtins/internal.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T07:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c34f5d2_b0024ac3",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3dc1299_1d7572e0",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-08T12:00:48Z",
       "side": 1,
       "message": "Could you use Torque\u0027s enum feature for that?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e3fe0a_69a6da1b",
+        "filename": "src/builtins/internal.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T07:46:42Z",
+      "side": 1,
+      "message": "I tried enums at first, and ran into issues (don\u0027t remember what they were). Tried again based on your suggestions here, now I\u0027m blocked on \n\n error: no viable conversion from \u0027UnderlyingTypeIfEnum\u003cv8::internal::ForInFeedback\u003e\u0027 (aka \u0027v8::internal::ForInFeedback\u0027) to \u0027uint32_t\u0027 (aka \u0027unsigned int\u0027)\n\ndue to the way ForInFeedback is declared:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/common/globals.h;l\u003d1416;drc\u003dda8e399b1f509d29565224190204860b22c9062b\n\nSince this is single-use, I\u0027d vote for keeping the constexpr..generates way unless you have a good solution for the above problem.",
+      "parentUuid": "c3dc1299_1d7572e0",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -110,6 +158,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b34d315_6c1a77a5",
+        "filename": "src/builtins/internal.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T07:46:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "909c51e8_629d6f2d",
+      "range": {
+        "startLine": 62,
+        "startChar": 28,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035b08e0_695f5211",
+        "filename": "src/builtins/internal.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T07:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "849cfa2b_398fdd59",
+      "range": {
+        "startLine": 62,
+        "startChar": 69,
+        "endLine": 62,
+        "endChar": 75
+      },
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b75017_8299fb5c",
@@ -123,6 +219,30 @@
       "writtenOn": "2020-10-08T12:00:48Z",
       "side": 1,
       "message": "What is a more precise type for this? Should be a subtype of JSAny, no? At least JSAnyNotSmi.",
+      "range": {
+        "startLine": 67,
+        "startChar": 47,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e012d0_7b25bd16",
+        "filename": "src/builtins/internal.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T07:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b75017_8299fb5c",
       "range": {
         "startLine": 67,
         "startChar": 47,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cafe588_bdb9cd2c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T07:46:42Z",
+      "side": 1,
+      "message": "Not really, what would be the benefit? With the tuple we lose names for the return values -\u003e I slightly prefer the out-parameter style.",
+      "parentUuid": "a589a5d5_60db7eb1",
+      "range": {
+        "startLine": 3361,
+        "startChar": 20,
+        "endLine": 3362,
+        "endChar": 49
+      },
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d85f843_435114e0",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 5
@@ -169,6 +313,30 @@
       "writtenOn": "2020-10-08T12:00:48Z",
       "side": 1,
       "message": "nit: I think it should be:\ndoes not have a control output/must not have a control use",
+      "range": {
+        "startLine": 1293,
+        "startChar": 42,
+        "endLine": 1293,
+        "endChar": 72
+      },
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62c2bb5_e3732fd9",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T07:46:42Z",
+      "side": 1,
+      "message": "Updated to \"since the Call does not have a control output and thus must not have any control uses.\"",
+      "parentUuid": "5d85f843_435114e0",
       "range": {
         "startLine": 1293,
         "startChar": 42,
