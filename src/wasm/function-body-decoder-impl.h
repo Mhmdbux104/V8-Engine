@@ -1669,10 +1669,9 @@ class WasmDecoder : public Decoder {
       case kExprF64Const:
         return 9;
       case kNumericPrefix: {
-        byte numeric_index =
-            decoder->read_u8<validate>(pc + 1, "numeric_index");
-        WasmOpcode opcode =
-            static_cast<WasmOpcode>(kNumericPrefix << 8 | numeric_index);
+        uint32_t length = 0;
+        opcode = decoder->read_prefixed_opcode<validate>(pc, &length);
+        length++;  // Prefix byte.
         switch (opcode) {
           case kExprI32SConvertSatF32:
           case kExprI32UConvertSatF32:
@@ -1682,44 +1681,44 @@ class WasmDecoder : public Decoder {
           case kExprI64UConvertSatF32:
           case kExprI64SConvertSatF64:
           case kExprI64UConvertSatF64:
-            return 2;
+            return length;
           case kExprMemoryInit: {
-            MemoryInitImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            MemoryInitImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprDataDrop: {
-            DataDropImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            DataDropImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprMemoryCopy: {
-            MemoryCopyImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            MemoryCopyImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprMemoryFill: {
-            MemoryIndexImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            MemoryIndexImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprTableInit: {
-            TableInitImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            TableInitImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprElemDrop: {
-            ElemDropImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            ElemDropImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprTableCopy: {
-            TableCopyImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            TableCopyImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprTableGrow:
           case kExprTableSize:
           case kExprTableFill: {
-            TableIndexImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            TableIndexImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           default:
             decoder->DecodeError(pc, "invalid numeric opcode");
-            return 2;
+            return length;
         }
       }
       case kSimdPrefix: {
@@ -1767,43 +1766,47 @@ class WasmDecoder : public Decoder {
         }
       }
       case kAtomicPrefix: {
-        byte atomic_index = decoder->read_u8<validate>(pc + 1, "atomic_index");
-        WasmOpcode opcode =
-            static_cast<WasmOpcode>(kAtomicPrefix << 8 | atomic_index);
+        uint32_t length = 0;
+        opcode = decoder->read_prefixed_opcode<validate>(pc, &length,
+                                                         "atomic_index");
+        length++;  // Prefix byte.
         switch (opcode) {
 #define DECLARE_OPCODE_CASE(name, opcode, sig) case kExpr##name:
           FOREACH_ATOMIC_OPCODE(DECLARE_OPCODE_CASE)
 #undef DECLARE_OPCODE_CASE
           {
-            MemoryAccessImmediate<validate> imm(decoder, pc + 2, UINT32_MAX);
-            return 2 + imm.length;
+            MemoryAccessImmediate<validate> imm(decoder, pc + length,
+                                                UINT32_MAX);
+            return length + imm.length;
           }
 #define DECLARE_OPCODE_CASE(name, opcode, sig) case kExpr##name:
           FOREACH_ATOMIC_0_OPERAND_OPCODE(DECLARE_OPCODE_CASE)
 #undef DECLARE_OPCODE_CASE
           {
-            return 2 + 1;
+            return length + 1;
           }
           default:
             decoder->DecodeError(pc, "invalid Atomics opcode");
-            return 2;
+            return length;
         }
       }
       case kGCPrefix: {
-        byte gc_index = decoder->read_u8<validate>(pc + 1, "gc_index");
-        WasmOpcode opcode = static_cast<WasmOpcode>(kGCPrefix << 8 | gc_index);
+        uint32_t length = 0;
+        opcode =
+            decoder->read_prefixed_opcode<validate>(pc, &length, "gc_index");
+        length++;  // Prefix byte.
         switch (opcode) {
           case kExprStructNewWithRtt:
           case kExprStructNewDefault: {
-            StructIndexImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            StructIndexImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprStructGet:
           case kExprStructGetS:
           case kExprStructGetU:
           case kExprStructSet: {
-            FieldIndexImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            FieldIndexImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprArrayNewWithRtt:
           case kExprArrayNewDefault:
@@ -1812,39 +1815,39 @@ class WasmDecoder : public Decoder {
           case kExprArrayGetU:
           case kExprArraySet:
           case kExprArrayLen: {
-            ArrayIndexImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            ArrayIndexImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprBrOnCast: {
-            BranchDepthImmediate<validate> imm(decoder, pc + 2);
-            return 2 + imm.length;
+            BranchDepthImmediate<validate> imm(decoder, pc + length);
+            return length + imm.length;
           }
           case kExprRttCanon:
           case kExprRttSub: {
             // TODO(7748): Account for rtt.sub's additional immediates if
             // they stick.
             HeapTypeImmediate<validate> imm(WasmFeatures::All(), decoder,
-                                            pc + 2);
-            return 2 + imm.length;
+                                            pc + length);
+            return length + imm.length;
           }
 
           case kExprI31New:
           case kExprI31GetS:
           case kExprI31GetU:
-            return 2;
+            return length;
           case kExprRefTest:
           case kExprRefCast: {
             HeapTypeImmediate<validate> ht1(WasmFeatures::All(), decoder,
-                                            pc + 2);
+                                            pc + length);
             HeapTypeImmediate<validate> ht2(WasmFeatures::All(), decoder,
-                                            pc + 2 + ht1.length);
-            return 2 + ht1.length + ht2.length;
+                                            pc + length + ht1.length);
+            return length + ht1.length + ht2.length;
           }
 
           default:
             // This is unreachable except for malformed modules.
             decoder->DecodeError(pc, "invalid gc opcode");
-            return 2;
+            return length;
         }
       }
       default:
@@ -3050,10 +3053,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
   }
 
   DECODE(Numeric) {
-    byte numeric_index =
-        this->template read_u8<validate>(this->pc_ + 1, "numeric index");
-    WasmOpcode full_opcode =
-        static_cast<WasmOpcode>(kNumericPrefix << 8 | numeric_index);
+    uint32_t opcode_length = 0;
+    WasmOpcode full_opcode = this->template read_prefixed_opcode<validate>(
+        this->pc_, &opcode_length, "numeric index");
     if (full_opcode == kExprTableGrow || full_opcode == kExprTableSize ||
         full_opcode == kExprTableFill) {
       CHECK_PROTOTYPE_OPCODE(reftypes);
@@ -3061,7 +3063,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       CHECK_PROTOTYPE_OPCODE(bulk_memory);
     }
     trace_msg->AppendOpcode(full_opcode);
-    return DecodeNumericOpcode(full_opcode);
+    // Prefix byte (1) + leb opcode bytes.
+    return DecodeNumericOpcode(full_opcode, 1 + opcode_length);
   }
 
   DECODE(Simd) {
@@ -3071,25 +3074,28 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         this->pc_, &opcode_length);
     if (!VALIDATE(this->ok())) return 0;
     trace_msg->AppendOpcode(full_opcode);
+    // Prefix byte (1) + leb opcode bytes.
     return DecodeSimdOpcode(full_opcode, 1 + opcode_length);
   }
 
   DECODE(Atomic) {
     CHECK_PROTOTYPE_OPCODE(threads);
-    byte atomic_index =
-        this->template read_u8<validate>(this->pc_ + 1, "atomic index");
-    WasmOpcode full_opcode =
-        static_cast<WasmOpcode>(kAtomicPrefix << 8 | atomic_index);
+    uint32_t opcode_length = 0;
+    WasmOpcode full_opcode = this->template read_prefixed_opcode<validate>(
+        this->pc_, &opcode_length, "atomic index");
     trace_msg->AppendOpcode(full_opcode);
-    return DecodeAtomicOpcode(full_opcode);
+    // Prefix byte (1) + leb opcode bytes.
+    return DecodeAtomicOpcode(full_opcode, 1 + opcode_length);
   }
 
   DECODE(GC) {
     CHECK_PROTOTYPE_OPCODE(gc);
-    byte gc_index = this->template read_u8<validate>(this->pc_ + 1, "gc index");
-    WasmOpcode full_opcode = static_cast<WasmOpcode>(kGCPrefix << 8 | gc_index);
+    uint32_t opcode_length = 0;
+    WasmOpcode full_opcode = this->template read_prefixed_opcode<validate>(
+        this->pc_, &opcode_length, "gc index");
     trace_msg->AppendOpcode(full_opcode);
-    return DecodeGCOpcode(full_opcode);
+    // Prefix byte (1) + leb opcode bytes.
+    return DecodeGCOpcode(full_opcode, 1 + opcode_length);
   }
 
 #define SIMPLE_PROTOTYPE_CASE(name, opc, sig) \
@@ -3626,11 +3632,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     }
   }
 
-  int DecodeGCOpcode(WasmOpcode opcode) {
+  int DecodeGCOpcode(WasmOpcode opcode, uint32_t opcode_length) {
     switch (opcode) {
       case kExprStructNewWithRtt: {
-        StructIndexImmediate<validate> imm(this, this->pc_ + 2);
-        if (!this->Validate(this->pc_ + 2, imm)) return 0;
+        StructIndexImmediate<validate> imm(this, this->pc_ + opcode_length);
+        if (!this->Validate(this->pc_ + opcode_length, imm)) return 0;
         Value rtt = Pop(imm.struct_type->field_count());
         if (!VALIDATE(rtt.type.is_rtt() || rtt.type.is_bottom())) {
           this->DecodeError(
@@ -3652,7 +3658,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         Value* value = Push(ValueType::Ref(imm.index, kNonNullable));
         CALL_INTERFACE_IF_REACHABLE(StructNewWithRtt, imm, rtt, args.begin(),
                                     value);
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprStructNewDefault: {
         StructIndexImmediate<validate> imm(this, this->pc_ + 2);
@@ -4025,7 +4031,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     }
   }
 
-  uint32_t DecodeAtomicOpcode(WasmOpcode opcode) {
+  uint32_t DecodeAtomicOpcode(WasmOpcode opcode, uint32_t opcode_length) {
     ValueType ret_type;
     const FunctionSig* sig = WasmOpcodes::Signature(opcode);
     if (!VALIDATE(sig != nullptr)) {
@@ -4051,13 +4057,15 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       ATOMIC_OP_LIST(CASE_ATOMIC_OP)
 #undef CASE_ATOMIC_OP
       case kExprAtomicFence: {
-        byte zero = this->template read_u8<validate>(this->pc_ + 2, "zero");
+        byte zero =
+            this->template read_u8<validate>(this->pc_ + opcode_length, "zero");
         if (!VALIDATE(zero == 0)) {
-          this->DecodeError(this->pc_ + 2, "invalid atomic operand");
+          this->DecodeError(this->pc_ + opcode_length,
+                            "invalid atomic operand");
           return 0;
         }
         CALL_INTERFACE_IF_REACHABLE(AtomicFence);
-        return 3;
+        return 1 + opcode_length;
       }
       default:
         this->DecodeError("invalid atomic opcode");
@@ -4065,14 +4073,15 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     }
     if (!CheckHasMemoryForAtomics()) return 0;
     MemoryAccessImmediate<validate> imm(
-        this, this->pc_ + 2, ElementSizeLog2Of(memtype.representation()));
+        this, this->pc_ + opcode_length,
+        ElementSizeLog2Of(memtype.representation()));
     ArgVector args = PopArgs(sig);
     Value* result = ret_type == kWasmStmt ? nullptr : Push(GetReturnType(sig));
     CALL_INTERFACE_IF_REACHABLE(AtomicOp, opcode, VectorOf(args), imm, result);
-    return 2 + imm.length;
+    return opcode_length + imm.length;
   }
 
-  unsigned DecodeNumericOpcode(WasmOpcode opcode) {
+  unsigned DecodeNumericOpcode(WasmOpcode opcode, uint32_t opcode_length) {
     const FunctionSig* sig = WasmOpcodes::Signature(opcode);
     if (!VALIDATE(sig != nullptr)) {
       this->DecodeError("invalid numeric opcode");
@@ -4086,8 +4095,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
       case kExprI64SConvertSatF32:
       case kExprI64UConvertSatF32:
       case kExprI64SConvertSatF64:
-      case kExprI64UConvertSatF64:
-        return 1 + BuildSimpleOperator(opcode, sig);
+      case kExprI64UConvertSatF64: {
+        BuildSimpleOperator(opcode, sig);
+        return opcode_length;
+      }
       case kExprMemoryInit: {
         MemoryInitImmediate<validate> imm(this, this->pc_ + 2);
         if (!this->Validate(this->pc_ + 2, imm)) return 0;
@@ -4095,13 +4106,13 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         Value src = Pop(1, sig->GetParam(1));
         Value dst = Pop(0, sig->GetParam(0));
         CALL_INTERFACE_IF_REACHABLE(MemoryInit, imm, dst, src, size);
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprDataDrop: {
         DataDropImmediate<validate> imm(this, this->pc_ + 2);
         if (!this->Validate(this->pc_ + 2, imm)) return 0;
         CALL_INTERFACE_IF_REACHABLE(DataDrop, imm);
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprMemoryCopy: {
         MemoryCopyImmediate<validate> imm(this, this->pc_ + 2);
@@ -4110,7 +4121,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         Value src = Pop(1, sig->GetParam(1));
         Value dst = Pop(0, sig->GetParam(0));
         CALL_INTERFACE_IF_REACHABLE(MemoryCopy, imm, dst, src, size);
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprMemoryFill: {
         MemoryIndexImmediate<validate> imm(this, this->pc_ + 2);
@@ -4119,27 +4130,27 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         Value value = Pop(1, sig->GetParam(1));
         Value dst = Pop(0, sig->GetParam(0));
         CALL_INTERFACE_IF_REACHABLE(MemoryFill, imm, dst, value, size);
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprTableInit: {
         TableInitImmediate<validate> imm(this, this->pc_ + 2);
         if (!this->Validate(this->pc_ + 2, imm)) return 0;
         ArgVector args = PopArgs(sig);
         CALL_INTERFACE_IF_REACHABLE(TableInit, imm, VectorOf(args));
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprElemDrop: {
         ElemDropImmediate<validate> imm(this, this->pc_ + 2);
         if (!this->Validate(this->pc_ + 2, imm)) return 0;
         CALL_INTERFACE_IF_REACHABLE(ElemDrop, imm);
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprTableCopy: {
         TableCopyImmediate<validate> imm(this, this->pc_ + 2);
         if (!this->Validate(this->pc_ + 2, imm)) return 0;
         ArgVector args = PopArgs(sig);
         CALL_INTERFACE_IF_REACHABLE(TableCopy, imm, VectorOf(args));
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprTableGrow: {
         TableIndexImmediate<validate> imm(this, this->pc_ + 2);
@@ -4148,14 +4159,14 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         Value value = Pop(0, this->module_->tables[imm.index].type);
         Value* result = Push(kWasmI32);
         CALL_INTERFACE_IF_REACHABLE(TableGrow, imm, value, delta, result);
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprTableSize: {
         TableIndexImmediate<validate> imm(this, this->pc_ + 2);
         if (!this->Validate(this->pc_ + 2, imm)) return 0;
         Value* result = Push(kWasmI32);
         CALL_INTERFACE_IF_REACHABLE(TableSize, imm, result);
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       case kExprTableFill: {
         TableIndexImmediate<validate> imm(this, this->pc_ + 2);
@@ -4164,7 +4175,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         Value value = Pop(1, this->module_->tables[imm.index].type);
         Value start = Pop(0, sig->GetParam(0));
         CALL_INTERFACE_IF_REACHABLE(TableFill, imm, start, value, count);
-        return 2 + imm.length;
+        return opcode_length + imm.length;
       }
       default:
         this->DecodeError("invalid numeric opcode");
