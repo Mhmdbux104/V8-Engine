@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2dfe36_9bb4ac2c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2865,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-12T10:30:02Z",
+      "side": 1,
+      "message": "Can we make this inline at least for the fast-path?",
+      "revId": "61427a9a2e343aab8fd3db7bafc773897c6327a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
