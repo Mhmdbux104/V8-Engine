@@ -22,6 +22,30 @@
       },
       "revId": "b5a2d8fb302dd2977350addac93c717cf5404606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f62ab6c_63200abe",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-12T17:50:43Z",
+      "side": 1,
+      "message": "There is no checking for overflow in these conversions, these conversions are all \"bitcasts\" (not static_casts). The idea is to partition the 128-bits from a particular \"shape\" (in this case 2 64-bits), into another shape (4 floats).",
+      "parentUuid": "e6891f9e_c141b9ae",
+      "range": {
+        "startLine": 2442,
+        "startChar": 0,
+        "endLine": 2445,
+        "endChar": 0
+      },
+      "revId": "b5a2d8fb302dd2977350addac93c717cf5404606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
