@@ -3027,7 +3027,7 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
   }
 
   {
-    LocalHeap local_heap(isolate->heap());
+    LocalHeap local_heap(isolate->heap(), LocalHeap::ThreadKind::Main);
     LocalHeapScope local_heap_scope(data.broker(), info, &local_heap);
     if (data.broker()->is_concurrent_inlining()) {
       if (!pipeline.CreateGraph()) return MaybeHandle<Code>();
