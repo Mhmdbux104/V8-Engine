@@ -57,7 +57,7 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
  private:
   // v8::Task overrides.
   void RunInternal() override {
-    LocalHeap local_heap(isolate_->heap());
+    LocalHeap local_heap(isolate_->heap(), LocalHeap::ThreadKind::Background);
     DisallowHeapAllocation no_allocation;
     DisallowHandleAllocation no_handles;
     DisallowHandleDereference no_deref;
