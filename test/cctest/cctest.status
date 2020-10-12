@@ -484,7 +484,6 @@
 # in the wild.
 ['arch == arm', {
   'test-unwinder-code-pages/Unwind_CodeObjectPCInMiddle_Success_CodePagesAPI': [SKIP],
-  'test-unwinder-code-pages/Unwind_TwoJSFrames_Success_CodePagesAPI': [SKIP],
   'test-unwinder-code-pages/Unwind_StackBounds_Basic_CodePagesAPI': [SKIP],
   'test-unwinder-code-pages/Unwind_StackBounds_WithUnwinding_CodePagesAPI': [SKIP],
 }],
