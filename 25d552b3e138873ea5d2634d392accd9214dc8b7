@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad6b8b1_ccc488a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "I tried to answer all comments",
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446db93e_80741bf5",
@@ -48,6 +65,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "Let\u0027s move this to Heap::ReportExternalMemoryPressure to keep the knowledge about TPH within src/heap",
+      "range": {
+        "startLine": 8136,
+        "startChar": 2,
+        "endLine": 8136,
+        "endChar": 46
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63eef323_61293168",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8136,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "446db93e_80741bf5",
       "range": {
         "startLine": 8136,
         "startChar": 2,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b124be_73580b73",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8910,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "476bc040_5001435b",
+      "range": {
+        "startLine": 8910,
+        "startChar": 1,
+        "endLine": 8910,
+        "endChar": 51
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d09f191_a7c1f2a1",
@@ -94,6 +159,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "This would be the place to implement TPH write-barrier.\n\nUntil we do that, we can use GN flag to build TPH: v8_disable_write_barriers\u003dtrue which disables this code completely.\n\nSo let\u0027s remove the ifdef TPH for now.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 5
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd1911b_da10c516",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "The new CL does not include this ifdef anymore",
+      "parentUuid": "9d09f191_a7c1f2a1",
       "range": {
         "startLine": 314,
         "startChar": 0,
@@ -127,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c369481_37a1f37e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "The flag does the job and this ifdef is not present in the new CL",
+      "parentUuid": "3bdc6dad_c8c1ff53",
+      "range": {
+        "startLine": 1079,
+        "startChar": 0,
+        "endLine": 1093,
+        "endChar": 9
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43102390_901007e2",
@@ -140,6 +253,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "I think --no-inline-new would achieve the same effect and this can be removed.",
+      "range": {
+        "startLine": 1274,
+        "startChar": 0,
+        "endLine": 1274,
+        "endChar": 34
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5607c47e_10dd0cd9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Using this flag, the ifndef is not included in the new CL",
+      "parentUuid": "43102390_901007e2",
       "range": {
         "startLine": 1274,
         "startChar": 0,
@@ -173,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdf4f6a_51b61cef",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4028,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "e29b5773_1d9769aa",
+      "range": {
+        "startLine": 4028,
+        "startChar": 3,
+        "endLine": 4028,
+        "endChar": 58
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a22ee2ce_0e59a5d2",
@@ -186,6 +347,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "v8_enable_pointer_compression\u003dfalse GN flag should have the same effect",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 37
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edad07b5_4cbfd951",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "a22ee2ce_0e59a5d2",
       "range": {
         "startLine": 276,
         "startChar": 0,
@@ -219,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20657ae_027f33f0",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "6c1d1da9_4e9c162f",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 37
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e65180a0_85ffae75",
@@ -232,6 +441,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 36
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef82fb7c_eea9eea5",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "e65180a0_85ffae75",
       "range": {
         "startLine": 296,
         "startChar": 0,
@@ -265,6 +498,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba61fd0_a222f55a",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "39877101_cd33aeb2",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dc3be82_4c3a4051",
@@ -278,6 +535,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "Until TPH adds a generational GC, let\u0027s rely on v8_enable_single_generation GN flag and the corresponding runtime flag called FLAG_single_generation.\n\nThis can be changed into\nif (!FLAG_single_generation \u0026\u0026 ObjectInYoungGeneration(..)) {}",
+      "range": {
+        "startLine": 2238,
+        "startChar": 8,
+        "endLine": 2238,
+        "endChar": 40
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "931a5b64_43094837",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "This line is never reached in the new CL",
+      "parentUuid": "6dc3be82_4c3a4051",
       "range": {
         "startLine": 2238,
         "startChar": 8,
@@ -311,6 +592,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f074d5bb_2f7fb845",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "81deaa49_e21fc92b",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7d243e6_569a8d39",
@@ -324,6 +629,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "CHECK(FLAG_single_generation || !!ObjectInYoungGeneration(*this)) instead of ifdef",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 446,
+        "endChar": 41
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af36aff8_959424ee",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "b7d243e6_569a8d39",
       "range": {
         "startLine": 446,
         "startChar": 2,
@@ -357,6 +686,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41f5a73_8dfce9ac",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "29123572_adb74c2b",
+      "range": {
+        "startLine": 765,
+        "startChar": 10,
+        "endLine": 765,
+        "endChar": 41
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518f79e9_1efcd036",
@@ -370,6 +723,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "Let\u0027s push this inside CHECK(..)",
+      "range": {
+        "startLine": 973,
+        "startChar": 7,
+        "endLine": 973,
+        "endChar": 38
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d79588_d4d1d599",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "518f79e9_1efcd036",
       "range": {
         "startLine": 973,
         "startChar": 7,
@@ -403,6 +780,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb72591_5425d294",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "783cb6fa_1dd14371",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa1ee972_570a01a0",
@@ -416,6 +817,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "Why is this needed?\nIn any case, let\u0027s move this inside Heap::StartTearDown.",
+      "range": {
+        "startLine": 3067,
+        "startChar": 2,
+        "endLine": 3067,
+        "endChar": 39
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0fa4da_b9206582",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL,\nThis was required probably because I was not setting up heap spaces",
+      "parentUuid": "aa1ee972_570a01a0",
       "range": {
         "startLine": 3067,
         "startChar": 2,
@@ -449,6 +874,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f7aa8a_b69889b6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3093,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "814ffddf_55acbc8f",
+      "range": {
+        "startLine": 3093,
+        "startChar": 2,
+        "endLine": 3093,
+        "endChar": 39
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c7a2bf_87a4c4e0",
@@ -462,6 +911,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "This doesn\u0027t look right. We do want to process interrupts with TPH as well. What breaks without this guard?",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 41
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc05a91_b7b19239",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "d4c7a2bf_87a4c4e0",
       "range": {
         "startLine": 252,
         "startChar": 1,
@@ -495,6 +968,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5194ce7_7bda3218",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "5ff4d6d7_bf36091f",
+      "range": {
+        "startLine": 916,
+        "startChar": 6,
+        "endLine": 916,
+        "endChar": 38
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dc79a78_c2f9c11a",
@@ -508,6 +1005,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "!FLAG_single_generation",
+      "range": {
+        "startLine": 210,
+        "startChar": 6,
+        "endLine": 210,
+        "endChar": 38
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db5598a_0c22aa2d",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "1dc79a78_c2f9c11a",
       "range": {
         "startLine": 210,
         "startChar": 6,
@@ -541,6 +1062,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feed1e8e_06bb3586",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "43dba8f7_a679384e",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 53
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a702b54_67040bcd",
@@ -564,6 +1109,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af501f33_82866f3c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "8a702b54_67040bcd",
+      "range": {
+        "startLine": 827,
+        "startChar": 6,
+        "endLine": 827,
+        "endChar": 38
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3985010_b459ca63",
@@ -577,6 +1146,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "DCHECK(FLAG_single_generation || Heap::InYoungGeneration(raw_clone));",
+      "range": {
+        "startLine": 1525,
+        "startChar": 2,
+        "endLine": 1526,
+        "endChar": 73
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087ef8a8_27270a73",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "c3985010_b459ca63",
       "range": {
         "startLine": 1525,
         "startChar": 2,
@@ -612,6 +1205,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "616d5627_f19b8137",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "refactored the TPH related in the new CL to support this",
+      "parentUuid": "201b19be_19f07432",
+      "range": {
+        "startLine": 177,
+        "startChar": 42,
+        "endLine": 177,
+        "endChar": 81
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "413c4fc8_29671180",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 1
@@ -623,6 +1240,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "Not needed if we set up v8\u0027s heap properly.",
+      "range": {
+        "startLine": 189,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 41
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af176f6_1efb6f7c",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "413c4fc8_29671180",
       "range": {
         "startLine": 189,
         "startChar": 6,
@@ -656,6 +1297,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e893ec63_49108f22",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "687d0e18_d8564956",
+      "range": {
+        "startLine": 408,
+        "startChar": 10,
+        "endLine": 408,
+        "endChar": 41
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aca9410_6fc06090",
@@ -669,6 +1334,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "!FLAG_single_generation",
+      "range": {
+        "startLine": 578,
+        "startChar": 6,
+        "endLine": 578,
+        "endChar": 38
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "060bdf0e_bc9a2aea",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "4aca9410_6fc06090",
       "range": {
         "startLine": 578,
         "startChar": 6,
@@ -702,6 +1391,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1352e19_4a2e4e14",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "right",
+      "parentUuid": "67421aae_134948b4",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 66
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8e9bc22_982221d3",
@@ -715,6 +1428,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "This shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 1725,
+        "startChar": 2,
+        "endLine": 1725,
+        "endChar": 39
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d173b1_d0110329",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "b8e9bc22_982221d3",
       "range": {
         "startLine": 1725,
         "startChar": 2,
@@ -748,6 +1485,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45737c19_3d951510",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5011,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "3a70709a_f19a5353",
+      "range": {
+        "startLine": 5008,
+        "startChar": 0,
+        "endLine": 5011,
+        "endChar": 6
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1087d9b_5d107243",
@@ -761,6 +1522,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 5016,
+        "startChar": 2,
+        "endLine": 5019,
+        "endChar": 3
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8bd081_5f093358",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5019,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "f1087d9b_5d107243",
       "range": {
         "startLine": 5016,
         "startChar": 2,
@@ -794,6 +1579,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "223fa62a_71c66baf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5235,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd14398_5e115f9a",
+      "range": {
+        "startLine": 5235,
+        "startChar": 0,
+        "endLine": 5235,
+        "endChar": 34
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "038ab3db_fc1e8a25",
@@ -807,6 +1616,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "Not needed if we build with v8_disable_write_barriers\u003dtrue GN flag.",
+      "range": {
+        "startLine": 5765,
+        "startChar": 2,
+        "endLine": 5765,
+        "endChar": 46
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685e2e3b_5e994234",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5765,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "038ab3db_fc1e8a25",
       "range": {
         "startLine": 5765,
         "startChar": 2,
@@ -840,6 +1673,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a89d4d_cf2ad815",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5989,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "9e9b6d2d_d9ab045f",
+      "range": {
+        "startLine": 5987,
+        "startChar": 0,
+        "endLine": 5989,
+        "endChar": 5
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff84a3a4_928ac595",
@@ -853,6 +1710,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 6025,
+        "startChar": 0,
+        "endLine": 6027,
+        "endChar": 5
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac70e52b_d1d73cb9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6027,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "ff84a3a4_928ac595",
       "range": {
         "startLine": 6025,
         "startChar": 0,
@@ -886,6 +1767,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "670d5f49_b7d5e51e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6662,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not applicable to the new CL",
+      "parentUuid": "e4d3d975_b487c9f1",
+      "range": {
+        "startLine": 6662,
+        "startChar": 1,
+        "endLine": 6662,
+        "endChar": 46
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1234ece_377563a0",
@@ -899,6 +1804,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "Shouldn\u0027t be needed with  v8_enable_pointer_compression\u003dfalse and v8_enable_shared_ro_heap\u003dfalse",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 27
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "396ebea3_d3243515",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "right",
+      "parentUuid": "a1234ece_377563a0",
       "range": {
         "startLine": 201,
         "startChar": 2,
@@ -932,6 +1861,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2772f011_310f9e02",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "right",
+      "parentUuid": "bfff198f_8ba56f2a",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe23b55f_8961299c",
@@ -945,6 +1898,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996eb06b_2806f547",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A in the new CL",
+      "parentUuid": "fe23b55f_8961299c",
       "range": {
         "startLine": 113,
         "startChar": 2,
@@ -978,6 +1955,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64e68e4_09f6f722",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "is never reached in the new CL",
+      "parentUuid": "02fee44f_efdba153",
+      "range": {
+        "startLine": 304,
+        "startChar": 1,
+        "endLine": 305,
+        "endChar": 56
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45060e72_1a6164de",
@@ -991,6 +1992,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 650,
+        "startChar": 2,
+        "endLine": 651,
+        "endChar": 57
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e2207e_14d40fc5",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "Not reachable",
+      "parentUuid": "45060e72_1a6164de",
       "range": {
         "startLine": 650,
         "startChar": 2,
@@ -1024,6 +2049,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58415a46_d873c889",
+        "filename": "src/ic/stub-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A in the new CL",
+      "parentUuid": "9ad885ec_b7da107b",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9404caa8_9311145f",
@@ -1037,6 +2086,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "Why is this needed? Wasm memory is external to the heap and should work with TPH.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a51a83a_207c928d",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A in the new CL",
+      "parentUuid": "9404caa8_9311145f",
       "range": {
         "startLine": 186,
         "startChar": 4,
@@ -1070,6 +2143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7922e6ed_aefe047f",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "f7b2f16d_38dbe4d3",
+      "range": {
+        "startLine": 179,
+        "startChar": 21,
+        "endLine": 179,
+        "endChar": 52
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3a706b4_cf95a879",
@@ -1083,6 +2180,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 183,
+        "startChar": 37,
+        "endLine": 183,
+        "endChar": 68
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd800c0_ec578f91",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "f3a706b4_cf95a879",
       "range": {
         "startLine": 183,
         "startChar": 37,
@@ -1116,6 +2237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e8e279_666aa165",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "03ee34a8_1624a5dc",
+      "range": {
+        "startLine": 1914,
+        "startChar": 9,
+        "endLine": 1914,
+        "endChar": 40
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b73612af_f30d7da0",
@@ -1129,6 +2274,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "DCHECK(FLAG_single_generation || ...)",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 44
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19570bdf_c64bc5b9",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "b73612af_f30d7da0",
       "range": {
         "startLine": 120,
         "startChar": 1,
@@ -1162,6 +2331,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9daeb924_8af75d6b",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "54a223f8_a1f61edb",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 40
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f5723d9_2e91bb4d",
@@ -1175,6 +2368,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "FLAG_single_generation || ...",
+      "range": {
+        "startLine": 433,
+        "startChar": 17,
+        "endLine": 433,
+        "endChar": 55
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48184e8_1b19d135",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "8f5723d9_2e91bb4d",
       "range": {
         "startLine": 433,
         "startChar": 17,
@@ -1208,6 +2425,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd8c90c_60e9dfda",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "ce9b52d2_ae29389d",
+      "range": {
+        "startLine": 435,
+        "startChar": 17,
+        "endLine": 435,
+        "endChar": 62
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84bc44d3_7033ddb3",
@@ -1231,6 +2472,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1684b9ce_9ace590e",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "84bc44d3_7033ddb3",
+      "range": {
+        "startLine": 641,
+        "startChar": 2,
+        "endLine": 642,
+        "endChar": 70
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cbd6d06_ebe8388c",
@@ -1244,6 +2509,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "!FLAG_single_generation",
+      "range": {
+        "startLine": 794,
+        "startChar": 8,
+        "endLine": 794,
+        "endChar": 39
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7799b68c_4087a250",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "9cbd6d06_ebe8388c",
       "range": {
         "startLine": 794,
         "startChar": 8,
@@ -1279,6 +2568,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cf6e28c_ae91b2f9",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand this comment.\nIntroducing the static version of that function will not change the meaning of the two guarded lines, unless I refactor it to use the static version when on TPH mode.\nSo, how does this help?\n\nAnd, another point is that, this is never reached in the new CL",
+      "parentUuid": "a1d05f1b_a11c0fbc",
+      "range": {
+        "startLine": 2963,
+        "startChar": 0,
+        "endLine": 2966,
+        "endChar": 6
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c4ceb0f_4619c903",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 1
@@ -1290,6 +2603,30 @@
       "writtenOn": "2020-10-08T16:02:24Z",
       "side": 1,
       "message": "Not needed with --no-allocation-site-pretenuring",
+      "range": {
+        "startLine": 4722,
+        "startChar": 2,
+        "endLine": 4722,
+        "endChar": 52
+      },
+      "revId": "25d552b3e138873ea5d2634d392accd9214dc8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6569a383_220783a4",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4722,
+      "author": {
+        "id": 1459577
+      },
+      "writtenOn": "2020-10-12T23:04:26Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "3c4ceb0f_4619c903",
       "range": {
         "startLine": 4722,
         "startChar": 2,
