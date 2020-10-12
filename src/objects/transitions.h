@@ -150,6 +150,8 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
 
   inline int Capacity();
 
+  inline TransitionArray transitions();
+
  private:
   friend class MarkCompactCollector;  // For HasSimpleTransitionTo.
   friend class TransitionArray;
@@ -181,8 +183,6 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
 
   void TraverseTransitionTreeInternal(TraverseCallback callback, void* data,
                                       DisallowHeapAllocation* no_gc);
-
-  inline TransitionArray transitions();
 
   Isolate* isolate_;
   Handle<Map> map_handle_;
