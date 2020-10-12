@@ -16,6 +16,40 @@
       "message": "Hi, I assigned you as the reviewer of my small patch to wasm/c-api.cc file. Thanks you so much in advance!",
       "revId": "870f9610c834f2a8cfa5b47c9e55da58f059c429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46983a51_898ee8cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T10:13:57Z",
+      "side": 1,
+      "message": "Thanks for the CL. Is it possible to write a regression test for this issue?",
+      "revId": "870f9610c834f2a8cfa5b47c9e55da58f059c429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c99a29_37fc0052",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T10:13:57Z",
+      "side": 1,
+      "message": "Why did you reorder the includes?",
+      "revId": "870f9610c834f2a8cfa5b47c9e55da58f059c429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
