@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a707512_9bca04a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-12T11:20:09Z",
+      "side": 1,
+      "message": "Thanks for the fix!\n\nCan we avoid calling DeleteAllSnapshots() completely if a heap snapshot being taken?\n",
+      "revId": "a492d96c9f1392f5d8c01942a47c8d96e4006abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
