@@ -22,6 +22,7 @@
 #include "src/objects/js-locale-inl.h"
 #include "src/objects/js-locale.h"
 #include "src/objects/js-number-format-inl.h"
+#include "src/objects/js-supported-values.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/smi.h"
@@ -1703,6 +1704,205 @@ MaybeHandle<JSObject> Intl::SupportedLocalesOf(
   // Return ? SupportedLocales(availableLocales, requestedLocales, options).
   return SupportedLocales(isolate, method, available_locales,
                           requested_locales.FromJust(), options);
+}
+
+/*
+namespace {
+
+std::string CanonicalizeCalendar(const std::string& calendar) {
+  // Maps ICU calendar names to LDML/BCP47 types for key 'ca'.
+  // See typeMap section in third_party/icu/source/data/misc/keyTypeData.txt
+  // and
+  // http://www.unicode.org/repos/cldr/tags/latest/common/bcp47/calendar.xml
+  if (calendar == "gregorian") return "gregory";
+  if (calendar == "ethiopic-amete-alem") return "ethioaa";
+  return calendar;
+}
+
+// #sec-availablecalendars
+std::vector<std::string> AvailableCalendars() {
+  std::vector<std::string> available;
+  UErrorCode status = U_ZERO_ERROR;
+  UEnumeration* ids =
+      ucal_getKeywordValuesForLocale("calendar", "", false, &status);
+  int32_t n, count = uenum_count(ids, &status);
+
+  for (n = 0; U_SUCCESS(status) && (n < count); ++n) {
+    int32_t len;
+    const char* next = uenum_next(ids, &len, &status);
+    if (U_SUCCESS(status)) {
+      std::string canonicalized = CanonicalizeCalendar(next);
+      printf("%s\n", canonicalized.c_str());
+      available.push_back(canonicalized);
+    }
+  }
+
+  uenum_close(ids);
+  return available;
+}
+
+// #sec-availablecollations
+std::vector<std::string> AvailableCollations() {
+  std::vector<std::string> available;
+  UErrorCode status = U_ZERO_ERROR;
+  UEnumeration* ids =
+      ucol_getKeywordValues("collation", &status);
+  int32_t n, count = uenum_count(ids, &status);
+
+  for (n = 0; U_SUCCESS(status) && (n < count); ++n) {
+    int32_t len;
+    const char* next = uenum_next(ids, &len, &status);
+    if (U_SUCCESS(status)) {
+      printf("%s\n", next);
+      available.push_back(next);
+    }
+  }
+
+  uenum_close(ids);
+  return available;
+}
+
+// #sec-availablecurrencies
+std::vector<std::string> AvailableCurrencies() {
+  std::vector<std::string> available;
+  UErrorCode status = U_ZERO_ERROR;
+  UEnumeration* ids =
+      ucurr_openISOCurrencies(UCURR_COMMON | UCURR_NON_DEPRECATED, &status);
+  int32_t n, count = uenum_count(ids, &status);
+
+  for (n = 0; U_SUCCESS(status) && (n < count); ++n) {
+    int32_t len;
+    const char* next = uenum_next(ids, &len, &status);
+    if (U_SUCCESS(status)) {
+      printf("%s\n", next);
+      available.push_back(next);
+    }
+  }
+
+  uenum_close(ids);
+  return available;
+}
+
+// #sec-availablenumberingsystems
+std::vector<std::string> AvailableNumberingSystems() {
+  std::vector<std::string> available;
+    UErrorCode status = U_ZERO_ERROR;
+  std::unique_ptr<icu::StringEnumeration> enumeration(
+      icu::NumberingSystem::getAvailableNames(status));
+  if (U_FAILURE(status)) {
+    return available;
+  }
+  int32_t length;
+  for (const char* item = enumeration->next(&length, status);
+       U_SUCCESS(status) && item != nullptr;
+       item = enumeration->next(&length, status)) {
+    std::unique_ptr<icu::NumberingSystem> numbering_system(
+        icu::NumberingSystem::createInstanceByName(item, status));
+    // Filter out those cannot be created.
+    if (U_FAILURE(status)) {
+      status = U_ZERO_ERROR;
+      continue;
+    }
+    // Skip algorithmic one since chrome filter out the resource.
+    if (numbering_system->isAlgorithmic()) {
+      continue;
+    }
+    printf("%s\n", item);
+    available.push_back(item);
+  }
+  return available;
+}
+
+// #sec-availabletimezones
+std::vector<std::string> AvailableTimeZones(std::string region) {
+  printf("region: %s\n", region.c_str());
+  std::vector<std::string> available;
+  UErrorCode status = U_ZERO_ERROR;
+  std::unique_ptr<icu::StringEnumeration> enumeration(
+      region.empty() ?
+      icu::TimeZone::createEnumeration() :
+      icu::TimeZone::createTimeZoneIDEnumeration(
+          UCAL_ZONE_TYPE_CANONICAL_LOCATION,
+          region.c_str(),
+          nullptr, status));
+  int32_t length;
+  for (const char* item = enumeration->next(&length, status);
+       U_SUCCESS(status) && item != nullptr;
+       item = enumeration->next(&length, status)) {
+    printf("%s\n", item);
+    available.push_back(item);
+  }
+  return available;
+}
+
+// #sec-availableunits
+std::vector<std::string> AvailableUnits() {
+  return std::vector<std::string>(
+      {"acre",       "bit",        "byte",
+       "celsius",    "centimeter", "day",
+       "degree",     "fahrenheit", "fluid-ounce",
+       "foot",       "gallon",     "gigabit",
+       "gigabyte",   "gram",       "hectare",
+       "hour",       "inch",       "kilobit",
+       "kilobyte",   "kilogram",   "kilometer",
+       "liter",      "megabit",    "megabyte",
+       "meter",      "mile",       "mile-scandinavian",
+       "millimeter", "milliliter", "millisecond",
+       "minute",     "month",      "ounce",
+       "percent",    "petabyte",   "pound",
+       "second",     "stone",      "terabit",
+       "terabyte",   "week",       "yard",
+       "year"});
+}
+
+}  // namespace
+
+*/
+
+// ECMA 402 Intl.supportedValuesOf
+MaybeHandle<JSObject> Intl::SupportedValuesOf(Isolate* isolate,
+                                              Handle<Object> key_obj,
+                                              Handle<Object> options_obj) {
+  // 1. Let key be ? ToString(key).
+  Handle<String> key_str;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, key_str,
+                             Object::ToString(isolate, key_obj), JSObject);
+  std::unique_ptr<char[]> key_cstr = key_str->ToCString();
+  Handle<JSReceiver> options;
+  // 2. If options is undefined, then
+  if (options_obj->IsUndefined(isolate)) {
+    // 2. a. Let options be ObjectCreate(null).
+    options = isolate->factory()->NewJSObjectWithNullProto();
+    // 3. Else
+  } else {
+    // 3. a. Let options be ? ToObject(options).
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, options, Object::ToObject(isolate, options_obj), JSObject);
+  }
+
+  Maybe<JSSupportedValues::Key> maybe_key =
+      JSSupportedValues::ConvertKey(key_cstr.get());
+  MAYBE_RETURN(maybe_key, Handle<JSObject>());
+  /*
+    std::string region;
+    std::unique_ptr<char[]> region_str = nullptr;
+    const std::vector<const char*> empty_values = {};
+    Maybe<bool> maybe_region =
+    Intl::GetStringOption(isolate, options, "region", empty_values,
+                          "Intl.supportedValuesOf", &region_str);
+    MAYBE_RETURN(maybe_region, MaybeHandle<JSObject>());
+    if (maybe_region.FromJust()) {
+      region.assign(region_str.get());
+    }
+  */
+  if (maybe_key.IsNothing()) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidArgument),
+                    JSObject);
+  }
+
+  // 11. Return ! CreateSupportedValuesObject( list )
+  return JSSupportedValues::Create(isolate, maybe_key.FromJust());
 }
 
 namespace {

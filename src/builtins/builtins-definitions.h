@@ -959,6 +959,8 @@ namespace internal {
   CPP(DisplayNamesSupportedLocalesOf)                                  \
   /* ecma402 #sec-intl.getcanonicallocales */                          \
   CPP(IntlGetCanonicalLocales)                                         \
+  /* ecma402 #sec-intl.supportedvaluesof */                            \
+  CPP(IntlSupportedValuesOf)                                           \
   /* ecma402 #sec-intl-listformat-constructor */                       \
   CPP(ListFormatConstructor)                                           \
   /* ecma402 #sec-intl-list-format.prototype.format */                 \
@@ -1029,6 +1031,8 @@ namespace internal {
   CPP(SegmentsPrototypeContaining)                                     \
   /* ecma402 #sec-%segmentsprototype%-@@iterator */                    \
   CPP(SegmentsPrototypeIterator)                                       \
+  /* ecma402 #sec-%supportedvaluesprototype%-@@iterator */             \
+  CPP(SupportedValuesPrototypeIterator)                                \
   /* ES #sec-string.prototype.normalize */                             \
   CPP(StringPrototypeNormalizeIntl)                                    \
   /* ecma402 #sup-string.prototype.tolocalelowercase */                \

@@ -98,6 +98,7 @@
   V(_, startRange_string, "startRange")                             \
   V(_, strict_string, "strict")                                     \
   V(_, style_string, "style")                                       \
+  V(_, SupportedValues_string, "SupportedValues")                   \
   V(_, term_string, "term")                                         \
   V(_, timeStyle_string, "timeStyle")                               \
   V(_, timeZone_string, "timeZone")                                 \

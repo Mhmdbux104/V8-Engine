@@ -252,7 +252,8 @@ class ZoneForwardList;
   V(JSRelativeTimeFormat)                 \
   V(JSSegmentIterator)                    \
   V(JSSegmenter)                          \
-  V(JSSegments)
+  V(JSSegments)                           \
+  V(JSSupportedValues)
 #else
 #define HEAP_OBJECT_ORDINARY_TYPE_LIST(V) HEAP_OBJECT_ORDINARY_TYPE_LIST_BASE(V)
 #endif  // V8_INTL_SUPPORT

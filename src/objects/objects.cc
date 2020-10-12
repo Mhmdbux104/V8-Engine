@@ -95,6 +95,7 @@
 #include "src/objects/js-segment-iterator.h"
 #include "src/objects/js-segmenter.h"
 #include "src/objects/js-segments.h"
+#include "src/objects/js-supported-values.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/codegen/source-position-table.h"
 #include "src/objects/js-weak-refs-inl.h"

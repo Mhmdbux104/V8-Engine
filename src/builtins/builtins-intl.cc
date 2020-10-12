@@ -29,6 +29,7 @@
 #include "src/objects/js-segment-iterator-inl.h"
 #include "src/objects/js-segmenter-inl.h"
 #include "src/objects/js-segments-inl.h"
+#include "src/objects/js-supported-values-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/smi.h"
@@ -578,6 +579,15 @@ BUILTIN(IntlGetCanonicalLocales) {
                            Intl::GetCanonicalLocales(isolate, locales));
 }
 
+BUILTIN(IntlSupportedValuesOf) {
+  HandleScope scope(isolate);
+  Handle<Object> key = args.atOrUndefined(isolate, 1);
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           Intl::SupportedValuesOf(isolate, key, options));
+}
+
 BUILTIN(ListFormatConstructor) {
   HandleScope scope(isolate);
 
@@ -1040,13 +1050,22 @@ BUILTIN(SegmentsPrototypeContaining) {
 
 // ecma402 #sec-%segmentsprototype%-@@iterator
 BUILTIN(SegmentsPrototypeIterator) {
-  const char* const method = "%SegmentIsPrototype%[@@iterator]";
+  const char* const method = "%SegmentsPrototype%[@@iterator]";
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSSegments, segments, method);
   RETURN_RESULT_OR_FAILURE(
       isolate,
       JSSegmentIterator::Create(isolate, segments->icu_break_iterator().raw(),
                                 segments->granularity()));
+}
+
+// ecma402 #sec-%supportedvaluesprototype%-@@iterator
+BUILTIN(SupportedValuesPrototypeIterator) {
+  const char* const method = "%SupportedValuesPrototype%[@@iterator]";
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSSupportedValues, supported_values, method);
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSSupportedValues::Iterator(isolate, supported_values));
 }
 
 BUILTIN(V8BreakIteratorConstructor) {

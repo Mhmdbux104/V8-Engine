@@ -65,6 +65,9 @@ class Intl {
       const std::set<std::string>& available_locales, Handle<Object> locales_in,
       Handle<Object> options_in);
 
+  static V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> SupportedValuesOf(
+      Isolate* isolate, Handle<Object> key, Handle<Object> options);
+
   // ECMA402 9.2.10. GetOption( options, property, type, values, fallback)
   // ecma402/#sec-getoption
   //

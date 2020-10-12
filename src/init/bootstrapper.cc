@@ -54,6 +54,7 @@
 #include "src/objects/js-segment-iterator.h"
 #include "src/objects/js-segmenter.h"
 #include "src/objects/js-segments.h"
+#include "src/objects/js-supported-values.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/ordered-hash-table.h"
@@ -4303,6 +4304,41 @@ void Genesis::InitializeGlobal_harmony_string_replaceall() {
 }
 
 #ifdef V8_INTL_SUPPORT
+
+void Genesis::InitializeGlobal_harmony_intl_enumeration() {
+  if (!FLAG_harmony_intl_enumeration) return;
+  Handle<JSObject> intl = Handle<JSObject>::cast(
+      JSReceiver::GetProperty(
+          isolate(),
+          Handle<JSReceiver>(native_context()->global_object(), isolate()),
+          factory()->InternalizeUtf8String("Intl"))
+          .ToHandleChecked());
+  SimpleInstallFunction(isolate(), intl, "supportedValuesOf",
+                        Builtins::kIntlSupportedValuesOf, 1, false);
+
+  // Setup %SupportedValuesPrototype%.
+  Handle<JSObject> prototype = factory()->NewJSObject(
+      isolate()->object_function(), AllocationType::kOld);
+
+  Handle<String> name_string =
+      Name::ToFunctionName(isolate(),
+                           isolate()->factory()->SupportedValues_string())
+          .ToHandleChecked();
+  Handle<JSFunction> supported_values_fun = CreateFunction(
+      isolate(), name_string, JS_SUPPORTED_VALUES_TYPE,
+      JSSupportedValues::kHeaderSize, 0, prototype, Builtins::kIllegal);
+  supported_values_fun->shared().set_native(false);
+  supported_values_fun->shared().set_length(0);
+  supported_values_fun->shared().DontAdaptArguments();
+
+  InstallFunctionAtSymbol(
+      isolate_, prototype, factory()->iterator_symbol(), "[Symbol.iterator]",
+      Builtins::kSupportedValuesPrototypeIterator, 0, true, DONT_ENUM);
+
+  Handle<Map> supported_values_map(supported_values_fun->initial_map(),
+                                   isolate());
+  native_context()->set_intl_supported_values_map(*supported_values_map);
+}
 
 void Genesis::InitializeGlobal_harmony_intl_segmenter() {
   if (!FLAG_harmony_intl_segmenter) return;
