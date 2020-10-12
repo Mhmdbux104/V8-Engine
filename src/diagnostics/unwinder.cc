@@ -125,22 +125,22 @@ bool TryUnwindV8FramesInternal(const JSEntryStubs& entry_stubs,
     next_pc = GetReturnAddressFromFP(current_fp, pc, entry_stubs);
   }
 
-    void* final_sp = GetCallerSPFromFP(current_fp, pc, entry_stubs);
-    if (!AddressIsInStack(final_sp, stack_base, stack_top)) return false;
-    register_state->sp = final_sp;
+  void* final_sp = GetCallerSPFromFP(current_fp, pc, entry_stubs);
+  if (!AddressIsInStack(final_sp, stack_base, stack_top)) return false;
+  register_state->sp = final_sp;
 
-    // We don't check that the final FP value is within the stack bounds because
-    // this is just the rbp value that JSEntryStub pushed. On platforms like
-    // Win64 this is not used as a dedicated FP register, and could contain
-    // anything.
-    void* final_fp = GetCallerFPFromFP(current_fp, pc, entry_stubs);
-    register_state->fp = final_fp;
+  // We don't check that the final FP value is within the stack bounds because
+  // this is just the rbp value that JSEntryStub pushed. On platforms like
+  // Win64 this is not used as a dedicated FP register, and could contain
+  // anything.
+  void* final_fp = GetCallerFPFromFP(current_fp, pc, entry_stubs);
+  register_state->fp = final_fp;
 
-    register_state->pc = next_pc;
+  register_state->pc = next_pc;
 
-    // Link register no longer valid after unwinding.
-    register_state->lr = nullptr;
-    return true;
+  // Link register no longer valid after unwinding.
+  register_state->lr = nullptr;
+  return true;
 }
 
 }  // namespace

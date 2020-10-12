@@ -15,6 +15,30 @@ namespace v8 {
 namespace internal {
 namespace test_unwinder_code_pages {
 
+namespace {
+#ifdef V8_TARGET_ARCH_ARM
+// Builds the stack from {index} as it is explained in frame-constants-arm.h.
+void BuildJSEntryStackForArm32(uintptr_t* stack, int index) {
+  stack[index] = -1;  // the bad frame pointer (0xF..F)
+  // Set d8 = 150, d9 = 151, ..., d15 = 157.
+  for (int i = 0; i < 8; ++i) {
+    // Double registers occupy two slots. Therefore, upper bits are zeroed.
+    stack[index + 1 + i * 2] = 0;
+    stack[index + 1 + i * 2 + 1] = 150 + i;
+  }
+  // Set r4 = 160, ..., r10 = 166.
+  for (int i = 0; i < 7; ++i) {
+    stack[index + 17 + i] = 160 + i;
+  }
+  stack[index + 24] =
+      reinterpret_cast<uintptr_t>(stack + index + 24);  // saved FP.
+  stack[index + 25] = 100;  // Return address into C++ code (i.e lr/pc)
+  stack[index + 26] =
+      reinterpret_cast<uintptr_t>(stack + index + 26);  // saved SP.
+}
+#endif  // V8_TARGET_ARCH_ARM
+}  // anonymous namespace
+
 static const void* fake_stack_base = nullptr;
 
 #define CHECK_EQ_STACK_REGISTER(stack_value, register_value) \
@@ -357,33 +381,14 @@ TEST(Unwind_OneJSFrame_Success_CodePagesAPI) {
   stack[2] = 121;
   stack[3] = 131;
   stack[4] = 141;
-  // TODO(solanes): Pull this arm32 stack into a helper function so we can reuse
-  // it in other tests.
-  stack[5] = -1;  // the bad frame pointer (0xF..F)
-  // Set stack[6...21] which correspond to d8..d15.
-  // Set d8 = 150, d9 = 151, ..., d15 = 157.
-  for (int i = 0; i < 8; ++i) {
-    // Double registers occupy two slots. Therefore, upper bits are zeroed.
-    stack[6 + i * 2] = 0;
-    stack[6 + i * 2 + 1] = 150 + i;
-  }
-  // Set stack[22...28] which correspond to r4...r10
-  // Set r4 = 160, ..., r10 = 166.
-  for (int i = 0; i < 7; ++i) {
-    stack[22 + i] = 160 + i;
-  }
-  // Index on the stack for the topmost fp (i.e the one right before the C++
-  // frame).
-  const int topmost_fp_index = 29;
-  stack[29] = reinterpret_cast<uintptr_t>(stack + 29);  // saved FP.
-  stack[30] = 100;  // Return address into C++ code (i.e lr/pc)
-  stack[31] = reinterpret_cast<uintptr_t>(stack + 31);  // saved SP.
-  // The rest simulates that we have more stack.
+  const int starting_index_for_stack = 5;
+  BuildJSEntryStackForArm32(stack, starting_index_for_stack);
+  const int topmost_fp_index = starting_index_for_stack + 24;
   stack[32] = 404;
   stack[33] = 505;
 
   register_state.sp = stack;
-  register_state.fp = stack + 5;
+  register_state.fp = stack + starting_index_for_stack;
 
   // Put the current PC inside of the code range so it looks valid.
   register_state.pc = code + 30;
@@ -406,6 +411,7 @@ TEST(Unwind_OneJSFrame_Success_CodePagesAPI) {
 // Creates a fake stack with two JS frames on top of a C++ frame and checks that
 // the unwinder correctly unwinds past the JS frames and returns the C++ frame's
 // details.
+#ifdef V8_TARGET_ARCH_X64
 TEST(Unwind_TwoJSFrames_Success_CodePagesAPI) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
@@ -454,6 +460,60 @@ TEST(Unwind_TwoJSFrames_Success_CodePagesAPI) {
   CHECK_EQ_STACK_REGISTER(stack[topmost_fp_index + 1], register_state.pc);
   CHECK_EQ_STACK_REGISTER(stack[topmost_fp_index + 2], register_state.sp);
 }
+#elif V8_TARGET_ARCH_ARM
+TEST(Unwind_TwoJSFrames_Success_CodePagesAPI) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+
+  JSEntryStubs entry_stubs = isolate->GetJSEntryStubs();
+  const size_t kPagesLength = 1;
+  MemoryRange code_pages[kPagesLength];
+  RegisterState register_state;
+
+  // Use a fake code range so that we can initialize it to 0s.
+  const size_t code_length = 40;
+  uintptr_t code[code_length] = {0};
+  code_pages[0].start = code;
+  code_pages[0].length_in_bytes = code_length * sizeof(uintptr_t);
+
+  // Our fake stack has three frames - one C++ frame and two JS frames (on top).
+  // The stack grows from high addresses to low addresses.
+  uintptr_t stack[34];
+  void* stack_base = stack + arraysize(stack);
+  stack[0] = 101;
+  stack[1] = 111;
+  stack[2] = reinterpret_cast<uintptr_t>(stack + 5);  // saved FP.
+  // The fake return address is in the JS code range.
+  const void* topmost_pc_address = code + 10;
+  stack[3] = reinterpret_cast<uintptr_t>(topmost_pc_address);
+  stack[4] = 141;
+  // Index on the stack for the topmost fp (i.e the one right before the C++
+  // frame).
+  const int starting_index_for_stack = 5;
+  BuildJSEntryStackForArm32(stack, starting_index_for_stack);
+  const int topmost_fp_index = starting_index_for_stack + 24;
+  stack[32] = 404;
+  stack[33] = 505;
+
+  register_state.sp = stack;
+  register_state.fp = stack + 2;
+
+  // Put the current PC inside of the code range so it looks valid.
+  register_state.pc = code + 30;
+
+  // Put the topmost fake PC in the JSEntryRange.
+  entry_stubs.js_entry_stub.code.start = topmost_pc_address;
+  entry_stubs.js_entry_stub.code.length_in_bytes = sizeof(uintptr_t);
+
+  bool unwound = v8::Unwinder::TryUnwindV8FramesForTestingOnArm(
+      entry_stubs, kPagesLength, code_pages, &register_state, stack_base);
+
+  CHECK(unwound);
+  CHECK_EQ_STACK_REGISTER(stack[topmost_fp_index], register_state.fp);
+  CHECK_EQ_STACK_REGISTER(stack[topmost_fp_index + 1], register_state.pc);
+  CHECK_EQ_STACK_REGISTER(stack[topmost_fp_index + 2], register_state.sp);
+}
+#endif  // V8_TARGET_ARCH_X64
 
 // If the PC is in JSEntry then the frame might not be set up correctly, meaning
 // we can't unwind the stack properly.
