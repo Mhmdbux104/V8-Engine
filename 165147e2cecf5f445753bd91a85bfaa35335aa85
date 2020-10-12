@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f383ca57_98b27be4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T09:29:26Z",
+      "side": 1,
+      "message": "Leszek / Ross ptal at interpreter/. \n\nForInPrepare remains inline, but due to the refactor there is now a merge at the end and Dispatch is only emitted once. \n\nForInNext is changed to a builtin call, but now that I look at it again, keeping the impl inline is probably beneficial here due to the fast fast path. Wdyt?",
+      "revId": "165147e2cecf5f445753bd91a85bfaa35335aa85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad42d4ca_e139e2f5",
