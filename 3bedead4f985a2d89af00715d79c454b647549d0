@@ -16,6 +16,92 @@
       "message": "Yang, could you please take a look?\n\nI have a node patch to fix the test issue: https://github.com/nodejs/node/pull/35570",
       "revId": "3bedead4f985a2d89af00715d79c454b647549d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6a2875_87f1b461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-10-12T07:48:53Z",
+      "side": 1,
+      "message": "lgtm with some nits.",
+      "revId": "3bedead4f985a2d89af00715d79c454b647549d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f6892f_39941faa",
+        "filename": "src/inspector/remote-object-id.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-10-12T07:48:53Z",
+      "side": 1,
+      "message": "Could we have a bit more descriptive name for this? E.g. firstDotPos.",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "3bedead4f985a2d89af00715d79c454b647549d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20a4103_c4341464",
+        "filename": "src/inspector/remote-object-id.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-10-12T07:48:53Z",
+      "side": 1,
+      "message": "I slightly prefer committing these values to the RemoteObjectIdBase object at the end, when we return true. That might make future debugging slightly easier.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 49
+      },
+      "revId": "3bedead4f985a2d89af00715d79c454b647549d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0512a15_862729c2",
+        "filename": "src/inspector/remote-object-id.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-10-12T07:48:53Z",
+      "side": 1,
+      "message": "I wonder whether there is a client that relies on the format of this id string. It looks like Node relies on this.\n\nWe could either stick with the old format, or you\u0027d need to rebaseline the copy of Node that V8 uses for CI testing. See https://v8.dev/docs/node-integration",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 64
+      },
+      "revId": "3bedead4f985a2d89af00715d79c454b647549d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
