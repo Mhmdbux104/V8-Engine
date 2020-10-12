@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4af08c0_e5258083",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T14:25:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "785fd7fc_d1cd0203",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4e4e55c_7890d8d6",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-10-12T08:00:31Z",
       "side": 1,
       "message": "nit: I think it would be nicer if you add newlines in the commit message.",
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d94056_50c78346",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T14:25:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e4e55c_7890d8d6",
       "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e397391b_96f26b3d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T14:25:04Z",
+      "side": 1,
+      "message": "I removed both of these includes, they are not needed anymore.",
+      "parentUuid": "e2a42b2f_7b1680c3",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f3070d_66194de0",
@@ -111,6 +177,30 @@
       "writtenOn": "2020-10-12T08:00:31Z",
       "side": 1,
       "message": "nit: as all the other variables are const here, why is this one not const?",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 6
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf4c7cb_5624f66c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T14:25:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f3070d_66194de0",
       "range": {
         "startLine": 230,
         "startChar": 2,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27240eb1_886b6751",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T14:25:04Z",
+      "side": 1,
+      "message": "Sorry, I missed it.",
+      "parentUuid": "bae41183_5f3dbd03",
+      "range": {
+        "startLine": 233,
+        "startChar": 12,
+        "endLine": 233,
+        "endChar": 44
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d16371c_0593fc07",
@@ -167,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab83f5f_31f0ea35",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T14:25:04Z",
+      "side": 1,
+      "message": "Fixed it, I didn\u0027t know that this is used.",
+      "parentUuid": "3d16371c_0593fc07",
+      "range": {
+        "startLine": 118,
+        "startChar": 51,
+        "endLine": 118,
+        "endChar": 66
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "114c01c9_f65d4347",
@@ -180,6 +318,30 @@
       "writtenOn": "2020-10-12T08:00:31Z",
       "side": 1,
       "message": "is_import should always be false, as we don\u0027t support the generic wrapper for imported functions. Do you think we should get rid of this parameter?",
+      "range": {
+        "startLine": 144,
+        "startChar": 53,
+        "endLine": 144,
+        "endChar": 67
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc59091_a84b25f7",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T14:25:04Z",
+      "side": 1,
+      "message": "I would keep it. If I am not mistaken, this was the signature for the old implementation of `CompileJSToWasmWrapper()`, before the generic wrapper was introduced. The parameter seems valid, do we have a reason to limit the function?",
+      "parentUuid": "114c01c9_f65d4347",
       "range": {
         "startLine": 144,
         "startChar": 53,
