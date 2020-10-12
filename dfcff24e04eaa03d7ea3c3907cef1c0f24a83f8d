@@ -51,6 +51,24 @@
       "parentUuid": "d2e5cf46_0679d080",
       "revId": "dfcff24e04eaa03d7ea3c3907cef1c0f24a83f8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224f66a5_ae363cfa",
+        "filename": "test/mjsunit/regexp-fallback-large-default.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T08:32:38Z",
+      "side": 1,
+      "message": "Ah, right, thanks. Please also include one case that cannot fall back to experimental, and should return null.",
+      "parentUuid": "10b8de02_df440035",
+      "revId": "dfcff24e04eaa03d7ea3c3907cef1c0f24a83f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
