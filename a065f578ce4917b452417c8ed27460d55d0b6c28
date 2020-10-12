@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ce39eb_b73b4e9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T16:34:31Z",
+      "side": 1,
+      "message": "Everything should be fixed. Thank you for the comments!",
+      "parentUuid": "1a1dc2b7_862deb9d",
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff55b6d_02b8e3a8",
@@ -113,6 +131,24 @@
       "writtenOn": "2020-10-12T08:00:31Z",
       "side": 1,
       "message": "I think we should have the fast path code here, i.e. the code where no compilation is triggered, and move the code that calls the runtime to the very end of the function. Calling the runtime and doing compilation is anyways slow, so it does not matter if we put it into deferred code.",
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c903919_202506bf",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3395,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T16:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff55b6d_02b8e3a8",
       "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -352,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e011fa_3137f36b",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T16:34:31Z",
+      "side": 1,
+      "message": "I removed the parameter.",
+      "parentUuid": "ccc59091_a84b25f7",
+      "range": {
+        "startLine": 144,
+        "startChar": 53,
+        "endLine": 144,
+        "endChar": 67
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c0b1c2a_8900a0f9",
@@ -375,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5895365c_7ef51294",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T16:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0b1c2a_8900a0f9",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa21705_f254560d",
@@ -388,6 +472,30 @@
       "writtenOn": "2020-10-12T08:00:31Z",
       "side": 1,
       "message": "same here.",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 26
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53764454_824edf6a",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2020-10-12T16:34:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa21705_f254560d",
       "range": {
         "startLine": 158,
         "startChar": 12,
