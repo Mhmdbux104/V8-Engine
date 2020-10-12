@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "409e0a3b_4d6c046f",
+        "filename": "src/builtins/internal.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T08:55:15Z",
+      "side": 1,
+      "message": "Updated as discussed offline.",
+      "parentUuid": "96e3fe0a_69a6da1b",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "849cfa2b_398fdd59",
