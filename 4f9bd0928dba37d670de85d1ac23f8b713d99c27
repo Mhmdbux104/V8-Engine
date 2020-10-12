@@ -324,6 +324,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c818b65_23ea314e",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-12T09:24:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6cafe588_bdb9cd2c",
+      "range": {
+        "startLine": 3361,
+        "startChar": 20,
+        "endLine": 3362,
+        "endChar": 49
+      },
+      "revId": "4f9bd0928dba37d670de85d1ac23f8b713d99c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d85f843_435114e0",
