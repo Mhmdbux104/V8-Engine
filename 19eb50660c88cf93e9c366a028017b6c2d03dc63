@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb6f936_0b4b0079",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-12T09:38:43Z",
+      "side": 1,
+      "message": "Perhaps we should have negative tests for the verifiers to avoid them becoming toothless without us noticing.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "19eb50660c88cf93e9c366a028017b6c2d03dc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "92b45fcf_a0bd0520",
