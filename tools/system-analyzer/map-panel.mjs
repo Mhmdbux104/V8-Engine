@@ -20,7 +20,7 @@ defineCustomElement('map-panel', (templateText) =>
     }
 
     handleUpdateMapDetails(e) {
-      if (e.entry instanceof MapLogEvent) {
+      if (e.entry instanceof MapLogEntry) {
         this.mapDetailsPanel.mapDetails = e.entry;
       }
     }
