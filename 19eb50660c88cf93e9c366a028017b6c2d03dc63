@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d80ed7_c01ebdda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-12T21:44:52Z",
+      "side": 1,
+      "message": "Agreed, I think we need this. I\u0027m not quite sure what\u0027s the best approach though, because \"verify that the process crashed\" is sort of awkward. So far my best idea is the following:\n\n1. Emit an extra copy of the class-verifiers.(h,cc) files where we use a different namespace. Instead of v8::internal, perhaps it could be v8::internal::verifier_verifiers.\n2. In the top of the cc file, after the #includes, #undef CHECK and redefine it as a function that just increments a counter.\n3. Include those new files in the cctest build. Call the functions; read the counter; enjoy the process not crashing.\n\nOverall I think that this would work, but I\u0027m not overjoyed by the inconsistency: some classes of errors would cause the counter to increment, while others would still crash, because some of the generated code invokes CHECK directly but other parts call functions like Object::VerifyPointer which are defined in separate compilation units. If you have better ideas, I\u0027d love to hear them. Otherwise, I\u0027ll go ahead and work on the approach outlined here. I\u0027d like to put it in a separate CL if you\u0027re okay with that.",
+      "parentUuid": "5cb6f936_0b4b0079",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "19eb50660c88cf93e9c366a028017b6c2d03dc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "92b45fcf_a0bd0520",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-12T09:30:58Z",
       "side": 1,
       "message": "Could the generation of this name share code with the one that\u0027s used for generating the TqRuntime... function?",
+      "range": {
+        "startLine": 4681,
+        "startChar": 34,
+        "endLine": 4681,
+        "endChar": 79
+      },
+      "revId": "19eb50660c88cf93e9c366a028017b6c2d03dc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ec2c6c_b2d65d35",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-12T21:44:52Z",
+      "side": 1,
+      "message": "Good point. The contract for the CCName function seems kind of confusing in retrospect; I\u0027ve updated it to include required prefixes.",
+      "parentUuid": "69ce6106_6d2134fc",
       "range": {
         "startLine": 4681,
         "startChar": 34,
