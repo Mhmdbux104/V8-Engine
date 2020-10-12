@@ -237,7 +237,7 @@ CompareOperationHint CompareOperationHintFromFeedback(int type_feedback) {
 
 // Helper function to transform the feedback to ForInHint.
 ForInHint ForInHintFromFeedback(int type_feedback) {
-  switch (type_feedback) {
+  switch (static_cast<ForInFeedback>(type_feedback)) {
     case ForInFeedback::kNone:
       return ForInHint::kNone;
     case ForInFeedback::kEnumCacheKeys:
