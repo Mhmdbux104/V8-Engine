@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3d568df_bd40e0d9",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-12T10:24:50Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-create-lowering.cc;l\u003d427 has DCHECK that could fail now if it weren\u0027t for that fact that we are still creating a handle for the bytecode array during serialization. We shouldn\u0027t rely on that though, so I think you should change this code in one of your CLs.",
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa13f8ba_1129c6c6",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-12T10:24:50Z",
+      "side": 1,
+      "message": "Similarly for https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-native-context-specialization.cc;l\u003d236",
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "737c9d29_af2f47c2",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 3
@@ -37,6 +71,57 @@
         "endLine": 812,
         "endChar": 61
       },
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942f58c0_9aed82e9",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-12T10:24:50Z",
+      "side": 1,
+      "message": "Please move this a few lines up to the other manual declarations for readability.",
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b80c2f2_90c09fb9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-12T10:24:50Z",
+      "side": 1,
+      "message": "Here too.",
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca3203c_77b318df",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-12T10:24:50Z",
+      "side": 1,
+      "message": "Please move that up to the other serialized-by-constructor members and make it const (please also make context_header_size_ const).",
       "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
