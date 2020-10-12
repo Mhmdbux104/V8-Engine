@@ -16,6 +16,46 @@
       "message": "PTAL, thanks.",
       "revId": "19eb50660c88cf93e9c366a028017b6c2d03dc63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcf85be_f7b10459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-12T09:30:58Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "19eb50660c88cf93e9c366a028017b6c2d03dc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ce6106_6d2134fc",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-12T09:30:58Z",
+      "side": 1,
+      "message": "Could the generation of this name share code with the one that\u0027s used for generating the TqRuntime... function?",
+      "range": {
+        "startLine": 4681,
+        "startChar": 34,
+        "endLine": 4681,
+        "endChar": 79
+      },
+      "revId": "19eb50660c88cf93e9c366a028017b6c2d03dc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
