@@ -33,6 +33,23 @@
       "message": "That\u0027s great! Thanks Zhao!",
       "revId": "ea1d4bd7f51f6461e43ec26891fa03e5f4d01033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d991108f_e61e460d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-10-12T12:35:38Z",
+      "side": 1,
+      "message": "LGTM. but I do not have +1 permission",
+      "revId": "ea1d4bd7f51f6461e43ec26891fa03e5f4d01033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
