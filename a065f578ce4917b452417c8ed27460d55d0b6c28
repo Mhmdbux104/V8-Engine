@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785fd7fc_d1cd0203",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e4e55c_7890d8d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "nit: I think it would be nicer if you add newlines in the commit message.",
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1dc2b7_862deb9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "Very nice already, good job.",
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff55b6d_02b8e3a8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3395,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "I think we should have the fast path code here, i.e. the code where no compilation is triggered, and move the code that calls the runtime to the very end of the function. Calling the runtime and doing compilation is anyways slow, so it does not matter if we put it into deferred code.",
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a42b2f_7b1680c3",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "Do you know why this include is needed? It does not seem correct.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f3070d_66194de0",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "nit: as all the other variables are const here, why is this one not const?",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 6
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae41183_5f3dbd03",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "Is JSToWasmWrapperCompilationUnit:: really needed twice here?",
+      "range": {
+        "startLine": 233,
+        "startChar": 12,
+        "endLine": 233,
+        "endChar": 44
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d16371c_0593fc07",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "bikeshedding: kDontAllowGeneric",
+      "range": {
+        "startLine": 118,
+        "startChar": 51,
+        "endLine": 118,
+        "endChar": 66
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114c01c9_f65d4347",
+        "filename": "src/wasm/function-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "is_import should always be false, as we don\u0027t support the generic wrapper for imported functions. Do you think we should get rid of this parameter?",
+      "range": {
+        "startLine": 144,
+        "startChar": 53,
+        "endLine": 144,
+        "endChar": 67
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0b1c2a_8900a0f9",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "You could define the kExpectedValue before params, and then use kExpectedValue instead of i to initialize params. Thereby you don\u0027t have to change i in two locations if you want to change the value.",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 28
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa21705_f254560d",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-12T08:00:31Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 26
+      },
+      "revId": "a065f578ce4917b452417c8ed27460d55d0b6c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
