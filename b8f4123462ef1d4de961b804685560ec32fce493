@@ -56,6 +56,30 @@
       },
       "revId": "b8f4123462ef1d4de961b804685560ec32fce493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "741421e9_00fcc515",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2409,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-12T16:48:28Z",
+      "side": 1,
+      "message": "\u003e Perhaps test if type \u003d\u003d RelplacementType(node)\n\nSg, made that change.\n\n\u003e I don\u0027t know if it\u0027s reasonable to add UNREACHABLE as default cases to the \nswitches in case anyone adds a new Simd type. I hope not!\n\nProbably not, the compiler will warn us of a unhandled enum if a new SimdType ever gets added.",
+      "parentUuid": "870dfb91_8f00995b",
+      "range": {
+        "startLine": 2409,
+        "startChar": 0,
+        "endLine": 2409,
+        "endChar": 53
+      },
+      "revId": "b8f4123462ef1d4de961b804685560ec32fce493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
