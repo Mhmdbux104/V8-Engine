@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6891f9e_c141b9ae",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-12T17:30:56Z",
+      "side": 1,
+      "message": "Seems like this won\u0027t work - a float could overflow int32 but fit in int64. Am I reading this wrong?",
+      "range": {
+        "startLine": 2442,
+        "startChar": 0,
+        "endLine": 2445,
+        "endChar": 0
+      },
+      "revId": "b5a2d8fb302dd2977350addac93c717cf5404606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
