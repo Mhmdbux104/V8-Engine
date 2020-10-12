@@ -16,6 +16,125 @@
       "message": "PTAL",
       "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "282dac3e_6623aa1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-12T20:22:20Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t finish the review today. Looking great generally, simplifying quite a few things. Sending what I have, will take another look tomorrow.",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f56c98_f94db59d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-12T20:22:20Z",
+      "side": 1,
+      "message": "This change looks unrelated, can we remove it from this CL to avoid the need for a heap LGTM?",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68167bd7_36346c9f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-12T20:22:20Z",
+      "side": 1,
+      "message": "nit: The body needs braces, and shared_native_module could be initialized within the if clause:\n  if (auto shared_native_module \u003d ...) {\n    ...\n  }",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0a6660_653a87d5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-12T20:22:20Z",
+      "side": 1,
+      "message": "nit: std::move(native_module)",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddaa5912_c7313085",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-12T20:22:20Z",
+      "side": 1,
+      "message": "Should we also used relaxed memory ordering here?",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f709865_9c4ebae7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-12T20:22:20Z",
+      "side": 1,
+      "message": "nit: braces around the body of the loop.",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b961bdd1_569b55b0",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-12T20:22:20Z",
+      "side": 1,
+      "message": "Did you consider storing a weak_ptr\u003cNativeModule\u003e in the CompilationStateImpl instead of having this enable_shared_from_this? Wouldn\u0027t that make ownership a bit more clear?",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
