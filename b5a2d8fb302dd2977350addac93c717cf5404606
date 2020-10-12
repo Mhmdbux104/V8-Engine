@@ -46,6 +46,30 @@
       },
       "revId": "b5a2d8fb302dd2977350addac93c717cf5404606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ce36ea_77d65f61",
+        "filename": "src/compiler/simd-scalar-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-12T18:15:08Z",
+      "side": 1,
+      "message": "OK, I was reading it backwards. Thanks.",
+      "parentUuid": "1f62ab6c_63200abe",
+      "range": {
+        "startLine": 2442,
+        "startChar": 0,
+        "endLine": 2445,
+        "endChar": 0
+      },
+      "revId": "b5a2d8fb302dd2977350addac93c717cf5404606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
