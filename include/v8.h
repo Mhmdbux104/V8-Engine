@@ -10759,6 +10759,13 @@ class V8_EXPORT Unwinder {
    */
   static bool PCIsInV8(size_t code_pages_length, const MemoryRange* code_pages,
                        void* pc);
+
+  // TODO(solanes): explain
+  static bool TryUnwindV8FramesForTestingOnArm(const JSEntryStubs& entry_stubs,
+                                               size_t code_pages_length,
+                                               const MemoryRange* code_pages,
+                                               RegisterState* register_state,
+                                               const void* stack_base);
 };
 
 // --- Implementation ---
