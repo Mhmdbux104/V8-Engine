@@ -16,6 +16,24 @@
       "message": "This is a pretty minor problem though makes it impossible for us to generate an s390 debug build with a snapshot. Not sure when this crept in -- haven\u0027t crated a debug/snapshot build since 8.1 but the problem is kind of obvious. Not sure why the s390 assembler code even distinguishes a RELATIVE_CODE_TARGET from a CODE_TARGET as the long branch offsets all work the same way regardless but I haven\u0027t spent a lot of time studying this so I just went with the obvious fix. Another approach would have been to get rid of the DCHECK and simply add checks for all the types in the following if tests with an Unreachable() in a final else clause as that would mean the check for an expected mode would always be done, not just for debug builds. While that would add a teeny bit of overhead, since it\u0027s only for serialization of long references it\u0027s hard to imagine anyone would care.\n\nSorry there\u0027s no Bug for this yet. Tried to open an issue with Monorail and I couldn\u0027t for some reason (I\u0027ve done this before with no difficulty). FWIW, the Monorail issue for that problem is https://bugs.chromium.org/p/monorail/issues/detail?id\u003d8503\u0026q\u003d\u0026can\u003d2\u0026sort\u003d-id. I\u0027ve got no pride so if you want to just create your own Monorail issue and/or CL, I won\u0027t complain. I\u0027d just like to get the fix into V8.\n\nThanks\n\n",
       "revId": "223648791843f5a0a45a89d0273db61ce2fe1a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323fa08e_89166bce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-12T22:28:24Z",
+      "side": 1,
+      "message": "Hi Alex,\n\nThanks for your help, I\u0027ve made a proposal to remove RELATIVE_CODE_TARGET from\nRelocIterator mask which would eliminate this error on s390:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2466053\n\nMay need to to discuss it more with the V8 team. Doesn\u0027t seem like RELATIVE_CODE_TARGET should be in the process of WipeOut to begin with.",
+      "parentUuid": "2beafd6c_e93e7c18",
+      "revId": "223648791843f5a0a45a89d0273db61ce2fe1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
