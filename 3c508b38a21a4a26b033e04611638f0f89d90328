@@ -34,6 +34,24 @@
       "parentUuid": "a4a2b87f_9f5c680c",
       "revId": "3c508b38a21a4a26b033e04611638f0f89d90328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1323069_23683058",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T06:43:08Z",
+      "side": 1,
+      "message": "I think the old behavior prior to this CL should be preserved; RELATIVE_CODE_TARGET is relative and thus reproducible / should not be wiped out.",
+      "parentUuid": "0b618172_6491bb89",
+      "revId": "3c508b38a21a4a26b033e04611638f0f89d90328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
