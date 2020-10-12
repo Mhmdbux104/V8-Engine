@@ -27,6 +27,8 @@ Reduction JSContextSpecialization::Reduce(Node* node) {
       return ReduceJSStoreContext(node);
     case IrOpcode::kJSGetImportMeta:
       return ReduceJSGetImportMeta(node);
+    case IrOpcode::kJSLoadNamedFromSuper:
+      return ReduceJSLoadNamedFromSuper(node);
     default:
       break;
   }
@@ -274,6 +276,50 @@ Reduction JSContextSpecialization::ReduceJSGetImportMeta(Node* node) {
     // replace the operator with a runtime call.
     return NoChange();
   }
+}
+
+Reduction JSContextSpecialization::ReduceJSLoadNamedFromSuper(Node* node) {
+  printf("JSContextSpecialization::ReduceJSLoadNamedFromSuper\n");
+  // Retrieve the feedback.
+  JSLoadNamedFromSuperNode n(node);
+  NamedAccess const& p = n.Parameters();
+  // FIXME: soft deopt if stuff goes wrong.
+  if (!p.feedback().IsValid()) {
+    return NoChange();
+  }
+  NameRef name(broker(), p.name());
+  // FIXME: check feedback slot kind, what is it? why did the minimorphic thing fail?
+  ProcessedFeedback const& feedback =
+    broker()->GetFeedbackForSuperPropertyLoad(FeedbackSource(p.feedback()));
+  if (feedback.IsInsufficient()) {
+    return NoChange();
+  }
+  Handle<JSFunction> function;
+  if (!closure().ToHandle(&function)) {
+    return NoChange();
+  }
+  // FIXME: maybe ZoneVector?
+  const std::vector<MapAndHandler>& maps_and_handlers = feedback.AsSuperPropertyLoad().maps_and_handlers();
+
+  // Get the home object from the JSFunction and get the home object's __proto__.
+  Handle<JSObject> home_object(function->GetHomeObject(isolate()), isolate());
+  Handle<HeapObject> home_object_proto(home_object->map().prototype(), isolate());
+  if (home_object_proto->IsNull(isolate())) {
+    // FIXME: is this needed?
+    return NoChange();
+  }
+  // Find the relevant map from the feedback.
+  for (const auto& map_and_handler : maps_and_handlers) {
+    if (*map_and_handler.first == home_object_proto->map()) {
+      printf("found relevant map\n");
+      // Get the relevant handler from the IC
+      // Embed the check that the home object's prototype is still what we expect it to be.
+    }
+  }
+
+  // FIXME: remember to handle the receiver.
+
+  return NoChange();
 }
 
 Isolate* JSContextSpecialization::isolate() const {

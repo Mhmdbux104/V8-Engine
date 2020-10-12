@@ -833,6 +833,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedProperty(
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedPropertyFromSuper(
     Register object, const AstRawString* name, int feedback_slot) {
   size_t name_index = GetConstantPoolEntry(name);
+  printf("slot for super property is %d\n", feedback_slot);
   OutputLdaNamedPropertyFromSuper(object, name_index, feedback_slot);
   return *this;
 }

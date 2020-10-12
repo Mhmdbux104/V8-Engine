@@ -2805,6 +2805,8 @@ void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
   // prototype, and it's not possible to set SMIs as prototypes.
   TNode<Map> lookup_start_object_map =
       LoadReceiverMap(p->lookup_start_object());
+
+  Print("lookup start for super IC", lookup_start_object_map);
   GotoIf(IsDeprecatedMap(lookup_start_object_map), &miss);
 
   TNode<MaybeObject> feedback =
