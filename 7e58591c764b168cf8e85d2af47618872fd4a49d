@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea2ae90_f02ffe18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-12T06:25:02Z",
+      "side": 1,
+      "message": "PTAL, would this work for you?\n\nInstead of v8_Default_embedded_blob_code_data_ (which has certain restrictions), the sampling profiler would use the new v8_code_start_for_profiler_ symbol.",
+      "revId": "7e58591c764b168cf8e85d2af47618872fd4a49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
