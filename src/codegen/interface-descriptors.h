@@ -95,6 +95,7 @@ namespace internal {
   V(TypeConversion)                      \
   V(TypeConversionNoContext)             \
   V(TypeConversionStackParameter)        \
+  V(JSToWasmCallStackParameter)          \
   V(Typeof)                              \
   V(UnaryOp_WithFeedback)                \
   V(Void)                                \
@@ -923,6 +924,16 @@ class TypeConversionStackParameterDescriptor final
   DEFINE_PARAMETERS(kArgument)
   DEFINE_PARAMETER_TYPES(MachineType::AnyTagged())
   DECLARE_DESCRIPTOR(TypeConversionStackParameterDescriptor,
+                     CallInterfaceDescriptor)
+};
+
+class JSToWasmCallStackParameterDescriptor final
+    : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kArgument, kResultType)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),
+                         MachineType::TaggedSigned())  // kResultType
+  DECLARE_DESCRIPTOR(JSToWasmCallStackParameterDescriptor,
                      CallInterfaceDescriptor)
 };
 

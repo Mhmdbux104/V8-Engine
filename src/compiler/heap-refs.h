@@ -31,6 +31,13 @@ class JSTypedArray;
 class NativeContext;
 class ScriptContextTable;
 
+namespace wasm {
+class ValueType;
+struct WasmModule;
+}  // namespace wasm
+template <typename>
+class Signature;
+
 namespace compiler {
 // Whether we are loading a property or storing to a property.
 // For a store during literal creation, do not walk up the prototype chain.
@@ -795,7 +802,9 @@ class ScopeInfoRef : public HeapObjectRef {
   V(SharedFunctionInfo::Inlineability, GetInlineability) \
   V(int, StartPosition)                                  \
   V(bool, is_compiled)                                   \
-  V(bool, IsUserJavaScript)
+  V(bool, IsUserJavaScript)                              \
+  V(const wasm::WasmModule*, wasm_module)                \
+  V(const Signature<wasm::ValueType>*, wasm_function_signature)
 
 class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
  public:

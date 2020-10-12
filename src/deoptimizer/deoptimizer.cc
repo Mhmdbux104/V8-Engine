@@ -35,6 +35,29 @@
 namespace v8 {
 namespace internal {
 
+WasmCallReturnType WasmReturnTypeFromSignature(
+    const Signature<wasm::ValueType>* wasm_signature) {
+  if (wasm_signature->return_count() == 0) {
+    return WasmCallReturnType::kVoid;
+  } else {
+    DCHECK_EQ(wasm_signature->return_count(), 1);
+    wasm::ValueType return_type = wasm_signature->GetReturn(0);
+    switch (return_type.kind()) {
+      case wasm::ValueType::kI32:
+        return WasmCallReturnType::kI32;
+      case wasm::ValueType::kI64:
+        return WasmCallReturnType::kI64;
+      case wasm::ValueType::kF32:
+        return WasmCallReturnType::kF32;
+      case wasm::ValueType::kF64:
+        return WasmCallReturnType::kF64;
+      default:
+        DCHECK(false);
+        return WasmCallReturnType::kVoid;
+    }
+  }
+}
+
 // {FrameWriter} offers a stack writer abstraction for writing
 // FrameDescriptions. The main service the class provides is managing
 // {top_offset_}, i.e. the offset of the next slot to write to.
@@ -929,6 +952,7 @@ void Deoptimizer::DoComputeOutputFrames() {
         DoComputeConstructStubFrame(translated_frame, frame_index);
         break;
       case TranslatedFrame::kBuiltinContinuation:
+      case TranslatedFrame::kJSToWasmBuiltinContinuation:
         DoComputeBuiltinContinuation(translated_frame, frame_index,
                                      BuiltinContinuationMode::STUB);
         break;
@@ -1946,8 +1970,28 @@ void Deoptimizer::DoComputeBuiltinContinuation(
     // Ensure the result is restored back when we return to the stub.
     if (frame_info.frame_has_result_stack_slot()) {
       Register result_reg = kReturnRegister0;
-      frame_writer.PushRawValue(input_->GetRegister(result_reg.code()),
-                                "callback result\n");
+
+      if (translated_frame->kind() ==
+          TranslatedFrame::kJSToWasmBuiltinContinuation) {
+#if !defined(V8_TARGET_ARCH_X64)
+        NOTREACHED()
+#endif
+        WasmCallReturnType return_type =
+            translated_frame->wasm_call_return_type();
+
+        if (return_type == WasmCallReturnType::kF32 ||
+            return_type == WasmCallReturnType::kF64) {
+          Float64 f64 = input_->GetDoubleRegister(1);  // xmm1
+          frame_writer.PushRawValue(f64.get_bits(), "callback result\n");
+        } else {
+          // TODO(paolosev) Also when returning void?
+          frame_writer.PushRawValue(input_->GetRegister(result_reg.code()),
+                                    "callback result\n");
+        }
+      } else {
+        frame_writer.PushRawValue(input_->GetRegister(result_reg.code()),
+                                  "callback result\n");
+      }
     } else {
       frame_writer.PushRawObject(roots.undefined_value(), "callback result\n");
     }
@@ -2191,6 +2235,16 @@ void Translation::BeginBuiltinContinuationFrame(BailoutId bailout_id,
   buffer_->Add(height);
 }
 
+void Translation::BeginJSToWasmBuiltinContinuationFrame(
+    BailoutId bailout_id, int literal_id, unsigned height,
+    WasmCallReturnType return_type) {
+  buffer_->Add(JS_TO_WASM_BUILTIN_CONTINUATION_FRAME);
+  buffer_->Add(bailout_id.ToInt());
+  buffer_->Add(literal_id);
+  buffer_->Add(height);
+  buffer_->Add(static_cast<int>(return_type));
+}
+
 void Translation::BeginJavaScriptBuiltinContinuationFrame(BailoutId bailout_id,
                                                           int literal_id,
                                                           unsigned height) {
@@ -2367,6 +2421,7 @@ int Translation::NumberOfOperandsFor(Opcode opcode) {
     case BEGIN:
     case CONSTRUCT_STUB_FRAME:
     case BUILTIN_CONTINUATION_FRAME:
+    case JS_TO_WASM_BUILTIN_CONTINUATION_FRAME:
     case JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME:
     case JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH_FRAME:
       return 3;
@@ -2918,6 +2973,15 @@ TranslatedFrame TranslatedFrame::BuiltinContinuationFrame(
   return frame;
 }
 
+TranslatedFrame TranslatedFrame::JSToWasmBuiltinContinuationFrame(
+    BailoutId bailout_id, SharedFunctionInfo shared_info, int height,
+    WasmCallReturnType return_type) {
+  TranslatedFrame frame(kJSToWasmBuiltinContinuation, shared_info, height);
+  frame.node_id_ = bailout_id;
+  frame.return_type_ = return_type;
+  return frame;
+}
+
 TranslatedFrame TranslatedFrame::JavaScriptBuiltinContinuationFrame(
     BailoutId bailout_id, SharedFunctionInfo shared_info, int height) {
   TranslatedFrame frame(kJavaScriptBuiltinContinuation, shared_info, height);
@@ -2953,6 +3017,7 @@ int TranslatedFrame::GetValueCount() {
 
     case kConstructStub:
     case kBuiltinContinuation:
+    case kJSToWasmBuiltinContinuation:
     case kJavaScriptBuiltinContinuation:
     case kJavaScriptBuiltinContinuationWithCatch: {
       static constexpr int kTheContext = 1;
@@ -3047,6 +3112,25 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
                                                        height);
     }
 
+    case Translation::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME: {
+      BailoutId bailout_id = BailoutId(iterator->Next());
+      SharedFunctionInfo shared_info =
+          SharedFunctionInfo::cast(literal_array.get(iterator->Next()));
+      int height = iterator->Next();
+      WasmCallReturnType return_type =
+          static_cast<WasmCallReturnType>(iterator->Next());
+      if (trace_file != nullptr) {
+        std::unique_ptr<char[]> name = shared_info.DebugName().ToCString();
+        PrintF(trace_file, "  reading JS to Wasm builtin continuation frame %s",
+               name.get());
+        PrintF(trace_file,
+               " => bailout_id=%d, height=%d return_type=%d; inputs:\n",
+               bailout_id.ToInt(), height, return_type);
+      }
+      return TranslatedFrame::JSToWasmBuiltinContinuationFrame(
+          bailout_id, shared_info, height, return_type);
+    }
+
     case Translation::JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME: {
       BailoutId bailout_id = BailoutId(iterator->Next());
       SharedFunctionInfo shared_info =
@@ -3070,7 +3154,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
       if (trace_file != nullptr) {
         std::unique_ptr<char[]> name = shared_info.DebugName().ToCString();
         PrintF(trace_file,
-               "  reading JavaScript builtin continuation frame with catch %s",
+               "  reading JS to Wasm builtin continuation frame with catch %s",
                name.get());
         PrintF(trace_file, " => bailout_id=%d, height=%d; inputs:\n",
                bailout_id.ToInt(), height);
@@ -3242,6 +3326,7 @@ int TranslatedState::CreateNextTranslatedValue(
     case Translation::JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME:
     case Translation::JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH_FRAME:
     case Translation::BUILTIN_CONTINUATION_FRAME:
+    case Translation::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME:
     case Translation::UPDATE_FEEDBACK:
       // Peeled off before getting here.
       break;

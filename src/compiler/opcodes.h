@@ -422,6 +422,7 @@
   V(FastApiCall)                        \
   V(FindOrderedHashMapEntry)            \
   V(FindOrderedHashMapEntryForInt32Key) \
+  V(JSWasmCall)                         \
   V(LoadDataViewElement)                \
   V(LoadElement)                        \
   V(LoadField)                          \

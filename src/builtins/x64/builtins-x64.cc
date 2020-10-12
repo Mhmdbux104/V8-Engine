@@ -3986,6 +3986,108 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ jmp(&return_done);
 }
 
+void Builtins::Generate_JSToWasmLazyDeoptContinuation(MacroAssembler* masm) {
+  constexpr int kResultOffset = 0x10;
+  constexpr int kResultTypeOffset = 0x18;
+
+  // Set up frame.
+  __ pushq(rbp);
+  __ movq(rbp, rsp);
+
+  // Unset thread_in_wasm_flag.
+  Register thread_in_wasm_flag_addr = r8;
+  __ movq(
+      thread_in_wasm_flag_addr,
+      MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
+  __ movl(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(0));
+  thread_in_wasm_flag_addr = no_reg;
+
+  // Handle returns.
+
+  // Get return type from signature
+  Register return_type = rbx;
+  __ movq(return_type, MemOperand(rbp, kResultTypeOffset));
+  __ SmiUntag(return_type);
+
+  // If we have a return value, then jump to conversion.
+  __ cmpl(return_type, Immediate(1));
+  Label convert_return;
+  __ j(above_equal, &convert_return);
+
+  // Otherwise load undefined.
+  Register return_reg = rax;
+  __ LoadRoot(return_reg, RootIndex::kUndefinedValue);
+
+  Label return_done;
+  __ bind(&return_done);
+
+  // Restore frame pointer and return.
+  __ popq(rbp);
+  __ ret(0);
+
+  // Convert Wasm return value to tagged value.
+  __ bind(&convert_return);
+
+  Label convert_i32;
+  Label i32_to_heapnumber;
+  Label convert_float;
+  Label f32_to_heapnumber;
+
+  __ cmpl(return_type, Immediate(3));  // kF32
+  __ j(above_equal, &convert_float);
+
+  // Convert integer return value
+  __ movq(return_reg, MemOperand(rbp, kResultOffset));
+
+  __ cmpl(return_type, Immediate(1));  // kI32
+  __ j(equal, &convert_i32);
+
+  // I64
+  __ Call(BUILTIN_CODE(masm->isolate(), I64ToBigInt), RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
+
+  // I32
+  __ bind(&convert_i32);
+  // If pointer compression is disabled, we can convert the return to a smi.
+  if (SmiValuesAre32Bits()) {
+    __ SmiTag(return_reg);
+  } else {
+    Register temp = rbx;
+    __ movq(temp, return_reg);
+    // Double the return value to test if it can be a Smi.
+    __ addl(temp, return_reg);
+    // If there was overflow, convert the return value to a HeapNumber.
+    __ j(overflow, &i32_to_heapnumber);
+    // If there was no overflow, we can convert to Smi.
+    __ SmiTag(return_reg);
+  }
+  __ jmp(&return_done);
+
+  // Handle the conversion of the return value to HeapNumber when it cannot be a
+  // smi.
+  __ bind(&i32_to_heapnumber);
+  __ Call(BUILTIN_CODE(masm->isolate(), WasmInt32ToHeapNumber),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
+
+  // Convert floating point return value
+  __ bind(&convert_float);
+  __ movq(xmm0, MemOperand(rbp, kResultOffset));
+  __ cmpl(return_type, Immediate(3));  // kF32
+  __ j(equal, &f32_to_heapnumber);
+
+  // F64
+  __ Call(BUILTIN_CODE(masm->isolate(), WasmFloat64ToNumber),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
+
+  // F32
+  __ bind(&f32_to_heapnumber);
+  __ Call(BUILTIN_CODE(masm->isolate(), WasmFloat32ToNumber),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
+}
+
 namespace {
 
 int Offset(ExternalReference ref0, ExternalReference ref1) {
