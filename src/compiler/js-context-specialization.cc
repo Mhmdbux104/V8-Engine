@@ -27,6 +27,8 @@ Reduction JSContextSpecialization::Reduce(Node* node) {
       return ReduceJSStoreContext(node);
     case IrOpcode::kJSGetImportMeta:
       return ReduceJSGetImportMeta(node);
+    case IrOpcode::kJSLoadNamedFromSuper:
+      return ReduceJSLoadNamedFromSuper(node);
     default:
       break;
   }
@@ -274,6 +276,25 @@ Reduction JSContextSpecialization::ReduceJSGetImportMeta(Node* node) {
     // replace the operator with a runtime call.
     return NoChange();
   }
+}
+
+
+Reduction JSContextSpecialization::ReduceJSLoadNamedFromSuper(Node* node) {
+  printf("JSContextSpecialization::ReduceJSLoadNamedFromSuper\n");
+  Handle<JSFunction> function;
+  if (closure().ToHandle(&function)) {
+    Handle<JSObject> home_object(function->GetHomeObject(isolate()), isolate());
+    printf("got jsfunction\n");
+    function->Print();
+    home_object->Print();
+    Handle<JSReceiver> home_object_proto = home_object->map().prototype();
+    home_object_proto->Print();
+    // Get the relevant handler from the IC
+
+    // Embed the check that the home object's prototype is still what we expect it to be.
+
+  }
+  return NoChange();
 }
 
 Isolate* JSContextSpecialization::isolate() const {
