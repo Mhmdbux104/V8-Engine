@@ -16,6 +16,46 @@
       "message": "Hi, I modified the test in wasm-api-tests/traps.cc so we could test the higher depths traces. Please take another look! Thanks!",
       "revId": "d4de2bcf3bb11b11b21957e00a70639a77b43827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd66b8d_84471f2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T06:21:05Z",
+      "side": 1,
+      "message": "LGTM, thank you very much!",
+      "revId": "d4de2bcf3bb11b11b21957e00a70639a77b43827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e060c22_803eb943",
+        "filename": "test/wasm-api-tests/traps.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T06:21:05Z",
+      "side": 1,
+      "message": "nit: Comments should be in a separate line.",
+      "range": {
+        "startLine": 97,
+        "startChar": 32,
+        "endLine": 97,
+        "endChar": 57
+      },
+      "revId": "d4de2bcf3bb11b11b21957e00a70639a77b43827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
