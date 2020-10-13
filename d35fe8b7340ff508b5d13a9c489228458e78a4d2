@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "472836d2_83398e88",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-13T16:50:34Z",
+      "side": 1,
+      "message": "Ok, given the precedent below if it\u0027ll suit your case I\u0027m fine with the via-FixedArray approach.",
+      "parentUuid": "6dc8acb2_312821f1",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fd51c2c_fc0cb597",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 6
