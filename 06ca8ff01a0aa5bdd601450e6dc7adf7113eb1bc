@@ -16,6 +16,86 @@
       "message": "Hi Andreas, some fixes for decoding prefixed opcodes, ptal, thanks!\n\nCc-ing folks working on GC proposal so they are aware of this.",
       "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7131bc0_c3eb7e6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T06:59:25Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b6dcc9_e4b8720a",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T06:59:25Z",
+      "side": 1,
+      "message": "Are there many calls to {read_prefixed_opcode} where length \u003d\u003d nullptr? I think it would be good to pass a length everywhere, and then avoid this check here.",
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9cb0865_bb97879e",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T06:59:25Z",
+      "side": 1,
+      "message": "use",
+      "range": {
+        "startLine": 145,
+        "startChar": 28,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b1eb5f_0ed0cb0e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T06:59:25Z",
+      "side": 1,
+      "message": "Would it not be better to have this +1 inside {read_prefixed_opcode}?",
+      "range": {
+        "startLine": 1674,
+        "startChar": 8,
+        "endLine": 1674,
+        "endChar": 34
+      },
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
