@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba612a3e_05c9db6f",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T04:47:34Z",
+      "side": 0,
+      "message": "Are you sure this is the correct fix? Code objects may move relative to each other. What about changing the used mask in the serializer?",
+      "revId": "a28144e5a3ffb0b7d839c392192a537592178657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
