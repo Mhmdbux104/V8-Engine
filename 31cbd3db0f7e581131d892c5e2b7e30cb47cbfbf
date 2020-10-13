@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d164bc4d_61ed3ed8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-13T12:30:17Z",
+      "side": 1,
+      "message": "nit: more than",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "31cbd3db0f7e581131d892c5e2b7e30cb47cbfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3bc5fa69_e78abf49",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,23 @@
       "writtenOn": "2020-10-13T11:37:53Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "31cbd3db0f7e581131d892c5e2b7e30cb47cbfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f80b733_dec1d3a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-13T12:30:17Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "31cbd3db0f7e581131d892c5e2b7e30cb47cbfbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
