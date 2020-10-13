@@ -49,7 +49,7 @@ void IncrementalMarking::Observer::Step(int bytes_allocated, Address addr,
   incremental_marking_->EnsureBlackAllocated(addr, size);
 }
 
-IncrementalMarking::IncrementalMarking(Heap* heap,
+IncrementalMarking::IncrementalMarking(Heap* heap, 
                                        WeakObjects* weak_objects)
     : heap_(heap),
       collector_(heap->mark_compact_collector()),
