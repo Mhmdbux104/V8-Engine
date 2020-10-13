@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "422ab576_22c09ca7",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-13T15:45:46Z",
+      "side": 1,
+      "message": "cl format was fighting me on this, but I think it\u0027s gone now.",
+      "parentUuid": "90f56c98_f94db59d",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68167bd7_36346c9f",
@@ -82,6 +100,24 @@
       "writtenOn": "2020-10-12T20:22:20Z",
       "side": 1,
       "message": "nit: The body needs braces, and shared_native_module could be initialized within the if clause:\n  if (auto shared_native_module \u003d ...) {\n    ...\n  }",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e58a189_489e992d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-13T15:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68167bd7_36346c9f",
       "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9ba810_68a5ee5c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-13T15:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a0a6660_653a87d5",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddaa5912_c7313085",
@@ -120,6 +174,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91c8143_c5eb188d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-13T15:45:46Z",
+      "side": 1,
+      "message": "Yes, memory_order_relaxed is sufficient.\nThinking about this made me wonder whether compile_cancelled_ is really necessary; The combination callbacks_.clear() below (preventing callbacks to fire) and deleting NativeModule (eventually stopping unnecessary work from worker thread) does something similar. \nI think the only benefit of compile_cancelled_ is to potentially stop compilation sooner, thus preventing unnecessary work. With that reasoning, memory_order_relaxed is definitely sufficient since it only serves as an optimization flag but doesn\u0027t affect correctness.",
+      "parentUuid": "ddaa5912_c7313085",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f709865_9c4ebae7",
@@ -133,6 +205,24 @@
       "writtenOn": "2020-10-12T20:22:20Z",
       "side": 1,
       "message": "nit: braces around the body of the loop.",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc895e8_cbefffae",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3137,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-13T15:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f709865_9c4ebae7",
       "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +258,24 @@
       "side": 1,
       "message": "It looks like both methods should work. std::enable_shared_from_this might be a bit more idiomatic, but I am not sure if it\u0027s easier to read/understand. Plus is makes it possible for *everyone* to re-gain a shared_ptr, so ownership is much less clear IMO.\nIs there another reason to refactor this which I don\u0027t see currently?",
       "parentUuid": "b961bdd1_569b55b0",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67bdeda7_68c77b05",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-13T15:45:46Z",
+      "side": 1,
+      "message": "Correct, enable_shared_from_this is more idiomatic and is the approach I would usually take (it\u0027s similar to RefCounted in base::), but I don\u0027t have a strong opinion.\nConsidering the existing code takes a different approach and this refactor is somewhat out of scope, storing a weak_ptr member makes sense, as it minimizes the changes in the CL.",
+      "parentUuid": "083c51c9_20e34ad1",
       "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
