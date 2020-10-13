@@ -16,6 +16,24 @@
       "message": "IIRC the initial reason to have our own Min and Max was the missing constexpr on std::min and std::max. With C++14, we should just replace all uses. Might be something for the next cleanup Friday.",
       "revId": "0af77509dad94ebd03c8b65a5c41e057900cee8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a05e63f6_a6998721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-13T20:50:01Z",
+      "side": 1,
+      "message": "Sg, made a note to myself to suggest this as a cleanup friday project. Thanks for the context!",
+      "parentUuid": "435fe452_fc124c92",
+      "revId": "0af77509dad94ebd03c8b65a5c41e057900cee8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
