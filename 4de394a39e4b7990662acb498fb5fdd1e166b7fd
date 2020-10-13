@@ -16,6 +16,86 @@
       "message": "(Ross or Leszek PTAL again)",
       "revId": "4de394a39e4b7990662acb498fb5fdd1e166b7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd36bd6_9d0ae508",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T16:30:44Z",
+      "side": 1,
+      "message": "interpreter LGTM but a couple of questions elsewhere.",
+      "revId": "4de394a39e4b7990662acb498fb5fdd1e166b7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb93151_21c77a80",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3372,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T16:30:44Z",
+      "side": 1,
+      "message": "Can Torque not deal with Projection\u0027s for return pairs?",
+      "range": {
+        "startLine": 3372,
+        "startChar": 5,
+        "endLine": 3372,
+        "endChar": 75
+      },
+      "revId": "4de394a39e4b7990662acb498fb5fdd1e166b7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b407ad56_9787e86e",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 3375,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T16:30:44Z",
+      "side": 1,
+      "message": "Doesn\u0027t the FixedArray require a length field which the Tuple2 can avoid?",
+      "range": {
+        "startLine": 3374,
+        "startChar": 53,
+        "endLine": 3375,
+        "endChar": 43
+      },
+      "revId": "4de394a39e4b7990662acb498fb5fdd1e166b7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7803144b_0883246c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2881,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T16:30:44Z",
+      "side": 1,
+      "message": "nit - \nTNode\u003cObject\u003e result \u003d ForInNextSlow(...)\nSetAcuumulator(result);",
+      "revId": "4de394a39e4b7990662acb498fb5fdd1e166b7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
