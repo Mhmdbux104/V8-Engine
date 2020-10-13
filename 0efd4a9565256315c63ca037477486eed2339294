@@ -16,6 +16,24 @@
       "message": "Collision with https://crrev.com/c/2465656 which I submitted, sorry!",
       "revId": "0efd4a9565256315c63ca037477486eed2339294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85031d6_36ce91d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-13T09:53:50Z",
+      "side": 1,
+      "message": "all good 👍",
+      "parentUuid": "fdfdff2a_df1b56ed",
+      "revId": "0efd4a9565256315c63ca037477486eed2339294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
