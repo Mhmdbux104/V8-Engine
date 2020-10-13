@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf9de85_85a25245",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-13T10:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea8aad85_e1fe99f1",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "c62eb5830836b9f300ee18d3c59663255c57fbe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e7b4cca_8735fd88",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-12T21:27:00Z",
       "side": 1,
       "message": "nit: I\u0027m not a C++ expert... but would it make sense to make some of the helper methods members of Logger and then call Time() in there? E.g. right here in case of this function?",
+      "range": {
+        "startLine": 1205,
+        "startChar": 52,
+        "endLine": 1205,
+        "endChar": 56
+      },
+      "revId": "c62eb5830836b9f300ee18d3c59663255c57fbe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d04639_8bb2c70f",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-13T10:11:55Z",
+      "side": 1,
+      "message": "yeah, probably, I just kept it minimal for now.\nSeems like I will have to fix a few things in here soonish anyway.",
+      "parentUuid": "0e7b4cca_8735fd88",
       "range": {
         "startLine": 1205,
         "startChar": 52,
