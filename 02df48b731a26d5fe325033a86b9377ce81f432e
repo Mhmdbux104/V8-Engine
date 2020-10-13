@@ -37,6 +37,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58c00ed5_853c7a7a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T12:23:47Z",
+      "side": 1,
+      "message": "You should only need to tag anything you push onto the stack.",
+      "parentUuid": "2f2f6f73_76f51b50",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9557fc0d_18f802c9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T12:23:47Z",
+      "side": 1,
+      "message": "This should be movl no? Isn\u0027t the optimization marker 32bits?",
+      "range": {
+        "startLine": 1177,
+        "startChar": 5,
+        "endLine": 1177,
+        "endChar": 9
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20300d0f_ef1ebb2e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T12:23:47Z",
+      "side": 1,
+      "message": "Could we make the OptimizationMarker enum have a int32_t data-storage type to avoid the casts?",
+      "range": {
+        "startLine": 1184,
+        "startChar": 61,
+        "endLine": 1184,
+        "endChar": 66
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85145432_de0c81d6",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 1
@@ -48,6 +112,87 @@
       "writtenOn": "2020-10-13T11:45:36Z",
       "side": 1,
       "message": "I guess this can only happen when the the code was GCed. This behaviour isn\u0027t different from the existing behaviour. Happy to address the TODO in this cl or drop it if we think it isn\u0027t important.",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0e39b1_e4bc2062",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T12:23:47Z",
+      "side": 1,
+      "message": "If we are using a kHasOptimizedCode marker to signal optimized code then yeah I think we should clear it if the code is cleared.",
+      "parentUuid": "85145432_de0c81d6",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbdae3d_029033be",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T12:23:47Z",
+      "side": 1,
+      "message": "I\u0027d prefer these were both explicit if we want them both - kInOptimizationQueueForMidTier",
+      "range": {
+        "startLine": 1016,
+        "startChar": 34,
+        "endLine": 1016,
+        "endChar": 54
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ee6a16_80da262e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T12:23:47Z",
+      "side": 1,
+      "message": "Do we need seperate markers for kInOptimizationQueueForTopTier/kInOptimizationQueueForMidTier?",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ceee09_acf4545c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T12:23:47Z",
+      "side": 1,
+      "message": "Can you make this function take the enum instead of an int32",
+      "range": {
+        "startLine": 449,
+        "startChar": 10,
+        "endLine": 449,
+        "endChar": 37
+      },
       "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
