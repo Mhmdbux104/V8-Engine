@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "f9113367d299b02ec508329ef3ba3b09b7d02dd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5600f7fc_62a173da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T14:32:44Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f9113367d299b02ec508329ef3ba3b09b7d02dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2ea6d1_94cff29d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T14:32:44Z",
+      "side": 1,
+      "message": "No \"+\" here I guess.",
+      "range": {
+        "startLine": 1511,
+        "startChar": 16,
+        "endLine": 1511,
+        "endChar": 17
+      },
+      "revId": "f9113367d299b02ec508329ef3ba3b09b7d02dd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
