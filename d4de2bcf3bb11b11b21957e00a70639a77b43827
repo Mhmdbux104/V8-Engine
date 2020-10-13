@@ -56,6 +56,30 @@
       },
       "revId": "d4de2bcf3bb11b11b21957e00a70639a77b43827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bc4445_bed38d6e",
+        "filename": "test/wasm-api-tests/traps.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1460571
+      },
+      "writtenOn": "2020-10-13T06:26:44Z",
+      "side": 1,
+      "message": "I see. Do you want me to fix this, or is it ok to just leave as it is?",
+      "parentUuid": "0e060c22_803eb943",
+      "range": {
+        "startLine": 97,
+        "startChar": 32,
+        "endLine": 97,
+        "endChar": 57
+      },
+      "revId": "d4de2bcf3bb11b11b21957e00a70639a77b43827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
