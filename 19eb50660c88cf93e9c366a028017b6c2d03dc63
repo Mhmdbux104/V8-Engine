@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2261d92_d90ca1b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-13T03:36:24Z",
+      "side": 1,
+      "message": "Sure, that belongs into a different CL. gtest (used in unittests but not in cctests) can expect and catch crashes by forking a new process, not sure how easy it difficult it would be to write a unittests for this. Another very simple approach would be to put [Fail] into the cctest statusfile ... but this requires splitting it into many tests if you want to measure many cases. Not sure what\u0027s the best approach.",
+      "parentUuid": "74d80ed7_c01ebdda",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "19eb50660c88cf93e9c366a028017b6c2d03dc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "92b45fcf_a0bd0520",
