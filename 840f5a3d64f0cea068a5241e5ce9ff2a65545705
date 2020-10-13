@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75470e9_41044d81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "(Accidentally commented on two different patchsets.)",
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22bd2fa_3b4350c9",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "nit: \u0027OptimizationMarkerOffset\u0027 to stay consistent with the type name?",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 61
+      },
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f839edc_27b295d5",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "Somehow I feel the static asserts above aren\u0027t helping me understand this condition. Why should we treat kInOptimizationQueueForTopTier as has_optimized_code? Please add a comment.\n\nIs there anything else between kHasOptimizedCode and kLastMarker?",
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0ad192_8d87a290",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "nit: may_have_optimized_code since it\u0027s still not clear we have an actual cached object.",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9bf150_01d6000b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "wdyt of \u0027expected_marker\u0027 / \u0027actual_marker\u0027?",
+      "range": {
+        "startLine": 961,
+        "startChar": 73,
+        "endLine": 961,
+        "endChar": 78
+      },
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b830d74_09b087fe",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "movl?",
+      "range": {
+        "startLine": 1177,
+        "startChar": 5,
+        "endLine": 1177,
+        "endChar": 9
+      },
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf4b933_9785be73",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "nit: Note this no longer optimizes comparisons against 0 to `test`. Perhaps we should preserve that. Maybe also in similar spots. You could add consider adding a Cmp(Register, int32_t) method.",
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5637849b_051b4a5f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "Likewise here. Wdyt of changing this assert to `kInOptimizationQueueForTopTier \u003d\u003d kHasOptimizedCode + 1`? And a comment as in the CSA code.",
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96861a74_2e778c63",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "+1 sounds reasonable. Although only kHasOptimizedCode can be cleared, not kInOptimizationQueueForTopTier. Perhaps again solve this with bitmasking?\n\nAlso, isn\u0027t this done in FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization?",
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

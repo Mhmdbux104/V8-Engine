@@ -176,6 +176,64 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e889769_86dc0534",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "+1. If the relevant difference is that cached code may exist, IMO the names should be something like kInOptimizationQueueAndMayHaveCachedCode.\n\nAlso, did you consider not adding a dedicated marker and instead always checking the code cache for kInOptimizationQueue?",
+      "parentUuid": "06ee6a16_80da262e",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd797f56_ddfaf0db",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3700,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "nit: Int32Constant to stay consistent with int32 used everywhere else, also below.",
+      "range": {
+        "startLine": 3700,
+        "startChar": 45,
+        "endLine": 3700,
+        "endChar": 47
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "654850fe_848b94ba",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3705,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "Reminder to remove this comment in case we address it 😊 Anyways you could easily do the same GreaterThanOrEqual logic here as in builtins.",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93ceee09_acf4545c",
         "filename": "src/heap/factory.cc",
         "patchSetId": 1
@@ -192,6 +250,115 @@
         "startChar": 10,
         "endLine": 449,
         "endChar": 37
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5329bb24_a0a97528",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "nit: int32_t for consistency",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1722d2a8_b9520ccc",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "Should we check the cache field too?",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61e1cf6_ad30b7ec",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "field",
+      "range": {
+        "startLine": 12,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 57
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a71608f_c5793382",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "nit: optimization_marker",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87f1184_1e72b35a",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-13T12:54:36Z",
+      "side": 1,
+      "message": "Since we now have the opportunity to change this name, I\u0027d vote for \u0027maybe_cached_code/maybe_optimized_code\u0027 or something descriptive instead. The \u0027weak\u0027 in the name is a bit weird, I don\u0027t think we have the type as part of the name elsewhere.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 21
       },
       "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
