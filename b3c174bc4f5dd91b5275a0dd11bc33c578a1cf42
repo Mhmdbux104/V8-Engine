@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "807194d1_d3537e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T14:47:32Z",
+      "side": 1,
+      "message": "Had another look, I think this is a great refactoring, apart from the std::enable_shared_from_this, which I commented on. Can you clarify if there was a specific reason to change this?",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f56c98_f94db59d",
@@ -133,6 +150,24 @@
       "writtenOn": "2020-10-12T20:22:20Z",
       "side": 1,
       "message": "Did you consider storing a weak_ptr\u003cNativeModule\u003e in the CompilationStateImpl instead of having this enable_shared_from_this? Wouldn\u0027t that make ownership a bit more clear?",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "083c51c9_20e34ad1",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T14:47:32Z",
+      "side": 1,
+      "message": "It looks like both methods should work. std::enable_shared_from_this might be a bit more idiomatic, but I am not sure if it\u0027s easier to read/understand. Plus is makes it possible for *everyone* to re-gain a shared_ptr, so ownership is much less clear IMO.\nIs there another reason to refactor this which I don\u0027t see currently?",
+      "parentUuid": "b961bdd1_569b55b0",
       "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
