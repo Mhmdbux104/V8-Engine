@@ -15,36 +15,37 @@ namespace internal {
 
 // The layout of an EntryFrame is as follows:
 //
-//  slot      Entry frame
-//       +---------------------+-----------------------
-// -20   | saved register d15  |
-// ...   |        ...          |
-// -13   | saved register d8   |
+//  slot       TOP OF THE STACK     LOWEST ADDRESS
+//  -----+---------------------+-----------------------
+//  -5   |      padding        |  <-- stack ptr
 //       |- - - - - - - - - - -|
-// -12   |   saved lr (x30)    |
+//       |       marker        |
+//  -4   |   JS entry frame    |
 //       |- - - - - - - - - - -|
-// -11   |   saved fp (x29)    |
+//  -3   |     C entry FP      |
 //       |- - - - - - - - - - -|
-// -10   | saved register x28  |
-// ...   |        ...          |
-//  -1   | saved register x19  |
+//       |        (0)          |
+//  -2   | stack frame marker  |
+//       |- - - - - - - - - - -|
+//       |      (ENTRY)        |
+//  -1   | stack frame marker  |
 //       |- - - - - - - - - - -|
 //   0   |  bad frame pointer  |  <-- frame ptr
 //       |   (0xFFF.. FF)      |
 //       |- - - - - - - - - - -|
-//   1   | stack frame marker  |
-//       |      (ENTRY)        |
+//   1   | saved register x19  |
+// ...   |        ...          |
+//  10   | saved register x28  |
 //       |- - - - - - - - - - -|
-//   2   | stack frame marker  |
-//       |        (0)          |
+//  11   |   saved fp (x29)    |
 //       |- - - - - - - - - - -|
-//   3   |     C entry FP      |
+//  12   |   saved lr (x30)    |
 //       |- - - - - - - - - - -|
-//   4   |   JS entry frame    |
-//       |       marker        |
-//       |- - - - - - - - - - -|
-//   5   |      padding        |  <-- stack ptr
-//  -----+---------------------+-----------------------
+//  13   | saved register d8   |
+// ...   |        ...          |
+//  20   | saved register d15  |
+//       +---------------------+-----------------------
+//         BOTTOM OF THE STACK   HIGHEST ADDRESS
 //
 class EntryFrameConstants : public AllStatic {
  public:
