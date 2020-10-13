@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8137b9_941e7b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T08:12:41Z",
+      "side": 1,
+      "message": "We shouldn\u0027t keep the PC around just for the --trace-wasm-decoder flag (which is only available in debug mode anyway). Let me try to fix it by just not printing the opcode which produced a value. The producer can always be found by looking back in the trace.",
+      "revId": "575de4a9e0cd56b89e64acf172a234f2dbc8dedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
