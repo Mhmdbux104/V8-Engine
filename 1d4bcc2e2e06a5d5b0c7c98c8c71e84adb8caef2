@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97a9782_54830997",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-13T13:18:47Z",
+      "side": 1,
+      "message": "I cannot find what causes the segfault, so I disabled the problematic feature for now.",
+      "revId": "1d4bcc2e2e06a5d5b0c7c98c8c71e84adb8caef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
