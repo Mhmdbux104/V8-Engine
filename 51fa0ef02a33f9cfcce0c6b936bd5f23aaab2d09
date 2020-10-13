@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14857d7_20c29f89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-13T19:14:17Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "51fa0ef02a33f9cfcce0c6b936bd5f23aaab2d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7073ccb2_8da35e84",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-13T19:14:17Z",
+      "side": 1,
+      "message": "Drive-by.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "51fa0ef02a33f9cfcce0c6b936bd5f23aaab2d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c22daa_a7ea8841",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-13T19:14:17Z",
+      "side": 1,
+      "message": "We will need to call this from cppgc-js which is a different shared lib.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "51fa0ef02a33f9cfcce0c6b936bd5f23aaab2d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
