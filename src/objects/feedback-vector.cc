@@ -251,11 +251,9 @@ Handle<FeedbackVector> FeedbackVector::New(
   DCHECK_EQ(vector->length(), slot_count);
 
   DCHECK_EQ(vector->shared_function_info(), *shared);
-  DCHECK_EQ(
-      vector->optimized_code_weak_or_smi(),
-      MaybeObject::FromSmi(Smi::FromEnum(
-          FLAG_log_function_events ? OptimizationMarker::kLogFirstExecution
-                                   : OptimizationMarker::kNone)));
+  DCHECK_EQ(vector->optimization_marker(),
+            FLAG_log_function_events ? OptimizationMarker::kLogFirstExecution
+                                     : OptimizationMarker::kNone);
   DCHECK_EQ(vector->invocation_count(), 0);
   DCHECK_EQ(vector->profiler_ticks(), 0);
 
@@ -382,32 +380,38 @@ void FeedbackVector::SaturatingIncrementProfilerTicks() {
 void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
                                       Handle<Code> code) {
   DCHECK(CodeKindIsOptimizedJSFunction(code->kind()));
-  vector->set_optimized_code_weak_or_smi(HeapObjectReference::Weak(*code));
-}
-
-void FeedbackVector::ClearOptimizedCode() {
-  DCHECK(has_optimized_code());
-  SetOptimizationMarker(OptimizationMarker::kNone);
+  vector->set_optimized_code_weak(HeapObjectReference::Weak(*code));
+  // It isn't really possible that we mark for optimization for next tier before
+  // we install the code for the current tier. So it is safe to just to
+  // overwrite optimization marker with HasOptimizedCode. SetOptimizedCode is
+  // called when optimization finishes. So the marker should either be
+  // kInOptimizationQueue* (for concurrent) or kNone (for midtier
+  // non-concurrent) or kHasOptimizedCode (for toptier non-concurrent)
+  // compilations.
+  DCHECK(vector->optimization_marker() !=
+             OptimizationMarker::kCompileOptimized &&
+         vector->optimization_marker() !=
+             OptimizationMarker::kCompileOptimizedConcurrent);
+  vector->SetOptimizationMarker(OptimizationMarker::kHasOptimizedCode);
 }
 
 void FeedbackVector::ClearOptimizationMarker() {
-  DCHECK(!has_optimized_code());
-  SetOptimizationMarker(OptimizationMarker::kNone);
+  SetOptimizationMarker(has_optimized_code()
+                            ? OptimizationMarker::kHasOptimizedCode
+                            : OptimizationMarker::kNone);
 }
 
 void FeedbackVector::SetOptimizationMarker(OptimizationMarker marker) {
-  set_optimized_code_weak_or_smi(MaybeObject::FromSmi(Smi::FromEnum(marker)));
+  set_marker_for_optimization(static_cast<int32_t>(marker));
 }
 
 void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
     SharedFunctionInfo shared, const char* reason) {
-  MaybeObject slot = optimized_code_weak_or_smi();
-  if (slot->IsSmi()) {
-    return;
-  }
-
+  MaybeObject slot = optimized_code_weak();
   if (slot->IsCleared()) {
-    ClearOptimizationMarker();
+    if (optimization_marker() == OptimizationMarker::kHasOptimizedCode) {
+      SetOptimizationMarker(OptimizationMarker::kNone);
+    }
     return;
   }
 
@@ -417,7 +421,18 @@ void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
     if (!code.deopt_already_counted()) {
       code.set_deopt_already_counted(true);
     }
-    ClearOptimizedCode();
+    set_optimized_code_weak(HeapObjectReference::ClearedValue(GetIsolate()));
+    // For eager / soft deopts it is possible that the optimization marker is
+    // kInOptimizationQueueForTopTier. Don't reset the marker for that case. The
+    // marker would be cleared once the compilation job finishes.
+    // For deopts due to dependency changes, it is possible that the function
+    // was marked for optimiation for top tier. For such cases, it is safe to
+    // leave the optimization marker as is, so we trigger a compilation job
+    // again.
+    DCHECK_NE(optimization_marker(), OptimizationMarker::kInOptimizationQueue);
+    if (optimization_marker() == OptimizationMarker::kHasOptimizedCode) {
+      SetOptimizationMarker(OptimizationMarker::kNone);
+    }
   }
 }
 
