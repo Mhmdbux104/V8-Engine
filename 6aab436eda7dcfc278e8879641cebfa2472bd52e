@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea25a20_ea2a11b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-13T14:47:45Z",
+      "side": 1,
+      "message": "I think the new names proposed are better and they make sense to me. Thanks",
+      "parentUuid": "48887e00_1e90f358",
+      "revId": "6aab436eda7dcfc278e8879641cebfa2472bd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee3ca15_865238b2",
