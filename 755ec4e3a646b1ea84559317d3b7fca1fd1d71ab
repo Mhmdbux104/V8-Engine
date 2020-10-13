@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c22e4a2_c08c8bfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-13T20:28:09Z",
+      "side": 1,
+      "message": "Preparing a merge cl for https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1134039#c26",
+      "revId": "755ec4e3a646b1ea84559317d3b7fca1fd1d71ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
