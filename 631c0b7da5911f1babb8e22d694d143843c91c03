@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4ecd13_49072bbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-10-13T22:24:29Z",
+      "side": 1,
+      "message": "This is the first step towards an implementation of Import Assertions: https://github.com/tc39/proposal-import-assertions/blob/master/README.md\n\nAnnounced in blink-dev here: https://groups.google.com/u/1/a/chromium.org/g/blink-dev/c/Xft04J07Oh0\n\nneis@, there will be a series of these changes to plumb the assertions through the parser into SourceTextModule, update the V8 API surface to pass the assertions to hosts, etc.  Would you be interested in being the primary reviewer for these, like how we did things for Synthetic Modules, or should I try to spread these around to reduce the code review burden?\n\nThank you!",
+      "revId": "631c0b7da5911f1babb8e22d694d143843c91c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
