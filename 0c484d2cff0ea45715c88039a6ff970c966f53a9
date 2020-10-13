@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "628257bb_6febeaac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T10:24:40Z",
+      "side": 1,
+      "message": "Sorry for the delay. LGTM if we know how to fix the segfault.\n\nThere is an ongoing plan to implement new builtins in torque, and move existing builtins over if possible. I am not an expert on this though, so I don\u0027t know how difficult it is to write your new builtin in torque. Maybe Andreas or Bill can comment on that. If it\u0027s doable, we should do it right away.",
+      "revId": "0c484d2cff0ea45715c88039a6ff970c966f53a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4110192_d63d0453",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T10:24:40Z",
+      "side": 1,
+      "message": "Can we leave a TODO to try to avoid this allocation on every call (long-term)?",
+      "revId": "0c484d2cff0ea45715c88039a6ff970c966f53a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d04b8561_b26e9d28",
@@ -31,6 +65,24 @@
       "writtenOn": "2020-10-09T11:43:05Z",
       "side": 1,
       "message": "I have not managed to make this work. I think it is fine to merge this CL anyway, since it adds functionality that was handled as a runtime error until now, and the problem is only encountered behind an experimental flag.",
+      "revId": "0c484d2cff0ea45715c88039a6ff970c966f53a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038c0dc9_5fb78317",
+        "filename": "test/mjsunit/wasm/call-ref.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T10:24:40Z",
+      "side": 1,
+      "message": "I think we should at least know what the issue is, then I am fine with fixing it in a separate CL. Usually a crash is worse than a runtime error, since it\u0027s potentially exploitable. Since it\u0027s behind a runtime flag anyway, we at least don\u0027t create a security issue, but it still feels like a regression...",
+      "parentUuid": "d04b8561_b26e9d28",
       "revId": "0c484d2cff0ea45715c88039a6ff970c966f53a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
