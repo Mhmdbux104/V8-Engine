@@ -138,6 +138,10 @@ namespace internal {
   TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
   TFC(InstantiateAsmJs, JSTrampoline)                                          \
   ASM(NotifyDeoptimized, Dummy)                                                \
+  ASM(DeoptimizationEntries_Eager, DeoptEntries)                               \
+  ASM(DeoptimizationEntries_Soft, DeoptEntries)                                \
+  ASM(DeoptimizationEntries_Bailout, DeoptEntries)                             \
+  ASM(DeoptimizationEntries_Lazy, DeoptEntries)                                \
                                                                                \
   /* Trampolines called when returning from a deoptimization that expects   */ \
   /* to continue in a JavaScript builtin to finish the functionality of a   */ \

@@ -58,6 +58,7 @@ namespace internal {
   V(ConstructWithSpread_WithFeedback)    \
   V(ContextOnly)                         \
   V(CppBuiltinAdaptor)                   \
+  V(DeoptEntries)                        \
   V(EphemeronKeyBarrier)                 \
   V(FastNewObject)                       \
   V(FrameDropperTrampoline)              \
@@ -136,8 +137,12 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
   // A copy of the passed in registers and param_representations is made
   // and owned by the CallInterfaceDescriptorData.
 
-  void InitializePlatformSpecific(int register_parameter_count,
-                                  const Register* registers);
+  // Whether the kRootRegister may be used to store parameters.
+  enum AllowClobberedRootRegister { kYes, kNo };
+  void InitializePlatformSpecific(
+      int register_parameter_count, const Register* registers,
+      AllowClobberedRootRegister allow_clobbered_root_register =
+          AllowClobberedRootRegister::kNo);
 
   // if machine_types is null, then an array of size
   // (return_count + parameter_count) will be created with
@@ -629,6 +634,13 @@ class NoContextDescriptor : public CallInterfaceDescriptor {
   DEFINE_PARAMETERS_NO_CONTEXT()
   DEFINE_PARAMETER_TYPES()
   DECLARE_DESCRIPTOR(NoContextDescriptor, CallInterfaceDescriptor)
+};
+
+class DeoptEntriesDescriptor : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kDeoptId)
+  DEFINE_PARAMETER_TYPES(MachineType::IntPtr())
+  DECLARE_DESCRIPTOR(DeoptEntriesDescriptor, CallInterfaceDescriptor)
 };
 
 // LoadDescriptor is used by all stubs that implement Load/KeyedLoad ICs.

@@ -26,6 +26,7 @@
 #include "src/objects/debug-objects-inl.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/smi.h"
+#include "src/snapshot/embedded/embedded-data.h"
 #include "src/tracing/trace-event.h"
 #include "torque-generated/exported-class-definitions.h"
 
@@ -641,12 +642,20 @@ void Deoptimizer::DeleteFrameDescriptions() {
 #endif  // DEBUG
 }
 
-Address Deoptimizer::GetDeoptimizationEntry(Isolate* isolate,
-                                            DeoptimizeKind kind) {
-  DeoptimizerData* data = isolate->deoptimizer_data();
-  CHECK_LE(kind, DeoptimizerData::kLastDeoptimizeKind);
-  CHECK(!data->deopt_entry_code(kind).is_null());
-  return data->deopt_entry_code(kind).raw_instruction_start();
+Builtins::Name Deoptimizer::GetDeoptimizationEntry(Isolate* isolate,
+                                                   DeoptimizeKind kind) {
+  switch (kind) {
+    case DeoptimizeKind::kEager:
+      return Builtins::kDeoptimizationEntries_Eager;
+    case DeoptimizeKind::kSoft:
+      return Builtins::kDeoptimizationEntries_Soft;
+    case DeoptimizeKind::kBailout:
+      return Builtins::kDeoptimizationEntries_Bailout;
+    case DeoptimizeKind::kLazy:
+      return Builtins::kDeoptimizationEntries_Lazy;
+    default:
+      UNREACHABLE();
+  }
 }
 
 bool Deoptimizer::IsDeoptimizationEntry(Isolate* isolate, Address addr,
