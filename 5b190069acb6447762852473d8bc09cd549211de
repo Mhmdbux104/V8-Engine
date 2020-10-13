@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e00152_72e31193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-13T19:39:59Z",
+      "side": 1,
+      "message": "Will look at the rest tomorrow.",
+      "revId": "5b190069acb6447762852473d8bc09cd549211de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1aff6d3_d0bfed69",
@@ -31,6 +48,30 @@
       "writtenOn": "2020-10-13T14:27:37Z",
       "side": 1,
       "message": "As a followup project I would like to revise the TraceTraits in blink so that the HashMap usecasee in blink can use the TraceEphemeron method above (the one that doesn\u0027t take a explicit callback) instead of this one.\nTo unblock the prototype, we should submit as is (i.e. with the method that takes an explicit callback) and deal with removing it later after blink as migrated.",
+      "range": {
+        "startLine": 164,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 21
+      },
+      "revId": "5b190069acb6447762852473d8bc09cd549211de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f76e5d_00b64ca4",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-13T19:39:59Z",
+      "side": 1,
+      "message": "Seems like a change that is reasonably small and can still be done before we are ready to add the prototype. IMHO, we could already land this in Blink and save us one public method here.",
+      "parentUuid": "a1aff6d3_d0bfed69",
       "range": {
         "startLine": 164,
         "startChar": 7,
