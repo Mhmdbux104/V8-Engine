@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0102eda2_bc46b136",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-13T13:18:34Z",
+      "side": 1,
+      "message": "Done https://bugs.chromium.org/p/v8/issues/detail?id\u003d11012",
+      "parentUuid": "c837856e_d06c1f13",
+      "revId": "f7bd838b89d7538d795d96e77ce04b42d6b5156b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "712e37f4_54457be0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2020-10-13T11:36:42Z",
       "side": 1,
       "message": "I thought we\u0027d disable it only for strings. Is that not sufficient for now?",
+      "revId": "f7bd838b89d7538d795d96e77ce04b42d6b5156b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27df910_ec5f66b5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3819,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-13T13:18:34Z",
+      "side": 1,
+      "message": "Do you mean\n\n\u003e broker()-\u003eis_concurrent_inlining() \u0026\u0026 IsString()\n\nhere? kUnserializedHeapObject Strings when not concurrent inlining should be okay right?",
+      "parentUuid": "54507f7e_b4393763",
       "revId": "f7bd838b89d7538d795d96e77ce04b42d6b5156b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
