@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6033a5b6_ce0260ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T07:41:31Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "40976543f9e2e77022ed4ae9801242e79c655ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2216485f_f81b322b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T07:41:31Z",
+      "side": 1,
+      "message": "nit: I think you can even move it further down, at the very end of the builtin.",
+      "revId": "40976543f9e2e77022ed4ae9801242e79c655ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc13e2f6_2f7f6797",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-13T07:41:31Z",
+      "side": 1,
+      "message": "Nit: here you still call it kExpectedValue. I think consistent variable names would be {expected_value} or {expected}.",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 27
+      },
+      "revId": "40976543f9e2e77022ed4ae9801242e79c655ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
