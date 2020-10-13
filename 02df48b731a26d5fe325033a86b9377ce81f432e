@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e967b8_6fd005a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-13T11:45:36Z",
+      "side": 1,
+      "message": "PTAL. I only have an implementation for x64 so far. I will extend it to other architectures as well once I have the initial comments. \n\nThanks,\nMythri",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2f6f73_76f51b50",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-13T11:45:36Z",
+      "side": 1,
+      "message": "Do we need to SmiTag optimization_marker here? I guess not since we are tail calling and optimization_marker won\u0027t be spilled to stack. Just wanted to make sure.",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85145432_de0c81d6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-13T11:45:36Z",
+      "side": 1,
+      "message": "I guess this can only happen when the the code was GCed. This behaviour isn\u0027t different from the existing behaviour. Happy to address the TODO in this cl or drop it if we think it isn\u0027t important.",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
