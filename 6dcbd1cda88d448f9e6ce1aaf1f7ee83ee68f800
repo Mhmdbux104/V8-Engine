@@ -51,6 +51,24 @@
       "message": "Sorry, I forgot that you cannot press the button.",
       "revId": "6dcbd1cda88d448f9e6ce1aaf1f7ee83ee68f800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7039e51f_d51a79e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1227502
+      },
+      "writtenOn": "2020-10-13T17:33:51Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "88f5b2b5_582f39dd",
+      "revId": "6dcbd1cda88d448f9e6ce1aaf1f7ee83ee68f800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
