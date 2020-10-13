@@ -50,6 +50,24 @@
       "message": "I\u0027m wondering if this could/should be merged with the rest of the function-body unittests, to not have to rewrite the infrastructure. There are already a few different test module builders, and I\u0027d prefer not adding another.",
       "revId": "93008e92220155281b54ad2a5f18e1a6e6982a47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c2678f_9c2af55b",
+        "filename": "test/unittests/wasm/function-body-decoder-memory64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T08:24:33Z",
+      "side": 1,
+      "message": "Ack, merging them with the existing tests for now. If we see many more tests specifically for memory64, I would still prefer to pull them out, but then we should refactor first such that we can share more testing code.",
+      "parentUuid": "8b2b1cbd_25f8f465",
+      "revId": "93008e92220155281b54ad2a5f18e1a6e6982a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
