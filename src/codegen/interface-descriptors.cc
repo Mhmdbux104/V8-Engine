@@ -10,7 +10,8 @@ namespace v8 {
 namespace internal {
 
 void CallInterfaceDescriptorData::InitializePlatformSpecific(
-    int register_parameter_count, const Register* registers) {
+    int register_parameter_count, const Register* registers,
+    AllowClobberedRootRegister allow_clobbered_root_register) {
   DCHECK(!IsInitializedPlatformIndependent());
 
   register_param_count_ = register_parameter_count;
@@ -23,7 +24,9 @@ void CallInterfaceDescriptorData::InitializePlatformSpecific(
   for (int i = 0; i < register_parameter_count; i++) {
     // The value of the root register must be reserved, thus any uses
     // within the calling convention are disallowed.
-    DCHECK_NE(registers[i], kRootRegister);
+    DCHECK_IMPLIES(
+        allow_clobbered_root_register == AllowClobberedRootRegister::kNo,
+        registers[i] != kRootRegister);
     register_params_[i] = registers[i];
   }
 }
@@ -350,6 +353,14 @@ void ContextOnlyDescriptor::InitializePlatformSpecific(
 void NoContextDescriptor::InitializePlatformSpecific(
     CallInterfaceDescriptorData* data) {
   data->InitializePlatformSpecific(0, nullptr);
+}
+
+void DeoptimizationEntryDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  Register registers[] = {kRootRegister};
+  data->InitializePlatformSpecific(
+      arraysize(registers), registers,
+      CallInterfaceDescriptorData::AllowClobberedRootRegister::kYes);
 }
 
 void GrowArrayElementsDescriptor::InitializePlatformSpecific(
