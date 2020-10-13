@@ -16,6 +16,24 @@
       "message": "Are you sure this is the correct fix? Code objects may move relative to each other. What about changing the used mask in the serializer?",
       "revId": "a28144e5a3ffb0b7d839c392192a537592178657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9169851_3831770a",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-13T13:36:58Z",
+      "side": 0,
+      "message": "I have changed the serializer mask to match the previous declaration (which excludes RELATIVE_CODE_TARGET).",
+      "parentUuid": "ba612a3e_05c9db6f",
+      "revId": "a28144e5a3ffb0b7d839c392192a537592178657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
