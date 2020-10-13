@@ -803,6 +803,23 @@ void Heap::CreateInitialObjects() {
   DCHECK(!empty_property_dictionary->HasSufficientCapacityToAdd(1));
   set_empty_property_dictionary(*empty_property_dictionary);
 
+  // FIXME: Even if we give the same minimum capacity of 1 as for
+  // the unoredered case, it will implicitly be increased to 4 at the moment.
+  // Add override machinery for that?
+  MaybeHandle<OrderedNameDictionary> maybe_empty_ordered_prop_dict =
+      OrderedNameDictionary::Allocate(isolate(), 1, AllocationType::kReadOnly);
+  // FIXME: handle allocation failure properly?
+  Handle<OrderedNameDictionary> empty_ordered_property_dictionary =
+      maybe_empty_ordered_prop_dict.ToHandleChecked();
+  // FIXME: In the unordered case, we perform the check below, which the
+  // ordered version doesn't have methods for. Implement them?
+  // On the other hand, the ordered version does not use a fill factor for
+  // deciding when to grow preemptively, but only does so when it's actually
+  // full. So we could just check that the capacity is indeed > 1, which seems
+  // redundant.
+  // DCHECK(!empty_property_dictionary->HasSufficientCapacityToAdd(1));
+  set_empty_ordered_property_dictionary(*empty_ordered_property_dictionary);
+
   set_public_symbol_table(*empty_property_dictionary);
   set_api_symbol_table(*empty_property_dictionary);
   set_api_private_symbol_table(*empty_property_dictionary);
