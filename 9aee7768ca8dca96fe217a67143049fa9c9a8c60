@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f49e744_f29f357d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-13T16:22:24Z",
+      "side": 1,
+      "message": "Nice, LGTM thanks!",
+      "revId": "9aee7768ca8dca96fe217a67143049fa9c9a8c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9e8c427a_51e02e7d",
         "filename": "test/cctest/cctest.status",
         "patchSetId": 1
