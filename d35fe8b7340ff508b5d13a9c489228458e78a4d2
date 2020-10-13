@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dc8acb2_312821f1",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-13T16:20:08Z",
+      "side": 1,
+      "message": "As an interesting side note, I\u0027ve had a look at how the empty versions of the other ordered data structures are initialized (for example the code for setting up `empty_ordered_hash_map` further down in the same file).\nThese are not created by calling the corresponding constructors, but by allocation a `FixedArray`, filling it with `Smi:zero()` and then setting its map to the according one (for example `factory-\u003eordered_hash_map_map()`). This seems quite brittle, but it avoids extending the constructors so that they allow initializing an object that will always need to be re-allocated before being able to add anything to it.",
+      "parentUuid": "14791364_73476991",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fd51c2c_fc0cb597",
         "filename": "src/heap/setup-heap-internal.cc",
         "patchSetId": 6
