@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0f0b85_358e7b92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-13T13:12:55Z",
+      "side": 1,
+      "message": "Leszek, PTAL @ test fixes (PS1..4)\nTobias, TBR (the main CL didn\u0027t change)",
+      "revId": "53b51d2ef6744c567da6d7ad7a4d202c9139a36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
