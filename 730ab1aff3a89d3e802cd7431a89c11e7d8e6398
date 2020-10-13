@@ -134,6 +134,24 @@
       "parentUuid": "9ff524b1_e132ecef",
       "revId": "730ab1aff3a89d3e802cd7431a89c11e7d8e6398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe9d3a3_3e6ce683",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T08:02:32Z",
+      "side": 1,
+      "message": "Ack, the new logic looks great!",
+      "parentUuid": "62645d4f_e31133bf",
+      "revId": "730ab1aff3a89d3e802cd7431a89c11e7d8e6398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
