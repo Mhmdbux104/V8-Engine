@@ -13,6 +13,7 @@
 #include <memory>
 #include <set>
 #include <string>
+#include <vector>
 
 #include "src/base/timezone-cache.h"
 #include "src/objects/contexts.h"
@@ -64,6 +65,9 @@ class Intl {
       Isolate* isolate, const char* method,
       const std::set<std::string>& available_locales, Handle<Object> locales_in,
       Handle<Object> options_in);
+
+  static V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> SupportedValuesOf(
+      Isolate* isolate, Handle<Object> key, Handle<Object> options);
 
   // ECMA402 9.2.10. GetOption( options, property, type, values, fallback)
   // ecma402/#sec-getoption
@@ -330,6 +334,8 @@ class Intl {
   static const std::set<std::string>& GetAvailableLocales();
 
   static const std::set<std::string>& GetAvailableLocalesForDateFormat();
+
+  static const std::set<std::string> GetSanctionedSimpleUnit();
 };
 
 }  // namespace internal

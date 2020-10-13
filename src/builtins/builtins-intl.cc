@@ -29,6 +29,8 @@
 #include "src/objects/js-segment-iterator-inl.h"
 #include "src/objects/js-segmenter-inl.h"
 #include "src/objects/js-segments-inl.h"
+#include "src/objects/js-value-iterator-inl.h"
+#include "src/objects/js-values-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/smi.h"
@@ -578,6 +580,15 @@ BUILTIN(IntlGetCanonicalLocales) {
                            Intl::GetCanonicalLocales(isolate, locales));
 }
 
+BUILTIN(IntlSupportedValuesOf) {
+  HandleScope scope(isolate);
+  Handle<Object> key = args.atOrUndefined(isolate, 1);
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           Intl::SupportedValuesOf(isolate, key, options));
+}
+
 BUILTIN(ListFormatConstructor) {
   HandleScope scope(isolate);
 
@@ -1040,13 +1051,31 @@ BUILTIN(SegmentsPrototypeContaining) {
 
 // ecma402 #sec-%segmentsprototype%-@@iterator
 BUILTIN(SegmentsPrototypeIterator) {
-  const char* const method = "%SegmentIsPrototype%[@@iterator]";
+  const char* const method = "%SegmentsPrototype%[@@iterator]";
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSSegments, segments, method);
   RETURN_RESULT_OR_FAILURE(
       isolate,
       JSSegmentIterator::Create(isolate, segments->icu_break_iterator().raw(),
                                 segments->granularity()));
+}
+
+// ecma402 #sec-%supportedvaluesprototype%-@@iterator
+BUILTIN(ValuesPrototypeIterator) {
+  const char* const method = "%SupportedValuesPrototype%[@@iterator]";
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSValues, values, method);
+  RETURN_RESULT_OR_FAILURE(isolate, JSValues::Iterator(isolate, values));
+}
+
+// ecma402 #?
+BUILTIN(ValueIteratorPrototypeNext) {
+  const char* const method = "%ValueIterator.prototype%.next";
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSValueIterator, value_iterator, method);
+
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           JSValueIterator::Next(isolate, value_iterator));
 }
 
 BUILTIN(V8BreakIteratorConstructor) {

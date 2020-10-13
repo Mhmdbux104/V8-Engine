@@ -39,6 +39,8 @@
 #include "src/objects/js-segment-iterator-inl.h"
 #include "src/objects/js-segmenter-inl.h"
 #include "src/objects/js-segments-inl.h"
+#include "src/objects/js-value-iterator-inl.h"
+#include "src/objects/js-values-inl.h"
 #endif
 
 #endif  // V8_OBJECTS_CLASS_DEFINITIONS_TQ_DEPS_INL_H_

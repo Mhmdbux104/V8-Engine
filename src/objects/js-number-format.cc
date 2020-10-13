@@ -168,11 +168,9 @@ icu::number::Notation ToICUNotation(Notation notation,
   }
 }
 
-std::map<const std::string, icu::MeasureUnit> CreateUnitMap() {
-  UErrorCode status = U_ZERO_ERROR;
-  int32_t total = icu::MeasureUnit::getAvailable(nullptr, 0, status);
-  CHECK(U_FAILURE(status));
-  status = U_ZERO_ERROR;
+}  // namespace
+
+const std::set<std::string> Intl::GetSanctionedSimpleUnit() {
   // See the list in ecma402 #sec-issanctionedsimpleunitidentifier
   std::set<std::string> sanctioned(
       {"acre",       "bit",        "byte",
@@ -190,6 +188,18 @@ std::map<const std::string, icu::MeasureUnit> CreateUnitMap() {
        "second",     "stone",      "terabit",
        "terabyte",   "week",       "yard",
        "year"});
+  return sanctioned;
+}
+
+namespace {
+
+std::map<const std::string, icu::MeasureUnit> CreateUnitMap() {
+  UErrorCode status = U_ZERO_ERROR;
+  int32_t total = icu::MeasureUnit::getAvailable(nullptr, 0, status);
+  CHECK(U_FAILURE(status));
+  status = U_ZERO_ERROR;
+  const std::set<std::string> sanctioned = Intl::GetSanctionedSimpleUnit();
+
   std::vector<icu::MeasureUnit> units(total);
   total = icu::MeasureUnit::getAvailable(units.data(), total, status);
   CHECK(U_SUCCESS(status));

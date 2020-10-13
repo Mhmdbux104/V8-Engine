@@ -110,6 +110,8 @@
   V(_, UTC_string, "UTC")                                           \
   V(_, unit_string, "unit")                                         \
   V(_, unitDisplay_string, "unitDisplay")                           \
+  V(_, ValueIterator_string, "Value Iterator")                      \
+  V(_, Values_string, "Values")                                     \
   V(_, weekday_string, "weekday")                                   \
   V(_, year_string, "year")                                         \
   V(_, yearName_string, "yearName")

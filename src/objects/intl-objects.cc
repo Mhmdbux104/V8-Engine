@@ -22,6 +22,7 @@
 #include "src/objects/js-locale-inl.h"
 #include "src/objects/js-locale.h"
 #include "src/objects/js-number-format-inl.h"
+#include "src/objects/js-values.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/smi.h"
@@ -1703,6 +1704,51 @@ MaybeHandle<JSObject> Intl::SupportedLocalesOf(
   // Return ? SupportedLocales(availableLocales, requestedLocales, options).
   return SupportedLocales(isolate, method, available_locales,
                           requested_locales.FromJust(), options);
+}
+
+// ECMA 402 Intl.supportedValuesOf
+MaybeHandle<JSObject> Intl::SupportedValuesOf(Isolate* isolate,
+                                              Handle<Object> key_obj,
+                                              Handle<Object> options_obj) {
+  // 1. Let key be ? ToString(key).
+  Handle<String> key_str;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, key_str,
+                             Object::ToString(isolate, key_obj), JSObject);
+  std::unique_ptr<char[]> key_cstr = key_str->ToCString();
+  Handle<JSReceiver> options;
+  // 2. If options is undefined, then
+  if (options_obj->IsUndefined(isolate)) {
+    // 2. a. Let options be ObjectCreate(null).
+    options = isolate->factory()->NewJSObjectWithNullProto();
+    // 3. Else
+  } else {
+    // 3. a. Let options be ? ToObject(options).
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, options, Object::ToObject(isolate, options_obj), JSObject);
+  }
+
+  Maybe<JSValues::Key> maybe_key = JSValues::ConvertKey(key_cstr.get());
+  MAYBE_RETURN(maybe_key, Handle<JSObject>());
+  if (maybe_key.IsNothing()) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidArgument),
+                    JSObject);
+  }
+  /*
+    std::string region;
+    std::unique_ptr<char[]> region_str = nullptr;
+    const std::vector<const char*> empty_values = {};
+    Maybe<bool> maybe_region =
+    Intl::GetStringOption(isolate, options, "region", empty_values,
+                          "Intl.supportedValuesOf", &region_str);
+    MAYBE_RETURN(maybe_region, MaybeHandle<JSObject>());
+    if (maybe_region.FromJust()) {
+      region.assign(region_str.get());
+    }
+  */
+
+  // 11. Return ! CreateSupportedValuesObject( list )
+  return JSValues::Create(isolate, maybe_key.FromJust());
 }
 
 namespace {

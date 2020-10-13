@@ -54,6 +54,8 @@
 #include "src/objects/js-segment-iterator.h"
 #include "src/objects/js-segmenter.h"
 #include "src/objects/js-segments.h"
+#include "src/objects/js-value-iterator.h"
+#include "src/objects/js-values.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/ordered-hash-table.h"
@@ -4303,6 +4305,70 @@ void Genesis::InitializeGlobal_harmony_string_replaceall() {
 }
 
 #ifdef V8_INTL_SUPPORT
+
+void Genesis::InitializeGlobal_harmony_intl_enumeration() {
+  if (!FLAG_harmony_intl_enumeration) return;
+  Handle<JSObject> intl = Handle<JSObject>::cast(
+      JSReceiver::GetProperty(
+          isolate(),
+          Handle<JSReceiver>(native_context()->global_object(), isolate()),
+          factory()->InternalizeUtf8String("Intl"))
+          .ToHandleChecked());
+  SimpleInstallFunction(isolate(), intl, "supportedValuesOf",
+                        Builtins::kIntlSupportedValuesOf, 1, false);
+
+  {
+    // Setup %SupportedValuesPrototype%.
+    Handle<JSObject> prototype = factory()->NewJSObject(
+        isolate()->object_function(), AllocationType::kOld);
+
+    Handle<String> name_string =
+        Name::ToFunctionName(isolate(), isolate()->factory()->Values_string())
+            .ToHandleChecked();
+    Handle<JSFunction> values_fun =
+        CreateFunction(isolate(), name_string, JS_VALUES_TYPE,
+                       JSValues::kHeaderSize, 0, prototype, Builtins::kIllegal);
+    values_fun->shared().set_native(false);
+    values_fun->shared().set_length(0);
+    values_fun->shared().DontAdaptArguments();
+
+    InstallFunctionAtSymbol(
+        isolate_, prototype, factory()->iterator_symbol(), "[Symbol.iterator]",
+        Builtins::kValuesPrototypeIterator, 0, true, DONT_ENUM);
+
+    Handle<Map> values_map(values_fun->initial_map(), isolate());
+    native_context()->set_intl_values_map(*values_map);
+  }
+
+  {
+    // Setup %ValueIteratorPrototype%.
+    Handle<JSObject> iterator_prototype(
+        native_context()->initial_iterator_prototype(), isolate());
+
+    Handle<JSObject> prototype = factory()->NewJSObject(
+        isolate()->object_function(), AllocationType::kOld);
+    JSObject::ForceSetPrototype(prototype, iterator_prototype);
+
+    InstallToStringTag(isolate(), prototype, "Value Iterator");
+
+    SimpleInstallFunction(isolate(), prototype, "next",
+                          Builtins::kValueIteratorPrototypeNext, 0, false);
+
+    // Setup ValueIterator constructor.
+    Handle<String> name_string =
+        Name::ToFunctionName(isolate(),
+                             isolate()->factory()->ValueIterator_string())
+            .ToHandleChecked();
+    Handle<JSFunction> value_iterator_fun = CreateFunction(
+        isolate(), name_string, JS_VALUE_ITERATOR_TYPE,
+        JSValueIterator::kHeaderSize, 0, prototype, Builtins::kIllegal);
+    value_iterator_fun->shared().set_native(false);
+
+    Handle<Map> value_iterator_map(value_iterator_fun->initial_map(),
+                                   isolate());
+    native_context()->set_intl_value_iterator_map(*value_iterator_map);
+  }
+}
 
 void Genesis::InitializeGlobal_harmony_intl_segmenter() {
   if (!FLAG_harmony_intl_segmenter) return;

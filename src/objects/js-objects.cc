@@ -54,6 +54,8 @@
 #include "src/objects/js-segment-iterator.h"
 #include "src/objects/js-segmenter.h"
 #include "src/objects/js-segments.h"
+#include "src/objects/js-value-iterator.h"
+#include "src/objects/js-values.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/map-inl.h"
@@ -2195,6 +2197,10 @@ int JSObject::GetHeaderSize(InstanceType type,
       return JSSegmenter::kHeaderSize;
     case JS_SEGMENTS_TYPE:
       return JSSegments::kHeaderSize;
+    case JS_VALUE_ITERATOR_TYPE:
+      return JSValueIterator::kHeaderSize;
+    case JS_VALUES_TYPE:
+      return JSValues::kHeaderSize;
 #endif  // V8_INTL_SUPPORT
     case WASM_GLOBAL_OBJECT_TYPE:
       return WasmGlobalObject::kHeaderSize;

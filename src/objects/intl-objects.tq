@@ -15,6 +15,8 @@
 #include 'src/objects/js-segment-iterator.h'
 #include 'src/objects/js-segmenter.h'
 #include 'src/objects/js-segments.h'
+#include 'src/objects/js-value-iterator.h'
+#include 'src/objects/js-values.h'
 
 type DateTimeStyle extends int32 constexpr 'JSDateTimeFormat::DateTimeStyle';
 type HourCycle extends int32 constexpr 'JSDateTimeFormat::HourCycle';
@@ -136,6 +138,26 @@ extern class JSSegmentIterator extends JSObject {
   icu_break_iterator: Foreign;  // Managed<icu::BreakIterator>
   unicode_string: Foreign;      // Managed<icu::UnicodeString>
   flags: SmiTagged<JSSegmentIteratorFlags>;
+}
+
+@generateCppClass
+extern class JSValueIterator extends JSObject {
+  internal: Foreign;  // Managed<ValueIteratorInternal>
+}
+
+bitfield struct JSValueIteratorFlags extends uint31 {
+  key: JSValuesKey: 3 bit;
+}
+
+type JSValuesKey extends int32
+constexpr 'JSValues::Key';
+bitfield struct JSValuesFlags extends uint31 {
+  key: JSValuesKey: 3 bit;
+}
+
+@generateCppClass
+extern class JSValues extends JSObject {
+  flags: SmiTagged<JSValuesFlags>;
 }
 
 @generateCppClass

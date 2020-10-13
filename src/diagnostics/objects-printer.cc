@@ -50,6 +50,8 @@
 #include "src/objects/js-segment-iterator-inl.h"
 #include "src/objects/js-segmenter-inl.h"
 #include "src/objects/js-segments-inl.h"
+#include "src/objects/js-value-iterator-inl.h"
+#include "src/objects/js-values-inl.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/compiler/node.h"
 #include "src/objects/js-weak-refs-inl.h"
@@ -2123,6 +2125,17 @@ void JSSegments::JSSegmentsPrint(std::ostream& os) {  // NOLINT
   os << "\n - icu break iterator: " << Brief(icu_break_iterator());
   os << "\n - unicode string: " << Brief(unicode_string());
   os << "\n - granularity: " << GranularityAsString(GetIsolate());
+  JSObjectPrintBody(os, *this);
+}
+
+void JSValueIterator::JSValueIteratorPrint(std::ostream& os) {  // NOLINT
+  JSObjectPrintHeader(os, *this, "JSValueIterator");
+  JSObjectPrintBody(os, *this);
+}
+
+void JSValues::JSValuesPrint(std::ostream& os) {  // NOLINT
+  JSObjectPrintHeader(os, *this, "JSValues");
+  os << "\n - key: " << KeyAsString(GetIsolate());
   JSObjectPrintBody(os, *this);
 }
 #endif  // V8_INTL_SUPPORT
