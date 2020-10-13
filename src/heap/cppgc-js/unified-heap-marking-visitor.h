@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_VISITOR_H_
 #define V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_VISITOR_H_
 
+#include "include/cppgc/source-location.h"
 #include "include/cppgc/trace-trait.h"
 #include "include/v8-cppgc.h"
 #include "src/base/macros.h"
@@ -22,6 +23,7 @@ class MutatorMarkingState;
 namespace v8 {
 namespace internal {
 
+using cppgc::SourceLocation;
 using cppgc::TraceDescriptor;
 using cppgc::WeakCallback;
 using cppgc::internal::ConcurrentMarkingState;
@@ -56,9 +58,9 @@ class V8_EXPORT_PRIVATE MutatorUnifiedHeapMarkingVisitor
   ~MutatorUnifiedHeapMarkingVisitor() override = default;
 
  protected:
-  void VisitRoot(const void*, TraceDescriptor) final;
-  void VisitWeakRoot(const void*, TraceDescriptor, WeakCallback,
-                     const void*) final;
+  void VisitRoot(const void*, TraceDescriptor, const SourceLocation&) final;
+  void VisitWeakRoot(const void*, TraceDescriptor, WeakCallback, const void*,
+                     const SourceLocation&) final;
 };
 
 class V8_EXPORT_PRIVATE ConcurrentUnifiedHeapMarkingVisitor
@@ -69,9 +71,11 @@ class V8_EXPORT_PRIVATE ConcurrentUnifiedHeapMarkingVisitor
   ~ConcurrentUnifiedHeapMarkingVisitor() override = default;
 
  protected:
-  void VisitRoot(const void*, TraceDescriptor) final { UNREACHABLE(); }
-  void VisitWeakRoot(const void*, TraceDescriptor, WeakCallback,
-                     const void*) final {
+  void VisitRoot(const void*, TraceDescriptor, const SourceLocation&) final {
+    UNREACHABLE();
+  }
+  void VisitWeakRoot(const void*, TraceDescriptor, WeakCallback, const void*,
+                     const SourceLocation&) final {
     UNREACHABLE();
   }
 };

@@ -5,6 +5,7 @@
 #include "src/heap/cppgc/heap-object-header.h"
 
 #include "include/cppgc/internal/api-constants.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc/gc-info-table.h"
 
@@ -30,6 +31,12 @@ void HeapObjectHeader::Finalize() {
 HeapObjectName HeapObjectHeader::GetName() const {
   const GCInfo& gc_info = GlobalGCInfoTable::GCInfoFromIndex(GetGCInfoIndex());
   return gc_info.name(Payload());
+}
+
+void HeapObjectHeader::Trace(Visitor* visitor) const {
+  const GCInfo& gc_info = GlobalGCInfoTable::GCInfoFromIndex(GetGCInfoIndex());
+  DCHECK_NOT_NULL(gc_info.trace);
+  gc_info.trace(visitor, Payload());
 }
 
 }  // namespace internal
