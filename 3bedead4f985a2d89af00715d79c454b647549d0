@@ -102,6 +102,30 @@
       },
       "revId": "3bedead4f985a2d89af00715d79c454b647549d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb565a8_e1173fae",
+        "filename": "src/inspector/remote-object-id.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2020-10-13T10:36:21Z",
+      "side": 1,
+      "message": "Node does indeed rely on the format. Sticking with the old format does not seem practical, so I\u0027d better fix Node 😊\n\nThank you for the link, I\u0027ve prepared a PR against the node fork: https://github.com/v8/node/pull/119. Not sure how to follow up though.",
+      "parentUuid": "c0512a15_862729c2",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 64
+      },
+      "revId": "3bedead4f985a2d89af00715d79c454b647549d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
