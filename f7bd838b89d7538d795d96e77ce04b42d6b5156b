@@ -86,6 +86,24 @@
       "parentUuid": "54507f7e_b4393763",
       "revId": "f7bd838b89d7538d795d96e77ce04b42d6b5156b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915422d3_6d21cab4",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3819,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-13T13:51:52Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "e27df910_ec5f66b5",
+      "revId": "f7bd838b89d7538d795d96e77ce04b42d6b5156b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
