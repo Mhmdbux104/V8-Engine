@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48887e00_1e90f358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-13T14:43:15Z",
+      "side": 1,
+      "message": "I agree IsJoinable is sometimes awkward for e.g. NotifiyConcurrencyIncrease.\n\nI don\u0027t think flipping names would help in removing confusion, since they both mean somewhat the opposite of each other (also would make migration harder). Here\u0027s what I\u0027d do\nIsRunning() -\u003e IsValid(): this matches closer |operator bool()| in base\nIsCompleted() -\u003e IsActive(), flipping logic: IsCompleted has somewhat reversed logic which adds to confusion. Having it \"positive\" is more consistent with IsValid(). It might be easier to use IsActive vs IsRunning so that we don\u0027t confuse names during migration and introduce new bugs.\nWDYT?",
+      "parentUuid": "4659b935_514d2965",
+      "revId": "6aab436eda7dcfc278e8879641cebfa2472bd52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee3ca15_865238b2",
