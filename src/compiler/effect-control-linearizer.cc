@@ -3681,7 +3681,7 @@ void EffectControlLinearizer::LowerTierUpCheck(Node* node) {
   TNode<FeedbackVector> vector = n.feedback_vector();
 
   Node* optimization_marker = __ LoadField(
-      AccessBuilder::ForFeedbackVectorOptimizedCodeWeakOrSmi(), vector);
+      AccessBuilder::ForFeedbackVectorOptimizationMarker(), vector);
 
   // TODO(jgruber): The branch introduces a sequence of spills before the
   // branch (and restores at `fallthrough`) that are completely unnecessary
@@ -3697,15 +3697,17 @@ void EffectControlLinearizer::LowerTierUpCheck(Node* node) {
   auto optimization_marker_is_not_none = __ MakeDeferredLabel();
   auto optimization_marker_is_neither_none_nor_queued = __ MakeDeferredLabel();
   __ BranchWithHint(
-      __ TaggedEqual(optimization_marker, __ SmiConstant(static_cast<int>(
+      __ Word32Equal(optimization_marker, __ Uint32Constant(static_cast<int>(
                                               OptimizationMarker::kNone))),
       &fallthrough, &optimization_marker_is_not_none, BranchHint::kTrue);
 
   __ Bind(&optimization_marker_is_not_none);
+  // TODO(mythria): See if we can merge checks for None and
+  // InOptimizationQueueForTopTier
   __ BranchWithHint(
-      __ TaggedEqual(optimization_marker,
-                     __ SmiConstant(static_cast<int>(
-                         OptimizationMarker::kInOptimizationQueue))),
+      __ Word32Equal(optimization_marker,
+                     __ Uint32Constant(static_cast<int>(
+                         OptimizationMarker::kInOptimizationQueueForTopTier))),
       &fallthrough, &optimization_marker_is_neither_none_nor_queued,
       BranchHint::kNone);
 
