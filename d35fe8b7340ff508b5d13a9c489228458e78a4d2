@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14791364_73476991",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-13T13:50:11Z",
+      "side": 1,
+      "message": "Yes, I think you may need to add support for USE_CUSTOM_MINIMUM_CAPACITY, as the NameDictionary::New() does.\n\nThe main reason why we have to do this is because \n1) the canonical empty dictionary will be used for all the other objects in the system and we need some guarantees that an attempt to add a new property to the empty dictionary will result in an allocation of a new one.\n2) we allocate the canonical object in the ReadOnly space and the memory pages will be read-only during once we finish setup and start using V8 instance for real, so we should not try to write there.",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd51c2c_fc0cb597",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-13T13:50:11Z",
+      "side": 1,
+      "message": "You can combine the above two calls, since\n1) it\u0027s going to be a fatal failure anyway if the allocation didn\u0027t succeed here and the ToHandleChecked() handles that by crashing in both debug and release modes,\n2) we don\u0027t need the maybe_empty_ordered_prop_dict variant.",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222a66d7_219f4b6a",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-13T13:50:11Z",
+      "side": 1,
+      "message": "Please introduce such a predicate and use it in the implementation of the dictionary growing code. See the reasoning above.",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fdc498_604ad759",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-13T13:50:11Z",
+      "side": 1,
+      "message": "As we discussed off-line, you can already enable this DCHECK and remove the TODO. Since the value is a compile-time constant, the DCHECK will be simply optimized away in default mode.",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
