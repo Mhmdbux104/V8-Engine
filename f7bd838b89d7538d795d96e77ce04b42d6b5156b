@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c837856e_d06c1f13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-13T11:36:42Z",
+      "side": 1,
+      "message": "Let\u0027s create a separate tracking issue for all CLs that restrict or disable optimizations.",
+      "revId": "f7bd838b89d7538d795d96e77ce04b42d6b5156b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "712e37f4_54457be0",
@@ -14,6 +31,23 @@
       "writtenOn": "2020-10-13T11:31:35Z",
       "side": 1,
       "message": "Georg PTAL",
+      "revId": "f7bd838b89d7538d795d96e77ce04b42d6b5156b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54507f7e_b4393763",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3819,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-13T11:36:42Z",
+      "side": 1,
+      "message": "I thought we\u0027d disable it only for strings. Is that not sufficient for now?",
       "revId": "f7bd838b89d7538d795d96e77ce04b42d6b5156b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
