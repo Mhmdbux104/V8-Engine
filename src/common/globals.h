@@ -1522,7 +1522,10 @@ enum class OptimizationMarker {
   kNone,
   kCompileOptimized,
   kCompileOptimizedConcurrent,
-  kInOptimizationQueue
+  kInOptimizationQueue,
+  kHasOptimizedCode,
+  kInOptimizationQueueForTopTier,
+  kLastMarker = kInOptimizationQueueForTopTier
 };
 
 inline std::ostream& operator<<(std::ostream& os,
@@ -1538,6 +1541,10 @@ inline std::ostream& operator<<(std::ostream& os,
       return os << "OptimizationMarker::kCompileOptimizedConcurrent";
     case OptimizationMarker::kInOptimizationQueue:
       return os << "OptimizationMarker::kInOptimizationQueue";
+    case OptimizationMarker::kHasOptimizedCode:
+      return os << "OptimizationMarker::kHasOptimizedCode";
+    case OptimizationMarker::kInOptimizationQueueForTopTier:
+      return os << "OptimizationMarker::kInOptimizationQueueForTopTier";
   }
   UNREACHABLE();
   return os;

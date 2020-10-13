@@ -30,36 +30,37 @@ void LazyBuiltinsAssembler::GenerateTailCallToReturnedCode(
 }
 
 void LazyBuiltinsAssembler::TailCallRuntimeIfMarkerEquals(
-    TNode<Smi> marker, OptimizationMarker expected_marker,
+    TNode<Int32T> marker, OptimizationMarker expected_marker,
     Runtime::FunctionId function_id, TNode<JSFunction> function) {
   Label no_match(this);
-  GotoIfNot(SmiEqual(marker, SmiConstant(expected_marker)), &no_match);
+  GotoIfNot(
+      Word32Equal(marker, Int32Constant(static_cast<int32_t>(expected_marker))),
+      &no_match);
   GenerateTailCallToReturnedCode(function_id, function);
   BIND(&no_match);
 }
 
 void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     TNode<JSFunction> function, TNode<FeedbackVector> feedback_vector) {
-  Label fallthrough(this);
+  Label fallthrough(this), has_optimized_code(this);
 
-  TNode<MaybeObject> maybe_optimized_code_entry = LoadMaybeWeakObjectField(
-      feedback_vector, FeedbackVector::kOptimizedCodeWeakOrSmiOffset);
+  TNode<Int32T> marker = LoadObjectField<Int32T>(
+      feedback_vector, FeedbackVector::kMarkerForOptimizationOffset);
 
-  // Check if the code entry is a Smi. If yes, we interpret it as an
-  // optimisation marker. Otherwise, interpret it as a weak reference to a code
-  // object.
-  Label optimized_code_slot_is_smi(this), optimized_code_slot_is_weak_ref(this);
-  Branch(TaggedIsSmi(maybe_optimized_code_entry), &optimized_code_slot_is_smi,
-         &optimized_code_slot_is_weak_ref);
-
-  BIND(&optimized_code_slot_is_smi);
   {
-    // Optimized code slot is a Smi optimization marker.
-    TNode<Smi> marker = CAST(maybe_optimized_code_entry);
-
     // Fall through if no optimization trigger.
-    GotoIf(SmiEqual(marker, SmiConstant(OptimizationMarker::kNone)),
+    GotoIf(Word32Equal(marker, Int32Constant(static_cast<int32_t>(
+                                   OptimizationMarker::kNone))),
            &fallthrough);
+
+    STATIC_ASSERT(OptimizationMarker::kHasOptimizedCode <
+                  OptimizationMarker::kInOptimizationQueueForTopTier);
+    STATIC_ASSERT(OptimizationMarker::kInOptimizationQueueForTopTier ==
+                  OptimizationMarker::kLastMarker);
+    GotoIf(Int32GreaterThanOrEqual(marker,
+                                   Int32Constant(static_cast<int32_t>(
+                                       OptimizationMarker::kHasOptimizedCode))),
+           &has_optimized_code);
 
     // TODO(ishell): introduce Runtime::kHandleOptimizationMarker and check
     // all these marker values there.
@@ -75,14 +76,17 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
 
     // Otherwise, the marker is InOptimizationQueue, so fall through hoping
     // that an interrupt will eventually update the slot with optimized code.
-    CSA_ASSERT(this,
-               SmiEqual(marker,
-                        SmiConstant(OptimizationMarker::kInOptimizationQueue)));
+    CSA_ASSERT(
+        this,
+        Word32Equal(marker, Int32Constant(static_cast<int32_t>(
+                                OptimizationMarker::kInOptimizationQueue))));
     Goto(&fallthrough);
   }
 
-  BIND(&optimized_code_slot_is_weak_ref);
+  BIND(&has_optimized_code);
   {
+    TNode<MaybeObject> maybe_optimized_code_entry = LoadMaybeWeakObjectField(
+        feedback_vector, FeedbackVector::kOptimizedCodeWeakOffset);
     // Optimized code slot is a weak reference.
     TNode<Code> optimized_code =
         CAST(GetHeapObjectAssumeWeak(maybe_optimized_code_entry, &fallthrough));
