@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "382eb22a_a2bf4bc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-13T20:30:58Z",
+      "side": 1,
+      "message": "Great! I didn\u0027t realize that cctest.status could require a failure rather than just allowing one. That sounds pretty easy. New CL coming soon 😊",
+      "parentUuid": "b2261d92_d90ca1b5",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "19eb50660c88cf93e9c366a028017b6c2d03dc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "92b45fcf_a0bd0520",
