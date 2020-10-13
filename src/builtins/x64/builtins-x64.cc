@@ -957,13 +957,12 @@ static void LeaveInterpreterFrame(MacroAssembler* masm, Register scratch1,
   __ PushReturnAddressFrom(return_pc);
 }
 
-// Tail-call |function_id| if |smi_entry| == |marker|
-static void TailCallRuntimeIfMarkerEquals(MacroAssembler* masm,
-                                          Register smi_entry,
+// Tail-call |function_id| if |entry| == |marker|
+static void TailCallRuntimeIfMarkerEquals(MacroAssembler* masm, Register entry,
                                           OptimizationMarker marker,
                                           Runtime::FunctionId function_id) {
   Label no_match;
-  __ SmiCompare(smi_entry, Smi::FromEnum(marker));
+  __ cmpl(entry, Immediate(static_cast<int32_t>(marker)));
   __ j(not_equal, &no_match);
   GenerateTailCallToReturnedCode(masm, function_id);
   __ bind(&no_match);
@@ -997,8 +996,9 @@ static void MaybeOptimizeCode(MacroAssembler* masm, Register feedback_vector,
   // Otherwise, the marker is InOptimizationQueue, so fall through hoping
   // that an interrupt will eventually update the slot with optimized code.
   if (FLAG_debug_code) {
-    __ SmiCompare(optimization_marker,
-                  Smi::FromEnum(OptimizationMarker::kInOptimizationQueue));
+    __ cmpl(optimization_marker,
+            Immediate(static_cast<int32_t>(
+                OptimizationMarker::kInOptimizationQueue)));
     __ Assert(equal, AbortReason::kExpectedOptimizationSentinel);
   }
 }
@@ -1172,16 +1172,16 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   // Read off the optimized code slot in the feedback vector, and if there
   // is optimized code or an optimization marker, call that instead.
 
-  Register optimized_code_entry = rcx;
+  Register optimization_marker = rcx;
 
-  __ LoadAnyTaggedField(
-      optimized_code_entry,
-      FieldOperand(feedback_vector,
-                   FeedbackVector::kOptimizedCodeWeakOrSmiOffset));
+  __ movq(optimization_marker,
+          FieldOperand(feedback_vector,
+                       FeedbackVector::kMarkerForOptimizationOffset));
 
   // Check if the optimized code slot is not empty.
   Label optimized_code_slot_not_empty;
-  __ Cmp(optimized_code_entry, Smi::FromEnum(OptimizationMarker::kNone));
+  __ cmpl(optimization_marker,
+          Immediate(static_cast<int32_t>(OptimizationMarker::kNone)));
   __ j(not_equal, &optimized_code_slot_not_empty);
 
   Label not_optimized;
@@ -1335,16 +1335,30 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
 
   __ bind(&optimized_code_slot_not_empty);
   Label maybe_has_optimized_code;
-  // Check if optimized code marker is actually a weak reference to the
-  // optimized code as opposed to an optimization marker.
-  __ JumpIfNotSmi(optimized_code_entry, &maybe_has_optimized_code);
-  MaybeOptimizeCode(masm, feedback_vector, optimized_code_entry);
+
+  STATIC_ASSERT(OptimizationMarker::kInOptimizationQueueForTopTier >
+                OptimizationMarker::kHasOptimizedCode);
+  STATIC_ASSERT(OptimizationMarker::kInOptimizationQueueForTopTier ==
+                OptimizationMarker::kLastMarker);
+  __ cmpl(
+      optimization_marker,
+      Immediate(static_cast<int32_t>(OptimizationMarker::kHasOptimizedCode)));
+  __ j(above_equal, &maybe_has_optimized_code);
+
+  MaybeOptimizeCode(masm, feedback_vector, optimization_marker);
   // Fall through if there's no runnable optimized code.
   __ jmp(&not_optimized);
 
   __ bind(&maybe_has_optimized_code);
+  Register optimized_code_entry = optimization_marker;
   // Load code entry from the weak reference, if it was cleared, resume
   // execution of unoptimized code.
+  __ LoadAnyTaggedField(
+      optimized_code_entry,
+      FieldOperand(feedback_vector, FeedbackVector::kOptimizedCodeWeakOffset));
+  // TODO(mythria): Should we reset the optimization marker here if we have a
+  // cleared weak reference in the code entry so next run need not load the
+  // optimized code slot?
   __ LoadWeakValue(optimized_code_entry, &not_optimized);
   TailCallOptimizedCodeSlot(masm, optimized_code_entry, r11, r15);
 
