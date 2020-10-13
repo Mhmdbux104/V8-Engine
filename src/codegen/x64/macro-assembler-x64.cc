@@ -2866,13 +2866,11 @@ void TurboAssembler::ResetSpeculationPoisonRegister() {
   Set(kSpeculationPoisonRegister, -1);
 }
 
-void TurboAssembler::CallForDeoptimization(Address target, int deopt_id,
+void TurboAssembler::CallForDeoptimization(Builtins::Name target, int deopt_id,
                                            Label* exit, DeoptimizeKind kind) {
   USE(exit, kind);
-  NoRootArrayScope no_root_array(this);
-  // Save the deopt id in r13 (we don't need the roots array from now on).
-  movq(r13, Immediate(deopt_id));
-  call(target, RelocInfo::RUNTIME_ENTRY);
+  pushq(Immediate(deopt_id));
+  CallBuiltin(target);
 }
 
 void TurboAssembler::Trap() { int3(); }
