@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86801008_55718b14",
+        "filename": "tools/system-analyzer/ic-model.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-13T10:39:20Z",
+      "side": 1,
+      "message": "Should this be a Map?",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "104199c5e33069138934b5770d1f004dae9fdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299afd55_001931f3",
+        "filename": "tools/system-analyzer/ic-model.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-13T10:39:20Z",
+      "side": 1,
+      "message": "nit: weird to have a getter with \u0027get\u0027 in the name, should be a function or renamed to \u0027propertyName\u0027",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "104199c5e33069138934b5770d1f004dae9fdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1453ff6_6a5d92f6",
+        "filename": "tools/system-analyzer/source-panel.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-13T10:39:20Z",
+      "side": 1,
+      "message": "I think it\u0027s `Entries`",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "104199c5e33069138934b5770d1f004dae9fdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e1dab0_39e40202",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-13T10:39:20Z",
+      "side": 1,
+      "message": "you can do this if you prefer terser syntax: \n `types.get(entry.type)?.push(entry) ?? types.set(entry.type, [entry])`",
+      "revId": "104199c5e33069138934b5770d1f004dae9fdc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
