@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57ecc89_02235cc1",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-13T18:15:43Z",
+      "side": 1,
+      "message": "2 places, liftoff-compiler, and BytecodeIterator in function-body-decoder.h. I will create a convenient overload that doesn\u0027t take a length, then we won\u0027t need to change those callers.",
+      "parentUuid": "d5b6dcc9_e4b8720a",
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9cb0865_bb97879e",
@@ -65,6 +83,30 @@
       "writtenOn": "2020-10-13T06:59:25Z",
       "side": 1,
       "message": "use",
+      "range": {
+        "startLine": 145,
+        "startChar": 28,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425c3163_754f0b89",
+        "filename": "src/wasm/decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-13T18:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9cb0865_bb97879e",
       "range": {
         "startLine": 145,
         "startChar": 28,
@@ -100,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f6c8671_16dc8b56",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-13T18:15:43Z",
+      "side": 1,
+      "message": "Yup, in my commit message I mentioned this as a cleanup, I figured I will make that change in a follow-up cl. Would you prefer doing it in this change?",
+      "parentUuid": "f5b1eb5f_0ed0cb0e",
+      "range": {
+        "startLine": 1674,
+        "startChar": 8,
+        "endLine": 1674,
+        "endChar": 34
+      },
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1e06b38_ebbcb947",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3
@@ -111,6 +177,24 @@
       "writtenOn": "2020-10-13T09:59:54Z",
       "side": 1,
       "message": "We know that opcode_length will always be 1 in the GC case. I suggest dropping the parameter altogether and adding a DCHECK instead.",
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29302247_3dfc0bed",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-13T18:15:43Z",
+      "side": 1,
+      "message": "GC\u0027s opcodes are small enough that they can all fit in 1 byte, but due to LEB128 encoding, you can have redundant bytes. E.g. [0x80, 0x00] and [0x00] both decode to the int 0, but the former has 2 bytes (opcode_length will be 2).",
+      "parentUuid": "f1e06b38_ebbcb947",
       "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02e1434_b6dfb100",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-13T18:15:43Z",
+      "side": 1,
+      "message": "Wow I missed a lot of case, fixed.",
+      "parentUuid": "e168864b_95ecd4c4",
+      "range": {
+        "startLine": 3664,
+        "startChar": 61,
+        "endLine": 3664,
+        "endChar": 62
+      },
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a3221c5_3142fa79",
@@ -151,6 +259,30 @@
       "writtenOn": "2020-10-13T09:59:54Z",
       "side": 1,
       "message": "Return clauses should also use opcode_length.",
+      "range": {
+        "startLine": 3697,
+        "startChar": 15,
+        "endLine": 3697,
+        "endChar": 16
+      },
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea20db7e_4a24134e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3697,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-13T18:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a3221c5_3142fa79",
       "range": {
         "startLine": 3697,
         "startChar": 15,
