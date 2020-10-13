@@ -126,6 +126,30 @@
       },
       "revId": "3bedead4f985a2d89af00715d79c454b647549d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a904128d_ac00c9ae",
+        "filename": "src/inspector/remote-object-id.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-10-13T11:05:09Z",
+      "side": 1,
+      "message": "I approved and merged the PR. Next step you need to do is to roll DEPS in https://chromium.googlesource.com/v8/node-ci to point to the commit that was merged.",
+      "parentUuid": "9fb565a8_e1173fae",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 64
+      },
+      "revId": "3bedead4f985a2d89af00715d79c454b647549d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
