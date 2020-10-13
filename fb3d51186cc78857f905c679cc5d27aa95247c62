@@ -16,6 +16,46 @@
       "message": "PTAnL\nI ran pinpoint again and it\u0027s giving mixed results. I\u0027m trying again with more repeats:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1168448f920000",
       "revId": "fb3d51186cc78857f905c679cc5d27aa95247c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f5ff18_025d5ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T16:13:22Z",
+      "side": 1,
+      "message": "Thanks, LGTM (found a last nit).",
+      "revId": "fb3d51186cc78857f905c679cc5d27aa95247c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bfa8a2b_e592edcc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T16:13:22Z",
+      "side": 1,
+      "message": "nit: we should also use native_module_ here then.",
+      "range": {
+        "startLine": 672,
+        "startChar": 14,
+        "endLine": 672,
+        "endChar": 29
+      },
+      "revId": "fb3d51186cc78857f905c679cc5d27aa95247c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -192,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e830c96a_70a2688a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-13T16:13:22Z",
+      "side": 1,
+      "message": "Ack, it\u0027s only an optimization anyway, since continuing compilation would not be user-visible in any case. I think we had cases in the past where someone was keeping the NativeModule alive, so just relying on the NativeModule dying is not always sufficient.\nThe current solution looks simple enough to just keep it, even though we are not 100% sure if it really makes a difference for real-world use cases.",
+      "parentUuid": "a91c8143_c5eb188d",
+      "revId": "b3c174bc4f5dd91b5275a0dd11bc33c578a1cf42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f709865_9c4ebae7",
