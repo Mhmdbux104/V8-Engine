@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "f911572b8832043a252817d5147ecf892ec2facf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39190e9a_f701c75c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-13T17:22:10Z",
+      "side": 1,
+      "message": "LGTM, thanks! (btw which tests caught these issues? was it the newly import wasm-spec-tests?)",
+      "revId": "f911572b8832043a252817d5147ecf892ec2facf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
