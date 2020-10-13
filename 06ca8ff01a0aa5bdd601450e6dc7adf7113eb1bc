@@ -96,6 +96,69 @@
       },
       "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e06b38_ebbcb947",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-13T09:59:54Z",
+      "side": 1,
+      "message": "We know that opcode_length will always be 1 in the GC case. I suggest dropping the parameter altogether and adding a DCHECK instead.",
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e168864b_95ecd4c4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3664,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-13T09:59:54Z",
+      "side": 1,
+      "message": "If you do pass opcode_length, this and every immediate argument parsing or validation should use opcode_length.",
+      "range": {
+        "startLine": 3664,
+        "startChar": 61,
+        "endLine": 3664,
+        "endChar": 62
+      },
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3221c5_3142fa79",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3697,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-13T09:59:54Z",
+      "side": 1,
+      "message": "Return clauses should also use opcode_length.",
+      "range": {
+        "startLine": 3697,
+        "startChar": 15,
+        "endLine": 3697,
+        "endChar": 16
+      },
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
