@@ -468,13 +468,20 @@ class WasmCodeAllocator {
   std::shared_ptr<Counters> async_counters_;
 };
 
-class V8_EXPORT_PRIVATE NativeModule final {
+class V8_EXPORT_PRIVATE NativeModule final
+    : public std::enable_shared_from_this<NativeModule> {
  public:
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_S390X || V8_TARGET_ARCH_ARM64
   static constexpr bool kNeedsFarJumpsBetweenCodeSpaces = true;
 #else
   static constexpr bool kNeedsFarJumpsBetweenCodeSpaces = false;
 #endif
+
+  // Called via {WasmCodeManager::NewNativeModule()}.
+  NativeModule(WasmEngine* engine, const WasmFeatures& enabled_features,
+               VirtualMemory code_space,
+               std::shared_ptr<const WasmModule> module,
+               std::shared_ptr<Counters> async_counters);
 
   // {AddCode} is thread safe w.r.t. other calls to {AddCode} or methods adding
   // code below, i.e. it can be called concurrently from background threads.
@@ -679,13 +686,6 @@ class V8_EXPORT_PRIVATE NativeModule final {
     WasmCode* jump_table;
     WasmCode* far_jump_table;
   };
-
-  // Private constructor, called via {WasmCodeManager::NewNativeModule()}.
-  NativeModule(WasmEngine* engine, const WasmFeatures& enabled_features,
-               VirtualMemory code_space,
-               std::shared_ptr<const WasmModule> module,
-               std::shared_ptr<Counters> async_counters,
-               std::shared_ptr<NativeModule>* shared_this);
 
   std::unique_ptr<WasmCode> AddCodeWithCodeSpace(
       int index, const CodeDesc& desc, int stack_slots,
