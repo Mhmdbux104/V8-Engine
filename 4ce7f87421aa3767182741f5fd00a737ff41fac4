@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe55b21f_fd386acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-14T11:45:33Z",
+      "side": 1,
+      "message": "lgtm to land this in a few hours, once the functional CL has been in for a bit.",
+      "revId": "4ce7f87421aa3767182741f5fd00a737ff41fac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
