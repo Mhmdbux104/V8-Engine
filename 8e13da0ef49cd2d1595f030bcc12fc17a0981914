@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "fc54b77c_1ef0913e",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,25 @@
       "side": 1,
       "message": "Hi Wenyu,\n\ndo I understand correctly that the GraphAssembler changes are needed only for Wasm?\n\nSome of my comments from last time are still valid:\n\n- There are many new assertions related to maps that look plausible but are commented out at the moment. That makes me wonder which of these don\u0027t hold, and why that is not a problem (or is it?).\n\n- There are several TODOs of the kind \"we need to do foo in bar\". These also beg questions.\n\nOne that especially confuses my understanding is in access-builder.cc:\n\nFieldAccess AccessBuilder::ForMap(WriteBarrierKind write_barrier) {\n  // TODO(steveblackburn) --\u003e this should be covered in\n  // the Graph assembler, where all loads and stores\n  // with kMapOffset are intercepted.\n\n- Somewhere we have two separate new functions IsMapOffsetConstant and IsMapOffsetConstantMinusTag. In MemoryOptimizer, we have only one that does both, i.e. we are basically saying we don\u0027t know whether the tag was already subtracted or not, which can lead to incorrect classification of the load/store.\n\n- One of these IsMapOffsetConstant definitions also looks into Phi nodes. It\u0027s strange that the others don\u0027t. Moreover, this definition looks only at the first Phi input, which can\u0027t be correct in general.\n\nCould you please sort these out and also make sure that the code compiles and the bots are green?\n\nThanks!",
       "revId": "8e13da0ef49cd2d1595f030bcc12fc17a0981914",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00af9d89_f13faa5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2020-10-14T08:45:27Z",
+      "side": 1,
+      "message": "Hi Georg, Thanks for the feedback. I have resolved most of the problems, including:\n* Fix commented assertions\n* Fix TODOs\n* Fix `IsMapOffsetConstantMinusTag`s and `IsMapOffsetConstant`s\n\nAbout you other concerns, for Wasm:\n\nYes the changes in GraphAssembler are needed by Wasm (and needed by MemoryLowering as well).\n\nFor the Phi check in IsMapOffsetConstant:\n\nThe LoadReference method in CSA can receive a Phi(IntPtrConstant(0)) as the offset value https://chromium-review.googlesource.com/c/v8/v8/+/2247561/14/src/codegen/code-stub-assembler.h#1135. I guess the reason why this phi node has only one input is that the construction of the phi is not complete yet. Also, since map offset is always constant 0, so it should be impossible to have a map offset value that is merged by two different data inputs (?) So I assume this Phi(IntPtrConstant(0)) is a redundant phi and will be removed during optimization phase.\n\nCould you please review the CL again? Thanks. For the Phi check problem, is it possible to remove that `IsMapOffsetConstant` check in CSA and do the check later in the pipeline (probably memory lowering, before adding the mapword packing/unpacking code)?.\n\n--Wenyu",
+      "parentUuid": "fc54b77c_1ef0913e",
+      "revId": "8e13da0ef49cd2d1595f030bcc12fc17a0981914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
