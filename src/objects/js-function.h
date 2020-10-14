@@ -277,6 +277,9 @@ class JSFunction : public JSFunctionOrBoundFunction {
   // ES6 section 19.2.3.5 Function.prototype.toString ( ).
   static Handle<String> ToString(Handle<JSFunction> function);
 
+  JSObject GetHomeObject(Isolate* isolate);
+  void SetHomeObject(Isolate* isolate, JSObject home_object);
+
   struct FieldOffsets {
     DEFINE_FIELD_OFFSET_CONSTANTS(JSFunctionOrBoundFunction::kHeaderSize,
                                   TORQUE_GENERATED_JS_FUNCTION_FIELDS)

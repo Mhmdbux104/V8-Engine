@@ -68,6 +68,8 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
                                                    Node* node);
 
  private:
+  friend class JSContextSpecialization;  // FIXME: refactor
+
   Reduction ReduceJSAdd(Node* node);
   Reduction ReduceJSAsyncFunctionEnter(Node* node);
   Reduction ReduceJSAsyncFunctionReject(Node* node);

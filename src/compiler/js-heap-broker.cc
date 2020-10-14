@@ -4610,6 +4610,11 @@ MinimorphicLoadPropertyAccessFeedback::MinimorphicLoadPropertyAccessFeedback(
   DCHECK(IsLoadICKind(slot_kind));
 }
 
+SuperPropertyLoadFeedback::SuperPropertyLoadFeedback(
+    std::vector<MapAndHandler> maps_and_handlers)
+    : ProcessedFeedback(kSuperPropertyLoad, FeedbackSlotKind::kLoadProperty),
+      maps_and_handlers_(maps_and_handlers) {}
+
 NamedAccessFeedback::NamedAccessFeedback(NameRef const& name,
                                          ZoneVector<Handle<Map>> const& maps,
                                          FeedbackSlotKind slot_kind)
@@ -4777,9 +4782,6 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
     DCHECK_IMPLIES(maps.empty(), nexus.ic_state() == MEGAMORPHIC);
     return *zone()->New<NamedAccessFeedback>(
         *name, ZoneVector<Handle<Map>>(maps.begin(), maps.end(), zone()), kind);
-  } else if (nexus.GetKeyType() == ELEMENT && !maps.empty()) {
-    return ProcessFeedbackMapsForElementAccess(
-        maps, KeyedAccessMode::FromNexus(nexus), kind);
   } else {
     // No actionable feedback.
     DCHECK(maps.empty());
@@ -4788,6 +4790,18 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
     return *zone()->New<ElementAccessFeedback>(
         zone(), KeyedAccessMode::FromNexus(nexus), kind);
   }
+}
+
+ProcessedFeedback const& JSHeapBroker::ReadFeedbackForSuperPropertyLoad(
+    FeedbackSource const& source) {
+  FeedbackNexus nexus(source.vector, source.slot);
+  FeedbackSlotKind kind = nexus.kind();
+  if (!CanUseFeedback(nexus)) return NewInsufficientFeedback(kind);
+
+  std::vector<MapAndHandler> maps_and_handlers;
+  nexus.ExtractMapsAndFeedback(&maps_and_handlers);
+
+  return *zone()->New<SuperPropertyLoadFeedback>(maps_and_handlers);
 }
 
 ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
@@ -4981,6 +4995,12 @@ ProcessedFeedback const& JSHeapBroker::GetFeedbackForPropertyAccess(
              : ProcessFeedbackForPropertyAccess(source, mode, static_name);
 }
 
+ProcessedFeedback const& JSHeapBroker::GetFeedbackForSuperPropertyLoad(
+    FeedbackSource const& source) {
+  return is_concurrent_inlining_ ? GetFeedback(source)
+                                 : ProcessFeedbackForSuperPropertyLoad(source);
+}
+
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForInstanceOf(
     FeedbackSource const& source) {
   return is_concurrent_inlining_ ? GetFeedback(source)
@@ -5070,9 +5090,21 @@ ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForForIn(
 ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForPropertyAccess(
     FeedbackSource const& source, AccessMode mode,
     base::Optional<NameRef> static_name) {
-  if (HasFeedback(source)) return GetFeedback(source);
+  if (HasFeedback(source)) {
+    return GetFeedback(source);
+  }
   ProcessedFeedback const& feedback =
       ReadFeedbackForPropertyAccess(source, mode, static_name);
+  SetFeedback(source, &feedback);
+  return feedback;
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForSuperPropertyLoad(
+    FeedbackSource const& source) {
+  if (HasFeedback(source)) {
+    return GetFeedback(source);
+  }
+  ProcessedFeedback const& feedback = ReadFeedbackForSuperPropertyLoad(source);
   SetFeedback(source, &feedback);
   return feedback;
 }
@@ -5285,6 +5317,12 @@ InstanceOfFeedback const& ProcessedFeedback::AsInstanceOf() const {
 NamedAccessFeedback const& ProcessedFeedback::AsNamedAccess() const {
   CHECK_EQ(kNamedAccess, kind());
   return *static_cast<NamedAccessFeedback const*>(this);
+}
+
+SuperPropertyLoadFeedback const& ProcessedFeedback::AsSuperPropertyLoad()
+    const {
+  CHECK_EQ(kSuperPropertyLoad, kind());
+  return *static_cast<SuperPropertyLoadFeedback const*>(this);
 }
 
 MinimorphicLoadPropertyAccessFeedback const&

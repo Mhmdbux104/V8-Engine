@@ -22,6 +22,7 @@ class InstanceOfFeedback;
 class LiteralFeedback;
 class MinimorphicLoadPropertyAccessFeedback;
 class NamedAccessFeedback;
+class SuperPropertyLoadFeedback;
 class RegExpLiteralFeedback;
 class TemplateObjectFeedback;
 
@@ -39,6 +40,7 @@ class ProcessedFeedback : public ZoneObject {
     kLiteral,
     kMinimorphicPropertyAccess,
     kNamedAccess,
+    kSuperPropertyLoad,
     kRegExpLiteral,
     kTemplateObject,
   };
@@ -55,6 +57,7 @@ class ProcessedFeedback : public ZoneObject {
   GlobalAccessFeedback const& AsGlobalAccess() const;
   InstanceOfFeedback const& AsInstanceOf() const;
   NamedAccessFeedback const& AsNamedAccess() const;
+  SuperPropertyLoadFeedback const& AsSuperPropertyLoad() const;
   MinimorphicLoadPropertyAccessFeedback const& AsMinimorphicPropertyAccess()
       const;
   LiteralFeedback const& AsLiteral() const;
@@ -192,6 +195,17 @@ class MinimorphicLoadPropertyAccessFeedback : public ProcessedFeedback {
   Handle<Object> const handler_;
   MaybeHandle<Map> const maybe_map_;
   bool const has_migration_target_maps_;
+};
+
+class SuperPropertyLoadFeedback : public ProcessedFeedback {
+ public:
+  explicit SuperPropertyLoadFeedback(std::vector<MapAndHandler> maps_and_handlers);
+  const std::vector<MapAndHandler>& maps_and_handlers() const {
+    return maps_and_handlers_;
+  }
+
+ private:
+  std::vector<MapAndHandler> maps_and_handlers_;
 };
 
 class CallFeedback : public ProcessedFeedback {
