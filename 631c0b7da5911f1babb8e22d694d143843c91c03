@@ -51,6 +51,69 @@
       "message": "\u003e Removed reviewer marja+watch@chromium.org\n\nby accident.",
       "revId": "631c0b7da5911f1babb8e22d694d143843c91c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ddd9d65_07de8fb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-14T10:04:42Z",
+      "side": 1,
+      "message": "Thanks for sending this in! I can review this series of changes.\n\nI cannot tell if there\u0027s a bug related to the \"no line terminator\" requirement (ASI foo too weak), but if you add the test, we\u0027ll find out :)\n\n",
+      "revId": "631c0b7da5911f1babb8e22d694d143843c91c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffaf577_929e5fd5",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-14T10:04:42Z",
+      "side": 1,
+      "message": "Here and elsewhere: Can you add the [no LineTerminator here] markers like in the spec?",
+      "range": {
+        "startLine": 1210,
+        "startChar": 36,
+        "endLine": 1210,
+        "endChar": 51
+      },
+      "revId": "631c0b7da5911f1babb8e22d694d143843c91c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70cf6fa_7067739c",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5058,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-14T10:04:42Z",
+      "side": 1,
+      "message": "Could you add tests for the cases where there\u0027s a line terminator just before the assert keyword (but the import clause would be valid otherwise)?",
+      "range": {
+        "startLine": 5058,
+        "startChar": 14,
+        "endLine": 5058,
+        "endChar": 27
+      },
+      "revId": "631c0b7da5911f1babb8e22d694d143843c91c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
