@@ -126,6 +126,30 @@
       },
       "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8cda97_a6b2dfba",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-14T13:19:34Z",
+      "side": 1,
+      "message": "I think it would be nice to avoid these kinds of #ifdefs where possible. It\u0027s not harmful to have a code that\u0027s not used yet but will be used soon. As a bonus this will allow us to use if (V8_DICT_MODE_BOOL) instead of #ifdefs which will help us keeping the code in compilable state even when dict_mode is not enabled.",
+      "parentUuid": "3c7c1113_b567674a",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 13
+      },
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
