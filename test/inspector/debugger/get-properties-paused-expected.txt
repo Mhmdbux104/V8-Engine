@@ -89,3 +89,11 @@ Running test: testArrayBufferWithBrokenUintCtor
   __proto__ own object undefined
 Internal properties
   [[IsDetached]] boolean false
+
+Running test: testGetSingleProperty
+  Symbol(symbol) own number 5
+  __proto__ own object undefined
+  foo own number 3
+  getProperty:
+    foo number 3
+    symbol number 5

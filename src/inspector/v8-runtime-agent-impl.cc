@@ -447,6 +447,40 @@ Response V8RuntimeAgentImpl::getProperties(
   return Response::Success();
 }
 
+Response V8RuntimeAgentImpl::getProperty(
+    const String16& objectId, Maybe<String16> symbol, Maybe<String16> property,
+    std::unique_ptr<protocol::Runtime::RemoteObject>* result) {
+  if (symbol.isJust() == property.isJust()) {
+    return Response::InvalidParams(
+        "Must pass either 'symbol' or 'property' argument");
+  }
+
+  InjectedScript::ObjectScope scope(m_session, objectId);
+  Response response = scope.initialize();
+  if (!response.IsSuccess()) return response;
+
+  v8::Local<v8::Object> object = scope.object().As<v8::Object>();
+  v8::Local<v8::Value> key;
+  if (symbol.isJust()) {
+    std::unique_ptr<RemoteObjectId> symbolId;
+    response = RemoteObjectId::parse(symbol.takeJust(), &symbolId);
+    if (!response.IsSuccess()) return response;
+
+    response = scope.injectedScript()->findObject(*symbolId, &key);
+    if (!response.IsSuccess()) return response;
+  } else {
+    key = toV8String(m_inspector->isolate(), property.takeJust());
+  }
+
+  v8::Local<v8::Value> value;
+  if (!object->Get(scope.context(), key).ToLocal(&value)) {
+    return Response::Success();
+  }
+
+  return scope.injectedScript()->wrapObject(value, scope.objectGroupName(),
+                                            WrapMode::kNoPreview, result);
+}
+
 Response V8RuntimeAgentImpl::releaseObject(const String16& objectId) {
   InjectedScript::ObjectScope scope(m_session, objectId);
   Response response = scope.initialize();

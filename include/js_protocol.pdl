@@ -1458,6 +1458,21 @@ domain Runtime
       # Exception details.
       optional ExceptionDetails exceptionDetails
 
+  # Look up a single property of a given object. The object group of the result
+  # is inherited from the target object. The property can be queried either by
+  # string or by symbol.
+  experimental command getProperty
+    parameters
+      # Identifier of the target object.
+      RemoteObjectId objectId
+      # The symbol identifying the property.
+      optional RemoteObjectId symbol
+      # Alternatively, the property name.
+      optional string property
+    returns
+      # The lookup result.
+      RemoteObject result
+
   # Returns all let, const and class variables from global scope.
   command globalLexicalScopeNames
     parameters

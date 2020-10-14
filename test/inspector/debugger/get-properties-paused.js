@@ -59,7 +59,27 @@ let { Protocol } = InspectorTest.start('Checks Runtime.getProperties method whil
         this.Uint8Array = this.uint8array_old;
         delete this.uint8array_old;
       })()`);
-    }
+    },
+
+    async function testGetSingleProperty() {
+      const objectId = await evaluateToObjectId(`(function() {
+        const r = {};
+        r.foo = 3;
+        r[Symbol('symbol')] = 5;
+        return r;
+      })()`);
+      const properties = await logGetPropertiesResult(objectId);
+
+      InspectorTest.log('  getProperty:');
+      const {result: {result: fooValue}} =
+          await Protocol.Runtime.getProperty({objectId, property: 'foo'});
+      InspectorTest.log(`    foo ${fooValue.type} ${fooValue.value}`);
+
+      const symbol = properties[0].symbol.objectId;
+      const {result: {result: symbolValue}} =
+          await Protocol.Runtime.getProperty({objectId, symbol});
+      InspectorTest.log(`    symbol ${symbolValue.type} ${symbolValue.value}`);
+    },
   ]);
 
   async function logExpressionProperties(expression, flags) {
@@ -105,5 +125,6 @@ let { Protocol } = InspectorTest.start('Checks Runtime.getProperties method whil
     function NamedThingComparator(o1, o2) {
       return o1.name === o2.name ? 0 : (o1.name < o2.name ? -1 : 1);
     }
+    return propertyArray;
   }
 })();
