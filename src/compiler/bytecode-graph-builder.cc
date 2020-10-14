@@ -2031,7 +2031,7 @@ void BytecodeGraphBuilder::VisitLdaNamedPropertyFromSuper() {
   const Operator* op = javascript()->LoadNamedFromSuper(name.object());
   // TODO(marja, v8:9237): Use lowering.
 
-  Node* node = NewNode(op, receiver, home_object);
+  Node* node = NewNode(op, receiver, home_object, feedback_vector_node());
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 

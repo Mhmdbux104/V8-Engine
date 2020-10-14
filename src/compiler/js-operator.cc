@@ -922,7 +922,8 @@ const Operator* JSOperatorBuilder::LoadNamed(Handle<Name> name,
 const Operator* JSOperatorBuilder::LoadNamedFromSuper(Handle<Name> name) {
   static constexpr int kReceiver = 1;
   static constexpr int kHomeObject = 1;
-  static constexpr int kArity = kReceiver + kHomeObject;
+  static constexpr int kFeedbackVector = 1;
+  static constexpr int kArity = kReceiver + kHomeObject + kFeedbackVector;
   // TODO(marja, v8:9237): Use real feedback.
   NamedAccess access(LanguageMode::kSloppy, name, FeedbackSource());
   return zone()->New<Operator1<NamedAccess>>(                    // --
