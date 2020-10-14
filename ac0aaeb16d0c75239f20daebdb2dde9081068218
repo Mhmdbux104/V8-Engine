@@ -16,6 +16,80 @@
       "message": "I like the heap changes very much! lgtm :D ",
       "revId": "ac0aaeb16d0c75239f20daebdb2dde9081068218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cccb53f5_737f454d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:32:27Z",
+      "side": 1,
+      "message": "A couple of questions but overall looks good. I\u0027ll take another look once Arm is done to see what the codegen would look like there.",
+      "revId": "ac0aaeb16d0c75239f20daebdb2dde9081068218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503a0090_0eed1e5c",
+        "filename": "src/codegen/interface-descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:32:27Z",
+      "side": 1,
+      "message": "Any reason we are clobbering the root register here now? On Arm64 we don\u0027t use it to pass the id, and on x64 you\u0027ve changed the code to push instead of using kRootRegister. Can we remove this parameter now?",
+      "range": {
+        "startLine": 363,
+        "startChar": 35,
+        "endLine": 363,
+        "endChar": 61
+      },
+      "revId": "ac0aaeb16d0c75239f20daebdb2dde9081068218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d907e87a_5f1930a5",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:32:27Z",
+      "side": 1,
+      "message": "Can we just add dummy versions of these in code-generator-\u003carch\u003e instead of #ifdef here please.",
+      "revId": "ac0aaeb16d0c75239f20daebdb2dde9081068218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee47721_47049d87",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:32:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer that the definitions of these still live in deoptimizer-\u003carch\u003e.cc to avoid ifdefing",
+      "revId": "ac0aaeb16d0c75239f20daebdb2dde9081068218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
