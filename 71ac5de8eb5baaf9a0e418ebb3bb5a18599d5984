@@ -16,6 +16,23 @@
       "message": "PTAL, thanks.",
       "revId": "71ac5de8eb5baaf9a0e418ebb3bb5a18599d5984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b80fce_9fd038fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-14T11:31:24Z",
+      "side": 1,
+      "message": "Thank you! I like the idea with two variants of the test that differ as little as possible! This looks really safe.",
+      "revId": "71ac5de8eb5baaf9a0e418ebb3bb5a18599d5984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
