@@ -218,6 +218,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d95115_cf00be49",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "SG!",
+      "parentUuid": "6e0a88bf_bcf96c7d",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbdae3d_029033be",

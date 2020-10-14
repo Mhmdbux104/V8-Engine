@@ -16,6 +16,234 @@
       "message": "Thanks for your reviews! I addressed your comments. PTAL. I will now extend it to other architectures as well.\n\n",
       "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17501db_a783dfdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "Generally LGTM, but a couple of remaining comments.",
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b82539b_11ef87fe",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "There are still a lot of static_cast\u003cint32_t\u003e\u0027s here, can we get rid of them now?",
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87131d92_02430240",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "Can we add a CSA_ASSERT here that maybe_optimized_code_entry is empty if we reach this point?",
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae7f3d8_afaae0ad",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "actual_marker",
+      "range": {
+        "startLine": 960,
+        "startChar": 31,
+        "endLine": 960,
+        "endChar": 36
+      },
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5556079_c1f1296f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "expected_marker",
+      "range": {
+        "startLine": 960,
+        "startChar": 42,
+        "endLine": 960,
+        "endChar": 48
+      },
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ab168c_87d2c078",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "Could you add the same comment here as in CompileLazy CSA builtin.",
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9730c1e6_0b6fb419",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "Any reason for the rename, this is basically just an accessor so I think optimization_marker is fine.",
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d246c12_9828af5d",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "Could we DCHECK the markers we expect rather than those we don\u0027t expect in case we add more markers in the future.",
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa7af6e_709d2c35",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "Again, should we be DCHECKing this is either kHasOptimizedCode or kInOptimizationQueueMayHaveCachedCode?",
+      "range": {
+        "startLine": 402,
+        "startChar": 32,
+        "endLine": 402,
+        "endChar": 64
+      },
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a00be539_65f4db10",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "Do we really want to have all these cases be possible? When do we call ClearOptimizedCode? Could we ensure that it can only happen when compilation is stopped or should be stopped.\n\nAlso, this is a change from the previous behaviour where we always set the marker to OptimizationMarker::kNone. Is there a good reason not to just always set it to none here and avoid triggering new compilation jobs like before?",
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b217cc07_9d95de67",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "No static cast required?",
+      "range": {
+        "startLine": 422,
+        "startChar": 26,
+        "endLine": 422,
+        "endChar": 46
+      },
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22680f1f_1ddc0504",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-14T11:01:47Z",
+      "side": 1,
+      "message": "What about kInOptimizationQueueMayHaveCachedCode ?",
+      "revId": "7489ebca6966b0aed773f8788c97b1c13fe6c73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
