@@ -513,6 +513,8 @@ class CompilationStateImpl {
   void FinalizeJSToWasmWrappers(Isolate* isolate, const WasmModule* module,
                                 Handle<FixedArray>* export_wrappers_out);
 
+  void OnFinishedOutstandingUnit();
+
   void OnFinishedUnits(Vector<WasmCode*>);
   void OnFinishedJSToWasmWrapperUnits(int num);
 
@@ -636,6 +638,8 @@ class CompilationStateImpl {
 
   // Events that already happened.
   base::EnumSet<CompilationEvent> finished_events_;
+
+  std::atomic_size_t total_oustanding_units_{0};
 
   int outstanding_baseline_units_ = 0;
   int outstanding_export_wrappers_ = 0;
@@ -1114,9 +1118,10 @@ CompilationExecutionResult ExecuteJSToWasmWrapperCompilationUnits(
   while (true) {
     wrapper_unit->Execute();
     ++num_processed_wrappers;
-    bool yield = delegate && delegate->ShouldYield();
     BackgroundCompileScope compile_scope(native_module);
     if (compile_scope.cancelled()) return kNoMoreUnits;
+    compile_scope.compilation_state()->OnFinishedOutstandingUnit();
+    bool yield = delegate && delegate->ShouldYield();
     if (yield ||
         !(wrapper_unit = compile_scope.compilation_state()
                              ->GetNextJSToWasmWrapperCompilationUnit())) {
@@ -1151,7 +1156,7 @@ CompilationExecutionResult ExecuteCompilationUnits(
   // workers, and that the number of workers is less than or equal to the max
   // compile concurrency, which makes the task_id safe to use as an index into
   // the worker queues.
-  int task_id = delegate ? delegate->GetTaskId() : 0;
+  int task_id = delegate ? delegate->GetTaskId() + 1 : 0;
   int unpublished_units_limit;
   base::Optional<WasmCompilationUnit> unit;
 
@@ -1182,8 +1187,6 @@ CompilationExecutionResult ExecuteCompilationUnits(
         wasm_engine, &env.value(), wire_bytes, counters, &detected_features);
     results_to_publish.emplace_back(std::move(result));
 
-    bool yield = delegate && delegate->ShouldYield();
-
     // (synchronized): Publish the compilation result and get the next unit.
     {
       BackgroundCompileScope compile_scope(native_module);
@@ -1194,6 +1197,9 @@ CompilationExecutionResult ExecuteCompilationUnits(
         compile_scope.compilation_state()->SetError();
         break;
       }
+
+      compile_scope.compilation_state()->OnFinishedOutstandingUnit();
+      bool yield = delegate && delegate->ShouldYield();
 
       // Yield or get next unit.
       if (yield ||
@@ -1227,12 +1233,6 @@ CompilationExecutionResult ExecuteCompilationUnits(
             std::move(unpublished_code));
       }
     }
-  }
-  // We only get here if compilation failed. Other exits return directly.
-  DCHECK(compilation_failed);
-  USE(compilation_failed);
-  if (auto shared_native_module = native_module.lock()) {
-    Impl(shared_native_module->compilation_state())->CancelCompilation();
   }
   return kNoMoreUnits;
 }
@@ -1509,7 +1509,7 @@ class BackgroundCompileJob : public JobTask {
     // workers are processing, thus add the current worker count to that number.
     return std::min<size_t>(
         max_concurrency_,
-        worker_count + scope.compilation_state()->NumOutstandingCompilations());
+        scope.compilation_state()->NumOutstandingCompilations());
   }
 
  private:
@@ -2855,6 +2855,10 @@ void CompilationStateImpl::AddCompilationUnits(
                                      js_to_wasm_wrapper_units.begin(),
                                      js_to_wasm_wrapper_units.end());
   }
+  total_oustanding_units_.fetch_add(baseline_units.size() +
+                                        top_tier_units.size() +
+                                        js_to_wasm_wrapper_units.size(),
+                                    std::memory_order_relaxed);
   ScheduleCompileJobForNewUnits();
 }
 
@@ -2865,6 +2869,7 @@ void CompilationStateImpl::AddTopTierCompilationUnit(WasmCompilationUnit unit) {
 void CompilationStateImpl::AddTopTierPriorityCompilationUnit(
     WasmCompilationUnit unit, size_t priority) {
   compilation_unit_queues_.AddTopTierPriorityUnit(unit, priority);
+  total_oustanding_units_.fetch_add(1, std::memory_order_relaxed);
   ScheduleCompileJobForNewUnits();
 }
 
@@ -2903,6 +2908,11 @@ base::Optional<WasmCompilationUnit>
 CompilationStateImpl::GetNextCompilationUnit(
     int task_id, CompileBaselineOnly baseline_only) {
   return compilation_unit_queues_.GetNextUnit(task_id, baseline_only);
+}
+
+void CompilationStateImpl::OnFinishedOutstandingUnit() {
+  DCHECK_GT(total_oustanding_units_, 0U);
+  total_oustanding_units_.fetch_sub(1, std::memory_order_relaxed);
 }
 
 void CompilationStateImpl::OnFinishedUnits(Vector<WasmCode*> code_vector) {
@@ -3179,13 +3189,7 @@ void CompilationStateImpl::ScheduleCompileJobForNewUnits() {
 }
 
 size_t CompilationStateImpl::NumOutstandingCompilations() const {
-  size_t next_wrapper = js_to_wasm_wrapper_id_.load(std::memory_order_relaxed);
-  size_t outstanding_wrappers =
-      next_wrapper >= js_to_wasm_wrapper_units_.size()
-          ? 0
-          : js_to_wasm_wrapper_units_.size() - next_wrapper;
-  size_t outstanding_functions = compilation_unit_queues_.GetTotalSize();
-  return outstanding_wrappers + outstanding_functions;
+  return total_oustanding_units_.load(std::memory_order_relaxed);
 }
 
 void CompilationStateImpl::SetError() {
