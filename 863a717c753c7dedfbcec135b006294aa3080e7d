@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eaf567e_5e38d5d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-14T18:19:38Z",
+      "side": 1,
+      "message": "Turns out results from pinpoint aren\u0027t that great (actually regresses blink-gc-incremental-step). Initial improvements might have been only thanks to precursor CL (2458147).\nI think it\u0027s still a good idea to remove the lock as it hopefully reduces wasm time on background threads (I don\u0027t think this is measured in v8.browsing_desktop).\nSomething else that might be worth trying is to move NativeModule::AddCompiledCode back to the \"serialized\" version (like in patchset 9).\nWDYT?",
+      "revId": "863a717c753c7dedfbcec135b006294aa3080e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
