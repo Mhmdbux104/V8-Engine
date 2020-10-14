@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d050e5b2_6dd8eacd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c00ed5_853c7a7a",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9557fc0d_18f802c9",
@@ -76,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb4f650_7e069bfd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Yes. Thanks! Done.",
+      "parentUuid": "9557fc0d_18f802c9",
+      "range": {
+        "startLine": 1177,
+        "startChar": 5,
+        "endLine": 1177,
+        "endChar": 9
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20300d0f_ef1ebb2e",
@@ -89,6 +131,30 @@
       "writtenOn": "2020-10-13T12:23:47Z",
       "side": 1,
       "message": "Could we make the OptimizationMarker enum have a int32_t data-storage type to avoid the casts?",
+      "range": {
+        "startLine": 1184,
+        "startChar": 61,
+        "endLine": 1184,
+        "endChar": 66
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c66497a_397a7637",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20300d0f_ef1ebb2e",
       "range": {
         "startLine": 1184,
         "startChar": 61,
@@ -134,6 +200,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0a88bf_bcf96c7d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done. Instead of adding code here to reset the optimization marker, I made it to call the HealOptimizedCodeSlot (earlier EvictOptimizedCode). We were calling that anyway and this shouldn\u0027t be common, so I thought going to runtime once to reset the marker shouldn\u0027t be a problem.",
+      "parentUuid": "ae0e39b1_e4bc2062",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbdae3d_029033be",
@@ -147,6 +231,30 @@
       "writtenOn": "2020-10-13T12:23:47Z",
       "side": 1,
       "message": "I\u0027d prefer these were both explicit if we want them both - kInOptimizationQueueForMidTier",
+      "range": {
+        "startLine": 1016,
+        "startChar": 34,
+        "endLine": 1016,
+        "endChar": 54
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f93dd37_dab35feb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbdae3d_029033be",
       "range": {
         "startLine": 1016,
         "startChar": 34,
@@ -192,6 +300,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb1877b_96b233d7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "I updated it to kInOptimizationQueueMayHaveCachedCode. \n\nI thought about it, but adding a different marker didn\u0027t seem to complicate the code much. We just do this check here, and use it in IET to avoid loading optimized code slot. Since the complexity isn\u0027t much I thought we could speed up the case when we have marked the code for optimization but didn\u0027t have optimized code yet. With TF compilation times, we could hit this path reasonable number of times. \n\nIf we could also drop the kHasOptimizedCode in the marker then I would have gone with just using one marker, since that would make the marker field kind of independent of optimized code slot field updates. I added kHasOptimizedCode because I wanted to keep the kNone check path still fast. So kNone should just mean no optimized code, no marker",
+      "parentUuid": "6e889769_86dc0534",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd797f56_ddfaf0db",
@@ -205,6 +331,30 @@
       "writtenOn": "2020-10-13T12:54:36Z",
       "side": 1,
       "message": "nit: Int32Constant to stay consistent with int32 used everywhere else, also below.",
+      "range": {
+        "startLine": 3700,
+        "startChar": 45,
+        "endLine": 3700,
+        "endChar": 47
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f04d4f_05e3e878",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3700,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd797f56_ddfaf0db",
       "range": {
         "startLine": 3700,
         "startChar": 45,
@@ -232,6 +382,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3ba68d_59f79a69",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3705,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "654850fe_848b94ba",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ceee09_acf4545c",
@@ -245,6 +413,30 @@
       "writtenOn": "2020-10-13T12:23:47Z",
       "side": 1,
       "message": "Can you make this function take the enum instead of an int32",
+      "range": {
+        "startLine": 449,
+        "startChar": 10,
+        "endLine": 449,
+        "endChar": 37
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e553cbb8_0bc712e3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93ceee09_acf4545c",
       "range": {
         "startLine": 449,
         "startChar": 10,
@@ -278,6 +470,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5303a279_256096a7",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5329bb24_a0a97528",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1722d2a8_b9520ccc",
@@ -295,6 +511,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6c653c_9a552028",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1722d2a8_b9520ccc",
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f61e1cf6_ad30b7ec",
@@ -308,6 +542,30 @@
       "writtenOn": "2020-10-13T12:54:36Z",
       "side": 1,
       "message": "field",
+      "range": {
+        "startLine": 12,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 57
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb0b639_693864fa",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61e1cf6_ad30b7ec",
       "range": {
         "startLine": 12,
         "startChar": 52,
@@ -341,6 +599,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22865b32_7ada5a3a",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a71608f_c5793382",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c87f1184_1e72b35a",
@@ -354,6 +636,30 @@
       "writtenOn": "2020-10-13T12:54:36Z",
       "side": 1,
       "message": "Since we now have the opportunity to change this name, I\u0027d vote for \u0027maybe_cached_code/maybe_optimized_code\u0027 or something descriptive instead. The \u0027weak\u0027 in the name is a bit weird, I don\u0027t think we have the type as part of the name elsewhere.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "02df48b731a26d5fe325033a86b9377ce81f432e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5e3905_7e910d90",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c87f1184_1e72b35a",
       "range": {
         "startLine": 16,
         "startChar": 2,

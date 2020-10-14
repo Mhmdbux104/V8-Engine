@@ -16,6 +16,24 @@
       "message": "I\u0027d prefer we still have a ClearOptimizedCode rather than having to call set_optimized_code_weak(HeapObjectReference::ClearedValue(GetIsolate())); explicitly.",
       "revId": "9ae3dd86aad35529df8b41b6fd58d2ef423d3a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad166a8d_b16aeab0",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-14T09:08:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "1675d805_b504b671",
+      "revId": "9ae3dd86aad35529df8b41b6fd58d2ef423d3a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
