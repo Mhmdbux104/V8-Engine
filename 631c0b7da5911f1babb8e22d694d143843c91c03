@@ -34,6 +34,23 @@
       "parentUuid": "1c4ecd13_49072bbf",
       "revId": "631c0b7da5911f1babb8e22d694d143843c91c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b124f107_4b175cf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-14T09:48:33Z",
+      "side": 1,
+      "message": "\u003e Removed reviewer marja+watch@chromium.org\n\nby accident.",
+      "revId": "631c0b7da5911f1babb8e22d694d143843c91c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
