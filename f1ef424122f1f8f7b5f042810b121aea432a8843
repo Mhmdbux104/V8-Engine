@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51cf8cb_2c478762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-14T17:21:43Z",
+      "side": 1,
+      "message": "This prototypes a Multiply long instruction for Wasm SIMD.\nTobias for machine-operator.\nBill for everything.\nptal, thanks!",
+      "revId": "f1ef424122f1f8f7b5f042810b121aea432a8843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
