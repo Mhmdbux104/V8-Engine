@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8961b9_2ca8f2ce",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-10-14T20:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bffaf577_929e5fd5",
+      "range": {
+        "startLine": 1210,
+        "startChar": 36,
+        "endLine": 1210,
+        "endChar": 51
+      },
+      "revId": "631c0b7da5911f1babb8e22d694d143843c91c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e70cf6fa_7067739c",
@@ -106,6 +130,30 @@
       "writtenOn": "2020-10-14T10:04:42Z",
       "side": 1,
       "message": "Could you add tests for the cases where there\u0027s a line terminator just before the assert keyword (but the import clause would be valid otherwise)?",
+      "range": {
+        "startLine": 5058,
+        "startChar": 14,
+        "endLine": 5058,
+        "endChar": 27
+      },
+      "revId": "631c0b7da5911f1babb8e22d694d143843c91c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b591aab5_dd588535",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5058,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-10-14T20:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e70cf6fa_7067739c",
       "range": {
         "startLine": 5058,
         "startChar": 14,
