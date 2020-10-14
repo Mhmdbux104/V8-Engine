@@ -3681,7 +3681,7 @@ void EffectControlLinearizer::LowerTierUpCheck(Node* node) {
   TNode<FeedbackVector> vector = n.feedback_vector();
 
   Node* optimization_marker = __ LoadField(
-      AccessBuilder::ForFeedbackVectorOptimizedCodeWeakOrSmi(), vector);
+      AccessBuilder::ForFeedbackVectorOptimizationMarker(), vector);
 
   // TODO(jgruber): The branch introduces a sequence of spills before the
   // branch (and restores at `fallthrough`) that are completely unnecessary
@@ -3696,16 +3696,17 @@ void EffectControlLinearizer::LowerTierUpCheck(Node* node) {
   auto fallthrough = __ MakeLabel();
   auto optimization_marker_is_not_none = __ MakeDeferredLabel();
   auto optimization_marker_is_neither_none_nor_queued = __ MakeDeferredLabel();
-  __ BranchWithHint(
-      __ TaggedEqual(optimization_marker, __ SmiConstant(static_cast<int>(
-                                              OptimizationMarker::kNone))),
-      &fallthrough, &optimization_marker_is_not_none, BranchHint::kTrue);
+  __ BranchWithHint(__ Word32Equal(optimization_marker,
+                                   __ Int32Constant(OptimizationMarker::kNone)),
+                    &fallthrough, &optimization_marker_is_not_none,
+                    BranchHint::kTrue);
 
   __ Bind(&optimization_marker_is_not_none);
   __ BranchWithHint(
-      __ TaggedEqual(optimization_marker,
-                     __ SmiConstant(static_cast<int>(
-                         OptimizationMarker::kInOptimizationQueue))),
+      __ Word32Equal(
+          optimization_marker,
+          __ Int32Constant(
+              OptimizationMarker::kInOptimizationQueueMayHaveCachedCode)),
       &fallthrough, &optimization_marker_is_neither_none_nor_queued,
       BranchHint::kNone);
 

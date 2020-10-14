@@ -1517,12 +1517,15 @@ inline std::ostream& operator<<(std::ostream& os,
 
 using FileAndLine = std::pair<const char*, int>;
 
-enum class OptimizationMarker {
-  kLogFirstExecution,
+enum OptimizationMarker : int32_t {
   kNone,
+  kLogFirstExecution,
   kCompileOptimized,
   kCompileOptimizedConcurrent,
-  kInOptimizationQueue
+  kInOptimizationQueueNoCachedCode,
+  kHasOptimizedCode,
+  kInOptimizationQueueMayHaveCachedCode,
+  kLastMarker = kInOptimizationQueueMayHaveCachedCode
 };
 
 inline std::ostream& operator<<(std::ostream& os,
@@ -1536,8 +1539,12 @@ inline std::ostream& operator<<(std::ostream& os,
       return os << "OptimizationMarker::kCompileOptimized";
     case OptimizationMarker::kCompileOptimizedConcurrent:
       return os << "OptimizationMarker::kCompileOptimizedConcurrent";
-    case OptimizationMarker::kInOptimizationQueue:
-      return os << "OptimizationMarker::kInOptimizationQueue";
+    case OptimizationMarker::kInOptimizationQueueNoCachedCode:
+      return os << "OptimizationMarker::kInOptimizationQueueNoCachedCode";
+    case OptimizationMarker::kHasOptimizedCode:
+      return os << "OptimizationMarker::kHasOptimizedCode";
+    case OptimizationMarker::kInOptimizationQueueMayHaveCachedCode:
+      return os << "OptimizationMarker::kInOptimizationQueueMayHaveCachedCode";
   }
   UNREACHABLE();
   return os;
