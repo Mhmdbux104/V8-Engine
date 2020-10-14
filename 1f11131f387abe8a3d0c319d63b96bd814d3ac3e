@@ -33,6 +33,24 @@
       "message": "lgtm -- I don\u0027t love Yoda conditions but I guess it\u0027s best to keep them as is :)",
       "revId": "1f11131f387abe8a3d0c319d63b96bd814d3ac3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e085ac07_b20d1921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-10-14T13:15:30Z",
+      "side": 1,
+      "message": "lol :)",
+      "parentUuid": "f074848c_04304f63",
+      "revId": "1f11131f387abe8a3d0c319d63b96bd814d3ac3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
