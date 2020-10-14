@@ -51,6 +51,24 @@
       "parentUuid": "39190e9a_f701c75c",
       "revId": "f911572b8832043a252817d5147ecf892ec2facf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da194a2_cdfefbea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-14T16:17:33Z",
+      "side": 1,
+      "message": "Nice, I\u0027m glad importing the spec tests were useful :)",
+      "parentUuid": "42c7d1bf_a6ab7373",
+      "revId": "f911572b8832043a252817d5147ecf892ec2facf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
