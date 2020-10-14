@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "495f2e84_487571d7",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Seems like there\u0027s still some cleanup remaining :s ",
       "revId": "c0c9e49776402b111fe4d6297c03ee9f6c69cd4f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "718f277f_97afc37e",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "With the amount of code moving here, I don\u0027t have confidence that if there were a mixup in here I would have noticed it, so I\u0027m just going to trust your diligence and our test coverage and say \"LGTM\" :-)",
       "revId": "c0c9e49776402b111fe4d6297c03ee9f6c69cd4f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b51dbcf8_f088a9e0",
         "filename": "src/execution/isolate.h",
@@ -54,8 +55,31 @@
         "endChar": 17
       },
       "revId": "c0c9e49776402b111fe4d6297c03ee9f6c69cd4f",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db88b84_0bc69bd7",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-10-14T09:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b51dbcf8_f088a9e0",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "c0c9e49776402b111fe4d6297c03ee9f6c69cd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
