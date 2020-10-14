@@ -856,15 +856,18 @@ struct InstanceTypeConstraints {
 struct AbstractTypeDeclaration : TypeDeclaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(AbstractTypeDeclaration)
   AbstractTypeDeclaration(SourcePosition pos, Identifier* name, bool transient,
+                          bool use_parent_type_checker,
                           base::Optional<TypeExpression*> extends,
                           base::Optional<std::string> generates)
       : TypeDeclaration(kKind, pos, name),
         is_constexpr(IsConstexprName(name->value)),
         transient(transient),
+        use_parent_type_checker(use_parent_type_checker),
         extends(extends),
         generates(std::move(generates)) {}
   bool is_constexpr;
   bool transient;
+  bool use_parent_type_checker;
   base::Optional<TypeExpression*> extends;
   base::Optional<std::string> generates;
 };

@@ -105,6 +105,8 @@ const AbstractType* TypeVisitor::ComputeType(
   AbstractTypeFlags flags = AbstractTypeFlag::kNone;
   if (decl->transient) flags |= AbstractTypeFlag::kTransient;
   if (decl->is_constexpr) flags |= AbstractTypeFlag::kConstexpr;
+  if (decl->use_parent_type_checker)
+    flags |= AbstractTypeFlag::kUseParentTypeChecker;
 
   return TypeOracle::GetAbstractType(parent_type, decl->name->value, flags,
                                      generates, non_constexpr_version,
