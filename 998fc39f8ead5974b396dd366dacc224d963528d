@@ -16,6 +16,46 @@
       "message": "PTAL\n\nDo you have a better name than ThreadKind in mind? Shall we define it outside of LocalHeap?",
       "revId": "998fc39f8ead5974b396dd366dacc224d963528d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "976786f7_b3ce18ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-14T10:40:26Z",
+      "side": 1,
+      "message": "Looking good overall. Please ping once the CL is updated",
+      "revId": "998fc39f8ead5974b396dd366dacc224d963528d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf58dcc_aa0450ff",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-14T10:40:26Z",
+      "side": 1,
+      "message": "As discussed offline I think this mode should be global so that we can use it for LocalIsolate and in other places.",
+      "range": {
+        "startLine": 962,
+        "startChar": 42,
+        "endLine": 962,
+        "endChar": 69
+      },
+      "revId": "998fc39f8ead5974b396dd366dacc224d963528d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
