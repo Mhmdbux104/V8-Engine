@@ -133,21 +133,6 @@ Handle<Name> KeyToName<NumberDictionary>(Isolate* isolate, Handle<Object> key) {
   return isolate->factory()->NumberToString(key);
 }
 
-inline void SetHomeObject(Isolate* isolate, JSFunction method,
-                          JSObject home_object) {
-  if (method.shared().needs_home_object()) {
-    const InternalIndex kPropertyIndex(
-        JSFunction::kMaybeHomeObjectDescriptorIndex);
-    CHECK_EQ(
-        method.map().instance_descriptors(kRelaxedLoad).GetKey(kPropertyIndex),
-        ReadOnlyRoots(isolate).home_object_symbol());
-
-    FieldIndex field_index =
-        FieldIndex::ForDescriptor(method.map(), kPropertyIndex);
-    method.RawFastPropertyAtPut(field_index, home_object);
-  }
-}
-
 // Gets |index|'th argument which may be a class constructor object, a class
 // prototype object or a class method. In the latter case the following
 // post-processing may be required:
@@ -171,7 +156,7 @@ MaybeHandle<Object> GetMethodAndSetHomeObjectAndName(
 
   Handle<JSFunction> method = args.at<JSFunction>(int_index);
 
-  SetHomeObject(isolate, *method, *home_object);
+  method->SetHomeObject(isolate, *home_object);
 
   if (!method->shared().HasSharedName()) {
     // TODO(ishell): method does not have a shared name at this point only if
@@ -209,7 +194,7 @@ Object GetMethodWithSharedNameAndSetHomeObject(
 
   Handle<JSFunction> method = args.at<JSFunction>(int_index);
 
-  SetHomeObject(isolate, *method, home_object);
+  method->SetHomeObject(isolate, home_object);
 
   DCHECK(method->shared().HasSharedName());
   return *method;
@@ -733,6 +718,7 @@ MaybeHandle<Object> LoadFromSuper(Isolate* isolate, Handle<Object> receiver,
 }  // anonymous namespace
 
 RUNTIME_FUNCTION(Runtime_LoadFromSuper) {
+  printf("Runtime_LoadFromSuper\n");
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, receiver, 0);
