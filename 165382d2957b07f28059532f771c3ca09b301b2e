@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f912ddec_4895a4b5",
+        "filename": "src/execution/arm64/frame-constants-arm64.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-14T14:24:56Z",
+      "side": 1,
+      "message": "Ack, reverted. I kept the \"TOP OF THE STACK\" and similar comments (in their proper places) since it makes it easier to grasp.",
+      "parentUuid": "45d70e45_9b9c918b",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "165382d2957b07f28059532f771c3ca09b301b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc9203e6_3beddbea",
@@ -95,6 +119,30 @@
       "writtenOn": "2020-10-14T12:37:03Z",
       "side": 1,
       "message": "beginning",
+      "range": {
+        "startLine": 24,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "165382d2957b07f28059532f771c3ca09b301b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee0903c_3d52c41c",
+        "filename": "test/cctest/test-unwinder-code-pages.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-14T14:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9203e6_3beddbea",
       "range": {
         "startLine": 24,
         "startChar": 48,
@@ -122,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f832686_9e5a871a",
+        "filename": "test/cctest/test-unwinder-code-pages.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-14T14:24:56Z",
+      "side": 1,
+      "message": "Huh, I guess you are right. I was guiding myself with unwinder.cc which uses indexes {0,1,2} for {fp,pc,sp} but the x64\u0027s JSEntry frame is different. It even has an ifdef regarding V8_TARGET_OS_WIN.\n\nAdded TODO since this CL focuses getting the Arm test parity, and the x64 change will also have to change some methods in unwinder.cc.",
+      "parentUuid": "e82c8326_e3dc94f1",
+      "revId": "165382d2957b07f28059532f771c3ca09b301b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f772f8cb_7cea5db3",
@@ -135,6 +201,30 @@
       "writtenOn": "2020-10-14T12:37:03Z",
       "side": 1,
       "message": "ditto (and below)",
+      "range": {
+        "startLine": 39,
+        "startChar": 48,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "165382d2957b07f28059532f771c3ca09b301b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68338819_5e01f8b2",
+        "filename": "test/cctest/test-unwinder-code-pages.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-14T14:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f772f8cb_7cea5db3",
       "range": {
         "startLine": 39,
         "startChar": 48,
