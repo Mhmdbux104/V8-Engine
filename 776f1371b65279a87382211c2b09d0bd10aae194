@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "776f1371b65279a87382211c2b09d0bd10aae194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ca9790_2a71bdb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-14T18:29:19Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "776f1371b65279a87382211c2b09d0bd10aae194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d52183e_9787b192",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-14T18:29:19Z",
+      "side": 1,
+      "message": "It seems like there\u0027s no new items added to |queue_| after the job is started. \nIf that\u0027s the case, it might be more efficient (avoids lock) to have atomic |outstanding_wrappers_| that\u0027s initialized to |queue_-\u003esize()| in constructor and decremented after CompileImportWrapper.\n(similar to CompileJSToWasmWrapperJob).",
+      "range": {
+        "startLine": 78,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 61
+      },
+      "revId": "776f1371b65279a87382211c2b09d0bd10aae194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaae145a_a8218d22",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-14T18:29:19Z",
+      "side": 1,
+      "message": "kUserBlocking since this blocks the main thread.\nJoin() boosts priority to kUserBlocking, but it\u0027s good to be explicit.",
+      "range": {
+        "startLine": 1480,
+        "startChar": 20,
+        "endLine": 1480,
+        "endChar": 32
+      },
+      "revId": "776f1371b65279a87382211c2b09d0bd10aae194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
