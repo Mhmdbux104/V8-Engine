@@ -353,8 +353,11 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMapsUnsafe(
     JSHeapBroker* broker, Node* receiver, Node* effect,
     ZoneHandleSet<Map>* maps_return) {
   HeapObjectMatcher m(receiver);
+  printf("NodeProperties::InferReceiverMapsUnsafe\n");
   if (m.HasValue()) {
+    printf("has value\n");
     HeapObjectRef receiver = m.Ref(broker);
+    receiver.object()->Print();
     // We don't use ICs for the Array.prototype and the Object.prototype
     // because the runtime has to be able to intercept them properly, so
     // we better make sure that TurboFan doesn't outsmart the system here
@@ -463,14 +466,17 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMapsUnsafe(
         continue;
       }
       default: {
+        printf("Default branch in effect opcode check\n");
         DCHECK_EQ(1, effect->op()->EffectOutputCount());
         if (effect->op()->EffectInputCount() != 1) {
           // Didn't find any appropriate CheckMaps node.
+          printf("no receiver maps\n");
           return kNoReceiverMaps;
         }
         if (!effect->op()->HasProperty(Operator::kNoWrite)) {
           // Without alias/escape analysis we cannot tell whether this
           // {effect} affects {receiver} or not.
+          printf("no nowrite prop\n");
           result = kUnreliableReceiverMaps;
         }
         break;
@@ -479,7 +485,10 @@ NodeProperties::InferReceiverMapsResult NodeProperties::InferReceiverMapsUnsafe(
 
     // Stop walking the effect chain once we hit the definition of
     // the {receiver} along the {effect}s.
-    if (IsSame(receiver, effect)) return kNoReceiverMaps;
+    if (IsSame(receiver, effect)) {
+      printf("receiver is effect, so no receiver maps\n");
+      return kNoReceiverMaps;
+    }
 
     // Continue with the next {effect}.
     DCHECK_EQ(1, effect->op()->EffectInputCount());

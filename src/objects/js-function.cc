@@ -930,6 +930,29 @@ void JSFunction::ClearTypeFeedbackInfo() {
   }
 }
 
+JSObject JSFunction::GetHomeObject(Isolate* isolate) {
+  DCHECK(shared().needs_home_object());
+  const InternalIndex kPropertyIndex(
+      JSFunction::kMaybeHomeObjectDescriptorIndex);
+  CHECK_EQ(map().instance_descriptors(kRelaxedLoad).GetKey(kPropertyIndex),
+           ReadOnlyRoots(isolate).home_object_symbol());
+
+  FieldIndex field_index = FieldIndex::ForDescriptor(map(), kPropertyIndex);
+  return JSObject::cast(RawFastPropertyAt(field_index));
+}
+
+void JSFunction::SetHomeObject(Isolate* isolate, JSObject home_object) {
+  if (shared().needs_home_object()) {
+    const InternalIndex kPropertyIndex(
+        JSFunction::kMaybeHomeObjectDescriptorIndex);
+    CHECK_EQ(map().instance_descriptors(kRelaxedLoad).GetKey(kPropertyIndex),
+             ReadOnlyRoots(isolate).home_object_symbol());
+
+    FieldIndex field_index = FieldIndex::ForDescriptor(map(), kPropertyIndex);
+    RawFastPropertyAtPut(field_index, home_object);
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
 

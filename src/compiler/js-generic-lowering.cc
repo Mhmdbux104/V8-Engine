@@ -318,6 +318,7 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
 void JSGenericLowering::LowerJSLoadNamedFromSuper(Node* node) {
   JSLoadNamedFromSuperNode n(node);
   NamedAccess const& p = n.Parameters();
+  node->RemoveInput(2);  // Feedback vector
   node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.name()));
   ReplaceWithRuntimeCall(node, Runtime::kLoadFromSuper);
 }

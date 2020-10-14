@@ -38,12 +38,14 @@ class V8_EXPORT_PRIVATE JSContextSpecialization final : public AdvancedReducer {
  public:
   JSContextSpecialization(Editor* editor, JSGraph* jsgraph,
                           JSHeapBroker* broker, Maybe<OuterContext> outer,
-                          MaybeHandle<JSFunction> closure)
+                          MaybeHandle<JSFunction> closure,
+                          CompilationDependencies* dependencies)
       : AdvancedReducer(editor),
         jsgraph_(jsgraph),
         outer_(outer),
         closure_(closure),
-        broker_(broker) {}
+        broker_(broker),
+        dependencies_(dependencies) {}
 
   const char* reducer_name() const override {
     return "JSContextSpecialization";
@@ -56,6 +58,7 @@ class V8_EXPORT_PRIVATE JSContextSpecialization final : public AdvancedReducer {
   Reduction ReduceJSLoadContext(Node* node);
   Reduction ReduceJSStoreContext(Node* node);
   Reduction ReduceJSGetImportMeta(Node* node);
+  Reduction ReduceJSLoadNamedFromSuper(Node* node);
 
   Reduction SimplifyJSStoreContext(Node* node, Node* new_context,
                                    size_t new_depth);
@@ -67,11 +70,13 @@ class V8_EXPORT_PRIVATE JSContextSpecialization final : public AdvancedReducer {
   Maybe<OuterContext> outer() const { return outer_; }
   MaybeHandle<JSFunction> closure() const { return closure_; }
   JSHeapBroker* broker() const { return broker_; }
+  CompilationDependencies* dependencies() const { return dependencies_; }
 
   JSGraph* const jsgraph_;
   Maybe<OuterContext> outer_;
   MaybeHandle<JSFunction> closure_;
   JSHeapBroker* const broker_;
+  CompilationDependencies* dependencies_;
 
   DISALLOW_COPY_AND_ASSIGN(JSContextSpecialization);
 };
