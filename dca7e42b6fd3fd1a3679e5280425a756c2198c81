@@ -16,6 +16,24 @@
       "message": "The bug fix looks good, but what is the motivation for exposing IsAsync in the API?",
       "revId": "dca7e42b6fd3fd1a3679e5280425a756c2198c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9dc727_01cf5937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1461108
+      },
+      "writtenOn": "2020-10-14T11:30:32Z",
+      "side": 1,
+      "message": "This change is motivated by getting feature parity between \"CallSite\" API in JavaScript with API in C++. \n\nIn Deno we\u0027re doing source mapping of stack traces and found that most of information available on \"CallSite\" is not available on \"v8::StackFrame\" - this led us to add some hook to obtain structured data in JS and later forwarding it for further processing by attaching that structured data to error object itself:\n\n- JavaScript side - https://github.com/denoland/deno/blob/10654fa95553866c63a56a7f84c7ec47fb7aac9c/cli/rt/40_error_stack.js#L172-L191\n- Rust side - https://github.com/denoland/deno/blob/10654fa95553866c63a56a7f84c7ec47fb7aac9c/core/error.rs#L211-L330\n\nAll that handling could be greatly simplified if remaining methods were added to \"v8::StackFrame\" (which we intend to do after this CL is accepted).",
+      "parentUuid": "e05d0348_829734b0",
+      "revId": "dca7e42b6fd3fd1a3679e5280425a756c2198c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
