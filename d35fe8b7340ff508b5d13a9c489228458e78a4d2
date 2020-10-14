@@ -103,6 +103,29 @@
       "message": "As we discussed off-line, you can already enable this DCHECK and remove the TODO. Since the value is a compile-time constant, the DCHECK will be simply optimized away in default mode.",
       "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7c1113_b567674a",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-14T11:17:17Z",
+      "side": 1,
+      "message": "Is it possible to only define property_dictionary or property_dictionary_ordered depending on the build flag?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 13
+      },
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
