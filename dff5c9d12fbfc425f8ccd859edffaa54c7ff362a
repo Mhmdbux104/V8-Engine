@@ -16,6 +16,29 @@
       "message": "TBR",
       "revId": "dff5c9d12fbfc425f8ccd859edffaa54c7ff362a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9762fb6_3992b10a",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-14T16:49:17Z",
+      "side": 1,
+      "message": "Is there a proper way to make an NG builder experimental? This didn\u0027t work. In the next patchset I just skip it entirely now.",
+      "range": {
+        "startLine": 464,
+        "startChar": 4,
+        "endLine": 464,
+        "endChar": 25
+      },
+      "revId": "dff5c9d12fbfc425f8ccd859edffaa54c7ff362a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
