@@ -16,6 +16,23 @@
       "message": "ptal, this is the first part that only deals with C++ objects in the snapshot",
       "revId": "642ae1cc3de9f2c34e997280f52b0f68aed34ec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f3d501_b8d19b3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-14T12:02:58Z",
+      "side": 1,
+      "message": "Unfortunately, there\u0027s a bug in there (similar to the on in Blink) where do not consider some paths as visible that we should (only parts of an SCC are considered alive). Will update with a test first and then the algorithm. (We need something similar like Tarjan\u0027s algorithm where we need an epoch counter.)\n\nWill ping when I have an update.",
+      "revId": "642ae1cc3de9f2c34e997280f52b0f68aed34ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
