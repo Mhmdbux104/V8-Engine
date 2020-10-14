@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe93ba7_17498085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-14T07:58:39Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "05be8bcc14b2d9745d9bd7507180ad15b8431c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5916e878_0c5c227c",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-14T07:58:39Z",
+      "side": 1,
+      "message": "lol :P\n\nI think your search and replace didn\u0027t work quite well enough",
+      "range": {
+        "startLine": 310,
+        "startChar": 18,
+        "endLine": 310,
+        "endChar": 37
+      },
+      "revId": "05be8bcc14b2d9745d9bd7507180ad15b8431c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a86c60_9251ecc1",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-14T07:58:39Z",
+      "side": 1,
+      "message": "`types.get(entry.type)?.push(entry) ?? types.set(entry.type, [entry])`\n?",
+      "revId": "05be8bcc14b2d9745d9bd7507180ad15b8431c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d7e235_dd71435c",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-14T07:58:39Z",
+      "side": 1,
+      "message": "this.#uniqueType \u003d this.#uniqueTypes ?? this.initializeTypes();\nreturn this.#uniqueTypes",
+      "revId": "05be8bcc14b2d9745d9bd7507180ad15b8431c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
