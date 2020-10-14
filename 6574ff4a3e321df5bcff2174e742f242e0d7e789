@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a81ab279_c1b73369",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-14T13:06:06Z",
+      "side": 1,
+      "message": "Ah, it needs to be Code::BodyDescriptor::kRelocModeMask on the pre-serializer too. As an aside, this is exactly the sort of mismatch that could have caused issues in the future, so I\u0027m glad it caught it 😊",
+      "parentUuid": "0bdd9506_74805f8f",
+      "range": {
+        "startLine": 1086,
+        "startChar": 19,
+        "endLine": 1086,
+        "endChar": 28
+      },
+      "revId": "6574ff4a3e321df5bcff2174e742f242e0d7e789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc4dac23_b2adf1d7",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 8
