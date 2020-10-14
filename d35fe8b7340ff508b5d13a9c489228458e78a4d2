@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a8c4a5_ff51ae87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-14T14:17:56Z",
+      "side": 1,
+      "message": "I will create a separate CL containing the fixes to the empty versions of the ordered data structures. This other, new CL will contain parts of what is currently in this CL (namely, adding the empty canonical versions to roots.h).\n\nTherefore, I will focus on creating and landing the new CL next, then update this CL afterwards to rebase it on top of the new one.",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14791364_73476991",
