@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05d0348_829734b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-14T10:38:38Z",
+      "side": 1,
+      "message": "The bug fix looks good, but what is the motivation for exposing IsAsync in the API?",
+      "revId": "dca7e42b6fd3fd1a3679e5280425a756c2198c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
