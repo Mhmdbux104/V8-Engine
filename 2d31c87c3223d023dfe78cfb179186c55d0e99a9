@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4558a2_df961a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "Thanks! A few minor comments after a cursory review.",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af095f9_953740aa",
+        "filename": "BUILD.gn",
+        "patchSetId": 14
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "disable?",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e389fd6_70c37d11",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "DCHECK_NE(offset, HeapObject::kMapOffset);",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4eaac2_9a538e4a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa81f29_d7100945",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "Avoid using auto.",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cd288e_afa39091",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "I find it a little odd to have a predicate IsNotMapWord. It seems cleaner to have AssertIsNotMapWord(map) which internally only generates a CSA_ASSERT if V8_MAP_PACKING is on. Even cleaner would be AssertIsUnpackedMapWord(map);\nI presume the reason why this is \"Is*Not*MapWord\" is because LoadFromObject already decodes the word? This at least needs a comment. If you change it to IsUnpackedMapWord it would make sense to add an \u0026\u0026IsMap(map_word);",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ecbb6b8_d128d295",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "Any reason this is Node* rather than TNode\u003cMap\u003e?\nIt\u0027s a little odd that this function is basically testing the same as the function above; and in fact, while calling LoadMap it even calls into the function above. This will always return true.\nThat also indicates the naming is wrong iiuc: You aren\u0027t checking that it contains a packed map. You are checking that you can\u0027t detect it has a packed map since LoadMap(...) will already have unpacked it for you. (Which LoadMap itself already checks.)",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039e0240_d1a0e220",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "Please spell out even temporary variable names. (Or undo this spurious change.)",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9130981f_c4bb47d9",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "DCHECK_EQ(root_index, RootIndex::kOnePointerFillerMap); and elsewhere",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0938f4a1_61490071",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "We should have consistent naming. Either always Pack/Unpack or always Encode/Decode.",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629c9800_ab27b206",
+        "filename": "src/objects/tagged-field-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-14T09:32:13Z",
+      "side": 1,
+      "message": "DCHECK_NE",
+      "revId": "2d31c87c3223d023dfe78cfb179186c55d0e99a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
