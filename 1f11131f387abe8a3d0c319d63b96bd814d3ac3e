@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916f1347_8f5d5f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-10-14T13:07:33Z",
+      "side": 1,
+      "message": "PTAL! The argument count in CPP builtins should be bigger than its formal parameter count, but it could be more. Before args.length() would not consider the extra arguments in the arguments adaptor frame. Now it returns the actual argument count.",
+      "revId": "1f11131f387abe8a3d0c319d63b96bd814d3ac3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
