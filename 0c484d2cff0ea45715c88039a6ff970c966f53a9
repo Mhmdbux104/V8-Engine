@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "564b24e4_78d788e7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3096,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-14T14:27:34Z",
+      "side": 1,
+      "message": "Another solution would be to have the pair allocated along with the WasmJSFunction object with an undefined WasmInstanceObject, and then just set the WasmInstanceObject just before the call. Would you prefer this solution?",
+      "parentUuid": "2fc600ec_948133d4",
+      "revId": "0c484d2cff0ea45715c88039a6ff970c966f53a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d04b8561_b26e9d28",
         "filename": "test/mjsunit/wasm/call-ref.js",
         "patchSetId": 4
