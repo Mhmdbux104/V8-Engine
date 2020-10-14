@@ -232,8 +232,11 @@ class JobHandle {
   /**
    * Returns true if associated with a Job and other methods may be called.
    * Returns false after Join() or Cancel() was called.
+   * TODO(etiennep): Deprecate IsRunning in favor of IsValid once implemented by
+   * all embedders.
    */
   virtual bool IsRunning() = 0;
+  virtual bool IsValid() { return IsRunning(); }
 
   /**
    * Returns true if job priority can be changed.
