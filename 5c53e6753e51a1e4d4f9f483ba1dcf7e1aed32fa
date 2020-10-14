@@ -16,6 +16,23 @@
       "message": "I\u0027ve rebased the CL and moved ThreadKind into globals.h.",
       "revId": "5c53e6753e51a1e4d4f9f483ba1dcf7e1aed32fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6eac299_c68eac12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-14T13:33:11Z",
+      "side": 1,
+      "message": "lgtm! I don\u0027t have better suggestions for naming the enum.",
+      "revId": "5c53e6753e51a1e4d4f9f483ba1dcf7e1aed32fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
