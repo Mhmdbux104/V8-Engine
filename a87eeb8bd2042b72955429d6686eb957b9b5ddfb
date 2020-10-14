@@ -16,6 +16,23 @@
       "message": "The comment is addressed. Please, re-check.",
       "revId": "a87eeb8bd2042b72955429d6686eb957b9b5ddfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a052410_81bf949e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-14T09:55:58Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a87eeb8bd2042b72955429d6686eb957b9b5ddfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
