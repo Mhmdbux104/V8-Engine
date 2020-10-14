@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946b092e_0e9ca2eb",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-14T08:07:41Z",
+      "side": 1,
+      "message": "Could you please rename this to kWipeOutModeMask, and continue using Code::BodyDescriptor::kRelocModeMask in the below final RelocIterator so that it matches the deserialization behaviour (which is Code::BodyDescriptor::kRelocModeMask)",
+      "range": {
+        "startLine": 1086,
+        "startChar": 19,
+        "endLine": 1086,
+        "endChar": 28
+      },
+      "revId": "6574ff4a3e321df5bcff2174e742f242e0d7e789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4dac23_b2adf1d7",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-14T08:07:41Z",
+      "side": 1,
+      "message": "use Code::BodyDescriptor::kRelocModeMask here.",
+      "range": {
+        "startLine": 1165,
+        "startChar": 56,
+        "endLine": 1165,
+        "endChar": 65
+      },
+      "revId": "6574ff4a3e321df5bcff2174e742f242e0d7e789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
