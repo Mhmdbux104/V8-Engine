@@ -34,6 +34,24 @@
       "parentUuid": "e05d0348_829734b0",
       "revId": "dca7e42b6fd3fd1a3679e5280425a756c2198c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81c124c_524e622b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-14T13:11:06Z",
+      "side": 1,
+      "message": "Thanks for the explanation.\n\nCould you please either include the motivation in the CL description or open a bug at crbug.com/v8 and link the bug from the CL?",
+      "parentUuid": "fc9dc727_01cf5937",
+      "revId": "dca7e42b6fd3fd1a3679e5280425a756c2198c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
