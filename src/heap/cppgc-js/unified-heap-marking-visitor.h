@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_VISITOR_H_
 #define V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_VISITOR_H_
 
+#include "include/cppgc/source-location.h"
 #include "include/cppgc/trace-trait.h"
 #include "include/v8-cppgc.h"
 #include "src/base/macros.h"

@@ -5,6 +5,7 @@
 #include "src/heap/cppgc/heap-object-header.h"
 
 #include "include/cppgc/internal/api-constants.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc/gc-info-table.h"
 
