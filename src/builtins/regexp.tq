@@ -181,6 +181,7 @@ extern enum Flag constexpr 'JSRegExp::Flag' {
   kNone,
   kGlobal,
   kIgnoreCase,
+  kLinear,
   kMultiline,
   kSticky,
   kUnicode,
