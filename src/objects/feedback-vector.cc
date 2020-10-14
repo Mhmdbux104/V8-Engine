@@ -251,13 +251,12 @@ Handle<FeedbackVector> FeedbackVector::New(
   DCHECK_EQ(vector->length(), slot_count);
 
   DCHECK_EQ(vector->shared_function_info(), *shared);
-  DCHECK_EQ(
-      vector->optimized_code_weak_or_smi(),
-      MaybeObject::FromSmi(Smi::FromEnum(
-          FLAG_log_function_events ? OptimizationMarker::kLogFirstExecution
-                                   : OptimizationMarker::kNone)));
+  DCHECK_EQ(vector->optimization_marker(),
+            FLAG_log_function_events ? OptimizationMarker::kLogFirstExecution
+                                     : OptimizationMarker::kNone);
   DCHECK_EQ(vector->invocation_count(), 0);
   DCHECK_EQ(vector->profiler_ticks(), 0);
+  DCHECK(vector->maybe_optimized_code()->IsCleared());
 
   // Ensure we can skip the write barrier
   Handle<Object> uninitialized_sentinel = UninitializedSentinel(isolate);
@@ -382,32 +381,61 @@ void FeedbackVector::SaturatingIncrementProfilerTicks() {
 void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
                                       Handle<Code> code) {
   DCHECK(CodeKindIsOptimizedJSFunction(code->kind()));
-  vector->set_optimized_code_weak_or_smi(HeapObjectReference::Weak(*code));
+  vector->set_maybe_optimized_code(HeapObjectReference::Weak(*code));
+  // It isn't really possible that we mark for optimization for next tier before
+  // we install the code for the current tier. So it is safe to just to
+  // overwrite optimization marker with HasOptimizedCode. SetOptimizedCode is
+  // called when optimization finishes. So the marker should either be
+  // kInOptimizationQueue* (for concurrent) or kNone (for midtier
+  // non-concurrent) or kHasOptimizedCode (for toptier non-concurrent)
+  // compilations.
+  DCHECK(vector->optimization_marker() ==
+             OptimizationMarker::kHasOptimizedCode ||
+         vector->optimization_marker() ==
+             OptimizationMarker::kInOptimizationQueueNoCachedCode ||
+         vector->optimization_marker() ==
+             OptimizationMarker::kInOptimizationQueueMayHaveCachedCode ||
+         vector->optimization_marker() == OptimizationMarker::kNone);
+  vector->SetOptimizationMarker(OptimizationMarker::kHasOptimizedCode);
 }
 
 void FeedbackVector::ClearOptimizedCode() {
   DCHECK(has_optimized_code());
-  SetOptimizationMarker(OptimizationMarker::kNone);
+  OptimizationMarker marker = GetOptimizationMarker();
+  DCHECK(marker == OptimizationMarker::kHasOptimizedCode ||
+         marker == OptimizationMarker::kInOptimizationQueueMayHaveCachedCode);
+  set_maybe_optimized_code(HeapObjectReference::ClearedValue(GetIsolate()));
+  // For eager / soft deopts it is possible that the optimization marker is
+  // kInOptimizationQueueMayHaveCachedCode. Don't reset the marker for that
+  // case. The marker would be cleared once the compilation job finishes.
+  if (marker == OptimizationMarker::kInOptimizationQueueMayHaveCachedCode) {
+    SetOptimizationMarker(OptimizationMarker::kInOptimizationQueueNoCachedCode);
+  } else {
+    SetOptimizationMarker(OptimizationMarker::kNone);
+  }
 }
 
 void FeedbackVector::ClearOptimizationMarker() {
-  DCHECK(!has_optimized_code());
-  SetOptimizationMarker(OptimizationMarker::kNone);
+  SetOptimizationMarker(has_optimized_code()
+                            ? OptimizationMarker::kHasOptimizedCode
+                            : OptimizationMarker::kNone);
 }
 
 void FeedbackVector::SetOptimizationMarker(OptimizationMarker marker) {
-  set_optimized_code_weak_or_smi(MaybeObject::FromSmi(Smi::FromEnum(marker)));
+  set_optimization_marker(marker);
 }
 
 void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
     SharedFunctionInfo shared, const char* reason) {
-  MaybeObject slot = optimized_code_weak_or_smi();
-  if (slot->IsSmi()) {
-    return;
-  }
-
+  MaybeObject slot = maybe_optimized_code();
   if (slot->IsCleared()) {
-    ClearOptimizationMarker();
+    if (optimization_marker() ==
+        OptimizationMarker::kInOptimizationQueueMayHaveCachedCode) {
+      SetOptimizationMarker(
+          OptimizationMarker::kInOptimizationQueueNoCachedCode);
+    } else {
+      SetOptimizationMarker(OptimizationMarker::kNone);
+    }
     return;
   }
 
