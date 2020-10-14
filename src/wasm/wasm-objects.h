@@ -16,7 +16,6 @@
 #include "src/objects/objects.h"
 #include "src/wasm/struct-types.h"
 #include "src/wasm/value-type.h"
-#include "torque-generated/class-definitions.h"
 
 // Has to be the last include (doesn't have include guards)
 #include "src/objects/object-macros.h"
@@ -37,19 +36,24 @@ class WireBytesRef;
 class BreakPoint;
 class JSArrayBuffer;
 class SeqOneByteString;
+class WasmArray;
 class WasmCapiFunction;
 class WasmExceptionTag;
 class WasmExportedFunction;
 class WasmExternalFunction;
+class WasmIndirectFunctionTable;
 class WasmInstanceObject;
 class WasmJSFunction;
 class WasmModuleObject;
-class WasmIndirectFunctionTable;
+class WasmStruct;
+class WasmTypeInfo;
 
 enum class SharedFlag : uint8_t;
 
 template <class CppType>
 class Managed;
+
+#include "torque-generated/src/wasm/wasm-objects-tq.inc"
 
 #define DECL_OPTIONAL_ACCESSORS(name, type) \
   DECL_GETTER(has_##name, bool)             \
