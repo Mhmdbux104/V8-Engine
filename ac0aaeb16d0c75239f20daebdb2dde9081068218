@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f8cca3c_0bed481c",
+        "filename": "src/codegen/interface-descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-14T11:37:36Z",
+      "side": 1,
+      "message": "Ah - good point. This is indeed legacy code, it describes the old calling convention. Will update.",
+      "parentUuid": "503a0090_0eed1e5c",
+      "range": {
+        "startLine": 363,
+        "startChar": 35,
+        "endLine": 363,
+        "endChar": 61
+      },
+      "revId": "ac0aaeb16d0c75239f20daebdb2dde9081068218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d907e87a_5f1930a5",
         "filename": "src/compiler/backend/code-generator.h",
         "patchSetId": 11
