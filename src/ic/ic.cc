@@ -763,6 +763,8 @@ void LoadIC::UpdateCaches(LookupIterator* lookup) {
       }
     }
     code = ComputeHandler(lookup);
+    lookup->GetName()->Print();
+    LoadHandler::PrintHandler(*code, std::cout);
   }
   // Can't use {lookup->name()} because the LookupIterator might be in
   // "elements" mode for keys that are strings representing integers above

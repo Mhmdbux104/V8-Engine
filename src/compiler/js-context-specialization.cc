@@ -4,13 +4,17 @@
 
 #include "src/compiler/js-context-specialization.h"
 
+#include "src/compiler/access-builder.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/js-heap-broker.h"
+#include "src/compiler/js-native-context-specialization.h"
 #include "src/compiler/js-operator.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-properties.h"
+#include "src/compiler/property-access-builder.h"
+#include "src/compiler/simplified-operator.h"
 #include "src/objects/contexts-inl.h"
 
 namespace v8 {
@@ -27,6 +31,8 @@ Reduction JSContextSpecialization::Reduce(Node* node) {
       return ReduceJSStoreContext(node);
     case IrOpcode::kJSGetImportMeta:
       return ReduceJSGetImportMeta(node);
+    case IrOpcode::kJSLoadNamedFromSuper:
+      return ReduceJSLoadNamedFromSuper(node);
     default:
       break;
   }
@@ -274,6 +280,112 @@ Reduction JSContextSpecialization::ReduceJSGetImportMeta(Node* node) {
     // replace the operator with a runtime call.
     return NoChange();
   }
+}
+
+Reduction JSContextSpecialization::ReduceJSLoadNamedFromSuper(Node* node) {
+  printf("JSContextSpecialization::ReduceJSLoadNamedFromSuper\n");
+  Node* context = NodeProperties::GetContextInput(node);
+  Node* frame_state = NodeProperties::GetFrameStateInput(node);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  // Retrieve the feedback.
+  JSLoadNamedFromSuperNode n(node);
+  NamedAccess const& p = n.Parameters();
+  // FIXME: soft deopt if stuff goes wrong.
+  if (!p.feedback().IsValid()) {
+    return NoChange();
+  }
+  NameRef name_ref(broker(), p.name());
+  // FIXME: check feedback slot kind, what is it? why did the minimorphic thing
+  // fail?
+  ProcessedFeedback const& feedback =
+      broker()->GetFeedbackForSuperPropertyLoad(FeedbackSource(p.feedback()));
+  if (feedback.IsInsufficient()) {
+    return NoChange();
+  }
+  Handle<JSFunction> function;
+  if (!closure().ToHandle(&function)) {
+    return NoChange();
+  }
+  // FIXME: maybe ZoneVector?
+  // FIXME: do we need to care about HasMigrationTargets(maps)?
+  const std::vector<MapAndHandler>& maps_and_handlers =
+      feedback.AsSuperPropertyLoad().maps_and_handlers();
+
+  // Get the home object from the JSFunction and get the home object's
+  // __proto__.
+  Handle<JSObject> home_object(function->GetHomeObject(isolate()), isolate());
+  Handle<HeapObject> home_object_proto(home_object->map().prototype(),
+                                       isolate());
+  if (home_object_proto->IsNull(isolate())) {
+    // FIXME: is this needed?
+    return NoChange();
+  }
+
+  // Find the relevant map from the feedback.
+  for (const auto& map_and_handler : maps_and_handlers) {
+    if (*map_and_handler.first == home_object_proto->map()) {
+      Handle<Map> map = map_and_handler.first;
+      MapRef map_ref(broker(), map);
+      printf("found relevant map\n");
+
+      // FIXME: remember to handle the receiver.
+
+      // FIXME: do we actually need to read the home object like this... is
+      // there another way to generate this check? Can we get a Node
+      // representing the JSFunction?
+
+      // Generate Nodes to load the home object's __proto__. The home object is
+      // guaranteed to be an ordinary object, so we can just read the __proto__
+      // from its map.
+      Node* home_object_map = effect = jsgraph()->graph()->NewNode(
+          jsgraph()->simplified()->LoadField(AccessBuilder::ForMap()),
+          n.home_object(), effect, control);
+
+      Node* home_object_proto = effect = jsgraph()->graph()->NewNode(
+          jsgraph()->simplified()->LoadField(AccessBuilder::ForMapPrototype()),
+          home_object_map, effect, control);
+
+      // FIXME: reuse the handler, don't recompute it!
+      PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
+          map_ref, name_ref, AccessMode::kLoad, dependencies(), broker()->is_concurrent_inlining()
+              ? SerializationPolicy::kAssumeSerialized
+              : SerializationPolicy::kSerializeIfNeeded);
+      ZoneVector<PropertyAccessInfo> access_infos(jsgraph()->graph()->zone());
+      access_infos.push_back(access_info);
+      AccessInfoFactory access_info_factory(broker(), dependencies(),
+                                            jsgraph()->graph()->zone());
+      ZoneVector<PropertyAccessInfo> new_access_infos(
+          jsgraph()->graph()->zone());
+      if (!access_info_factory.FinalizePropertyAccessInfos(
+              access_infos, AccessMode::kLoad, &new_access_infos)) {
+        return NoChange();
+      }
+
+      PropertyAccessBuilder access_builder(jsgraph(), broker(), dependencies());
+
+      access_builder.BuildCheckMaps(home_object_proto, &effect, control,
+                                    access_info.receiver_maps());
+      JSNativeContextSpecialization js_native_context_specialization(
+          editor(), jsgraph(), broker(),
+          JSNativeContextSpecialization::kNoFlags, dependencies(),
+          jsgraph()->zone(), jsgraph()->zone());
+      // FIXME: add the receiver parameter below:
+      JSNativeContextSpecialization::ValueEffectControl continuation =
+          js_native_context_specialization.BuildPropertyLoad(
+              home_object_proto, context, frame_state, effect, control, name_ref,
+              nullptr, access_info);
+      // FIXME: NodeProperties::IsExceptionalCall?
+      Node* value = continuation.value();
+      effect = continuation.effect();
+      control = continuation.control();
+
+      ReplaceWithValue(node, value, effect, control);
+      return Replace(value);
+    }
+  }
+  return NoChange();
 }
 
 Isolate* JSContextSpecialization::isolate() const {
