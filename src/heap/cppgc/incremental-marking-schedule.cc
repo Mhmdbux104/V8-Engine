@@ -52,6 +52,7 @@ double IncrementalMarkingSchedule::GetElapsedTimeInMs(
 
 size_t IncrementalMarkingSchedule::GetNextIncrementalStepDuration(
     size_t estimated_live_bytes) {
+  last_estimated_live_bytes_ = estimated_live_bytes;
   DCHECK(!incremental_marking_start_time_.IsNull());
   double elapsed_time_in_ms =
       GetElapsedTimeInMs(incremental_marking_start_time_);
@@ -71,6 +72,17 @@ size_t IncrementalMarkingSchedule::GetNextIncrementalStepDuration(
   // up" by marking (|expected_marked_bytes| - |actual_marked_bytes|).
   return std::max(kMinimumMarkedBytesPerIncrementalStep,
                   expected_marked_bytes - actual_marked_bytes);
+}
+
+constexpr double
+    IncrementalMarkingSchedule::kEphemeronPairsFlushingRatioIncrements;
+bool IncrementalMarkingSchedule::ShouldFlushEphemeronPairs() {
+  if (GetOverallMarkedBytes() <
+      (ephemeron_pairs_flushing_ratio_target * last_estimated_live_bytes_))
+    return false;
+  ephemeron_pairs_flushing_ratio_target +=
+      kEphemeronPairsFlushingRatioIncrements;
+  return true;
 }
 
 }  // namespace internal
