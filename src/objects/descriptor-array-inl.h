@@ -221,17 +221,16 @@ void DescriptorArray::Append(Descriptor* desc) {
   set_number_of_descriptors(descriptor_number + 1);
   Set(InternalIndex(descriptor_number), desc);
 
-  // Ensure the hash value is computed, but then use Name::hash_field() value
-  // instead of Name::Hash() one because we use the former one in lookups.
+  // Ensure the hash value is computed.
   desc->GetKey()->Hash();
-  // TODO(1133527): Use Name::hash() below instead of Name::hash_field().
-  uint32_t hash = desc->GetKey()->hash_field();
+  // TODO(1133527): Use Name::hash() below instead of Name::raw_hash_field().
+  uint32_t hash = desc->GetKey()->raw_hash_field();
 
   int insertion;
 
   for (insertion = descriptor_number; insertion > 0; --insertion) {
     Name key = GetSortedKey(insertion - 1);
-    if (key.hash_field() <= hash) break;
+    if (key.raw_hash_field() <= hash) break;
     SetSortedKey(insertion, GetSortedKeyIndex(insertion - 1));
   }
 

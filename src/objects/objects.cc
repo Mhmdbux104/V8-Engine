@@ -4368,20 +4368,21 @@ void DescriptorArray::Sort() {
   }
   // Bottom-up max-heap construction.
   // Index of the last node with children.
-  // TODO(1133527): Use Name::hash() below instead of Name::hash_field().
-  // We use String::hash_field() instead of String::Hash() in the code below
+  // TODO(1133527): Use Name::hash() below instead of Name::raw_hash_field().
+  // We use String::raw_hash_field() instead of String::Hash() in the code below
   // because the former is used in lookups and since this sort is not stable
   // and therefore entries with same String::Hash() value might be swapped
   // which in turn will break binary search.
   const int max_parent_index = (len / 2) - 1;
   for (int i = max_parent_index; i >= 0; --i) {
     int parent_index = i;
-    const uint32_t parent_hash = GetSortedKey(i).hash_field();
+    const uint32_t parent_hash = GetSortedKey(i).raw_hash_field();
     while (parent_index <= max_parent_index) {
       int child_index = 2 * parent_index + 1;
-      uint32_t child_hash = GetSortedKey(child_index).hash_field();
+      uint32_t child_hash = GetSortedKey(child_index).raw_hash_field();
       if (child_index + 1 < len) {
-        uint32_t right_child_hash = GetSortedKey(child_index + 1).hash_field();
+        uint32_t right_child_hash =
+            GetSortedKey(child_index + 1).raw_hash_field();
         if (right_child_hash > child_hash) {
           child_index++;
           child_hash = right_child_hash;
@@ -4400,13 +4401,14 @@ void DescriptorArray::Sort() {
     SwapSortedKeys(0, i);
     // Shift down the new top element.
     int parent_index = 0;
-    const uint32_t parent_hash = GetSortedKey(parent_index).hash_field();
+    const uint32_t parent_hash = GetSortedKey(parent_index).raw_hash_field();
     const int max_parent_index = (i / 2) - 1;
     while (parent_index <= max_parent_index) {
       int child_index = parent_index * 2 + 1;
-      uint32_t child_hash = GetSortedKey(child_index).hash_field();
+      uint32_t child_hash = GetSortedKey(child_index).raw_hash_field();
       if (child_index + 1 < i) {
-        uint32_t right_child_hash = GetSortedKey(child_index + 1).hash_field();
+        uint32_t right_child_hash =
+            GetSortedKey(child_index + 1).raw_hash_field();
         if (right_child_hash > child_hash) {
           child_index++;
           child_hash = right_child_hash;
