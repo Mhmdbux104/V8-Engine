@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d70e456_1cc0af80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-14T16:09:07Z",
+      "side": 1,
+      "message": "Thanks for the help Ulan! Updated the algorithm and added a test case.",
+      "revId": "053e879e59a8eec2abaa7efe7648faf7f0f2f6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
