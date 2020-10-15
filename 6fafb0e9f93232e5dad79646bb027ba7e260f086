@@ -50,6 +50,24 @@
       "message": "Wdyt about adding to cctest.status in the lite_mode section instead?",
       "revId": "6fafb0e9f93232e5dad79646bb027ba7e260f086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab959eb4_4f8dc791",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2604,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-10-15T14:53:11Z",
+      "side": 1,
+      "message": "It looks like I can get away with just disabling lazy feedback vectors, and ignore lite mode completely. So I removed the line.",
+      "parentUuid": "a1a6b6f2_b1a73d77",
+      "revId": "6fafb0e9f93232e5dad79646bb027ba7e260f086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
