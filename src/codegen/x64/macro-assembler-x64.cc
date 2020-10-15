@@ -1591,6 +1591,13 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
   call(code_object, rmode);
 }
 
+Operand TurboAssembler::EntryFromBuiltinIndexAsOperand(
+    Builtins::Name builtin_index) {
+  DCHECK(root_array_available());
+  return Operand(kRootRegister,
+                 IsolateData::builtin_entry_slot_offset(builtin_index));
+}
+
 Operand TurboAssembler::EntryFromBuiltinIndexAsOperand(Register builtin_index) {
   if (SmiValuesAre32Bits()) {
     // The builtin_index register contains the builtin index as a Smi.
@@ -2853,13 +2860,19 @@ void TurboAssembler::ResetSpeculationPoisonRegister() {
   Set(kSpeculationPoisonRegister, -1);
 }
 
-void TurboAssembler::CallForDeoptimization(Address target, int deopt_id,
-                                           Label* exit, DeoptimizeKind kind) {
-  USE(exit, kind);
-  NoRootArrayScope no_root_array(this);
-  // Save the deopt id in r13 (we don't need the roots array from now on).
-  movq(r13, Immediate(deopt_id));
-  call(target, RelocInfo::RUNTIME_ENTRY);
+void TurboAssembler::CallForDeoptimization(Builtins::Name target, int deopt_id,
+                                           Label*, DeoptimizeKind, Label*) {
+  // The current size of each deopt exit is 9 bytes:
+  //
+  // 6dc  6a0e           push 0xe
+  // 6de  41ff9550360000 call [r13+0x3650]
+  //
+  // TODO(jgruber): These deopt exits are now fixed size; like on arm64, their
+  // size could be further decreased by 1. calculating the deopt_id from the
+  // return address, and 2.  generating the builtin call only once per Code
+  // object and near-calling there.
+  pushq(Immediate(deopt_id));
+  Call(EntryFromBuiltinIndexAsOperand(target));
 }
 
 void TurboAssembler::Trap() { int3(); }
