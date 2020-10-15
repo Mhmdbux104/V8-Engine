@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d80f0c_2a20de7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-15T10:48:05Z",
+      "side": 1,
+      "message": "Please review here, I uploaded the previous change with the wrong account, sorry for the noise.",
+      "revId": "53f4a9a439c3657f7eea7b066f44e5cb1b51d45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
