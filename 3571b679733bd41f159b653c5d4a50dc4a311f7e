@@ -33,6 +33,115 @@
       "message": "LGTM thanks",
       "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b9d362_e4c9a22c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-15T20:24:56Z",
+      "side": 1,
+      "message": "Very nice CL! I only have minor nits, feel free to ignore them if you disagree.\nAnd sorry for the slow review.",
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77500480_d9d04812",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-15T20:24:56Z",
+      "side": 1,
+      "message": "nit: I guess for even a slightly smart compiler, there is no performance difference in adding \"static\" or not, or between \"const\" and \"constexpr\", while it makes it a bit harder to read IMHO.",
+      "range": {
+        "startLine": 3177,
+        "startChar": 2,
+        "endLine": 3177,
+        "endChar": 19
+      },
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ca3553_bd44b3f7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-15T20:24:56Z",
+      "side": 1,
+      "message": "Looks to me like they all get moved into FrameDescription in line 4190. Which makes sense, after all, the deoptimizer needs access to potentially all the register values at the point of deoptimization.",
+      "range": {
+        "startLine": 4125,
+        "startChar": 2,
+        "endLine": 4125,
+        "endChar": 49
+      },
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8a60eb_ee7ebc49",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-15T20:24:56Z",
+      "side": 1,
+      "message": "The return address we never return to is kind of the only argument I would say.",
+      "range": {
+        "startLine": 598,
+        "startChar": 10,
+        "endLine": 598,
+        "endChar": 49
+      },
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0fdfe3_dfe554a3",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-15T20:24:56Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s an issue here, but as a general style consideration:\nOutput parameters that are only sometimes set are kind of scary, as they can lead to uninitialized memory. base::Optional would be a safer choice I think.",
+      "range": {
+        "startLine": 633,
+        "startChar": 40,
+        "endLine": 633,
+        "endChar": 64
+      },
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
