@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb8f6dce_af918d37",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-15T13:31:13Z",
+      "side": 1,
+      "message": "Good point. There probably isn\u0027t much difference performance wise.\nAnother argument is that |worker_count + queue_-\u003esize()| is a bit less accurate since it momentarily overestimates (by 1) right before queue_.Pop(), assuming another thread calls GetMaxConcurrency() at that moment (which should be rare).\nHowever, |outstanding_wrappers_| adds complexity, so I\u0027m fine with either.",
+      "parentUuid": "6806d4ef_63f622e4",
+      "range": {
+        "startLine": 78,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 61
+      },
+      "revId": "776f1371b65279a87382211c2b09d0bd10aae194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdeafba8_5f747a76",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 2
