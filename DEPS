@@ -6,6 +6,8 @@ use_relative_paths = True
 
 gclient_gn_args_file = 'build/config/gclient_args.gni'
 gclient_gn_args = [
+  # TODO(https://crbug.com/1137662)
+  'checkout_fuchsia_for_arm64_host',
   'checkout_google_benchmark',
   'mac_xcode_version',
 ]
