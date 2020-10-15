@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "623aaa43_81069dd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "Are we guaranteed that memory leaks are never due to hidden nodes?\nIf not, should it maybe be configurable whether or not to include them?",
+      "range": {
+        "startLine": 10,
+        "startChar": 59,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b0089a_bceba693",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bb3f6c23_6b3105cf",
@@ -14,6 +60,52 @@
       "writtenOn": "2020-10-15T08:16:17Z",
       "side": 1,
       "message": "Looking good overall!",
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6351f8cb_aadfbe2d",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "Are you planning to add size in a followup?",
+      "range": {
+        "startLine": 38,
+        "startChar": 41,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de1c358_c9a1ca77",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "It seems that this ctor can leave StateBase in an inconsistent state.\nFor example, it could have visibility \u003d\u003d Visibility::kDependentVisibility, but doesn\u0027t set visibility_dependency_. Since we should never initialize like that, can we add DCHECK for it (e.g. DCHECK_NE(Visibility::kDependentVisibility,visibility))?",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 20
+      },
       "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -67,6 +159,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5ea85ec_6775d229",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "visibility_dependency_ can be nullptr (if visibility_dependency_ \u003d\u003d this). This return should be in an else branch.\n\nAlso, can we add a DCHECK that visibility_dependency_ is not nullptr?",
+      "range": {
+        "startLine": 112,
+        "startChar": 27,
+        "endLine": 112,
+        "endChar": 49
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66e956ae_69a769c4",
         "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
         "patchSetId": 19
@@ -107,6 +222,29 @@
         "startChar": 10,
         "endLine": 142,
         "endChar": 33
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8aab288_9afcb302",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "I found state_count_ to be very confusing. I eventually understood that higher state_count_ means a node that was created later in the scan. Other than for preventing a parent depending on its child (as Ulan mentioned), is this mostly un optimization? Seems like it\u0027s not crucial for correctness for a node to depend on the \"oldest\" node it founds. Can you add somewhere a comment about state_count_?",
+      "range": {
+        "startLine": 147,
+        "startChar": 41,
+        "endLine": 147,
+        "endChar": 53
       },
       "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -201,6 +339,168 @@
         "startChar": 17,
         "endLine": 148,
         "endChar": 44
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c1ce26_60f43131",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "2) Not pending might also mean that it\u0027s wasn\u0027t processed at all yet. I think you\u0027re referring to not pending and is visited. Also, I think we can refine further, since if the dependency is not pending, visited, and hidden then there\u0027s no reason to depend on it.",
+      "parentUuid": "7dc6d0a0_5a6d930d",
+      "range": {
+        "startLine": 147,
+        "startChar": 17,
+        "endLine": 148,
+        "endChar": 44
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b05b8d8_91496617",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "Move this check to the method above so it covers all callsites?",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 9
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0d9ac2_ad82f012",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "it.first?",
+      "range": {
+        "startLine": 207,
+        "startChar": 35,
+        "endLine": 207,
+        "endChar": 62
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f33e8e8_2c0b51e4",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "This part is for SCCs, right? Please add a comment to mark it as such.",
+      "range": {
+        "startLine": 489,
+        "startChar": 6,
+        "endLine": 489,
+        "endChar": 13
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57dc49b_fd4f9dc9",
+        "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "I think you can add a const variant for edges() and entries() and avoid the const_cast here.",
+      "range": {
+        "startLine": 60,
+        "startChar": 32,
+        "endLine": 60,
+        "endChar": 42
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd6c74b_1ea2f326",
+        "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "I see that TakeHeapSnapshot actually creates a v8::internal::HeapSnapshot and reinterpret_casts to v8::HeapSnapshot, which means it would be safe to have the reverse conversion here, but why was it safe to reinterpret_cast to v8::HeapSnapshot in the first place? Maybe v8::internal::HeapSnapshot should inherit from v8::HeapSnapshot?",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48b4f9f_0f17bd3b",
+        "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T14:00:08Z",
+      "side": 1,
+      "message": "I think you can use an unordered_set. You never actually use the counter.",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 20
       },
       "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
