@@ -16,6 +16,24 @@
       "message": "Turns out results from pinpoint aren\u0027t that great (actually regresses blink-gc-incremental-step). Initial improvements might have been only thanks to precursor CL (2458147).\nI think it\u0027s still a good idea to remove the lock as it hopefully reduces wasm time on background threads (I don\u0027t think this is measured in v8.browsing_desktop).\nSomething else that might be worth trying is to move NativeModule::AddCompiledCode back to the \"serialized\" version (like in patchset 9).\nWDYT?",
       "revId": "863a717c753c7dedfbcec135b006294aa3080e7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480b4c79_bbe81119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-15T08:37:50Z",
+      "side": 1,
+      "message": "Yeah, we don\u0027t have a lot of wasm benchmarks running on telemetry (I guess this is what pinpoint is using?). Andreas is working on this, but currently it\u0027s only Earth, with some very basic metrics.\nWe have a lot more benchmarks in v8, see e.g. https://chromeperf.appspot.com/report?sid\u003d3ef97d60838dde4e3b07c067e8a12e85ea32224744925c313d89ef96d84e8936\u0026num_points\u003d3000.\n\nThere is support for running them on a CL, but most of the time that turns out to be too noisy to be useful. You could try something like this on the branch associated with this CL:\n./tools/try_perf.py --linux64 Wasm Unity-Liftoff\nThis will make \"perf\" bots appear on the CL, which will show the results of running the benchmarks before and after the patch.\n\nRemoving the BackgroundCompileToken is a great simplification, so if this turns out to not tank performance, we should do it, even if we don\u0027t see improvements.\n\nRegarding synchronizing the AddCompiledCode calls, I don\u0027t think that\u0027s a good idea. There is a lot of memcpy\u0027ing and relocation of code involved, which can perfectly happen in parallel.",
+      "parentUuid": "9eaf567e_5e38d5d3",
+      "revId": "863a717c753c7dedfbcec135b006294aa3080e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
