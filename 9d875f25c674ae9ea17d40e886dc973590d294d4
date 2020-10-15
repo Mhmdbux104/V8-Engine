@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168f2861_e3a6687d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-15T23:24:53Z",
+      "side": 1,
+      "message": "lgtm w/suggestion",
+      "revId": "9d875f25c674ae9ea17d40e886dc973590d294d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208366b8_f0a9f4b3",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-15T23:24:53Z",
+      "side": 1,
+      "message": "I wonder if it might be clearer (and shorter) to declare an InstructionOperand variable \u0027dst\u0027 and conditionally assign to it at the top:\n\nInstructionOperand dst \u003d IsSupported(AVX) ? g.DefineAsRegister(node) : g.DefineSameAsFirst(node);\n\nThen you just emit the immediate and register shifts with a single Emit.",
+      "range": {
+        "startLine": 3013,
+        "startChar": 0,
+        "endLine": 3013,
+        "endChar": 79
+      },
+      "revId": "9d875f25c674ae9ea17d40e886dc973590d294d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
