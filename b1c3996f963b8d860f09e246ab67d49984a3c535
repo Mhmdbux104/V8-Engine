@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca22845_e16226d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-15T12:28:17Z",
+      "side": 1,
+      "message": "Almost there :) ",
+      "revId": "b1c3996f963b8d860f09e246ab67d49984a3c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfb7595_382368e2",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-15T12:28:17Z",
+      "side": 1,
+      "message": "Nit (feel free to ignore): we could use early returns to reduce the nesting level:\n\nif (visibility_ \u003d\u003d Visibility::kVisible) {\n  // The node is already visible, no need to add dependency.\n  return;\n}\n\nif (dependent.visibility_ \u003d\u003d ...) {\n  ...\n  return;\n}\n\netc",
+      "range": {
+        "startLine": 141,
+        "startChar": 3,
+        "endLine": 141,
+        "endChar": 46
+      },
+      "revId": "b1c3996f963b8d860f09e246ab67d49984a3c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea0a51e_6b42ed1c",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-15T12:28:17Z",
+      "side": 1,
+      "message": "It is not guaranteed to resolve, because |dependency| may point to an ancestor of the current node. I think we also want to resolve first and then compare state_count_ because resolving may change the outcome.\n\nMoving the dependency resolution to the very beginning seems to be the best option:\n\nif (!dependency.IsPending() {\n  dependency \u003d dependency.FollowDependencies(); // (or ResolveDependencies)\n}\n\n// |dependency| is either pending or has defined visibility at this point.\n// The rest of the function goes here.\n\nFollowDependencies is implemented similar to GetVisibility, but it returns nodes;\nGetVisibility can be implemented using FollowDependencies.",
+      "range": {
+        "startLine": 156,
+        "startChar": 48,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "b1c3996f963b8d860f09e246ab67d49984a3c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd00266_18f7fb16",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-15T12:28:17Z",
+      "side": 1,
+      "message": "The loop that drains the worklist should be somewhere at the top level. E.g. in LiveObjectsForVisibilityIterator::VisitHeapObjectHeader after VisitForVisibility call.\n\nOtherwise, it seems that we have a recursion here:\n\n- VisitForVisibility:\n  - ProcessPendingObjects:\n    - VisitationItem::Process:\n      - Trace:\n        - VisitForVisibility:\n          ...",
+      "range": {
+        "startLine": 517,
+        "startChar": 4,
+        "endLine": 517,
+        "endChar": 28
+      },
+      "revId": "b1c3996f963b8d860f09e246ab67d49984a3c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
