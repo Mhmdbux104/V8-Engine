@@ -4496,8 +4496,14 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     int parameter_count_withouth_receiver = parameter_count - 1;
     if (parameter_count_withouth_receiver != 0) {
       __ cmpq(argc_reg, Immediate(parameter_count_withouth_receiver));
-      __ j(greater_equal, &argc_reg_has_final_count, Label::kNear);
-      __ movq(argc_reg, Immediate(parameter_count_withouth_receiver));
+      if (additional_pop_count->IsImmediate() &&
+          g.ToConstant(additional_pop_count).ToInt32() == 0) {
+        __ j(greater, &argc_reg_has_final_count, Label::kNear);
+        __ Ret(parameter_count * kSystemPointerSize, scratch_reg);
+      } else {
+        __ j(greater_equal, &argc_reg_has_final_count, Label::kNear);
+        __ movq(argc_reg, Immediate(parameter_count_withouth_receiver));
+      }
       __ bind(&argc_reg_has_final_count);
     }
     // Add additional pop count.
