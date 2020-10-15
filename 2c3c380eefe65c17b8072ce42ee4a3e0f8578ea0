@@ -16,6 +16,24 @@
       "message": "lgtm, thanks!\nAlthough I learned yesterday that we have GetCurrentStackPosition() function, so I\u0027m planning to clean these tests again.",
       "revId": "2c3c380eefe65c17b8072ce42ee4a3e0f8578ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7063bdc_3ab453b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-15T15:27:29Z",
+      "side": 1,
+      "message": "No issues. Reason this was working on ppc before was because `sp_addr` was static. Since it was removed, compiler is trying to store to a register.",
+      "parentUuid": "43eaa4c6_9099b758",
+      "revId": "2c3c380eefe65c17b8072ce42ee4a3e0f8578ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
