@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa37765_6f58ea03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-15T05:56:50Z",
+      "side": 1,
+      "message": "Note: It\u0027s possible to optimize size further. For example, on x64 we could do something similar as on arm64 and emit the (long) builtin calls only once. The near-calls are variable size though so we\u0027d have to give up fixed-size exits. Exit sizes would be between 4 and 7 bytes then (near call + push). Maybe worth looking into?\n\nAnyways, that\u0027s something for future work, the current CL is already larger than I\u0027d like.",
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
