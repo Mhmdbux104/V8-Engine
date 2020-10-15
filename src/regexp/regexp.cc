@@ -141,6 +141,18 @@ static bool HasFewDifferentCharacters(Handle<String> pattern) {
   return true;
 }
 
+namespace {
+
+bool ShouldBeExperimental(RegExpTree* tree, JSRegExp::Flags flags,
+                          int capture_count) {
+  return (FLAG_enable_experimental_regexp_engine &&
+          (flags & JSRegExp::kLinear)) ||
+         (FLAG_default_to_experimental_regexp_engine &&
+          ExperimentalRegExp::CanBeHandled(tree, flags, capture_count));
+}
+
+}  // namespace
+
 // Generic RegExp methods. Dispatches to implementation specific methods.
 
 // static
@@ -182,9 +194,14 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
 
   bool has_been_compiled = false;
 
-  if (FLAG_enable_experimental_regexp_engine &&
-      ExperimentalRegExp::CanBeHandled(parse_result.tree, flags,
-                                       parse_result.capture_count)) {
+  if (ShouldBeExperimental(parse_result.tree, flags,
+                           parse_result.capture_count)) {
+    // TODO(mbid): Generate appropriate error message for this.
+    if (!ExperimentalRegExp::CanBeHandled(parse_result.tree, flags,
+                                          parse_result.capture_count)) {
+      return RegExp::ThrowRegExpException(isolate, re, pattern,
+                                          RegExpError::kNotLinear);
+    }
     ExperimentalRegExp::Initialize(isolate, re, pattern, flags,
                                    parse_result.capture_count);
     has_been_compiled = true;
