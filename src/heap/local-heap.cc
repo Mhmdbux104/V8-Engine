@@ -54,13 +54,13 @@ LocalHeap::LocalHeap(Heap* heap,
 }
 
 LocalHeap::~LocalHeap() {
-  // Give up LAB before parking thread
-  old_space_allocator_.FreeLinearAllocationArea();
-
   // Park thread since removing the local heap could block.
   EnsureParkedBeforeDestruction();
 
   heap_->safepoint()->RemoveLocalHeap(this, [this] {
+    // Give up LAB before parking thread
+    old_space_allocator_.FreeLinearAllocationArea();
+
     if (FLAG_local_heaps) {
       marking_barrier_->Publish();
       WriteBarrier::ClearForThread(marking_barrier_.get());
