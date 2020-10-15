@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dae636_d4f1179b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-15T20:31:34Z",
+      "side": 1,
+      "message": "This is a merge cl, I requested on the bug to merge this to 8.7.",
+      "revId": "78d98519fe5aa54b4c5b81223f2fe082db2fbfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
