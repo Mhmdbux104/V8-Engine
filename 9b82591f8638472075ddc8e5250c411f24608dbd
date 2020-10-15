@@ -16,6 +16,23 @@
       "message": "Diff between PS2 \u0026 PS1 lgtm",
       "revId": "9b82591f8638472075ddc8e5250c411f24608dbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3ab419_12c38181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-10-15T11:23:02Z",
+      "side": 1,
+      "message": "PTALA at the CL, Patchset 1 contains the original CL, while Patchset 2 contains the fix for the TSAN race.",
+      "revId": "9b82591f8638472075ddc8e5250c411f24608dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
