@@ -199,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ac37e2_9fc129d7",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2020-10-15T07:10:50Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "29302247_3dfc0bed",
+      "revId": "06ca8ff01a0aa5bdd601450e6dc7adf7113eb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e168864b_95ecd4c4",
