@@ -16,6 +16,24 @@
       "message": "Is this a plain reland? Did something change?",
       "revId": "706c043067ea365689a674d476e96b9869d68fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1eb64e_8555355e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-10-15T10:19:27Z",
+      "side": 1,
+      "message": "Sorry for the noise, this is the plain reland for now and doesn\u0027t yet contain the fix.",
+      "parentUuid": "a904a4bf_6eaf70be",
+      "revId": "706c043067ea365689a674d476e96b9869d68fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
