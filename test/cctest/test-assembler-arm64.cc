@@ -11788,6 +11788,7 @@ TEST(system_msr) {
 }
 
 TEST(system_pauth_b) {
+  i::FLAG_sim_abort_on_bad_auth = true;
   SETUP();
   START();
 
