@@ -16,6 +16,23 @@
       "message": "Thanks I addressed the comments. I still need to fix effect-control-linearizer tier up to work with TP. I was thinking of doing it in the next cl, so that review would be easier since that might involve some reordering of optimization marker and maybe also add another state. I will work on it tomorrow. If it is better I can also upload it as the next patchset.",
       "revId": "3345ca3c6c1cf83d59564fc13f9fd25bad099d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aeddd4d_501b23fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-15T07:42:34Z",
+      "side": 1,
+      "message": "If you haven\u0027t started reviewing the new patch, please hold. I am changing a few things. I am considering moving the OptimizationMarker to a flag with bit fields, so it is easy to check / set / clear specific markers better. I will upload the new cl and let you know when it is ready to review. Sorry for the churn.",
+      "revId": "3345ca3c6c1cf83d59564fc13f9fd25bad099d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
