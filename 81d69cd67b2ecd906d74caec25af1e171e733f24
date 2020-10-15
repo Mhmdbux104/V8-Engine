@@ -16,6 +16,23 @@
       "message": "Fixing up some typos, since we run on both debug and release, the tests were working correctly :) ",
       "revId": "81d69cd67b2ecd906d74caec25af1e171e733f24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbdaf35_3b349dbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-15T17:46:57Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "81d69cd67b2ecd906d74caec25af1e171e733f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
