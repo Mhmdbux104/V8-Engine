@@ -4486,29 +4486,30 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     AssembleDeconstructFrame();
   }
 
+  // {aditional_pop_count} is only greater than zero if {parameter_count = 0}.
+  // Check RawMachineAssembler::PopAndReturn.
+  if (parameter_count != 0) {
+    if (additional_pop_count->IsImmediate()) {
+      DCHECK_EQ(g.ToConstant(additional_pop_count).ToInt32(), 0);
+    } else if (__ emit_debug_code()) {
+      __ cmpq(pop_reg, Immediate(0));
+      __ Assert(equal, AbortReason::kUnexpectedAdditionalPopValue);
+    }
+  }
+
   if (drop_jsargs) {
     // In addition to the slots given by {additional_pop_count}, we must pop all
     // arguments from the stack (including the receiver). This number of
     // arguments is given by max(1 + argc_reg, parameter_count).
-    Label argc_reg_has_final_count;
     // Exclude the receiver to simplify the computation. We'll account for it at
     // the end.
-    int parameter_count_withouth_receiver = parameter_count - 1;
-    if (parameter_count_withouth_receiver != 0) {
-      __ cmpq(argc_reg, Immediate(parameter_count_withouth_receiver));
-      __ j(greater_equal, &argc_reg_has_final_count, Label::kNear);
-      __ movq(argc_reg, Immediate(parameter_count_withouth_receiver));
-      __ bind(&argc_reg_has_final_count);
-    }
-    // Add additional pop count.
-    if (additional_pop_count->IsImmediate()) {
-      DCHECK_EQ(pop_reg, argc_reg);
-      int additional_count = g.ToConstant(additional_pop_count).ToInt32();
-      if (additional_count != 0) {
-        __ addq(pop_reg, Immediate(additional_count));
-      }
-    } else {
-      __ addq(pop_reg, argc_reg);
+    int parameter_count_without_receiver = parameter_count - 1;
+    if (parameter_count_without_receiver != 0) {
+      Label mismatch_return;
+      __ cmpq(argc_reg, Immediate(parameter_count_without_receiver));
+      __ j(greater, &mismatch_return, Label::kNear);
+      __ Ret(parameter_count * kSystemPointerSize, scratch_reg);
+      __ bind(&mismatch_return);
     }
     __ PopReturnAddressTo(scratch_reg);
     __ leaq(rsp, Operand(rsp, pop_reg, times_system_pointer_size,
