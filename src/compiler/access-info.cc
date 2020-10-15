@@ -366,8 +366,10 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
   DCHECK(descriptor.is_found());
   Handle<DescriptorArray> descriptors(map->instance_descriptors(kRelaxedLoad),
                                       isolate());
+  descriptors->Print();
   PropertyDetails const details = descriptors->GetDetails(descriptor);
   int index = descriptors->GetFieldIndex(descriptor);
+  printf("field index %zu %d\n", descriptor.raw_value(), index);
   Representation details_representation = details.representation();
   if (details_representation.IsNone()) {
     // The ICs collect feedback in PREMONOMORPHIC state already,
@@ -442,11 +444,13 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
                               isolate());
   switch (constness) {
     case PropertyConstness::kMutable:
+      printf("mutable\n");
       return PropertyAccessInfo::DataField(
           zone(), receiver_map, std::move(unrecorded_dependencies), field_index,
           details_representation, field_type, field_owner_map, field_map,
           holder);
     case PropertyConstness::kConst:
+      printf("const\n");
       return PropertyAccessInfo::DataConstant(
           zone(), receiver_map, std::move(unrecorded_dependencies), field_index,
           details_representation, field_type, field_owner_map, field_map,
@@ -537,6 +541,7 @@ MinimorphicLoadPropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
 
 PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     Handle<Map> map, Handle<Name> name, AccessMode access_mode) const {
+  printf("AccessInfoFactory::ComputePropertyAccessInfo\n");
   CHECK(name->IsUniqueName());
 
   if (access_mode == AccessMode::kHas && !map->IsJSReceiverMap()) {
@@ -558,12 +563,16 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
   Handle<Map> receiver_map = map;
   MaybeHandle<JSObject> holder;
   while (true) {
+    printf("Looking for it in\n");
+    map->Print();
     // Lookup the named property on the {map}.
     Handle<DescriptorArray> descriptors(map->instance_descriptors(kAcquireLoad),
                                         isolate());
+    descriptors->Print();
     InternalIndex const number =
         descriptors->Search(*name, *map, broker()->is_concurrent_inlining());
     if (number.is_found()) {
+      printf("was found\n");
       PropertyDetails const details = descriptors->GetDetails(number);
       if (access_mode == AccessMode::kStore ||
           access_mode == AccessMode::kStoreInLiteral) {
@@ -581,6 +590,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
       }
       if (details.location() == kField) {
         if (details.kind() == kData) {
+          printf("returning ComputeDataFieldAccessInfo\n");
           return ComputeDataFieldAccessInfo(receiver_map, map, holder, number,
                                             access_mode);
         } else {
@@ -643,6 +653,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
         // The property was not found (access returns undefined or throws
         // depending on the language mode of the load operation.
         // Implemented according to ES6 section 9.1.8 [[Get]] (P, Receiver)
+        printf("null prototype\n");
         return PropertyAccessInfo::NotFound(zone(), receiver_map, holder);
       } else {
         return PropertyAccessInfo::Invalid(zone());
