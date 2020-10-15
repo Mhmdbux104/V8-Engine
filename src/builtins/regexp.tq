@@ -184,7 +184,8 @@ extern enum Flag constexpr 'JSRegExp::Flag' {
   kMultiline,
   kSticky,
   kUnicode,
-  kDotAll
+  kDotAll,
+  kLinear
 }
 
 const kRegExpPrototypeOldFlagGetter: constexpr int31
