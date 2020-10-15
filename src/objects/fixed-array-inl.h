@@ -233,6 +233,7 @@ int BinarySearch(T* array, Name name, int valid_entries,
   // index). After doing the binary search and getting the correct internal
   // index we check to have the index lower than valid_entries, if needed.
   int high = array->number_of_entries() - 1;
+  // TODO(1133527): Use Name::hash() below instead of Name::hash_field().
   uint32_t hash = name.hash_field();
   int limit = high;
 
@@ -285,6 +286,7 @@ template <SearchMode search_mode, typename T>
 int LinearSearch(T* array, Name name, int valid_entries,
                  int* out_insertion_index) {
   if (search_mode == ALL_ENTRIES && out_insertion_index != nullptr) {
+    // TODO(1133527): Use Name::hash() below instead of Name::hash_field().
     uint32_t hash = name.hash_field();
     int len = array->number_of_entries();
     for (int number = 0; number < len; number++) {
