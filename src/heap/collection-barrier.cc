@@ -38,17 +38,26 @@ class BackgroundCollectionInterruptTask : public CancelableTask {
 };
 
 void CollectionBarrier::AwaitCollectionBackground() {
+  base::MutexGuard guard(&mutex_);
+
   if (FirstCollectionRequest()) {
     // This is the first background thread requesting collection, ask the main
     // thread for GC.
     ActivateStackGuardAndPostTask();
   }
 
-  BlockUntilCollected();
+  while (CollectionRequested()) {
+    cond_.Wait(&mutex_);
+  }
 }
 
 void CollectionBarrier::StopTimeToCollectionTimer() {
   base::MutexGuard guard(&mutex_);
+  RequestState old_state = state_.exchange(RequestState::kCollectionStarted,
+                                           std::memory_order_relaxed);
+  USE(old_state);
+  DCHECK(old_state == RequestState::kDefault ||
+         old_state == RequestState::kCollectionRequested);
   time_to_collection_scope_.reset();
 }
 
@@ -60,16 +69,7 @@ void CollectionBarrier::ActivateStackGuardAndPostTask() {
       reinterpret_cast<v8::Isolate*>(isolate));
   taskrunner->PostTask(
       std::make_unique<BackgroundCollectionInterruptTask>(heap_));
-  base::MutexGuard guard(&mutex_);
   time_to_collection_scope_.emplace(isolate->counters()->time_to_collection());
-}
-
-void CollectionBarrier::BlockUntilCollected() {
-  base::MutexGuard guard(&mutex_);
-
-  while (CollectionRequested()) {
-    cond_.Wait(&mutex_);
-  }
 }
 
 }  // namespace internal
