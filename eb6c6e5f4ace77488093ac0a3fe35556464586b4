@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a633615_202ffda3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223559
+      },
+      "writtenOn": "2020-10-15T10:49:41Z",
+      "side": 1,
+      "message": "Thanks for the review, Ulan. I\u0027ve updated the description with an explanation and a link to the tracking issue on our side.\n\nAside: doesn\u0027t `git cl upload` pick up changed commit logs automatically? I had to add `--edit-description`.",
+      "revId": "eb6c6e5f4ace77488093ac0a3fe35556464586b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
