@@ -16,6 +16,24 @@
       "message": "lgtm (% cast in test)",
       "revId": "0041a821ae1d7c0f860c8e02963d655cfb9552ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966e19a7_afcb7a50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-15T09:58:37Z",
+      "side": 1,
+      "message": "Done (cast)",
+      "parentUuid": "8e6e2ba1_86575f60",
+      "revId": "0041a821ae1d7c0f860c8e02963d655cfb9552ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
