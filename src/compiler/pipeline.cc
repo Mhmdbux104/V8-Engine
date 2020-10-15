@@ -1439,7 +1439,8 @@ struct InliningPhase {
         data->specialization_context(),
         data->info()->function_context_specializing()
             ? data->info()->closure()
-            : MaybeHandle<JSFunction>());
+            : MaybeHandle<JSFunction>(),
+        data->dependencies());
     JSNativeContextSpecialization::Flags flags =
         JSNativeContextSpecialization::kNoFlags;
     if (data->info()->bailout_on_uninitialized()) {
