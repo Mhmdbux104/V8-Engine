@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09fc106_7624928f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-15T20:00:45Z",
+      "side": 1,
+      "message": "This is pretty similar to load lane (https://crrev.com/c/2444578) in terms of implementation. There is a bit of funky naming, we are using LoadKind for a StoreLane operation (this is avoid having a UnalignedStore + ProtectedStore + Store), I have a follow-up to rename LoadKind to something more generic, MemoryOpKind?\n\nTobias for machine-operator\nBill for everything",
+      "revId": "5033fb41ced830f79998d3e3f628297581a8b1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
