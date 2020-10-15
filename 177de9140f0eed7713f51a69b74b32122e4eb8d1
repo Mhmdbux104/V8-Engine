@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "38b36a8c_aff152a5",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Thanks! LGTM once the comments are addressed.",
       "revId": "177de9140f0eed7713f51a69b74b32122e4eb8d1",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "5743642e_012f8a51",
         "filename": "src/heap/mark-compact.cc",
@@ -37,10 +38,34 @@
         "endChar": 27
       },
       "revId": "177de9140f0eed7713f51a69b74b32122e4eb8d1",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b375b7e_19fa3c0f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4764,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-15T14:08:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5743642e_012f8a51",
+      "range": {
+        "startLine": 4764,
+        "startChar": 7,
+        "endLine": 4764,
+        "endChar": 27
+      },
+      "revId": "177de9140f0eed7713f51a69b74b32122e4eb8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "ab594917_60a5e8b5",
         "filename": "src/heap/mark-compact.cc",
@@ -60,8 +85,31 @@
         "endChar": 78
       },
       "revId": "177de9140f0eed7713f51a69b74b32122e4eb8d1",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c89d0e_6837b929",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4901,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-15T14:08:15Z",
+      "side": 1,
+      "message": "Done\nAlso needs to adjust GetMaxConcurrency to ensure at least 1 worker is created.",
+      "parentUuid": "ab594917_60a5e8b5",
+      "range": {
+        "startLine": 4901,
+        "startChar": 4,
+        "endLine": 4901,
+        "endChar": 78
+      },
+      "revId": "177de9140f0eed7713f51a69b74b32122e4eb8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
