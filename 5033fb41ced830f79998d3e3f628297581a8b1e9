@@ -16,6 +16,52 @@
       "message": "This is pretty similar to load lane (https://crrev.com/c/2444578) in terms of implementation. There is a bit of funky naming, we are using LoadKind for a StoreLane operation (this is avoid having a UnalignedStore + ProtectedStore + Store), I have a follow-up to rename LoadKind to something more generic, MemoryOpKind?\n\nTobias for machine-operator\nBill for everything",
       "revId": "5033fb41ced830f79998d3e3f628297581a8b1e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788d344f_ac3c321a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3713,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-15T21:40:52Z",
+      "side": 1,
+      "message": "extra break",
+      "range": {
+        "startLine": 3713,
+        "startChar": 6,
+        "endLine": 3713,
+        "endChar": 11
+      },
+      "revId": "5033fb41ced830f79998d3e3f628297581a8b1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346f7110_354c2f43",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2794,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-15T21:40:52Z",
+      "side": 1,
+      "message": "nit: the stack",
+      "range": {
+        "startLine": 2794,
+        "startChar": 43,
+        "endLine": 2794,
+        "endChar": 44
+      },
+      "revId": "5033fb41ced830f79998d3e3f628297581a8b1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
