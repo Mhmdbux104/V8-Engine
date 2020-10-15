@@ -67,6 +67,7 @@ namespace internal {
   V(kUnexpectedLevelAfterReturnFromApiCall,                                   \
     "Unexpected level after return from api call")                            \
   V(kUnexpectedNegativeValue, "Unexpected negative value")                    \
+  V(kUnexpectedAdditionalPopValue, "Unexpected additional pop value")         \
   V(kUnexpectedReturnFromFrameDropper,                                        \
     "Unexpectedly returned from dropping frames")                             \
   V(kUnexpectedReturnFromThrow, "Unexpectedly returned from a throw")         \
