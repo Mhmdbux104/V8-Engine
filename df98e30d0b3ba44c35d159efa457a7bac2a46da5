@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06466b7_2dcfbc56",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-15T11:52:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82013466_0869d7f9",
+      "range": {
+        "startLine": 112,
+        "startChar": 27,
+        "endLine": 112,
+        "endChar": 66
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66e956ae_69a769c4",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-15T08:16:17Z",
       "side": 1,
       "message": "Even if |dependency| is pending, we can set the current node to visible if the dependency is already known to be visible. This is a small optimization, which doesn\u0027t affect correctness.",
+      "range": {
+        "startLine": 142,
+        "startChar": 10,
+        "endLine": 142,
+        "endChar": 33
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a2e4b6_c18b6a22",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-15T11:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66e956ae_69a769c4",
       "range": {
         "startLine": 142,
         "startChar": 10,
@@ -100,6 +148,54 @@
       "writtenOn": "2020-10-15T08:16:17Z",
       "side": 1,
       "message": "I think here we need to distinguish between two cases:\n1) |dependency| is pending (i.e. it is an ancestor of the current node). Then setting the dependency is correct because |current node is visible| implies |dependency is visible|.\n\n2) |dependency| is not pending (i.e. it is in another subtree that was fully processed). In that case we need to follow the dependency chain until we reach a node with resolved visibility or an ancestor node. We need this special handling because the current node may be visible without |dependency| being visible.",
+      "range": {
+        "startLine": 147,
+        "startChar": 17,
+        "endLine": 148,
+        "endChar": 44
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa6f440_de5a2bd1",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-15T11:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ca7efc2_27012c04",
+      "range": {
+        "startLine": 148,
+        "startChar": 21,
+        "endLine": 148,
+        "endChar": 44
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5a1c6c_b20c4ada",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-15T11:52:23Z",
+      "side": 1,
+      "message": "Done. Also added a test that indeed failed.",
+      "parentUuid": "7dc6d0a0_5a6d930d",
       "range": {
         "startLine": 147,
         "startChar": 17,
