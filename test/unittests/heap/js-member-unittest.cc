@@ -2,7 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "include/cppgc/garbage-collected.h"
 #include "include/v8-cppgc.h"
+#include "src/heap/cppgc/visitor.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
@@ -157,6 +159,45 @@ TEST_F(JSMemberTest, EqualityHeterogenous) {
     v8::JSMember<v8::Object> member3(v8_isolate(), local2);
     EXPECT_NE(member2, member3);
     EXPECT_NE(member3, member2);
+  }
+}
+
+namespace {
+
+class GCWithJSMemberRef : public cppgc::GarbageCollected<GCWithJSMemberRef> {
+ public:
+  virtual void Trace(cppgc::Visitor* v) const { v->Trace(v8_object); }
+
+  JSMember<v8::Object> v8_object;
+};
+
+// Must be used on stack.
+class JSVisitorForTesting final : public JSVisitor {
+ public:
+  explicit JSVisitorForTesting(v8::Local<v8::Object> expected_object)
+      : JSVisitor(cppgc::internal::VisitorFactory::CreateKey()),
+        expected_object_(expected_object) {}
+
+  void Visit(const internal::JSMemberBase& ref) final {
+    EXPECT_EQ(ref, expected_object_);
+  }
+
+ private:
+  v8::Local<v8::Object> expected_object_;
+};
+
+}  // namespace
+
+TEST_F(JSMemberTest, JSMemberTrace) {
+  v8::Local<v8::Context> context = v8::Context::New(v8_isolate());
+  v8::Context::Scope context_scope(context);
+  {
+    v8::HandleScope handles(v8_isolate());
+    v8::Local<v8::Object> local =
+        v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
+    v8::JSMember<v8::Object> js_member(v8_isolate(), local);
+    JSVisitorForTesting visitor(local);
+    visitor.Trace(js_member);
   }
 }
 
