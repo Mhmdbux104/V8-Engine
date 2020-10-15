@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb364c0_ff8e0c91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-15T14:44:54Z",
+      "side": 1,
+      "message": "parameters accessors from",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "e9eb88019cad7a38afdee0ebf1bd86651b62d2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "231f625d_49e630fc",
@@ -14,6 +37,23 @@
       "writtenOn": "2020-10-15T14:38:17Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "e9eb88019cad7a38afdee0ebf1bd86651b62d2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d4a3a2_40b25984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-15T14:44:54Z",
+      "side": 1,
+      "message": "lgtm with a nit",
       "revId": "e9eb88019cad7a38afdee0ebf1bd86651b62d2d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
