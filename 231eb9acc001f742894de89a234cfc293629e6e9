@@ -33,6 +33,41 @@
       "message": "The new naming looks good. Could you please add a comment explaining the relationship between IsCompleted and IsValid (see my previous comment)?\n\nFor example, is it true that !IsCompleted() implies IsValid()?  ",
       "revId": "231eb9acc001f742894de89a234cfc293629e6e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78aa514_c28952d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T08:56:19Z",
+      "side": 1,
+      "message": "lgtm.\n\nIsValid looks good to me.\nHave you decided to keep IsCompleted (you suggested replacing it with IsActive)?",
+      "revId": "231eb9acc001f742894de89a234cfc293629e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2959b522_d531cd26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-15T08:56:19Z",
+      "side": 1,
+      "message": "I think it\u0027s not as simple. You can\u0027t check IsCompleted in exchange for checking IsValid. If IsValid is false, calling IsCompleted would currently crash.\nI think we should have IsCompleted return true instead of crashing since IsValid becomes false only after Cancel/Join which should make IsCompleted true.",
+      "parentUuid": "979cb785_b7401369",
+      "revId": "231eb9acc001f742894de89a234cfc293629e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
