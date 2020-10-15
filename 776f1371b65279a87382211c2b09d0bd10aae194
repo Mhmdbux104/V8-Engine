@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11761d9_95b9729c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-15T10:32:19Z",
+      "side": 1,
+      "message": "LGTM, just one question.",
+      "revId": "776f1371b65279a87382211c2b09d0bd10aae194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d52183e_9787b192",
@@ -78,6 +95,23 @@
         "endLine": 78,
         "endChar": 61
       },
+      "revId": "776f1371b65279a87382211c2b09d0bd10aae194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdeafba8_5f747a76",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-15T10:32:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we check {delegate-\u003eShouldYield()} inside this loop, and return if true?",
       "revId": "776f1371b65279a87382211c2b09d0bd10aae194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
