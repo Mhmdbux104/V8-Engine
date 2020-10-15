@@ -39,6 +39,30 @@
       },
       "revId": "9d875f25c674ae9ea17d40e886dc973590d294d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4a57c2_93cc1958",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-15T23:47:25Z",
+      "side": 1,
+      "message": "Good suggestion, this makes it easier to read, and shorter!",
+      "parentUuid": "208366b8_f0a9f4b3",
+      "range": {
+        "startLine": 3013,
+        "startChar": 0,
+        "endLine": 3013,
+        "endChar": 79
+      },
+      "revId": "9d875f25c674ae9ea17d40e886dc973590d294d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
