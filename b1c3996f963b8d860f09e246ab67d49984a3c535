@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "342d537c_6e6afaec",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-16T08:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfb7595_382368e2",
+      "range": {
+        "startLine": 141,
+        "startChar": 3,
+        "endLine": 141,
+        "endChar": 46
+      },
+      "revId": "b1c3996f963b8d860f09e246ab67d49984a3c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ef3801b_4e66e4ac",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-15T14:00:08Z",
       "side": 1,
       "message": "why?",
+      "range": {
+        "startLine": 151,
+        "startChar": 74,
+        "endLine": 152,
+        "endChar": 49
+      },
+      "revId": "b1c3996f963b8d860f09e246ab67d49984a3c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8e2a91_72d4c686",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-16T08:42:28Z",
+      "side": 1,
+      "message": "If you can only depend on ancestors, you will have no cycles and eventually reach a single node that can tell you whether it\u0027s visible or not.",
+      "parentUuid": "8ef3801b_4e66e4ac",
       "range": {
         "startLine": 151,
         "startChar": 74,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5c787c_23c9a5c1",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-16T08:42:28Z",
+      "side": 1,
+      "message": "Done - please have another look at FollowDependencies which now forms the foundation for the other calls.",
+      "parentUuid": "cea0a51e_6b42ed1c",
+      "range": {
+        "startLine": 156,
+        "startChar": 48,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "b1c3996f963b8d860f09e246ab67d49984a3c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd00266_18f7fb16",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-10-15T12:28:17Z",
       "side": 1,
       "message": "The loop that drains the worklist should be somewhere at the top level. E.g. in LiveObjectsForVisibilityIterator::VisitHeapObjectHeader after VisitForVisibility call.\n\nOtherwise, it seems that we have a recursion here:\n\n- VisitForVisibility:\n  - ProcessPendingObjects:\n    - VisitationItem::Process:\n      - Trace:\n        - VisitForVisibility:\n          ...",
+      "range": {
+        "startLine": 517,
+        "startChar": 4,
+        "endLine": 517,
+        "endChar": 28
+      },
+      "revId": "b1c3996f963b8d860f09e246ab67d49984a3c535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e7c927_696b31fc",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-16T08:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd00266_18f7fb16",
       "range": {
         "startLine": 517,
         "startChar": 4,
