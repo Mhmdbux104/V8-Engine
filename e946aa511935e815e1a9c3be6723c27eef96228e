@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6546560e_9a10de18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-16T01:30:03Z",
+      "side": 1,
+      "message": "Ping! :-)\nCan anybody take a look?\nThe latest patch adds support for lazy deoptimization that can happen when a JS function calls a Wasm function that calls JS.",
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
