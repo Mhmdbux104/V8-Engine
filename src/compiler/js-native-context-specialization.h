@@ -125,90 +125,15 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
 
   const StringConstantBase* CreateDelayedStringConstant(Node* node);
 
-  // A triple of nodes that represents a continuation.
-  class ValueEffectControl final {
-   public:
-    ValueEffectControl()
-        : value_(nullptr), effect_(nullptr), control_(nullptr) {}
-    ValueEffectControl(Node* value, Node* effect, Node* control)
-        : value_(value), effect_(effect), control_(control) {}
-
-    Node* value() const { return value_; }
-    Node* effect() const { return effect_; }
-    Node* control() const { return control_; }
-
-   private:
-    Node* value_;
-    Node* effect_;
-    Node* control_;
-  };
-
-  // Construct the appropriate subgraph for property access.
-  ValueEffectControl BuildPropertyAccess(Node* receiver, Node* value,
-                                         Node* context, Node* frame_state,
-                                         Node* effect, Node* control,
-                                         NameRef const& name,
-                                         ZoneVector<Node*>* if_exceptions,
-                                         PropertyAccessInfo const& access_info,
-                                         AccessMode access_mode);
-  ValueEffectControl BuildPropertyLoad(Node* receiver, Node* context,
-                                       Node* frame_state, Node* effect,
-                                       Node* control, NameRef const& name,
-                                       ZoneVector<Node*>* if_exceptions,
-                                       PropertyAccessInfo const& access_info);
-
-  ValueEffectControl BuildPropertyStore(Node* receiver, Node* value,
-                                        Node* context, Node* frame_state,
-                                        Node* effect, Node* control,
-                                        NameRef const& name,
-                                        ZoneVector<Node*>* if_exceptions,
-                                        PropertyAccessInfo const& access_info,
-                                        AccessMode access_mode);
-
-  ValueEffectControl BuildPropertyTest(Node* effect, Node* control,
-                                       PropertyAccessInfo const& access_info);
-
-  // Helpers for accessor inlining.
-  Node* InlinePropertyGetterCall(Node* receiver, Node* context,
-                                 Node* frame_state, Node** effect,
-                                 Node** control,
-                                 ZoneVector<Node*>* if_exceptions,
-                                 PropertyAccessInfo const& access_info);
-  void InlinePropertySetterCall(Node* receiver, Node* value, Node* context,
-                                Node* frame_state, Node** effect,
-                                Node** control,
-                                ZoneVector<Node*>* if_exceptions,
-                                PropertyAccessInfo const& access_info);
-  Node* InlineApiCall(Node* receiver, Node* holder, Node* frame_state,
-                      Node* value, Node** effect, Node** control,
-                      SharedFunctionInfoRef const& shared_info,
-                      FunctionTemplateInfoRef const& function_template_info);
-
-  // Construct the appropriate subgraph for element access.
-  ValueEffectControl BuildElementAccess(Node* receiver, Node* index,
-                                        Node* value, Node* effect,
-                                        Node* control,
-                                        ElementAccessInfo const& access_info,
-                                        KeyedAccessMode const& keyed_mode);
-
   // Construct appropriate subgraph to load from a String.
   Node* BuildIndexedStringLoad(Node* receiver, Node* index, Node* length,
                                Node** effect, Node** control,
                                KeyedAccessLoadMode load_mode);
 
-  // Construct appropriate subgraph to extend properties backing store.
-  Node* BuildExtendPropertiesBackingStore(const MapRef& map, Node* properties,
-                                          Node* effect, Node* control);
-
   // Construct appropriate subgraph to check that the {value} matches
   // the previously recorded {name} feedback.
   Node* BuildCheckEqualsName(NameRef const& name, Node* value, Node* effect,
                              Node* control);
-
-  // Checks if we can turn the hole into undefined when loading an element
-  // from an object with one of the {receiver_maps}; sets up appropriate
-  // code dependencies and might use the array protector cell.
-  bool CanTreatHoleAsUndefined(ZoneVector<Handle<Map>> const& receiver_maps);
 
   void RemoveImpossibleReceiverMaps(
       Node* receiver, ZoneVector<Handle<Map>>* receiver_maps) const;
