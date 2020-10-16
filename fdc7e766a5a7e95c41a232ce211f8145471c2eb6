@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae8ce63_3f356c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-16T06:09:43Z",
+      "side": 1,
+      "message": "V8 eng reviewers PTAL, since moving to using Abseil is IMO an eng review decision.\n\nThis will allow nice things like https://chromium-review.googlesource.com/c/v8/v8/+/2476318",
+      "revId": "fdc7e766a5a7e95c41a232ce211f8145471c2eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
