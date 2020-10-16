@@ -16,6 +16,46 @@
       "message": "Also had to Flush main thread worklist to make work visible. PTAnL?",
       "revId": "3a2c1ae86fc7991520d4f9ef68c030d1af9fd286",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264e20ad_0a447b2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-16T08:49:25Z",
+      "side": 1,
+      "message": "PS5 lgtm",
+      "revId": "3a2c1ae86fc7991520d4f9ef68c030d1af9fd286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724afdba_34fd9f99",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4965,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-16T08:49:25Z",
+      "side": 1,
+      "message": "Wow, this is subtle!\n\nI guess it is needed because in the Join() call below, the main thread gets some other local worklist, so the local segments of kMainThreadTask are not visible.\n\nCould you please add a comment about it? Otherwise, it looks like a redundant call.\n\nFor the full GC this is not a problem because we have explicit calls that drain the worklist on the main thread.",
+      "range": {
+        "startLine": 4965,
+        "startChar": 6,
+        "endLine": 4965,
+        "endChar": 49
+      },
+      "revId": "3a2c1ae86fc7991520d4f9ef68c030d1af9fd286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
