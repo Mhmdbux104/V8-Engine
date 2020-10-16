@@ -70,6 +70,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf739ee6_e59fb847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2020-10-16T17:18:50Z",
+      "side": 1,
+      "message": "I responded to the v8-dev email; I\u0027d like to understand a bit more of what the plan is for Abseil usage, how we\u0027re going to get from here to there, etc, before LGTM\u0027ing this change.",
+      "revId": "fdc7e766a5a7e95c41a232ce211f8145471c2eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9e64221_810e6615",
