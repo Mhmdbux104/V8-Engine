@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "464c5ca4_2df588dc",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,33 @@
       "side": 1,
       "message": "After reading https://www.w3.org/TR/wasm-js-api-1/#towebassemblyvalue, seems the i32, f32 and f64 cases have semantics that already exist in JavaScript (ToInt32 and ToNumber). Therefore I think that the overall choice of operators from RepresentationChanger is correct for the Wasm use case too.",
       "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "950245b9_c07b4fc1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3572,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "Is the param_count not necessary anymore?",
+      "range": {
+        "startLine": 3572,
+        "startChar": 10,
+        "endLine": 3572,
+        "endChar": 21
+      },
+      "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "fff7221d_62be8c1d",
         "filename": "src/compiler/simplified-lowering.cc",
@@ -37,10 +61,34 @@
         "endChar": 62
       },
       "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d6ad38_3f943346",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "@Paolo - ping",
+      "parentUuid": "fff7221d_62be8c1d",
+      "range": {
+        "startLine": 1832,
+        "startChar": 22,
+        "endLine": 1832,
+        "endChar": 62
+      },
+      "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "2bbe6b8c_151de1c5",
         "filename": "src/compiler/simplified-lowering.cc",
@@ -60,10 +108,10 @@
         "endChar": 32
       },
       "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "ab57de5d_5de1b1d3",
         "filename": "src/compiler/simplified-lowering.cc",
@@ -84,10 +132,10 @@
         "endChar": 32
       },
       "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b891db61_990de654",
         "filename": "src/compiler/simplified-lowering.cc",
@@ -108,8 +156,7 @@
         "endChar": 32
       },
       "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,276 @@
       "message": "Ping! :-)\nCan anybody take a look?\nThe latest patch adds support for lazy deoptimization that can happen when a JS function calls a Wasm function that calls JS.",
       "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5cd1dd_114850dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "Sorry for the delayed review!\n\nsrc/compiler/* mostly LGTM from my side, except for a couple of nits and suggestions. PTAL at the comment in simplified-lowering.cc which looks like a copy-paste mistake. I went through the whole review, but I\u0027m not an owner of the other folders, so it would be nice if someone else can take a look too.\n\nAlso, please go through the TODOs that you\u0027ve added once more and make sure they have descriptive comments associated, thanks!\n\nAs a general question, what is the test coverage of this feature?",
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60b2ba6_cc694ff3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4036,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "nit: can we use an existing constant instead of the hard-coded number and remove the comment?",
+      "range": {
+        "startLine": 4036,
+        "startChar": 33,
+        "endLine": 4036,
+        "endChar": 34
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170f2836_7a9a81f2",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "nit: No need of the else clause, this will save us 1 level of indentation.",
+      "range": {
+        "startLine": 3225,
+        "startChar": 4,
+        "endLine": 3225,
+        "endChar": 8
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089da971_3b87aef7",
+        "filename": "src/compiler/frame-states.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "nit: this function seems to have a lot in common with CreateBuiltinContinuationFrameStateCommon, besides the extra `signature` parameter and the way we create the state_info. Could we honour those common parts by refactoring with some code reuse? E.g. you could keep the two methods with their current names and parameters to keep the code readable as it is now, but also add a third, helper method, which has an extra parameter `const Signature\u003cwasm::ValueType\u003e* signature \u003d nullptr` and based on the value of it, calls either `CreateFrameStateFunctionInfo` or `CreateJSToWasmFrameStateFunctionInfo`, WDYT?",
+      "range": {
+        "startLine": 136,
+        "startChar": 11,
+        "endLine": 136,
+        "endChar": 69
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5515aae_e4004763",
+        "filename": "src/compiler/frame-states.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "nit: If signature is guaranteed to be !\u003d nullptr, please add a `CHECK_NOT_NULL(signature)` before the return.",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 10
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5bfe4d_441e0a52",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "Just for my own information, what is the background of this question?",
+      "range": {
+        "startLine": 3477,
+        "startChar": 5,
+        "endLine": 3477,
+        "endChar": 9
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbae975_8bea4769",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "If such a failure is expected, then please remove the DCHECK.",
+      "range": {
+        "startLine": 163,
+        "startChar": 7,
+        "endLine": 163,
+        "endChar": 11
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a799db_fb08b0ab",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "nit: please check this with !\u003d 0, otherwise one might get confused it\u0027s a boolean (as I did).",
+      "range": {
+        "startLine": 2652,
+        "startChar": 6,
+        "endLine": 2652,
+        "endChar": 21
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378b227f_23cdd0ed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6459,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "nit: Please add some comments describing the semantics of this method and the CanTransformFast.",
+      "range": {
+        "startLine": 6459,
+        "startChar": 7,
+        "endLine": 6459,
+        "endChar": 32
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55c170f_a21d62ff",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6531,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "nit: wasm_param_count or similar could be a more descriptive name.",
+      "range": {
+        "startLine": 6531,
+        "startChar": 14,
+        "endLine": 6531,
+        "endChar": 24
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d4e904_b4d2f3fd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6569,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "nit: again, please check with (wasm_param_count \u003e 0).",
+      "range": {
+        "startLine": 6569,
+        "startChar": 29,
+        "endLine": 6569,
+        "endChar": 39
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b02bfb3_826d7796",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T07:56:30Z",
+      "side": 1,
+      "message": "If the TODO is not to be addressed in this CL, please add some description to it. Same below.",
+      "range": {
+        "startLine": 253,
+        "startChar": 58,
+        "endLine": 253,
+        "endChar": 62
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
