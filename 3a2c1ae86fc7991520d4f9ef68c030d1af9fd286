@@ -56,6 +56,30 @@
       },
       "revId": "3a2c1ae86fc7991520d4f9ef68c030d1af9fd286",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0a8605_63507721",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4965,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-16T14:00:22Z",
+      "side": 1,
+      "message": "The first worker will have task_id \u003d\u003d 0 so that shouldn\u0027t be an issue. However, if GlobalPoolSize() \u003d\u003d 0, we might not schedule any worker even though the local worklist for task_id\u003d\u003d0 is non-empty.\nAdded comment.",
+      "parentUuid": "724afdba_34fd9f99",
+      "range": {
+        "startLine": 4965,
+        "startChar": 6,
+        "endLine": 4965,
+        "endChar": 49
+      },
+      "revId": "3a2c1ae86fc7991520d4f9ef68c030d1af9fd286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
