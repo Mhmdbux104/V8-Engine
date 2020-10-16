@@ -68,6 +68,59 @@
       "parentUuid": "979cb785_b7401369",
       "revId": "231eb9acc001f742894de89a234cfc293629e6e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbf93dc_6d135d4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-16T17:55:44Z",
+      "side": 1,
+      "message": "Thanks, committing!",
+      "revId": "231eb9acc001f742894de89a234cfc293629e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac753ecf_06b7a2e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-16T17:55:44Z",
+      "side": 1,
+      "message": "Oups missed this comment. I added more comment to highlight the difference.",
+      "parentUuid": "2959b522_d531cd26",
+      "revId": "231eb9acc001f742894de89a234cfc293629e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7b0b93_f001621f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-16T17:55:44Z",
+      "side": 1,
+      "message": "Since IsCompleted() is also in base, I\u0027d like input from gab (OOO).\nIn the mean time, IsValid hopefully clears some confusion.",
+      "parentUuid": "a78aa514_c28952d7",
+      "revId": "231eb9acc001f742894de89a234cfc293629e6e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
