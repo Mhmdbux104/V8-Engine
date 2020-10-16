@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29c9269_48d85f0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-16T15:14:54Z",
+      "side": 1,
+      "message": "LGTM, but I see a few more copies of the \"rounding problems\" comment...",
+      "revId": "2c5f5a9c229fe8db6015aa917e206d7f84fed89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76321e0a_e49cd186",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-16T15:14:54Z",
+      "side": 1,
+      "message": "what about this check?",
+      "range": {
+        "startLine": 197,
+        "startChar": 6,
+        "endLine": 197,
+        "endChar": 70
+      },
+      "revId": "2c5f5a9c229fe8db6015aa917e206d7f84fed89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e80375d_37670eea",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-16T15:14:54Z",
+      "side": 1,
+      "message": "and this?",
+      "range": {
+        "startLine": 219,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 71
+      },
+      "revId": "2c5f5a9c229fe8db6015aa917e206d7f84fed89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08891ab0_103fee1e",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-16T15:14:54Z",
+      "side": 1,
+      "message": "and this?",
+      "range": {
+        "startLine": 248,
+        "startChar": 6,
+        "endLine": 248,
+        "endChar": 70
+      },
+      "revId": "2c5f5a9c229fe8db6015aa917e206d7f84fed89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d24e3ec_3858760d",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-16T15:14:54Z",
+      "side": 1,
+      "message": "and this?",
+      "range": {
+        "startLine": 282,
+        "startChar": 6,
+        "endLine": 282,
+        "endChar": 71
+      },
+      "revId": "2c5f5a9c229fe8db6015aa917e206d7f84fed89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238e3a37_ac1d13ae",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-16T15:14:54Z",
+      "side": 1,
+      "message": "This looks like it\u0027s probably safe.",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 51
+      },
+      "revId": "2c5f5a9c229fe8db6015aa917e206d7f84fed89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
