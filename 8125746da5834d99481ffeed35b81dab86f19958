@@ -68,6 +68,24 @@
       "parentUuid": "4973fb1f_6f6f5248",
       "revId": "8125746da5834d99481ffeed35b81dab86f19958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df05d99_8e6475f8",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-16T16:15:42Z",
+      "side": 1,
+      "message": "Actually, I switched this to \"Object.defineProperty\", so it\u0027s a real constant (cannot be overwritten, if I understand JS correctly).",
+      "parentUuid": "427ecb6e_d9f59e1b",
+      "revId": "8125746da5834d99481ffeed35b81dab86f19958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
