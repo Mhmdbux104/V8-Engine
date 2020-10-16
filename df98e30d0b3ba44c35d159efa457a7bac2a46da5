@@ -749,6 +749,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66de67dd_da2c52c6",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-16T11:18:25Z",
+      "side": 1,
+      "message": "This is a general marker so that we don\u0027t visit a node more than once. It\u0027s not really related to SCC but generally to graph traversal.\n\nI added:\n    // Avoid traversing into already visited subgraphs and just update the state\n    // based on a previous result.\n\nLMK if you wanted something different.",
+      "parentUuid": "602d3197_1c033cda",
+      "range": {
+        "startLine": 489,
+        "startChar": 6,
+        "endLine": 489,
+        "endChar": 13
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d57dc49b_fd4f9dc9",

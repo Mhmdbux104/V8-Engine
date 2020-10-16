@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a777c6f_db642aa4",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-16T11:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "962def2b_4ba699b9",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "d7ec8ced1712a7d6aa6eb9d93b61ec2361a112f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d762a760_5fc6d6b1",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-16T09:49:06Z",
       "side": 1,
       "message": "DCHECK(IsVisited())?",
+      "range": {
+        "startLine": 134,
+        "startChar": 16,
+        "endLine": 134,
+        "endChar": 25
+      },
+      "revId": "d7ec8ced1712a7d6aa6eb9d93b61ec2361a112f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669faffb_bd28716c",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-16T11:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d762a760_5fc6d6b1",
       "range": {
         "startLine": 134,
         "startChar": 16,
@@ -141,6 +189,30 @@
       "writtenOn": "2020-10-16T09:49:06Z",
       "side": 1,
       "message": "nit: Are these intentional or leftover?\n(asking because some calls set the arg to true while others use the default false)",
+      "range": {
+        "startLine": 283,
+        "startChar": 28,
+        "endLine": 283,
+        "endChar": 32
+      },
+      "revId": "d7ec8ced1712a7d6aa6eb9d93b61ec2361a112f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "095e0b3d_6ecddee7",
+        "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-16T11:18:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05777e15_3c58e168",
       "range": {
         "startLine": 283,
         "startChar": 28,
