@@ -3179,7 +3179,7 @@ void CompilationStateImpl::PublishDetectedFeatures(Isolate* isolate) {
 }
 
 void CompilationStateImpl::ScheduleCompileJobForNewUnits() {
-  if (current_compile_job_ && current_compile_job_->IsRunning()) {
+  if (current_compile_job_ && current_compile_job_->IsValid()) {
     current_compile_job_->NotifyConcurrencyIncrease();
     return;
   }
