@@ -4060,7 +4060,15 @@ void BytecodeGraphBuilder::BuildUpdateInterruptBudget(int delta) {
 
   // Keep uses of this in sync with Ignition's UpdateInterruptBudget.
   int delta_with_current_bytecode =
-      delta - bytecode_iterator().current_bytecode_size();
+      (delta - bytecode_iterator().current_bytecode_size());
+  if (delta_with_current_bytecode > 0) {
+    delta_with_current_bytecode = std::max(
+        1, delta_with_current_bytecode / FLAG_budget_scale_factor_for_top_tier);
+  } else {
+    delta_with_current_bytecode =
+        std::min(-1, delta_with_current_bytecode /
+                         FLAG_budget_scale_factor_for_top_tier);
+  }
   NewNode(simplified()->UpdateInterruptBudget(delta_with_current_bytecode),
           feedback_cell_node());
 }

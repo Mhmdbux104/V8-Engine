@@ -226,7 +226,8 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   if (function.ActiveTierIsTurbofan()) {
     return OptimizationReason::kDoNotOptimize;
   }
-  if (V8_UNLIKELY(FLAG_turboprop) && function.ActiveTierIsTurboprop()) {
+  if (V8_UNLIKELY(FLAG_turboprop) &&
+      (function.ActiveTierIsTurboprop() && !FLAG_turboprop_as_midtier)) {
     // TODO(turboprop): Implement tier up from Turboprop.
     return OptimizationReason::kDoNotOptimize;
   }
