@@ -33,6 +33,24 @@
       "message": "lgtm, thanks!\n\nIf we have a script that runs at the start of each fuzzer test, we could also overwrite the |os| property: globalThis.os \u003d {};\n\nI don\u0027t have strong preference here.",
       "revId": "3f15e18db4b5be5ffcfb086f65b3e4156d5142de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71312dac_c6b9d40a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-16T09:56:43Z",
+      "side": 1,
+      "message": "We have several for different fuzzers. It\u0027d be fine for just improving one of those fuzzers. But here I find it harmful to potentially get to these methods. Therefore this ensures it works for all fuzzers, including fuzzilli.",
+      "parentUuid": "680829f2_1ed348e4",
+      "revId": "3f15e18db4b5be5ffcfb086f65b3e4156d5142de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
