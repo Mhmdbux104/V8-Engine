@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3634cbf_9ef38568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-10-16T12:39:12Z",
+      "side": 1,
+      "message": "Can you PTAL at src/snapshot and src/compile-dispatcher?",
+      "revId": "01283b5aed9595e4966100c643d212386ba1f5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
