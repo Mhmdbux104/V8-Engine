@@ -16,6 +16,23 @@
       "message": "V8 eng reviewers PTAL, since moving to using Abseil is IMO an eng review decision.\n\nThis will allow nice things like https://chromium-review.googlesource.com/c/v8/v8/+/2476318",
       "revId": "fdc7e766a5a7e95c41a232ce211f8145471c2eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4ab782_e72edab3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-10-16T07:18:09Z",
+      "side": 1,
+      "message": "Looks like you need to add Abseil to node-ci as well. It addresses dependencies via absolute path. Victor could probably help you with this if you don\u0027t know how.\n\nOtherwise LGTM.",
+      "revId": "fdc7e766a5a7e95c41a232ce211f8145471c2eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
