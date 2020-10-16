@@ -2434,6 +2434,19 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                   prototype->map().LastAdded().as_int());
       }
 
+      // TODO(mbid): This really belongs to the other flag getters further up,
+      // but so as to not change the indices of several important methods (e.g.
+      // exec), we only set it now.
+      // TODO(mbid): We should only do this if with
+      // --enable-experimental-regexp-engine, but it appears flags are not
+      // available yet when this is called.
+      //
+      // if (FLAG_enable_experimental_regexp_engine) {
+      if (true) {
+        SimpleInstallGetter(isolate_, prototype, factory->linear_string(),
+                            Builtins::kRegExpPrototypeLinearGetter, true);
+      }
+
       Handle<Map> prototype_map(prototype->map(), isolate());
       Map::SetShouldBeFastPrototypeMap(prototype_map, true, isolate_);
 
