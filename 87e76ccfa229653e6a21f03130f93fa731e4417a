@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918f8b16_0cff2926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-16T15:09:47Z",
+      "side": 1,
+      "message": "Not mergeable yet, mostly looking for advice on two issues:\n- I\u0027ve updated v8heapconst.py with the output of mkgrokdump.py. Is it expected that this has to be done given the changes in this CL? The last line in v8heapconst.py is probably not what we want (\"non-shipping build\"), but I don\u0027t know how to make mkgrodump.py output the dump for a shipping build.\n- Regexp objects have a new field to probe the \u0027linear\u0027 flag.  I\u0027ve tried adding the corresponding getter to the regexp prototype under the condition that we run with --enable-experimental-regexp-engine, but it appears that flags can\u0027t be checked in Genesis::InitializeGlobal (in init/bootstrapper.cc) already.  (It\u0027s run at compile time, right?)  What should be done about this? I think one option might be to have the torque \u0027linear\u0027 getter return undefined unless the experimental engine is enabled.  But is a getter that always returns undefined really indistinguishable from no getter at all?",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
