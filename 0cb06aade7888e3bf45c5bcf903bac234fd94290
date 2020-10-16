@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cc3cf7_63e97bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T09:57:37Z",
+      "side": 1,
+      "message": "Hi everyone, PTAL at this idea that got suggested by Yuki Shiino as part of https://chromium-review.googlesource.com/c/chromium/src/+/2465849, thanks!",
+      "revId": "0cb06aade7888e3bf45c5bcf903bac234fd94290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
