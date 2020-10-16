@@ -104,6 +104,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4944857a_428c42b0",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-16T09:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c64d69_055a1be3",
+      "range": {
+        "startLine": 266,
+        "startChar": 4,
+        "endLine": 266,
+        "endChar": 6
+      },
+      "revId": "d7ec8ced1712a7d6aa6eb9d93b61ec2361a112f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05777e15_3c58e168",
