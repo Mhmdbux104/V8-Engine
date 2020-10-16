@@ -51,6 +51,40 @@
       "parentUuid": "aa4ab782_e72edab3",
       "revId": "fdc7e766a5a7e95c41a232ce211f8145471c2eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacbcf33_5c6fc630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-16T08:53:35Z",
+      "side": 1,
+      "message": "LGTM with one question.",
+      "revId": "fdc7e766a5a7e95c41a232ce211f8145471c2eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e64221_810e6615",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-16T08:53:35Z",
+      "side": 1,
+      "message": "Just to check, presumably this picks up the chromium/third_party/abseil when build_with_chromium \u003d\u003d true ?",
+      "revId": "fdc7e766a5a7e95c41a232ce211f8145471c2eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
