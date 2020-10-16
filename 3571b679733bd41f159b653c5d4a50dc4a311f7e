@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74bc7892_5aedb2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-16T09:58:55Z",
+      "side": 1,
+      "message": "Hello Jakob,\n\nJust a quick comment driving-by, it\u0027s really good to see the code-size issues resolved with this patch!\n\nThanks,\nPierre",
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77500480_d9d04812",
@@ -134,6 +151,23 @@
         "endLine": 598,
         "endChar": 49
       },
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564e5166_c925e490",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-16T09:58:55Z",
+      "side": 1,
+      "message": "It would be good to use `UseScratchRegisterScope temps` here and acquire the `ip0` register with `scratch \u003d temps.AcquireX()`, just to make sure the assembler doesn\u0027t use it. If it needs another scratch register it\u0027ll use `ip1`.\n\nIn this instance, I think it\u0027s actually safe. `LoadEntryFromBuiltinIndex` could in theory need an extra scratch to register to materialize the address, if `builtin_entry_slot_offset` gets out of range:\n\n```\nLdr(destination,\n    MemOperand(kRootRegister,\n               IsolateData::builtin_entry_slot_offset(builtin_index)));\n```\n\nBut it would be OK, since it would clobber `ip0` to materialize the address before writing to it as the destination.\n\nThat being said, using the scope helps prevent this sort of bug in the future, if somebody changes `LoadEntryFromBuiltinIndex` to do something more involved.",
       "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
