@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4095dd99_7ee0b07b",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-16T11:20:00Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "dc08be4a717669c90f54284138d2e81c9bdc33b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1906d04_e2b59694",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-16T11:20:00Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 10
+      },
+      "revId": "dc08be4a717669c90f54284138d2e81c9bdc33b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc421d42_74925ac2",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-16T11:20:00Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 10
+      },
+      "revId": "dc08be4a717669c90f54284138d2e81c9bdc33b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9af409_c867e971",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-16T11:20:00Z",
+      "side": 1,
+      "message": "ca we move it to the |then| branch below and remove UnmarkPending from the |else| branch?",
+      "range": {
+        "startLine": 556,
+        "startChar": 0,
+        "endLine": 556,
+        "endChar": 24
+      },
+      "revId": "dc08be4a717669c90f54284138d2e81c9bdc33b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
