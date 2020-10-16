@@ -16,6 +16,41 @@
       "message": "Hi Zhi An,\n\nThis CL implements i32x4_dot_i16x8_s on mips platform, PTAL, thanks!\n\nAnd if this CL is okay, I will land it after the ia32 and x64\u0027s CL.\n\nThanks!",
       "revId": "20c3c41714e46dea1d864c08555d425867a660de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59e72b6_55b7e3c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-16T18:26:15Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "20c3c41714e46dea1d864c08555d425867a660de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa64a21d_a6d8a88e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-16T18:26:15Z",
+      "side": 1,
+      "message": "Perfect, the ia32 cls are merged, you can submit these too, thanks!",
+      "parentUuid": "0a694b40_d11c0dbf",
+      "revId": "20c3c41714e46dea1d864c08555d425867a660de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
