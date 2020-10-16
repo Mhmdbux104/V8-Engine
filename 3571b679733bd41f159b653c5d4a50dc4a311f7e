@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "984a1b57_5b9434ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-16T07:06:04Z",
+      "side": 1,
+      "message": "Thanks all! Paolo, sorry for the late add, forgot to do it before. Will address final comments and land on Monday.",
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77500480_d9d04812",
