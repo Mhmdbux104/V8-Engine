@@ -16,6 +16,29 @@
       "message": "The diff is pretty big, majority is copy pasting a portion of the TwoByteOpcodeInstruction into the new ThreeByteOpcodeInstruction, then unindenting a remaining portion of TwoByteOpcodeInstruction.",
       "revId": "9f1eeffe6b958a0c366d78bb218db3ccf44d9a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91f2990_124f3289",
+        "filename": "src/diagnostics/x64/disasm-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-16T00:27:02Z",
+      "side": 1,
+      "message": "Maybe a comment here that these are handled in the 3 byte method below.",
+      "range": {
+        "startLine": 1836,
+        "startChar": 0,
+        "endLine": 1836,
+        "endChar": 28
+      },
+      "revId": "9f1eeffe6b958a0c366d78bb218db3ccf44d9a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
