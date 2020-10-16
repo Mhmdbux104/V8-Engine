@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "3f15e18db4b5be5ffcfb086f65b3e4156d5142de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "680829f2_1ed348e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-16T09:22:50Z",
+      "side": 1,
+      "message": "lgtm, thanks!\n\nIf we have a script that runs at the start of each fuzzer test, we could also overwrite the |os| property: globalThis.os \u003d {};\n\nI don\u0027t have strong preference here.",
+      "revId": "3f15e18db4b5be5ffcfb086f65b3e4156d5142de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
