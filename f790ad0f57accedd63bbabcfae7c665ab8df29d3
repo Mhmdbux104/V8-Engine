@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb262ab_1d8991a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-16T18:40:26Z",
+      "side": 1,
+      "message": "ptal.\n\nI noticed while working on compaction that concurrent marking/sweeping wasn\u0027t enabled.\nEnabling it revealed a couple other issues.",
+      "revId": "f790ad0f57accedd63bbabcfae7c665ab8df29d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
