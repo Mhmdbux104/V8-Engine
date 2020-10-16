@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e202b137_072b89f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-16T08:53:13Z",
+      "side": 1,
+      "message": "Hi Marja, it\u0027s a bit hard to review this without knowing how the story continues. Could you give a semi-high-level sketch of the entirety of your intended changes? Perhaps in a Google doc.",
+      "revId": "d751f1193ee9c32706f69b8ee911100595c229ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
