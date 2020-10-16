@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02c33cb_007078a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-16T16:42:57Z",
+      "side": 1,
+      "message": "dinfuehr: PTAL\nmslekova: PTAL at use of stack overflow check\n          (nothing really changed here compared to the old CL)\nsolanes: PTAL at LocalHeap \u0026 LocalIsolate stuff\nulan: FYI, this is the CL using the LocalIsolate\u0027s stack limit.",
+      "revId": "cf0684f536d6dffbf045a90764ba3d3ab91f46d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
