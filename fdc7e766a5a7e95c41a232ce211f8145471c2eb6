@@ -33,6 +33,24 @@
       "message": "Looks like you need to add Abseil to node-ci as well. It addresses dependencies via absolute path. Victor could probably help you with this if you don\u0027t know how.\n\nOtherwise LGTM.",
       "revId": "fdc7e766a5a7e95c41a232ce211f8145471c2eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539e8f60_70a6d825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-10-16T07:53:43Z",
+      "side": 1,
+      "message": "Done: https://chromium-review.googlesource.com/c/v8/node-ci/+/2478662 😊",
+      "parentUuid": "aa4ab782_e72edab3",
+      "revId": "fdc7e766a5a7e95c41a232ce211f8145471c2eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
