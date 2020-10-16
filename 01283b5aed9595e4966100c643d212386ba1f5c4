@@ -16,6 +16,23 @@
       "message": "Can you PTAL at src/snapshot and src/compile-dispatcher?",
       "revId": "01283b5aed9595e4966100c643d212386ba1f5c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb4b8dc7_4198cc73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-16T12:44:09Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "01283b5aed9595e4966100c643d212386ba1f5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
