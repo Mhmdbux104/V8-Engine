@@ -22,6 +22,30 @@
       },
       "revId": "ce38a0679ba29fcbb6a638e6dc1f26f174b20ba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f4ee9a_cf73e92d",
+        "filename": "include/v8config.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-16T12:39:12Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! In this particular case, with the current usage of V8_ENABLE_FP_PARAMS_IN_C_LINKAGE, I believe this is not an issue, because the new macro is used only in V8 internal source files (not headers), which are already compiled when the embedder uses V8 as a library.",
+      "parentUuid": "7e940cd2_e2ac6b2f",
+      "range": {
+        "startLine": 490,
+        "startChar": 12,
+        "endLine": 490,
+        "endChar": 30
+      },
+      "revId": "ce38a0679ba29fcbb6a638e6dc1f26f174b20ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
