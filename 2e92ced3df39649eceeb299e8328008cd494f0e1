@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8090ef40_b10b04ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-16T22:56:01Z",
+      "side": 1,
+      "message": "Georg for machine-operator OWNERS\nBill for everything\nPtal, thanks!",
+      "revId": "2e92ced3df39649eceeb299e8328008cd494f0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
