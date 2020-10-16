@@ -46,6 +46,30 @@
       },
       "revId": "ce38a0679ba29fcbb6a638e6dc1f26f174b20ba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1572530_8cc3211b",
+        "filename": "include/v8config.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-16T12:42:55Z",
+      "side": 1,
+      "message": "I see, thanks for clarification.  Should we then move this code into a v8 internal header file, instead of having it in the public API?",
+      "parentUuid": "b9f4ee9a_cf73e92d",
+      "range": {
+        "startLine": 490,
+        "startChar": 12,
+        "endLine": 490,
+        "endChar": 30
+      },
+      "revId": "ce38a0679ba29fcbb6a638e6dc1f26f174b20ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
