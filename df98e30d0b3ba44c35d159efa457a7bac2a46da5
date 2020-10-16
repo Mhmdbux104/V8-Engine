@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75982214_782cf94f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-16T09:49:06Z",
+      "side": 1,
+      "message": "I meant configurable as in let the user (JS dev) choose whether to view these hidden nodes or not. On our end, implementing that would be almost trivial.\nHowever, if it has no view to JS devs, then there\u0027s no reason to do it.\nThanks for the clarification.",
+      "parentUuid": "8f90d164_ebdaab10",
+      "range": {
+        "startLine": 10,
+        "startChar": 59,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07b0089a_bceba693",
@@ -394,6 +418,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0940a3_5e476133",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-16T09:49:06Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "70162b0b_afe75b56",
+      "range": {
+        "startLine": 147,
+        "startChar": 41,
+        "endLine": 147,
+        "endChar": 53
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ca7efc2_27012c04",
@@ -679,6 +727,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "602d3197_1c033cda",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-16T09:49:06Z",
+      "side": 1,
+      "message": "Unless I misunderstood the code, I think this branch here is the one the guarantees you don\u0027t iterate over SCCs more than once. That\u0027s what I meant.",
+      "parentUuid": "a62e51d1_fa8129a1",
+      "range": {
+        "startLine": 489,
+        "startChar": 6,
+        "endLine": 489,
+        "endChar": 13
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d57dc49b_fd4f9dc9",
         "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
         "patchSetId": 19
@@ -761,6 +833,30 @@
       "side": 1,
       "message": "That\u0027s V8\u0027s API design: No internal types are exposed on the API but instead it\u0027s safe to reinterpret_cast\u003c\u003e between internal and external versions.",
       "parentUuid": "3bd6c74b_1ea2f326",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "df98e30d0b3ba44c35d159efa457a7bac2a46da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce4ca8e_2ce19462",
+        "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-16T09:49:06Z",
+      "side": 1,
+      "message": "Still not sure I understand why it\u0027s safe (or why the internal type can\u0027t inherit from the external type), but this is irrelevant to this CL and we can discuss it offline.",
+      "parentUuid": "900b1071_0e352f5d",
       "range": {
         "startLine": 61,
         "startChar": 6,
