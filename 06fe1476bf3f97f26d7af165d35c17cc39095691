@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e154043_852e4cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2020-10-17T02:11:45Z",
+      "side": 1,
+      "message": "This is the next Import Assertions CR.\n\nThanks!",
+      "revId": "06fe1476bf3f97f26d7af165d35c17cc39095691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
