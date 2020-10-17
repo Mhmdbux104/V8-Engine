@@ -16,6 +16,29 @@
       "message": "ptal.\n\nI noticed while working on compaction that concurrent marking/sweeping wasn\u0027t enabled.\nEnabling it revealed a couple other issues.",
       "revId": "f790ad0f57accedd63bbabcfae7c665ab8df29d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df1ff54_607d572f",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-17T11:08:53Z",
+      "side": 1,
+      "message": "To clarify, I think in the long term we should have a way for v8 to tell Oilpan that it wants an atomic gc. That is currently not supported by the HeapEmbedderTracer api. I think our best course of action would be to submit workarounds for now and change (or remove) the api after switching blink to the new library.",
+      "range": {
+        "startLine": 585,
+        "startChar": 22,
+        "endLine": 585,
+        "endChar": 37
+      },
+      "revId": "f790ad0f57accedd63bbabcfae7c665ab8df29d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
