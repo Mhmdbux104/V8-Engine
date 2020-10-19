@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52fb148_2e615c7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-19T13:33:40Z",
+      "side": 1,
+      "message": "Creating reland and marking as work in progress to test things out. No need to review yet.",
+      "revId": "e412c4c1004c2cf8285d36e956f8a22d6436c999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
