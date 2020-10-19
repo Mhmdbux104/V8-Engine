@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3861469a_dd54af54",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-19T14:46:00Z",
+      "side": 1,
+      "message": "Why not push and pop eax, just like we do with edx here.",
+      "revId": "6f973a7aa5aacd864fefc40c8b82198db5d22b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6def31c8_2e2fa4ee",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4869,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-19T14:46:00Z",
+      "side": 1,
+      "message": "This looks like dead code.",
+      "revId": "6f973a7aa5aacd864fefc40c8b82198db5d22b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
