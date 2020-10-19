@@ -33,6 +33,97 @@
       "message": "ishell@ owner PTAL",
       "revId": "9703d9a46de11e41186b051bffc04dea47add734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c22487a_d4018195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-19T10:24:01Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "9703d9a46de11e41186b051bffc04dea47add734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747c1649_3b6f8add",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1584,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-19T10:24:01Z",
+      "side": 1,
+      "message": "It seems simple enough to be implemented in the header.",
+      "revId": "9703d9a46de11e41186b051bffc04dea47add734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d8dea3_965b8254",
+        "filename": "src/execution/messages.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-19T10:24:01Z",
+      "side": 1,
+      "message": "While you are here... Probably the other two methods below also return JSObject.",
+      "range": {
+        "startLine": 300,
+        "startChar": 16,
+        "endLine": 300,
+        "endChar": 24
+      },
+      "revId": "9703d9a46de11e41186b051bffc04dea47add734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09407777_c08ccffa",
+        "filename": "src/execution/messages.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-19T10:24:01Z",
+      "side": 1,
+      "message": "While you are here, please add a comment that the below methods return the exception sentinel value.",
+      "revId": "9703d9a46de11e41186b051bffc04dea47add734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c9c4d8_08d51e19",
+        "filename": "src/execution/messages.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-19T10:24:01Z",
+      "side": 1,
+      "message": "Drive-by comment: Instead of having two versions we could have just add a default value to the key argument.",
+      "revId": "9703d9a46de11e41186b051bffc04dea47add734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
