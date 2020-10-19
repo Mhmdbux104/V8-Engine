@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5968c18_f1c0705c",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-19T22:02:23Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "df861034_50d14dcc",
+      "range": {
+        "startLine": 868,
+        "startChar": 2,
+        "endLine": 870,
+        "endChar": 31
+      },
+      "revId": "6f25fbd0a8fcade38d1151112930693574c8af11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9ab731_1e057b57",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-19T09:23:53Z",
       "side": 1,
       "message": "I wonder if this should be ConstexprVersion()-\u003eGetGeneratedTypeName(), since that\u0027s an actual C++ class name. At least for SmiTagged, it would produce the right result without the annotation. Or are there cases where the Is... function doesn\u0027t correpsond to a C++ class name?",
+      "range": {
+        "startLine": 178,
+        "startChar": 26,
+        "endLine": 178,
+        "endChar": 32
+      },
+      "revId": "6f25fbd0a8fcade38d1151112930693574c8af11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0f5412_63ec1d3c",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-19T22:02:23Z",
+      "side": 1,
+      "message": "Yes, there are cases where the Is... function doesn\u0027t correspond to a C++ class name. A few examples are in the commit description; here\u0027s an example implementation of such a function corresponding to the Torque type CallableJSProxy:\n\n  DEF_GETTER(HeapObject, IsCallableJSProxy, bool) {\n    return IsCallable(isolate) \u0026\u0026 IsJSProxy(isolate);\n  }",
+      "parentUuid": "ad9ab731_1e057b57",
       "range": {
         "startLine": 178,
         "startChar": 26,
