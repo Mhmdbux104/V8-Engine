@@ -67,6 +67,24 @@
       "message": "q: when would we want this flag to be disabled? Would it make sense to have it always-on (and remove the flag)?",
       "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0f712b_370517e6",
+        "filename": "src/execution/arm64/pointer-auth-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-10-19T07:14:01Z",
+      "side": 1,
+      "message": "The goal is to eventually have it enabled by default, but for now it messes with some profiler tests. Also some tests purposefully trigger an authentication error so the flag needs to be disabled for them.",
+      "parentUuid": "33295561_ac920d10",
+      "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
