@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13074551_4e12c372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-19T17:45:37Z",
+      "side": 1,
+      "message": "+Maya for tools/clusterfuzz/js_fuzzer",
+      "revId": "aa9422398250687182955c7ff271628b878fd3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
