@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba66aad_3433f25d",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 0,
+      "message": "Instead of removing I\u0027d update with \u0027kFlagCount - 2\u0027 and clarify that the missing flag is kLinear.",
+      "revId": "d4febb6b46e4ccb1eda24a2855539c55b33a31c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

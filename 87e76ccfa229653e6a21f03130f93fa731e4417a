@@ -16,6 +16,183 @@
       "message": "Not mergeable yet, mostly looking for advice on two issues:\n- I\u0027ve updated v8heapconst.py with the output of mkgrokdump.py. Is it expected that this has to be done given the changes in this CL? The last line in v8heapconst.py is probably not what we want (\"non-shipping build\"), but I don\u0027t know how to make mkgrodump.py output the dump for a shipping build.\n- Regexp objects have a new field to probe the \u0027linear\u0027 flag.  I\u0027ve tried adding the corresponding getter to the regexp prototype under the condition that we run with --enable-experimental-regexp-engine, but it appears that flags can\u0027t be checked in Genesis::InitializeGlobal (in init/bootstrapper.cc) already.  (It\u0027s run at compile time, right?)  What should be done about this? I think one option might be to have the torque \u0027linear\u0027 getter return undefined unless the experimental engine is enabled.  But is a getter that always returns undefined really indistinguishable from no getter at all?",
       "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22042367_6b312275",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 1,
+      "message": "The problem is that this is called during mksnapshot, and the result is then serialized into the snapshot. What we need to do instead is install this getter at runtime. Look around the callsite of InitializeExperimentalGlobal.",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfde8bc6_603538e0",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 1,
+      "message": "depends",
+      "range": {
+        "startLine": 176,
+        "startChar": 23,
+        "endLine": 176,
+        "endChar": 29
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "375ff672_13f09a2b",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 1,
+      "message": "Which one?",
+      "range": {
+        "startLine": 176,
+        "startChar": 35,
+        "endLine": 176,
+        "endChar": 42
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3651dc_c5320ef9",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 1,
+      "message": "I\u0027m curious how this works, are flags constexpr now?",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29acbedd_4b8a3ef8",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 1,
+      "message": "I guess all these spots need to be updated with the new flags?",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57cbda4b_3c895593",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 1,
+      "message": "Is that done?",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477e89a0_2ed5d6d0",
+        "filename": "test/mjsunit/regexp-linear-flag.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 1,
+      "message": "Thanks these are great :)\n\nPlease also add a similar test that ensures the flag is *not* exposed if --no-enable-experimental-regexp-engine.\n\nThe l flag should not be accepted, there should not be a `linear` property, etc.",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84a5acd_b6550065",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 1,
+      "message": "What are these changes?",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da6cf56d_999d9faa",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:32:08Z",
+      "side": 1,
+      "message": "Is this one incompatible?",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 65
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
