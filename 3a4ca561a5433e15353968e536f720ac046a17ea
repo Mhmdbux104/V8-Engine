@@ -103,6 +103,24 @@
       "parentUuid": "4c0f712b_370517e6",
       "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef42a0e4_8d85c0da",
+        "filename": "src/execution/arm64/pointer-auth-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1434130
+      },
+      "writtenOn": "2020-10-19T07:30:46Z",
+      "side": 1,
+      "message": "Yes it would, but these tests only run in the simulator. This is probably going to change when hardware is available, but for now I thought simply disabling the flag would be enough.",
+      "parentUuid": "7198448b_83c714b7",
+      "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
