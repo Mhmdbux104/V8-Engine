@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff84a9b_55834a14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-10-19T15:05:09Z",
+      "side": 1,
+      "message": "PTAL! The only difference from previous CL is is_java_script.",
+      "revId": "d4afacb54633b15248ad8b40a796e2bb0a5aba0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
