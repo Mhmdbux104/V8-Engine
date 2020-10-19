@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c50e1cd_e9b6e691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2020-10-19T12:41:13Z",
+      "side": 1,
+      "message": "Thanks, lgtm. (Took me some time to wrap my head around again :)) ",
+      "revId": "d69efd01026ab3b6747f12d429533d3df607b213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
