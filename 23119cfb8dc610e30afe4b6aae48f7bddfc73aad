@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a53cf3f_34d77fac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-19T08:46:21Z",
+      "side": 1,
+      "message": "LocalHeap/LocalIsolate LGTM with minor comments",
+      "revId": "23119cfb8dc610e30afe4b6aae48f7bddfc73aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79ae5d0_656e29cc",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-19T08:46:21Z",
+      "side": 1,
+      "message": "Intended new lines on this file?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "23119cfb8dc610e30afe4b6aae48f7bddfc73aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27191cca_0b5e4c09",
@@ -48,6 +88,29 @@
       "writtenOn": "2020-10-19T07:08:05Z",
       "side": 1,
       "message": "Not sure how likely that is, but in case we use StackHasOverflowed() outside the LocalIsolateScope, we might use the main thread limit on a background thread. Does it make sense to always require local_isolate_ to be non-NULL here or alternatively simply use `DCHECK_EQ(ThreadId::Current(), isolate-\u003ethread_id())` in case local_isolate_ is null to make sure we are on the main thread? It\u0027s also okay for me if you think neither is necessary.",
+      "revId": "23119cfb8dc610e30afe4b6aae48f7bddfc73aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a93566_1c4d2035",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-19T08:46:21Z",
+      "side": 1,
+      "message": "nit: \"LocalHeap inside {local_isolate}\"",
+      "range": {
+        "startLine": 770,
+        "startChar": 19,
+        "endLine": 770,
+        "endChar": 29
+      },
       "revId": "23119cfb8dc610e30afe4b6aae48f7bddfc73aad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
