@@ -22,7 +22,7 @@ class App {
   _view;
   _navigation;
   constructor(fileReaderId, mapPanelId, timelinePanelId,
-    icPanelId, mapTrackId, icTrackId, sourcePanelId) {
+    icPanelId, mapTrackId, icTrackId, deoptTrackId, sourcePanelId) {
     this._view = {
       logFileReader: $(fileReaderId),
       icPanel: $(icPanelId),
@@ -30,6 +30,7 @@ class App {
       timelinePanel: $(timelinePanelId),
       mapTrack: $(mapTrackId),
       icTrack: $(icTrackId),
+      deoptTrack: $(deoptTrackId),
       sourcePanel: $(sourcePanelId)
     };
     this._state = new State();
@@ -155,10 +156,11 @@ class App {
     const processor = this.handleLoadTextProcessor(fileData.chunk);
     const mapTimeline = processor.mapTimeline;
     const icTimeline = processor.icTimeline;
-    //TODO(zcankara) Make sure only one instance of src event map ic id match
+    const deoptTimeline = processor.deoptTimeline;
     // Load map log events timeline.
     this._state.mapTimeline = mapTimeline;
     // Transitions must be set before timeline for stats panel.
+<<<<<<< HEAD
     this._view.mapPanel.transitions = this._state.mapTimeline.transitions;
     this._view.mapTrack.data = mapTimeline;
     this._state.chunks = this._view.mapTrack.chunks;
@@ -168,6 +170,17 @@ class App {
     this._view.icPanel.timeline = icTimeline;
     this._view.icTrack.data = icTimeline;
     this._view.sourcePanel.data = processor.scripts
+=======
+    this.#view.mapPanel.transitions = this.#state.mapTimeline.transitions;
+    this.#view.mapTrack.data = mapTimeline;
+    this.#state.chunks = this.#view.mapTrack.chunks;
+    this.#view.mapPanel.timeline = mapTimeline;
+    this.#state.icTimeline = icTimeline;
+    this.#view.icPanel.timeline = icTimeline;
+    this.#view.icTrack.data = icTimeline;
+    this.#view.deoptTrack.data = deoptTimeline;
+    this.#view.sourcePanel.data = processor.scripts
+>>>>>>> 2732ed1050 ([tools] Add deopt support for system-analyzer)
     this.fileLoaded = true;
   }
 
