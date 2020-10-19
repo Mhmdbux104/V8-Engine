@@ -85,6 +85,24 @@
       "parentUuid": "33295561_ac920d10",
       "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7198448b_83c714b7",
+        "filename": "src/execution/arm64/pointer-auth-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:19:13Z",
+      "side": 1,
+      "message": "\u0027some tests purposefully trigger an authentication error\u0027\n\n-\u003e on non-simulator builds, that would crash, right? Could we handle all of these the same way by using test expectation \u003d CRASH?",
+      "parentUuid": "4c0f712b_370517e6",
+      "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
