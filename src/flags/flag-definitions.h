@@ -734,7 +734,7 @@ DEFINE_BOOL(dynamic_map_checks, false,
             "if all handlers in an IC are the same")
 
 // Native context independent (NCI) code.
-DEFINE_BOOL(turbo_nci, false,
+DEFINE_BOOL(turbo_nci, true,
             "enable experimental native context independent code.")
 // TODO(v8:8888): Temporary until NCI caching is implemented or
 // feedback collection is made unconditional.
