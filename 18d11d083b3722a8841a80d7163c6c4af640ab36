@@ -16,6 +16,23 @@
       "message": "Hello, could you please take a look at this small test fix? Thanks!",
       "revId": "18d11d083b3722a8841a80d7163c6c4af640ab36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65caee4_b7565923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T05:34:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "18d11d083b3722a8841a80d7163c6c4af640ab36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
