@@ -119,6 +119,23 @@
       "message": "I believe Simon worked on this last, PTAL.",
       "revId": "eb6c6e5f4ace77488093ac0a3fe35556464586b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74bba6b6_115c5fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-19T06:29:15Z",
+      "side": 1,
+      "message": "Couple of things here.\n\nWe actually wanted to go in the opposite direction on the CallSite API, more specifically we wanted to remove the `GetThis` (receiver) and `GetFunction` methods. The reason for this is, that we have to keep unnecessary data alive, even for symbolized stack traces. To this end, we started collecting some UMA data (https://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/builtins-callsite.cc;l\u003d85?q\u003dcallsite\u0026ss\u003dchromium), to count the usage of these two particular call-site methods in the wild.\n\nUnfortunately, the methods are called in a widely used npm package, so the data is somewhat inconclusive and the usage was deemed to high to really remove the methods.\n\nSecond, exposing the other fields on v8::StackTrace starts intermixing the notion of unsymbolized vs symbolized stack trace again. This relationship is currently implicit, as a stack frame gets symbolized the first time a concrete field like \"function name\" or \"line number\" is accessed. The goal was/is that a symbolized stack trace only owns strings and numbers, but doesn\u0027t keep JSFunction or code objects alive. Exposing \"GetFunction\" on v8::StackTrace would make that impossible.\n\nThird, this CL changes the semantics of an API function thats heavily used in the V8 inspector, and thus, in blink as well. The V8 inspector has its own mechanism to do async stack traces (albeit an older and more in-efficient one). That is the reason why we see all the inspector and web tests failing as suddenly the V8 API includes the async stack frames that were previously only available via `Error.stack`.\n\nSo how do we go from here? This particular CL seems fine to me. Including the zero cost async traces in the API is a net gain (although we do not actually know the possible performance impact this will have on DevTools). The CL needs to be extended though, in that we need to filter out the additional async frames in the V8 inspector, to preserve the existing behavior in blink and in DevTools. This needs to probably happen in \"v8-stack-trace-impl.cc\", where V8 API stack traces are turned into DevTools ones.\n\nFor the rest of the CallSite API methods I am more reluctant. The boolean flags are fine, but I currently oppose adding \"GetFunction\" and \"GetThis\" to v8::StackTrace without at least a proper design discussion with other API owners.\n\ncc\u0027ing Yang and Benedikt, who implemented the async stack traces in V8.",
+      "revId": "eb6c6e5f4ace77488093ac0a3fe35556464586b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
