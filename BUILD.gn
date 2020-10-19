@@ -4073,6 +4073,8 @@ v8_component("v8_libbase") {
     "src/base/utils/random-number-generator.h",
     "src/base/vlq-base64.cc",
     "src/base/vlq-base64.h",
+    "src/base/wrappers.h",
+    "src/base/wrappers_std.cc",
   ]
 
   configs = [ ":internal_config_base" ]
