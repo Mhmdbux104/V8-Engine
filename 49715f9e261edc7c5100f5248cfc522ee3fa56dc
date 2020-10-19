@@ -16,6 +16,24 @@
       "message": "I double-checked that the minimum capacity of 4 also applies if you try to pass 0 instead of 1 here as the desired initial capacity.",
       "revId": "49715f9e261edc7c5100f5248cfc522ee3fa56dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf40cc23_67ee5044",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-19T14:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca44b0f6_03526d6e",
+      "revId": "49715f9e261edc7c5100f5248cfc522ee3fa56dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

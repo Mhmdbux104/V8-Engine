@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb712060_a1cc8d73",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-19T14:18:10Z",
+      "side": 1,
+      "message": "This is not necessary anymore due to the changes in \nhttps://chromium-review.googlesource.com/c/v8/v8/+/2476315",
+      "parentUuid": "472836d2_83398e88",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fd51c2c_fc0cb597",
@@ -84,6 +102,24 @@
       "writtenOn": "2020-10-13T13:50:11Z",
       "side": 1,
       "message": "You can combine the above two calls, since\n1) it\u0027s going to be a fatal failure anyway if the allocation didn\u0027t succeed here and the ToHandleChecked() handles that by crashing in both debug and release modes,\n2) we don\u0027t need the maybe_empty_ordered_prop_dict variant.",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e498b30b_2ad92cc7",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-19T14:18:10Z",
+      "side": 1,
+      "message": "same reason here",
+      "parentUuid": "8fd51c2c_fc0cb597",
       "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "937454ee_e8d1452e",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-19T14:18:10Z",
+      "side": 1,
+      "message": "same reason here",
+      "parentUuid": "222a66d7_219f4b6a",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1fdc498_604ad759",
@@ -118,6 +172,24 @@
       "writtenOn": "2020-10-13T13:50:11Z",
       "side": 1,
       "message": "As we discussed off-line, you can already enable this DCHECK and remove the TODO. Since the value is a compile-time constant, the DCHECK will be simply optimized away in default mode.",
+      "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfc33bb_8e6fa4c5",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-19T14:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1fdc498_604ad759",
       "revId": "d35fe8b7340ff508b5d13a9c489228458e78a4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

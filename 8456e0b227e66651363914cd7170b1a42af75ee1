@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3406ff74_0daa7271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-19T14:18:10Z",
+      "side": 1,
+      "message": "I\u0027ve now updated this CL and removed all the changes regarding the setup of an empty canonical ordered name dictionary, as this was now done in CL 2476315.\n\nAs a result, this CL now really just adds the getter for ordered property dictionaries.",
+      "revId": "8456e0b227e66651363914cd7170b1a42af75ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
