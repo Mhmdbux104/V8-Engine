@@ -154,6 +154,24 @@
       "parentUuid": "74bba6b6_115c5fc7",
       "revId": "eb6c6e5f4ace77488093ac0a3fe35556464586b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356ec8f6_48c709bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-10-19T06:55:29Z",
+      "side": 1,
+      "message": "What Simon said. Thanks!\n\nRather than filtering in the inspector, I would prefer if we set the async stack trace option depending on the caller. Otherwise we unnecessarily pay for collecting async stack traces for DevTools.\n\nThere is a difference between the async stack trace collected in the inspector and the one collected via zero-cost async stack trace. The latter e.g. doesn\u0027t work for embedder-implemented asynchonicity, e.g. setTimeout.\n\nZero-cost only works with async/await, and for the async part, only captures the immediate await site. Synchronous parts of the call stack are lost, e.g. if the caller of the async function is a sync function. So while it\u0027s a nice help with Error.stack, I would be very careful about what you do with this information through an API.",
+      "parentUuid": "8528e29e_4fefd83d",
+      "revId": "eb6c6e5f4ace77488093ac0a3fe35556464586b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
