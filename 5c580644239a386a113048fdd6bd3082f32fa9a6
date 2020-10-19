@@ -52,6 +52,24 @@
       "parentUuid": "f72c9749_5861c3fb",
       "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb5e959_20234756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-19T16:02:59Z",
+      "side": 1,
+      "message": "I tried --gc-interval 1 --always-compact --gc-global but couldn\u0027t trigger a gc where I needed it (--trace-gc didn\u0027t print anything during OneshotExecRaw).  I would\u0027ve expected that a call to Factory::NewByteArray triggers a gc, but somehow even with the flags this didn\u0027t happen.  I verified with an explicit call to CollectAllAvailableGarbage directly after the allocation that this does indeed cause a problem, but obviously we can\u0027t leave the call in there.\n\nAny other flags worth trying for this?",
+      "parentUuid": "bcc06b66_3b4a81e0",
+      "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
