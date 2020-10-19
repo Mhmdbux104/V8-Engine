@@ -290,6 +290,7 @@ class V8_EXPORT_PRIVATE ProfilerCodeObserver : public CodeEventObserver {
 // against its own list of code objects. The profiling thread also listens for
 // code creation/move/deletion events (from the GC), to maintain its list of
 // code objects accurately.
+
 class V8_EXPORT_PRIVATE CpuProfiler {
  public:
   explicit CpuProfiler(Isolate* isolate, CpuProfilingNamingMode = kDebugNaming,
@@ -312,8 +313,10 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   void set_sampling_interval(base::TimeDelta value);
   void set_use_precise_sampling(bool);
   void CollectSample();
-  void StartProfiling(const char* title, CpuProfilingOptions options = {});
-  void StartProfiling(String title, CpuProfilingOptions options = {});
+  ::v8::CpuProfiler::CpuStartProfilingStatus StartProfiling(
+      const char* title, CpuProfilingOptions options = {});
+  ::v8::CpuProfiler::CpuStartProfilingStatus StartProfiling(
+      String title, CpuProfilingOptions options = {});
 
   CpuProfile* StopProfiling(const char* title);
   CpuProfile* StopProfiling(String title);
