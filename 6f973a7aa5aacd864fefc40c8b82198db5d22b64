@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a5ef48_0aa52cd2",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-10-19T15:10:42Z",
+      "side": 1,
+      "message": "I would expect movd to be faster than push/pop. I changed edx to also spill to xmm registers for consistency.\n\nBtw, I am not sure if that\u0027s possible, but if we push eax to the stack, would it be possible for a concurrent GC to be scanning the stack? If it is possible, we would need to push eax tagged to Smi, since eax is a normal int.",
+      "parentUuid": "3861469a_dd54af54",
+      "revId": "6f973a7aa5aacd864fefc40c8b82198db5d22b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6def31c8_2e2fa4ee",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-19T14:46:00Z",
       "side": 1,
       "message": "This looks like dead code.",
+      "revId": "6f973a7aa5aacd864fefc40c8b82198db5d22b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01b9c55_4cc56d1c",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4869,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-10-19T15:10:42Z",
+      "side": 1,
+      "message": "Sorry it is! My mistake!",
+      "parentUuid": "6def31c8_2e2fa4ee",
       "revId": "6f973a7aa5aacd864fefc40c8b82198db5d22b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
