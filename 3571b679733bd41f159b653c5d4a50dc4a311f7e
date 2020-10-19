@@ -109,6 +109,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "652c781b_2b2420d0",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T06:25:52Z",
+      "side": 1,
+      "message": "Without having checked generated code, I\u0027m not sure. You\u0027re probably right about it being optimized properly even without static/constexpr. \n\nPersonally, I consider \u0027static\u0027 and \u0027constexpr\u0027 a readability *improvement*. They may be a bit longer than just \u0027const kXYZ\u0027 but they are more explicit - I don\u0027t have to think about whether the compiler can optimize or not. It also enables use in static asserts and other spots where constexpr is needed, without having to go back and change the \u0027const\u0027 to \u0027constexpr\u0027.\n\nI\u0027d like to stick with it here, hope you don\u0027t mind :)",
+      "parentUuid": "77500480_d9d04812",
+      "range": {
+        "startLine": 3177,
+        "startChar": 2,
+        "endLine": 3177,
+        "endChar": 19
+      },
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ca3553_bd44b3f7",
@@ -122,6 +146,30 @@
       "writtenOn": "2020-10-15T20:24:56Z",
       "side": 1,
       "message": "Looks to me like they all get moved into FrameDescription in line 4190. Which makes sense, after all, the deoptimizer needs access to potentially all the register values at the point of deoptimization.",
+      "range": {
+        "startLine": 4125,
+        "startChar": 2,
+        "endLine": 4125,
+        "endChar": 49
+      },
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da21930c_d44d430d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T06:25:52Z",
+      "side": 1,
+      "message": "Ack, makes sense, updating the comment.",
+      "parentUuid": "89ca3553_bd44b3f7",
       "range": {
         "startLine": 4125,
         "startChar": 2,
@@ -155,6 +203,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38586097_c60ef0e0",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T06:25:52Z",
+      "side": 1,
+      "message": "I removed this part of the comment since it\u0027s no longer up to date.",
+      "parentUuid": "aa8a60eb_ee7ebc49",
+      "range": {
+        "startLine": 598,
+        "startChar": 10,
+        "endLine": 598,
+        "endChar": 49
+      },
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564e5166_c925e490",
@@ -172,6 +244,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3a1cea_23a66f10",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T06:25:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "564e5166_c925e490",
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f0fdfe3_dfe554a3",
@@ -185,6 +275,30 @@
       "writtenOn": "2020-10-15T20:24:56Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s an issue here, but as a general style consideration:\nOutput parameters that are only sometimes set are kind of scary, as they can lead to uninitialized memory. base::Optional would be a safer choice I think.",
+      "range": {
+        "startLine": 633,
+        "startChar": 40,
+        "endLine": 633,
+        "endChar": 64
+      },
+      "revId": "3571b679733bd41f159b653c5d4a50dc4a311f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85bf5dc1_709c1608",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T06:25:52Z",
+      "side": 1,
+      "message": "Possibly; note I\u0027m preserving existing behavior here, it\u0027s just the diff that is slightly confusing. The rhs line 632 comes from lhs line 655.\n\n(Personally, I find the {bool return value, out-parameter} style very natural, but I do see your point about Optional. Maybe at some point I\u0027ll have to move on from liking 80\u0027s-style code :)",
+      "parentUuid": "3f0fdfe3_dfe554a3",
       "range": {
         "startLine": 633,
         "startChar": 40,
