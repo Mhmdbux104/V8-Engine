@@ -16,6 +16,23 @@
       "message": "This is the next Import Assertions CR.\n\nThanks!",
       "revId": "06fe1476bf3f97f26d7af165d35c17cc39095691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57901b23_2fe9d74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-19T07:44:27Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "06fe1476bf3f97f26d7af165d35c17cc39095691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
