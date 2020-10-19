@@ -33,6 +33,40 @@
       "message": "Great, thanks! LGTM.",
       "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c356ee59_a8f0dd00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T05:39:19Z",
+      "side": 1,
+      "message": "lgtm with a question",
+      "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33295561_ac920d10",
+        "filename": "src/execution/arm64/pointer-auth-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T05:39:19Z",
+      "side": 1,
+      "message": "q: when would we want this flag to be disabled? Would it make sense to have it always-on (and remove the flag)?",
+      "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
