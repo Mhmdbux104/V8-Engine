@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780a02a5_a3ed5849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-19T15:57:20Z",
+      "side": 1,
+      "message": "Ross, Peter PTAL at this reland.\n\nDiff between PS1 and PS3 shows the modified lines. We are now running this test only on pure debug builds.\n\nWhen the CL originally landed it seemed to have affected node [1] and was promptly reverted [2]. However, there was a future build that was red for the same reason after the revert [3]. I think that my CL didn\u0027t have to do with the redness in the node integration build.\n\n[1]: https://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20node.js%20integration%20ng/10707\n[2]: https://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20node.js%20integration%20ng/10708\n[3]: https://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20node.js%20integration%20ng/10709",
+      "revId": "69c0a78bb307790c8c602f39710f9f2d29bad396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b61fcf_5bdf21ee",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-19T15:57:20Z",
+      "side": 1,
+      "message": "This is the current way to say \"only for pure debug\", based on this comment (https://bugs.chromium.org/p/v8/issues/detail?id\u003d11028#c5).",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "69c0a78bb307790c8c602f39710f9f2d29bad396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
