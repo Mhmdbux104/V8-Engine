@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5993e5_ea869db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-19T16:16:28Z",
+      "side": 1,
+      "message": "Victor, PTAL. I assume the \"!V8_NO_ARGUMENTS_ADAPTOR\" variant will also be removed soon?",
+      "revId": "fbb46bc09560a2f5095b59b4391d45b5065b059a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
