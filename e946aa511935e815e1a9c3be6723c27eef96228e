@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba00ae6b_0fdbd0db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-19T20:25:40Z",
+      "side": 1,
+      "message": "I think we should expand the existing builtin continuation to stub mechanism instead of inventing a new one for wasm wrappers. Most importantly, we should avoid writing the wasm conversion logic in assembly. I think the existing ContinueToCodeStubBuiltinWithResult almost does the job, just that we sometimes need to take an untagged result and for floating point numbers from a register other than rax. But it should be quite possible to pass this information to ContinueToCodeStubBuiltinWithResult or a variant thereof. Then we could write the actual continuation with the conversions as a normal and architecture independent builtin.",
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fccf78a_0f22438f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3990,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-19T20:25:40Z",
+      "side": 1,
+      "message": "It would be good to avoid these magical numbers.",
+      "range": {
+        "startLine": 3990,
+        "startChar": 32,
+        "endLine": 3990,
+        "endChar": 36
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c60b2ba6_cc694ff3",
@@ -122,6 +162,29 @@
         "startChar": 4,
         "endLine": 195,
         "endChar": 10
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54e33ce_0c3afb2b",
+        "filename": "src/compiler/frame-states.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-19T20:25:40Z",
+      "side": 1,
+      "message": "arraysize(lazy_deopt_parameters)?",
+      "range": {
+        "startLine": 217,
+        "startChar": 29,
+        "endLine": 217,
+        "endChar": 30
       },
       "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -260,6 +323,29 @@
         "startChar": 29,
         "endLine": 6569,
         "endChar": 39
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8320356_3c94c85a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3157,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-19T20:25:40Z",
+      "side": 1,
+      "message": "accidential edit?",
+      "range": {
+        "startLine": 3157,
+        "startChar": 25,
+        "endLine": 3157,
+        "endChar": 41
       },
       "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
