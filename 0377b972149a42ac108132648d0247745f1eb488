@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "0377b972149a42ac108132648d0247745f1eb488",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7798d3e9_bc769306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-19T08:10:39Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "0377b972149a42ac108132648d0247745f1eb488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68aa60d1_82574c7a",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-19T08:10:39Z",
+      "side": 1,
+      "message": "I think the overhead of spawning a new task is comparable to unmapping a chunk. So we probably want 1:N between tasks and chunks here. Without experimenting I would suggest N ~ 8 here.",
+      "range": {
+        "startLine": 174,
+        "startChar": 42,
+        "endLine": 174,
+        "endChar": 78
+      },
+      "revId": "0377b972149a42ac108132648d0247745f1eb488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
