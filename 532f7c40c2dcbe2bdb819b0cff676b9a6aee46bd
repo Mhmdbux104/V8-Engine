@@ -16,6 +16,23 @@
       "message": "PTAL, unskipping just to find out how it behaves currently.",
       "revId": "532f7c40c2dcbe2bdb819b0cff676b9a6aee46bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e97258_b9c688a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-19T07:59:58Z",
+      "side": 1,
+      "message": "LGTM, thanks! If it fails again and we want to apply a fix, we can verify that with the Flake verification bot: https://chromium.googlesource.com/v8/v8/+/infra/config/flakes/flakes.pyl and check its executions: https://ci.chromium.org/p/v8/builders/try.triggered/v8_verify_flakes",
+      "revId": "532f7c40c2dcbe2bdb819b0cff676b9a6aee46bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
