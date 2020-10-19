@@ -16,6 +16,24 @@
       "message": "Hi Martin,\ncould you try to add a regression test for this bug?\nThanks",
       "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72c9749_5861c3fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-19T13:20:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure how I\u0027d go about this.  We\u0027d need to make the gc during a call to OneshotExecRaw and have it move the RegExp object.  Do you have a suggestion for how this can be achieved without explicitly triggering a gc in OneshotExecRaw?",
+      "parentUuid": "39fd941f_1d722379",
+      "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
