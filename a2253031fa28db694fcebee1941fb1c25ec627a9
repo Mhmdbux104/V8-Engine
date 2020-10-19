@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1959e387_428ce88c",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-19T23:09:38Z",
+      "side": 1,
+      "message": "Blink/V8 convention is to use |kEnumName| for enum entries (e.g. kStarted, kErrorTooManyProfilers).\n\nYou also might want to rename this to something simpler like CpuProfilingStatus (+{petermarshall,ulan}, thoughts?)\n\nAlso, can we move this enum to the toplevel besides other enums like CpuProfilingLoggingMode?",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba4af13_34301052",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-19T23:09:38Z",
+      "side": 1,
+      "message": "Can we have CpuProfilersCollection::StartProfiling return a StartProfilingStatus instead, and propagate it? That way we don\u0027t have to infer the reason why profiling failed to start in the caller. That\u0027d be preferred over a comment explaining why we\u0027re doing this.",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb1c262_ed48f4b1",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-19T23:09:38Z",
+      "side": 1,
+      "message": "nit: empty line",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87869e45_c07af6c7",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-19T23:09:38Z",
+      "side": 1,
+      "message": "I think we should stick with convention and add a\n\n|using StartProfilingStatus \u003d v8::CpuProfilingStartStatus;|\n\nabove instead, then we can refer to the return type with just |StartProfilingStatus|.",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01252035_cc52f0a2",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-19T23:09:38Z",
+      "side": 1,
+      "message": "nit: ditto, empty line",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c331290_244eb45f",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-19T23:09:38Z",
+      "side": 1,
+      "message": "nit: printfs (especially to stdout instead of via logging APIs) are generally discouraged, I\u0027d remove this anyway since we\u0027re propagating this via the return value.",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271a9e5f_25be09e3",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-19T23:09:38Z",
+      "side": 1,
+      "message": "nit: empty lines",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5abc44a_92ff152c",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-19T23:09:38Z",
+      "side": 1,
+      "message": "nit: empty line",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
