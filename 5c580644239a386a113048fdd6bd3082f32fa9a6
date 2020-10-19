@@ -34,6 +34,24 @@
       "parentUuid": "39fd941f_1d722379",
       "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc06b66_3b4a81e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-19T13:49:35Z",
+      "side": 1,
+      "message": "You could try something like --gc-interval 1 to trigger GC for every allocation.",
+      "parentUuid": "f72c9749_5861c3fb",
+      "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
