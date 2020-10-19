@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c5d751_23516c57",
+        "filename": "test/cctest/heap/test-array-buffer-tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2020-10-19T12:23:02Z",
+      "side": 0,
+      "message": "I had to change this code since raw_ab here points to freed memory, which, in debug builds, contains 0xcccccccc, which then crashes when interpreted as external pointer table index.",
+      "revId": "ecbbbc28781ae953dcae18d6cf248982953b10ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
