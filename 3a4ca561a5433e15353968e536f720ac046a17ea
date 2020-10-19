@@ -121,6 +121,24 @@
       "parentUuid": "7198448b_83c714b7",
       "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e38f5d_2574874d",
+        "filename": "src/execution/arm64/pointer-auth-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-19T07:33:31Z",
+      "side": 1,
+      "message": "SGTM if the plan is to remove this flag at some point, and if it makes things easier for now.",
+      "parentUuid": "ef42a0e4_8d85c0da",
+      "revId": "3a4ca561a5433e15353968e536f720ac046a17ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
