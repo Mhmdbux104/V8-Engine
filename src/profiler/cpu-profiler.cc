@@ -530,17 +530,26 @@ void CpuProfiler::CollectSample() {
   }
 }
 
-void CpuProfiler::StartProfiling(const char* title,
-                                 CpuProfilingOptions options) {
+::v8::CpuProfiler::CpuStartProfilingStatus CpuProfiler::StartProfiling(
+    const char* title, CpuProfilingOptions options) {
+  // returns true if starts profiling correctly
+  // only (currently) returns false when too many (>100) profilers
+  // running concurrently. If expanded, should return enum status
+  // or error code for granularity
   if (profiles_->StartProfiling(title, options)) {
     TRACE_EVENT0("v8", "CpuProfiler::StartProfiling");
     AdjustSamplingInterval();
     StartProcessorIfNotStarted();
+
+    return ::v8::CpuProfiler::CpuStartProfilingStatus::STARTED;
+  } else {
+    return ::v8::CpuProfiler::CpuStartProfilingStatus::ERROR_TOO_MANY_PROFILERS;
   }
 }
 
-void CpuProfiler::StartProfiling(String title, CpuProfilingOptions options) {
-  StartProfiling(profiles_->GetName(title), options);
+::v8::CpuProfiler::CpuStartProfilingStatus CpuProfiler::StartProfiling(
+    String title, CpuProfilingOptions options) {
+  return StartProfiling(profiles_->GetName(title), options);
 }
 
 void CpuProfiler::StartProcessorIfNotStarted() {
