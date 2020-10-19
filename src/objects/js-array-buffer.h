@@ -44,7 +44,8 @@ class JSArrayBuffer
   inline void set_backing_store(Isolate* isolate, void* value);
 
   // [extension]: extension object used for GC
-  DECL_PRIMITIVE_ACCESSORS(extension, ArrayBufferExtension*)
+  DECL_GETTER(extension, ArrayBufferExtension*)
+  inline void set_extension(Isolate* isolate, ArrayBufferExtension* value);
 
   // For non-wasm, allocation_length and allocation_base are byte_length and
   // backing_store, respectively.

@@ -126,12 +126,13 @@ using ExternalPointer_t = Address;
 enum ExternalPointerTag : Address {
   kExternalPointerNullTag = static_cast<Address>(0ULL),
   kArrayBufferBackingStoreTag = static_cast<Address>(1ULL << 48),
-  kTypedArrayExternalPointerTag = static_cast<Address>(2ULL << 48),
-  kDataViewDataPointerTag = static_cast<Address>(3ULL << 48),
-  kExternalStringResourceTag = static_cast<Address>(4ULL << 48),
-  kExternalStringResourceDataTag = static_cast<Address>(5ULL << 48),
-  kForeignForeignAddressTag = static_cast<Address>(6ULL << 48),
-  kNativeContextMicrotaskQueueTag = static_cast<Address>(7ULL << 48),
+  kArrayBufferExtensionTag = static_cast<Address>(2ULL << 48),
+  kTypedArrayExternalPointerTag = static_cast<Address>(3ULL << 48),
+  kDataViewDataPointerTag = static_cast<Address>(4ULL << 48),
+  kExternalStringResourceTag = static_cast<Address>(5ULL << 48),
+  kExternalStringResourceDataTag = static_cast<Address>(6ULL << 48),
+  kForeignForeignAddressTag = static_cast<Address>(7ULL << 48),
+  kNativeContextMicrotaskQueueTag = static_cast<Address>(8ULL << 48),
   // TODO(v8:10391, saelo): Currently has to be zero so that raw zero values are
   // also nullptr
   kEmbedderDataSlotPayloadTag = static_cast<Address>(0ULL << 48),

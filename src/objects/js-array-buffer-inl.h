@@ -59,45 +59,61 @@ void JSArrayBuffer::SetBackingStoreRefForSerialization(uint32_t ref) {
                                 static_cast<ExternalPointer_t>(ref));
 }
 
-ArrayBufferExtension* JSArrayBuffer::extension() const {
+DEF_GETTER(JSArrayBuffer, extension, ArrayBufferExtension*) {
 #if V8_COMPRESS_POINTERS
-    // With pointer compression the extension-field might not be
-    // pointer-aligned. However on ARM64 this field needs to be aligned to
-    // perform atomic operations on it. Therefore we split the pointer into two
-    // 32-bit words that we update atomically. We don't have an ABA problem here
-    // since there can never be an Attach() after Detach() (transitions only
-    // from NULL --> some ptr --> NULL).
+#if V8_HEAP_SANDBOX
+  // TODO(saelo) should we have some kind of helper functions for this check?
+  if (ReadField<uint32_t>(kExtensionOffset) == 0) return nullptr;
+  Address value = ReadExternalPointerField(kExtensionOffset, isolate,
+                                           kArrayBufferExtensionTag);
+  return reinterpret_cast<ArrayBufferExtension*>(value);
+#else
+  // With pointer compression the extension-field might not be
+  // pointer-aligned. However on ARM64 this field needs to be aligned to
+  // perform atomic operations on it. Therefore we split the pointer into two
+  // 32-bit words that we update atomically. We don't have an ABA problem here
+  // since there can never be an Attach() after Detach() (transitions only
+  // from NULL --> some ptr --> NULL).
 
-    // Synchronize with publishing release store of non-null extension
-    uint32_t lo = base::AsAtomic32::Acquire_Load(extension_lo());
-    if (lo & kUninitializedTagMask) return nullptr;
+  // Synchronize with publishing release store of non-null extension
+  uint32_t lo = base::AsAtomic32::Acquire_Load(extension_lo());
+  if (lo & kUninitializedTagMask) return nullptr;
 
-    // Synchronize with release store of null extension
-    uint32_t hi = base::AsAtomic32::Acquire_Load(extension_hi());
-    uint32_t verify_lo = base::AsAtomic32::Relaxed_Load(extension_lo());
-    if (lo != verify_lo) return nullptr;
+  // Synchronize with release store of null extension
+  uint32_t hi = base::AsAtomic32::Acquire_Load(extension_hi());
+  uint32_t verify_lo = base::AsAtomic32::Relaxed_Load(extension_lo());
+  if (lo != verify_lo) return nullptr;
 
-    uintptr_t address = static_cast<uintptr_t>(lo);
-    address |= static_cast<uintptr_t>(hi) << 32;
-    return reinterpret_cast<ArrayBufferExtension*>(address);
+  uintptr_t address = static_cast<uintptr_t>(lo);
+  address |= static_cast<uintptr_t>(hi) << 32;
+  return reinterpret_cast<ArrayBufferExtension*>(address);
+#endif
 #else
     return base::AsAtomicPointer::Acquire_Load(extension_location());
 #endif
 }
 
-void JSArrayBuffer::set_extension(ArrayBufferExtension* extension) {
+void JSArrayBuffer::set_extension(Isolate* isolate,
+                                  ArrayBufferExtension* extension) {
 #if V8_COMPRESS_POINTERS
-    if (extension != nullptr) {
-      uintptr_t address = reinterpret_cast<uintptr_t>(extension);
-      base::AsAtomic32::Relaxed_Store(extension_hi(),
-                                      static_cast<uint32_t>(address >> 32));
-      base::AsAtomic32::Release_Store(extension_lo(),
-                                      static_cast<uint32_t>(address));
-    } else {
-      base::AsAtomic32::Relaxed_Store(extension_lo(),
-                                      0 | kUninitializedTagMask);
-      base::AsAtomic32::Release_Store(extension_hi(), 0);
-    }
+#if V8_HEAP_SANDBOX
+  // The external pointer slot must have been initialized by EnsureExtension.
+  DCHECK_NE(ReadField<uint32_t>(kExtensionOffset), 0);
+  WriteExternalPointerField(kExtensionOffset, isolate,
+                            reinterpret_cast<Address>(extension),
+                            kArrayBufferExtensionTag);
+#else
+  if (extension != nullptr) {
+    uintptr_t address = reinterpret_cast<uintptr_t>(extension);
+    base::AsAtomic32::Relaxed_Store(extension_hi(),
+                                    static_cast<uint32_t>(address >> 32));
+    base::AsAtomic32::Release_Store(extension_lo(),
+                                    static_cast<uint32_t>(address));
+  } else {
+    base::AsAtomic32::Relaxed_Store(extension_lo(), 0 | kUninitializedTagMask);
+    base::AsAtomic32::Release_Store(extension_hi(), 0);
+  }
+#endif
 #else
     base::AsAtomicPointer::Release_Store(extension_location(), extension);
 #endif

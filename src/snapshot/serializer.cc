@@ -497,18 +497,19 @@ void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
   int32_t byte_length = static_cast<int32_t>(buffer->byte_length());
   ArrayBufferExtension* extension = buffer->extension();
 
-  // The embedder-allocated backing store only exists for the off-heap case.
 #ifdef V8_HEAP_SANDBOX
   uint32_t external_pointer_entry =
       buffer->GetBackingStoreRefForDeserialization();
 #endif
+
+  // The embedder-allocated backing store only exists for the off-heap case.
   if (backing_store != nullptr) {
     uint32_t ref = SerializeBackingStore(backing_store, byte_length);
     buffer->SetBackingStoreRefForSerialization(ref);
 
     // Ensure deterministic output by setting extension to null during
     // serialization.
-    buffer->set_extension(nullptr);
+    if (extension) buffer->set_extension(isolate(), nullptr);
   } else {
     buffer->SetBackingStoreRefForSerialization(kNullRefSentinel);
   }
@@ -520,7 +521,7 @@ void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
 #else
   buffer->set_backing_store(isolate(), backing_store);
 #endif
-  buffer->set_extension(extension);
+  if (extension) buffer->set_extension(isolate(), extension);
 }
 
 void Serializer::ObjectSerializer::SerializeExternalString() {
