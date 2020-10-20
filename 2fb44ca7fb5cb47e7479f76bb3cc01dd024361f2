@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e77446d_313e23f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T21:23:41Z",
+      "side": 1,
+      "message": "So many errors :( thanks for fixing, LGTM!\n(Are interpreter tests running on BE in CI? Or are you running them yourself?)",
+      "revId": "2fb44ca7fb5cb47e7479f76bb3cc01dd024361f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
