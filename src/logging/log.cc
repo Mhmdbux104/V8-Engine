@@ -228,7 +228,9 @@ void CodeEventLogger::CodeCreateEvent(LogEventsAndTags tag,
   name_buffer_->AppendBytes(ComputeMarker(*shared, *code));
   name_buffer_->AppendString(shared->DebugName());
   name_buffer_->AppendByte(' ');
+  name_buffer_->AppendBytes("lol ");
   if (script_name->IsString()) {
+    name_buffer_->AppendBytes("lol ");
     name_buffer_->AppendString(String::cast(*script_name));
   } else {
     name_buffer_->AppendBytes("symbol(hash ");
@@ -1267,7 +1269,9 @@ void Logger::CodeCreateEvent(LogEventsAndTags tag, Handle<AbstractCode> code,
                              Handle<SharedFunctionInfo> shared,
                              Handle<Name> script_name, int line, int column) {
   if (!is_listening_to_code_events()) return;
-  if (!FLAG_log_code) return;
+
+  if ((!FLAG_log_code && !FLAG_trace_ic_extension)) return;
+
   {
     std::unique_ptr<Log::MessageBuilder> msg_ptr = log_->NewMessageBuilder();
     if (!msg_ptr) return;
@@ -1757,17 +1761,24 @@ void Logger::TickEvent(TickSample* sample, bool overflow) {
 void Logger::ICEvent(const char* type, bool keyed, Handle<Map> map,
                      Handle<Object> key, char old_state, char new_state,
                      const char* modifier, const char* slow_stub_reason) {
-  if (!FLAG_trace_ic) return;
+  if (!FLAG_trace_ic && !FLAG_trace_ic_extension) return;
+
   std::unique_ptr<Log::MessageBuilder> msg_ptr = log_->NewMessageBuilder();
   if (!msg_ptr) return;
   Log::MessageBuilder& msg = *msg_ptr.get();
+
   if (keyed) msg << "Keyed";
   int line;
   int column;
   Address pc = isolate_->GetAbstractPC(&line, &column);
+  if (FLAG_trace_ic_extension &&
+      (line > FLAG_end_offset || line < FLAG_start_offset))
+    return;
+
   msg << type << kNext << reinterpret_cast<void*>(pc) << kNext << Time()
       << kNext << line << kNext << column << kNext << old_state << kNext
       << new_state << kNext
+
       << AsHex::Address(map.is_null() ? kNullAddress : map->ptr()) << kNext;
   if (key->IsSmi()) {
     msg << Smi::ToInt(*key);
@@ -1780,6 +1791,12 @@ void Logger::ICEvent(const char* type, bool keyed, Handle<Map> map,
   if (slow_stub_reason != nullptr) {
     msg << slow_stub_reason;
   }
+  if (FLAG_trace_ic_extension && !map.is_null()) {
+    std::ostringstream buffer;
+    map->PrintMapDetails(buffer);
+    msg << buffer.str().c_str();
+  }
+
   msg.WriteToLogFile();
 }
 

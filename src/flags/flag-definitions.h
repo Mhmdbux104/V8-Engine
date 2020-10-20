@@ -727,7 +727,7 @@ DEFINE_BOOL(
     stress_gc_during_compilation, false,
     "simulate GC/compiler thread race related to https://crbug.com/v8/8520")
 DEFINE_BOOL(turbo_fast_api_calls, false, "enable fast API calls from TurboFan")
-DEFINE_INT(reuse_opt_code_count, 0,
+DEFINE_INT(reuse_opt_code_count, 2,
            "don't discard optimized code for the specified number of deopts.")
 DEFINE_BOOL(dynamic_map_checks, false,
             "use dynamic map checks when generating code for property accesses "
@@ -1355,6 +1355,16 @@ DEFINE_IMPLICATION(trace_ic, log_code)
 DEFINE_GENERIC_IMPLICATION(
     trace_ic, TracingFlags::ic_stats.store(
                   v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE))
+DEFINE_BOOL(trace_ic_extension, false,
+            "trace inline cache state transitions for deopt transitions")
+DEFINE_GENERIC_IMPLICATION(
+    trace_ic_extension,
+    TracingFlags::ic_stats.store(
+        v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE))
+DEFINE_INT(start_offset, 0, "Beggining offset to start profiling")
+DEFINE_INT(end_offset, 9999999, "Beggining offset to start profiling")
+DEFINE_STRING(profile_function_name, "", "string-flag")
+
 DEFINE_BOOL_READONLY(fast_map_update, false,
                      "enable fast map update by caching the migration target")
 DEFINE_BOOL(modify_field_representation_inplace, true,

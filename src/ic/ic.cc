@@ -114,10 +114,22 @@ void IC::TraceIC(const char* type, Handle<Object> name, State old_state,
 
   if (!(TracingFlags::ic_stats.load(std::memory_order_relaxed) &
         v8::tracing::TracingCategoryObserver::ENABLED_BY_TRACING)) {
+    if (FLAG_trace_ic_extension) {
+      JavaScriptFrameIterator it(isolate_);
+      JavaScriptFrame* frame = it.frame();
+
+      Handle<String> function_name = JSFunction::GetName(
+          Handle<JSFunction>::New(frame->function(), isolate()));
+      Handle<String> passed_function =
+          isolate()->factory()->NewStringFromAsciiChecked(
+              FLAG_profile_function_name);
+      if (!String::Equals(isolate(), function_name, passed_function)) return;
+    }
     LOG(isolate(), ICEvent(type, keyed_prefix, map, name,
                            TransitionMarkFromState(old_state),
                            TransitionMarkFromState(new_state), modifier,
                            slow_stub_reason_));
+
     return;
   }
 
@@ -126,7 +138,6 @@ void IC::TraceIC(const char* type, Handle<Object> name, State old_state,
 
   DisallowHeapAllocation no_gc;
   JSFunction function = frame->function();
-
   ICStats::instance()->Begin();
   ICInfo& ic_info = ICStats::instance()->Current();
   ic_info.type = keyed_prefix ? "Keyed" : "";

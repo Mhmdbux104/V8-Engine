@@ -202,6 +202,7 @@ void LogFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
   // enabled as finding the line number is not free.
   if (!isolate->logger()->is_listening_to_code_events() &&
       !isolate->is_profiling() && !FLAG_log_function_events &&
+      !FLAG_trace_ic_extension &&
       !isolate->code_event_dispatcher()->IsListeningToCodeEvents()) {
     return;
   }
