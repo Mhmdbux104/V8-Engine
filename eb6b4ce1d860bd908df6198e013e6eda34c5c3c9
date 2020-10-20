@@ -16,6 +16,24 @@
       "message": "See also a stress_snapshot failure here: https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8865992284078680256/+/steps/Mjsunit_-_stress_snapshot/0/logs/import-from-instantiation-errored/0",
       "revId": "eb6b4ce1d860bd908df6198e013e6eda34c5c3c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd5e352_308b0bfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-20T12:00:02Z",
+      "side": 1,
+      "message": "I think I will skip the test, since we accidentally end up serializeing a parser error which refers to the current Script via error_script_symbol on the Error object.\n\nThis seems to have been the default behavior for all Errors created by ThrowAt.",
+      "parentUuid": "7990ea7c_30b89888",
+      "revId": "eb6b4ce1d860bd908df6198e013e6eda34c5c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
