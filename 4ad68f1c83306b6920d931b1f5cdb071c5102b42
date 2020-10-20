@@ -52,6 +52,24 @@
       "parentUuid": "271bbc92_d8d16626",
       "revId": "4ad68f1c83306b6920d931b1f5cdb071c5102b42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594c7854_5d93b80f",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T21:45:37Z",
+      "side": 1,
+      "message": "Good eye! I see you have already uploaded the necessary fixes, thank you :) \n(The notification email was sitting at the bottom of my inbox, sorry I took a while to get to it)",
+      "parentUuid": "999e952f_ae10761d",
+      "revId": "4ad68f1c83306b6920d931b1f5cdb071c5102b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
