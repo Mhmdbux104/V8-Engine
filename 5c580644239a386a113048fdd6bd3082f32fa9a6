@@ -140,6 +140,42 @@
       "parentUuid": "ead7f45e_e1eada89",
       "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a820cb9_e7da0939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T08:19:45Z",
+      "side": 1,
+      "message": "@Jakob The problem here is not a gc during execution but a gc in-between compilation and execution. I\u0027m not entirely sure what caused the gc in the bug reports, but I suspect it\u0027s FactoryBase::NewByteArray.",
+      "parentUuid": "9cc5b670_d334c3e6",
+      "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c73bb4f_253f1996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T08:19:45Z",
+      "side": 1,
+      "message": "The call chain is\n\nOneshotExecRaw -\u003e CompileImpl -\u003e VectorToByteArray -\u003e FactoryBase::NewByteArray.\n\nExcept for the last one, all functions are defined in experimental.cc",
+      "parentUuid": "81ae09ff_03c55289",
+      "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
