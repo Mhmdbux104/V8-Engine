@@ -127,6 +127,30 @@
       },
       "revId": "6f25fbd0a8fcade38d1151112930693574c8af11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd18ad3e_fb115a30",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-20T08:32:35Z",
+      "side": 1,
+      "message": "Right, then I agree your solution is best.",
+      "parentUuid": "cf0f5412_63ec1d3c",
+      "range": {
+        "startLine": 178,
+        "startChar": 26,
+        "endLine": 178,
+        "endChar": 32
+      },
+      "revId": "6f25fbd0a8fcade38d1151112930693574c8af11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
