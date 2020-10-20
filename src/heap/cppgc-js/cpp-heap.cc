@@ -176,6 +176,14 @@ void CppHeap::TracePrologue(TraceFlags flags) {
       UnifiedHeapMarker::MarkingConfig::CollectionType::kMajor,
       cppgc::Heap::StackState::kNoHeapPointers,
       UnifiedHeapMarker::MarkingConfig::MarkingType::kIncrementalAndConcurrent};
+  if ((flags == TraceFlags::kReduceMemory) || (flags == TraceFlags::kForced)) {
+    // Only enable compaction when in a memory reduction garbage collection as
+    // it may significantly increase the final garbage collection pause.
+    if (compactor_.ShouldCompact(marking_config.marking_type,
+                                 marking_config.stack_state)) {
+      compactor_.Initialize();
+    }
+  }
   marker_ =
       cppgc::internal::MarkerFactory::CreateAndStartMarking<UnifiedHeapMarker>(
           *isolate_.heap(), AsBase(), platform_.get(), marking_config);
@@ -193,7 +201,14 @@ bool CppHeap::AdvanceTracing(double deadline_in_ms) {
 bool CppHeap::IsTracingDone() { return marking_done_; }
 
 void CppHeap::EnterFinalPause(EmbedderStackState stack_state) {
-  marker_->EnterAtomicPause(cppgc::Heap::StackState::kNoHeapPointers);
+  marker_->EnterAtomicPause(stack_state);
+  if (compactor_.is_enabled() &&
+      !compactor_.ShouldCompact(
+          UnifiedHeapMarker::MarkingConfig::MarkingType::kAtomic,
+          stack_state)) {
+    marker_->NotifyCompactionCancelled();
+    compactor_.Cancel();
+  }
 }
 
 void CppHeap::TraceEpilogue(TraceSummary* trace_summary) {
@@ -211,10 +226,14 @@ void CppHeap::TraceEpilogue(TraceSummary* trace_summary) {
 #if DEBUG
   VerifyMarking(cppgc::Heap::StackState::kNoHeapPointers);
 #endif
+  bool compaction_enabled = compactor_.is_enabled();
+  if (compaction_enabled) {
+    compactor_.Finish();
+  }
   {
     NoGCScope no_gc(*this);
-    sweeper().Start(
-        cppgc::internal::Sweeper::Config::kIncrementalAndConcurrent);
+    sweeper().Start(cppgc::internal::Sweeper::Config::kIncrementalAndConcurrent,
+                    !compaction_enabled /* sweep_compactable_spaces */);
   }
 }
 

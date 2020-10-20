@@ -178,6 +178,10 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
     return result;
   }
 
+  const T* const* GetSlotForTesting() const {
+    return reinterpret_cast<T* const*>(GetRawSlot());
+  }
+
  private:
   T* GetRawAtomic() const {
     return static_cast<T*>(MemberBase::GetRawAtomic());
