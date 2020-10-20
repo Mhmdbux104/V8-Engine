@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91aacc27_c359df69",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-20T11:23:21Z",
+      "side": 1,
+      "message": "GC doesn\u0027t scan thread stacks concurrently. It scans stack only from the runtime code, so if you are not suppose to end up in the runtime code between push/pop then it\u0027s totally fine to push anything. If we might end up calling runtime which might cause GC then it depends on the frame we are in. I think it\u0027s not ok to push/GC/pop from optimized and interpreted frames. The other frames might be ok with that.",
+      "parentUuid": "f5a5ef48_0aa52cd2",
+      "revId": "6f973a7aa5aacd864fefc40c8b82198db5d22b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6def31c8_2e2fa4ee",
