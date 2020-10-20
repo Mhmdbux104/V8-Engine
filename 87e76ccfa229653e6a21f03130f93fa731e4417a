@@ -305,6 +305,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e186c26_cc8a6244",
+        "filename": "test/mjsunit/regexp-linear-flag.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T14:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "477e89a0_2ed5d6d0",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e84a5acd_b6550065",
