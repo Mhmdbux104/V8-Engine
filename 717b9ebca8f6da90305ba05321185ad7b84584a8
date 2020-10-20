@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df93ae23_17aae2d4",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-20T21:49:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce60477_a74df4f7",
+      "range": {
+        "startLine": 181,
+        "startChar": 18,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "717b9ebca8f6da90305ba05321185ad7b84584a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d32b5260_8d726ac2",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-20T18:38:15Z",
       "side": 1,
       "message": "nit: I guess that this template parameter is not intended to be specified by the user. If so, can we directly pass \u0027typename SpaceTrait\u003cT\u003e::Space\u0027 to IsAllocatedOnCompactibleSpaceImpl below?",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 68
+      },
+      "revId": "717b9ebca8f6da90305ba05321185ad7b84584a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7a67ef_104d99d2",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-20T21:49:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d32b5260_8d726ac2",
       "range": {
         "startLine": 43,
         "startChar": 22,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "136a08bf_d4e575f0",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-20T21:49:04Z",
+      "side": 1,
+      "message": "I started against changing this, but the more I looked into the mutable field option the more I liked it. Users currently already need to explicitly register movable references, so they already know which fields will need to be mutable and which won\u0027t (and in the future all of it will eventually be hidden inside trace methods for members). Updated the method to take a non-const ref.",
+      "parentUuid": "a3b7866f_beb98bfa",
+      "range": {
+        "startLine": 191,
+        "startChar": 41,
+        "endLine": 191,
+        "endChar": 46
+      },
+      "revId": "717b9ebca8f6da90305ba05321185ad7b84584a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e771db4_84a4d9a5",
@@ -117,6 +189,30 @@
       "writtenOn": "2020-10-20T19:35:04Z",
       "side": 1,
       "message": "Separate small CL with a test while this is in review?",
+      "range": {
+        "startLine": 451,
+        "startChar": 46,
+        "endLine": 451,
+        "endChar": 51
+      },
+      "revId": "717b9ebca8f6da90305ba05321185ad7b84584a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6f9b42_bc433bd0",
+        "filename": "src/heap/base/worklist.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-20T21:49:04Z",
+      "side": 1,
+      "message": "Done. https://chromium-review.googlesource.com/c/v8/v8/+/2488680",
+      "parentUuid": "8e771db4_84a4d9a5",
       "range": {
         "startLine": 451,
         "startChar": 46,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16868831_9a535ea1",
+        "filename": "src/heap/cppgc/compactor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-20T21:49:04Z",
+      "side": 1,
+      "message": "Done (removed subtle)",
+      "parentUuid": "5cec439c_4c28c565",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "717b9ebca8f6da90305ba05321185ad7b84584a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4caa23_eb4a7c92",
@@ -163,6 +283,30 @@
       "writtenOn": "2020-10-20T18:38:15Z",
       "side": 1,
       "message": "nit: maybe drop",
+      "range": {
+        "startLine": 450,
+        "startChar": 2,
+        "endLine": 450,
+        "endChar": 10
+      },
+      "revId": "717b9ebca8f6da90305ba05321185ad7b84584a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a22c22_7384841c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-20T21:49:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4caa23_eb4a7c92",
       "range": {
         "startLine": 450,
         "startChar": 2,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6762773c_1bf638c7",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-20T21:49:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1dc766_3a68cd20",
+      "range": {
+        "startLine": 33,
+        "startChar": 26,
+        "endLine": 33,
+        "endChar": 50
+      },
+      "revId": "717b9ebca8f6da90305ba05321185ad7b84584a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8347e7e5_5fa7d76c",
@@ -209,6 +377,30 @@
       "writtenOn": "2020-10-20T19:35:04Z",
       "side": 1,
       "message": "Can you explain why this is needed? Separate CL maybe?",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 9
+      },
+      "revId": "717b9ebca8f6da90305ba05321185ad7b84584a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be59e646_c148cb0a",
+        "filename": "test/unittests/heap/cppgc/cross-thread-persistent-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-20T21:49:04Z",
+      "side": 1,
+      "message": "This was needed when we had subtle under cppgc and subtle under internal. It is no longer needed.",
+      "parentUuid": "8347e7e5_5fa7d76c",
       "range": {
         "startLine": 46,
         "startChar": 4,
