@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6444f5_ec98c0a8",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-20T06:37:22Z",
+      "side": 1,
+      "message": "What\u0027s this change about?",
+      "revId": "302fdeb7b888714f76ae54eabd7505677c6764d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf072cc_b52bb73a",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27566,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-20T06:37:22Z",
+      "side": 1,
+      "message": "It\u0027s confusing that the type name is singular but the parameter plural, suggesting that {options} is an array of FastApiCallbackOption values. I\u0027d use plural for both.",
+      "revId": "302fdeb7b888714f76ae54eabd7505677c6764d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
