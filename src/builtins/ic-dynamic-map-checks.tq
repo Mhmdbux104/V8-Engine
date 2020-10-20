@@ -138,7 +138,7 @@ builtin DynamicMapChecks(implicit context: Context)(
     if (IsDeprecatedMap(actualMap)) {
       // TODO(gsathya): Should this migration happen before the
       // polymorphic check?
-      const result = TryMigrateInstance(actualMap);
+      const result = TryMigrateInstance(actualValue);
       if (TaggedIsSmi(result)) {
         return kDeopt;
       }
