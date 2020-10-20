@@ -3202,6 +3202,19 @@ base::Optional<double> StringRef::ToNumber() {
   return data()->AsString()->to_number();
 }
 
+bool StringRef::IsSequentialOrExternal() const {
+  if (data_->should_access_heap()) {
+    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
+                                                            broker()->mode());
+    AllowHandleAllocationIfNeeded allow_handle_allocation(data()->kind(),
+                                                          broker()->mode());
+    StringShape shape(*object());
+    return shape.IsSequential() || shape.IsExternal();
+  }
+  StringData* string_data(data()->AsString());
+  return string_data->is_seq_string() || string_data->is_external_string();
+}
+
 int ArrayBoilerplateDescriptionRef::constants_elements_length() const {
   if (data_->should_access_heap()) {
     AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
@@ -3658,11 +3671,6 @@ void ScopeInfoRef::SerializeScopeInfoChain() {
   data()->AsScopeInfo()->SerializeScopeInfoChain(broker());
 }
 
-bool StringRef::IsExternalString() const {
-  IF_ACCESS_FROM_HEAP_C(IsExternalString);
-  return data()->AsString()->is_external_string();
-}
-
 Address CallHandlerInfoRef::callback() const {
   if (data_->should_access_heap()) {
     return v8::ToCData<Address>(object()->callback());
@@ -3682,11 +3690,6 @@ const CFunctionInfo* FunctionTemplateInfoRef::c_signature() const {
     return v8::ToCData<CFunctionInfo*>(object()->GetCSignature());
   }
   return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_signature();
-}
-
-bool StringRef::IsSeqString() const {
-  IF_ACCESS_FROM_HEAP_C(IsSeqString);
-  return data()->AsString()->is_seq_string();
 }
 
 ScopeInfoRef NativeContextRef::scope_info() const {

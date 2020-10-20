@@ -838,8 +838,7 @@ class StringRef : public NameRef {
   int length() const;
   uint16_t GetFirstChar();
   base::Optional<double> ToNumber();
-  bool IsSeqString() const;
-  bool IsExternalString() const;
+  bool IsSequentialOrExternal() const;
 };
 
 class SymbolRef : public NameRef {
