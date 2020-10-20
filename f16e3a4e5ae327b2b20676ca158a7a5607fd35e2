@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64cad29d_5bd923d6",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3270,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T17:37:55Z",
+      "side": 1,
+      "message": "I think we will have to implement the \"single element to one lane\" variant, vldr won\u0027t work if we get a high Q register, there is no mapping to a S register.",
+      "parentUuid": "9045aa80_41d4121e",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7c6c30f_0d6467a1",
         "filename": "src/compiler/backend/arm/code-generator-arm.cc",
         "patchSetId": 3
