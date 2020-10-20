@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0c06b7_6b483c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-20T16:08:12Z",
+      "side": 1,
+      "message": "Georg PTAL\nThis CL doesn\u0027t make it thread safe, but it is a step towards that since we would read the string\u0027s map only once after the changes.",
+      "revId": "802f8d6f9568641e3a414e86783def1724e6a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4280d2b0_e33bba35",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-20T16:08:12Z",
+      "side": 1,
+      "message": "Drive-by: Some comment typo fixes.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "802f8d6f9568641e3a414e86783def1724e6a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
