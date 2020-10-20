@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba12cf9_4a4b7097",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T17:01:38Z",
+      "side": 1,
+      "message": "That was the intention yes - since we\u0027re returning void previously it should be backwards compatible.",
+      "parentUuid": "0c86486b_51c385fc",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 345,
+        "endChar": 20
+      },
+      "revId": "7c6d52f3b2e9c43b595081b63840317cc93819fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ba4e57a_4641261f",
@@ -99,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad671af_5f71cd29",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T17:01:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ba4e57a_4641261f",
+      "revId": "7c6d52f3b2e9c43b595081b63840317cc93819fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1cfc0c_fcb640ba",
@@ -112,6 +154,30 @@
       "writtenOn": "2020-10-20T07:14:20Z",
       "side": 1,
       "message": "This could really be a third entry in the enum, it could be misleading to return kStarted here as we don\u0027t really have n + 1 profiles running after this. WDYT?",
+      "range": {
+        "startLine": 744,
+        "startChar": 6,
+        "endLine": 744,
+        "endChar": 42
+      },
+      "revId": "7c6d52f3b2e9c43b595081b63840317cc93819fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cde1352_b2c31927",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T17:01:38Z",
+      "side": 1,
+      "message": "I\u0027d agree with that - what do we think for the third status? kAlreadyStarted?\n\nI\u0027ve extended my tests as well, maybe I didn\u0027t find it but didn\u0027t seem like we were covering this path.",
+      "parentUuid": "eb1cfc0c_fcb640ba",
       "range": {
         "startLine": 744,
         "startChar": 6,
