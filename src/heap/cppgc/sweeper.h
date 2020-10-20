@@ -30,7 +30,7 @@ class V8_EXPORT_PRIVATE Sweeper final {
   Sweeper& operator=(const Sweeper&) = delete;
 
   // Sweeper::Start assumes the heap holds no linear allocation buffers.
-  void Start(Config);
+  void Start(Config, bool sweep_compactable_spaces = true);
   void FinishIfRunning();
 
  private:

@@ -51,14 +51,14 @@ struct PersistentRegionTrait<WeakPersistent> {
 };
 
 template <>
-struct PersistentRegionTrait<subtle::CrossThreadPersistent> {
+struct PersistentRegionTrait<::cppgc::subtle::CrossThreadPersistent> {
   static PersistentRegion& Get(cppgc::Heap* heap) {
     return internal::Heap::From(heap)->GetStrongCrossThreadPersistentRegion();
   }
 };
 
 template <>
-struct PersistentRegionTrait<subtle::WeakCrossThreadPersistent> {
+struct PersistentRegionTrait<::cppgc::subtle::WeakCrossThreadPersistent> {
   static PersistentRegion& Get(cppgc::Heap* heap) {
     return internal::Heap::From(heap)->GetWeakCrossThreadPersistentRegion();
   }
@@ -147,8 +147,8 @@ TEST_F(PersistentTest, NullStateCtor) {
   auto* heap = GetHeap();
   NullStateCtor<Persistent>(heap);
   NullStateCtor<WeakPersistent>(heap);
-  NullStateCtor<subtle::CrossThreadPersistent>(heap);
-  NullStateCtor<subtle::WeakCrossThreadPersistent>(heap);
+  NullStateCtor<::cppgc::subtle::CrossThreadPersistent>(heap);
+  NullStateCtor<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -173,8 +173,8 @@ TEST_F(PersistentTest, RawCtor) {
   auto* heap = GetHeap();
   RawCtor<Persistent>(heap);
   RawCtor<WeakPersistent>(heap);
-  RawCtor<subtle::CrossThreadPersistent>(heap);
-  RawCtor<subtle::WeakCrossThreadPersistent>(heap);
+  RawCtor<::cppgc::subtle::CrossThreadPersistent>(heap);
+  RawCtor<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -230,8 +230,8 @@ TEST_F(PersistentTest, CopyCtor) {
   auto* heap = GetHeap();
   CopyCtor<Persistent>(heap);
   CopyCtor<WeakPersistent>(heap);
-  CopyCtor<subtle::CrossThreadPersistent>(heap);
-  CopyCtor<subtle::WeakCrossThreadPersistent>(heap);
+  CopyCtor<::cppgc::subtle::CrossThreadPersistent>(heap);
+  CopyCtor<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -274,8 +274,8 @@ TEST_F(PersistentTest, MoveCtor) {
   auto* heap = GetHeap();
   MoveCtor<Persistent>(heap);
   MoveCtor<WeakPersistent>(heap);
-  MoveCtor<subtle::CrossThreadPersistent>(heap);
-  MoveCtor<subtle::WeakCrossThreadPersistent>(heap);
+  MoveCtor<::cppgc::subtle::CrossThreadPersistent>(heap);
+  MoveCtor<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType,
@@ -301,12 +301,12 @@ TEST_F(PersistentTest, MemberCtor) {
   MemberCtor<WeakPersistent, Member>(heap);
   MemberCtor<WeakPersistent, WeakMember>(heap);
   MemberCtor<WeakPersistent, UntracedMember>(heap);
-  MemberCtor<subtle::CrossThreadPersistent, Member>(heap);
-  MemberCtor<subtle::CrossThreadPersistent, WeakMember>(heap);
-  MemberCtor<subtle::CrossThreadPersistent, UntracedMember>(heap);
-  MemberCtor<subtle::WeakCrossThreadPersistent, Member>(heap);
-  MemberCtor<subtle::WeakCrossThreadPersistent, WeakMember>(heap);
-  MemberCtor<subtle::WeakCrossThreadPersistent, UntracedMember>(heap);
+  MemberCtor<::cppgc::subtle::CrossThreadPersistent, Member>(heap);
+  MemberCtor<::cppgc::subtle::CrossThreadPersistent, WeakMember>(heap);
+  MemberCtor<::cppgc::subtle::CrossThreadPersistent, UntracedMember>(heap);
+  MemberCtor<::cppgc::subtle::WeakCrossThreadPersistent, Member>(heap);
+  MemberCtor<::cppgc::subtle::WeakCrossThreadPersistent, WeakMember>(heap);
+  MemberCtor<::cppgc::subtle::WeakCrossThreadPersistent, UntracedMember>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -343,8 +343,8 @@ TEST_F(PersistentTest, NullStateAssignemnt) {
   auto* heap = GetHeap();
   NullStateAssignment<Persistent>(heap);
   NullStateAssignment<WeakPersistent>(heap);
-  NullStateAssignment<subtle::CrossThreadPersistent>(heap);
-  NullStateAssignment<subtle::WeakCrossThreadPersistent>(heap);
+  NullStateAssignment<::cppgc::subtle::CrossThreadPersistent>(heap);
+  NullStateAssignment<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -373,8 +373,8 @@ TEST_F(PersistentTest, RawAssignment) {
   auto* heap = GetHeap();
   RawAssignment<Persistent>(heap);
   RawAssignment<WeakPersistent>(heap);
-  RawAssignment<subtle::CrossThreadPersistent>(heap);
-  RawAssignment<subtle::WeakCrossThreadPersistent>(heap);
+  RawAssignment<::cppgc::subtle::CrossThreadPersistent>(heap);
+  RawAssignment<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -437,8 +437,8 @@ TEST_F(PersistentTest, CopyAssignment) {
   auto* heap = GetHeap();
   CopyAssignment<Persistent>(heap);
   CopyAssignment<WeakPersistent>(heap);
-  CopyAssignment<subtle::CrossThreadPersistent>(heap);
-  CopyAssignment<subtle::WeakCrossThreadPersistent>(heap);
+  CopyAssignment<::cppgc::subtle::CrossThreadPersistent>(heap);
+  CopyAssignment<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -499,8 +499,8 @@ TEST_F(PersistentTest, MoveAssignment) {
   auto* heap = GetHeap();
   MoveAssignment<Persistent>(heap);
   MoveAssignment<WeakPersistent>(heap);
-  MoveAssignment<subtle::CrossThreadPersistent>(heap);
-  MoveAssignment<subtle::WeakCrossThreadPersistent>(heap);
+  MoveAssignment<::cppgc::subtle::CrossThreadPersistent>(heap);
+  MoveAssignment<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType,
@@ -527,12 +527,15 @@ TEST_F(PersistentTest, MemberAssignment) {
   MemberAssignment<WeakPersistent, Member>(heap);
   MemberAssignment<WeakPersistent, WeakMember>(heap);
   MemberAssignment<WeakPersistent, UntracedMember>(heap);
-  MemberAssignment<subtle::CrossThreadPersistent, Member>(heap);
-  MemberAssignment<subtle::CrossThreadPersistent, WeakMember>(heap);
-  MemberAssignment<subtle::CrossThreadPersistent, UntracedMember>(heap);
-  MemberAssignment<subtle::WeakCrossThreadPersistent, Member>(heap);
-  MemberAssignment<subtle::WeakCrossThreadPersistent, WeakMember>(heap);
-  MemberAssignment<subtle::WeakCrossThreadPersistent, UntracedMember>(heap);
+  MemberAssignment<::cppgc::subtle::CrossThreadPersistent, Member>(heap);
+  MemberAssignment<::cppgc::subtle::CrossThreadPersistent, WeakMember>(heap);
+  MemberAssignment<::cppgc::subtle::CrossThreadPersistent, UntracedMember>(
+      heap);
+  MemberAssignment<::cppgc::subtle::WeakCrossThreadPersistent, Member>(heap);
+  MemberAssignment<::cppgc::subtle::WeakCrossThreadPersistent, WeakMember>(
+      heap);
+  MemberAssignment<::cppgc::subtle::WeakCrossThreadPersistent, UntracedMember>(
+      heap);
 }
 
 template <template <typename> class PersistentType>
@@ -551,8 +554,8 @@ TEST_F(PersistentTest, Clear) {
   auto* heap = GetHeap();
   ClearTest<Persistent>(heap);
   ClearTest<WeakPersistent>(heap);
-  ClearTest<subtle::CrossThreadPersistent>(heap);
-  ClearTest<subtle::WeakCrossThreadPersistent>(heap);
+  ClearTest<::cppgc::subtle::CrossThreadPersistent>(heap);
+  ClearTest<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType>
@@ -572,8 +575,8 @@ TEST_F(PersistentTest, Release) {
   auto* heap = GetHeap();
   ReleaseTest<Persistent>(heap);
   ReleaseTest<WeakPersistent>(heap);
-  ReleaseTest<subtle::CrossThreadPersistent>(heap);
-  ReleaseTest<subtle::WeakCrossThreadPersistent>(heap);
+  ReleaseTest<::cppgc::subtle::CrossThreadPersistent>(heap);
+  ReleaseTest<::cppgc::subtle::WeakCrossThreadPersistent>(heap);
 }
 
 template <template <typename> class PersistentType1,
@@ -697,9 +700,9 @@ TEST_F(PersistentTest, ClearOnHeapDestruction) {
   weak_persistent = MakeGarbageCollected<GCed>(heap->GetAllocationHandle());
   const Persistent<GCed> persistent_sentinel(kSentinelPointer);
   const WeakPersistent<GCed> weak_persistent_sentinel(kSentinelPointer);
-  const subtle::CrossThreadPersistent<GCed> cross_thread_persistent_sentinel(
-      kSentinelPointer);
-  const subtle::WeakCrossThreadPersistent<GCed>
+  const ::cppgc::subtle::CrossThreadPersistent<GCed>
+      cross_thread_persistent_sentinel(kSentinelPointer);
+  const ::cppgc::subtle::WeakCrossThreadPersistent<GCed>
       cross_thread_weak_persistent_sentinel(kSentinelPointer);
   heap.reset();
 
