@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f49fd5_d5a9f2a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-10-20T15:01:55Z",
+      "side": 1,
+      "message": "PTAL! This is the same CL as before. Nothing was changed.\nI\u0027ve included the bot that was broken to the CQ, the fix is here: https://chromium-review.googlesource.com/c/v8/v8/+/2485224",
+      "revId": "a6195209e23c3c17f349b3511429ef6b8d5a2ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
