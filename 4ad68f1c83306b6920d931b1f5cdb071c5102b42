@@ -34,6 +34,24 @@
       "parentUuid": "c11d7dcd_469602e1",
       "revId": "4ad68f1c83306b6920d931b1f5cdb071c5102b42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999e952f_ae10761d",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-20T17:12:59Z",
+      "side": 1,
+      "message": "Thanks for your help. I also noticed a similar thing in 2 more locations:\n\nBoth are `s1`, should one be changed to `s2`?\nhttps://github.com/v8/v8/blob/master/test/common/wasm/wasm-interpreter.cc#L2171\nand\nhttps://github.com/v8/v8/blob/master/test/common/wasm/wasm-interpreter.cc#L2581",
+      "parentUuid": "271bbc92_d8d16626",
+      "revId": "4ad68f1c83306b6920d931b1f5cdb071c5102b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
