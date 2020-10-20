@@ -70,6 +70,24 @@
       "parentUuid": "bcc06b66_3b4a81e0",
       "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc5b670_d334c3e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-20T05:02:57Z",
+      "side": 1,
+      "message": "The main challenge is to reliably trigger an interrupt during regexp execution. There are hacky approaches, like starting a long-running regexp, but that can flake or fail if engine behavior changes in the future.\n\nIMO the best way to approach this is a cctest that explicitly requests an interrupt before calling OneshotExecRaw (directly, not through JS). The interrupt could then call a callback that explicitly runs a couple of GC passes. With that we can guarantee a moved object (after a few passes it\u0027ll move from new to old space).\n\nThere are a few examples for testing regexp interrupts in this way, see https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/test-api.cc;l\u003d21391;drc\u003d2061be2f27c4341825fbc5dcf667dfff753596c1.",
+      "parentUuid": "dbb5e959_20234756",
+      "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
