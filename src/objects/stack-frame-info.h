@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_STACK_FRAME_INFO_H_
 #define V8_OBJECTS_STACK_FRAME_INFO_H_
 
+#include "src/objects/primitive-heap-object.h"
 #include "src/objects/struct.h"
 #include "torque-generated/bit-fields.h"
 
@@ -16,6 +17,8 @@ namespace internal {
 
 class FrameArray;
 class WasmInstanceObject;
+
+#include "torque-generated/src/objects/stack-frame-info-tq.inc"
 
 class StackFrameInfo
     : public TorqueGeneratedStackFrameInfo<StackFrameInfo, Struct> {
