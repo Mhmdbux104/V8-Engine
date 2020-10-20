@@ -90,6 +90,20 @@ macro NewPromiseRejectReactionJobTask(implicit context: Context)(
   };
 }
 
+transitioning macro RunContextPromiseHook<T: type>(implicit context: Context)(
+    hook: Slot<NativeContext, T>, promise: JSPromise, parent: Object) {
+  const object = *NativeContextSlot(hook);
+  if (!IsUndefined(object)) {
+    const fn = Cast<JSFunction>(object) otherwise unreachable;
+    if (Is<JSPromise>(parent)) {
+      const parentPromise = Cast<JSPromise>(parent) otherwise unreachable;
+      Call(context, fn, Undefined, promise, parentPromise);
+    } else {
+      Call(context, fn, Undefined, promise, Undefined);
+    }
+  }
+}
+
 // These allocate and initialize a promise with pending state and
 // undefined fields.
 //
@@ -100,6 +114,8 @@ transitioning macro NewJSPromise(implicit context: Context)(parent: Object):
     JSPromise {
   const instance = InnerNewJSPromise();
   PromiseInit(instance);
+  RunContextPromiseHook(
+      ContextSlot::PROMISE_HOOK_INIT_FUNCTION_INDEX, instance, parent);
   if (IsPromiseHookEnabledOrHasAsyncEventDelegate()) {
     runtime::PromiseHookInit(instance, parent);
   }
@@ -124,7 +140,8 @@ transitioning macro NewJSPromise(implicit context: Context)(
   instance.reactions_or_result = result;
   instance.SetStatus(status);
   promise_internal::ZeroOutEmbedderOffsets(instance);
-
+  RunContextPromiseHook(
+      ContextSlot::PROMISE_HOOK_INIT_FUNCTION_INDEX, instance, Undefined);
   if (IsPromiseHookEnabledOrHasAsyncEventDelegate()) {
     runtime::PromiseHookInit(instance, Undefined);
   }
