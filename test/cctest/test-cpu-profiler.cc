@@ -3276,6 +3276,42 @@ TEST(FastStopProfiling) {
   CHECK_LT(duration, kWaitThreshold.InMillisecondsF());
 }
 
+// Tests that when current_profiles->size() is greater than the max allowable
+// number of concurrent profiles (100), we don't allow a new Profile to be
+// profiled
+TEST(MaxSimultaneousProfiles) {
+  LocalContext env;
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+
+  v8::CpuProfiler* profiler = v8::CpuProfiler::New(env->GetIsolate());
+
+  // Spin up 100 Profilers, maxing out CpuProfilersCollection.
+  // Check they all return status of STARTED
+  for (int i = 1; i <= CpuProfilesCollection::kMaxSimultaneousProfiles; i++) {
+    CpuProfilingStatus status = profiler->StartProfiling(
+        v8_str((std::to_string(i) + "us").c_str()),
+        {v8::CpuProfilingMode::kLeafNodeLineNumbers,
+         v8::CpuProfilingOptions::kNoSampleLimit, i + 1});
+    CHECK_EQ(status, CpuProfilingStatus::kStarted);
+  }
+
+  // 101st is expected to return kErrorTooManyProfilers
+  std::string* lastTitle = new std::string("");
+  CpuProfilingStatus error = profiler->StartProfiling(
+      v8_str(lastTitle->c_str()), {v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                                   v8::CpuProfilingOptions::kNoSampleLimit, 2});
+
+  CHECK_EQ(error, CpuProfilingStatus::kErrorTooManyProfilers);
+
+  // Clean up, otherwise will show a crash.
+  profiler->StopProfiling(v8_str(""));
+
+  for (int i = 1; i <= CpuProfilesCollection::kMaxSimultaneousProfiles; i++) {
+    profiler->StopProfiling(v8_str((std::to_string(i) + "us").c_str()));
+  }
+}
+
 TEST(LowPrecisionSamplingStartStopInternal) {
   i::Isolate* isolate = CcTest::i_isolate();
   CpuProfilesCollection profiles(isolate);
