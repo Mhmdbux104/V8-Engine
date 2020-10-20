@@ -276,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fc9235_804daea1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-20T09:55:42Z",
+      "side": 1,
+      "message": "AFAIK it\u0027s about code size, test is smaller than cmp. Didn\u0027t check details in the manuals though.",
+      "parentUuid": "f8199b8a_574d4893",
+      "revId": "840f5a3d64f0cea068a5241e5ce9ff2a65545705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5637849b_051b4a5f",
