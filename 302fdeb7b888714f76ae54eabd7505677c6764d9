@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7a68d7_02e3d9bb",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-20T07:10:16Z",
+      "side": 1,
+      "message": "I moved V8_ENABLE_FP_PARAMS_IN_C_LINKAGE to globals.h as part of small refactoring suggested by Ulan. Since it comes with a change in include/, I decided to plug it in this review to not bother include/ owners once more. It\u0027s reflected in the CL description.",
+      "parentUuid": "3c6444f5_ec98c0a8",
+      "revId": "302fdeb7b888714f76ae54eabd7505677c6764d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faf072cc_b52bb73a",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-20T06:37:22Z",
       "side": 1,
       "message": "It\u0027s confusing that the type name is singular but the parameter plural, suggesting that {options} is an array of FastApiCallbackOption values. I\u0027d use plural for both.",
+      "revId": "302fdeb7b888714f76ae54eabd7505677c6764d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015faf6b_4ead61b3",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27566,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-20T07:10:16Z",
+      "side": 1,
+      "message": "I followed suit with the other Blink *Option classes, but I personally preferred plural too. Thanks for the suggestion!",
+      "parentUuid": "faf072cc_b52bb73a",
       "revId": "302fdeb7b888714f76ae54eabd7505677c6764d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
