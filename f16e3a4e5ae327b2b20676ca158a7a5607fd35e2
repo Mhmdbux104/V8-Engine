@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1947fa08_1484f837",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T17:35:57Z",
+      "side": 1,
+      "message": "Pierre, thanks for the detailed reviews, very helpful, you picked up a lot of issues in my implementation. I have an in-parallel change to add more testing for this operation (https://chromium-review.googlesource.com/c/v8/v8/+/2487880/) which (locally tested) picks up the bugs you pointed out too. I will wait for those changes to land to test the suggested fixes in this patch.",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9045aa80_41d4121e",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "319514f8_52e05242",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3275,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T17:35:57Z",
+      "side": 1,
+      "message": "Totally right, fixed!",
+      "parentUuid": "a7c6c30f_0d6467a1",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11f70ef5_3a4657b3",
         "filename": "src/compiler/backend/arm/code-generator-arm.cc",
         "patchSetId": 3
@@ -48,6 +83,24 @@
       "writtenOn": "2020-10-20T12:04:13Z",
       "side": 1,
       "message": "Looking at NeonListOperand\u0027s constructor:\n\n```\n  explicit NeonListOperand(QwNeonRegister q_reg)\n      : base_(q_reg.low()), register_count_(2) {}\n```\n\nI believe this instruction will write to two registers:\n\n```\nvld1.32 {d0, d1}, [r0]\n```\n\nWhich will load two 32-bit lanes into the lower halves of d0 and d1 respectively. That\u0027s not what we want right?\n\nI suppose we want one of the following, to load a 64-bit value:\n```\nvld1.32 {d0}, [r0]\nvld1.64 {d0}, [r0]\nvldr d0, [r0]\n```\n\nDo you think that would be correct? I\u0027m slightly unsure since the pull request in the spec indicates \"VLD1.32 {Dv_lo}, [mem]\" as an implementation.",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187bc838_eb579f03",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T17:35:57Z",
+      "side": 1,
+      "message": "Yea we want to load 64bits into the low half of a SIMD register.\nPerhaps the suggested implementation is incorrect, I fixed this to use `vld1(Neon64, NeonListOperand(dst.low()), i.NeonInputOperand(0))`",
+      "parentUuid": "11f70ef5_3a4657b3",
       "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
