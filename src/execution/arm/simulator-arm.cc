@@ -5743,7 +5743,7 @@ void Simulator::DecodeSpecialCondition(Instruction* instr) {
     case 9: {
       if (instr->Bits(21, 20) == 2) {
         // Bits(11, 8) is the B field in A7.7 Advanced SIMD element or structure
-        // load/store instructions.
+        // load/store instructions. See table A7-21.
         if (instr->Bits(11, 8) == 0xC) {
           // vld1 (single element to all lanes).
           DCHECK_EQ(instr->Bits(11, 8), 0b1100);  // Type field.
@@ -5782,6 +5782,53 @@ void Simulator::DecodeSpecialCondition(Instruction* instr) {
           for (int r = 0; r < regs; r++) {
             set_neon_register<uint32_t, kDoubleSize>(Vd + r, q_data);
           }
+          if (Rm != 15) {
+            if (Rm == 13) {
+              set_register(Rn, address);
+            } else {
+              set_register(Rn, get_register(Rn) + get_register(Rm));
+            }
+          }
+        } else if (instr->Bits(11, 8) == 8 ||
+                   ((instr->Bits(11, 8) & 0b1011) == 0)) {
+          // vld1 (single element to one lane)
+          int Vd = (instr->Bit(22) << 4) | instr->VdValue();
+          int Rn = instr->VnValue();
+          int Rm = instr->VmValue();
+          int32_t address = get_register(Rn);
+          int size = instr->Bits(11, 10);
+          uint64_t dreg;
+          get_d_register(Vd, &dreg);
+          switch (size) {
+            case Neon8: {
+              uint64_t data = ReadBU(address);
+              DCHECK_EQ(0, instr->Bit(4));
+              int i = instr->Bits(7, 5);
+              dreg = (dreg & ~(0xff << i)) | (data << i);
+              break;
+            }
+            case Neon16: {
+              DCHECK_EQ(0, instr->Bit(5));
+              uint64_t data = ReadHU(address);
+              int i = instr->Bits(7, 6);
+              dreg = (dreg & ~(0xffff << i)) | (data << i);
+              break;
+            }
+            case Neon32: {
+              DCHECK(instr->Bits(5, 4) == 0 || instr->Bits(5, 4) == 3);
+              uint64_t data = static_cast<unsigned>(ReadW(address));
+              int i = instr->Bit(7);
+              dreg = (dreg & ~(0xffffffff << i)) | (data << i);
+              break;
+            }
+            case Neon64: {
+              // Should have been handled by vld1 (single element to all lanes).
+              UNREACHABLE();
+            }
+          }
+          set_d_register(Vd, &dreg);
+
+          // write back
           if (Rm != 15) {
             if (Rm == 13) {
               set_register(Rn, address);

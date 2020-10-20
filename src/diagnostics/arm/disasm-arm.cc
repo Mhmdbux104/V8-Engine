@@ -2522,6 +2522,24 @@ void Decoder::DecodeSpecialCondition(Instruction* instr) {
         Unknown(instr);
       }
       break;
+    case 9: {
+      if (instr->Bits(21, 20) == 2) {
+        if (instr->Bits(11, 8) == 8 || ((instr->Bits(11, 8) & 0b1011) == 0)) {
+          // vld1 (single element to one lane)
+          int Vd = (instr->Bit(22) << 4) | instr->VdValue();
+          int Rn = instr->VnValue();
+          int Rm = instr->VmValue();
+          int size = instr->Bits(11, 10);
+          // Omit alignment.
+          out_buffer_pos_ += SNPrintF(out_buffer_ + out_buffer_pos_, "vld1.%d ",
+                                      (1 << size) << 3);
+          FormatNeonList(Vd, nlt_1);
+          Print(", ");
+          FormatNeonMemory(Rn, 0, Rm);
+        }
+      }
+      break;
+    }
     case 0xA:
     case 0xB:
       if ((instr->Bits(22, 20) == 5) && (instr->Bits(15, 12) == 0xF)) {
