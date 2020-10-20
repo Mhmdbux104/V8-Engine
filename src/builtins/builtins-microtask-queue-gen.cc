@@ -48,6 +48,8 @@ class MicrotaskQueueBuiltinsAssembler : public CodeStubAssembler {
 
   void RunPromiseHook(Runtime::FunctionId id, TNode<Context> context,
                       TNode<HeapObject> promise_or_capability);
+  void RunContextPromiseHook(int id, TNode<Context> context,
+                             TNode<HeapObject> promise_or_capability);
 };
 
 TNode<RawPtrT> MicrotaskQueueBuiltinsAssembler::GetMicrotaskQueue(
@@ -199,6 +201,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     const TNode<Object> thenable = LoadObjectField(
         microtask, PromiseResolveThenableJobTask::kThenableOffset);
 
+    RunContextPromiseHook(Context::PROMISE_HOOK_BEFORE_FUNCTION_INDEX,
+                          microtask_context, CAST(promise_to_resolve));
     RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
                    CAST(promise_to_resolve));
 
@@ -208,6 +212,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
                   promise_to_resolve, thenable, then);
     }
 
+    RunContextPromiseHook(Context::PROMISE_HOOK_AFTER_FUNCTION_INDEX,
+                          microtask_context, CAST(promise_to_resolve));
     RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
                    CAST(promise_to_resolve));
 
@@ -243,6 +249,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     BIND(&preserved_data_done);
 
     // Run the promise before/debug hook if enabled.
+    RunContextPromiseHook(Context::PROMISE_HOOK_BEFORE_FUNCTION_INDEX,
+                          microtask_context, promise_or_capability);
     RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
                    promise_or_capability);
 
@@ -253,6 +261,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     }
 
     // Run the promise after/debug hook if enabled.
+    RunContextPromiseHook(Context::PROMISE_HOOK_AFTER_FUNCTION_INDEX,
+                          microtask_context, promise_or_capability);
     RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
                    promise_or_capability);
 
@@ -296,6 +306,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     BIND(&preserved_data_done);
 
     // Run the promise before/debug hook if enabled.
+    RunContextPromiseHook(Context::PROMISE_HOOK_BEFORE_FUNCTION_INDEX,
+                          microtask_context, promise_or_capability);
     RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
                    promise_or_capability);
 
@@ -306,6 +318,8 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     }
 
     // Run the promise after/debug hook if enabled.
+    RunContextPromiseHook(Context::PROMISE_HOOK_AFTER_FUNCTION_INDEX,
+                          microtask_context, promise_or_capability);
     RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
                    promise_or_capability);
 
@@ -486,6 +500,47 @@ void MicrotaskQueueBuiltinsAssembler::RunPromiseHook(
     CallRuntime(id, context, promise);
     Goto(&done_hook);
   }
+  BIND(&done_hook);
+}
+
+void MicrotaskQueueBuiltinsAssembler::RunContextPromiseHook(
+    int id, TNode<Context> context, TNode<HeapObject> promise_or_capability) {
+  TNode<NativeContext> native_context = LoadNativeContext(context);
+  const TNode<Object> promise_hook_obj = LoadContextElement(native_context, id);
+
+  TVARIABLE(Object, var_exception);
+  Label done_hook(this);
+  Label if_exception(this, Label::kDeferred);
+
+  GotoIf(IsUndefined(promise_hook_obj), &done_hook);
+  const TNode<JSFunction> promise_hook = CAST(promise_hook_obj);
+  CSA_ASSERT(this, IsCallable(promise_hook));
+  {
+    // Get to the underlying JSPromise instance.
+    TNode<HeapObject> promise = Select<HeapObject>(
+        IsPromiseCapability(promise_or_capability),
+        [=] {
+          return CAST(LoadObjectField(promise_or_capability,
+                                      PromiseCapability::kPromiseOffset));
+        },
+        [=] { return promise_or_capability; });
+    GotoIf(IsUndefined(promise), &done_hook);
+    {
+      ScopedExceptionHandler handler(this, &if_exception, &var_exception);
+      Call(context, promise_hook, UndefinedConstant(), promise,
+           UndefinedConstant());
+    }
+  }
+  Goto(&done_hook);
+
+  BIND(&if_exception);
+  {
+    // Report unhandled exceptions from microtasks.
+    CallRuntime(Runtime::kReportMessageFromMicrotask, context,
+                var_exception.value());
+    Goto(&done_hook);
+  }
+
   BIND(&done_hook);
 }
 
