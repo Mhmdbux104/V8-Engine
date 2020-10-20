@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25598cc4_e6d5bb42",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3270,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T21:33:00Z",
+      "side": 1,
+      "message": "Added vld1 (single element to one lane). I named the assembler method vld1s (s for single) not sure if that\u0027s a good name or not.",
+      "parentUuid": "64cad29d_5bd923d6",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c6c30f_0d6467a1",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "058f3a5b_106c4ace",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3275,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T21:33:00Z",
+      "side": 1,
+      "message": "Marking as done.",
+      "parentUuid": "319514f8_52e05242",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f70ef5_3a4657b3",
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Yea we want to load 64bits into the low half of a SIMD register.\nPerhaps the suggested implementation is incorrect, I fixed this to use `vld1(Neon64, NeonListOperand(dst.low()), i.NeonInputOperand(0))`",
       "parentUuid": "11f70ef5_3a4657b3",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6b4297_7bf89689",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T21:33:00Z",
+      "side": 1,
+      "message": "Marking as done.",
+      "parentUuid": "187bc838_eb579f03",
       "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
