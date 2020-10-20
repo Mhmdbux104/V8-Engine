@@ -50,6 +50,24 @@
       "message": "Thanks for the review! Paolo pointed out to me that other tests could easily suffer from the same problem and silently stop testing whatever they were meant to test. We discussed a possible solution where %OptimizeFunctionOnNextCall would set a flag (or put the SFI in a list, or something) so that any deopt from that function would crash the program. If a test case should actually cause deoptimization, it could pass the same function to a second intrinsic function %AllowDeoptimization. What do you think of that idea?",
       "revId": "18d11d083b3722a8841a80d7163c6c4af640ab36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941c6a7a_accce5ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-20T08:41:53Z",
+      "side": 1,
+      "message": "Sounds reasonable.. Our opt/deopt tests have other issues as well; for example, forgetting %PrepareFunctionForOptimization would silently break all tests that rely on optimization. And js tests that rely on specific deopts have no way of asserting that this specific deopt actually happened. A solution to all that would be great, but also a major effort.",
+      "parentUuid": "74f492db_f51c3b58",
+      "revId": "18d11d083b3722a8841a80d7163c6c4af640ab36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
