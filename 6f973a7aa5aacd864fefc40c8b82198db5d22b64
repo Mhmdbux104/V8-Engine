@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e884a20f_40397187",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-10-20T11:29:55Z",
+      "side": 1,
+      "message": "Thanks for the explanation Igor!",
+      "parentUuid": "91aacc27_c359df69",
+      "revId": "6f973a7aa5aacd864fefc40c8b82198db5d22b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6def31c8_2e2fa4ee",
