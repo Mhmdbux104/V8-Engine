@@ -16,6 +16,10 @@
 namespace cppgc {
 namespace internal {
 
+namespace subtle {
+class Compactor;
+}  // namespace subtle
+
 class HeapBase;
 class BaseSpace;
 
@@ -101,8 +105,12 @@ class V8_EXPORT_PRIVATE RawHeap final {
     return const_cast<RawHeap&>(*this).Space(space_index);
   }
 
+  const Spaces& spaces() const { return spaces_; }
+
   HeapBase* main_heap_;
   Spaces spaces_;
+
+  friend class subtle::Compactor;
 };
 
 }  // namespace internal

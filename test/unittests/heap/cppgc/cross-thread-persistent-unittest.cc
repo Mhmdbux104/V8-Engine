@@ -43,7 +43,7 @@ class Runner final : public v8::base::Thread {
 class CrossThreadPersistentTest : public testing::TestWithHeap {};
 
 TEST_F(CrossThreadPersistentTest, RetainStronglyOnDifferentThread) {
-  subtle::CrossThreadPersistent<GCed> holder =
+  ::cppgc::subtle::CrossThreadPersistent<GCed> holder =
       MakeGarbageCollected<GCed>(GetAllocationHandle());
   {
     Runner runner([obj = std::move(holder)]() {});
@@ -60,13 +60,13 @@ TEST_F(CrossThreadPersistentTest, RetainStronglyOnDifferentThread) {
 }
 
 TEST_F(CrossThreadPersistentTest, RetainWeaklyOnDifferentThread) {
-  subtle::WeakCrossThreadPersistent<GCed> in =
+  ::cppgc::subtle::WeakCrossThreadPersistent<GCed> in =
       MakeGarbageCollected<GCed>(GetAllocationHandle());
   // Set up |out| with an object that is always retained to ensure that the
   // different thread indeed moves back an empty handle.
   Persistent<GCed> out_holder =
       MakeGarbageCollected<GCed>(GetAllocationHandle());
-  subtle::WeakCrossThreadPersistent<GCed> out = *out_holder;
+  ::cppgc::subtle::WeakCrossThreadPersistent<GCed> out = *out_holder;
   {
     Persistent<GCed> temporary_holder = *in;
     Runner runner([obj = std::move(in), &out]() { out = std::move(obj); });
@@ -87,7 +87,7 @@ TEST_F(CrossThreadPersistentTest, RetainWeaklyOnDifferentThread) {
 TEST_F(CrossThreadPersistentTest, DestroyRacingWithGC) {
   // Destroy a handle on a different thread while at the same time invoking a
   // garbage collection on the original thread.
-  subtle::CrossThreadPersistent<GCed> holder =
+  ::cppgc::subtle::CrossThreadPersistent<GCed> holder =
       MakeGarbageCollected<GCed>(GetAllocationHandle());
   Runner runner([&obj = holder]() { obj.Clear(); });
   EXPECT_TRUE(holder);
