@@ -88,6 +88,23 @@
       "parentUuid": "dbb5e959_20234756",
       "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead7f45e_e1eada89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-20T05:29:18Z",
+      "side": 1,
+      "message": "BTW, shouldn\u0027t GCmole have caught this bug? Maya, could it be that GCmole incorrectly assumes that the  DisallowHeapAllocation covers the whole scope?",
+      "revId": "5c580644239a386a113048fdd6bd3082f32fa9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
