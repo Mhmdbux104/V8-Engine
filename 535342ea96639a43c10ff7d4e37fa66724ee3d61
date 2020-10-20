@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647330bf_61c15f7d",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "I\u0027m not entirely convinced that these asserts add much. It seems to me that they\u0027re just checking whether FlagFromChar is implemented correctly.  Wouldn\u0027t such a test, if it\u0027s needed at all, belong in an actual test file instead of here?",
+      "revId": "535342ea96639a43c10ff7d4e37fa66724ee3d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

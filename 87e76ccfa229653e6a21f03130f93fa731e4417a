@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c8f9b5_c4b4d46d",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22042367_6b312275",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfde8bc6_603538e0",
@@ -81,6 +99,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e506b21_0b5f442b",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "375ff672_13f09a2b",
+      "range": {
+        "startLine": 176,
+        "startChar": 35,
+        "endLine": 176,
+        "endChar": 42
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8ae7f2_9f1dc021",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfde8bc6_603538e0",
+      "range": {
+        "startLine": 176,
+        "startChar": 23,
+        "endLine": 176,
+        "endChar": 29
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb3651dc_c5320ef9",
@@ -94,6 +160,54 @@
       "writtenOn": "2020-10-19T07:32:08Z",
       "side": 1,
       "message": "I\u0027m curious how this works, are flags constexpr now?",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "890b7085_3b4af121",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "Not a language lawyer myself, but I think you\u0027ll only get a compile error if you call a constexpr function and hit a code path that is not constexpr. In this case if you call FlagFromChar(\u0027l\u0027), and only then.",
+      "parentUuid": "bb3651dc_c5320ef9",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6df895_d397bf61",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb3651dc_c5320ef9",
       "range": {
         "startLine": 52,
         "startChar": 12,
@@ -121,6 +235,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdc5567_f953ea95",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "No, because the commit changes the semantics of --enable-experimental-regexp-engine, see commit message.\n\nIf you think this is confusing we can deal with it differently of course. For example, we could have flags\n\n--enable-experimental-regexp-engine\n--default-to-experimental-regexp-engine\n--enable-linear-regexp-flag\n--enable-experimental-regexp-engine-on-excessive-backtracks\n\nand have the last three imply the first one, with the first one not doing anything except for being asserted in a few places. (Not sure how the deserializer would fit into this: What happens if you serialize something with the \u0027l\u0027 flag and load it without --enable-linear-regexp-flag?) Or we could simply get rid of the first one and assert the other three explicitly.",
+      "parentUuid": "29acbedd_4b8a3ef8",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57cbda4b_3c895593",
@@ -134,6 +266,24 @@
       "writtenOn": "2020-10-19T07:32:08Z",
       "side": 1,
       "message": "Is that done?",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356f12c8_1b0396e3",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "Kind of.  We throw an exception if we can\u0027t handle the pattern, but there is no indication for *why* we can\u0027t handle it.",
+      "parentUuid": "57cbda4b_3c895593",
       "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +324,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a947ee79_39c4dcc2",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "The new line was a left-over from debugging, should be removed now.  The rest is changes of the byte that encodes the regexp flags:  For DecodeTest(...) it sets the bit for the linear flag (and removes the i and u flags because those are not supported). The change in InvalidDecodeTest(...) bumps up the byte to 0xFF, because 0x7F is now valid and encodes the \u0027l\u0027 flag.\n\nDo you think we should split checking whether the \u0027l\u0027 flag is decoded properly (or invalid, depending on the flag) into a separate test case?",
+      "parentUuid": "e84a5acd_b6550065",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da6cf56d_999d9faa",
         "filename": "tools/testrunner/local/variants.py",
         "patchSetId": 19
@@ -185,6 +353,30 @@
       "writtenOn": "2020-10-19T07:32:08Z",
       "side": 1,
       "message": "Is this one incompatible?",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 65
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178e8bb7_9efab8b6",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-20T13:54:41Z",
+      "side": 1,
+      "message": "There is an implication \n\n--default-to-experimental-regexp-engine \u003d\u003e --enable-experimental-regexp-engine\n\nand the experimental_regexp variant sets --default-to-experimental-regexp-engine. So the negations of both flags should be incompatible with the variant, yes.",
+      "parentUuid": "da6cf56d_999d9faa",
       "range": {
         "startLine": 66,
         "startChar": 27,
