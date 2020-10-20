@@ -173,6 +173,10 @@ JSRegExp::Flags JSRegExp::FlagsFromString(Isolate* isolate,
                                           Handle<String> flags, bool* success) {
   STATIC_ASSERT(*JSRegExp::FlagFromChar('g') == JSRegExp::kGlobal);
   STATIC_ASSERT(*JSRegExp::FlagFromChar('i') == JSRegExp::kIgnoreCase);
+  // FlagFromChar('l') depends on FLAG_enable_experimental_regexp_engine, which
+  // is not constexpr.
+  DCHECK_IMPLIES(JSRegExp::FlagFromChar('l').has_value(),
+                 *JSRegExp::FlagFromChar('l') == JSRegExp::kLinear);
   STATIC_ASSERT(*JSRegExp::FlagFromChar('m') == JSRegExp::kMultiline);
   STATIC_ASSERT(*JSRegExp::FlagFromChar('s') == JSRegExp::kDotAll);
   STATIC_ASSERT(*JSRegExp::FlagFromChar('u') == JSRegExp::kUnicode);
