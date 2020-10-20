@@ -22,6 +22,30 @@
       },
       "revId": "bdc61eb268ea7786091bfe90cef0a19f6800d73c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07f91f3_53629081",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3275,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T23:28:24Z",
+      "side": 1,
+      "message": "Okay, added the support to the assembler.",
+      "parentUuid": "223be9d5_4fc08ab9",
+      "range": {
+        "startLine": 3275,
+        "startChar": 6,
+        "endLine": 3275,
+        "endChar": 38
+      },
+      "revId": "bdc61eb268ea7786091bfe90cef0a19f6800d73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
