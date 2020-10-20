@@ -50,6 +50,24 @@
       "message": "why do you need the timeout? is this for debounce?",
       "revId": "b6adbf14a5609976f93fb26044bf93d6b288b986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a35bea_bfab8950",
+        "filename": "tools/system-analyzer/map-panel/map-transitions.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-20T11:36:30Z",
+      "side": 1,
+      "message": "yup, I should probably create a helper for this at some point.",
+      "parentUuid": "984bd663_3d438e74",
+      "revId": "b6adbf14a5609976f93fb26044bf93d6b288b986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
