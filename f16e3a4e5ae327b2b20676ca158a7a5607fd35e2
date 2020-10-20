@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9045aa80_41d4121e",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3270,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-20T12:04:13Z",
+      "side": 1,
+      "message": "AFAICT, we only have the \"multiple single elements\" variant of `vld1` implemented in V8 (see https://developer.arm.com/docs/ddi0597/i/simd-and-floating-point-instructions-alphabetic-order/vld1-multiple-single-elements-load-multiple-single-1-element-structures-to-one-two-three-or-four-registers). So here we\u0027re generating the following instruction:\n\n```\nvld1.32 {d0}, [r0]\n```\n\nWhich will actually load 2 32-bit lanes into d0, so actually loading 64 bits, which is not what we want to do right?\n\nI think we want the following instruction instead:\n\n```\nvld1.32 {d0[0]}, [r0]\n```\n\nWhich would be the \"single element to one lane\" variant (see https://developer.arm.com/docs/ddi0597/i/simd-and-floating-point-instructions-alphabetic-order/vld1-single-element-to-one-lane-load-single-1-element-structure-to-one-lane-of-one-register), which doesn\u0027t seem to be implemented in V8 right now I\u0027m afraid.\n\nAlternatively, we could maybe use vldr to load a 32-bit value instead:\n\n```\nvldr s0, [r0]\n```",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c6c30f_0d6467a1",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3275,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-20T12:04:13Z",
+      "side": 1,
+      "message": "Would it be more efficient to only write to D registers high and low rather than the full Q register? By that I mean:\n\n```\n__ vmov(dst.high(), 0);  // Write 0 to the top 64-bit.\n__ vld1(Neon32, NeonListOperand(dst.low()), i.NeonInputOperand(0));\n```\n\nIt seems to be the proposed implementation on https://github.com/WebAssembly/simd/pull/237 as well IIUC.",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f70ef5_3a4657b3",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-20T12:04:13Z",
+      "side": 1,
+      "message": "Looking at NeonListOperand\u0027s constructor:\n\n```\n  explicit NeonListOperand(QwNeonRegister q_reg)\n      : base_(q_reg.low()), register_count_(2) {}\n```\n\nI believe this instruction will write to two registers:\n\n```\nvld1.32 {d0, d1}, [r0]\n```\n\nWhich will load two 32-bit lanes into the lower halves of d0 and d1 respectively. That\u0027s not what we want right?\n\nI suppose we want one of the following, to load a 64-bit value:\n```\nvld1.32 {d0}, [r0]\nvld1.64 {d0}, [r0]\nvldr d0, [r0]\n```\n\nDo you think that would be correct? I\u0027m slightly unsure since the pull request in the spec indicates \"VLD1.32 {Dv_lo}, [mem]\" as an implementation.",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
