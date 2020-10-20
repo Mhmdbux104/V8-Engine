@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4eace3f_d3c6507b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-20T08:26:16Z",
+      "side": 1,
+      "message": "nit: the revert is not too interesting, what I usually do is press \u0027reland\u0027 on the original CL. That generates a more meaningful message.\n\nAlso mention what changed since the original.",
+      "revId": "6f70adb24134cdba98fee4ada96153de54fbe804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a04b43_e8e52512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-20T08:26:16Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "6f70adb24134cdba98fee4ada96153de54fbe804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
