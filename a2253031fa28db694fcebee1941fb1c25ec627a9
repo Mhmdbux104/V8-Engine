@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3c3326_de5c62cb",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T00:30:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1959e387_428ce88c",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ba4af13_34301052",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-19T23:09:38Z",
       "side": 1,
       "message": "Can we have CpuProfilersCollection::StartProfiling return a StartProfilingStatus instead, and propagate it? That way we don\u0027t have to infer the reason why profiling failed to start in the caller. That\u0027d be preferred over a comment explaining why we\u0027re doing this.",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e19e1c3_7cd7f6f6",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T00:30:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ba4af13_34301052",
       "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2de4cf_40e00aad",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T00:30:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0cb1c262_ed48f4b1",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87869e45_c07af6c7",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-10-19T23:09:38Z",
       "side": 1,
       "message": "I think we should stick with convention and add a\n\n|using StartProfilingStatus \u003d v8::CpuProfilingStartStatus;|\n\nabove instead, then we can refer to the return type with just |StartProfilingStatus|.",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcbc37c9_f70a4d70",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T00:30:56Z",
+      "side": 1,
+      "message": "Ack - def good to know, I hadn\u0027t caught on that \u0027using \u003c\u003e \u003d ...\u0027 was a thing. Super useful",
+      "parentUuid": "87869e45_c07af6c7",
       "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36079b49_f3962680",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T00:30:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01252035_cc52f0a2",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c331290_244eb45f",
@@ -99,6 +189,24 @@
       "writtenOn": "2020-10-19T23:09:38Z",
       "side": 1,
       "message": "nit: printfs (especially to stdout instead of via logging APIs) are generally discouraged, I\u0027d remove this anyway since we\u0027re propagating this via the return value.",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4aca944_7305abfb",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T00:30:56Z",
+      "side": 1,
+      "message": "Sounds good - I got the idea from another spot in this file where a print statement is used; I do think we should be logging or emitting a metric here (or somewhere) for maintainability purposes, but on the other hand doesn\u0027t look like there\u0027s any logging or metrics agent - unless if there\u0027s an aspect-oriented one enabled?",
+      "parentUuid": "7c331290_244eb45f",
       "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f199a821_b8081ee6",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T00:30:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "271a9e5f_25be09e3",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5abc44a_92ff152c",
@@ -133,6 +259,24 @@
       "writtenOn": "2020-10-19T23:09:38Z",
       "side": 1,
       "message": "nit: empty line",
+      "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f8b703_dc3dde88",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-20T00:30:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5abc44a_92ff152c",
       "revId": "a2253031fa28db694fcebee1941fb1c25ec627a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
