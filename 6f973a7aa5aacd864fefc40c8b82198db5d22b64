@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19f5c73_6fe94301",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-20T10:19:14Z",
+      "side": 1,
+      "message": "It\u0027s not possible, the stack is not examined by another thread. But I\u0027m fine with using FP registers for both.",
+      "parentUuid": "f5a5ef48_0aa52cd2",
+      "revId": "6f973a7aa5aacd864fefc40c8b82198db5d22b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6def31c8_2e2fa4ee",
