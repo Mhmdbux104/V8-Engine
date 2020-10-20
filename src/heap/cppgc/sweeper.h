@@ -21,7 +21,13 @@ class ConcurrentSweeperTest;
 
 class V8_EXPORT_PRIVATE Sweeper final {
  public:
-  enum class Config { kAtomic, kIncrementalAndConcurrent };
+  struct SweepingConfig {
+   public:
+    enum class SweepingType : uint8_t { kAtomic, kIncrementalAndConcurrent };
+
+    SweepingType sweeping_type = SweepingType::kIncrementalAndConcurrent;
+    bool sweep_compactable_spaces = true;
+  };
 
   Sweeper(RawHeap*, cppgc::Platform*, StatsCollector*);
   ~Sweeper();
@@ -30,7 +36,7 @@ class V8_EXPORT_PRIVATE Sweeper final {
   Sweeper& operator=(const Sweeper&) = delete;
 
   // Sweeper::Start assumes the heap holds no linear allocation buffers.
-  void Start(Config);
+  void Start(const SweepingConfig);
   void FinishIfRunning();
 
  private:

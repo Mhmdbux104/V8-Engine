@@ -6,6 +6,7 @@
 #define V8_HEAP_CPPGC_MARKING_STATE_H_
 
 #include "include/cppgc/trace-trait.h"
+#include "src/heap/cppgc/compaction-worklists.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
@@ -18,7 +19,8 @@ namespace internal {
 // C++ marking implementation.
 class MarkingStateBase {
  public:
-  inline MarkingStateBase(HeapBase& heap, MarkingWorklists&);
+  inline MarkingStateBase(HeapBase& heap, MarkingWorklists&,
+                          CompactionWorklists*);
 
   MarkingStateBase(const MarkingStateBase&) = delete;
   MarkingStateBase& operator=(const MarkingStateBase&) = delete;
@@ -44,6 +46,7 @@ class MarkingStateBase {
     concurrent_marking_bailout_worklist_.Publish();
     discovered_ephemeron_pairs_worklist_.Publish();
     ephemeron_pairs_for_processing_worklist_.Publish();
+    if (movable_slots_worklist_) movable_slots_worklist_->Publish();
   }
 
   MarkingWorklists::MarkingWorklist::Local& marking_worklist() {
@@ -76,6 +79,17 @@ class MarkingStateBase {
     return ephemeron_pairs_for_processing_worklist_;
   }
 
+  CompactionWorklists::MovableReferencesWorklist::Local*
+  movable_slots_worklist() {
+    return movable_slots_worklist_.get();
+  }
+
+  void NotifyCompactionCancelled() {
+    DCHECK_NOT_NULL(movable_slots_worklist_);
+    movable_slots_worklist_->Clear();
+    movable_slots_worklist_.reset();
+  }
+
  protected:
   inline void MarkAndPush(HeapObjectHeader&, TraceDescriptor);
 
@@ -98,12 +112,15 @@ class MarkingStateBase {
       discovered_ephemeron_pairs_worklist_;
   MarkingWorklists::EphemeronPairsWorklist::Local
       ephemeron_pairs_for_processing_worklist_;
+  std::unique_ptr<CompactionWorklists::MovableReferencesWorklist::Local>
+      movable_slots_worklist_;
 
   size_t marked_bytes_ = 0;
 };
 
 MarkingStateBase::MarkingStateBase(HeapBase& heap,
-                                   MarkingWorklists& marking_worklists)
+                                   MarkingWorklists& marking_worklists,
+                                   CompactionWorklists* compaction_worklists)
     :
 #ifdef DEBUG
       heap_(heap),
@@ -121,6 +138,11 @@ MarkingStateBase::MarkingStateBase(HeapBase& heap,
           marking_worklists.discovered_ephemeron_pairs_worklist()),
       ephemeron_pairs_for_processing_worklist_(
           marking_worklists.ephemeron_pairs_for_processing_worklist()) {
+  if (compaction_worklists) {
+    movable_slots_worklist_ =
+        std::make_unique<CompactionWorklists::MovableReferencesWorklist::Local>(
+            compaction_worklists->movable_slots_worklist());
+  }
 }
 
 void MarkingStateBase::MarkAndPush(const void* object, TraceDescriptor desc) {
@@ -202,8 +224,9 @@ void MarkingStateBase::AccountMarkedBytes(size_t marked_bytes) {
 
 class MutatorMarkingState : public MarkingStateBase {
  public:
-  MutatorMarkingState(HeapBase& heap, MarkingWorklists& marking_worklists)
-      : MarkingStateBase(heap, marking_worklists) {}
+  MutatorMarkingState(HeapBase& heap, MarkingWorklists& marking_worklists,
+                      CompactionWorklists* compaction_worklists)
+      : MarkingStateBase(heap, marking_worklists, compaction_worklists) {}
 
   inline bool MarkNoPush(HeapObjectHeader& header) {
     return MutatorMarkingState::MarkingStateBase::MarkNoPush(header);
@@ -250,8 +273,9 @@ void MutatorMarkingState::InvokeWeakRootsCallbackIfNeeded(
 
 class ConcurrentMarkingState : public MarkingStateBase {
  public:
-  ConcurrentMarkingState(HeapBase& heap, MarkingWorklists& marking_worklists)
-      : MarkingStateBase(heap, marking_worklists) {}
+  ConcurrentMarkingState(HeapBase& heap, MarkingWorklists& marking_worklists,
+                         CompactionWorklists* compaction_worklists)
+      : MarkingStateBase(heap, marking_worklists, compaction_worklists) {}
 
   ~ConcurrentMarkingState() { DCHECK_EQ(last_marked_bytes_, marked_bytes_); }
 
