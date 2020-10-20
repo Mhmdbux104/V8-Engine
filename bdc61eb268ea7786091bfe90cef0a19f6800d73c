@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223be9d5_4fc08ab9",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3275,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-20T21:50:00Z",
+      "side": 1,
+      "message": "I couldn\u0027t find a way to simply do vmov(d, 0), maybe we\u0027re missing that assembler.\nThis version has to use a scratch register.",
+      "range": {
+        "startLine": 3275,
+        "startChar": 6,
+        "endLine": 3275,
+        "endChar": 38
+      },
+      "revId": "bdc61eb268ea7786091bfe90cef0a19f6800d73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
