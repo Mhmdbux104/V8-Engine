@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1055b2ab_7eb1418a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-20T08:39:27Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "502a93cb813b62a688a828cbe648c6f6cf3b9265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e559d2e_0f320242",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-20T08:39:27Z",
+      "side": 1,
+      "message": "This results in an unneeded check and dead code in release builds. Why not just:\n\nSimd128Register dest \u003d liftoff::GetSimd128Register(dst);\nif (memtype \u003d\u003d MachineType::Int32()) {\n  [...]\n} else {\n  DCHECK(memtype \u003d\u003d MachineType::Int64());\n  [...]\n}",
+      "revId": "502a93cb813b62a688a828cbe648c6f6cf3b9265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138923e5_f0492c2f",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-20T08:39:27Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "502a93cb813b62a688a828cbe648c6f6cf3b9265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
