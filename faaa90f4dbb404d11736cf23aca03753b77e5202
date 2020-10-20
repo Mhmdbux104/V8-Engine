@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e2f45f_79868001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-20T14:12:26Z",
+      "side": 1,
+      "message": "Sathya, PTAL thanks. Found this while reworking the builtin a bit.",
+      "revId": "faaa90f4dbb404d11736cf23aca03753b77e5202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
