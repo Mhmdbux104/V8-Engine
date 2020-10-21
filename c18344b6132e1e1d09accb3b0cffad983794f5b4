@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d071f275_c113e8ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-21T16:49:19Z",
+      "side": 1,
+      "message": "Sathya / Mythri, this is the approach I was mentioning to avoid passing the handler to the builtin. As mentioned this does cause us to have to deopt if the expectedMap ends up being deprecated, I\u0027m not sure how big a deal this is? It also might be slower to find the right handler (although I think the expected_handler would usually be the first map checked, so shouldn\u0027t add too much to the time I\u0027d think). For now I\u0027ll run a couple of pinpoints and sit on the CL for now, but I\u0027m interested in your thoughts.",
+      "revId": "c18344b6132e1e1d09accb3b0cffad983794f5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
