@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6579b88b_1781d101",
+        "filename": "src/strings/unicode-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-21T20:44:29Z",
+      "side": 1,
+      "message": "uchar is typedef\u0027d to `unsigned int` instead of an `unsigned short`, so a uchar won\u0027t work here for passing the two-byte char array from AstRawString. I\u0027ll change this to uint16_t.",
+      "parentUuid": "4ce7bd2b_7365cff0",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "874c57fce21e1a9f4229c970306534ebdb8e58f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b27c40f5_efc65a7f",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-21T06:26:10Z",
       "side": 1,
       "message": "supernit: surrounding code calls these \"characters\", singular \"c\", which I appreciate is less correct and I\u0027m happy keeping \"code_unit(s)\".",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 60
+      },
+      "revId": "874c57fce21e1a9f4229c970306534ebdb8e58f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2051e64_47ac9ccc",
+        "filename": "src/strings/unicode-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-21T20:44:29Z",
+      "side": 1,
+      "message": "The pattern seems to be variable names of type `uchar` are named \"character\" or \"c\", while those with a specific int type have more specific names, like \"char_code\". In light of the inability to actually use the `uchar`, where \"characters\" and \"c\" would make more sense, I\u0027ll leave these named `code_unit(s)`.",
+      "parentUuid": "b27c40f5_efc65a7f",
       "range": {
         "startLine": 63,
         "startChar": 50,
