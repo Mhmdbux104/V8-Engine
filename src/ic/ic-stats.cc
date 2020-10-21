@@ -42,15 +42,17 @@ void ICStats::Reset() {
 }
 
 void ICStats::Dump() {
-  auto value = v8::tracing::TracedValue::Create();
-  value->BeginArray("data");
-  for (int i = 0; i < pos_; ++i) {
-    ic_infos_[i].AppendToTracedValue(value.get());
-  }
-  value->EndArray();
-
   TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("v8.ic_stats"), "V8.ICStats",
-                       TRACE_EVENT_SCOPE_THREAD, "ic-stats", std::move(value));
+                       TRACE_EVENT_SCOPE_THREAD, "ic-stats", 
+          [&](perfetto::OutputContext context) {
+            auto dict = std::move(context).WriteDictionary();
+            auto array = dict.AddArray("data");
+  for (int i = 0; i < pos_; ++i) {
+    array.Append(ic_infos_[i]);
+  }
+
+          }
+                       );
   Reset();
 }
 
@@ -117,32 +119,32 @@ void ICInfo::Reset() {
   instance_type.clear();
 }
 
-void ICInfo::AppendToTracedValue(v8::tracing::TracedValue* value) const {
-  value->BeginDictionary();
-  value->SetString("type", type);
+void ICInfo::
+ConvertToTraceFormat(perfetto::OutputContext context) const {
+  auto dict = std::move(context).WriteDictionary();
+  dict.Add("type", type);
   if (function_name) {
-    value->SetString("functionName", function_name);
+    dict.Add("functionName", function_name);
     if (is_optimized) {
-      value->SetInteger("optimized", is_optimized);
+      dict.Add("optimized", is_optimized);
     }
   }
-  if (script_offset) value->SetInteger("offset", script_offset);
-  if (script_name) value->SetString("scriptName", script_name);
-  if (line_num != -1) value->SetInteger("lineNum", line_num);
-  if (column_num != -1) value->SetInteger("columnNum", column_num);
-  if (is_constructor) value->SetInteger("constructor", is_constructor);
-  if (!state.empty()) value->SetString("state", state);
+  if (script_offset) dict.Add("offset", script_offset);
+  if (script_name) dict.Add("scriptName", script_name);
+  if (line_num != -1) dict.Add("lineNum", line_num);
+  if (column_num != -1) dict.Add("columnNum", column_num);
+  if (is_constructor) dict.Add("constructor", is_constructor);
+  if (!state.empty()) dict.Add("state", state);
   if (map) {
     // V8 cannot represent integer above 2^53 - 1 in JavaScript from JSON,
     // thus `map` should be converted to a string rather than an integer.
     std::stringstream ss;
     ss << map;
-    value->SetString("map", ss.str());
+    dict.Add("map", ss.str());
   }
-  if (map) value->SetInteger("dict", is_dictionary_map);
-  if (map) value->SetInteger("own", number_of_own_descriptors);
-  if (!instance_type.empty()) value->SetString("instanceType", instance_type);
-  value->EndDictionary();
+  if (map) dict.Add("dict", is_dictionary_map);
+  if (map) dict.Add("own", number_of_own_descriptors);
+  if (!instance_type.empty()) dict.Add("instanceType", instance_type);
 }
 
 }  // namespace internal

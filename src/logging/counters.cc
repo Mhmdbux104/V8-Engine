@@ -401,11 +401,10 @@ void RuntimeCallCounter::Reset() {
   time_ = 0;
 }
 
-void RuntimeCallCounter::Dump(v8::tracing::TracedValue* value) {
-  value->BeginArray(name_);
-  value->AppendDouble(count_);
-  value->AppendDouble(time_);
-  value->EndArray();
+void RuntimeCallCounter::ConvertToTraceFormat(perfetto::OutputContext context) {
+  auto array = std::move(context).WriteArray();
+  array.Append(count_);
+  array.Append(time_);
 }
 
 void RuntimeCallCounter::Add(RuntimeCallCounter* other) {
@@ -586,9 +585,12 @@ void RuntimeCallStats::Reset() {
   in_use_ = true;
 }
 
-void RuntimeCallStats::Dump(v8::tracing::TracedValue* value) {
+void RuntimeCallStats::ConvertToTraceFormat(perfetto::OutputContext context) {
+  auto dict = std::move(context).WriteDictionary();
   for (int i = 0; i < kNumberOfCounters; i++) {
-    if (GetCounter(i)->count() > 0) GetCounter(i)->Dump(value);
+    if (GetCounter(i)->count() > 0) {
+      dict.Add(GetCounter(i)->name(), GetCounter(i));
+    }
   }
   in_use_ = false;
 }
@@ -652,11 +654,9 @@ WorkerThreadRuntimeCallStatsScope::~WorkerThreadRuntimeCallStatsScope() {
 
   if ((TracingFlags::runtime_stats.load(std::memory_order_relaxed) &
        v8::tracing::TracingCategoryObserver::ENABLED_BY_TRACING)) {
-    auto value = v8::tracing::TracedValue::Create();
-    table_->Dump(value.get());
     TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("v8.runtime_stats"),
                          "V8.RuntimeStats", TRACE_EVENT_SCOPE_THREAD,
-                         "runtime-call-stats", std::move(value));
+                         "runtime-call-stats", table_);
   }
 }
 

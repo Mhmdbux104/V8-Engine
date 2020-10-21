@@ -14,6 +14,8 @@
 #include "src/base/atomicops.h"
 #include "src/base/lazy-instance.h"
 
+#include "perfetto/tracing/output_context.h"
+
 namespace v8 {
 
 namespace tracing {
@@ -28,7 +30,7 @@ class Script;
 struct ICInfo {
   ICInfo();
   void Reset();
-  void AppendToTracedValue(v8::tracing::TracedValue* value) const;
+  void ConvertToTraceFormat(perfetto::OutputContext context) const;
   std::string type;
   const char* function_name;
   int script_offset;
@@ -45,6 +47,7 @@ struct ICInfo {
   // Number of own descriptors.
   unsigned number_of_own_descriptors;
   std::string instance_type;
+
 };
 
 class ICStats {

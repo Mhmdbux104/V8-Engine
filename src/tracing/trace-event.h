@@ -9,10 +9,12 @@
 #include <memory>
 
 #if defined(V8_USE_PERFETTO)
+#include "perfetto/tracing/output_context.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "src/tracing/trace-categories.h"
 #else
 #include "base/trace_event/common/trace_event_common.h"
+#include "third_party/perfetto/include/perfetto/tracing/output_context.h"
 #endif  // !defined(V8_USE_PERFETTO)
 
 #include "include/v8-platform.h"

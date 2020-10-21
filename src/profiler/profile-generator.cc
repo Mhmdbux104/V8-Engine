@@ -463,8 +463,6 @@ void ProfileTree::TraverseDepthFirst(Callback* callback) {
   }
 }
 
-using v8::tracing::TracedValue;
-
 std::atomic<uint32_t> CpuProfile::last_id_;
 
 CpuProfile::CpuProfile(CpuProfiler* profiler, const char* title,
@@ -481,10 +479,12 @@ CpuProfile::CpuProfile(CpuProfiler* profiler, const char* title,
   // the automatic trace event "ts" timestamp. startTime is included for
   // backward compatibility with the tracing protocol but the value of "ts"
   // should be used instead (it is recorded nearly immediately after).
-  auto value = TracedValue::Create();
-  value->SetDouble("startTime", start_time_.since_origin().InMicroseconds());
-  TRACE_EVENT_SAMPLE_WITH_ID1(TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"),
-                              "Profile", id_, "data", std::move(value));
+  TRACE_EVENT_SAMPLE_WITH_ID1(
+      TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"), "Profile", id_, "data",
+      [&](perfetto::OutputContext context) {
+        auto dict = std::move(context).WriteDictionary();
+        dict.Add("startTime", start_time_.since_origin().InMicroseconds());
+      });
 }
 
 bool CpuProfile::CheckSubsample(base::TimeDelta source_sampling_interval) {
@@ -530,28 +530,32 @@ void CpuProfile::AddPath(base::TimeTicks timestamp,
 
 namespace {
 
-void BuildNodeValue(const ProfileNode* node, TracedValue* value) {
+void BuildNodeValue(perfetto::OutputContext context, const ProfileNode* node) {
+  auto dict = std::move(context).WriteDictionary();
+
   const CodeEntry* entry = node->entry();
-  value->BeginDictionary("callFrame");
-  value->SetString("functionName", entry->name());
-  if (*entry->resource_name()) {
-    value->SetString("url", entry->resource_name());
+  {
+    auto call_frame_dict = dict.AddDictionary("callFrame");
+    call_frame_dict.Add("functionName", entry->name());
+    if (*entry->resource_name()) {
+      call_frame_dict.Add("url", entry->resource_name());
+    }
+    call_frame_dict.Add("scriptId", entry->script_id());
+    if (entry->line_number()) {
+      call_frame_dict.Add("lineNumber", entry->line_number() - 1);
+    }
+    if (entry->column_number()) {
+      call_frame_dict.Add("columnNumber", entry->column_number() - 1);
+    }
   }
-  value->SetInteger("scriptId", entry->script_id());
-  if (entry->line_number()) {
-    value->SetInteger("lineNumber", entry->line_number() - 1);
-  }
-  if (entry->column_number()) {
-    value->SetInteger("columnNumber", entry->column_number() - 1);
-  }
-  value->EndDictionary();
-  value->SetInteger("id", node->id());
+
+  dict.Add("id", node->id());
   if (node->parent()) {
-    value->SetInteger("parent", node->parent()->id());
+    dict.Add("parent", node->parent()->id());
   }
   const char* deopt_reason = entry->bailout_reason();
   if (deopt_reason && deopt_reason[0] && strcmp(deopt_reason, "no reason")) {
-    value->SetString("deoptReason", deopt_reason);
+    dict.Add("deoptReason", deopt_reason);
   }
 }
 
@@ -560,79 +564,80 @@ void BuildNodeValue(const ProfileNode* node, TracedValue* value) {
 void CpuProfile::StreamPendingTraceEvents() {
   std::vector<const ProfileNode*> pending_nodes = top_down_.TakePendingNodes();
   if (pending_nodes.empty() && samples_.empty()) return;
-  auto value = TracedValue::Create();
 
-  if (!pending_nodes.empty() || streaming_next_sample_ != samples_.size()) {
-    value->BeginDictionary("cpuProfile");
-    if (!pending_nodes.empty()) {
-      value->BeginArray("nodes");
-      for (auto node : pending_nodes) {
-        value->BeginDictionary();
-        BuildNodeValue(node, value.get());
-        value->EndDictionary();
-      }
-      value->EndArray();
-    }
-    if (streaming_next_sample_ != samples_.size()) {
-      value->BeginArray("samples");
-      for (size_t i = streaming_next_sample_; i < samples_.size(); ++i) {
-        value->AppendInteger(samples_[i].node->id());
-      }
-      value->EndArray();
-    }
-    value->EndDictionary();
-  }
-  if (streaming_next_sample_ != samples_.size()) {
-    // timeDeltas are computed within CLOCK_MONOTONIC. However, trace event
-    // "ts" timestamps are converted to CLOCK_BOOTTIME by Perfetto. To get
-    // absolute timestamps in CLOCK_BOOTTIME from timeDeltas, add them to
-    // the "ts" timestamp from the initial "Profile" trace event sent by
-    // CpuProfile::CpuProfile().
-    //
-    // Note that if the system is suspended and resumed while samples_ is
-    // captured, timeDeltas derived after resume will not be convertible to
-    // correct CLOCK_BOOTTIME time values (for instance, producing
-    // CLOCK_BOOTTIME time values in the middle of the suspended period).
-    value->BeginArray("timeDeltas");
-    base::TimeTicks lastTimestamp =
-        streaming_next_sample_ ? samples_[streaming_next_sample_ - 1].timestamp
-                               : start_time();
-    for (size_t i = streaming_next_sample_; i < samples_.size(); ++i) {
-      value->AppendInteger(static_cast<int>(
-          (samples_[i].timestamp - lastTimestamp).InMicroseconds()));
-      lastTimestamp = samples_[i].timestamp;
-    }
-    value->EndArray();
-    bool has_non_zero_lines =
-        std::any_of(samples_.begin() + streaming_next_sample_, samples_.end(),
-                    [](const SampleInfo& sample) { return sample.line != 0; });
-    if (has_non_zero_lines) {
-      value->BeginArray("lines");
-      for (size_t i = streaming_next_sample_; i < samples_.size(); ++i) {
-        value->AppendInteger(samples_[i].line);
-      }
-      value->EndArray();
-    }
-    streaming_next_sample_ = samples_.size();
-  }
+  TRACE_EVENT_SAMPLE_WITH_ID1(
+      TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"), "ProfileChunk", id_, "data",
+      [&](perfetto::OutputContext context) {
+        auto outer_dict = std::move(context).WriteDictionary();
+        if (!pending_nodes.empty() ||
+            streaming_next_sample_ != samples_.size()) {
+          auto cpu_profile_dict = outer_dict.AddDictionary("cpuProfile");
+          if (!pending_nodes.empty()) {
+            auto nodes = cpu_profile_dict.AddArray("nodes");
+            for (auto node : pending_nodes) {
+              BuildNodeValue(nodes.AppendItem(), node);
+            }
+          }
+          if (streaming_next_sample_ != samples_.size()) {
+            auto samples = cpu_profile_dict.AddArray("samples");
+            for (size_t i = streaming_next_sample_; i < samples_.size(); ++i) {
+              samples.Append(samples_[i].node->id());
+            }
+          }
+        }
+        if (streaming_next_sample_ != samples_.size()) {
+          // timeDeltas are computed within CLOCK_MONOTONIC. However, trace
+          // event "ts" timestamps are converted to CLOCK_BOOTTIME by Perfetto.
+          // To get absolute timestamps in CLOCK_BOOTTIME from timeDeltas, add
+          // them to the "ts" timestamp from the initial "Profile" trace event
+          // sent by CpuProfile::CpuProfile().
+          //
+          // Note that if the system is suspended and resumed while samples_ is
+          // captured, timeDeltas derived after resume will not be convertible
+          // to correct CLOCK_BOOTTIME time values (for instance, producing
+          // CLOCK_BOOTTIME time values in the middle of the suspended period).
+          {
+            auto time_deltas = outer_dict.AddArray("timeDeltas");
+            base::TimeTicks lastTimestamp =
+                streaming_next_sample_
+                    ? samples_[streaming_next_sample_ - 1].timestamp
+                    : start_time();
+            for (size_t i = streaming_next_sample_; i < samples_.size(); ++i) {
+              time_deltas.Append(static_cast<int>(
+                  (samples_[i].timestamp - lastTimestamp).InMicroseconds()));
+              lastTimestamp = samples_[i].timestamp;
+            }
+          }
+          bool has_non_zero_lines = std::any_of(
+              samples_.begin() + streaming_next_sample_, samples_.end(),
+              [](const SampleInfo& sample) { return sample.line != 0; });
+          if (has_non_zero_lines) {
+            auto lines = outer_dict.AddArray("lines");
+            for (size_t i = streaming_next_sample_; i < samples_.size(); ++i) {
+              lines.Append(samples_[i].line);
+            }
+          }
+        }
+      });
 
-  TRACE_EVENT_SAMPLE_WITH_ID1(TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"),
-                              "ProfileChunk", id_, "data", std::move(value));
+  streaming_next_sample_ = samples_.size();
 }
 
 void CpuProfile::FinishProfile() {
   end_time_ = base::TimeTicks::HighResolutionNow();
   StreamPendingTraceEvents();
-  auto value = TracedValue::Create();
   // The endTime timestamp is not converted to Perfetto's clock domain and will
   // get out of sync with other timestamps Perfetto knows about, including the
   // automatic trace event "ts" timestamp. endTime is included for backward
   // compatibility with the tracing protocol: its presence in "data" is used by
   // devtools to identify the last ProfileChunk but the value of "ts" should be
   // used instead (it is recorded nearly immediately after).
-  value->SetDouble("endTime", end_time_.since_origin().InMicroseconds());
-  TRACE_EVENT_SAMPLE_WITH_ID1(TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"),
-                              "ProfileChunk", id_, "data", std::move(value));
+  TRACE_EVENT_SAMPLE_WITH_ID1(
+      TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"), "ProfileChunk", id_, "data",
+      [&](perfetto::OutputContext context) {
+        std::move(context).WriteDictionary().Add(
+            "endTime", end_time_.since_origin().InMicroseconds());
+      });
 }
 
 void CpuProfile::Print() const {

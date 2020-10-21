@@ -650,7 +650,7 @@ class RuntimeCallCounter final {
   explicit RuntimeCallCounter(const char* name)
       : name_(name), count_(0), time_(0) {}
   V8_NOINLINE void Reset();
-  V8_NOINLINE void Dump(v8::tracing::TracedValue* value);
+  V8_NOINLINE void ConvertToTraceFormat(perfetto::OutputContext context);
   void Add(RuntimeCallCounter* other);
 
   const char* name() const { return name_; }
@@ -1143,7 +1143,7 @@ class RuntimeCallStats final {
   void Add(RuntimeCallStats* other);
   V8_EXPORT_PRIVATE void Print(std::ostream& os);
   V8_EXPORT_PRIVATE void Print();
-  V8_NOINLINE void Dump(v8::tracing::TracedValue* value);
+  V8_NOINLINE void ConvertToTraceFormat(perfetto::OutputContext context);
 
   V8_EXPORT_PRIVATE void EnumerateCounters(
       debug::RuntimeCallCounterCallback callback);
