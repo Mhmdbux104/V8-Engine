@@ -93,6 +93,29 @@
       },
       "revId": "09b91877c822cd96c84aba9dc61e4287344f02e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13391037_2961cf74",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3314,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-10-21T15:06:20Z",
+      "side": 1,
+      "message": "Looks like asan wants you to delete this, you could stack alloc instead?",
+      "range": {
+        "startLine": 3314,
+        "startChar": 27,
+        "endLine": 3314,
+        "endChar": 52
+      },
+      "revId": "09b91877c822cd96c84aba9dc61e4287344f02e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
