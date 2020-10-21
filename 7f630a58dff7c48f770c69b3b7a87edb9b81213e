@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1c6e30_50c2768a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-21T20:36:15Z",
+      "side": 1,
+      "message": "Simulator LGTM with a comment. Didn\u0027t look at the rest.",
+      "revId": "7f630a58dff7c48f770c69b3b7a87edb9b81213e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb88e58_831e8e36",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5815,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-21T20:36:15Z",
+      "side": 1,
+      "message": "I\u0027m fairly sure you want `uint64_t{0xff}` here. Do you have test coverage for a case where i \u003e 24?\n\nAgain twice below (lines 5822, 5829).",
+      "range": {
+        "startLine": 5815,
+        "startChar": 31,
+        "endLine": 5815,
+        "endChar": 35
+      },
+      "revId": "7f630a58dff7c48f770c69b3b7a87edb9b81213e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
