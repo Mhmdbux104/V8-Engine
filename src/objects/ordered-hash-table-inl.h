@@ -109,6 +109,10 @@ inline Object OrderedNameDictionary::ValueAt(int entry) {
   return get(EntryToIndex(entry) + kValueOffset);
 }
 
+Name OrderedNameDictionary::NameAt(int entry) {
+  return Name::cast(KeyAt(entry));
+}
+
 // Set the value for entry.
 inline void OrderedNameDictionary::ValueAtPut(int entry, Object value) {
   DCHECK_NE(entry, kNotFound);

@@ -39,6 +39,12 @@ class KeyAccumulator final {
       : isolate_(isolate), mode_(mode), filter_(filter) {}
   ~KeyAccumulator() = default;
 
+  // Collect the keys from |dictionary| into |keys|, in ascending chronological
+  // order of property creation.
+  template <typename Dictionary>
+  V8_WARN_UNUSED_RESULT static ExceptionStatus CollectKeysFromDictionary(
+      Handle<Dictionary> dictionary, KeyAccumulator* keys);
+
   static MaybeHandle<FixedArray> GetKeys(
       Handle<JSReceiver> object, KeyCollectionMode mode, PropertyFilter filter,
       GetKeysConversion keys_conversion = GetKeysConversion::kKeepNumbers,
@@ -195,6 +201,19 @@ class FastKeyAccumulator {
   bool only_own_has_simple_elements_ = false;
 
   DISALLOW_COPY_AND_ASSIGN(FastKeyAccumulator);
+};
+
+template <typename Dictionary>
+struct EnumIndexComparator {
+  explicit EnumIndexComparator(Dictionary dict) : dict(dict) {}
+  bool operator()(Tagged_t a, Tagged_t b) {
+    PropertyDetails da(
+        dict.DetailsAt(InternalIndex(Smi(static_cast<Address>(a)).value())));
+    PropertyDetails db(
+        dict.DetailsAt(InternalIndex(Smi(static_cast<Address>(b)).value())));
+    return da.dictionary_index() < db.dictionary_index();
+  }
+  Dictionary dict;
 };
 
 }  // namespace internal
