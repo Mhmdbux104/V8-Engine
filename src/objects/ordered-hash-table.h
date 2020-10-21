@@ -84,6 +84,8 @@ class OrderedHashTable : public FixedArray {
 
   int FindEntry(Isolate* isolate, Object key);
 
+  Object SlowReverseLookup(Isolate* isolate, Object value);
+
   int NumberOfElements() const {
     return Smi::ToInt(get(NumberOfElementsIndex()));
   }
@@ -125,6 +127,10 @@ class OrderedHashTable : public FixedArray {
     DCHECK_LT(entry, this->UsedCapacity());
     return get(EntryToIndex(entry));
   }
+
+  // Similar to KeyAt, but indicates whether the given entry is valid
+  // (= non-hole)
+  bool ToKey(ReadOnlyRoots roots, int entry, Object* out_key);
 
   bool IsObsolete() { return !get(NextTableIndex()).IsSmi(); }
 
@@ -198,6 +204,49 @@ class OrderedHashTable : public FixedArray {
            (1 + (kEntrySize * kLoadFactor));
   }
 
+  // Used to iterate entry indicies, meaning that they index into the
+  // data part rather than the hashtable part
+  // FIXME: logically, this belongs here, but it's annoying to be in the
+  // template, as it is independent from the actual template arguments.
+  // Move into new superclass of OrderedHashTable<...>?
+  class EntryIndex {
+   public:
+    explicit EntryIndex(int i) : entry_{i} {}
+
+    class Range {
+     public:
+      explicit Range(int max) : min_(0), max_(max) {
+        DCHECK_NE(max, kNotFound);
+      }
+
+      EntryIndex begin() { return EntryIndex(min_); }
+      EntryIndex end() { return EntryIndex(max_); }
+
+     private:
+      int min_;
+      int max_;
+    };
+
+    bool operator==(const EntryIndex& other) { return entry_ == other.entry_; }
+
+    static Range mk_range(int i) { return Range(i); }
+
+    // Iteration support.
+    int operator*() { return entry_; }
+    bool operator!=(const EntryIndex other) { return entry_ != other.entry_; }
+    EntryIndex operator++() { return EntryIndex(entry_++); }
+
+   private:
+    int entry_;
+  };
+
+  // FIXME: Just calling EntryIndex::Range(...) here yields
+  // " error: 'Range' does not refer to a value". why?
+  // workaround is to define mk_range
+  typename EntryIndex::Range IterateEntries() const {
+    return EntryIndex::mk_range(UsedCapacity());
+  }
+
  protected:
   // Returns an OrderedHashTable with a capacity of at least |capacity|.
   static MaybeHandle<Derived> Allocate(
@@ -269,6 +318,8 @@ class V8_EXPORT_PRIVATE OrderedHashSet
   static inline bool Is(Handle<HeapObject> table);
   static const int kPrefixSize = 0;
 
+  using index_type = int;
+
   OBJECT_CONSTRUCTORS(OrderedHashSet, OrderedHashTable<OrderedHashSet, 1>);
 };
 
@@ -310,6 +361,8 @@ class V8_EXPORT_PRIVATE OrderedHashMap
 
   static const int kValueOffset = 1;
   static const int kPrefixSize = 0;
+
+  using index_type = int;
 
   OBJECT_CONSTRUCTORS(OrderedHashMap, OrderedHashTable<OrderedHashMap, 2>);
 };
@@ -732,6 +785,10 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
 
   int FindEntry(Isolate* isolate, Object key);
 
+  int NumberOfEnumerableProperties();
+
+  Object SlowReverseLookup(Isolate* isolate, Object value);
+
   static Handle<OrderedNameDictionary> DeleteEntry(
       Isolate* isolate, Handle<OrderedNameDictionary> table, int entry);
 
@@ -747,6 +804,9 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
 
   // Returns the value for entry.
   inline Object ValueAt(int entry);
+
+  // Like KeyAt, but casts to Name
+  inline Name NameAt(int entry);
 
   // Set the value for entry.
   inline void ValueAtPut(int entry, Object value);
@@ -767,6 +827,10 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
   static const int kValueOffset = 1;
   static const int kPropertyDetailsOffset = 2;
   static const int kPrefixSize = 1;
+
+  static const bool kIsOrderedDictionaryType = true;
+
+  using index_type = int;
 
   OBJECT_CONSTRUCTORS(OrderedNameDictionary,
                       OrderedHashTable<OrderedNameDictionary, 3>);
