@@ -31,6 +31,7 @@
 #include <memory>
 
 #include "include/libplatform/v8-tracing.h"
+#include "include/v8-fast-api-calls.h"
 #include "include/v8-profiler.h"
 #include "src/api/api-inl.h"
 #include "src/base/platform/platform.h"
@@ -52,6 +53,7 @@
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-utils.h"
 #include "test/cctest/profiler-extension.h"
+#include "test/common/flag-utils.h"
 
 #ifdef V8_USE_PERFETTO
 #include "protos/perfetto/trace/trace.pb.h"
@@ -3736,6 +3738,164 @@ UNINITIALIZED_TEST(DetailedSourcePositionAPI_Inlining) {
   }
 
   isolate->Dispose();
+}
+
+namespace {
+
+struct FastApiReceiver {
+  static void FastCallback(v8::ApiObject receiver, int argument,
+                           int* fallback) {
+    v8::Object* receiver_obj = reinterpret_cast<v8::Object*>(&receiver);
+    if (!IsValidUnwrapObject(receiver_obj)) {
+      *fallback = 1;
+      return;
+    }
+    FastApiReceiver* receiver_ptr =
+        GetInternalField<FastApiReceiver, kV8WrapperObjectIndex>(receiver_obj);
+
+    receiver_ptr->result_ |= ApiCheckerResult::kFastCalled;
+    receiver_ptr->fast_value_ = argument;
+  }
+
+  static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+    v8::Object* receiver_obj = v8::Object::Cast(*info.Holder());
+    if (!IsValidUnwrapObject(receiver_obj)) {
+      info.GetIsolate()->ThrowException(v8_str("Called with a non-object."));
+      return;
+    }
+    FastApiReceiver* receiver =
+        GetInternalField<FastApiReceiver, kV8WrapperObjectIndex>(receiver_obj);
+    CHECK_EQ(info.Length(), 1);
+
+    receiver->result_ |= ApiCheckerResult::kSlowCalled;
+
+    LocalContext env;
+    receiver->slow_value_ = info[0]->Int32Value(env.local());
+  }
+
+  bool DidCallFast() const { return (result_ & ApiCheckerResult::kFastCalled); }
+  bool DidCallSlow() const { return (result_ & ApiCheckerResult::kSlowCalled); }
+
+  ApiCheckerResultFlags result_ = ApiCheckerResult::kNotCalled;
+  int fast_value_ = 0;
+  Maybe<int> slow_value_ = v8::Nothing<int>();
+};
+
+}  // namespace
+
+i::AbstractCode CreateApiCode(LocalContext* env) {
+  const char* name_start = "foo";
+  const char* script =
+      "function foo(arg) {"
+      "  let counter = 0;"
+      "  for (let i = 0; i < 100; ++i) { counter += i; receiver.api_func(i); }"
+      "  return counter;"
+      "}"
+      "%PrepareFunctionForOptimization(foo);"
+      "foo(value);"
+      "%OptimizeFunctionOnNextCall(foo);"
+      "foo(value);";
+  CompileRun(script);
+
+  i::Handle<i::JSFunction> fun = i::Handle<i::JSFunction>::cast(
+      v8::Utils::OpenHandle(*GetFunction(env->local(), name_start)));
+  return fun->abstract_code();
+}
+
+TEST(FastApiCPUProfiler) {
+#ifndef V8_LITE_MODE
+  if (i::FLAG_jitless) return;
+  if (i::FLAG_turboprop) return;
+
+  FLAG_SCOPE_EXTERNAL(opt);
+  FLAG_SCOPE_EXTERNAL(turbo_fast_api_calls);
+  FLAG_SCOPE_EXTERNAL(allow_natives_syntax);
+  // Disable --always_opt, otherwise we haven't generated the necessary
+  // feedback to go down the "best optimization" path for the fast call.
+  UNFLAG_SCOPE_EXTERNAL(always_opt);
+  UNFLAG_SCOPE_EXTERNAL(prof_browser_mode);
+
+  CcTest::InitializeVM();
+  LocalContext env;
+  v8::Isolate* isolate = CcTest::isolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i_isolate->set_embedder_wrapper_type_index(kV8WrapperTypeIndex);
+  i_isolate->set_embedder_wrapper_object_index(kV8WrapperObjectIndex);
+
+  i::HandleScope scope(i_isolate);
+
+  // Setup the fast call.
+  FastApiReceiver receiver;
+
+  v8::TryCatch try_catch(isolate);
+
+  v8::CFunction c_func =
+      v8::CFunction::MakeWithFallbackSupport(FastApiReceiver::FastCallback);
+
+  Local<v8::FunctionTemplate> receiver_templ = v8::FunctionTemplate::New(
+      isolate, FastApiReceiver::SlowCallback, v8::Local<v8::Value>(),
+      v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kAllow,
+      v8::SideEffectType::kHasSideEffect, &c_func);
+
+  v8::Local<v8::ObjectTemplate> object_template =
+      v8::ObjectTemplate::New(isolate);
+  object_template->SetInternalFieldCount(kV8WrapperObjectIndex + 1);
+  object_template->Set(isolate, "api_func", receiver_templ);
+
+  v8::Local<v8::Object> object =
+      object_template->NewInstance(env.local()).ToLocalChecked();
+  object->SetAlignedPointerInInternalField(kV8WrapperObjectIndex,
+                                           reinterpret_cast<void*>(&receiver));
+
+  CHECK((*env)
+            ->Global()
+            ->Set(env.local(), v8_str("receiver"), object)
+            .FromJust());
+  CHECK((*env)
+            ->Global()
+            ->Set(env.local(), v8_str("value"), v8_num(42))
+            .FromJust());
+
+  // Setup and start CPU profiler.
+  i::CpuProfilesCollection* profiles = new i::CpuProfilesCollection(i_isolate);
+  i::ProfilerCodeObserver code_observer(i_isolate);
+  i::Symbolizer* symbolizer = new i::Symbolizer(code_observer.code_map());
+  i::ProfilerEventsProcessor* processor = new i::SamplingEventsProcessor(
+      i_isolate, symbolizer, &code_observer, profiles,
+      v8::base::TimeDelta::FromMicroseconds(100), true);
+  CHECK(processor->Start());
+  i::ProfilerListener profiler_listener(i_isolate, processor);
+  i_isolate->logger()->AddCodeEventListener(&profiler_listener);
+
+  // Run the code.
+  i::Handle<i::AbstractCode> fun_code(CreateApiCode(&env), i_isolate);
+  CHECK(!try_catch.HasCaught());
+
+  // Enqueue code creation events.
+  const char* fun_str = "api_func";
+  // TODO(mslekova): Should we add a code event manually?
+  i::Handle<i::String> fun_name =
+      i_isolate->factory()->NewStringFromAsciiChecked(fun_str);
+  profiler_listener.CodeCreateEvent(i::Logger::FUNCTION_TAG, fun_code,
+                                    fun_name);
+
+  // Check if the fast and slow callbacks got executed.
+  CHECK(receiver.result_ & ApiCheckerResult::kFastCalled);
+  CHECK(receiver.result_ & ApiCheckerResult::kSlowCalled);
+
+  // Enqueue a tick event to enable code events processing.
+  EnqueueTickSampleEvent(processor, fun_code->InstructionStart());
+
+  // Tear-down CPU profiler.
+  i_isolate->logger()->RemoveCodeEventListener(&profiler_listener);
+  processor->StopSynchronously();
+
+  // Check the state of the symbolizer.
+  i::CodeEntry* fun =
+      symbolizer->code_map()->FindEntry(fun_code->InstructionStart());
+  CHECK(fun);
+  CHECK_EQ(0, strcmp(fun_str, fun->name()));
+#endif
 }
 
 }  // namespace test_cpu_profiler
