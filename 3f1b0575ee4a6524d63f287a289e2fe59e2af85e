@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab246db_dfa6ecb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-21T13:41:07Z",
+      "side": 1,
+      "message": "You should use notry unless you want to test the CQ or a trybot.",
+      "revId": "3f1b0575ee4a6524d63f287a289e2fe59e2af85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
