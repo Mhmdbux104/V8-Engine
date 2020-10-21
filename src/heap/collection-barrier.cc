@@ -18,6 +18,7 @@ void CollectionBarrier::ResumeThreadsAwaitingCollection() {
 void CollectionBarrier::ShutdownRequested() {
   base::MutexGuard guard(&mutex_);
   time_to_collection_scope_.reset();
+  timer_.reset();
   state_.store(RequestState::kShutdown);
   cond_.NotifyAll();
 }
@@ -48,6 +49,7 @@ void CollectionBarrier::AwaitCollectionBackground() {
       // before setting up this counter
       time_to_collection_scope_.emplace(
           heap_->isolate()->counters()->time_to_collection());
+      timer_.emplace(V8::GetCurrentPlatform()->MonotonicallyIncreasingTime());
     }
   }
 
@@ -64,10 +66,20 @@ void CollectionBarrier::StopTimeToCollectionTimer() {
   base::MutexGuard guard(&mutex_);
   RequestState old_state = state_.exchange(RequestState::kCollectionStarted,
                                            std::memory_order_relaxed);
-  USE(old_state);
-  DCHECK(old_state == RequestState::kDefault ||
-         old_state == RequestState::kCollectionRequested);
-  time_to_collection_scope_.reset();
+  if (old_state == RequestState::kCollectionRequested) {
+    DCHECK(timer_.has_value() && time_to_collection_scope_.has_value());
+    double duration = (V8::GetCurrentPlatform()->MonotonicallyIncreasingTime() -
+                       timer_.value()) *
+                      static_cast<double>(base::Time::kMillisecondsPerSecond);
+    TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                         "V8.TimeToCollection", TRACE_EVENT_SCOPE_THREAD,
+                         "duration", duration);
+    time_to_collection_scope_.reset();
+    timer_.reset();
+  } else {
+    DCHECK_EQ(old_state, RequestState::kDefault);
+    DCHECK(!timer_.has_value() && !time_to_collection_scope_.has_value());
+  }
 }
 
 void CollectionBarrier::ActivateStackGuardAndPostTask() {
