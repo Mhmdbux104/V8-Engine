@@ -39,6 +39,30 @@
       },
       "revId": "7f630a58dff7c48f770c69b3b7a87edb9b81213e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8bb4f6_09a0da50",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5815,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-21T21:19:58Z",
+      "side": 1,
+      "message": "Good point, thanks!\nI don\u0027t have coverage for i !\u003d 0, the instruction that I\u0027m implementing only needs vld1 for lane index 0.",
+      "parentUuid": "4cb88e58_831e8e36",
+      "range": {
+        "startLine": 5815,
+        "startChar": 31,
+        "endLine": 5815,
+        "endChar": 35
+      },
+      "revId": "7f630a58dff7c48f770c69b3b7a87edb9b81213e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
