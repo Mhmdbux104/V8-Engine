@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe048784_df61cbb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "LGTM with comments addressed, although some of my suggestions could be follow-ups.\n\nThanks for taking care of this and the new tests!\n\nPierre",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cc97d8_0b9fdaab",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "nit: This should be NEON instead of VFPv3 I suppose.",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f6353f_dbff44b1",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "oh, as you\u0027ve done for the new vmov method, I think this encoding depends on NEON support and not VFPv3. Luckily, I don\u0027t think we ever write to a full Q register outside of WASM simd, where we can assume we have NEON.\n\nIt might be good to fix this while we\u0027re here? Otherwise I\u0027m happy to do a follow-up fix :-).",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d954369e_1b4b29bb",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3700,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "nit: On Arm64, we place the index parameter after the destination parameter, to make it clearer that it\u0027s part of the destination. https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/arm64/macro-assembler-arm64.h;l\u003d1570;drc\u003d346b7937d9bb942efdb658e8edbcb5a4af817ce1 \n\nIt would be nice to do the same here.",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cafd41c_85ac486b",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3704,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "Maybe a note that the \"single element to all lanes\" is implemented as vld1r(eplicate) in V8 would be good.",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6065a3_ca0ba685",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2529,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "I just realized we don\u0027t have any disassembly support for the \"single element to all lanes\" variant (vld1r) right? Should we also add it here? Of course we can leave that for a follow-up!",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620ab28d_db76ad7c",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2538,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "Should we also disassemble the index and display it as \"{d%d[%d]}\"?",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89aad09f_b9f08b10",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4050,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "nit: A comment that this is the Q bit here would be nice, so it\u0027s clear that if Q\u003d\u003d0, then we have a single register, otherwise we have two.",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ecf0e7_56fe69fc",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5813,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the index be multiplied by 8 here, then by 16 and 32 in the Neon16 and Neon32 cases?",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0bfe00_7e3c3b28",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5818,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "Here we could also DCHECK that bit 4 is zero as well, with a comment that we don\u0027t support alignment restrictions. Same comment for the Neon32 where we can always make sure bits 6-4 are zeros.",
+      "revId": "50d3caf6afbb478d219aeaec2e26d905f2e04e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

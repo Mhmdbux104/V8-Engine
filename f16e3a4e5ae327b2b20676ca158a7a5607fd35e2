@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "071c9130_2ef6efee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "Oh cool, more testing here is awesome!",
+      "parentUuid": "1947fa08_1484f837",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9045aa80_41d4121e",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Added vld1 (single element to one lane). I named the assembler method vld1s (s for single) not sure if that\u0027s a good name or not.",
       "parentUuid": "64cad29d_5bd923d6",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b79f05f_25fdf8d1",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3270,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "Yeah, the name LGTM. It\u0027s generally good to stick to the upstream names, but I can sympathize that vld1 isn\u0027t the simplest of instructions :-).",
+      "parentUuid": "25598cc4_e6d5bb42",
       "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +209,24 @@
       "side": 1,
       "message": "Marking as done.",
       "parentUuid": "187bc838_eb579f03",
+      "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4817dc5_67dbce6f",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-21T12:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c6b4297_7bf89689",
       "revId": "f16e3a4e5ae327b2b20676ca158a7a5607fd35e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
