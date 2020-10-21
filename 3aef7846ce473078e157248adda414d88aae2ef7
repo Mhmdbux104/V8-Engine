@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bee72d_6c9e0f99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-21T15:42:27Z",
+      "side": 1,
+      "message": "expected",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "3aef7846ce473078e157248adda414d88aae2ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "71727476_0f7f80df",
@@ -14,6 +37,46 @@
       "writtenOn": "2020-10-21T15:11:38Z",
       "side": 1,
       "message": "Andreas, PTAL. Manos, FYI.",
+      "revId": "3aef7846ce473078e157248adda414d88aae2ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f59f9fc_0270ff44",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-21T15:42:27Z",
+      "side": 1,
+      "message": "It seems very weird that we first convert the offset to a float, just so that we convert it back to integer to make a Smi out of it. It\u0027s even more weird, because this is the expected path. I think it would be worth to handle the smi case specially. wdyt?",
+      "revId": "3aef7846ce473078e157248adda414d88aae2ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8c6817_67e65c41",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-21T15:42:27Z",
+      "side": 1,
+      "message": "Can we just delete this parameter, and do the DCHECK at the caller?",
+      "range": {
+        "startLine": 260,
+        "startChar": 53,
+        "endLine": 260,
+        "endChar": 71
+      },
       "revId": "3aef7846ce473078e157248adda414d88aae2ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
