@@ -22,6 +22,7 @@ class CollectionBarrier {
   base::Mutex mutex_;
   base::ConditionVariable cond_;
   base::Optional<TimedHistogramScope> time_to_collection_scope_;
+  base::Optional<double> timer_;
 
   enum class RequestState {
     // Default state, no collection requested and tear down wasn't initated
