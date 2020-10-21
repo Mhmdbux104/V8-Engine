@@ -16,6 +16,23 @@
       "message": "Ross, Mike PTAL",
       "revId": "2c9ff50e911f19acc578c7abd4d22531b791f7c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ddbda8_6be56f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-21T10:46:29Z",
+      "side": 1,
+      "message": "LGTM thanks.",
+      "revId": "2c9ff50e911f19acc578c7abd4d22531b791f7c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
