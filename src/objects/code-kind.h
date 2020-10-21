@@ -87,6 +87,15 @@ inline constexpr bool CodeKindIsStoredInOptimizedCodeCache(CodeKind kind) {
   return kind == CodeKind::TURBOFAN || kind == CodeKind::TURBOPROP;
 }
 
+inline constexpr OptimizationTier GetTierForCodeKind(CodeKind kind) {
+  if (kind == CodeKind::TURBOFAN) return OptimizationTier::kTopTier;
+  if (kind == CodeKind::TURBOPROP ||
+      kind == CodeKind::NATIVE_CONTEXT_INDEPENDENT) {
+    return OptimizationTier::kMidTier;
+  }
+  return OptimizationTier::kNone;
+}
+
 inline CodeKind CodeKindForTopTier() {
   return V8_UNLIKELY(FLAG_turboprop) ? CodeKind::TURBOPROP : CodeKind::TURBOFAN;
 }
