@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "575fe085_1987a1ca",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-21T16:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1723a5b8_492d876f",
+      "range": {
+        "startLine": 255,
+        "startChar": 18,
+        "endLine": 255,
+        "endChar": 35
+      },
+      "revId": "5baecc01823a2d786a79bef3359066eec60fc3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9115fbd6_58b565b0",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccb47e7_0b4c2806",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-21T16:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9115fbd6_58b565b0",
+      "range": {
+        "startLine": 258,
+        "startChar": 15,
+        "endLine": 258,
+        "endChar": 32
+      },
+      "revId": "5baecc01823a2d786a79bef3359066eec60fc3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6709dfba_7a545256",
@@ -94,6 +142,30 @@
       "writtenOn": "2020-10-21T05:48:33Z",
       "side": 1,
       "message": "Also here",
+      "range": {
+        "startLine": 262,
+        "startChar": 38,
+        "endLine": 262,
+        "endChar": 55
+      },
+      "revId": "5baecc01823a2d786a79bef3359066eec60fc3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c4a52f_4f78bef3",
+        "filename": "test/mjsunit/wasm/atomics.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-21T16:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6709dfba_7a545256",
       "range": {
         "startLine": 262,
         "startChar": 38,
