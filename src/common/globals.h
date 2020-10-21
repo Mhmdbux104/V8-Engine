@@ -1517,13 +1517,23 @@ inline std::ostream& operator<<(std::ostream& os,
 
 using FileAndLine = std::pair<const char*, int>;
 
-enum class OptimizationMarker {
-  kLogFirstExecution,
-  kNone,
-  kCompileOptimized,
-  kCompileOptimizedConcurrent,
-  kInOptimizationQueue
+enum OptimizationMarker : int32_t {
+  kNone = 0b000,
+  kInOptimizationQueue = 0b001,
+  kCompileOptimized = 0b010,
+  kCompileOptimizedConcurrent = 0b011,
+  kLogFirstExecution = 0b100,
+  kNoneOrInOptimizationQueueMask = 0b110
 };
+
+inline bool IsInOptimizationQueueMarker(OptimizationMarker marker) {
+  return marker == OptimizationMarker::kInOptimizationQueue;
+}
+
+inline bool IsCompileOptimizedMarker(OptimizationMarker marker) {
+  return marker == OptimizationMarker::kCompileOptimized ||
+         marker == OptimizationMarker::kCompileOptimizedConcurrent;
+}
 
 inline std::ostream& operator<<(std::ostream& os,
                                 const OptimizationMarker& marker) {
@@ -1538,10 +1548,18 @@ inline std::ostream& operator<<(std::ostream& os,
       return os << "OptimizationMarker::kCompileOptimizedConcurrent";
     case OptimizationMarker::kInOptimizationQueue:
       return os << "OptimizationMarker::kInOptimizationQueue";
+    case OptimizationMarker::kNoneOrInOptimizationQueueMask:
+      UNREACHABLE();
   }
-  UNREACHABLE();
-  return os;
 }
+
+enum class OptimizationTier {
+  kNone = 0b00,
+  kMidTier = 0b01,
+  kTopTier = 0b10,
+  kNoneOrMidTierMask = 0b10,
+  kNoneMask = 0b11,
+};
 
 enum class SpeculationMode { kAllowSpeculation, kDisallowSpeculation };
 
