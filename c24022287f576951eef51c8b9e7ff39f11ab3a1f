@@ -1,0 +1,403 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31383e13_c2419a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "overall looks good, first round of comments",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "202fe0ac_738bcad5",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "Please add the same for empty_ordered_property_dictionary(), this ensures that the write below indeed does not require write barriers.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eedfdd1_a7438613",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "Let\u0027s have two versions\n  Handle\u003cNameDictionary\u003e dictionary;\n  Handle\u003cOrderedNameDictionary\u003e ord_dictionary;\nand initialize only one of them as you did in MigrateSlowToFast below.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92ab5aa_96bde39d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "Please add capacity argument to Factory::NewOrderedNameDictionary and call\n  isolate-\u003efactory()-\u003eNewOrderedNameDictionary(property_count);\nhere.\n\nUsually, we put NewXXX() functions to Factory class, but for some reason, sometimes we have XXX::New().",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870c2e28_3198002d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "FYI: casts to a handle of a more general type are not necessary, so you could have just written:\n dictionary \u003d OrderedNameDictionary::Allocate(isolate, property_count).ToHandleChecked().",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b305cfa_9c64e9cb",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2986,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "FYI: same here, it could have been just\n\n  dictionary \u003d OrderedNameDictionary::Add(\n      isolate, Handle\u003cOrderedNameDictionary\u003e::cast(dictionary), key, value, d)\n          .ToHandleChecked();",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "228a1f68_19a120aa",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3413,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "We have a helper template function \"handle(...)\". So just\n  \u003d handle(..., isolate);",
+      "range": {
+        "startLine": 3413,
+        "startChar": 21,
+        "endLine": 3413,
+        "endChar": 50
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc08d36f_b3c77a7d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3417,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "handle",
+      "range": {
+        "startLine": 3417,
+        "startChar": 17,
+        "endLine": 3417,
+        "endChar": 39
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314e8288_7173f9da",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "empty handle, ...\n\nPlease put dots at the end of comments and please remove double space.",
+      "range": {
+        "startLine": 3428,
+        "startChar": 31,
+        "endLine": 3428,
+        "endChar": 38
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c131ba0f_f86aa174",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3443,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "Please implement OrderedHashTable::IsKey() according to OrderedHashTable::KeyAt() and use OrderedNameDictionary::IsKey() here.",
+      "range": {
+        "startLine": 3443,
+        "startChar": 11,
+        "endLine": 3443,
+        "endChar": 32
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef36615_46e1f7d4",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3516,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "OrderedNameDictionary::IsKey",
+      "range": {
+        "startLine": 3516,
+        "startChar": 11,
+        "endLine": 3516,
+        "endChar": 32
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2450050_37cb8d59",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "Please add\n  DCHECK_EQ(number_of_fields, descriptor_index);\nand while you are here, please change the DCHECK above to DCHECK_EQ.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f1f9f0_90960891",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "If you do the same \"auto\" trick as in ApplyAttributesToDictionary then you can re-use TestDictionaryPropertiesIntegrityLevel implementation for ordered dictionaries.",
+      "range": {
+        "startLine": 3767,
+        "startChar": 9,
+        "endLine": 3767,
+        "endChar": 30
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828ff13d_0046d0ed",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "You can add a CHECK(Dictionary::kIsOrderedDictionaryType) into the constructor of the default implementation and remove this specialization.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae05183_917c9042",
+        "filename": "src/objects/keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to not even declare it here.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577c5453_ed902d87",
+        "filename": "src/objects/keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4114d2_7776de81",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "The DCHECK(state_ \u003d\u003d DATA || state_ \u003d\u003d ACCESSOR); at the beginning of this function guarantees that the dictionary_entry() will be valid for slow-mode object, so you can just remove the FIXME.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453b362a_f812939f",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "Please remove this line. The idea is that we write the details defined at line 497, and since we don\u0027t store enumeration index in the property details there\u0027s nothing more to do with it.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67fe59cf_c1b834b6",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "If you use ToKey then this function will also be a literal copy of unordered implementation.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc8c036_14519fed",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "Please add TODO(emrich): with the explanation above and suggestion to move such literally equal functions to hash-table-utils.h.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651a9151_14d059fd",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-21T21:20:22Z",
+      "side": 1,
+      "message": "The InternalIndex IS the EntryIndex. So I think if you migrate ordered dictionaries to InternalIndex the things will become simpler in many places.",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 18
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
