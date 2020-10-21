@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a2f4d4_0177766c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-21T07:55:06Z",
+      "side": 1,
+      "message": "Are you sure that it will be helpful? My gut feeling is that whether you ask IsSequentialOrExternal or (IsSequential || IsExternal) makes no difference for the code that would follow.",
+      "parentUuid": "9f0c06b7_6b483c5b",
+      "revId": "802f8d6f9568641e3a414e86783def1724e6a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926c0aa9_2b65e809",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-21T07:55:06Z",
+      "side": 1,
+      "message": "Please merge the two StringData members as well.",
+      "revId": "802f8d6f9568641e3a414e86783def1724e6a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4280d2b0_e33bba35",
