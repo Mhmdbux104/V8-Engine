@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c3ca08c_03e2ae4d",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-21T14:23:25Z",
+      "side": 1,
+      "message": "Do we need to test against an immediate mask here? Couldn\u0027t we just compare against zero as before (I\u0027m guessing that would be slightly more concise machine code).",
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a75e9d6_12ac1327",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-21T14:23:25Z",
+      "side": 1,
+      "message": "Hmm this seems inconsistent with the CodeKindForTopTier below - i.e., if FLAG_turboprop is true, shouldn\u0027t OptimizationTier::kTopTier for TURBOPROP? I\u0027m not sure how this function is used (e.g., if it causes us to wait for top-tier profiler ticks before tiering up to TurboProp then we don\u0027t want that).",
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f694b133_c439c2ae",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-21T14:23:25Z",
+      "side": 1,
+      "message": "Can we avoid having this as a sepertate function and just have something like InstallOptimizedCode(..) which both sets the code object and sets the tier in the marker?",
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70280e52_f34a9f47",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-21T14:23:25Z",
+      "side": 1,
+      "message": "This doesn\u0027t really feel like an enum any longer. Should it be a class with static fields?",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 7
+      },
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0755a7_c48325c1",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-21T14:23:25Z",
+      "side": 1,
+      "message": "Could you add a DCHECK in the optimized_code and optimization_tier() functions that the tier and code match.",
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
