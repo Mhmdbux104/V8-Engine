@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b646e44d_e1745b9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-21T10:15:34Z",
+      "side": 1,
+      "message": "Please omit the \"[bug]\" part, and instead say what the main change is, i.e.\n\"[wasm] Check for illegal memory limits\".\nThis makes it easier to judge what this CL does, if it shows up in regression ranges later.\n\nDrive-by changes can (should) then be mentioned in the CL description, as you already did.",
+      "revId": "430466c07096a5125f1b64741f73899c3ce96e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3277ca69_3fbe9ae7",
@@ -14,6 +31,57 @@
       "writtenOn": "2020-10-21T09:45:58Z",
       "side": 1,
       "message": "PTAL.",
+      "revId": "430466c07096a5125f1b64741f73899c3ce96e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8015e41_7cdfbcfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-21T10:15:34Z",
+      "side": 1,
+      "message": "Thanks, LGTM with nits.",
+      "revId": "430466c07096a5125f1b64741f73899c3ce96e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c25338_629d605d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-21T10:15:34Z",
+      "side": 1,
+      "message": "The spec defines them in hex, we should do the same here (\"0x%x\").\nSame below.",
+      "revId": "430466c07096a5125f1b64741f73899c3ce96e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a870468_ac8c7c8c",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-21T10:15:34Z",
+      "side": 1,
+      "message": "Can we put parentheses around the inner ternary operators, to make the precedence obvious.",
       "revId": "430466c07096a5125f1b64741f73899c3ce96e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
