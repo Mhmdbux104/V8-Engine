@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d446ed30_29335b49",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbf8717_b72324e1",
+      "range": {
+        "startLine": 124,
+        "startChar": 60,
+        "endLine": 124,
+        "endChar": 67
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dac54c4c_fc3547a9",
@@ -88,6 +112,24 @@
       "writtenOn": "2020-10-20T09:55:42Z",
       "side": 1,
       "message": "Not the new Cmp? Same below.",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c340f73_0353646e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac54c4c_fc3547a9",
       "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ce2331_987a8485",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29aa6539_6e476156",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b73f737_f3e8cfd9",
@@ -122,6 +182,24 @@
       "writtenOn": "2020-10-20T09:55:42Z",
       "side": 1,
       "message": "nit: also needs to be updated.",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753299a5_a5877fa2",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b73f737_f3e8cfd9",
       "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +221,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df733863_107d4a4a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fd6ab7e_851f8832",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e164f83_5ff3a564",
@@ -156,6 +252,24 @@
       "writtenOn": "2020-10-20T09:55:42Z",
       "side": 1,
       "message": "Is this UNREACHABLE/return needs?",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4f3499_1d9a4684",
+        "filename": "src/common/globals.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e164f83_5ff3a564",
       "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +291,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1af56d_f5100dc5",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07531960_1b7a8990",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be37393c_547cd424",
@@ -194,6 +326,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f8708c_683dbd43",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "As discussed offline, I now changed the marker to tier up level + marker field and use mask to check for the right bits are set/unset.",
+      "parentUuid": "be37393c_547cd424",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2be21060_6c5268e1",
@@ -207,6 +357,24 @@
       "writtenOn": "2020-10-20T09:55:42Z",
       "side": 1,
       "message": "Please also print this when it\u0027s cleared.",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fa67bf_7c986faf",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2be21060_6c5268e1",
       "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -234,6 +402,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d884f689_6a32ac23",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7278ce_69e6b5e8",
+      "range": {
+        "startLine": 126,
+        "startChar": 37,
+        "endLine": 126,
+        "endChar": 58
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22f2705e_f1e61874",
@@ -247,6 +439,30 @@
       "writtenOn": "2020-10-20T09:55:42Z",
       "side": 1,
       "message": "If this logic exists at multiple spots, perhaps wrap it in a InitialOptimizationMarker fn or so?",
+      "range": {
+        "startLine": 255,
+        "startChar": 12,
+        "endLine": 255,
+        "endChar": 36
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f15ef7_532c6be8",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22f2705e_f1e61874",
       "range": {
         "startLine": 255,
         "startChar": 12,
@@ -303,6 +519,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b826993_9570ee91",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done. With the new approach we update the code tier and marker independently.",
+      "parentUuid": "26700a92_a864d822",
+      "range": {
+        "startLine": 385,
+        "startChar": 14,
+        "endLine": 385,
+        "endChar": 20
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f78c84_8e28431c",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f235e23e_6ca0bfa2",
+      "range": {
+        "startLine": 385,
+        "startChar": 64,
+        "endLine": 385,
+        "endChar": 68
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f847f270_28941a1f",
@@ -349,6 +613,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c95f75_ee7f652f",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "772cb464_ceb02a57",
+      "range": {
+        "startLine": 386,
+        "startChar": 5,
+        "endLine": 386,
+        "endChar": 45
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7256579_fc528265",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f847f270_28941a1f",
+      "range": {
+        "startLine": 386,
+        "startChar": 69,
+        "endLine": 386,
+        "endChar": 71
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adec7fb5_75fe54ef",
@@ -362,6 +674,30 @@
       "writtenOn": "2020-10-19T16:36:26Z",
       "side": 1,
       "message": "the",
+      "range": {
+        "startLine": 387,
+        "startChar": 14,
+        "endLine": 387,
+        "endChar": 15
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec1b53a5_d3168215",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adec7fb5_75fe54ef",
       "range": {
         "startLine": 387,
         "startChar": 14,
@@ -389,6 +725,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "232e77d8_72b2768f",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cd50066_600cff0b",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8a5cd00_e229d217",
@@ -402,6 +756,24 @@
       "writtenOn": "2020-10-20T09:55:42Z",
       "side": 1,
       "message": "Is there some invariant we can check in the final else case?",
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25224ae9_5c4f2842",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done. This is not required.",
+      "parentUuid": "e8a5cd00_e229d217",
       "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -429,6 +801,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39dcf1bc_1d6ab54e",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f8cd70_d63f2b00",
+      "range": {
+        "startLine": 432,
+        "startChar": 19,
+        "endLine": 432,
+        "endChar": 63
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb15cd5a_798d52bf",
@@ -442,6 +838,30 @@
       "writtenOn": "2020-10-20T09:55:42Z",
       "side": 1,
       "message": "Why the \u0027raw\u0027 prefix? If no specific reason, I\u0027d prefer \u0027optimization_marker\u0027.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "783d8aa9f341cec096759b1bdeed416fb5155769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb90cb2a_4ea3f819",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-21T12:07:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "eb15cd5a_798d52bf",
       "range": {
         "startLine": 14,
         "startChar": 2,
