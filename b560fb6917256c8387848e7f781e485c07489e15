@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4e8f86_871191f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-21T20:25:40Z",
+      "side": 1,
+      "message": "Hi Clemens, could you please take a look at the small change in src/wasm? Thanks!",
+      "revId": "b560fb6917256c8387848e7f781e485c07489e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
