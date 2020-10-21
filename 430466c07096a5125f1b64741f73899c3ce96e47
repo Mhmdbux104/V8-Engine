@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7926bd_8f5a000c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-21T10:27:02Z",
+      "side": 1,
+      "message": "I don\u0027t want to bikeshed too much, but be aware that the title of CLs should be \"short\", which means ~50 characters or less. See http://go/chromium-commit-messages and the linked https://chris.beams.io/posts/git-commit/.\n\nThe reason is that this title appears in a lot of mails, and is sometimes prepended by stuff like \"Merged: \", \"[Revert] \" or \"[Reland] \", which makes it even longer.",
+      "parentUuid": "b646e44d_e1745b9b",
+      "revId": "430466c07096a5125f1b64741f73899c3ce96e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3277ca69_3fbe9ae7",
