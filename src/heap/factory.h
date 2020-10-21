@@ -20,6 +20,7 @@
 #include "src/objects/js-regexp.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/string.h"
+#include "src/wasm/value-type.h"
 #include "torque-generated/class-forward-declarations.h"
 
 namespace v8 {
