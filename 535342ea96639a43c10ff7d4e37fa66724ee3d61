@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5fd3243_a95bbd27",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-21T05:45:35Z",
+      "side": 1,
+      "message": "Afaik the \u0027harmony\u0027 name is reserved for features that are upcoming in the spec, so we shouldn\u0027t add ourselves to these lists / use harmony-naming.",
+      "revId": "535342ea96639a43c10ff7d4e37fa66724ee3d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d96928_581b7e24",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-21T05:45:35Z",
+      "side": 1,
+      "message": "These late installs are a bit tricky since they modify the prototype and thus may break the fast path of all regexp builtins. Could you check that the fast path (esp. the prototype check) still works after this install? See https://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/builtins-regexp-gen.cc;l\u003d773;drc\u003dd4febb6b46e4ccb1eda24a2855539c55b33a31c0",
+      "revId": "535342ea96639a43c10ff7d4e37fa66724ee3d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "647330bf_61c15f7d",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 21
@@ -14,6 +48,47 @@
       "writtenOn": "2020-10-20T13:54:41Z",
       "side": 1,
       "message": "I\u0027m not entirely convinced that these asserts add much. It seems to me that they\u0027re just checking whether FlagFromChar is implemented correctly.  Wouldn\u0027t such a test, if it\u0027s needed at all, belong in an actual test file instead of here?",
+      "revId": "535342ea96639a43c10ff7d4e37fa66724ee3d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c3491f_0f2e4a78",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-21T05:45:35Z",
+      "side": 1,
+      "message": "Yeah agree, feel free to remove them.",
+      "parentUuid": "647330bf_61c15f7d",
+      "revId": "535342ea96639a43c10ff7d4e37fa66724ee3d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c879776_55e18902",
+        "filename": "test/fuzzer/regexp-builtins.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-21T05:45:35Z",
+      "side": 1,
+      "message": "That\u0027s a bit tricky to understand. What about (0xFF \u0026 ~kLinear) if that\u0027s the intent here?",
+      "range": {
+        "startLine": 250,
+        "startChar": 43,
+        "endLine": 250,
+        "endChar": 64
+      },
       "revId": "535342ea96639a43c10ff7d4e37fa66724ee3d61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

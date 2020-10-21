@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "694f77e1_b792e951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-21T05:45:35Z",
+      "side": 1,
+      "message": "Missed this comment;\n\n\u003e Not mergeable yet, mostly looking for advice on two issues:\n\u003e - I\u0027ve updated v8heapconst.py with the output of mkgrokdump.py. Is it expected that this has to be done given the changes in this CL? The last line in v8heapconst.py is probably not what we want (\"non-shipping build\"), but I don\u0027t know how to make mkgrodump.py output the dump for a shipping build.\n\nDid you use mkgrokdump from x64/release?\n\n\u003e - Regexp objects have a new field to probe the \u0027linear\u0027 flag.  I\u0027ve tried adding the corresponding getter to the regexp prototype under the condition that we run with --enable-experimental-regexp-engine, but it appears that flags can\u0027t be checked in Genesis::InitializeGlobal (in init/bootstrapper.cc) already.  (It\u0027s run at compile time, right?)  What should be done about this? I think one option might be to have the torque \u0027linear\u0027 getter return undefined unless the experimental engine is enabled.  But is a getter that always returns undefined really indistinguishable from no getter at all?\n\nDiscussing this in another comment.",
+      "parentUuid": "918f8b16_0cff2926",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22042367_6b312275",
@@ -220,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a7b88b9_2e69d98c",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-21T05:45:35Z",
+      "side": 1,
+      "message": ".. not sure I understand, we do call FlagFromChar(\u0027l\u0027) in this very CL right? How can a constexpr function depend on a runtime flag?",
+      "parentUuid": "fd6df895_d397bf61",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29acbedd_4b8a3ef8",
         "filename": "src/regexp/experimental/experimental.cc",
         "patchSetId": 19
@@ -284,6 +326,24 @@
       "side": 1,
       "message": "Kind of.  We throw an exception if we can\u0027t handle the pattern, but there is no indication for *why* we can\u0027t handle it.",
       "parentUuid": "57cbda4b_3c895593",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e810eb5e_6a8b67d9",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-21T05:45:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "356f12c8_1b0396e3",
       "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -360,6 +420,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c0c81a_565dbed9",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-21T05:45:35Z",
+      "side": 1,
+      "message": "Yes please, let\u0027s keep the 7F-\u003eFF change here and for everything related to the new flag, add a new testcase.",
+      "parentUuid": "a947ee79_39c4dcc2",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da6cf56d_999d9faa",
         "filename": "tools/testrunner/local/variants.py",
         "patchSetId": 19
@@ -395,6 +473,30 @@
       "side": 1,
       "message": "There is an implication \n\n--default-to-experimental-regexp-engine \u003d\u003e --enable-experimental-regexp-engine\n\nand the experimental_regexp variant sets --default-to-experimental-regexp-engine. So the negations of both flags should be incompatible with the variant, yes.",
       "parentUuid": "da6cf56d_999d9faa",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 65
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c31d919_dedb9296",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-21T05:45:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "178e8bb7_9efab8b6",
       "range": {
         "startLine": 66,
         "startChar": 27,
