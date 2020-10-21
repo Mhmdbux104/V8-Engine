@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216588c9_e2c58693",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-10-21T08:26:20Z",
+      "side": 1,
+      "message": "It seems like a mistake that we did these things for already-started profiles, but I suppose the easiest thing to do here it just keep the behavior the same for consistency, at least in this change",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 537,
+        "endChar": 73
+      },
+      "revId": "09b91877c822cd96c84aba9dc61e4287344f02e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9585db2f_2c281bb8",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-10-21T08:26:20Z",
+      "side": 1,
+      "message": "nit: kAlreadyStarted",
+      "range": {
+        "startLine": 743,
+        "startChar": 27,
+        "endLine": 743,
+        "endChar": 35
+      },
+      "revId": "09b91877c822cd96c84aba9dc61e4287344f02e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
