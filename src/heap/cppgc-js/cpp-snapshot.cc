@@ -359,6 +359,18 @@ class CppGraphBuilderImpl final {
     graph_.AddEdge(parent.get_node(), current.get_node());
   }
 
+  void AddEdge(State& parent, const JSMemberBase& ref) {
+    DCHECK(parent.IsVisibleNotDependent());
+    v8::Local<v8::Value> v8_value = ref.Get(cpp_heap_.isolate());
+    if (!v8_value.IsEmpty()) {
+      if (!parent.get_node()) {
+        parent.set_node(AddNode(*parent.header()));
+      }
+      auto* v8_node = graph_.V8Node(v8_value);
+      graph_.AddEdge(parent.get_node(), v8_node);
+    }
+  }
+
   void AddRootEdge(RootState& root, State& child, std::string edge_name) {
     DCHECK(root.IsVisibleNotDependent());
     if (!child.IsVisibleNotDependent()) return;
@@ -447,7 +459,9 @@ class VisiblityVisitor final : public JSVisitor {
   void VisitWeakRoot(const void*, cppgc::TraceDescriptor, cppgc::WeakCallback,
                      const void*, const cppgc::SourceLocation&) final {}
   // JS handling.
-  void Visit(const JSMemberBase& ref) final {}
+  void Visit(const JSMemberBase& ref) final {
+    parent_scope_.ParentAsRegularState().MarkVisible();
+  }
 
  private:
   CppGraphBuilderImpl& graph_builder_;
@@ -477,7 +491,9 @@ class GraphBuildingVisitor final : public JSVisitor {
   void VisitWeakRoot(const void*, cppgc::TraceDescriptor, cppgc::WeakCallback,
                      const void*, const cppgc::SourceLocation&) final {}
   // JS handling.
-  void Visit(const JSMemberBase& ref) final {}
+  void Visit(const JSMemberBase& ref) final {
+    graph_builder_.AddEdge(parent_scope_.ParentAsRegularState(), ref);
+  }
 
  private:
   CppGraphBuilderImpl& graph_builder_;
