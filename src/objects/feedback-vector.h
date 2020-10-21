@@ -185,6 +185,18 @@ class FeedbackVector
     : public TorqueGeneratedFeedbackVector<FeedbackVector, HeapObject> {
  public:
   NEVER_READ_ONLY_SPACE
+  DEFINE_TORQUE_GENERATED_OPTIMIZATION_STATE()
+
+  // TODO(mythria): Move these to declaration of OptimizationState in .tq if
+  // possible.
+  enum OptimizationState {
+    kHasNoOptimizedCodeOrMarkerMask =
+        OptimizationTierBits::kMask | OptimizationMarkerBits::kMask,
+    kHasNoTopTierCodeOrCompileOptimizedMarkerMask =
+        OptimizationTierBits::encode(OptimizationTier::kNoneOrMidTierMask) |
+        OptimizationMarkerBits::encode(
+            OptimizationMarker::kNoneOrInOptimizationQueueMask)
+  };
 
   inline bool is_empty() const;
 
@@ -193,21 +205,21 @@ class FeedbackVector
   // Increment profiler ticks, saturating at the maximal value.
   void SaturatingIncrementProfilerTicks();
 
-  // Initialize the padding if necessary.
-  inline void clear_padding();
-
   inline void clear_invocation_count();
 
   inline Code optimized_code() const;
-  inline OptimizationMarker optimization_marker() const;
   inline bool has_optimized_code() const;
   inline bool has_optimization_marker() const;
+  inline OptimizationMarker optimization_marker() const;
+  inline OptimizationTier optimization_tier() const;
   void ClearOptimizedCode();
   void EvictOptimizedCodeMarkedForDeoptimization(SharedFunctionInfo shared,
                                                  const char* reason);
   static void SetOptimizedCode(Handle<FeedbackVector> vector,
                                Handle<Code> code);
   void SetOptimizationMarker(OptimizationMarker marker);
+  void SetOptimizationTier(OptimizationTier tier);
+  void InitializeOptimizationState();
 
   // Clears the optimization marker in the feedback vector.
   void ClearOptimizationMarker();
