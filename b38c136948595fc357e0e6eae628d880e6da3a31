@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e6174f_3d22c5b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-10-21T05:23:28Z",
+      "side": 1,
+      "message": "Just saw that I had a draft comment that I didn\u0027t send out.",
+      "revId": "b38c136948595fc357e0e6eae628d880e6da3a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

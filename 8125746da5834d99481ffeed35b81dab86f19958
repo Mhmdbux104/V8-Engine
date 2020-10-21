@@ -86,6 +86,24 @@
       "parentUuid": "427ecb6e_d9f59e1b",
       "revId": "8125746da5834d99481ffeed35b81dab86f19958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1a74b0_5354e8f9",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2020-10-21T05:23:28Z",
+      "side": 1,
+      "message": "Ahh, ok, thanks for the clarification!",
+      "parentUuid": "0df05d99_8e6475f8",
+      "revId": "8125746da5834d99481ffeed35b81dab86f19958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
