@@ -39,6 +39,30 @@
       },
       "revId": "071be72a5598d5d97c83784c6a626b8ed3af0086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abc9e24_94d9d24a",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-21T19:34:43Z",
+      "side": 1,
+      "message": "Good point, the MakeNode calls in torque-parser.cc are pretty unreadable with all of those booleans. Updated.",
+      "parentUuid": "2a44b21c_604ef6b9",
+      "range": {
+        "startLine": 866,
+        "startChar": 4,
+        "endLine": 875,
+        "endChar": 3
+      },
+      "revId": "071be72a5598d5d97c83784c6a626b8ed3af0086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
