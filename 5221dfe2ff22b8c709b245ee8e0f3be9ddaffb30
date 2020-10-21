@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f3efe3_ab787c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-21T07:10:54Z",
+      "side": 1,
+      "message": "Hi Peter, PTAL at this initial draft of a test to surface the issue with fast calls not appearing in the CPU profiler. Do you think overall it\u0027s a reasonable approach to test if a certain API call is included in the profiler?",
+      "revId": "5221dfe2ff22b8c709b245ee8e0f3be9ddaffb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6969bc86_24239311",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3876,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-21T07:10:54Z",
+      "side": 1,
+      "message": "Is this code event creation the thing that actually needs to be done by the fast call? When I comment out the call to {CodeCreateEvent}, the CHECK(fun) below starts failing. Does that mean it\u0027s a meaningful test?",
+      "revId": "5221dfe2ff22b8c709b245ee8e0f3be9ddaffb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
