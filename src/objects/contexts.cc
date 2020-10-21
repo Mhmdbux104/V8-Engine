@@ -511,5 +511,32 @@ STATIC_ASSERT(NativeContext::kSize ==
               (Context::SizeFor(NativeContext::NATIVE_CONTEXT_SLOTS) +
                kSystemPointerSize));
 
+void NativeContext::RunPromiseHook(int type, Handle<JSPromise> promise,
+                                   Handle<Object> parent) {
+  Isolate* isolate = promise->GetIsolate();
+  Handle<Object> maybe_hook(isolate->native_context()->get(type), isolate);
+  if (maybe_hook->IsUndefined()) return;
+
+  Handle<JSFunction> hook = Handle<JSFunction>::cast(maybe_hook);
+  Handle<Object> receiver = isolate->global_proxy();
+
+  if (type == PROMISE_HOOK_INIT_FUNCTION_INDEX) {
+    Handle<Object> argv[] = {
+      Handle<Object>::cast(promise),
+      parent
+    };
+
+    Execution::Call(isolate, hook, receiver, arraysize(argv), argv)
+        .ToHandleChecked();
+  } else {
+    Handle<Object> argv[] = {
+      Handle<Object>::cast(promise)
+    };
+
+    Execution::Call(isolate, hook, receiver, arraysize(argv), argv)
+        .ToHandleChecked();
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
