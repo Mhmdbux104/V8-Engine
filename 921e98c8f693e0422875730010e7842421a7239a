@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0913ede8_7080ccd7",
+        "filename": "src/base/platform/wrappers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-21T17:43:17Z",
+      "side": 1,
+      "message": "The compile error can be fixed by adding #include \u003cstddef.h\u003e here",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 36
+      },
+      "revId": "921e98c8f693e0422875730010e7842421a7239a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
