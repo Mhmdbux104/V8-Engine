@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "e476d63c5465d0bd2a8de4383f575d8a43820161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da221c31_3c6c63ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-21T17:34:38Z",
+      "side": 1,
+      "message": "Looking good.",
+      "revId": "e476d63c5465d0bd2a8de4383f575d8a43820161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb714ee4_f465317d",
+        "filename": "src/heap/collection-barrier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-21T17:34:38Z",
+      "side": 1,
+      "message": "time_to_collection_scope_ already keeps track of the time. Maybe we could add a method there to get the elapsed time?",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "e476d63c5465d0bd2a8de4383f575d8a43820161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
