@@ -33,6 +33,24 @@
       "message": "Is this code event creation the thing that actually needs to be done by the fast call? When I comment out the call to {CodeCreateEvent}, the CHECK(fun) below starts failing. Does that mean it\u0027s a meaningful test?",
       "revId": "5221dfe2ff22b8c709b245ee8e0f3be9ddaffb30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43cef0d9_4c63f05d",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3876,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-10-21T07:44:44Z",
+      "side": 1,
+      "message": "The CHECK is checking that we can look up the JS code created by CreateApiCode() by its instruction start.\n\nWhat we want to prove here though is that ticks where SlowCallback was on the stack were symbolized and added to the profile result.\n\nThis is actually kind of tricky because in the resulting profile, both FastCallback and SlowCallback should have the same name. I think we will get two entries in the profile though, which is perhaps a good thing for testing.\n\nRight now the FastCallback should get registered with the profiler here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/logging/log.cc;l\u003d2307;drc\u003d7c7aa4fa942af5a81eaf6bb7312d90a8b996fb95\n\nWe don\u0027t register the SlowCallback yet though. You\u0027ll need to add that in log.cc. For now I think it makes sense to register two separate CallbackEvents, because we don\u0027t have a way to map two different code addresses to one CodeEntry that we create.\n\nBTW the code creation event shouldn\u0027t be done by the fast call, it should be done once for each piece of code that we want the profiler to know about. Normally that happens on profiler startup (via log.cc) and then for each code created while the profiler is running via the CodeEvents API.\n\nFor this test I suggest you use ProfilerHelper like some of the other tests here do, as it will help make sure we get enough samples to avoid flakes. Then the assertion in this test will be to take the resulting profile and assert we have two nodes with the name we are expecting - one for fast and one for slow.",
+      "parentUuid": "6969bc86_24239311",
+      "revId": "5221dfe2ff22b8c709b245ee8e0f3be9ddaffb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
