@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077dd4db_da5e34d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-21T19:48:21Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "08d7e49a6984c5b9826497f4058ba828d96295f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd01e35d_ad702570",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-21T19:48:21Z",
+      "side": 1,
+      "message": "I\u0027m a little surprised to have class-specific logic here. Could you please add a comment explaining why?",
+      "revId": "08d7e49a6984c5b9826497f4058ba828d96295f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f227dcb_de1910b5",
+        "filename": "src/objects/descriptor-array.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2020-10-21T19:48:21Z",
+      "side": 1,
+      "message": "I agree that this is valuable, but it\u0027s already somewhat hard to remember the zoo of possible class annotations, and I wonder if a new one might add to the confusion. Can we proclaim that `@generateCppClass extern` is now deprecated and classes should migrate to `@export @customCppClass`? Or are there still cases where we expect to need @generateCppClass?",
+      "revId": "08d7e49a6984c5b9826497f4058ba828d96295f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
