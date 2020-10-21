@@ -2526,7 +2526,23 @@ void Decoder::DecodeSpecialCondition(Instruction* instr) {
       break;
     case 9: {
       if (instr->Bits(21, 20) == 2) {
-        if (instr->Bits(11, 8) == 8 || ((instr->Bits(11, 8) & 0b1011) == 0)) {
+        if (instr->Bits(11, 8) == 0xC) {
+          // vld1r(replicate) single element to all lanes
+          DCHECK_EQ(instr->Bits(11, 8), 0b1100);  // Type field.
+          int Vd = (instr->DValue() << 4) | instr->VdValue();
+          int Rn = instr->VnValue();
+          int Rm = instr->VmValue();
+          int size = instr->Bits(7, 6);
+          DCHECK_NE(0b11, size);
+          int type = instr->Bit(5) ? nlt_2 : nlt_1;
+          out_buffer_pos_ += SNPrintF(out_buffer_ + out_buffer_pos_, "vld1.%d ",
+                                      (1 << size) << 3);
+          FormatNeonList(Vd, type);
+          DCHECK_EQ(0, instr->Bit(4));  // Alignment not supported.
+          Print(", ");
+          FormatNeonMemory(Rn, 0, Rm);
+        } else if (instr->Bits(11, 8) == 8 ||
+                   ((instr->Bits(11, 8) & 0b1011) == 0)) {
           // vld1 (single element to one lane)
           int Vd = (instr->Bit(22) << 4) | instr->VdValue();
           int Rn = instr->VnValue();
