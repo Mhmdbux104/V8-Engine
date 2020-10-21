@@ -284,21 +284,29 @@ builtin WasmUint32ToNumber(value: uint32): Number {
 
 extern builtin I64ToBigInt(intptr): BigInt;
 
-builtin WasmAtomicNotify(address: uint32, count: uint32): uint32 {
+builtin WasmAtomicNotify(offset: uintptr, count: uint32): uint32 {
   const instance: WasmInstanceObject = LoadInstanceFromFrame();
+  // The offset was bounds checked before, so is within [0..2^53], which is
+  // representable as float64.
+  const offsetFloat = ChangeUintPtrToFloat64(offset);
+  assert(ChangeFloat64ToUintPtr(offsetFloat) == offset);
   const result: Smi = runtime::WasmAtomicNotify(
-      LoadContextFromInstance(instance), instance, WasmUint32ToNumber(address),
-      WasmUint32ToNumber(count));
+      LoadContextFromInstance(instance), instance,
+      ChangeFloat64ToTagged(offsetFloat), WasmUint32ToNumber(count));
   return Unsigned(SmiToInt32(result));
 }
 
 builtin WasmI32AtomicWait64(
-    address: uint32, expectedValue: int32, timeout: intptr): uint32 {
+    offset: uintptr, expectedValue: int32, timeout: intptr): uint32 {
   if constexpr (Is64()) {
     const instance: WasmInstanceObject = LoadInstanceFromFrame();
+    // The offset was bounds checked before, so is within [0..2^53], which is
+    // representable as float64.
+    const offsetFloat = ChangeUintPtrToFloat64(offset);
+    assert(ChangeFloat64ToUintPtr(offsetFloat) == offset);
     const result: Smi = runtime::WasmI32AtomicWait(
         LoadContextFromInstance(instance), instance,
-        WasmUint32ToNumber(address), WasmInt32ToNumber(expectedValue),
+        ChangeFloat64ToTagged(offsetFloat), WasmInt32ToNumber(expectedValue),
         I64ToBigInt(timeout));
     return Unsigned(SmiToInt32(result));
   } else {
@@ -307,12 +315,16 @@ builtin WasmI32AtomicWait64(
 }
 
 builtin WasmI64AtomicWait64(
-    address: uint32, expectedValue: intptr, timeout: intptr): uint32 {
+    offset: uintptr, expectedValue: intptr, timeout: intptr): uint32 {
   if constexpr (Is64()) {
     const instance: WasmInstanceObject = LoadInstanceFromFrame();
+    // The offset was bounds checked before, so is within [0..2^53], which is
+    // representable as float64.
+    const offsetFloat = ChangeUintPtrToFloat64(offset);
+    assert(ChangeFloat64ToUintPtr(offsetFloat) == offset);
     const result: Smi = runtime::WasmI64AtomicWait(
         LoadContextFromInstance(instance), instance,
-        WasmUint32ToNumber(address), I64ToBigInt(expectedValue),
+        ChangeFloat64ToTagged(offsetFloat), I64ToBigInt(expectedValue),
         I64ToBigInt(timeout));
     return Unsigned(SmiToInt32(result));
   } else {
