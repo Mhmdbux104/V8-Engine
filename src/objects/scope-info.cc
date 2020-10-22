@@ -1081,8 +1081,9 @@ Handle<SourceTextModuleInfo> SourceTextModuleInfo::New(
   Handle<FixedArray> module_requests = isolate->factory()->NewFixedArray(size);
   Handle<FixedArray> module_request_positions =
       isolate->factory()->NewFixedArray(size);
+  // TODO(v8:10958) Also plumb through import assertions
   for (const auto& elem : descr->module_requests()) {
-    module_requests->set(elem.second.index, *elem.first->string());
+    module_requests->set(elem.second.index, *elem.first->specifier->string());
     module_request_positions->set(elem.second.index,
                                   Smi::FromInt(elem.second.position));
   }
