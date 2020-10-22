@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32be69c8_aa4278b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "only two minor issues are unresolved",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "202fe0ac_738bcad5",
@@ -31,6 +48,24 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "Please add the same for empty_ordered_property_dictionary(), this ensures that the write below indeed does not require write barriers.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b59816_4f6864e1",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "202fe0ac_738bcad5",
       "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "331bb2af_3ac9e110",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eedfdd1_a7438613",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f92ab5aa_96bde39d",
@@ -65,6 +118,24 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "Please add capacity argument to Factory::NewOrderedNameDictionary and call\n  isolate-\u003efactory()-\u003eNewOrderedNameDictionary(property_count);\nhere.\n\nUsually, we put NewXXX() functions to Factory class, but for some reason, sometimes we have XXX::New().",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9defc8cb_64ad129f",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done. I assume you also wanted me to do the same for the non-ordered case, for which I\u0027ve created and used a factory function for NameDictionary.",
+      "parentUuid": "f92ab5aa_96bde39d",
       "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e23fed_bf6211cb",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "870c2e28_3198002d",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b305cfa_9c64e9cb",
@@ -103,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c28b0e_d10afb53",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2986,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b305cfa_9c64e9cb",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "228a1f68_19a120aa",
@@ -116,6 +223,30 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "We have a helper template function \"handle(...)\". So just\n  \u003d handle(..., isolate);",
+      "range": {
+        "startLine": 3413,
+        "startChar": 21,
+        "endLine": 3413,
+        "endChar": 50
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8408b48_10a0a961",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3413,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "228a1f68_19a120aa",
       "range": {
         "startLine": 3413,
         "startChar": 21,
@@ -149,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74543407_00171fcd",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3417,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc08d36f_b3c77a7d",
+      "range": {
+        "startLine": 3417,
+        "startChar": 17,
+        "endLine": 3417,
+        "endChar": 39
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "314e8288_7173f9da",
@@ -162,6 +317,30 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "empty handle, ...\n\nPlease put dots at the end of comments and please remove double space.",
+      "range": {
+        "startLine": 3428,
+        "startChar": 31,
+        "endLine": 3428,
+        "endChar": 38
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0c22dc_614692d0",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "314e8288_7173f9da",
       "range": {
         "startLine": 3428,
         "startChar": 31,
@@ -195,6 +374,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f832f35e_ca46279e",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3443,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c131ba0f_f86aa174",
+      "range": {
+        "startLine": 3443,
+        "startChar": 11,
+        "endLine": 3443,
+        "endChar": 32
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef36615_46e1f7d4",
@@ -208,6 +411,30 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "OrderedNameDictionary::IsKey",
+      "range": {
+        "startLine": 3516,
+        "startChar": 11,
+        "endLine": 3516,
+        "endChar": 32
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3add258e_709a970a",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3516,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef36615_46e1f7d4",
       "range": {
         "startLine": 3516,
         "startChar": 11,
@@ -235,6 +462,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3cf66a_7f04ad46",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2450050_37cb8d59",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6f1f9f0_90960891",
@@ -248,6 +493,30 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "If you do the same \"auto\" trick as in ApplyAttributesToDictionary then you can re-use TestDictionaryPropertiesIntegrityLevel implementation for ordered dictionaries.",
+      "range": {
+        "startLine": 3767,
+        "startChar": 9,
+        "endLine": 3767,
+        "endChar": 30
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3118f2_7a252ef6",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f1f9f0_90960891",
       "range": {
         "startLine": 3767,
         "startChar": 9,
@@ -275,6 +544,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdeab084_298e1d92",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "The problem is that the default implementation uses DetailsAt on an InternalIndex, with means that it won\u0027t compile if instantiated at OrderedNameDictionary. I left a FIXME here to remind myself to do what you suggested one we\u0027ve made the int -\u003e InternalIndex conversion.",
+      "parentUuid": "828ff13d_0046d0ed",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ae05183_917c9042",
@@ -288,6 +575,24 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "I think it\u0027s fine to not even declare it here.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671470d8_2fa432d1",
+        "filename": "src/objects/keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ae05183_917c9042",
       "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -311,6 +616,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0fdeacd_ea8e29fa",
+        "filename": "src/objects/keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Note that EnumIndexComparator is used in objects.cc, though.",
+      "parentUuid": "577c5453_ed902d87",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e4114d2_7776de81",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 2
@@ -322,6 +645,24 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "The DCHECK(state_ \u003d\u003d DATA || state_ \u003d\u003d ACCESSOR); at the beginning of this function guarantees that the dictionary_entry() will be valid for slow-mode object, so you can just remove the FIXME.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ff4b66_90e08ee4",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4114d2_7776de81",
       "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -345,6 +686,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e275ae65_530e9140",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "The reason I put this there is that I thought that this function establishes that property_details_ (the member of the LookupIterator) is set to the property details of the property that was just handled. Is is not okay to set property_details_ here?",
+      "parentUuid": "453b362a_f812939f",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67fe59cf_c1b834b6",
         "filename": "src/objects/ordered-hash-table.cc",
         "patchSetId": 2
@@ -356,6 +715,24 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "If you use ToKey then this function will also be a literal copy of unordered implementation.",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2490aed1_eb79e4f7",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67fe59cf_c1b834b6",
       "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -377,6 +754,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be4c34d_bfed66c1",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc8c036_14519fed",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "651a9151_14d059fd",
@@ -390,6 +785,30 @@
       "writtenOn": "2020-10-21T21:20:22Z",
       "side": 1,
       "message": "The InternalIndex IS the EntryIndex. So I think if you migrate ordered dictionaries to InternalIndex the things will become simpler in many places.",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 18
+      },
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04aedcf_692e9e95",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T11:28:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "651a9151_14d059fd",
       "range": {
         "startLine": 212,
         "startChar": 8,
