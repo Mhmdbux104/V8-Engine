@@ -142,6 +142,24 @@
       "parentUuid": "cdd20f63_1e8e4f25",
       "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b04c879_adaf619f",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-wrong-handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-22T12:36:37Z",
+      "side": 0,
+      "message": "Makes sense thanks all. As I said, I\u0027ll sit on this for now - there might be a way to avoid passing the handler explicitly while still having access to the handler in the builtin if I do something with DeoptimizationData or similar, so I\u0027ll look at moving the deopt to the builtin first then come back to this.",
+      "parentUuid": "a862bb62_0df9b5b7",
+      "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
