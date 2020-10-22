@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e3da462c_97f1f5e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-22T09:45:29Z",
+      "side": 1,
+      "message": "Ah, now I get it. Could you write \"zero-extend\" instead of \"zero extend\"?",
+      "parentUuid": "2384e0aa_a6362aea",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "3aef7846ce473078e157248adda414d88aae2ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "71727476_0f7f80df",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -100,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8781aa51_1e0b6b18",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-22T09:45:29Z",
+      "side": 1,
+      "message": "I think this is very nice now, thanks!",
+      "parentUuid": "b08f5f73_9a29ca36",
+      "revId": "3aef7846ce473078e157248adda414d88aae2ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a8c6817_67e65c41",
@@ -137,6 +179,30 @@
       "side": 1,
       "message": "Yeah, we could. I was not sure if this was done on purpose.\nIn fact, this whole method can be inlined. The \"DCHECK(instance-\u003ehas_memory_object())\" should be done within \"instance-\u003ememory_object()\" (I added this), and then all that remains is creating a handle.",
       "parentUuid": "9a8c6817_67e65c41",
+      "range": {
+        "startLine": 260,
+        "startChar": 53,
+        "endLine": 260,
+        "endChar": 71
+      },
+      "revId": "3aef7846ce473078e157248adda414d88aae2ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1553d3d_5262de91",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-22T09:45:29Z",
+      "side": 1,
+      "message": "Even better.",
+      "parentUuid": "91023bd4_6a38f17c",
       "range": {
         "startLine": 260,
         "startChar": 53,
