@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5d3a92_b180899b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T10:23:16Z",
+      "side": 1,
+      "message": "Next one in the series, again Leszek overall, Dominik heap, Clemens wasm, thanks!",
+      "revId": "5fc798ba36ad614bea0e2cabd5029ce97bc06dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
