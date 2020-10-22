@@ -124,6 +124,24 @@
       "parentUuid": "6d3421a4_a84c608a",
       "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a862bb62_0df9b5b7",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-wrong-handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T10:12:37Z",
+      "side": 0,
+      "message": "Actually, I was thinking maybe the recent regressions on your cl might be relevant too: https://chromeperf.appspot.com/group_report?keys\u003dagxzfmNocm9tZXBlcmZyFAsSB0Fub21hbHkYgIDI0vaijQoM\n\nThose should happen when we are moving from poly-\u003e mono and mono-\u003emono, when all the maps in fv are deprecated and the new map is installed and we stay monomorphic. That is similar to the case we are discussing here. I am not sure if the handler is the same, but may be worth checking box2d, gameboy too. For v8.browsing, I think maps is the one I would check.",
+      "parentUuid": "cdd20f63_1e8e4f25",
+      "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
