@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e6f96b_836222ce",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "I don\u0027t think we should associate an isolate/platform with the callback object -- the profiler is already associated with an isolate, which we can use for invocation later.",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937edc2d_1cc23d66",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10692,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "This is a small struct, and would be safer to copy-by-value (rather than pass around a pointer). That way, we don\u0027t have to depend on whatever code sets up this callback to free this.",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6bbd9f_c55a6784",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "nit: remove comment",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00111168_494508a8",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "nit: if we depend on MaxSamplesReachedCallbackFunction, we should probably have this class\u0027s name allude to the fact this is used for sample buffer callbacks as well.",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a942a5e0_7822b3aa",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "I don\u0027t think this is defined/set anywhere?",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46df205b_d957c32e",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "nit: use snake_case for local vars",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24631f16_dd00b54d",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "Won\u0027t this run for every sample taken after reaching the limit? We ideally want to fire this only once, when we hit capacity.",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b3666a_cb419784",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "nit: rename to MaxSamplesCallback",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b3d84a_4faf965a",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "Would be nice to rename these to something more explanatory, like |invocation_count| and |invocation_count_ptr|.",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f4439e_9c123a87",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-22T22:39:55Z",
+      "side": 1,
+      "message": "We should also test here that the callback only fires once.",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
