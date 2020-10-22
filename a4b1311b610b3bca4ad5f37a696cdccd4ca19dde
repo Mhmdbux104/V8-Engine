@@ -16,6 +16,24 @@
       "message": "oh wow, good catch!\n\nI don\u0027t understand why this test didn\u0027t fail -\nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/test/mjsunit/compiler/test-dynamic-map-check-deprecated-maps.js;l\u003d1?q\u003dtest-dynamic-\u0026sq\u003d\u0026ss\u003dchromium",
       "revId": "a4b1311b610b3bca4ad5f37a696cdccd4ca19dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84592e37_0064d2d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-22T11:22:32Z",
+      "side": 1,
+      "message": "There were two issues here: \n - Since the original map for \u0027o\u0027 is embedded in the code, we never even go into the builtin when we see it, we just pass the check, even though the map is deprecated.\n  - If the map was deprecated then it would end up failing the comparison with the map in the feedback vector in PerformMonomorphicCheck which would cause a bailout, but on bailout the IC would do the migration itself, so we wouldn\u0027t see a deopt on future executions.\n\nI\u0027ve added a test which checks whether the function has bailed out when, and asserts that we do the migration in the builtin without bailing out, this would have caught the issue.",
+      "parentUuid": "c2e80868_882674ef",
+      "revId": "a4b1311b610b3bca4ad5f37a696cdccd4ca19dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
