@@ -39,6 +39,30 @@
       },
       "revId": "9ac11d5a64c139e8fa854905db55f97072a20994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07000ec_7729da92",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-22T09:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc05f629_64e7be24",
+      "range": {
+        "startLine": 285,
+        "startChar": 8,
+        "endLine": 285,
+        "endChar": 23
+      },
+      "revId": "9ac11d5a64c139e8fa854905db55f97072a20994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
