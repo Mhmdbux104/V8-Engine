@@ -77,4 +77,7 @@
   '*': [SKIP],  # only relevant for mjsunit tests.
 }],
 
+[ALWAYS, {
+  'WeakContainerTest.ConservativeGCTracesWeakContainer': [SKIP],  # test is flaky.
+}],
 ]
