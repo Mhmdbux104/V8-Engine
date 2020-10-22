@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee86abb_813eaba6",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T13:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70eef67c_356afbdb",
+      "range": {
+        "startLine": 25,
+        "startChar": 55,
+        "endLine": 25,
+        "endChar": 59
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df4db6ba_cb149375",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-22T12:57:44Z",
       "side": 1,
       "message": "nit: ObjectHeaderFromInnerAddress?",
+      "range": {
+        "startLine": 92,
+        "startChar": 17,
+        "endLine": 92,
+        "endChar": 48
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafe121f_151eae28",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T13:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4db6ba_cb149375",
       "range": {
         "startLine": 92,
         "startChar": 17,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df7050e_f466e0b9",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T13:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a59da541_c48ece22",
+      "range": {
+        "startLine": 107,
+        "startChar": 43,
+        "endLine": 107,
+        "endChar": 64
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7776740a_58b09636",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8a85d0_e51f0db2",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T13:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7776740a_58b09636",
+      "range": {
+        "startLine": 111,
+        "startChar": 59,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5b40e1c_f37c23a4",
@@ -106,6 +202,30 @@
       "writtenOn": "2020-10-22T12:57:44Z",
       "side": 1,
       "message": "I don\u0027t think this always holds per above case.",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 55
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad73a7d9_815cce74",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T13:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5b40e1c_f37c23a4",
       "range": {
         "startLine": 114,
         "startChar": 24,
