@@ -106,6 +106,24 @@
       "parentUuid": "66bdd362_df95894e",
       "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd20f63_1e8e4f25",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-wrong-handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-22T09:58:52Z",
+      "side": 0,
+      "message": "I\u0027m not too sure tbh. I\u0027d check with our browsing stories to see if deopts increase with this CL",
+      "parentUuid": "6d3421a4_a84c608a",
+      "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
