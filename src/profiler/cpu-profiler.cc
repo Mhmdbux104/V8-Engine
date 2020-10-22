@@ -326,6 +326,8 @@ ProfilerCodeObserver::ProfilerCodeObserver(Isolate* isolate)
   LogBuiltins();
 }
 
+void ProfilerCodeObserver::ClearCodeMap() { code_map_ = CodeMap(); }
+
 void ProfilerCodeObserver::CodeEventHandler(
     const CodeEventsContainer& evt_rec) {
   if (processor_) {
@@ -506,6 +508,7 @@ void CpuProfiler::DisableLogging() {
 
   DCHECK(profiler_listener_);
   profiling_scope_.reset();
+  code_observer_.ClearCodeMap();
 }
 
 base::TimeDelta CpuProfiler::ComputeSamplingInterval() const {

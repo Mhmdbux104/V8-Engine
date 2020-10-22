@@ -435,7 +435,7 @@ class V8_EXPORT_PRIVATE CodeMap {
   std::map<Address, CodeEntryMapInfo> code_map_;
   unsigned free_list_head_ = kNoFreeSlot;
 
-  DISALLOW_COPY_AND_ASSIGN(CodeMap);
+  CodeMap(const CodeMap&) = delete;
 };
 
 class V8_EXPORT_PRIVATE CpuProfilesCollection {
