@@ -5004,9 +5004,6 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
   // Prepare the constructor to the super call.
   Register this_function = VisitForRegisterValue(super->this_function_var());
   Register constructor = register_allocator()->NewRegister();
-  builder()
-      ->LoadAccumulatorWithRegister(this_function)
-      .GetSuperConstructor(constructor);
 
   if (first_spread_index < expr->arguments()->length() - 1) {
     // We rewrite something like
@@ -5022,12 +5019,25 @@ void BytecodeGenerator::VisitCallSuper(Call* expr) {
     // Now pass that array to %reflect_construct.
     RegisterList construct_args = register_allocator()->NewRegisterList(3);
     builder()->StoreAccumulatorInRegister(construct_args[1]);
+    // Get the constructor after evaluating arguments. If the super
+    // constructor is not a constructor, that error is specified to be thrown
+    // after arguments are evaluated.
+    builder()
+        ->LoadAccumulatorWithRegister(this_function)
+        .GetSuperConstructor(constructor);
     builder()->MoveRegister(constructor, construct_args[0]);
     VisitForRegisterValue(super->new_target_var(), construct_args[2]);
     builder()->CallJSRuntime(Context::REFLECT_CONSTRUCT_INDEX, construct_args);
   } else {
     RegisterList args_regs = register_allocator()->NewGrowableRegisterList();
     VisitArguments(args, &args_regs);
+
+    // Get the constructor. If the super constructor is not a constructor, that
+    // error is specified to be thrown after arguments are evaluated.
+    builder()
+        ->LoadAccumulatorWithRegister(this_function)
+        .GetSuperConstructor(constructor);
+
     // The new target is loaded into the accumulator from the
     // {new.target} variable.
     VisitForAccumulatorValue(super->new_target_var());
