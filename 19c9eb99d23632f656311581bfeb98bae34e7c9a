@@ -16,6 +16,24 @@
       "message": "Change in behavior here, although it looks like we would have ended up deopting in these cases anyway. Is there any cases where we would end up with a deprecated map embedded in the code and wouldn\u0027t end up deopting with your current approach?",
       "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c1814b_3b4a487e",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-wrong-handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-22T07:58:43Z",
+      "side": 0,
+      "message": "\u003e Is there any cases where we would end up with a deprecated map embedded in the code and wouldn\u0027t end up deopting with your current approach?\n\nCurrently, if a deprecated map is embedded in the code and the incoming map is a newer version of the deprecated map, we bailout to the runtime, update the IC and reuse the optimized code -- I think this changes with your approach.",
+      "parentUuid": "f3014401_7104c406",
+      "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
