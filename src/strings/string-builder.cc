@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/strings/string-builder-inl.h"
-
 #include "src/execution/isolate-inl.h"
+#include "src/heap/local-factory-inl.h"
 #include "src/objects/fixed-array-inl.h"
 #include "src/objects/js-array-inl.h"
+#include "src/strings/string-builder-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -228,7 +228,9 @@ void ReplacementStringBuilder::AddElement(Handle<Object> element) {
   array_builder_.Add(*element);
 }
 
-IncrementalStringBuilder::IncrementalStringBuilder(Isolate* isolate)
+template <typename LocalIsolate>
+IncrementalStringBuilderBase<LocalIsolate>::IncrementalStringBuilderBase(
+    LocalIsolate* isolate)
     : isolate_(isolate),
       encoding_(String::ONE_BYTE_ENCODING),
       overflowed_(false),
@@ -240,12 +242,21 @@ IncrementalStringBuilder::IncrementalStringBuilder(Isolate* isolate)
   current_part_ =
       factory()->NewRawOneByteString(part_length_).ToHandleChecked();
 }
+template IncrementalStringBuilderBase<Isolate>::IncrementalStringBuilderBase(
+    Isolate* isolate);
+template IncrementalStringBuilderBase<
+    LocalIsolate>::IncrementalStringBuilderBase(LocalIsolate* isolate);
 
-int IncrementalStringBuilder::Length() const {
+template <typename LocalIsolate>
+int IncrementalStringBuilderBase<LocalIsolate>::Length() const {
   return accumulator_->length() + current_index_;
 }
+template int IncrementalStringBuilderBase<Isolate>::Length() const;
+template int IncrementalStringBuilderBase<LocalIsolate>::Length() const;
 
-void IncrementalStringBuilder::Accumulate(Handle<String> new_part) {
+template <typename LocalIsolate>
+void IncrementalStringBuilderBase<LocalIsolate>::Accumulate(
+    Handle<String> new_part) {
   Handle<String> new_accumulator;
   if (accumulator()->length() + new_part->length() > String::kMaxLength) {
     // Set the flag and carry on. Delay throwing the exception till the end.
@@ -257,8 +268,13 @@ void IncrementalStringBuilder::Accumulate(Handle<String> new_part) {
   }
   set_accumulator(new_accumulator);
 }
+template void IncrementalStringBuilderBase<Isolate>::Accumulate(
+    Handle<String> new_part);
+template void IncrementalStringBuilderBase<LocalIsolate>::Accumulate(
+    Handle<String> new_part);
 
-void IncrementalStringBuilder::Extend() {
+template <typename LocalIsolate>
+void IncrementalStringBuilderBase<LocalIsolate>::Extend() {
   DCHECK_EQ(current_index_, current_part()->length());
   Accumulate(current_part());
   if (part_length_ <= kMaxPartLength / kPartLengthGrowthFactor) {
@@ -274,8 +290,11 @@ void IncrementalStringBuilder::Extend() {
   set_current_part(new_part);
   current_index_ = 0;
 }
+template void IncrementalStringBuilderBase<Isolate>::Extend();
+template void IncrementalStringBuilderBase<LocalIsolate>::Extend();
 
-MaybeHandle<String> IncrementalStringBuilder::Finish() {
+template <typename LocalIsolate>
+MaybeHandle<String> IncrementalStringBuilderBase<LocalIsolate>::Finish() {
   ShrinkCurrentPart();
   Accumulate(current_part());
   if (overflowed_) {
@@ -283,12 +302,17 @@ MaybeHandle<String> IncrementalStringBuilder::Finish() {
   }
   return accumulator();
 }
+template MaybeHandle<String> IncrementalStringBuilderBase<Isolate>::Finish();
+template MaybeHandle<String>
+IncrementalStringBuilderBase<LocalIsolate>::Finish();
 
 // Short strings can be copied directly to {current_part_}.
 // Requires the IncrementalStringBuilder to either have two byte encoding or
 // the incoming string to have one byte representation "underneath" (The
 // one byte check requires the string to be flat).
-bool IncrementalStringBuilder::CanAppendByCopy(Handle<String> string) {
+template <typename LocalIsolate>
+bool IncrementalStringBuilderBase<LocalIsolate>::CanAppendByCopy(
+    Handle<String> string) {
   constexpr int kMaxStringLengthForCopy = 16;
   const bool representation_ok =
       encoding_ == String::TWO_BYTE_ENCODING ||
@@ -297,8 +321,14 @@ bool IncrementalStringBuilder::CanAppendByCopy(Handle<String> string) {
   return representation_ok && string->length() <= kMaxStringLengthForCopy &&
          CurrentPartCanFit(string->length());
 }
+template bool IncrementalStringBuilderBase<Isolate>::CanAppendByCopy(
+    Handle<String> string);
+template bool IncrementalStringBuilderBase<LocalIsolate>::CanAppendByCopy(
+    Handle<String> string);
 
-void IncrementalStringBuilder::AppendStringByCopy(Handle<String> string) {
+template <typename LocalIsolate>
+void IncrementalStringBuilderBase<LocalIsolate>::AppendStringByCopy(
+    Handle<String> string) {
   DCHECK(CanAppendByCopy(string));
 
   Handle<SeqOneByteString> part =
@@ -312,8 +342,14 @@ void IncrementalStringBuilder::AppendStringByCopy(Handle<String> string) {
   DCHECK(current_index_ <= part_length_);
   if (current_index_ == part_length_) Extend();
 }
+template void IncrementalStringBuilderBase<Isolate>::AppendStringByCopy(
+    Handle<String> string);
+template void IncrementalStringBuilderBase<LocalIsolate>::AppendStringByCopy(
+    Handle<String> string);
 
-void IncrementalStringBuilder::AppendString(Handle<String> string) {
+template <typename LocalIsolate>
+void IncrementalStringBuilderBase<LocalIsolate>::AppendString(
+    Handle<String> string) {
   if (CanAppendByCopy(string)) {
     AppendStringByCopy(string);
     return;
@@ -324,5 +360,10 @@ void IncrementalStringBuilder::AppendString(Handle<String> string) {
   Extend();  // Attach current part and allocate new part.
   Accumulate(string);
 }
+template void IncrementalStringBuilderBase<Isolate>::AppendString(
+    Handle<String> string);
+template void IncrementalStringBuilderBase<LocalIsolate>::AppendString(
+    Handle<String> string);
+
 }  // namespace internal
 }  // namespace v8

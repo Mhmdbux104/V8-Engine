@@ -2,10 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/init/v8.h"
-
-#include "src/interpreter/bytecode-array-builder.h"
 #include "src/interpreter/bytecode-array-random-iterator.h"
+
+#include "src/execution/local-isolate.h"
+#include "src/init/v8.h"
+#include "src/interpreter/bytecode-array-builder.h"
 #include "src/numbers/hash-seed-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
@@ -16,7 +17,7 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-class BytecodeArrayRandomIteratorTest : public TestWithIsolateAndZone {
+class BytecodeArrayRandomIteratorTest : public TestWithLocalIsolateAndZone {
  public:
   BytecodeArrayRandomIteratorTest() = default;
   ~BytecodeArrayRandomIteratorTest() override = default;
@@ -27,7 +28,8 @@ TEST_F(BytecodeArrayRandomIteratorTest, InvalidBeforeStart) {
   // with 0, 1 and 2 operands.
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 3, 3, &feedback_spec);
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   double heap_num_0 = 2.718;
   double heap_num_1 = 2.0 * Smi::kMaxValue;
@@ -39,7 +41,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, InvalidBeforeStart) {
   RegisterList pair = BytecodeUtils::NewRegisterList(0, 2);
   RegisterList triple = BytecodeUtils::NewRegisterList(0, 3);
   Register param = Register::FromParameterIndex(2, builder.parameter_count());
-  const AstRawString* name = ast_factory.GetOneByteString("abc");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("abc");
   uint32_t feedback_slot = feedback_spec.AddLoadICSlot().ToInt();
 
   builder.LoadLiteral(heap_num_0)
@@ -79,7 +81,8 @@ TEST_F(BytecodeArrayRandomIteratorTest, InvalidAfterEnd) {
   // with 0, 1 and 2 operands.
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 3, 3, &feedback_spec);
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   double heap_num_0 = 2.718;
   double heap_num_1 = 2.0 * Smi::kMaxValue;
@@ -91,7 +94,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, InvalidAfterEnd) {
   RegisterList pair = BytecodeUtils::NewRegisterList(0, 2);
   RegisterList triple = BytecodeUtils::NewRegisterList(0, 3);
   Register param = Register::FromParameterIndex(2, builder.parameter_count());
-  const AstRawString* name = ast_factory.GetOneByteString("abc");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("abc");
   uint32_t feedback_slot = feedback_spec.AddLoadICSlot().ToInt();
 
   builder.LoadLiteral(heap_num_0)
@@ -131,7 +134,8 @@ TEST_F(BytecodeArrayRandomIteratorTest, AccessesFirst) {
   // with 0, 1 and 2 operands.
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 3, 3, &feedback_spec);
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   double heap_num_0 = 2.718;
   double heap_num_1 = 2.0 * Smi::kMaxValue;
@@ -143,7 +147,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, AccessesFirst) {
   RegisterList pair = BytecodeUtils::NewRegisterList(0, 2);
   RegisterList triple = BytecodeUtils::NewRegisterList(0, 3);
   Register param = Register::FromParameterIndex(2, builder.parameter_count());
-  const AstRawString* name = ast_factory.GetOneByteString("abc");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("abc");
   uint32_t feedback_slot = feedback_spec.AddLoadICSlot().ToInt();
 
   builder.LoadLiteral(heap_num_0)
@@ -188,7 +192,8 @@ TEST_F(BytecodeArrayRandomIteratorTest, AccessesLast) {
   // with 0, 1 and 2 operands.
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 3, 3, &feedback_spec);
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   double heap_num_0 = 2.718;
   double heap_num_1 = 2.0 * Smi::kMaxValue;
@@ -200,7 +205,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, AccessesLast) {
   RegisterList pair = BytecodeUtils::NewRegisterList(0, 2);
   RegisterList triple = BytecodeUtils::NewRegisterList(0, 3);
   Register param = Register::FromParameterIndex(2, builder.parameter_count());
-  const AstRawString* name = ast_factory.GetOneByteString("abc");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("abc");
   uint32_t feedback_slot = feedback_spec.AddLoadICSlot().ToInt();
 
   builder.LoadLiteral(heap_num_0)
@@ -245,7 +250,8 @@ TEST_F(BytecodeArrayRandomIteratorTest, RandomAccessValid) {
   // with 0, 1 and 2 operands.
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 3, 3, &feedback_spec);
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   double heap_num_0 = 2.718;
   double heap_num_1 = 2.0 * Smi::kMaxValue;
@@ -257,7 +263,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, RandomAccessValid) {
   RegisterList pair = BytecodeUtils::NewRegisterList(0, 2);
   RegisterList triple = BytecodeUtils::NewRegisterList(0, 3);
   Register param = Register::FromParameterIndex(2, builder.parameter_count());
-  const AstRawString* name = ast_factory.GetOneByteString("abc");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("abc");
   uint32_t name_index = 2;
   uint32_t feedback_slot = feedback_spec.AddLoadICSlot().ToInt();
 
@@ -423,7 +429,8 @@ TEST_F(BytecodeArrayRandomIteratorTest, IteratesBytecodeArray) {
   // with 0, 1 and 2 operands.
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 3, 3, &feedback_spec);
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   double heap_num_0 = 2.718;
   double heap_num_1 = 2.0 * Smi::kMaxValue;
@@ -435,7 +442,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, IteratesBytecodeArray) {
   RegisterList pair = BytecodeUtils::NewRegisterList(0, 2);
   RegisterList triple = BytecodeUtils::NewRegisterList(0, 3);
   Register param = Register::FromParameterIndex(2, builder.parameter_count());
-  const AstRawString* name = ast_factory.GetOneByteString("abc");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("abc");
   uint32_t name_index = 2;
   uint32_t feedback_slot = feedback_spec.AddLoadICSlot().ToInt();
 
@@ -684,7 +691,8 @@ TEST_F(BytecodeArrayRandomIteratorTest, IteratesBytecodeArrayBackwards) {
   // with 0, 1 and 2 operands.
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 3, 3, &feedback_spec);
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   double heap_num_0 = 2.718;
   double heap_num_1 = 2.0 * Smi::kMaxValue;
@@ -696,7 +704,7 @@ TEST_F(BytecodeArrayRandomIteratorTest, IteratesBytecodeArrayBackwards) {
   RegisterList pair = BytecodeUtils::NewRegisterList(0, 2);
   RegisterList triple = BytecodeUtils::NewRegisterList(0, 3);
   Register param = Register::FromParameterIndex(2, builder.parameter_count());
-  const AstRawString* name = ast_factory.GetOneByteString("abc");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("abc");
   uint32_t name_index = 2;
   uint32_t feedback_slot = feedback_spec.AddLoadICSlot().ToInt();
 

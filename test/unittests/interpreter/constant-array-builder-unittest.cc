@@ -17,7 +17,7 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-class ConstantArrayBuilderTest : public TestWithIsolateAndZone {
+class ConstantArrayBuilderTest : public TestWithLocalIsolateAndZone {
  public:
   ConstantArrayBuilderTest() = default;
   ~ConstantArrayBuilderTest() override = default;
@@ -34,7 +34,8 @@ STATIC_CONST_MEMBER_DEFINITION const size_t
 TEST_F(ConstantArrayBuilderTest, AllocateAllEntries) {
   CanonicalHandleScope canonical(isolate());
   ConstantArrayBuilder builder(zone());
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   for (size_t i = 0; i < k16BitCapacity; i++) {
     builder.Insert(i + 0.5);
@@ -84,7 +85,8 @@ TEST_F(ConstantArrayBuilderTest, ToLargeFixedArray) {
 TEST_F(ConstantArrayBuilderTest, ToLargeFixedArrayWithReservations) {
   CanonicalHandleScope canonical(isolate());
   ConstantArrayBuilder builder(zone());
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   static const int kNumberOfElements = 37373;
   for (int i = 0; i < kNumberOfElements; i++) {
@@ -104,7 +106,8 @@ TEST_F(ConstantArrayBuilderTest, AllocateEntriesWithIdx8Reservations) {
   CanonicalHandleScope canonical(isolate());
   for (size_t reserved = 1; reserved < k8BitCapacity; reserved *= 3) {
     ConstantArrayBuilder builder(zone());
-    AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+    AstValueFactory ast_factory(local_isolate(), zone(),
+                                isolate()->ast_string_constants(),
                                 HashSeed(isolate()));
     for (size_t i = 0; i < reserved; i++) {
       OperandSize operand_size = builder.CreateReservedEntry();
@@ -172,7 +175,8 @@ TEST_F(ConstantArrayBuilderTest, AllocateEntriesWithWideReservations) {
   CanonicalHandleScope canonical(isolate());
   for (size_t reserved = 1; reserved < k8BitCapacity; reserved *= 3) {
     ConstantArrayBuilder builder(zone());
-    AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+    AstValueFactory ast_factory(local_isolate(), zone(),
+                                isolate()->ast_string_constants(),
                                 HashSeed(isolate()));
     for (size_t i = 0; i < k8BitCapacity; i++) {
       builder.CommitReservedEntry(builder.CreateReservedEntry(),
@@ -217,7 +221,8 @@ TEST_F(ConstantArrayBuilderTest, AllocateEntriesWithWideReservations) {
 TEST_F(ConstantArrayBuilderTest, GapFilledWhenLowReservationCommitted) {
   CanonicalHandleScope canonical(isolate());
   ConstantArrayBuilder builder(zone());
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   for (size_t i = 0; i < k8BitCapacity; i++) {
     OperandSize operand_size = builder.CreateReservedEntry();
@@ -283,7 +288,8 @@ TEST_F(ConstantArrayBuilderTest, HolesWithUnusedReservations) {
   static int kNumberOfHoles = 128;
   static int k8BitCapacity = ConstantArrayBuilder::k8BitCapacity;
   ConstantArrayBuilder builder(zone());
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   for (int i = 0; i < kNumberOfHoles; ++i) {
     CHECK_EQ(builder.CreateReservedEntry(), OperandSize::kByte);
@@ -316,7 +322,8 @@ TEST_F(ConstantArrayBuilderTest, HolesWithUnusedReservations) {
 TEST_F(ConstantArrayBuilderTest, ReservationsAtAllScales) {
   CanonicalHandleScope canonical(isolate());
   ConstantArrayBuilder builder(zone());
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   for (int i = 0; i < 256; i++) {
     CHECK_EQ(builder.CreateReservedEntry(), OperandSize::kByte);

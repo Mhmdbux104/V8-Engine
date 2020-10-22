@@ -84,7 +84,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& LoadConstantPoolEntry(size_t entry);
   BytecodeArrayBuilder& LoadLiteral(Smi value);
   BytecodeArrayBuilder& LoadLiteral(double value);
-  BytecodeArrayBuilder& LoadLiteral(const AstRawString* raw_string);
+  BytecodeArrayBuilder& LoadLiteral(AstRawStringWrapper raw_string);
   BytecodeArrayBuilder& LoadLiteral(const Scope* scope);
   BytecodeArrayBuilder& LoadLiteral(AstBigInt bigint);
   BytecodeArrayBuilder& LoadLiteral(AstSymbol symbol);
@@ -96,9 +96,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& LoadBoolean(bool value);
 
   // Global loads to the accumulator and stores from the accumulator.
-  BytecodeArrayBuilder& LoadGlobal(const AstRawString* name, int feedback_slot,
+  BytecodeArrayBuilder& LoadGlobal(AstRawStringWrapper name, int feedback_slot,
                                    TypeofMode typeof_mode);
-  BytecodeArrayBuilder& StoreGlobal(const AstRawString* name,
+  BytecodeArrayBuilder& StoreGlobal(AstRawStringWrapper name,
                                     int feedback_slot);
 
   // Load the object at |slot_index| at |depth| in the context chain starting
@@ -130,14 +130,14 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
 
   // Named load property.
   BytecodeArrayBuilder& LoadNamedProperty(Register object,
-                                          const AstRawString* name,
+                                          AstRawStringWrapper name,
                                           int feedback_slot);
   // Named load property without feedback
   BytecodeArrayBuilder& LoadNamedPropertyNoFeedback(Register object,
-                                                    const AstRawString* name);
+                                                    AstRawStringWrapper name);
 
   BytecodeArrayBuilder& LoadNamedPropertyFromSuper(Register object,
-                                                   const AstRawString* name,
+                                                   AstRawStringWrapper name,
                                                    int feedback_slot);
 
   // Keyed load property. The key should be in the accumulator.
@@ -168,14 +168,14 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   // Store a property named by a property name. The value to be stored should be
   // in the accumulator.
   BytecodeArrayBuilder& StoreNamedProperty(Register object,
-                                           const AstRawString* name,
+                                           AstRawStringWrapper name,
                                            int feedback_slot,
                                            LanguageMode language_mode);
 
   // Store a property named by a property name without feedback slot. The value
   // to be stored should be in the accumulator.
   BytecodeArrayBuilder& StoreNamedPropertyNoFeedback(
-      Register object, const AstRawString* name, LanguageMode language_mode);
+      Register object, AstRawStringWrapper name, LanguageMode language_mode);
 
   // Store a property named by a constant from the constant pool. The value to
   // be stored should be in the accumulator.
@@ -186,7 +186,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   // Store an own property named by a constant from the constant pool. The
   // value to be stored should be in the accumulator.
   BytecodeArrayBuilder& StoreNamedOwnProperty(Register object,
-                                              const AstRawString* name,
+                                              AstRawStringWrapper name,
                                               int feedback_slot);
   // Store a property keyed by a value in a register. The value to be stored
   // should be in the accumulator.
@@ -213,26 +213,26 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
                                                    int feedback_slot);
 
   // Lookup the variable with |name|.
-  BytecodeArrayBuilder& LoadLookupSlot(const AstRawString* name,
+  BytecodeArrayBuilder& LoadLookupSlot(AstRawStringWrapper name,
                                        TypeofMode typeof_mode);
 
   // Lookup the variable with |name|, which is known to be at |slot_index| at
   // |depth| in the context chain if not shadowed by a context extension
   // somewhere in that context chain.
-  BytecodeArrayBuilder& LoadLookupContextSlot(const AstRawString* name,
+  BytecodeArrayBuilder& LoadLookupContextSlot(AstRawStringWrapper name,
                                               TypeofMode typeof_mode,
                                               int slot_index, int depth);
 
   // Lookup the variable with |name|, which has its feedback in |feedback_slot|
   // and is known to be global if not shadowed by a context extension somewhere
   // up to |depth| in that context chain.
-  BytecodeArrayBuilder& LoadLookupGlobalSlot(const AstRawString* name,
+  BytecodeArrayBuilder& LoadLookupGlobalSlot(AstRawStringWrapper name,
                                              TypeofMode typeof_mode,
                                              int feedback_slot, int depth);
 
   // Store value in the accumulator into the variable with |name|.
   BytecodeArrayBuilder& StoreLookupSlot(
-      const AstRawString* name, LanguageMode language_mode,
+      AstRawStringWrapper name, LanguageMode language_mode,
       LookupHoistingMode lookup_hoisting_mode);
 
   // Create a new closure for a SharedFunctionInfo which will be inserted at
@@ -261,7 +261,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& CreateArguments(CreateArgumentsType type);
 
   // Literals creation.  Constant elements should be in the accumulator.
-  BytecodeArrayBuilder& CreateRegExpLiteral(const AstRawString* pattern,
+  BytecodeArrayBuilder& CreateRegExpLiteral(AstRawStringWrapper pattern,
                                             int literal_index, int flags);
   BytecodeArrayBuilder& CreateArrayLiteral(size_t constant_elements_entry,
                                            int literal_index, int flags);
@@ -456,7 +456,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& ReThrow();
   BytecodeArrayBuilder& Abort(AbortReason reason);
   BytecodeArrayBuilder& Return();
-  BytecodeArrayBuilder& ThrowReferenceErrorIfHole(const AstRawString* name);
+  BytecodeArrayBuilder& ThrowReferenceErrorIfHole(AstRawStringWrapper name);
   BytecodeArrayBuilder& ThrowSuperNotCalledIfHole();
   BytecodeArrayBuilder& ThrowSuperAlreadyCalledIfNotHole();
 
@@ -494,7 +494,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeJumpTable* AllocateJumpTable(int size, int case_value_base);
 
   // Gets a constant pool entry.
-  size_t GetConstantPoolEntry(const AstRawString* raw_string);
+  size_t GetConstantPoolEntry(AstRawStringWrapper raw_string);
   size_t GetConstantPoolEntry(AstBigInt bigint);
   size_t GetConstantPoolEntry(const Scope* scope);
   size_t GetConstantPoolEntry(double number);

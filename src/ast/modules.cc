@@ -15,7 +15,7 @@ namespace v8 {
 namespace internal {
 
 bool SourceTextModuleDescriptor::AstRawStringComparer::operator()(
-    const AstRawString* lhs, const AstRawString* rhs) const {
+    AstRawStringWrapper lhs, AstRawStringWrapper rhs) const {
   // Fast path for equal pointers: a pointer is not strictly less than itself.
   if (lhs == rhs) return false;
 
@@ -30,8 +30,8 @@ bool SourceTextModuleDescriptor::AstRawStringComparer::operator()(
 }
 
 void SourceTextModuleDescriptor::AddImport(
-    const AstRawString* import_name, const AstRawString* local_name,
-    const AstRawString* module_request,
+    AstRawStringWrapper import_name, AstRawStringWrapper local_name,
+    AstRawStringWrapper module_request,
     const ImportAssertions* import_assertions, const Scanner::Location loc,
     const Scanner::Location specifier_loc, Zone* zone) {
   // TODO(v8:10958) Add import_assertions to the Entry.
@@ -43,7 +43,7 @@ void SourceTextModuleDescriptor::AddImport(
 }
 
 void SourceTextModuleDescriptor::AddStarImport(
-    const AstRawString* local_name, const AstRawString* module_request,
+    AstRawStringWrapper local_name, AstRawStringWrapper module_request,
     const ImportAssertions* import_assertions, const Scanner::Location loc,
     const Scanner::Location specifier_loc, Zone* zone) {
   // TODO(v8:10958) Add import_assertions to the Entry.
@@ -54,15 +54,15 @@ void SourceTextModuleDescriptor::AddStarImport(
 }
 
 void SourceTextModuleDescriptor::AddEmptyImport(
-    const AstRawString* module_request,
+    AstRawStringWrapper module_request,
     const ImportAssertions* import_assertions,
     const Scanner::Location specifier_loc) {
   // TODO(v8:10958) Add import_assertions to the Entry.
   AddModuleRequest(module_request, specifier_loc);
 }
 
-void SourceTextModuleDescriptor::AddExport(const AstRawString* local_name,
-                                           const AstRawString* export_name,
+void SourceTextModuleDescriptor::AddExport(AstRawStringWrapper local_name,
+                                           AstRawStringWrapper export_name,
                                            Scanner::Location loc, Zone* zone) {
   Entry* entry = zone->New<Entry>(loc);
   entry->export_name = export_name;
@@ -71,8 +71,8 @@ void SourceTextModuleDescriptor::AddExport(const AstRawString* local_name,
 }
 
 void SourceTextModuleDescriptor::AddExport(
-    const AstRawString* import_name, const AstRawString* export_name,
-    const AstRawString* module_request,
+    AstRawStringWrapper import_name, AstRawStringWrapper export_name,
+    AstRawStringWrapper module_request,
     const ImportAssertions* import_assertions, const Scanner::Location loc,
     const Scanner::Location specifier_loc, Zone* zone) {
   // TODO(v8:10958) Add import_assertions to the Entry.
@@ -86,7 +86,7 @@ void SourceTextModuleDescriptor::AddExport(
 }
 
 void SourceTextModuleDescriptor::AddStarExport(
-    const AstRawString* module_request,
+    AstRawStringWrapper module_request,
     const ImportAssertions* import_assertions, const Scanner::Location loc,
     const Scanner::Location specifier_loc, Zone* zone) {
   // TODO(v8:10958) Add import_assertions to the Entry.
@@ -98,7 +98,7 @@ void SourceTextModuleDescriptor::AddStarExport(
 namespace {
 template <typename LocalIsolate>
 Handle<PrimitiveHeapObject> ToStringOrUndefined(LocalIsolate* isolate,
-                                                const AstRawString* s) {
+                                                AstRawStringWrapper s) {
   if (s == nullptr) return isolate->factory()->undefined_value();
   return s->string();
 }
@@ -200,7 +200,7 @@ void SourceTextModuleDescriptor::MakeIndirectExportsExplicit(Zone* zone) {
       // won't need to report any error pointing at the (now lost) export
       // location.
       entry->location = import->second->location;
-      entry->local_name = nullptr;
+      entry->local_name = AstRawStringWrapper();
       AddSpecialExport(entry, zone);
       it = regular_exports_.erase(it);
     } else {
@@ -250,7 +250,7 @@ namespace {
 
 const SourceTextModuleDescriptor::Entry* BetterDuplicate(
     const SourceTextModuleDescriptor::Entry* candidate,
-    ZoneMap<const AstRawString*, const SourceTextModuleDescriptor::Entry*>&
+    ZoneMap<AstRawStringWrapper, const SourceTextModuleDescriptor::Entry*>&
         export_names,
     const SourceTextModuleDescriptor::Entry* current_duplicate) {
   DCHECK_NOT_NULL(candidate->export_name);
@@ -271,7 +271,7 @@ const SourceTextModuleDescriptor::Entry* BetterDuplicate(
 const SourceTextModuleDescriptor::Entry*
 SourceTextModuleDescriptor::FindDuplicateExport(Zone* zone) const {
   const SourceTextModuleDescriptor::Entry* duplicate = nullptr;
-  ZoneMap<const AstRawString*, const SourceTextModuleDescriptor::Entry*>
+  ZoneMap<AstRawStringWrapper, const SourceTextModuleDescriptor::Entry*>
       export_names(zone);
   for (const auto& elem : regular_exports_) {
     duplicate = BetterDuplicate(elem.second, export_names, duplicate);

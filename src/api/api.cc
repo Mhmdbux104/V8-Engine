@@ -2596,7 +2596,7 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
     for (int i = 0; i < static_cast<int>(arguments_count); i++) {
       i::Handle<i::String> argument = Utils::OpenHandle(*arguments[i]);
       if (!IsIdentifier(isolate, argument)) return Local<Function>();
-      arguments_list->set(i, *argument);
+      arguments_list->set(i, *isolate->factory()->InternalizeString(argument));
     }
 
     for (size_t i = 0; i < context_extension_count; ++i) {

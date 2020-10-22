@@ -53,6 +53,10 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
 
   StringTable* string_table() const { return isolate_->string_table(); }
 
+  const AstStringConstants* ast_string_constants() const {
+    return isolate_->ast_string_constants();
+  }
+
   v8::internal::LocalFactory* factory() {
     // Upcast to the privately inherited base-class using c-style casts to avoid
     // undefined behavior (as static_cast cannot cast across private bases).

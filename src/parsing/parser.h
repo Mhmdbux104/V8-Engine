@@ -65,7 +65,7 @@ struct ParserFormalParameters : FormalParametersBase {
              !is_rest();
     }
 
-    const AstRawString* name() const {
+    AstRawStringWrapper name() const {
       DCHECK(is_simple());
       return pattern->AsVariableProxy()->raw_name();
     }
@@ -108,7 +108,7 @@ struct ParserTypes<Parser> {
   using FormalParameters = ParserFormalParameters;
   using ForStatement = v8::internal::ForStatement*;
   using FunctionLiteral = v8::internal::FunctionLiteral*;
-  using Identifier = const AstRawString*;
+  using Identifier = AstRawStringWrapper;
   using IterationStatement = v8::internal::IterationStatement*;
   using ObjectLiteralProperty = ObjectLiteral::Property*;
   using ObjectPropertyList = ScopedPtrList<v8::internal::ObjectLiteralProperty>;
@@ -127,7 +127,7 @@ struct ParserTypes<Parser> {
 
 class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
  public:
-  explicit Parser(ParseInfo* info);
+  explicit Parser(LocalIsolate* local_isolate, ParseInfo* info);
   ~Parser() {
     delete reusable_preparser_;
     reusable_preparser_ = nullptr;
@@ -204,7 +204,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     kAbruptCompletion
   };
 
-  Variable* NewTemporary(const AstRawString* name) {
+  Variable* NewTemporary(AstRawStringWrapper name) {
     return scope()->NewTemporary(name);
   }
 
@@ -224,7 +224,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   FunctionLiteral* DoParseFunction(Isolate* isolate, ParseInfo* info,
                                    int start_position, int end_position,
                                    int function_literal_id,
-                                   const AstRawString* raw_name);
+                                   AstRawStringWrapper raw_name);
 
   // Called by ParseProgram after setting up the scanner.
   FunctionLiteral* DoParseProgram(Isolate* isolate, ParseInfo* info);
@@ -240,9 +240,9 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                         DeclarationScope* scope);
   Expression* WrapREPLResult(Expression* value);
 
-  ZonePtrList<const AstRawString>* PrepareWrappedArguments(Isolate* isolate,
-                                                           ParseInfo* info,
-                                                           Zone* zone);
+  ZoneList<AstRawStringWrapper>* PrepareWrappedArguments(Isolate* isolate,
+                                                         ParseInfo* info,
+                                                         Zone* zone);
 
   PreParser* reusable_preparser() {
     if (reusable_preparser_ == nullptr) {
@@ -258,23 +258,23 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   void ParseModuleItemList(ScopedPtrList<Statement>* body);
   Statement* ParseModuleItem();
-  const AstRawString* ParseModuleSpecifier();
+  AstRawStringWrapper ParseModuleSpecifier();
   void ParseImportDeclaration();
   Statement* ParseExportDeclaration();
   Statement* ParseExportDefault();
   void ParseExportStar();
   struct ExportClauseData {
-    const AstRawString* export_name;
-    const AstRawString* local_name;
+    AstRawStringWrapper export_name;
+    AstRawStringWrapper local_name;
     Scanner::Location location;
   };
   ZoneChunkList<ExportClauseData>* ParseExportClause(
       Scanner::Location* reserved_loc);
   struct NamedImport : public ZoneObject {
-    const AstRawString* import_name;
-    const AstRawString* local_name;
+    AstRawStringWrapper import_name;
+    AstRawStringWrapper local_name;
     const Scanner::Location location;
-    NamedImport(const AstRawString* import_name, const AstRawString* local_name,
+    NamedImport(AstRawStringWrapper import_name, AstRawStringWrapper local_name,
                 Scanner::Location location)
         : import_name(import_name),
           local_name(local_name),
@@ -282,15 +282,15 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   };
   ZonePtrList<const NamedImport>* ParseNamedImports(int pos);
   using ImportAssertions =
-      ZoneMap<const AstRawString*,
-              std::pair<const AstRawString*, Scanner::Location>>;
+      ZoneMap<AstRawStringWrapper,
+              std::pair<AstRawStringWrapper, Scanner::Location>>;
   ImportAssertions* ParseImportAssertClause();
   Statement* BuildInitializationBlock(DeclarationParsingResult* parsing_result);
   Expression* RewriteReturn(Expression* return_value, int pos);
   Statement* RewriteSwitchStatement(SwitchStatement* switch_statement,
                                     Scope* scope);
   Block* RewriteCatchPattern(CatchInfo* catch_info);
-  void ReportVarRedeclarationIn(const AstRawString* name, Scope* scope);
+  void ReportVarRedeclarationIn(AstRawStringWrapper name, Scope* scope);
   Statement* RewriteTryStatement(Block* try_block, Block* catch_block,
                                  const SourceRange& catch_range,
                                  Block* finally_block,
@@ -300,56 +300,56 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                             ScopedPtrList<Statement>* body);
   void ParseAndRewriteAsyncGeneratorFunctionBody(
       int pos, FunctionKind kind, ScopedPtrList<Statement>* body);
-  void DeclareFunctionNameVar(const AstRawString* function_name,
+  void DeclareFunctionNameVar(AstRawStringWrapper function_name,
                               FunctionSyntaxKind function_syntax_kind,
                               DeclarationScope* function_scope);
 
-  Statement* DeclareFunction(const AstRawString* variable_name,
+  Statement* DeclareFunction(AstRawStringWrapper variable_name,
                              FunctionLiteral* function, VariableMode mode,
                              VariableKind kind, int beg_pos, int end_pos,
-                             ZonePtrList<const AstRawString>* names);
-  Variable* CreateSyntheticContextVariable(const AstRawString* synthetic_name);
+                             ZoneList<AstRawStringWrapper>* names);
+  Variable* CreateSyntheticContextVariable(AstRawStringWrapper synthetic_name);
   Variable* CreatePrivateNameVariable(ClassScope* scope, VariableMode mode,
                                       IsStaticFlag is_static_flag,
-                                      const AstRawString* name);
+                                      AstRawStringWrapper name);
   FunctionLiteral* CreateInitializerFunction(
       const char* name, DeclarationScope* scope,
       ZonePtrList<ClassLiteral::Property>* fields);
 
-  bool IdentifierEquals(const AstRawString* identifier,
-                        const AstRawString* other) {
+  bool IdentifierEquals(AstRawStringWrapper identifier,
+                        AstRawStringWrapper other) {
     return identifier == other;
   }
 
-  Statement* DeclareClass(const AstRawString* variable_name, Expression* value,
-                          ZonePtrList<const AstRawString>* names,
+  Statement* DeclareClass(AstRawStringWrapper variable_name, Expression* value,
+                          ZoneList<AstRawStringWrapper>* names,
                           int class_token_pos, int end_pos);
-  void DeclareClassVariable(ClassScope* scope, const AstRawString* name,
+  void DeclareClassVariable(ClassScope* scope, AstRawStringWrapper name,
                             ClassInfo* class_info, int class_token_pos);
   void DeclareClassBrandVariable(ClassScope* scope, ClassInfo* class_info,
                                  int class_token_pos);
   void DeclarePrivateClassMember(ClassScope* scope,
-                                 const AstRawString* property_name,
+                                 AstRawStringWrapper property_name,
                                  ClassLiteralProperty* property,
                                  ClassLiteralProperty::Kind kind,
                                  bool is_static, ClassInfo* class_info);
-  void DeclarePublicClassMethod(const AstRawString* class_name,
+  void DeclarePublicClassMethod(AstRawStringWrapper class_name,
                                 ClassLiteralProperty* property,
                                 bool is_constructor, ClassInfo* class_info);
   void DeclarePublicClassField(ClassScope* scope,
                                ClassLiteralProperty* property, bool is_static,
                                bool is_computed_name, ClassInfo* class_info);
-  void DeclareClassProperty(ClassScope* scope, const AstRawString* class_name,
+  void DeclareClassProperty(ClassScope* scope, AstRawStringWrapper class_name,
                             ClassLiteralProperty* property, bool is_constructor,
                             ClassInfo* class_info);
   void DeclareClassField(ClassScope* scope, ClassLiteralProperty* property,
-                         const AstRawString* property_name, bool is_static,
+                         AstRawStringWrapper property_name, bool is_static,
                          bool is_computed_name, bool is_private,
                          ClassInfo* class_info);
   Expression* RewriteClassLiteral(ClassScope* block_scope,
-                                  const AstRawString* name,
+                                  AstRawStringWrapper name,
                                   ClassInfo* class_info, int pos, int end_pos);
-  Statement* DeclareNative(const AstRawString* name, int pos);
+  Statement* DeclareNative(AstRawStringWrapper name, int pos);
 
   Block* IgnoreCompletion(Statement* statement);
 
@@ -373,11 +373,11 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
       Statement* body, Scope* inner_scope, const ForInfo& for_info);
 
   FunctionLiteral* ParseFunctionLiteral(
-      const AstRawString* name, Scanner::Location function_name_location,
+      AstRawStringWrapper name, Scanner::Location function_name_location,
       FunctionNameValidity function_name_validity, FunctionKind kind,
       int function_token_position, FunctionSyntaxKind type,
       LanguageMode language_mode,
-      ZonePtrList<const AstRawString>* arguments_for_wrapped_function);
+      ZoneList<AstRawStringWrapper>* arguments_for_wrapped_function);
 
   ObjectLiteral* InitializeObjectLiteral(ObjectLiteral* object_literal) {
     object_literal->CalculateEmitStore(main_zone());
@@ -391,26 +391,26 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // Implement sloppy block-scoped functions, ES2015 Annex B 3.3
   void InsertSloppyBlockFunctionVarBindings(DeclarationScope* scope);
 
-  void DeclareUnboundVariable(const AstRawString* name, VariableMode mode,
+  void DeclareUnboundVariable(AstRawStringWrapper name, VariableMode mode,
                               InitializationFlag init, int pos);
   V8_WARN_UNUSED_RESULT
-  VariableProxy* DeclareBoundVariable(const AstRawString* name,
+  VariableProxy* DeclareBoundVariable(AstRawStringWrapper name,
                                       VariableMode mode, int pos);
   void DeclareAndBindVariable(VariableProxy* proxy, VariableKind kind,
                               VariableMode mode, Scope* declaration_scope,
                               bool* was_added, int initializer_position);
   V8_WARN_UNUSED_RESULT
-  Variable* DeclareVariable(const AstRawString* name, VariableKind kind,
+  Variable* DeclareVariable(AstRawStringWrapper name, VariableKind kind,
                             VariableMode mode, InitializationFlag init,
                             Scope* declaration_scope, bool* was_added,
                             int begin, int end = kNoSourcePosition);
-  void Declare(Declaration* declaration, const AstRawString* name,
+  void Declare(Declaration* declaration, AstRawStringWrapper name,
                VariableKind kind, VariableMode mode, InitializationFlag init,
                Scope* declaration_scope, bool* was_added, int var_begin_pos,
                int var_end_pos = kNoSourcePosition);
 
   // Factory methods.
-  FunctionLiteral* DefaultConstructor(const AstRawString* name, bool call_super,
+  FunctionLiteral* DefaultConstructor(AstRawStringWrapper name, bool call_super,
                                       int pos, int end_pos);
 
   // Skip over a lazy function, either using cached data if we have it, or
@@ -422,7 +422,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // cases where we detect an error. It returns false, if we needed to stop
   // parsing or could not identify an error correctly, meaning the caller needs
   // to fully reparse. In this case it resets the scanner and preparser state.
-  bool SkipFunction(const AstRawString* function_name, FunctionKind kind,
+  bool SkipFunction(AstRawStringWrapper function_name, FunctionKind kind,
                     FunctionSyntaxKind function_syntax_kind,
                     DeclarationScope* function_scope, int* num_parameters,
                     int* function_length,
@@ -434,12 +434,12 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                        REPLMode repl_mode = REPLMode::kNo);
 
   void ParseFunction(
-      ScopedPtrList<Statement>* body, const AstRawString* function_name,
+      ScopedPtrList<Statement>* body, AstRawStringWrapper function_name,
       int pos, FunctionKind kind, FunctionSyntaxKind function_syntax_kind,
       DeclarationScope* function_scope, int* num_parameters,
       int* function_length, bool* has_duplicate_parameters,
       int* expected_property_count, int* suspend_count,
-      ZonePtrList<const AstRawString>* arguments_for_wrapped_function);
+      ZoneList<AstRawStringWrapper>* arguments_for_wrapped_function);
 
   void ThrowPendingError(Isolate* isolate, Handle<Script> script);
 
@@ -448,12 +448,12 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     TemplateLiteral(Zone* zone, int pos)
         : cooked_(8, zone), raw_(8, zone), expressions_(8, zone), pos_(pos) {}
 
-    const ZonePtrList<const AstRawString>* cooked() const { return &cooked_; }
-    const ZonePtrList<const AstRawString>* raw() const { return &raw_; }
+    const ZoneList<AstRawStringWrapper>* cooked() const { return &cooked_; }
+    const ZoneList<AstRawStringWrapper>* raw() const { return &raw_; }
     const ZonePtrList<Expression>* expressions() const { return &expressions_; }
     int position() const { return pos_; }
 
-    void AddTemplateSpan(const AstRawString* cooked, const AstRawString* raw,
+    void AddTemplateSpan(AstRawStringWrapper cooked, AstRawStringWrapper raw,
                          int end, Zone* zone) {
       DCHECK_NOT_NULL(raw);
       cooked_.Add(cooked, zone);
@@ -465,8 +465,8 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     }
 
    private:
-    ZonePtrList<const AstRawString> cooked_;
-    ZonePtrList<const AstRawString> raw_;
+    ZoneList<AstRawStringWrapper> cooked_;
+    ZoneList<AstRawStringWrapper> raw_;
     ZonePtrList<Expression> expressions_;
     int pos_;
   };
@@ -507,7 +507,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   // Generic AST generator for throwing errors from compiled code.
   Expression* NewThrowError(Runtime::FunctionId function_id,
-                            MessageTemplate message, const AstRawString* arg,
+                            MessageTemplate message, AstRawStringWrapper arg,
                             int pos);
 
   Statement* CheckCallable(Variable* var, Expression* error, int pos);
@@ -518,23 +518,23 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   void AddArrowFunctionFormalParameters(ParserFormalParameters* parameters,
                                         Expression* params, int end_pos);
-  void SetFunctionName(Expression* value, const AstRawString* name,
-                       const AstRawString* prefix = nullptr);
+  void SetFunctionName(Expression* value, AstRawStringWrapper name,
+                       AstRawStringWrapper prefix = AstRawStringWrapper());
 
   // Helper functions for recursive descent.
-  V8_INLINE bool IsEval(const AstRawString* identifier) const {
+  V8_INLINE bool IsEval(AstRawStringWrapper identifier) const {
     return identifier == ast_value_factory()->eval_string();
   }
 
-  V8_INLINE bool IsAsync(const AstRawString* identifier) const {
+  V8_INLINE bool IsAsync(AstRawStringWrapper identifier) const {
     return identifier == ast_value_factory()->async_string();
   }
 
-  V8_INLINE bool IsArguments(const AstRawString* identifier) const {
+  V8_INLINE bool IsArguments(AstRawStringWrapper identifier) const {
     return identifier == ast_value_factory()->arguments_string();
   }
 
-  V8_INLINE bool IsEvalOrArguments(const AstRawString* identifier) const {
+  V8_INLINE bool IsEvalOrArguments(AstRawStringWrapper identifier) const {
     return IsEval(identifier) || IsArguments(identifier);
   }
 
@@ -564,7 +564,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return operand != nullptr && !operand->is_new_target();
   }
 
-  V8_INLINE static const AstRawString* AsIdentifier(Expression* expression) {
+  V8_INLINE static AstRawStringWrapper AsIdentifier(Expression* expression) {
     DCHECK(IsIdentifier(expression));
     return expression->AsVariableProxy()->raw_name();
   }
@@ -573,11 +573,11 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return expression->AsVariableProxy();
   }
 
-  V8_INLINE bool IsConstructor(const AstRawString* identifier) const {
+  V8_INLINE bool IsConstructor(AstRawStringWrapper identifier) const {
     return identifier == ast_value_factory()->constructor_string();
   }
 
-  V8_INLINE bool IsName(const AstRawString* identifier) const {
+  V8_INLINE bool IsName(AstRawStringWrapper identifier) const {
     return identifier == ast_value_factory()->name_string();
   }
 
@@ -593,7 +593,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                ast_value_factory()->native_string();
   }
 
-  V8_INLINE static bool IsArrayIndex(const AstRawString* string,
+  V8_INLINE static bool IsArrayIndex(AstRawStringWrapper string,
                                      uint32_t* index) {
     return string->AsArrayIndex(index);
   }
@@ -601,8 +601,9 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // Returns true if the statement is an expression statement containing
   // a single string literal.  If a second argument is given, the literal
   // is also compared with it and the result is true only if they are equal.
-  V8_INLINE bool IsStringLiteral(Statement* statement,
-                                 const AstRawString* arg = nullptr) const {
+  V8_INLINE bool IsStringLiteral(
+      Statement* statement,
+      AstRawStringWrapper arg = AstRawStringWrapper()) const {
     ExpressionStatement* e_stat = statement->AsExpressionStatement();
     if (e_stat == nullptr) return false;
     Literal* literal = e_stat->expression()->AsLiteral();
@@ -610,19 +611,19 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return arg == nullptr || literal->AsRawString() == arg;
   }
 
-  V8_INLINE void GetDefaultStrings(const AstRawString** default_string,
-                                   const AstRawString** dot_default_string) {
+  V8_INLINE void GetDefaultStrings(AstRawStringWrapper* default_string,
+                                   AstRawStringWrapper* dot_default_string) {
     *default_string = ast_value_factory()->default_string();
     *dot_default_string = ast_value_factory()->dot_default_string();
   }
 
   // Functions for encapsulating the differences between parsing and preparsing;
   // operations interleaved with the recursive descent.
-  V8_INLINE void PushLiteralName(const AstRawString* id) {
+  V8_INLINE void PushLiteralName(AstRawStringWrapper id) {
     fni_.PushLiteralName(id);
   }
 
-  V8_INLINE void PushVariableName(const AstRawString* id) {
+  V8_INLINE void PushVariableName(AstRawStringWrapper id) {
     fni_.PushVariableName(id);
   }
 
@@ -634,7 +635,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     }
   }
 
-  V8_INLINE void PushEnclosingName(const AstRawString* name) {
+  V8_INLINE void PushEnclosingName(AstRawStringWrapper name) {
     fni_.PushEnclosingName(name);
   }
 
@@ -695,14 +696,14 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // type. The first argument may be null (in the handle sense) in
   // which case no arguments are passed to the constructor.
   V8_INLINE Expression* NewThrowSyntaxError(MessageTemplate message,
-                                            const AstRawString* arg, int pos) {
+                                            AstRawStringWrapper arg, int pos) {
     return NewThrowError(Runtime::kNewSyntaxError, message, arg, pos);
   }
 
   // Generate AST node that throws a TypeError with the given
   // type. Both arguments must be non-null (in the handle sense).
   V8_INLINE Expression* NewThrowTypeError(MessageTemplate message,
-                                          const AstRawString* arg, int pos) {
+                                          AstRawStringWrapper arg, int pos) {
     return NewThrowError(Runtime::kNewTypeError, message, arg, pos);
   }
 
@@ -719,13 +720,13 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   V8_INLINE void ReportUnidentifiableError() { UNREACHABLE(); }
 
   void ReportMessageAt(Scanner::Location source_location,
-                       MessageTemplate message, const AstRawString* arg) {
+                       MessageTemplate message, AstRawStringWrapper arg) {
     pending_error_handler()->ReportMessageAt(
         source_location.beg_pos, source_location.end_pos, message, arg);
     scanner_.set_parser_error();
   }
 
-  const AstRawString* GetRawNameFromIdentifier(const AstRawString* arg) {
+  AstRawStringWrapper GetRawNameFromIdentifier(AstRawStringWrapper arg) {
     return arg;
   }
 
@@ -738,7 +739,9 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
       MessageTemplate message = MessageTemplate::kUnexpectedToken);
 
   // "null" return type creators.
-  V8_INLINE static std::nullptr_t NullIdentifier() { return nullptr; }
+  V8_INLINE static AstRawStringWrapper NullIdentifier() {
+    return AstRawStringWrapper();
+  }
   V8_INLINE static std::nullptr_t NullExpression() { return nullptr; }
   V8_INLINE static std::nullptr_t NullLiteralProperty() { return nullptr; }
   V8_INLINE static ZonePtrList<Expression>* NullExpressionList() {
@@ -761,24 +764,24 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   }
 
   // Non-null empty string.
-  V8_INLINE const AstRawString* EmptyIdentifierString() const {
+  V8_INLINE AstRawStringWrapper EmptyIdentifierString() const {
     return ast_value_factory()->empty_string();
   }
 
   // Producing data during the recursive descent.
-  V8_INLINE const AstRawString* GetSymbol() const {
-    const AstRawString* result = scanner()->CurrentSymbol(ast_value_factory());
+  V8_INLINE AstRawStringWrapper GetSymbol() const {
+    AstRawStringWrapper result = scanner()->CurrentSymbol(ast_value_factory());
     DCHECK_NOT_NULL(result);
     return result;
   }
 
-  V8_INLINE const AstRawString* GetIdentifier() const { return GetSymbol(); }
+  V8_INLINE AstRawStringWrapper GetIdentifier() const { return GetSymbol(); }
 
-  V8_INLINE const AstRawString* GetNextSymbol() const {
+  V8_INLINE AstRawStringWrapper GetNextSymbol() const {
     return scanner()->NextSymbol(ast_value_factory());
   }
 
-  V8_INLINE const AstRawString* GetNumberAsSymbol() const {
+  V8_INLINE AstRawStringWrapper GetNumberAsSymbol() const {
     double double_value = scanner()->DoubleValue();
     char array[100];
     const char* string = DoubleToCString(double_value, ArrayVector(array));
@@ -803,7 +806,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   Expression* ExpressionFromLiteral(Token::Value token, int pos);
 
   V8_INLINE VariableProxy* ExpressionFromPrivateName(
-      PrivateNameScopeIterator* private_name_scope, const AstRawString* name,
+      PrivateNameScopeIterator* private_name_scope, AstRawStringWrapper name,
       int start_position) {
     VariableProxy* proxy = factory()->ast_node_factory()->NewVariableProxy(
         name, NORMAL_VARIABLE, start_position);
@@ -812,7 +815,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   }
 
   V8_INLINE VariableProxy* ExpressionFromIdentifier(
-      const AstRawString* name, int start_position,
+      AstRawStringWrapper name, int start_position,
       InferName infer = InferName::kYes) {
     if (infer == InferName::kYes) {
       fni_.PushVariableName(name);
@@ -820,13 +823,13 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return expression_scope()->NewVariable(name, start_position);
   }
 
-  V8_INLINE void DeclareIdentifier(const AstRawString* name,
+  V8_INLINE void DeclareIdentifier(AstRawStringWrapper name,
                                    int start_position) {
     expression_scope()->Declare(name, start_position);
   }
 
   V8_INLINE Variable* DeclareCatchVariableName(Scope* scope,
-                                               const AstRawString* name) {
+                                               AstRawStringWrapper name) {
     return scope->DeclareCatchVariableName(name);
   }
 
@@ -845,7 +848,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return zone()->New<ZonePtrList<Statement>>(size, zone());
   }
 
-  Expression* NewV8Intrinsic(const AstRawString* name,
+  Expression* NewV8Intrinsic(AstRawStringWrapper name,
                              const ScopedPtrList<Expression>& args, int pos);
 
   Expression* NewV8RuntimeFunctionForFuzzing(
@@ -895,12 +898,12 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   Expression* ExpressionListToExpression(const ScopedPtrList<Expression>& args);
 
-  void SetFunctionNameFromPropertyName(LiteralProperty* property,
-                                       const AstRawString* name,
-                                       const AstRawString* prefix = nullptr);
-  void SetFunctionNameFromPropertyName(ObjectLiteralProperty* property,
-                                       const AstRawString* name,
-                                       const AstRawString* prefix = nullptr);
+  void SetFunctionNameFromPropertyName(
+      LiteralProperty* property, AstRawStringWrapper name,
+      AstRawStringWrapper prefix = AstRawStringWrapper());
+  void SetFunctionNameFromPropertyName(
+      ObjectLiteralProperty* property, AstRawStringWrapper name,
+      AstRawStringWrapper prefix = AstRawStringWrapper());
 
   void SetFunctionNameFromIdentifierRef(Expression* value,
                                         Expression* identifier);
@@ -1042,7 +1045,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   // Generate the next internal variable name for binding an exported namespace
   // object (used to implement the "export * as" syntax).
-  const AstRawString* NextInternalNamespaceExportName();
+  AstRawStringWrapper NextInternalNamespaceExportName();
 
   ParseInfo* info() const { return info_; }
 

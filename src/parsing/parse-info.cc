@@ -187,7 +187,7 @@ ParseInfo::ParseInfo(const UnoptimizedCompileFlags flags,
       max_function_literal_id_(kFunctionLiteralIdInvalid),
       character_stream_(nullptr),
       ast_value_factory_(nullptr),
-      function_name_(nullptr),
+      function_name_(),
       runtime_call_stats_(nullptr),
       source_range_map_(nullptr),
       literal_(nullptr),
@@ -210,13 +210,15 @@ ParseInfo::ParseInfo(Isolate* isolate, const UnoptimizedCompileFlags flags,
 std::unique_ptr<ParseInfo> ParseInfo::ForToplevelFunction(
     const UnoptimizedCompileFlags flags, UnoptimizedCompileState* compile_state,
     const FunctionLiteral* literal, const AstRawString* function_name) {
+  DCHECK(!FLAG_finalize_streaming_on_background);
+
   std::unique_ptr<ParseInfo> result(new ParseInfo(flags, compile_state));
 
   // Clone the function_name AstRawString into the ParseInfo's own
   // AstValueFactory.
-  const AstRawString* cloned_function_name =
-      result->GetOrCreateAstValueFactory()->CloneFromOtherFactory(
-          function_name);
+  AstRawStringWrapper cloned_function_name =
+      result->GetOrCreateAstValueFactory(nullptr)->CloneFromOtherFactory(
+          AstRawStringWrapper(function_name));
 
   // Setup function specific details.
   DCHECK(!literal->is_toplevel());
@@ -275,10 +277,11 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
         MaybeHandle<FixedArray> maybe_wrapped_arguments,
         ScriptOriginOptions origin_options, NativesFlag natives);
 
-AstValueFactory* ParseInfo::GetOrCreateAstValueFactory() {
+AstValueFactory* ParseInfo::GetOrCreateAstValueFactory(
+    LocalIsolate* local_isolate) {
   if (!ast_value_factory_.get()) {
-    ast_value_factory_.reset(
-        new AstValueFactory(zone(), ast_string_constants(), hash_seed()));
+    ast_value_factory_.reset(new AstValueFactory(
+        local_isolate, zone(), ast_string_constants(), hash_seed()));
   }
   return ast_value_factory();
 }
@@ -323,10 +326,10 @@ void ParseInfo::CheckFlagsForFunctionFromScript(Script script) {
 }
 
 void UnoptimizedCompileState::ParallelTasks::Enqueue(
-    ParseInfo* outer_parse_info, const AstRawString* function_name,
+    ParseInfo* outer_parse_info, AstRawStringWrapper function_name,
     FunctionLiteral* literal) {
-  base::Optional<CompilerDispatcher::JobId> job_id =
-      dispatcher_->Enqueue(outer_parse_info, function_name, literal);
+  base::Optional<CompilerDispatcher::JobId> job_id = dispatcher_->Enqueue(
+      outer_parse_info, function_name.ast_string(), literal);
   if (job_id) {
     enqueued_jobs_.emplace_front(std::make_pair(literal, *job_id));
   }

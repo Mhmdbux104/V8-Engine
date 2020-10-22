@@ -22,7 +22,7 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-class BytecodeArrayBuilderTest : public TestWithIsolateAndZone {
+class BytecodeArrayBuilderTest : public TestWithLocalIsolateAndZone {
  public:
   BytecodeArrayBuilderTest() = default;
   ~BytecodeArrayBuilderTest() override = default;
@@ -34,7 +34,8 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 1, 131, &feedback_spec);
   Factory* factory = isolate()->factory();
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   DeclarationScope scope(zone(), &ast_factory);
 
@@ -110,7 +111,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
       feedback_spec.AddStoreInArrayLiteralICSlot();
 
   // Emit global load / store operations.
-  const AstRawString* name = ast_factory.GetOneByteString("var_name");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("var_name");
   builder
       .LoadGlobal(name, load_global_slot.ToInt(), TypeofMode::NOT_INSIDE_TYPEOF)
       .LoadGlobal(name, load_global_typeof_slot.ToInt(),
@@ -361,7 +362,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
     builder.LoadLiteral(2.5321 + i);
   }
   builder.LoadLiteral(Smi::FromInt(20000000));
-  const AstRawString* wide_name = ast_factory.GetOneByteString("var_wide_name");
+  AstRawStringWrapper wide_name = ast_factory.GetOneByteString("var_wide_name");
 
   builder.StoreDataPropertyInLiteral(reg, reg,
                                      DataPropertyInLiteralFlag::kNoFlags, 0);
@@ -537,14 +538,15 @@ TEST_F(BytecodeArrayBuilderTest, Parameters) {
 
 TEST_F(BytecodeArrayBuilderTest, Constants) {
   BytecodeArrayBuilder builder(zone(), 1, 0);
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
 
   double heap_num_1 = 3.14;
   double heap_num_2 = 5.2;
   double nan = std::numeric_limits<double>::quiet_NaN();
-  const AstRawString* string = ast_factory.GetOneByteString("foo");
-  const AstRawString* string_copy = ast_factory.GetOneByteString("foo");
+  AstRawStringWrapper string = ast_factory.GetOneByteString("foo");
+  AstRawStringWrapper string_copy = ast_factory.GetOneByteString("foo");
 
   builder.LoadLiteral(heap_num_1)
       .LoadLiteral(heap_num_2)

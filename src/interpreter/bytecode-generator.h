@@ -94,7 +94,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     static AssignmentLhsData NonProperty(Expression* expr);
     static AssignmentLhsData NamedProperty(Expression* object_expr,
                                            Register object,
-                                           const AstRawString* name);
+                                           AstRawStringWrapper name);
     static AssignmentLhsData KeyedProperty(Register object, Register key);
     static AssignmentLhsData PrivateMethodOrAccessor(AssignType type,
                                                      Property* property);
@@ -123,7 +123,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       DCHECK(assign_type_ == KEYED_PROPERTY);
       return key_;
     }
-    const AstRawString* name() const {
+    AstRawStringWrapper name() const {
       DCHECK(assign_type_ == NAMED_PROPERTY);
       return name_;
     }
@@ -137,7 +137,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     AssignmentLhsData(AssignType assign_type, Expression* expr,
                       RegisterList super_property_args, Register object,
                       Register key, Expression* object_expr,
-                      const AstRawString* name)
+                      AstRawStringWrapper name)
         : assign_type_(assign_type),
           expr_(expr),
           super_property_args_(super_property_args),
@@ -160,7 +160,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
     Register object_;
     Register key_;
     Expression* object_expr_;
-    const AstRawString* name_;
+    AstRawStringWrapper name_;
   };
 
   void GenerateBytecodeBody();
@@ -237,9 +237,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       LookupHoistingMode lookup_hoisting_mode);
 
   void BuildLoadNamedProperty(const Expression* object_expr, Register object,
-                              const AstRawString* name);
+                              AstRawStringWrapper name);
   void BuildStoreNamedProperty(const Expression* object_expr, Register object,
-                               const AstRawString* name);
+                               AstRawStringWrapper name);
 
   void BuildVariableLoad(Variable* variable, HoleCheckMode hole_check_mode,
                          TypeofMode typeof_mode = NOT_INSIDE_TYPEOF);
@@ -287,7 +287,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildIteratorNext(const IteratorRecord& iterator, Register next_result);
   void BuildIteratorClose(const IteratorRecord& iterator,
                           Expression* expr = nullptr);
-  void BuildCallIteratorMethod(Register iterator, const AstRawString* method,
+  void BuildCallIteratorMethod(Register iterator, AstRawStringWrapper method,
                                RegisterList receiver_and_args,
                                BytecodeLabel* if_called,
                                BytecodeLabels* if_notcalled);
@@ -421,10 +421,10 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   FeedbackSlot GetCachedStoreGlobalICSlot(LanguageMode language_mode,
                                           Variable* variable);
   FeedbackSlot GetCachedLoadICSlot(const Expression* expr,
-                                   const AstRawString* name);
-  FeedbackSlot GetCachedLoadSuperICSlot(const AstRawString* name);
+                                   AstRawStringWrapper name);
+  FeedbackSlot GetCachedLoadSuperICSlot(AstRawStringWrapper name);
   FeedbackSlot GetCachedStoreICSlot(const Expression* expr,
-                                    const AstRawString* name);
+                                    AstRawStringWrapper name);
   FeedbackSlot GetDummyCompareICSlot();
 
   int GetCachedCreateClosureSlot(FunctionLiteral* literal);

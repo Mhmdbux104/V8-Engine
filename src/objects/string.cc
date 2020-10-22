@@ -26,7 +26,9 @@
 namespace v8 {
 namespace internal {
 
-Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
+template <typename LocalIsolate>
+Handle<String> String::SlowFlatten(LocalIsolate* isolate,
+                                   Handle<ConsString> cons,
                                    AllocationType allocation) {
   DCHECK_NE(cons->second().length(), 0);
 
@@ -92,6 +94,23 @@ void MigrateExternalStringResource(Isolate* isolate, ExternalString from,
   }
 }
 
+void FinalizeOrMigrateExternalStringResource(Isolate* isolate,
+                                             ExternalString from,
+                                             String internalized) {
+  if (internalized.IsExternalOneByteString()) {
+    MigrateExternalStringResource(isolate, from,
+                                  ExternalOneByteString::cast(internalized));
+  } else if (internalized.IsExternalTwoByteString()) {
+    MigrateExternalStringResource(isolate, from,
+                                  ExternalTwoByteString::cast(internalized));
+  } else {
+    // If the external string is duped into an existing non-external
+    // internalized string, free its resource (it's about to be rewritten
+    // into a ThinString below).
+    isolate->heap()->FinalizeExternalString(from);
+  }
+}
+
 }  // namespace
 
 void String::MakeThin(Isolate* isolate, String internalized) {
@@ -100,18 +119,8 @@ void String::MakeThin(Isolate* isolate, String internalized) {
   DCHECK(internalized.IsInternalizedString());
 
   if (this->IsExternalString()) {
-    if (internalized.IsExternalOneByteString()) {
-      MigrateExternalStringResource(isolate, ExternalString::cast(*this),
-                                    ExternalOneByteString::cast(internalized));
-    } else if (internalized.IsExternalTwoByteString()) {
-      MigrateExternalStringResource(isolate, ExternalString::cast(*this),
-                                    ExternalTwoByteString::cast(internalized));
-    } else {
-      // If the external string is duped into an existing non-external
-      // internalized string, free its resource (it's about to be rewritten
-      // into a ThinString below).
-      isolate->heap()->FinalizeExternalString(*this);
-    }
+    FinalizeOrMigrateExternalStringResource(
+        isolate, ExternalString::cast(*this), internalized);
   }
 
   bool has_pointers = StringShape(*this).IsIndirect();
@@ -130,8 +139,7 @@ void String::MakeThin(Isolate* isolate, String internalized) {
   Address thin_end = thin.address() + ThinString::kSize;
   int size_delta = old_size - ThinString::kSize;
   if (size_delta != 0) {
-    Heap* heap = isolate->heap();
-    heap->CreateFillerObjectAt(
+    isolate->heap()->CreateFillerObjectAt(
         thin_end, size_delta,
         has_pointers ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
   }

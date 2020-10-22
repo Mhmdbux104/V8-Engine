@@ -15,7 +15,9 @@
 namespace v8 {
 namespace internal {
 
-class IncrementalStringBuilder;  // to avoid including string-builder-inl.h
+template <typename LocalIsolate>
+class IncrementalStringBuilderBase;  // to avoid including string-builder-inl.h
+using IncrementalStringBuilder = IncrementalStringBuilderBase<Isolate>;
 
 class CallPrinter final : public AstVisitor<CallPrinter> {
  public:
@@ -77,7 +79,7 @@ class CallPrinter final : public AstVisitor<CallPrinter> {
 
  protected:
   void PrintLiteral(Handle<Object> value, bool quote);
-  void PrintLiteral(const AstRawString* value, bool quote);
+  void PrintLiteral(AstRawStringWrapper value, bool quote);
   void FindStatements(const ZonePtrList<Statement>* statements);
   void FindArguments(const ZonePtrList<Expression>* arguments);
 };
@@ -110,8 +112,8 @@ class AstPrinter final : public AstVisitor<AstPrinter> {
 
   void Init();
 
-  void PrintLabels(ZonePtrList<const AstRawString>* labels);
-  void PrintLiteral(const AstRawString* value, bool quote);
+  void PrintLabels(ZoneList<AstRawStringWrapper>* labels);
+  void PrintLiteral(AstRawStringWrapper value, bool quote);
   void PrintLiteral(const AstConsString* value, bool quote);
   void PrintLiteral(Literal* literal, bool quote);
   void PrintIndented(const char* txt);
@@ -123,13 +125,13 @@ class AstPrinter final : public AstVisitor<AstPrinter> {
   void PrintArguments(const ZonePtrList<Expression>* arguments);
   void PrintCaseClause(CaseClause* clause);
   void PrintLiteralIndented(const char* info, Literal* literal, bool quote);
-  void PrintLiteralIndented(const char* info, const AstRawString* value,
+  void PrintLiteralIndented(const char* info, AstRawStringWrapper value,
                             bool quote);
   void PrintLiteralIndented(const char* info, const AstConsString* value,
                             bool quote);
   void PrintLiteralWithModeIndented(const char* info, Variable* var,
-                                    const AstRawString* value);
-  void PrintLabelsIndented(ZonePtrList<const AstRawString>* labels,
+                                    AstRawStringWrapper value);
+  void PrintLabelsIndented(ZoneList<AstRawStringWrapper>* labels,
                            const char* prefix = "");
   void PrintObjectProperties(
       const ZonePtrList<ObjectLiteral::Property>* properties);

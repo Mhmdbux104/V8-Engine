@@ -239,15 +239,17 @@ class Expression : public AstNode {
 
   // True if we can prove that the expression is the undefined literal. Note
   // that this also checks for loads of the global "undefined" variable.
-  bool IsUndefinedLiteral() const;
+  bool IsUndefinedLiteral(const AstStringConstants* ast_string_constants) const;
 
   // True if either null literal or undefined literal.
-  inline bool IsNullOrUndefinedLiteral() const {
-    return IsNullLiteral() || IsUndefinedLiteral();
+  inline bool IsNullOrUndefinedLiteral(
+      const AstStringConstants* ast_string_constants) const {
+    return IsNullLiteral() || IsUndefinedLiteral(ast_string_constants);
   }
 
   // True if a literal and not null or undefined.
-  bool IsLiteralButNotNullOrUndefined() const;
+  bool IsLiteralButNotNullOrUndefined(
+      const AstStringConstants* ast_string_constants) const;
 
   bool IsCompileTimeValue();
 
@@ -888,7 +890,7 @@ class SloppyBlockFunctionStatement final : public Statement {
   Scope* scope() const { return var_->scope(); }
   Variable* var() const { return var_; }
   Token::Value init() const { return TokenField::decode(bit_field_); }
-  const AstRawString* name() const { return var_->raw_name(); }
+  AstRawStringWrapper name() const { return var_->raw_name(); }
   SloppyBlockFunctionStatement** next() { return &next_; }
 
  private:
@@ -939,7 +941,7 @@ class Literal final : public Expression {
   //   property->key()->IsPropertyName() != property->key()->AsArrayIndex(...)
   bool AsArrayIndex(uint32_t* index) const;
 
-  const AstRawString* AsRawPropertyName() {
+  AstRawStringWrapper AsRawPropertyName() {
     DCHECK(IsPropertyName());
     return string_;
   }
@@ -969,7 +971,7 @@ class Literal final : public Expression {
   }
 
   bool IsString() const { return type() == kString; }
-  const AstRawString* AsRawString() {
+  AstRawStringWrapper AsRawString() {
     DCHECK_EQ(type(), kString);
     return string_;
   }
@@ -1014,7 +1016,7 @@ class Literal final : public Expression {
     bit_field_ = TypeField::update(bit_field_, kBigInt);
   }
 
-  Literal(const AstRawString* string, int position)
+  Literal(AstRawStringWrapper string, int position)
       : Expression(position, kLiteral), string_(string) {
     bit_field_ = TypeField::update(bit_field_, kString);
   }
@@ -1035,7 +1037,7 @@ class Literal final : public Expression {
   }
 
   union {
-    const AstRawString* string_;
+    AstRawStringWrapper string_;
     int smi_;
     double number_;
     AstSymbol symbol_;
@@ -1081,20 +1083,20 @@ class MaterializedLiteral : public Expression {
 class RegExpLiteral final : public MaterializedLiteral {
  public:
   Handle<String> pattern() const { return pattern_->string(); }
-  const AstRawString* raw_pattern() const { return pattern_; }
+  AstRawStringWrapper raw_pattern() const { return pattern_; }
   int flags() const { return flags_; }
 
  private:
   friend class AstNodeFactory;
   friend Zone;
 
-  RegExpLiteral(const AstRawString* pattern, int flags, int pos)
+  RegExpLiteral(AstRawStringWrapper pattern, int flags, int pos)
       : MaterializedLiteral(pos, kRegExpLiteral),
         flags_(flags),
         pattern_(pattern) {}
 
   int const flags_;
-  const AstRawString* const pattern_;
+  AstRawStringWrapper const pattern_;
 };
 
 // Base class for Array and Object literals, providing common code for handling
@@ -1418,7 +1420,7 @@ class VariableProxy final : public Expression {
   bool IsValidReferenceExpression() const { return !is_new_target(); }
 
   Handle<String> name() const { return raw_name()->string(); }
-  const AstRawString* raw_name() const {
+  AstRawStringWrapper raw_name() const {
     return is_resolved() ? var_->raw_name() : raw_name_;
   }
 
@@ -1505,7 +1507,7 @@ class VariableProxy final : public Expression {
 
   VariableProxy(Variable* var, int start_position);
 
-  VariableProxy(const AstRawString* name, VariableKind variable_kind,
+  VariableProxy(AstRawStringWrapper name, VariableKind variable_kind,
                 int start_position)
       : Expression(start_position, kVariableProxy),
         raw_name_(name),
@@ -1526,7 +1528,7 @@ class VariableProxy final : public Expression {
   using HoleCheckModeField = IsNewTargetField::Next<HoleCheckMode, 1>;
 
   union {
-    const AstRawString* raw_name_;  // if !is_resolved_
+    AstRawStringWrapper raw_name_;  // if !is_resolved_
     Variable* var_;                 // if is_resolved_
   };
 
@@ -1912,7 +1914,8 @@ class CompareOperation final : public Expression {
 
   // Match special cases.
   bool IsLiteralCompareTypeof(Expression** expr, Literal** literal);
-  bool IsLiteralCompareUndefined(Expression** expr);
+  bool IsLiteralCompareUndefined(const AstStringConstants* ast_string_constants,
+                                 Expression** expr);
   bool IsLiteralCompareNull(Expression** expr);
 
  private:
@@ -2492,20 +2495,20 @@ class ClassLiteral final : public Expression {
 class NativeFunctionLiteral final : public Expression {
  public:
   Handle<String> name() const { return name_->string(); }
-  const AstRawString* raw_name() const { return name_; }
+  AstRawStringWrapper raw_name() const { return name_; }
   v8::Extension* extension() const { return extension_; }
 
  private:
   friend class AstNodeFactory;
   friend Zone;
 
-  NativeFunctionLiteral(const AstRawString* name, v8::Extension* extension,
+  NativeFunctionLiteral(AstRawStringWrapper name, v8::Extension* extension,
                         int pos)
       : Expression(pos, kNativeFunctionLiteral),
         name_(name),
         extension_(extension) {}
 
-  const AstRawString* name_;
+  AstRawStringWrapper name_;
   v8::Extension* extension_;
 };
 
@@ -2583,10 +2586,10 @@ class EmptyParentheses final : public Expression {
 // (defined at https://tc39.github.io/ecma262/#sec-gettemplateobject).
 class GetTemplateObject final : public Expression {
  public:
-  const ZonePtrList<const AstRawString>* cooked_strings() const {
+  const ZoneList<AstRawStringWrapper>* cooked_strings() const {
     return cooked_strings_;
   }
-  const ZonePtrList<const AstRawString>* raw_strings() const {
+  const ZoneList<AstRawStringWrapper>* raw_strings() const {
     return raw_strings_;
   }
 
@@ -2598,19 +2601,19 @@ class GetTemplateObject final : public Expression {
   friend class AstNodeFactory;
   friend Zone;
 
-  GetTemplateObject(const ZonePtrList<const AstRawString>* cooked_strings,
-                    const ZonePtrList<const AstRawString>* raw_strings, int pos)
+  GetTemplateObject(const ZoneList<AstRawStringWrapper>* cooked_strings,
+                    const ZoneList<AstRawStringWrapper>* raw_strings, int pos)
       : Expression(pos, kGetTemplateObject),
         cooked_strings_(cooked_strings),
         raw_strings_(raw_strings) {}
 
-  const ZonePtrList<const AstRawString>* cooked_strings_;
-  const ZonePtrList<const AstRawString>* raw_strings_;
+  const ZoneList<AstRawStringWrapper>* cooked_strings_;
+  const ZoneList<AstRawStringWrapper>* raw_strings_;
 };
 
 class TemplateLiteral final : public Expression {
  public:
-  const ZonePtrList<const AstRawString>* string_parts() const {
+  const ZoneList<AstRawStringWrapper>* string_parts() const {
     return string_parts_;
   }
   const ZonePtrList<Expression>* substitutions() const {
@@ -2620,13 +2623,13 @@ class TemplateLiteral final : public Expression {
  private:
   friend class AstNodeFactory;
   friend Zone;
-  TemplateLiteral(const ZonePtrList<const AstRawString>* parts,
+  TemplateLiteral(const ZoneList<AstRawStringWrapper>* parts,
                   const ZonePtrList<Expression>* substitutions, int pos)
       : Expression(pos, kTemplateLiteral),
         string_parts_(parts),
         substitutions_(substitutions) {}
 
-  const ZonePtrList<const AstRawString>* string_parts_;
+  const ZoneList<AstRawStringWrapper>* string_parts_;
   const ZonePtrList<Expression>* substitutions_;
 };
 
@@ -2923,7 +2926,7 @@ class AstNodeFactory final {
     return zone_->New<CaseClause>(zone_, label, statements);
   }
 
-  Literal* NewStringLiteral(const AstRawString* string, int pos) {
+  Literal* NewStringLiteral(AstRawStringWrapper string, int pos) {
     DCHECK_NOT_NULL(string);
     return zone_->New<Literal>(string, pos);
   }
@@ -2980,7 +2983,7 @@ class AstNodeFactory final {
                                                is_computed_name);
   }
 
-  RegExpLiteral* NewRegExpLiteral(const AstRawString* pattern, int flags,
+  RegExpLiteral* NewRegExpLiteral(AstRawStringWrapper pattern, int flags,
                                   int pos) {
     return zone_->New<RegExpLiteral>(pattern, flags, pos);
   }
@@ -3000,7 +3003,7 @@ class AstNodeFactory final {
     return zone_->New<VariableProxy>(var, start_position);
   }
 
-  VariableProxy* NewVariableProxy(const AstRawString* name,
+  VariableProxy* NewVariableProxy(AstRawStringWrapper name,
                                   VariableKind variable_kind,
                                   int start_position = kNoSourcePosition) {
     DCHECK_NOT_NULL(name);
@@ -3151,7 +3154,7 @@ class AstNodeFactory final {
   }
 
   FunctionLiteral* NewFunctionLiteral(
-      const AstRawString* name, DeclarationScope* scope,
+      AstRawStringWrapper name, DeclarationScope* scope,
       const ScopedPtrList<Statement>& body, int expected_property_count,
       int parameter_count, int function_length,
       FunctionLiteral::ParameterFlag has_duplicate_parameters,
@@ -3205,7 +3208,7 @@ class AstNodeFactory final {
         has_static_computed_names, is_anonymous, has_private_methods);
   }
 
-  NativeFunctionLiteral* NewNativeFunctionLiteral(const AstRawString* name,
+  NativeFunctionLiteral* NewNativeFunctionLiteral(AstRawStringWrapper name,
                                                   v8::Extension* extension,
                                                   int pos) {
     return zone_->New<NativeFunctionLiteral>(name, extension, pos);
@@ -3228,13 +3231,13 @@ class AstNodeFactory final {
   }
 
   GetTemplateObject* NewGetTemplateObject(
-      const ZonePtrList<const AstRawString>* cooked_strings,
-      const ZonePtrList<const AstRawString>* raw_strings, int pos) {
+      const ZoneList<AstRawStringWrapper>* cooked_strings,
+      const ZoneList<AstRawStringWrapper>* raw_strings, int pos) {
     return zone_->New<GetTemplateObject>(cooked_strings, raw_strings, pos);
   }
 
   TemplateLiteral* NewTemplateLiteral(
-      const ZonePtrList<const AstRawString>* string_parts,
+      const ZoneList<AstRawStringWrapper>* string_parts,
       const ZonePtrList<Expression>* substitutions, int pos) {
     return zone_->New<TemplateLiteral>(string_parts, substitutions, pos);
   }

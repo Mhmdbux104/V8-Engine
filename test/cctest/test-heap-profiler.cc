@@ -1942,6 +1942,9 @@ TEST(GlobalObjectName) {
   CHECK(ValidateSnapshot(snapshot));
   const v8::HeapGraphNode* global = GetGlobalObject(snapshot);
   CHECK(global);
+  printf("%s\n", const_cast<i::HeapEntry*>(
+                     reinterpret_cast<const i::HeapEntry*>(global))
+                     ->name());
   CHECK_EQ(0,
            strcmp("Object / Global object name",
                   const_cast<i::HeapEntry*>(

@@ -48,15 +48,16 @@ class BackgroundCompileTaskTest : public TestWithNativeContext {
   BackgroundCompileTask* NewBackgroundCompileTask(
       Isolate* isolate, Handle<SharedFunctionInfo> shared,
       size_t stack_size = FLAG_stack_size) {
+    DCHECK(!FLAG_finalize_streaming_on_background);
     UnoptimizedCompileState state(isolate);
     std::unique_ptr<ParseInfo> outer_parse_info =
         test::OuterParseInfoForShared(isolate, shared, &state);
     AstValueFactory* ast_value_factory =
-        outer_parse_info->GetOrCreateAstValueFactory();
+        outer_parse_info->GetOrCreateAstValueFactory(nullptr);
     AstNodeFactory ast_node_factory(ast_value_factory,
                                     outer_parse_info->zone());
 
-    const AstRawString* function_name =
+    AstRawStringWrapper function_name =
         ast_value_factory->GetOneByteString("f");
     DeclarationScope* script_scope =
         outer_parse_info->zone()->New<DeclarationScope>(
@@ -77,7 +78,8 @@ class BackgroundCompileTaskTest : public TestWithNativeContext {
             shared->function_literal_id(), nullptr);
 
     return new BackgroundCompileTask(
-        outer_parse_info.get(), function_name, function_literal,
+        isolate, outer_parse_info.get(), function_name.ast_string(),
+        function_literal,
         isolate->counters()->worker_thread_runtime_call_stats(),
         isolate->counters()->compile_function_on_background(), FLAG_stack_size);
   }
@@ -92,6 +94,7 @@ class BackgroundCompileTaskTest : public TestWithNativeContext {
 SaveFlags* BackgroundCompileTaskTest::save_flags_ = nullptr;
 
 TEST_F(BackgroundCompileTaskTest, Construct) {
+  if (FLAG_finalize_streaming_on_background) return;
   Handle<SharedFunctionInfo> shared =
       test::CreateSharedFunctionInfo(isolate(), nullptr);
   ASSERT_FALSE(shared->is_compiled());
@@ -100,6 +103,7 @@ TEST_F(BackgroundCompileTaskTest, Construct) {
 }
 
 TEST_F(BackgroundCompileTaskTest, SyntaxError) {
+  if (FLAG_finalize_streaming_on_background) return;
   test::ScriptResource* script = new test::ScriptResource("^^^", strlen("^^^"));
   Handle<SharedFunctionInfo> shared =
       test::CreateSharedFunctionInfo(isolate(), script);
@@ -115,6 +119,7 @@ TEST_F(BackgroundCompileTaskTest, SyntaxError) {
 }
 
 TEST_F(BackgroundCompileTaskTest, CompileAndRun) {
+  if (FLAG_finalize_streaming_on_background) return;
   const char raw_script[] =
       "function g() {\n"
       "  f = function(a) {\n"
@@ -142,6 +147,7 @@ TEST_F(BackgroundCompileTaskTest, CompileAndRun) {
 }
 
 TEST_F(BackgroundCompileTaskTest, CompileFailure) {
+  if (FLAG_finalize_streaming_on_background) return;
   std::string raw_script("() { var a = ");
   for (int i = 0; i < 10000; i++) {
     // TODO(leszeks): Figure out a more "unit-test-y" way of forcing an analysis
@@ -184,6 +190,7 @@ class CompileTask : public Task {
 };
 
 TEST_F(BackgroundCompileTaskTest, CompileOnBackgroundThread) {
+  if (FLAG_finalize_streaming_on_background) return;
   const char* raw_script =
       "(a, b) {\n"
       "  var c = a + b;\n"
@@ -209,6 +216,7 @@ TEST_F(BackgroundCompileTaskTest, CompileOnBackgroundThread) {
 }
 
 TEST_F(BackgroundCompileTaskTest, EagerInnerFunctions) {
+  if (FLAG_finalize_streaming_on_background) return;
   const char raw_script[] =
       "function g() {\n"
       "  f = function() {\n"
@@ -238,6 +246,7 @@ TEST_F(BackgroundCompileTaskTest, EagerInnerFunctions) {
 }
 
 TEST_F(BackgroundCompileTaskTest, LazyInnerFunctions) {
+  if (FLAG_finalize_streaming_on_background) return;
   const char raw_script[] =
       "function g() {\n"
       "  f = function() {\n"

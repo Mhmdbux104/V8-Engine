@@ -23,7 +23,7 @@ namespace internal {
 namespace {
 
 PreParserIdentifier GetIdentifierHelper(Scanner* scanner,
-                                        const AstRawString* string,
+                                        AstRawStringWrapper string,
                                         AstValueFactory* avf) {
   // These symbols require slightly different treatement:
   // - regular keywords (async, await, etc.; treated in 1st switch.)
@@ -60,7 +60,7 @@ PreParserIdentifier GetIdentifierHelper(Scanner* scanner,
 }  // namespace
 
 PreParserIdentifier PreParser::GetIdentifier() const {
-  const AstRawString* result = scanner()->CurrentSymbol(ast_value_factory());
+  AstRawStringWrapper result = scanner()->CurrentSymbol(ast_value_factory());
   PreParserIdentifier symbol =
       GetIdentifierHelper(scanner(), result, ast_value_factory());
   DCHECK_NOT_NULL(result);
@@ -103,7 +103,7 @@ void PreParserFormalParameters::ValidateStrictMode(PreParser* preparser) const {
 }
 
 PreParser::PreParseResult PreParser::PreParseFunction(
-    const AstRawString* function_name, FunctionKind kind,
+    AstRawStringWrapper function_name, FunctionKind kind,
     FunctionSyntaxKind function_syntax_kind, DeclarationScope* function_scope,
     int* use_counts, ProducedPreparseData** produced_preparse_data) {
   DCHECK_EQ(FUNCTION_SCOPE, function_scope->scope_type());
@@ -186,7 +186,7 @@ PreParser::PreParseResult PreParser::PreParseFunction(
       SetLanguageMode(function_scope, inner_scope->language_mode());
       inner_scope->set_end_position(scanner()->peek_location().end_pos);
       if (inner_scope->FinalizeBlockScope() != nullptr) {
-        const AstRawString* conflict = inner_scope->FindVariableDeclaredIn(
+        AstRawStringWrapper conflict = inner_scope->FindVariableDeclaredIn(
             function_scope, VariableMode::kLastLexicalVariableMode);
         if (conflict != nullptr)
           ReportVarRedeclarationIn(conflict, inner_scope);
@@ -265,7 +265,7 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
     FunctionNameValidity function_name_validity, FunctionKind kind,
     int function_token_pos, FunctionSyntaxKind function_syntax_kind,
     LanguageMode language_mode,
-    ZonePtrList<const AstRawString>* arguments_for_wrapped_function) {
+    ZoneList<AstRawStringWrapper>* arguments_for_wrapped_function) {
   FunctionParsingScope function_parsing_scope(this);
   // Wrapped functions are not parsed in the preparser.
   DCHECK_NULL(arguments_for_wrapped_function);
@@ -348,7 +348,7 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
     const char* name = "";
     size_t name_byte_length = 0;
     bool is_one_byte = true;
-    const AstRawString* string = function_name.string_;
+    AstRawStringWrapper string = function_name.string_;
     if (string != nullptr) {
       name = reinterpret_cast<const char*>(string->raw_data());
       name_byte_length = string->byte_length();
@@ -400,7 +400,7 @@ PreParserBlock PreParser::BuildParameterInitializationBlock(
 }
 
 bool PreParser::IdentifierEquals(const PreParserIdentifier& identifier,
-                                 const AstRawString* other) {
+                                 AstRawStringWrapper other) {
   return identifier.string_ == other;
 }
 

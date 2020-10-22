@@ -78,15 +78,9 @@ class LocalFactoryTest : public TestWithIsolateAndZone {
     parse_info_.set_character_stream(
         ScannerStream::ForTesting(utf16_source.data(), utf16_source.size()));
 
-    {
-      DisallowHeapAllocation no_allocation;
-      DisallowHandleAllocation no_handles;
-      DisallowHeapAccess no_heap_access;
-
-      Parser parser(parse_info());
-      parser.InitializeEmptyScopeChain(parse_info());
-      parser.ParseOnBackground(parse_info(), 0, 0, kFunctionLiteralIdTopLevel);
-    }
+    Parser parser(local_isolate(), parse_info());
+    parser.InitializeEmptyScopeChain(parse_info());
+    parser.ParseOnBackground(parse_info(), 0, 0, kFunctionLiteralIdTopLevel);
 
     parse_info()->ast_value_factory()->Internalize(local_isolate());
     DeclarationScope::AllocateScopeInfos(parse_info(), local_isolate());
@@ -171,10 +165,11 @@ TEST_F(LocalFactoryTest, OneByteInternalizedString_DuplicateIsDeduplicated) {
 }
 
 TEST_F(LocalFactoryTest, AstRawString_IsInternalized) {
-  AstValueFactory ast_value_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_value_factory(local_isolate(), zone(),
+                                    isolate()->ast_string_constants(),
                                     HashSeed(isolate()));
 
-  const AstRawString* raw_string = ast_value_factory.GetOneByteString("foo");
+  AstRawStringWrapper raw_string = ast_value_factory.GetOneByteString("foo");
 
   Handle<String> string;
   {
@@ -190,15 +185,16 @@ TEST_F(LocalFactoryTest, AstRawString_IsInternalized) {
 }
 
 TEST_F(LocalFactoryTest, AstConsString_CreatesConsString) {
-  AstValueFactory ast_value_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_value_factory(local_isolate(), zone(),
+                                    isolate()->ast_string_constants(),
                                     HashSeed(isolate()));
 
   Handle<String> string;
   {
     LocalHandleScope handle_scope(local_isolate());
 
-    const AstRawString* foo_string = ast_value_factory.GetOneByteString("foo");
-    const AstRawString* bar_string =
+    AstRawStringWrapper foo_string = ast_value_factory.GetOneByteString("foo");
+    AstRawStringWrapper bar_string =
         ast_value_factory.GetOneByteString("bar-plus-padding-for-length");
     AstConsString* foobar_string =
         ast_value_factory.NewConsString(foo_string, bar_string);

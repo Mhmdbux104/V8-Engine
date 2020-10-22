@@ -12,6 +12,7 @@
 #include "src/ast/ast.h"
 #include "src/ast/scopes.h"
 #include "src/base/functional.h"
+#include "src/common/assert-scope.h"
 #include "src/execution/isolate.h"
 #include "src/heap/local-factory-inl.h"
 #include "src/objects/objects-inl.h"
@@ -68,9 +69,10 @@ const ConstantArrayBuilder::Entry& ConstantArrayBuilder::ConstantArraySlice::At(
 template <typename LocalIsolate>
 void ConstantArrayBuilder::ConstantArraySlice::CheckAllElementsAreUnique(
     LocalIsolate* isolate) const {
+  DisallowGarbageCollection no_gc;
   std::set<Smi> smis;
   std::set<double> heap_numbers;
-  std::set<const AstRawString*> strings;
+  std::set<const void*> strings;
   std::set<const char*> bigints;
   std::set<const Scope*> scopes;
   std::set<Object, Object::Comparer> deferred_objects;
@@ -84,7 +86,7 @@ void ConstantArrayBuilder::ConstantArraySlice::CheckAllElementsAreUnique(
         duplicate = !heap_numbers.insert(entry.heap_number_).second;
         break;
       case Entry::Tag::kRawString:
-        duplicate = !strings.insert(entry.raw_string_).second;
+        duplicate = !strings.insert(entry.raw_string_.location()).second;
         break;
       case Entry::Tag::kBigInt:
         duplicate = !bigints.insert(entry.bigint_.c_str()).second;
@@ -239,9 +241,9 @@ size_t ConstantArrayBuilder::Insert(double number) {
   return entry->second;
 }
 
-size_t ConstantArrayBuilder::Insert(const AstRawString* raw_string) {
+size_t ConstantArrayBuilder::Insert(AstRawStringWrapper raw_string) {
   return constants_map_
-      .LookupOrInsert(reinterpret_cast<intptr_t>(raw_string),
+      .LookupOrInsert(reinterpret_cast<intptr_t>(raw_string.location()),
                       raw_string->Hash(),
                       [&]() { return AllocateIndex(Entry(raw_string)); })
       ->value;

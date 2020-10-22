@@ -114,7 +114,8 @@ bool Expression::IsCompileTimeValue() {
   return literal->IsSimple();
 }
 
-bool Expression::IsUndefinedLiteral() const {
+bool Expression::IsUndefinedLiteral(
+    const AstStringConstants* ast_string_constants) const {
   if (IsLiteral() && AsLiteral()->type() == Literal::kUndefined) return true;
 
   const VariableProxy* var_proxy = AsVariableProxy();
@@ -123,11 +124,12 @@ bool Expression::IsUndefinedLiteral() const {
   // The global identifier "undefined" is immutable. Everything
   // else could be reassigned.
   return var != nullptr && var->IsUnallocated() &&
-         var_proxy->raw_name()->IsOneByteEqualTo("undefined");
+         var_proxy->raw_name() == ast_string_constants->undefined_string();
 }
 
-bool Expression::IsLiteralButNotNullOrUndefined() const {
-  return IsLiteral() && !IsNullOrUndefinedLiteral();
+bool Expression::IsLiteralButNotNullOrUndefined(
+    const AstStringConstants* ast_string_constants) const {
+  return IsLiteral() && !IsNullOrUndefinedLiteral(ast_string_constants);
 }
 
 bool Expression::ToBooleanIsTrue() const {
@@ -264,11 +266,22 @@ std::unique_ptr<char[]> FunctionLiteral::GetDebugName() const {
 
   // TODO(rmcilroy): Deal with two-character strings.
   std::vector<char> result_vec;
-  std::forward_list<const AstRawString*> strings = cons_string->ToRawStrings();
-  for (const AstRawString* string : strings) {
-    if (!string->is_one_byte()) break;
-    for (int i = 0; i < string->length(); i++) {
-      result_vec.push_back(string->raw_data()[i]);
+  std::forward_list<AstRawStringWrapper> strings = cons_string->ToRawStrings();
+  for (AstRawStringWrapper wrapper : strings) {
+    if (FLAG_finalize_streaming_on_background) {
+      Handle<String> string = wrapper.heap_string();
+      if (!string->IsOneByteRepresentation()) break;
+      size_t result_end = result_vec.size();
+      result_vec.resize(result_end + string->length());
+      String::WriteToFlat(
+          *string, reinterpret_cast<unsigned char*>(&result_vec[result_end]), 0,
+          string->length());
+    } else {
+      const AstRawString* string = wrapper.ast_string();
+      if (!string->is_one_byte()) break;
+      for (int i = 0; i < string->length(); i++) {
+        result_vec.push_back(string->raw_data()[i]);
+      }
     }
   }
   std::unique_ptr<char[]> result(new char[result_vec.size() + 1]);
@@ -870,22 +883,27 @@ static bool IsVoidOfLiteral(Expression* expr) {
 
 // Check for the pattern: void <literal> equals <expression> or
 // undefined equals <expression>
-static bool MatchLiteralCompareUndefined(Expression* left, Token::Value op,
-                                         Expression* right, Expression** expr) {
+static bool MatchLiteralCompareUndefined(
+    const AstStringConstants* ast_string_constants, Expression* left,
+    Token::Value op, Expression* right, Expression** expr) {
   if (IsVoidOfLiteral(left) && Token::IsEqualityOp(op)) {
     *expr = right;
     return true;
   }
-  if (left->IsUndefinedLiteral() && Token::IsEqualityOp(op)) {
+  if (left->IsUndefinedLiteral(ast_string_constants) &&
+      Token::IsEqualityOp(op)) {
     *expr = right;
     return true;
   }
   return false;
 }
 
-bool CompareOperation::IsLiteralCompareUndefined(Expression** expr) {
-  return MatchLiteralCompareUndefined(left_, op(), right_, expr) ||
-         MatchLiteralCompareUndefined(right_, op(), left_, expr);
+bool CompareOperation::IsLiteralCompareUndefined(
+    const AstStringConstants* ast_string_constants, Expression** expr) {
+  return MatchLiteralCompareUndefined(ast_string_constants, left_, op(), right_,
+                                      expr) ||
+         MatchLiteralCompareUndefined(ast_string_constants, right_, op(), left_,
+                                      expr);
 }
 
 // Check for the pattern: null equals <expression>

@@ -30,6 +30,7 @@ class LocalHandles {
  private:
   HandleScopeData scope_;
   std::vector<Address*> blocks_;
+  bool pass_through_handles_ = false;
 
   V8_EXPORT_PRIVATE Address* AddBlock();
   V8_EXPORT_PRIVATE void RemoveUnusedBlocks();
@@ -39,6 +40,7 @@ class LocalHandles {
 #endif
 
   friend class LocalHandleScope;
+  friend class PassThroughLocalHandleScope;
 };
 
 class LocalHandleScope {
@@ -59,13 +61,28 @@ class LocalHandleScope {
 
   // Close the handle scope resetting limits to a previous state.
   static inline void CloseScope(LocalHeap* local_heap, Address* prev_next,
-                                Address* prev_limit);
+                                Address* prev_limit, bool was_pass_through);
 
   LocalHeap* local_heap_;
   Address* prev_limit_;
   Address* prev_next_;
+  bool was_pass_through_;
 
   DISALLOW_COPY_AND_ASSIGN(LocalHandleScope);
+};
+
+class PassThroughLocalHandleScope {
+ public:
+  explicit inline PassThroughLocalHandleScope(LocalIsolate* local_isolate);
+  explicit inline PassThroughLocalHandleScope(LocalHeap* local_heap);
+  inline ~PassThroughLocalHandleScope();
+
+ private:
+  // Prevent heap allocation or illegal handle scopes.
+  void* operator new(size_t size) = delete;
+  void operator delete(void* size_t) = delete;
+
+  LocalHeap* local_heap_;
 };
 
 }  // namespace internal

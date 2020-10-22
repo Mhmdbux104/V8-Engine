@@ -14,10 +14,11 @@
 namespace v8 {
 namespace internal {
 
-class AstValueTest : public TestWithIsolateAndZone {
+class AstValueTest : public TestWithLocalIsolateAndZone {
  protected:
   AstValueTest()
-      : ast_value_factory_(zone(), i_isolate()->ast_string_constants(),
+      : ast_value_factory_(local_isolate(), zone(),
+                           i_isolate()->ast_string_constants(),
                            HashSeed(i_isolate())),
         ast_node_factory_(&ast_value_factory_, zone()) {}
 

@@ -2,16 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <memory>
 #include <tuple>
 
-#include "src/init/v8.h"
-
 #include "src/api/api-inl.h"
+#include "src/ast/ast-value-factory.h"
+#include "src/base/optional.h"
 #include "src/base/overflowing-math.h"
 #include "src/codegen/compiler.h"
 #include "src/execution/execution.h"
 #include "src/handles/handles.h"
+#include "src/handles/persistent-handles.h"
 #include "src/heap/heap-inl.h"
+#include "src/init/v8.h"
 #include "src/interpreter/bytecode-array-builder.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-flags.h"
@@ -32,6 +35,58 @@ namespace interpreter {
 static int GetIndex(FeedbackSlot slot) {
   return FeedbackVector::GetIndex(slot);
 }
+
+namespace {
+// Testing scope for main-thread LocalIsolate use, where we want to persist
+// LocalIsolate handles after destroying the local isolate.
+//
+// Usage:
+//     LocalIsolateTestScope scope(isolate);
+//     Handle<Foo> foo = GetFooWithLocalIsolate(scope->local_isolate());
+//     Handle<Bar> bar = GetBarWithLocalIsolate(scope->local_isolate());
+//     Handle<Baz> baz = GetBazWithLocalIsolate(scope->local_isolate());
+//     scope->PersistAndFinish(&foo, &bar);
+//     // scope->local_isolate() is no longer valid.
+//     // foo and bar were persisted, and can be read until
+//     // LocalIsolateTestScope dies.
+//     CheckFoo(foo);
+//     CheckBar(bar);
+//     // baz wasn't persistent, so it's also no longer valid.
+class LocalIsolateTestScope {
+ public:
+  explicit LocalIsolateTestScope(Isolate* isolate) {
+    active_local_isolate_.emplace(isolate);
+  }
+
+  LocalIsolate* local_isolate() {
+    return &active_local_isolate_->local_isolate;
+  }
+
+  // Convert the given handles into persistent handles, and destroy the
+  // LocalIsolate.
+  template <typename... T>
+  void PersistAndFinish(Handle<T>*... handle) {
+    using expander = int[];
+    (void)expander{
+        (*handle = local_isolate()->heap()->NewPersistentHandle(*handle),
+         0)...};
+
+    persistent_handles = local_isolate()->heap()->DetachPersistentHandles();
+    active_local_isolate_.reset();
+  }
+
+ private:
+  struct ActiveLocalIsolate {
+    explicit ActiveLocalIsolate(Isolate* isolate)
+        : local_isolate(isolate, i::ThreadKind::kMain),
+          unparked_scope(local_isolate.heap()) {}
+    LocalIsolate local_isolate;
+    UnparkedScope unparked_scope;
+  };
+  base::Optional<ActiveLocalIsolate> active_local_isolate_;
+  std::unique_ptr<PersistentHandles> persistent_handles;
+};
+}  // namespace
 
 using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
@@ -163,7 +218,9 @@ TEST(InterpreterLoadLiteral) {
 
   // Heap numbers.
   {
-    AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
                                 HashSeed(isolate));
 
     BytecodeArrayBuilder builder(zone, 1, 0);
@@ -173,6 +230,8 @@ TEST(InterpreterLoadLiteral) {
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
+    scope.PersistAndFinish(&bytecode_array);
+
     InterpreterTester tester(isolate, bytecode_array);
     auto callable = tester.GetCallable<>();
     Handle<Object> return_val = callable().ToHandleChecked();
@@ -181,21 +240,26 @@ TEST(InterpreterLoadLiteral) {
 
   // Strings.
   {
-    AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
                                 HashSeed(isolate));
 
     BytecodeArrayBuilder builder(zone, 1, 0);
 
-    const AstRawString* raw_string = ast_factory.GetOneByteString("String");
+    AstRawStringWrapper raw_string = ast_factory.GetOneByteString("String");
     builder.LoadLiteral(raw_string).Return();
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+    Handle<String> string = raw_string->string();
+
+    scope.PersistAndFinish(&bytecode_array, &string);
 
     InterpreterTester tester(isolate, bytecode_array);
     auto callable = tester.GetCallable<>();
     Handle<Object> return_val = callable().ToHandleChecked();
-    CHECK(i::String::cast(*return_val).Equals(*raw_string->string()));
+    CHECK(i::String::cast(*return_val).Equals(*string));
   }
 }
 
@@ -287,7 +351,7 @@ TEST(InterpreterShiftOpsSmi) {
 
         FeedbackSlot slot = feedback_spec.AddBinaryOpICSlot();
         Handle<i::FeedbackMetadata> metadata =
-            NewFeedbackMetadata(isolate, &feedback_spec);
+            FeedbackMetadata::New(isolate, &feedback_spec);
 
         Register reg(0);
         int lhs = lhs_inputs[l];
@@ -325,7 +389,7 @@ TEST(InterpreterBinaryOpsSmi) {
 
         FeedbackSlot slot = feedback_spec.AddBinaryOpICSlot();
         Handle<i::FeedbackMetadata> metadata =
-            NewFeedbackMetadata(isolate, &feedback_spec);
+            FeedbackMetadata::New(isolate, &feedback_spec);
 
         Register reg(0);
         int lhs = lhs_inputs[l];
@@ -364,7 +428,7 @@ TEST(InterpreterBinaryOpsHeapNumber) {
 
         FeedbackSlot slot = feedback_spec.AddBinaryOpICSlot();
         Handle<i::FeedbackMetadata> metadata =
-            NewFeedbackMetadata(isolate, &feedback_spec);
+            FeedbackMetadata::New(isolate, &feedback_spec);
 
         Register reg(0);
         double lhs = lhs_inputs[l];
@@ -404,7 +468,7 @@ TEST(InterpreterBinaryOpsBigInt) {
 
         FeedbackSlot slot = feedback_spec.AddBinaryOpICSlot();
         Handle<i::FeedbackMetadata> metadata =
-            NewFeedbackMetadata(isolate, &feedback_spec);
+            FeedbackMetadata::New(isolate, &feedback_spec);
 
         Register reg(0);
         auto lhs = inputs[l];
@@ -435,25 +499,25 @@ namespace {
 struct LiteralForTest {
   enum Type { kString, kHeapNumber, kSmi, kTrue, kFalse, kUndefined, kNull };
 
-  explicit LiteralForTest(const AstRawString* string)
-      : type(kString), string(string) {}
+  explicit LiteralForTest(const char* string) : type(kString), string(string) {}
   explicit LiteralForTest(double number) : type(kHeapNumber), number(number) {}
   explicit LiteralForTest(int smi) : type(kSmi), smi(smi) {}
   explicit LiteralForTest(Type type) : type(type) {}
 
   Type type;
   union {
-    const AstRawString* string;
+    const char* string;
     double number;
     int smi;
   };
 };
 
 void LoadLiteralForTest(BytecodeArrayBuilder* builder,
+                        AstValueFactory* ast_factory,
                         const LiteralForTest& value) {
   switch (value.type) {
     case LiteralForTest::kString:
-      builder->LoadLiteral(value.string);
+      builder->LoadLiteral(ast_factory->GetOneByteString(value.string));
       return;
     case LiteralForTest::kHeapNumber:
       builder->LoadLiteral(value.number);
@@ -484,58 +548,56 @@ TEST(InterpreterStringAdd) {
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
   Factory* factory = isolate->factory();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
-                              HashSeed(isolate));
 
   struct TestCase {
-    const AstRawString* lhs;
+    const char* lhs;
     LiteralForTest rhs;
     Handle<Object> expected_value;
     int32_t expected_feedback;
   } test_cases[] = {
-      {ast_factory.GetOneByteString("a"),
-       LiteralForTest(ast_factory.GetOneByteString("b")),
-       factory->NewStringFromStaticChars("ab"),
+      {"a", LiteralForTest("b"), factory->NewStringFromStaticChars("ab"),
        BinaryOperationFeedback::kString},
-      {ast_factory.GetOneByteString("aaaaaa"),
-       LiteralForTest(ast_factory.GetOneByteString("b")),
+      {"aaaaaa", LiteralForTest("b"),
        factory->NewStringFromStaticChars("aaaaaab"),
        BinaryOperationFeedback::kString},
-      {ast_factory.GetOneByteString("aaa"),
-       LiteralForTest(ast_factory.GetOneByteString("bbbbb")),
+      {"aaa", LiteralForTest("bbbbb"),
        factory->NewStringFromStaticChars("aaabbbbb"),
        BinaryOperationFeedback::kString},
-      {ast_factory.GetOneByteString(""),
-       LiteralForTest(ast_factory.GetOneByteString("b")),
-       factory->NewStringFromStaticChars("b"),
+      {"", LiteralForTest("b"), factory->NewStringFromStaticChars("b"),
        BinaryOperationFeedback::kString},
-      {ast_factory.GetOneByteString("a"),
-       LiteralForTest(ast_factory.GetOneByteString("")),
-       factory->NewStringFromStaticChars("a"),
+      {"a", LiteralForTest(""), factory->NewStringFromStaticChars("a"),
        BinaryOperationFeedback::kString},
-      {ast_factory.GetOneByteString("1.11"), LiteralForTest(2.5),
+      {"1.11", LiteralForTest(2.5),
        factory->NewStringFromStaticChars("1.112.5"),
        BinaryOperationFeedback::kAny},
-      {ast_factory.GetOneByteString("-1.11"), LiteralForTest(2.56),
+      {"-1.11", LiteralForTest(2.56),
        factory->NewStringFromStaticChars("-1.112.56"),
        BinaryOperationFeedback::kAny},
-      {ast_factory.GetOneByteString(""), LiteralForTest(2.5),
-       factory->NewStringFromStaticChars("2.5"), BinaryOperationFeedback::kAny},
+      {"", LiteralForTest(2.5), factory->NewStringFromStaticChars("2.5"),
+       BinaryOperationFeedback::kAny},
   };
-  ast_factory.Internalize(isolate);
 
   for (size_t i = 0; i < arraysize(test_cases); i++) {
     FeedbackVectorSpec feedback_spec(zone);
     BytecodeArrayBuilder builder(zone, 1, 1, &feedback_spec);
     FeedbackSlot slot = feedback_spec.AddBinaryOpICSlot();
     Handle<i::FeedbackMetadata> metadata =
-        NewFeedbackMetadata(isolate, &feedback_spec);
+        FeedbackMetadata::New(isolate, &feedback_spec);
+
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
+                                HashSeed(isolate));
 
     Register reg(0);
-    builder.LoadLiteral(test_cases[i].lhs).StoreAccumulatorInRegister(reg);
-    LoadLiteralForTest(&builder, test_cases[i].rhs);
+    builder.LoadLiteral(ast_factory.GetOneByteString(test_cases[i].lhs))
+        .StoreAccumulatorInRegister(reg);
+    LoadLiteralForTest(&builder, &ast_factory, test_cases[i].rhs);
     builder.BinaryOperation(Token::Value::ADD, reg, GetIndex(slot)).Return();
+    ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+
+    scope.PersistAndFinish(&bytecode_array);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallable<>();
@@ -595,7 +657,9 @@ TEST(InterpreterParameter8) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+  LocalIsolateTestScope scope(isolate);
+  AstValueFactory ast_factory(scope.local_isolate(), zone,
+                              isolate->ast_string_constants(),
                               HashSeed(isolate));
   FeedbackVectorSpec feedback_spec(zone);
   BytecodeArrayBuilder builder(zone, 8, 0, &feedback_spec);
@@ -609,7 +673,7 @@ TEST(InterpreterParameter8) {
   FeedbackSlot slot6 = feedback_spec.AddBinaryOpICSlot();
 
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
 
   builder.LoadAccumulatorWithRegister(builder.Receiver())
       .BinaryOperation(Token::Value::ADD, builder.Parameter(0), GetIndex(slot))
@@ -623,6 +687,7 @@ TEST(InterpreterParameter8) {
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
+  scope.PersistAndFinish(&bytecode_array, &metadata);
   InterpreterTester tester(isolate, bytecode_array, metadata);
   using H = Handle<Object>;
   auto callable = tester.GetCallableWithReceiver<H, H, H, H, H, H, H>();
@@ -646,8 +711,6 @@ TEST(InterpreterBinaryOpTypeFeedback) {
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
-                              HashSeed(isolate));
 
   struct BinaryOpExpectation {
     Token::Value op;
@@ -671,12 +734,10 @@ TEST(InterpreterBinaryOpTypeFeedback) {
       {Token::Value::ADD, LiteralForTest(3.1415), LiteralForTest(1.4142),
        isolate->factory()->NewHeapNumber(3.1415 + 1.4142),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::ADD, LiteralForTest(ast_factory.GetOneByteString("foo")),
-       LiteralForTest(ast_factory.GetOneByteString("bar")),
+      {Token::Value::ADD, LiteralForTest("foo"), LiteralForTest("bar"),
        isolate->factory()->NewStringFromAsciiChecked("foobar"),
        BinaryOperationFeedback::kString},
-      {Token::Value::ADD, LiteralForTest(2),
-       LiteralForTest(ast_factory.GetOneByteString("2")),
+      {Token::Value::ADD, LiteralForTest(2), LiteralForTest("2"),
        isolate->factory()->NewStringFromAsciiChecked("22"),
        BinaryOperationFeedback::kAny},
       // SUB
@@ -692,8 +753,7 @@ TEST(InterpreterBinaryOpTypeFeedback) {
       {Token::Value::SUB, LiteralForTest(3.1415), LiteralForTest(1.4142),
        isolate->factory()->NewHeapNumber(3.1415 - 1.4142),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::SUB, LiteralForTest(2),
-       LiteralForTest(ast_factory.GetOneByteString("1")),
+      {Token::Value::SUB, LiteralForTest(2), LiteralForTest("1"),
        Handle<Smi>(Smi::FromInt(1), isolate), BinaryOperationFeedback::kAny},
       // MUL
       {Token::Value::MUL, LiteralForTest(2), LiteralForTest(3),
@@ -708,8 +768,7 @@ TEST(InterpreterBinaryOpTypeFeedback) {
       {Token::Value::MUL, LiteralForTest(3.1415), LiteralForTest(1.4142),
        isolate->factory()->NewHeapNumber(3.1415 * 1.4142),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::MUL, LiteralForTest(2),
-       LiteralForTest(ast_factory.GetOneByteString("1")),
+      {Token::Value::MUL, LiteralForTest(2), LiteralForTest("1"),
        Handle<Smi>(Smi::FromInt(2), isolate), BinaryOperationFeedback::kAny},
       // DIV
       {Token::Value::DIV, LiteralForTest(6), LiteralForTest(3),
@@ -725,8 +784,7 @@ TEST(InterpreterBinaryOpTypeFeedback) {
        LiteralForTest(-std::numeric_limits<double>::infinity()),
        isolate->factory()->NewHeapNumber(-0.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::DIV, LiteralForTest(2),
-       LiteralForTest(ast_factory.GetOneByteString("1")),
+      {Token::Value::DIV, LiteralForTest(2), LiteralForTest("1"),
        Handle<Smi>(Smi::FromInt(2), isolate), BinaryOperationFeedback::kAny},
       // MOD
       {Token::Value::MOD, LiteralForTest(5), LiteralForTest(3),
@@ -741,27 +799,32 @@ TEST(InterpreterBinaryOpTypeFeedback) {
       {Token::Value::MOD, LiteralForTest(-3.1415), LiteralForTest(-1.4142),
        isolate->factory()->NewHeapNumber(fmod(-3.1415, -1.4142)),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::MOD, LiteralForTest(3),
-       LiteralForTest(ast_factory.GetOneByteString("-2")),
+      {Token::Value::MOD, LiteralForTest(3), LiteralForTest("-2"),
        Handle<Smi>(Smi::FromInt(1), isolate), BinaryOperationFeedback::kAny}};
-  ast_factory.Internalize(isolate);
 
   for (const BinaryOpExpectation& test_case : kTestCases) {
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
+                                HashSeed(isolate));
     i::FeedbackVectorSpec feedback_spec(zone);
     BytecodeArrayBuilder builder(zone, 1, 1, &feedback_spec);
 
     i::FeedbackSlot slot0 = feedback_spec.AddBinaryOpICSlot();
 
     Handle<i::FeedbackMetadata> metadata =
-        i::NewFeedbackMetadata(isolate, &feedback_spec);
+        i::FeedbackMetadata::New(isolate, &feedback_spec);
 
     Register reg(0);
-    LoadLiteralForTest(&builder, test_case.arg1);
+    LoadLiteralForTest(&builder, &ast_factory, test_case.arg1);
     builder.StoreAccumulatorInRegister(reg);
-    LoadLiteralForTest(&builder, test_case.arg2);
+    LoadLiteralForTest(&builder, &ast_factory, test_case.arg2);
     builder.BinaryOperation(test_case.op, reg, GetIndex(slot0)).Return();
 
+    ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+
+    scope.PersistAndFinish(&bytecode_array, &metadata);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallable<>();
@@ -778,8 +841,6 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
   HandleAndZoneScope handles;
   i::Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
-                              HashSeed(isolate));
 
   struct BinaryOpExpectation {
     Token::Value op;
@@ -800,7 +861,7 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
       {Token::Value::ADD, LiteralForTest(3.1415), 2,
        isolate->factory()->NewHeapNumber(3.1415 + 2.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::ADD, LiteralForTest(ast_factory.GetOneByteString("2")), 2,
+      {Token::Value::ADD, LiteralForTest("2"), 2,
        isolate->factory()->NewStringFromAsciiChecked("22"),
        BinaryOperationFeedback::kAny},
       // SUB
@@ -813,7 +874,7 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
       {Token::Value::SUB, LiteralForTest(3.1415), 2,
        isolate->factory()->NewHeapNumber(3.1415 - 2.0),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::SUB, LiteralForTest(ast_factory.GetOneByteString("2")), 2,
+      {Token::Value::SUB, LiteralForTest("2"), 2,
        Handle<Smi>(Smi::zero(), isolate), BinaryOperationFeedback::kAny},
       // BIT_OR
       {Token::Value::BIT_OR, LiteralForTest(4), 1,
@@ -822,16 +883,16 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
       {Token::Value::BIT_OR, LiteralForTest(3.1415), 8,
        Handle<Smi>(Smi::FromInt(11), isolate),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::BIT_OR, LiteralForTest(ast_factory.GetOneByteString("2")),
-       1, Handle<Smi>(Smi::FromInt(3), isolate), BinaryOperationFeedback::kAny},
+      {Token::Value::BIT_OR, LiteralForTest("2"), 1,
+       Handle<Smi>(Smi::FromInt(3), isolate), BinaryOperationFeedback::kAny},
       // BIT_AND
       {Token::Value::BIT_AND, LiteralForTest(3), 1,
        Handle<Smi>(Smi::FromInt(1), isolate),
        BinaryOperationFeedback::kSignedSmall},
       {Token::Value::BIT_AND, LiteralForTest(3.1415), 2,
        Handle<Smi>(Smi::FromInt(2), isolate), BinaryOperationFeedback::kNumber},
-      {Token::Value::BIT_AND, LiteralForTest(ast_factory.GetOneByteString("2")),
-       1, Handle<Smi>(Smi::zero(), isolate), BinaryOperationFeedback::kAny},
+      {Token::Value::BIT_AND, LiteralForTest("2"), 1,
+       Handle<Smi>(Smi::zero(), isolate), BinaryOperationFeedback::kAny},
       // SHL
       {Token::Value::SHL, LiteralForTest(3), 1,
        Handle<Smi>(Smi::FromInt(6), isolate),
@@ -839,7 +900,7 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
       {Token::Value::SHL, LiteralForTest(3.1415), 2,
        Handle<Smi>(Smi::FromInt(12), isolate),
        BinaryOperationFeedback::kNumber},
-      {Token::Value::SHL, LiteralForTest(ast_factory.GetOneByteString("2")), 1,
+      {Token::Value::SHL, LiteralForTest("2"), 1,
        Handle<Smi>(Smi::FromInt(4), isolate), BinaryOperationFeedback::kAny},
       // SAR
       {Token::Value::SAR, LiteralForTest(3), 1,
@@ -847,27 +908,32 @@ TEST(InterpreterBinaryOpSmiTypeFeedback) {
        BinaryOperationFeedback::kSignedSmall},
       {Token::Value::SAR, LiteralForTest(3.1415), 2,
        Handle<Smi>(Smi::zero(), isolate), BinaryOperationFeedback::kNumber},
-      {Token::Value::SAR, LiteralForTest(ast_factory.GetOneByteString("2")), 1,
+      {Token::Value::SAR, LiteralForTest("2"), 1,
        Handle<Smi>(Smi::FromInt(1), isolate), BinaryOperationFeedback::kAny}};
-  ast_factory.Internalize(isolate);
 
   for (const BinaryOpExpectation& test_case : kTestCases) {
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
+                                HashSeed(isolate));
     i::FeedbackVectorSpec feedback_spec(zone);
     BytecodeArrayBuilder builder(zone, 1, 1, &feedback_spec);
 
     i::FeedbackSlot slot0 = feedback_spec.AddBinaryOpICSlot();
 
     Handle<i::FeedbackMetadata> metadata =
-        i::NewFeedbackMetadata(isolate, &feedback_spec);
+        i::FeedbackMetadata::New(isolate, &feedback_spec);
 
     Register reg(0);
-    LoadLiteralForTest(&builder, test_case.arg1);
+    LoadLiteralForTest(&builder, &ast_factory, test_case.arg1);
     builder.StoreAccumulatorInRegister(reg)
         .LoadLiteral(Smi::FromInt(test_case.arg2))
         .BinaryOperation(test_case.op, reg, GetIndex(slot0))
         .Return();
 
+    ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+    scope.PersistAndFinish(&bytecode_array, &metadata);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallable<>();
@@ -917,7 +983,7 @@ TEST(InterpreterUnaryOpFeedback) {
     i::FeedbackSlot slot4 = feedback_spec.AddBinaryOpICSlot();
 
     Handle<i::FeedbackMetadata> metadata =
-        i::NewFeedbackMetadata(isolate, &feedback_spec);
+        i::FeedbackMetadata::New(isolate, &feedback_spec);
 
     builder.LoadAccumulatorWithRegister(builder.Parameter(0))
         .UnaryOperation(test_case.op, GetIndex(slot0))
@@ -983,7 +1049,7 @@ TEST(InterpreterBitwiseTypeFeedback) {
     i::FeedbackSlot slot2 = feedback_spec.AddBinaryOpICSlot();
 
     Handle<i::FeedbackMetadata> metadata =
-        i::NewFeedbackMetadata(isolate, &feedback_spec);
+        i::FeedbackMetadata::New(isolate, &feedback_spec);
 
     builder.LoadAccumulatorWithRegister(builder.Parameter(0))
         .BinaryOperation(op, builder.Parameter(1), GetIndex(slot0))
@@ -1149,16 +1215,18 @@ TEST(InterpreterLoadNamedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+  LocalIsolateTestScope scope(isolate);
+  AstValueFactory ast_factory(scope.local_isolate(), zone,
+                              isolate->ast_string_constants(),
                               HashSeed(isolate));
 
   FeedbackVectorSpec feedback_spec(zone);
   FeedbackSlot slot = feedback_spec.AddLoadICSlot();
 
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
 
-  const AstRawString* name = ast_factory.GetOneByteString("val");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("val");
 
   BytecodeArrayBuilder builder(zone, 1, 0, &feedback_spec);
 
@@ -1166,6 +1234,7 @@ TEST(InterpreterLoadNamedProperty) {
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
+  scope.PersistAndFinish(&bytecode_array, &metadata);
   InterpreterTester tester(isolate, bytecode_array, metadata);
   auto callable = tester.GetCallableWithReceiver<>();
 
@@ -1201,16 +1270,18 @@ TEST(InterpreterLoadKeyedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+  LocalIsolateTestScope scope(isolate);
+  AstValueFactory ast_factory(scope.local_isolate(), zone,
+                              isolate->ast_string_constants(),
                               HashSeed(isolate));
 
   FeedbackVectorSpec feedback_spec(zone);
   FeedbackSlot slot = feedback_spec.AddKeyedLoadICSlot();
 
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
 
-  const AstRawString* key = ast_factory.GetOneByteString("key");
+  AstRawStringWrapper key = ast_factory.GetOneByteString("key");
 
   BytecodeArrayBuilder builder(zone, 1, 1, &feedback_spec);
 
@@ -1220,6 +1291,7 @@ TEST(InterpreterLoadKeyedProperty) {
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
 
+  scope.PersistAndFinish(&bytecode_array, &metadata);
   InterpreterTester tester(isolate, bytecode_array, metadata);
   auto callable = tester.GetCallableWithReceiver<>();
 
@@ -1243,16 +1315,18 @@ TEST(InterpreterStoreNamedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+  LocalIsolateTestScope scope(isolate);
+  AstValueFactory ast_factory(scope.local_isolate(), zone,
+                              isolate->ast_string_constants(),
                               HashSeed(isolate));
 
   FeedbackVectorSpec feedback_spec(zone);
   FeedbackSlot slot = feedback_spec.AddStoreICSlot(LanguageMode::kStrict);
 
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
 
-  const AstRawString* name = ast_factory.GetOneByteString("val");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("val");
 
   BytecodeArrayBuilder builder(zone, 1, 0, &feedback_spec);
 
@@ -1262,20 +1336,21 @@ TEST(InterpreterStoreNamedProperty) {
       .Return();
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
-
+  Handle<String> name_string = name->string();
+  scope.PersistAndFinish(&bytecode_array, &metadata, &name_string);
   InterpreterTester tester(isolate, bytecode_array, metadata);
   auto callable = tester.GetCallableWithReceiver<>();
   Handle<Object> object = InterpreterTester::NewObject("({ val : 123 })");
   // Test IC miss.
   Handle<Object> result;
   callable(object).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object, name->string())
+  CHECK(Runtime::GetObjectProperty(isolate, object, name_string)
             .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
   // Test transition to monomorphic IC.
   callable(object).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object, name->string())
+  CHECK(Runtime::GetObjectProperty(isolate, object, name_string)
             .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
@@ -1283,7 +1358,7 @@ TEST(InterpreterStoreNamedProperty) {
   Handle<Object> object2 =
       InterpreterTester::NewObject("({ val : 456, other : 123 })");
   callable(object2).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object2, name->string())
+  CHECK(Runtime::GetObjectProperty(isolate, object2, name_string)
             .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
@@ -1297,7 +1372,7 @@ TEST(InterpreterStoreNamedProperty) {
   Handle<Object> object5 =
       InterpreterTester::NewObject("({ val : 789, val4 : 123 })");
   callable(object5).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object5, name->string())
+  CHECK(Runtime::GetObjectProperty(isolate, object5, name_string)
             .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 }
@@ -1306,16 +1381,18 @@ TEST(InterpreterStoreKeyedProperty) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+  LocalIsolateTestScope scope(isolate);
+  AstValueFactory ast_factory(scope.local_isolate(), zone,
+                              isolate->ast_string_constants(),
                               HashSeed(isolate));
 
   FeedbackVectorSpec feedback_spec(zone);
   FeedbackSlot slot = feedback_spec.AddKeyedStoreICSlot(LanguageMode::kSloppy);
 
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
 
-  const AstRawString* name = ast_factory.GetOneByteString("val");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("val");
 
   BytecodeArrayBuilder builder(zone, 1, 1, &feedback_spec);
 
@@ -1327,20 +1404,22 @@ TEST(InterpreterStoreKeyedProperty) {
       .Return();
   ast_factory.Internalize(isolate);
   Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+  Handle<String> name_string = name->string();
 
+  scope.PersistAndFinish(&bytecode_array, &metadata, &name_string);
   InterpreterTester tester(isolate, bytecode_array, metadata);
   auto callable = tester.GetCallableWithReceiver<>();
   Handle<Object> object = InterpreterTester::NewObject("({ val : 123 })");
   // Test IC miss.
   Handle<Object> result;
   callable(object).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object, name->string())
+  CHECK(Runtime::GetObjectProperty(isolate, object, name_string)
             .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
   // Test transition to monomorphic IC.
   callable(object).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object, name->string())
+  CHECK(Runtime::GetObjectProperty(isolate, object, name_string)
             .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 
@@ -1348,7 +1427,7 @@ TEST(InterpreterStoreKeyedProperty) {
   Handle<Object> object2 =
       InterpreterTester::NewObject("({ val : 456, other : 123 })");
   callable(object2).ToHandleChecked();
-  CHECK(Runtime::GetObjectProperty(isolate, object2, name->string())
+  CHECK(Runtime::GetObjectProperty(isolate, object2, name_string)
             .ToHandle(&result));
   CHECK_EQ(Smi::cast(*result), Smi::FromInt(999));
 }
@@ -1364,16 +1443,18 @@ TEST(InterpreterCall) {
   FeedbackSlot call_slot = feedback_spec.AddCallICSlot();
 
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
   int slot_index = GetIndex(slot);
   int call_slot_index = -1;
   call_slot_index = GetIndex(call_slot);
 
   // Check with no args.
   {
-    AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
                                 HashSeed(isolate));
-    const AstRawString* name = ast_factory.GetOneByteString("func");
+    AstRawStringWrapper name = ast_factory.GetOneByteString("func");
 
     BytecodeArrayBuilder builder(zone, 1, 1, &feedback_spec);
     Register reg = builder.register_allocator()->NewRegister();
@@ -1385,8 +1466,10 @@ TEST(InterpreterCall) {
     builder.CallProperty(reg, args, call_slot_index);
 
     builder.Return();
+
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+    scope.PersistAndFinish(&bytecode_array);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallableWithReceiver<>();
@@ -1399,9 +1482,11 @@ TEST(InterpreterCall) {
 
   // Check that receiver is passed properly.
   {
-    AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
                                 HashSeed(isolate));
-    const AstRawString* name = ast_factory.GetOneByteString("func");
+    AstRawStringWrapper name = ast_factory.GetOneByteString("func");
 
     BytecodeArrayBuilder builder(zone, 1, 1, &feedback_spec);
     Register reg = builder.register_allocator()->NewRegister();
@@ -1413,6 +1498,7 @@ TEST(InterpreterCall) {
     builder.Return();
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+    scope.PersistAndFinish(&bytecode_array);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallableWithReceiver<>();
@@ -1428,9 +1514,11 @@ TEST(InterpreterCall) {
 
   // Check with two parameters (+ receiver).
   {
-    AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
                                 HashSeed(isolate));
-    const AstRawString* name = ast_factory.GetOneByteString("func");
+    AstRawStringWrapper name = ast_factory.GetOneByteString("func");
 
     BytecodeArrayBuilder builder(zone, 1, 4, &feedback_spec);
     Register reg = builder.register_allocator()->NewRegister();
@@ -1451,6 +1539,7 @@ TEST(InterpreterCall) {
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+    scope.PersistAndFinish(&bytecode_array);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallableWithReceiver<>();
@@ -1465,9 +1554,11 @@ TEST(InterpreterCall) {
 
   // Check with 10 parameters (+ receiver).
   {
-    AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
                                 HashSeed(isolate));
-    const AstRawString* name = ast_factory.GetOneByteString("func");
+    AstRawStringWrapper name = ast_factory.GetOneByteString("func");
 
     BytecodeArrayBuilder builder(zone, 1, 12, &feedback_spec);
     Register reg = builder.register_allocator()->NewRegister();
@@ -1504,6 +1595,7 @@ TEST(InterpreterCall) {
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+    scope.PersistAndFinish(&bytecode_array);
 
     InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallableWithReceiver<>();
@@ -1554,7 +1646,7 @@ TEST(InterpreterJumps) {
   FeedbackSlot slot2 = feedback_spec.AddBinaryOpICSlot();
 
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
 
   Register reg(0), scratch(1);
   BytecodeLoopHeader loop_header;
@@ -1594,7 +1686,7 @@ TEST(InterpreterConditionalJumps) {
   FeedbackSlot slot4 = feedback_spec.AddBinaryOpICSlot();
 
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
 
   Register reg(0), scratch(1);
   BytecodeLabel label[2];
@@ -1644,7 +1736,7 @@ TEST(InterpreterConditionalJumps2) {
   FeedbackSlot slot4 = feedback_spec.AddBinaryOpICSlot();
 
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
 
   Register reg(0), scratch(1);
   BytecodeLabel label[2];
@@ -1683,14 +1775,16 @@ TEST(InterpreterJumpConstantWith16BitOperand) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+  LocalIsolateTestScope scope(isolate);
+  AstValueFactory ast_factory(scope.local_isolate(), zone,
+                              isolate->ast_string_constants(),
                               HashSeed(isolate));
   FeedbackVectorSpec feedback_spec(zone);
   BytecodeArrayBuilder builder(zone, 1, 257, &feedback_spec);
 
   FeedbackSlot slot = feedback_spec.AddBinaryOpICSlot();
   Handle<i::FeedbackMetadata> metadata =
-      NewFeedbackMetadata(isolate, &feedback_spec);
+      FeedbackMetadata::New(isolate, &feedback_spec);
 
   Register reg(0), scratch(256);
   BytecodeLabel done, fake;
@@ -1735,6 +1829,7 @@ TEST(InterpreterJumpConstantWith16BitOperand) {
   }
   CHECK(found_16bit_constant_jump);
 
+  scope.PersistAndFinish(&bytecode_array, &metadata);
   InterpreterTester tester(isolate, bytecode_array, metadata);
   auto callable = tester.GetCallable<>();
   Handle<Object> return_value = callable().ToHandleChecked();
@@ -1746,7 +1841,9 @@ TEST(InterpreterJumpWith32BitOperand) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+  LocalIsolateTestScope scope(isolate);
+  AstValueFactory ast_factory(scope.local_isolate(), zone,
+                              isolate->ast_string_constants(),
                               HashSeed(isolate));
   BytecodeArrayBuilder builder(zone, 1, 1);
   Register reg(0);
@@ -1779,6 +1876,8 @@ TEST(InterpreterJumpWith32BitOperand) {
     iterator.Advance();
   }
   CHECK(found_32bit_jump);
+
+  scope.PersistAndFinish(&bytecode_array);
 
   InterpreterTester tester(isolate, bytecode_array);
   auto callable = tester.GetCallable<>();
@@ -1843,7 +1942,7 @@ TEST(InterpreterSmiComparisons) {
 
         FeedbackSlot slot = feedback_spec.AddCompareICSlot();
         Handle<i::FeedbackMetadata> metadata =
-            NewFeedbackMetadata(isolate, &feedback_spec);
+            FeedbackMetadata::New(isolate, &feedback_spec);
 
         Register r0(0);
         builder.LoadLiteral(Smi::FromInt(inputs[i]))
@@ -1885,7 +1984,9 @@ TEST(InterpreterHeapNumberComparisons) {
         HandleAndZoneScope handles;
         Isolate* isolate = handles.main_isolate();
         Zone* zone = handles.main_zone();
-        AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+        LocalIsolateTestScope scope(isolate);
+        AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                    isolate->ast_string_constants(),
                                     HashSeed(isolate));
 
         FeedbackVectorSpec feedback_spec(zone);
@@ -1893,7 +1994,7 @@ TEST(InterpreterHeapNumberComparisons) {
 
         FeedbackSlot slot = feedback_spec.AddCompareICSlot();
         Handle<i::FeedbackMetadata> metadata =
-            NewFeedbackMetadata(isolate, &feedback_spec);
+            FeedbackMetadata::New(isolate, &feedback_spec);
 
         Register r0(0);
         builder.LoadLiteral(inputs[i])
@@ -1904,6 +2005,7 @@ TEST(InterpreterHeapNumberComparisons) {
 
         ast_factory.Internalize(isolate);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+        scope.PersistAndFinish(&bytecode_array, &metadata);
         InterpreterTester tester(isolate, bytecode_array, metadata);
         auto callable = tester.GetCallable<>();
         Handle<Object> return_value = callable().ToHandleChecked();
@@ -1932,7 +2034,9 @@ TEST(InterpreterBigIntComparisons) {
         HandleAndZoneScope handles;
         Isolate* isolate = handles.main_isolate();
         Zone* zone = handles.main_zone();
-        AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+        LocalIsolateTestScope scope(isolate);
+        AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                    isolate->ast_string_constants(),
                                     HashSeed(isolate));
 
         FeedbackVectorSpec feedback_spec(zone);
@@ -1940,7 +2044,7 @@ TEST(InterpreterBigIntComparisons) {
 
         FeedbackSlot slot = feedback_spec.AddCompareICSlot();
         Handle<i::FeedbackMetadata> metadata =
-            NewFeedbackMetadata(isolate, &feedback_spec);
+            FeedbackMetadata::New(isolate, &feedback_spec);
 
         Register r0(0);
         builder.LoadLiteral(inputs[i])
@@ -1951,6 +2055,7 @@ TEST(InterpreterBigIntComparisons) {
 
         ast_factory.Internalize(isolate);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+        scope.PersistAndFinish(&bytecode_array, &metadata);
         InterpreterTester tester(isolate, bytecode_array, metadata);
         auto callable = tester.GetCallable<>();
         Handle<Object> return_value = callable().ToHandleChecked();
@@ -1977,7 +2082,9 @@ TEST(InterpreterStringComparisons) {
     Token::Value comparison = kComparisonTypes[c];
     for (size_t i = 0; i < arraysize(inputs); i++) {
       for (size_t j = 0; j < arraysize(inputs); j++) {
-        AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+        LocalIsolateTestScope scope(isolate);
+        AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                    isolate->ast_string_constants(),
                                     HashSeed(isolate));
 
         CanonicalHandleScope canonical(isolate);
@@ -1987,7 +2094,7 @@ TEST(InterpreterStringComparisons) {
         FeedbackVectorSpec feedback_spec(zone);
         FeedbackSlot slot = feedback_spec.AddCompareICSlot();
         Handle<i::FeedbackMetadata> metadata =
-            NewFeedbackMetadata(isolate, &feedback_spec);
+            FeedbackMetadata::New(isolate, &feedback_spec);
 
         BytecodeArrayBuilder builder(zone, 1, 1, &feedback_spec);
         Register r0(0);
@@ -1999,6 +2106,7 @@ TEST(InterpreterStringComparisons) {
 
         ast_factory.Internalize(isolate);
         Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+        scope.PersistAndFinish(&bytecode_array, &metadata);
         InterpreterTester tester(isolate, bytecode_array, metadata);
         auto callable = tester.GetCallable<>();
         Handle<Object> return_value = callable().ToHandleChecked();
@@ -2060,7 +2168,9 @@ TEST(InterpreterMixedComparisons) {
             HandleAndZoneScope handles;
             Isolate* isolate = handles.main_isolate();
             Zone* zone = handles.main_zone();
-            AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+            LocalIsolateTestScope scope(isolate);
+            AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                        isolate->ast_string_constants(),
                                         HashSeed(isolate));
             FeedbackVectorSpec feedback_spec(zone);
             BytecodeArrayBuilder builder(zone, 1, 0, &feedback_spec);
@@ -2068,7 +2178,7 @@ TEST(InterpreterMixedComparisons) {
             FeedbackSlot string_add_slot = feedback_spec.AddBinaryOpICSlot();
             FeedbackSlot slot = feedback_spec.AddCompareICSlot();
             Handle<i::FeedbackMetadata> metadata =
-                NewFeedbackMetadata(isolate, &feedback_spec);
+                FeedbackMetadata::New(isolate, &feedback_spec);
 
             // lhs is in a register, rhs is in the accumulator.
             Register lhs_reg = builder.register_allocator()->NewRegister();
@@ -2111,6 +2221,7 @@ TEST(InterpreterMixedComparisons) {
             ast_factory.Internalize(isolate);
             Handle<BytecodeArray> bytecode_array =
                 builder.ToBytecodeArray(isolate);
+            scope.PersistAndFinish(&bytecode_array, &metadata);
             InterpreterTester tester(isolate, bytecode_array, metadata);
             auto callable = tester.GetCallable<>();
             Handle<Object> return_value = callable().ToHandleChecked();
@@ -2285,7 +2396,7 @@ TEST(InterpreterInstanceOf) {
 
     FeedbackSlot slot = feedback_spec.AddInstanceOfSlot();
     Handle<i::FeedbackMetadata> metadata =
-        NewFeedbackMetadata(isolate, &feedback_spec);
+        FeedbackMetadata::New(isolate, &feedback_spec);
 
     size_t func_entry = builder.AllocateDeferredConstantPoolEntry();
     builder.SetDeferredConstantPoolEntry(func_entry, func);
@@ -2313,7 +2424,9 @@ TEST(InterpreterTestIn) {
   // Check for these properties on the array object
   const char* properties[] = {"length", "fuzzle", "x", "0"};
   for (size_t i = 0; i < arraysize(properties); i++) {
-    AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
                                 HashSeed(isolate));
 
     bool expected_value = (i == 0);
@@ -2326,7 +2439,7 @@ TEST(InterpreterTestIn) {
 
     FeedbackSlot slot = feedback_spec.AddKeyedHasICSlot();
     Handle<i::FeedbackMetadata> metadata =
-        NewFeedbackMetadata(isolate, &feedback_spec);
+        FeedbackMetadata::New(isolate, &feedback_spec);
 
     size_t array_entry = builder.AllocateDeferredConstantPoolEntry();
     builder.SetDeferredConstantPoolEntry(array_entry, array);
@@ -2336,6 +2449,9 @@ TEST(InterpreterTestIn) {
 
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+
+    scope.PersistAndFinish(&bytecode_array, &metadata);
+
     InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallable<>();
     Handle<Object> return_value = callable().ToHandleChecked();
@@ -2371,8 +2487,6 @@ TEST(InterpreterUnaryNotNonBoolean) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
   Zone* zone = handles.main_zone();
-  AstValueFactory ast_factory(zone, isolate->ast_string_constants(),
-                              HashSeed(isolate));
 
   std::pair<LiteralForTest, bool> object_type_tuples[] = {
       std::make_pair(LiteralForTest(LiteralForTest::kUndefined), true),
@@ -2381,19 +2495,23 @@ TEST(InterpreterUnaryNotNonBoolean) {
       std::make_pair(LiteralForTest(LiteralForTest::kTrue), false),
       std::make_pair(LiteralForTest(9.1), false),
       std::make_pair(LiteralForTest(0), true),
-      std::make_pair(LiteralForTest(ast_factory.GetOneByteString("hello")),
-                     false),
-      std::make_pair(LiteralForTest(ast_factory.GetOneByteString("")), true),
+      std::make_pair(LiteralForTest("hello"), false),
+      std::make_pair(LiteralForTest(""), true),
   };
-  ast_factory.Internalize(isolate);
 
   for (size_t i = 0; i < arraysize(object_type_tuples); i++) {
+    LocalIsolateTestScope scope(isolate);
+    AstValueFactory ast_factory(scope.local_isolate(), zone,
+                                isolate->ast_string_constants(),
+                                HashSeed(isolate));
     BytecodeArrayBuilder builder(zone, 1, 0);
 
     Register r0(0);
-    LoadLiteralForTest(&builder, object_type_tuples[i].first);
+    LoadLiteralForTest(&builder, &ast_factory, object_type_tuples[i].first);
     builder.LogicalNot(ToBooleanMode::kConvertToBoolean).Return();
+    ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
+    scope.PersistAndFinish(&bytecode_array);
     InterpreterTester tester(isolate, bytecode_array);
     auto callable = tester.GetCallable<>();
     Handle<Object> return_value = callable().ToHandleChecked();

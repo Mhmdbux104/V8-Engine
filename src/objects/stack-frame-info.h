@@ -100,7 +100,9 @@ V8_EXPORT_PRIVATE
 Handle<FrameArray> GetFrameArrayFromStackTrace(Isolate* isolate,
                                                Handle<FixedArray> stack_trace);
 
-class IncrementalStringBuilder;
+template <typename LocalIsolate>
+class IncrementalStringBuilderBase;
+using IncrementalStringBuilder = IncrementalStringBuilderBase<Isolate>;
 void SerializeStackTraceFrame(Isolate* isolate, Handle<StackTraceFrame> frame,
                               IncrementalStringBuilder* builder);
 V8_EXPORT_PRIVATE

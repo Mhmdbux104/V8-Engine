@@ -20,7 +20,7 @@ namespace internal {
 // after binding and variable allocation.
 class Variable final : public ZoneObject {
  public:
-  Variable(Scope* scope, const AstRawString* name, VariableMode mode,
+  Variable(Scope* scope, AstRawStringWrapper name, VariableMode mode,
            VariableKind kind, InitializationFlag initialization_flag,
            MaybeAssignedFlag maybe_assigned_flag = kNotAssigned,
            IsStaticFlag is_static_flag = IsStaticFlag::kNotStatic)
@@ -59,7 +59,7 @@ class Variable final : public ZoneObject {
   void set_scope(Scope* scope) { scope_ = scope; }
 
   Handle<String> name() const { return name_->string(); }
-  const AstRawString* raw_name() const { return name_; }
+  AstRawStringWrapper raw_name() const { return name_; }
   VariableMode mode() const { return VariableModeField::decode(bit_field_); }
   void set_mode(VariableMode mode) {
     bit_field_ = VariableModeField::update(bit_field_, mode);
@@ -249,7 +249,7 @@ class Variable final : public ZoneObject {
 
  private:
   Scope* scope_;
-  const AstRawString* name_;
+  AstRawStringWrapper name_;
 
   // If this field is set, this variable references the stored locally bound
   // variable, but it might be shadowed by variable bindings introduced by with

@@ -21,10 +21,15 @@ HandleBase::HandleBase(Address object, Isolate* isolate)
     : location_(HandleScope::GetHandle(isolate, object)) {}
 
 HandleBase::HandleBase(Address object, LocalIsolate* isolate)
-    : location_(LocalHandleScope::GetHandle(isolate->heap(), object)) {}
+    : HandleBase(object, isolate->heap()) {}
 
 HandleBase::HandleBase(Address object, LocalHeap* local_heap)
-    : location_(LocalHandleScope::GetHandle(local_heap, object)) {}
+    : location_(LocalHandleScope::GetHandle(local_heap, object)) {
+  if (!location_) {
+    location_ =
+        HandleScope::GetHandle(Isolate::FromHeap(local_heap->heap()), object);
+  }
+}
 
 bool HandleBase::is_identical_to(const HandleBase that) const {
   SLOW_DCHECK((this->location_ == nullptr || this->IsDereferenceAllowed()) &&
@@ -38,6 +43,10 @@ bool HandleBase::is_identical_to(const HandleBase that) const {
 template <typename T>
 Handle<T> Handle<T>::New(T object, Isolate* isolate) {
   return Handle(HandleScope::CreateHandle(isolate, object.ptr()));
+}
+template <typename T>
+Handle<T> Handle<T>::New(T object, LocalIsolate* isolate) {
+  return Handle(LocalHandleScope::GetHandle(isolate->heap(), object.ptr()));
 }
 
 template <typename T>

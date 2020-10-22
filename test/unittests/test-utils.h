@@ -12,7 +12,10 @@
 #include "src/api/api-inl.h"
 #include "src/base/macros.h"
 #include "src/base/utils/random-number-generator.h"
+#include "src/common/globals.h"
 #include "src/handles/handles.h"
+#include "src/handles/local-handles.h"
+#include "src/heap/local-heap.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/zone/accounting-allocator.h"
@@ -194,6 +197,30 @@ class WithZoneMixin : public TMixin {
   DISALLOW_COPY_AND_ASSIGN(WithZoneMixin);
 };
 
+template <typename TMixin>
+class WithLocalIsolateMixin : public TMixin {
+ public:
+  WithLocalIsolateMixin()
+      : local_isolate_(TMixin::isolate(), ThreadKind::kMain) {}
+
+  LocalIsolate* local_isolate() {
+    if (!pass_through_scope_.has_value()) {
+      pass_through_scope_.emplace(local_isolate_.heap());
+    }
+    if (!unparked_scope_.has_value()) {
+      unparked_scope_.emplace(local_isolate_.heap());
+    }
+    return &local_isolate_;
+  }
+
+ private:
+  LocalIsolate local_isolate_;
+  base::Optional<PassThroughLocalHandleScope> pass_through_scope_;
+  base::Optional<UnparkedScope> unparked_scope_;
+
+  DISALLOW_COPY_AND_ASSIGN(WithLocalIsolateMixin);
+};
+
 using TestWithIsolate =         //
     WithInternalIsolateMixin<   //
         WithIsolateScopeMixin<  //
@@ -208,6 +235,14 @@ using TestWithIsolateAndZone =      //
             WithIsolateScopeMixin<  //
                 WithIsolateMixin<   //
                     ::testing::Test>>>>;
+
+using TestWithLocalIsolateAndZone =     //
+    WithZoneMixin<                      //
+        WithLocalIsolateMixin<          //
+            WithInternalIsolateMixin<   //
+                WithIsolateScopeMixin<  //
+                    WithIsolateMixin<   //
+                        ::testing::Test>>>>>;
 
 using TestWithNativeContext =       //
     WithInternalIsolateMixin<       //

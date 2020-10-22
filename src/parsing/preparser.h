@@ -82,8 +82,8 @@ class PreParserIdentifier {
     kPrivateNameIdentifier
   };
 
-  explicit PreParserIdentifier(Type type) : string_(nullptr), type_(type) {}
-  const AstRawString* string_;
+  explicit PreParserIdentifier(Type type) : string_(), type_(type) {}
+  AstRawStringWrapper string_;
 
   Type type_;
   friend class PreParserExpression;
@@ -957,7 +957,7 @@ class PreParser : public ParserBase<PreParser> {
   // At return, unless an error occurred, the scanner is positioned before the
   // the final '}'.
   PreParseResult PreParseFunction(
-      const AstRawString* function_name, FunctionKind kind,
+      AstRawStringWrapper function_name, FunctionKind kind,
       FunctionSyntaxKind function_syntax_kind, DeclarationScope* function_scope,
       int* use_counts, ProducedPreparseData** produced_preparser_scope_data);
 
@@ -998,7 +998,7 @@ class PreParser : public ParserBase<PreParser> {
     return pending_error_handler_;
   }
 
-  V8_INLINE bool SkipFunction(const AstRawString* name, FunctionKind kind,
+  V8_INLINE bool SkipFunction(AstRawStringWrapper name, FunctionKind kind,
                               FunctionSyntaxKind function_syntax_kind,
                               DeclarationScope* function_scope,
                               int* num_parameters, int* function_length,
@@ -1011,7 +1011,7 @@ class PreParser : public ParserBase<PreParser> {
       FunctionNameValidity function_name_validity, FunctionKind kind,
       int function_token_pos, FunctionSyntaxKind function_syntax_kind,
       LanguageMode language_mode,
-      ZonePtrList<const AstRawString>* arguments_for_wrapped_function);
+      ZoneList<AstRawStringWrapper>* arguments_for_wrapped_function);
 
   PreParserExpression InitializeObjectLiteral(PreParserExpression literal) {
     return literal;
@@ -1065,7 +1065,7 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserStatement::Default();
   }
 
-  Variable* DeclareVariable(const AstRawString* name, VariableKind kind,
+  Variable* DeclareVariable(AstRawStringWrapper name, VariableKind kind,
                             VariableMode mode, InitializationFlag init,
                             Scope* scope, bool* was_added, int position) {
     return DeclareVariableName(name, mode, scope, was_added, position, kind);
@@ -1080,7 +1080,7 @@ class PreParser : public ParserBase<PreParser> {
     // Don't bother actually binding the proxy.
   }
 
-  Variable* DeclarePrivateVariableName(const AstRawString* name,
+  Variable* DeclarePrivateVariableName(AstRawStringWrapper name,
                                        ClassScope* scope, VariableMode mode,
                                        IsStaticFlag is_static_flag,
                                        bool* was_added) {
@@ -1088,7 +1088,7 @@ class PreParser : public ParserBase<PreParser> {
     return scope->DeclarePrivateName(name, mode, is_static_flag, was_added);
   }
 
-  Variable* DeclareVariableName(const AstRawString* name, VariableMode mode,
+  Variable* DeclareVariableName(AstRawStringWrapper name, VariableMode mode,
                                 Scope* scope, bool* was_added,
                                 int position = kNoSourcePosition,
                                 VariableKind kind = NORMAL_VARIABLE) {
@@ -1114,7 +1114,7 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserBlock::Default();
   }
 
-  V8_INLINE void ReportVarRedeclarationIn(const AstRawString* name,
+  V8_INLINE void ReportVarRedeclarationIn(AstRawStringWrapper name,
                                           Scope* scope) {
     ReportUnidentifiableError();
   }
@@ -1139,7 +1139,7 @@ class PreParser : public ParserBase<PreParser> {
       int pos, FunctionKind kind, PreParserScopedStatementList* body) {
     ParseStatementList(body, Token::RBRACE);
   }
-  V8_INLINE void DeclareFunctionNameVar(const AstRawString* function_name,
+  V8_INLINE void DeclareFunctionNameVar(AstRawStringWrapper function_name,
                                         FunctionSyntaxKind function_syntax_kind,
                                         DeclarationScope* function_scope) {
     if (function_syntax_kind == FunctionSyntaxKind::kNamedExpression &&
@@ -1158,12 +1158,12 @@ class PreParser : public ParserBase<PreParser> {
   }
 
   bool IdentifierEquals(const PreParserIdentifier& identifier,
-                        const AstRawString* other);
+                        AstRawStringWrapper other);
 
   V8_INLINE PreParserStatement DeclareFunction(
       const PreParserIdentifier& variable_name,
       const PreParserExpression& function, VariableMode mode, VariableKind kind,
-      int beg_pos, int end_pos, ZonePtrList<const AstRawString>* names) {
+      int beg_pos, int end_pos, ZoneList<AstRawStringWrapper>* names) {
     DCHECK_NULL(names);
     bool was_added;
     Variable* var = DeclareVariableName(variable_name.string_, mode, scope(),
@@ -1181,7 +1181,7 @@ class PreParser : public ParserBase<PreParser> {
 
   V8_INLINE PreParserStatement DeclareClass(
       const PreParserIdentifier& variable_name,
-      const PreParserExpression& value, ZonePtrList<const AstRawString>* names,
+      const PreParserExpression& value, ZoneList<AstRawStringWrapper>* names,
       int class_token_pos, int end_pos) {
     // Preparser shouldn't be used in contexts where we need to track the names.
     DCHECK_NULL(names);
@@ -1465,13 +1465,13 @@ class PreParser : public ParserBase<PreParser> {
   }
 
   void ReportMessageAt(Scanner::Location source_location,
-                       MessageTemplate message, const AstRawString* arg) {
+                       MessageTemplate message, AstRawStringWrapper arg) {
     pending_error_handler()->ReportMessageAt(
         source_location.beg_pos, source_location.end_pos, message, arg);
     scanner()->set_parser_error();
   }
 
-  const AstRawString* GetRawNameFromIdentifier(const PreParserIdentifier& arg) {
+  AstRawStringWrapper GetRawNameFromIdentifier(const PreParserIdentifier& arg) {
     return arg.string_;
   }
 
@@ -1641,7 +1641,7 @@ class PreParser : public ParserBase<PreParser> {
 
   V8_INLINE void SetFunctionNameFromPropertyName(
       const PreParserExpression& property, const PreParserIdentifier& name,
-      const AstRawString* prefix = nullptr) {}
+      AstRawStringWrapper prefix = AstRawStringWrapper()) {}
   V8_INLINE void SetFunctionNameFromIdentifierRef(
       const PreParserExpression& value, const PreParserExpression& identifier) {
   }

@@ -7,6 +7,7 @@
 
 #include <forward_list>
 
+#include "src/ast/ast-value-factory.h"
 #include "src/base/export-template.h"
 #include "src/base/macros.h"
 #include "src/common/globals.h"
@@ -32,7 +33,7 @@ class PendingCompilationErrorHandler {
                        MessageTemplate message, const char* arg = nullptr);
 
   void ReportMessageAt(int start_position, int end_position,
-                       MessageTemplate message, const AstRawString* arg);
+                       MessageTemplate message, AstRawStringWrapper arg);
 
   void ReportWarningAt(int start_position, int end_position,
                        MessageTemplate message, const char* arg = nullptr);
@@ -83,7 +84,7 @@ class PendingCompilationErrorHandler {
           message_(MessageTemplate::kNone),
           type_(kNone) {}
     MessageDetails(int start_position, int end_position,
-                   MessageTemplate message, const AstRawString* arg)
+                   MessageTemplate message, AstRawStringWrapper arg)
         : start_position_(start_position),
           end_position_(end_position),
           message_(message),
@@ -114,7 +115,7 @@ class PendingCompilationErrorHandler {
     int end_position_;
     MessageTemplate message_;
     union {
-      const AstRawString* arg_;
+      AstRawStringWrapper arg_;
       const char* char_arg_;
       Handle<String> arg_handle_;
     };

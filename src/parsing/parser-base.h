@@ -358,8 +358,8 @@ class ParserBase {
     enum TargetType { TARGET_FOR_ANONYMOUS, TARGET_FOR_NAMED_ONLY };
 
     Target(ParserBase* parser, BreakableStatementT statement,
-           ZonePtrList<const AstRawString>* labels,
-           ZonePtrList<const AstRawString>* own_labels, TargetType target_type)
+           ZoneList<AstRawStringWrapper>* labels,
+           ZoneList<AstRawStringWrapper>* own_labels, TargetType target_type)
         : stack_(parser->function_state_->target_stack_address()),
           statement_(statement),
           labels_(labels),
@@ -377,8 +377,8 @@ class ParserBase {
 
     const Target* previous() const { return previous_; }
     const BreakableStatementT statement() const { return statement_; }
-    const ZonePtrList<const AstRawString>* labels() const { return labels_; }
-    const ZonePtrList<const AstRawString>* own_labels() const {
+    const ZoneList<AstRawStringWrapper>* labels() const { return labels_; }
+    const ZoneList<AstRawStringWrapper>* own_labels() const {
       return own_labels_;
     }
     bool is_iteration() const { return Impl::IsIterationStatement(statement_); }
@@ -389,8 +389,8 @@ class ParserBase {
    private:
     Target** const stack_;
     const BreakableStatementT statement_;
-    const ZonePtrList<const AstRawString>* const labels_;
-    const ZonePtrList<const AstRawString>* const own_labels_;
+    const ZoneList<AstRawStringWrapper>* const labels_;
+    const ZoneList<AstRawStringWrapper>* const own_labels_;
     const TargetType target_type_;
     Target* const previous_;
   };
@@ -577,7 +577,7 @@ class ParserBase {
           mode(ForEachStatement::ENUMERATE),
           position(kNoSourcePosition),
           parsing_result() {}
-    ZonePtrList<const AstRawString> bound_names;
+    ZoneList<AstRawStringWrapper> bound_names;
     ForEachStatement::VisitMode mode;
     int position;
     DeclarationParsingResult parsing_result;
@@ -682,9 +682,9 @@ class ParserBase {
     bool is_rest;
   };
 
-  void DeclareLabel(ZonePtrList<const AstRawString>** labels,
-                    ZonePtrList<const AstRawString>** own_labels,
-                    const AstRawString* label) {
+  void DeclareLabel(ZoneList<AstRawStringWrapper>** labels,
+                    ZoneList<AstRawStringWrapper>** own_labels,
+                    AstRawStringWrapper label) {
     if (ContainsLabel(*labels, label) || TargetStackContainsLabel(label)) {
       ReportMessage(MessageTemplate::kLabelRedeclaration, label);
       return;
@@ -693,22 +693,21 @@ class ParserBase {
     // Add {label} to both {labels} and {own_labels}.
     if (*labels == nullptr) {
       DCHECK_NULL(*own_labels);
-      *labels =
-          zone()->template New<ZonePtrList<const AstRawString>>(1, zone());
+      *labels = zone()->template New<ZoneList<AstRawStringWrapper>>(1, zone());
       *own_labels =
-          zone()->template New<ZonePtrList<const AstRawString>>(1, zone());
+          zone()->template New<ZoneList<AstRawStringWrapper>>(1, zone());
     } else {
       if (*own_labels == nullptr) {
         *own_labels =
-            zone()->template New<ZonePtrList<const AstRawString>>(1, zone());
+            zone()->template New<ZoneList<AstRawStringWrapper>>(1, zone());
       }
     }
     (*labels)->Add(label, zone());
     (*own_labels)->Add(label, zone());
   }
 
-  bool ContainsLabel(const ZonePtrList<const AstRawString>* labels,
-                     const AstRawString* label) {
+  bool ContainsLabel(const ZoneList<AstRawStringWrapper>* labels,
+                     AstRawStringWrapper label) {
     DCHECK_NOT_NULL(label);
     if (labels != nullptr) {
       for (int i = labels->length(); i-- > 0;) {
@@ -718,7 +717,7 @@ class ParserBase {
     return false;
   }
 
-  bool TargetStackContainsLabel(const AstRawString* label) {
+  bool TargetStackContainsLabel(AstRawStringWrapper label) {
     for (const Target* t = target_stack(); t != nullptr; t = t->previous()) {
       if (ContainsLabel(t->labels(), label)) return true;
     }
@@ -754,7 +753,7 @@ class ParserBase {
     }
   }
 
-  const AstRawString* ClassFieldVariableName(AstValueFactory* ast_value_factory,
+  AstRawStringWrapper ClassFieldVariableName(AstValueFactory* ast_value_factory,
                                              int index) {
     std::string name = ".class-field-" + std::to_string(index);
     return ast_value_factory->GetOneByteString(name.c_str());
@@ -825,17 +824,17 @@ class ParserBase {
     return scope()->GetClosureScope();
   }
 
-  VariableProxy* NewRawVariable(const AstRawString* name, int pos) {
+  VariableProxy* NewRawVariable(AstRawStringWrapper name, int pos) {
     return factory()->ast_node_factory()->NewVariableProxy(
         name, NORMAL_VARIABLE, pos);
   }
 
-  VariableProxy* NewUnresolved(const AstRawString* name) {
+  VariableProxy* NewUnresolved(AstRawStringWrapper name) {
     return scope()->NewUnresolved(factory()->ast_node_factory(), name,
                                   scanner()->location().beg_pos);
   }
 
-  VariableProxy* NewUnresolved(const AstRawString* name, int begin_pos,
+  VariableProxy* NewUnresolved(AstRawStringWrapper name, int begin_pos,
                                VariableKind kind = NORMAL_VARIABLE) {
     return scope()->NewUnresolved(factory()->ast_node_factory(), name,
                                   begin_pos, kind);
@@ -920,13 +919,13 @@ class ParserBase {
 
   bool peek_any_identifier() { return Token::IsAnyIdentifier(peek()); }
 
-  bool PeekContextualKeyword(const AstRawString* name) {
+  bool PeekContextualKeyword(AstRawStringWrapper name) {
     return peek() == Token::IDENTIFIER &&
            !scanner()->next_literal_contains_escapes() &&
            scanner()->NextSymbol(ast_value_factory()) == name;
   }
 
-  bool CheckContextualKeyword(const AstRawString* name) {
+  bool CheckContextualKeyword(AstRawStringWrapper name) {
     if (PeekContextualKeyword(name)) {
       Consume(Token::IDENTIFIER);
       return true;
@@ -934,16 +933,21 @@ class ParserBase {
     return false;
   }
 
-  void ExpectContextualKeyword(const AstRawString* name,
+  void ExpectContextualKeyword(AstRawStringWrapper name,
                                const char* fullname = nullptr, int pos = -1) {
     Expect(Token::IDENTIFIER);
     if (V8_UNLIKELY(scanner()->CurrentSymbol(ast_value_factory()) != name)) {
       ReportUnexpectedToken(scanner()->current_token());
     }
     if (V8_UNLIKELY(scanner()->literal_contains_escapes())) {
-      const char* full = fullname == nullptr
-                             ? reinterpret_cast<const char*>(name->raw_data())
-                             : fullname;
+      const char* full = fullname;
+      if (full == nullptr) {
+        if (FLAG_finalize_streaming_on_background) {
+          full = "TODO(leszeks)";
+        } else {
+          full = reinterpret_cast<const char*>(name.ast_string()->raw_data());
+        }
+      }
       int start = pos == -1 ? position() : pos;
       impl()->ReportMessageAt(Scanner::Location(start, end_position()),
                               MessageTemplate::kInvalidEscapedMetaProperty,
@@ -1219,16 +1223,16 @@ class ParserBase {
 
   void ParseVariableDeclarations(VariableDeclarationContext var_context,
                                  DeclarationParsingResult* parsing_result,
-                                 ZonePtrList<const AstRawString>* names);
-  StatementT ParseAsyncFunctionDeclaration(
-      ZonePtrList<const AstRawString>* names, bool default_export);
+                                 ZoneList<AstRawStringWrapper>* names);
+  StatementT ParseAsyncFunctionDeclaration(ZoneList<AstRawStringWrapper>* names,
+                                           bool default_export);
   StatementT ParseFunctionDeclaration();
-  StatementT ParseHoistableDeclaration(ZonePtrList<const AstRawString>* names,
+  StatementT ParseHoistableDeclaration(ZoneList<AstRawStringWrapper>* names,
                                        bool default_export);
   StatementT ParseHoistableDeclaration(int pos, ParseFunctionFlags flags,
-                                       ZonePtrList<const AstRawString>* names,
+                                       ZoneList<AstRawStringWrapper>* names,
                                        bool default_export);
-  StatementT ParseClassDeclaration(ZonePtrList<const AstRawString>* names,
+  StatementT ParseClassDeclaration(ZoneList<AstRawStringWrapper>* names,
                                    bool default_export);
   StatementT ParseNativeDeclaration();
 
@@ -1260,7 +1264,7 @@ class ParserBase {
     }
     if (decl != nullptr) {
       // In ES6, conflicting variable bindings are early errors.
-      const AstRawString* name = decl->var()->raw_name();
+      AstRawStringWrapper name = decl->var()->raw_name();
       int position = decl->position();
       Scanner::Location location =
           position == kNoSourcePosition
@@ -1279,23 +1283,23 @@ class ParserBase {
                                     Token::Value end_token);
   StatementT ParseStatementListItem();
 
-  StatementT ParseStatement(ZonePtrList<const AstRawString>* labels,
-                            ZonePtrList<const AstRawString>* own_labels) {
+  StatementT ParseStatement(ZoneList<AstRawStringWrapper>* labels,
+                            ZoneList<AstRawStringWrapper>* own_labels) {
     return ParseStatement(labels, own_labels,
                           kDisallowLabelledFunctionStatement);
   }
-  StatementT ParseStatement(ZonePtrList<const AstRawString>* labels,
-                            ZonePtrList<const AstRawString>* own_labels,
+  StatementT ParseStatement(ZoneList<AstRawStringWrapper>* labels,
+                            ZoneList<AstRawStringWrapper>* own_labels,
                             AllowLabelledFunctionStatement allow_function);
-  BlockT ParseBlock(ZonePtrList<const AstRawString>* labels);
+  BlockT ParseBlock(ZoneList<AstRawStringWrapper>* labels);
 
   // Parse a SubStatement in strict mode, or with an extra block scope in
   // sloppy mode to handle
   // ES#sec-functiondeclarations-in-ifstatement-statement-clauses
-  StatementT ParseScopedStatement(ZonePtrList<const AstRawString>* labels);
+  StatementT ParseScopedStatement(ZoneList<AstRawStringWrapper>* labels);
 
   StatementT ParseVariableStatement(VariableDeclarationContext var_context,
-                                    ZonePtrList<const AstRawString>* names);
+                                    ZoneList<AstRawStringWrapper>* names);
 
   // Magical syntax support.
   ExpressionT ParseV8Intrinsic();
@@ -1303,48 +1307,48 @@ class ParserBase {
   StatementT ParseDebuggerStatement();
 
   StatementT ParseExpressionOrLabelledStatement(
-      ZonePtrList<const AstRawString>* labels,
-      ZonePtrList<const AstRawString>* own_labels,
+      ZoneList<AstRawStringWrapper>* labels,
+      ZoneList<AstRawStringWrapper>* own_labels,
       AllowLabelledFunctionStatement allow_function);
-  StatementT ParseIfStatement(ZonePtrList<const AstRawString>* labels);
+  StatementT ParseIfStatement(ZoneList<AstRawStringWrapper>* labels);
   StatementT ParseContinueStatement();
-  StatementT ParseBreakStatement(ZonePtrList<const AstRawString>* labels);
+  StatementT ParseBreakStatement(ZoneList<AstRawStringWrapper>* labels);
   StatementT ParseReturnStatement();
-  StatementT ParseWithStatement(ZonePtrList<const AstRawString>* labels);
-  StatementT ParseDoWhileStatement(ZonePtrList<const AstRawString>* labels,
-                                   ZonePtrList<const AstRawString>* own_labels);
-  StatementT ParseWhileStatement(ZonePtrList<const AstRawString>* labels,
-                                 ZonePtrList<const AstRawString>* own_labels);
+  StatementT ParseWithStatement(ZoneList<AstRawStringWrapper>* labels);
+  StatementT ParseDoWhileStatement(ZoneList<AstRawStringWrapper>* labels,
+                                   ZoneList<AstRawStringWrapper>* own_labels);
+  StatementT ParseWhileStatement(ZoneList<AstRawStringWrapper>* labels,
+                                 ZoneList<AstRawStringWrapper>* own_labels);
   StatementT ParseThrowStatement();
-  StatementT ParseSwitchStatement(ZonePtrList<const AstRawString>* labels);
+  StatementT ParseSwitchStatement(ZoneList<AstRawStringWrapper>* labels);
   V8_INLINE StatementT ParseTryStatement();
-  StatementT ParseForStatement(ZonePtrList<const AstRawString>* labels,
-                               ZonePtrList<const AstRawString>* own_labels);
+  StatementT ParseForStatement(ZoneList<AstRawStringWrapper>* labels,
+                               ZoneList<AstRawStringWrapper>* own_labels);
   StatementT ParseForEachStatementWithDeclarations(
-      int stmt_pos, ForInfo* for_info, ZonePtrList<const AstRawString>* labels,
-      ZonePtrList<const AstRawString>* own_labels, Scope* inner_block_scope);
+      int stmt_pos, ForInfo* for_info, ZoneList<AstRawStringWrapper>* labels,
+      ZoneList<AstRawStringWrapper>* own_labels, Scope* inner_block_scope);
   StatementT ParseForEachStatementWithoutDeclarations(
       int stmt_pos, ExpressionT expression, int lhs_beg_pos, int lhs_end_pos,
-      ForInfo* for_info, ZonePtrList<const AstRawString>* labels,
-      ZonePtrList<const AstRawString>* own_labels);
+      ForInfo* for_info, ZoneList<AstRawStringWrapper>* labels,
+      ZoneList<AstRawStringWrapper>* own_labels);
 
   // Parse a C-style for loop: 'for (<init>; <cond>; <next>) { ... }'
   // "for (<init>;" is assumed to have been parser already.
-  ForStatementT ParseStandardForLoop(
-      int stmt_pos, ZonePtrList<const AstRawString>* labels,
-      ZonePtrList<const AstRawString>* own_labels, ExpressionT* cond,
-      StatementT* next, StatementT* body);
+  ForStatementT ParseStandardForLoop(int stmt_pos,
+                                     ZoneList<AstRawStringWrapper>* labels,
+                                     ZoneList<AstRawStringWrapper>* own_labels,
+                                     ExpressionT* cond, StatementT* next,
+                                     StatementT* body);
   // Same as the above, but handles those cases where <init> is a
   // lexical variable declaration.
   StatementT ParseStandardForLoopWithLexicalDeclarations(
       int stmt_pos, StatementT init, ForInfo* for_info,
-      ZonePtrList<const AstRawString>* labels,
-      ZonePtrList<const AstRawString>* own_labels);
-  StatementT ParseForAwaitStatement(
-      ZonePtrList<const AstRawString>* labels,
-      ZonePtrList<const AstRawString>* own_labels);
+      ZoneList<AstRawStringWrapper>* labels,
+      ZoneList<AstRawStringWrapper>* own_labels);
+  StatementT ParseForAwaitStatement(ZoneList<AstRawStringWrapper>* labels,
+                                    ZoneList<AstRawStringWrapper>* own_labels);
 
-  V8_INLINE bool IsLet(const AstRawString* identifier) const {
+  V8_INLINE bool IsLet(AstRawStringWrapper identifier) const {
     return identifier == ast_value_factory()->let_string();
   }
 
@@ -2391,7 +2395,7 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
       ClassLiteralPropertyT result = factory()->NewClassLiteralProperty(
           name_expression, value, property_kind, prop_info->is_static,
           prop_info->is_computed_name, prop_info->is_private);
-      const AstRawString* prefix =
+      AstRawStringWrapper prefix =
           is_get ? ast_value_factory()->get_space_string()
                  : ast_value_factory()->set_space_string();
       impl()->SetFunctionNameFromPropertyName(result, prop_info->name, prefix);
@@ -2606,7 +2610,7 @@ ParserBase<Impl>::ParseObjectPropertyDefinition(ParsePropertyInfo* prop_info,
           is_get ? ObjectLiteralProperty::GETTER
                  : ObjectLiteralProperty::SETTER,
           prop_info->is_computed_name);
-      const AstRawString* prefix =
+      AstRawStringWrapper prefix =
           is_get ? ast_value_factory()->get_space_string()
                  : ast_value_factory()->set_space_string();
       impl()->SetFunctionNameFromPropertyName(result, name, prefix);
@@ -3785,7 +3789,7 @@ template <typename Impl>
 void ParserBase<Impl>::ParseVariableDeclarations(
     VariableDeclarationContext var_context,
     DeclarationParsingResult* parsing_result,
-    ZonePtrList<const AstRawString>* names) {
+    ZoneList<AstRawStringWrapper>* names) {
   // VariableDeclarations ::
   //   ('var' | 'const' | 'let') (Identifier ('=' AssignmentExpression)?)+[',']
   //
@@ -3968,7 +3972,7 @@ ParserBase<Impl>::ParseFunctionDeclaration() {
 template <typename Impl>
 typename ParserBase<Impl>::StatementT
 ParserBase<Impl>::ParseHoistableDeclaration(
-    ZonePtrList<const AstRawString>* names, bool default_export) {
+    ZoneList<AstRawStringWrapper>* names, bool default_export) {
   Consume(Token::FUNCTION);
 
   int pos = position();
@@ -3982,7 +3986,7 @@ ParserBase<Impl>::ParseHoistableDeclaration(
 template <typename Impl>
 typename ParserBase<Impl>::StatementT
 ParserBase<Impl>::ParseHoistableDeclaration(
-    int pos, ParseFunctionFlags flags, ZonePtrList<const AstRawString>* names,
+    int pos, ParseFunctionFlags flags, ZoneList<AstRawStringWrapper>* names,
     bool default_export) {
   CheckStackOverflow();
 
@@ -4056,7 +4060,7 @@ ParserBase<Impl>::ParseHoistableDeclaration(
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseClassDeclaration(
-    ZonePtrList<const AstRawString>* names, bool default_export) {
+    ZoneList<AstRawStringWrapper>* names, bool default_export) {
   // ClassDeclaration ::
   //   'class' Identifier ('extends' LeftHandExpression)? '{' ClassBody '}'
   //   'class' ('extends' LeftHandExpression)? '{' ClassBody '}'
@@ -4122,7 +4126,7 @@ ParserBase<Impl>::ParseNativeDeclaration() {
 template <typename Impl>
 typename ParserBase<Impl>::StatementT
 ParserBase<Impl>::ParseAsyncFunctionDeclaration(
-    ZonePtrList<const AstRawString>* names, bool default_export) {
+    ZoneList<AstRawStringWrapper>* names, bool default_export) {
   // AsyncFunctionDeclaration ::
   //   async [no LineTerminator here] function BindingIdentifier[Await]
   //       ( FormalParameters[Await] ) { AsyncFunctionBody }
@@ -4238,7 +4242,7 @@ void ParserBase<Impl>::ParseFunctionBody(
       inner_block->set_scope(inner_scope);
       impl()->RecordBlockSourceRange(inner_block, scope()->end_position());
       if (!impl()->HasCheckedSyntax()) {
-        const AstRawString* conflict = inner_scope->FindVariableDeclaredIn(
+        AstRawStringWrapper conflict = inner_scope->FindVariableDeclaredIn(
             function_scope, VariableMode::kLastLexicalVariableMode);
         if (conflict != nullptr) {
           impl()->ReportVarRedeclarationIn(conflict, inner_scope);
@@ -4384,9 +4388,10 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
         int dummy_function_length = -1;
         DCHECK_NE(kind & FunctionKind::kArrowFunction, 0);
         bool did_preparse_successfully = impl()->SkipFunction(
-            nullptr, kind, FunctionSyntaxKind::kAnonymousExpression,
-            formal_parameters.scope, &dummy_num_parameters,
-            &dummy_function_length, &produced_preparse_data);
+            AstRawStringWrapper(), kind,
+            FunctionSyntaxKind::kAnonymousExpression, formal_parameters.scope,
+            &dummy_num_parameters, &dummy_function_length,
+            &produced_preparse_data);
 
         DCHECK_NULL(produced_preparse_data);
 
@@ -4987,8 +4992,8 @@ ParserBase<Impl>::ParseStatementListItem() {
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
-    ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels,
+    ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels,
     AllowLabelledFunctionStatement allow_function) {
   // Statement ::
   //   Block
@@ -5094,7 +5099,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
 
 template <typename Impl>
 typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
-    ZonePtrList<const AstRawString>* labels) {
+    ZoneList<AstRawStringWrapper>* labels) {
   // Block ::
   //   '{' StatementList '}'
 
@@ -5133,7 +5138,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseScopedStatement(
-    ZonePtrList<const AstRawString>* labels) {
+    ZoneList<AstRawStringWrapper>* labels) {
   if (is_strict(language_mode()) || peek() != Token::FUNCTION) {
     return ParseStatement(labels, nullptr);
   } else {
@@ -5153,7 +5158,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseScopedStatement(
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseVariableStatement(
     VariableDeclarationContext var_context,
-    ZonePtrList<const AstRawString>* names) {
+    ZoneList<AstRawStringWrapper>* names) {
   // VariableStatement ::
   //   VariableDeclarations ';'
 
@@ -5193,8 +5198,8 @@ ParserBase<Impl>::ParseDebuggerStatement() {
 template <typename Impl>
 typename ParserBase<Impl>::StatementT
 ParserBase<Impl>::ParseExpressionOrLabelledStatement(
-    ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels,
+    ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels,
     AllowLabelledFunctionStatement allow_function) {
   // ExpressionStatement | LabelledStatement ::
   //   Expression ';'
@@ -5281,7 +5286,7 @@ ParserBase<Impl>::ParseExpressionOrLabelledStatement(
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseIfStatement(
-    ZonePtrList<const AstRawString>* labels) {
+    ZoneList<AstRawStringWrapper>* labels) {
   // IfStatement ::
   //   'if' '(' Expression ')' Statement ('else' Statement)?
 
@@ -5298,10 +5303,9 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseIfStatement(
     // Make a copy of {labels} to avoid conflicts with any
     // labels that may be applied to the else clause below.
     auto labels_copy =
-        labels == nullptr
-            ? labels
-            : zone()->template New<ZonePtrList<const AstRawString>>(*labels,
-                                                                    zone());
+        labels == nullptr ? labels
+                          : zone()->template New<ZoneList<AstRawStringWrapper>>(
+                                *labels, zone());
     then_statement = ParseScopedStatement(labels_copy);
   }
 
@@ -5354,7 +5358,7 @@ ParserBase<Impl>::ParseContinueStatement() {
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseBreakStatement(
-    ZonePtrList<const AstRawString>* labels) {
+    ZoneList<AstRawStringWrapper>* labels) {
   // BreakStatement ::
   //   'break' Identifier? ';'
 
@@ -5434,7 +5438,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseReturnStatement() {
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseWithStatement(
-    ZonePtrList<const AstRawString>* labels) {
+    ZoneList<AstRawStringWrapper>* labels) {
   // WithStatement ::
   //   'with' '(' Expression ')' Statement
 
@@ -5463,8 +5467,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseWithStatement(
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseDoWhileStatement(
-    ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels) {
+    ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels) {
   // DoStatement ::
   //   'do' Statement 'while' '(' Expression ')' ';'
   typename FunctionState::LoopScope loop_scope(function_state_);
@@ -5502,8 +5506,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseDoWhileStatement(
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseWhileStatement(
-    ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels) {
+    ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels) {
   // WhileStatement ::
   //   'while' '(' Expression ')' Statement
   typename FunctionState::LoopScope loop_scope(function_state_);
@@ -5551,7 +5555,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseThrowStatement() {
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
-    ZonePtrList<const AstRawString>* labels) {
+    ZoneList<AstRawStringWrapper>* labels) {
   // SwitchStatement ::
   //   'switch' '(' Expression ')' '{' CaseClause* '}'
   // CaseClause ::
@@ -5701,9 +5705,9 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement() {
             if (!impl()->HasCheckedSyntax()) {
               Scope* inner_scope = inner_block->scope();
               if (inner_scope != nullptr) {
-                const AstRawString* conflict = nullptr;
+                AstRawStringWrapper conflict;
                 if (impl()->IsNull(catch_info.pattern)) {
-                  const AstRawString* name = catch_info.variable->raw_name();
+                  AstRawStringWrapper name = catch_info.variable->raw_name();
                   if (inner_scope->LookupLocal(name)) conflict = name;
                 } else {
                   conflict = inner_scope->FindVariableDeclaredIn(
@@ -5746,8 +5750,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement() {
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
-    ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels) {
+    ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels) {
   // Either a standard for loop
   //   for (<init>; <cond>; <next>) { ... }
   // or a for-each loop
@@ -5883,8 +5887,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
 template <typename Impl>
 typename ParserBase<Impl>::StatementT
 ParserBase<Impl>::ParseForEachStatementWithDeclarations(
-    int stmt_pos, ForInfo* for_info, ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels, Scope* inner_block_scope) {
+    int stmt_pos, ForInfo* for_info, ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels, Scope* inner_block_scope) {
   // Just one declaration followed by in/of.
   if (for_info->parsing_result.declarations.size() != 1) {
     impl()->ReportMessageAt(for_info->parsing_result.bindings_loc,
@@ -5967,8 +5971,8 @@ template <typename Impl>
 typename ParserBase<Impl>::StatementT
 ParserBase<Impl>::ParseForEachStatementWithoutDeclarations(
     int stmt_pos, ExpressionT expression, int lhs_beg_pos, int lhs_end_pos,
-    ForInfo* for_info, ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels) {
+    ForInfo* for_info, ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels) {
   auto loop = factory()->NewForEachStatement(for_info->mode, stmt_pos);
   Target target(this, loop, labels, own_labels, Target::TARGET_FOR_ANONYMOUS);
 
@@ -5998,8 +6002,8 @@ template <typename Impl>
 typename ParserBase<Impl>::StatementT
 ParserBase<Impl>::ParseStandardForLoopWithLexicalDeclarations(
     int stmt_pos, StatementT init, ForInfo* for_info,
-    ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels) {
+    ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels) {
   // The condition and the next statement of the for loop must be parsed
   // in a new scope.
   Scope* inner_scope = NewScope(BLOCK_SCOPE);
@@ -6055,8 +6059,8 @@ ParserBase<Impl>::ParseStandardForLoopWithLexicalDeclarations(
 
 template <typename Impl>
 typename ParserBase<Impl>::ForStatementT ParserBase<Impl>::ParseStandardForLoop(
-    int stmt_pos, ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels, ExpressionT* cond,
+    int stmt_pos, ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels, ExpressionT* cond,
     StatementT* next, StatementT* body) {
   CheckStackOverflow();
   ForStatementT loop = factory()->NewForStatement(stmt_pos);
@@ -6085,8 +6089,8 @@ typename ParserBase<Impl>::ForStatementT ParserBase<Impl>::ParseStandardForLoop(
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
-    ZonePtrList<const AstRawString>* labels,
-    ZonePtrList<const AstRawString>* own_labels) {
+    ZoneList<AstRawStringWrapper>* labels,
+    ZoneList<AstRawStringWrapper>* own_labels) {
   // for await '(' ForDeclaration of AssignmentExpression ')'
   DCHECK(is_await_allowed());
   typename FunctionState::LoopScope loop_scope(function_state_);

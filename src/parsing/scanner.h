@@ -326,10 +326,10 @@ class V8_EXPORT_PRIVATE Scanner {
     return LiteralContainsEscapes(next());
   }
 
-  const AstRawString* CurrentSymbol(AstValueFactory* ast_value_factory) const;
+  AstRawStringWrapper CurrentSymbol(AstValueFactory* ast_value_factory) const;
 
-  const AstRawString* NextSymbol(AstValueFactory* ast_value_factory) const;
-  const AstRawString* CurrentRawSymbol(
+  AstRawStringWrapper NextSymbol(AstValueFactory* ast_value_factory) const;
+  AstRawStringWrapper CurrentRawSymbol(
       AstValueFactory* ast_value_factory) const;
 
   double DoubleValue();

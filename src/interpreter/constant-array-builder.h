@@ -71,7 +71,7 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final {
   // Returns the array index associated with the object.
   size_t Insert(Smi smi);
   size_t Insert(double number);
-  size_t Insert(const AstRawString* raw_string);
+  size_t Insert(AstRawStringWrapper raw_string);
   size_t Insert(AstBigInt bigint);
   size_t Insert(const Scope* scope);
 #define INSERT_ENTRY(NAME, ...) size_t Insert##NAME();
@@ -120,7 +120,7 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final {
     explicit Entry(Smi smi) : smi_(smi), tag_(Tag::kSmi) {}
     explicit Entry(double heap_number)
         : heap_number_(heap_number), tag_(Tag::kHeapNumber) {}
-    explicit Entry(const AstRawString* raw_string)
+    explicit Entry(AstRawStringWrapper raw_string)
         : raw_string_(raw_string), tag_(Tag::kRawString) {}
     explicit Entry(AstBigInt bigint) : bigint_(bigint), tag_(Tag::kBigInt) {}
     explicit Entry(const Scope* scope) : scope_(scope), tag_(Tag::kScope) {}
@@ -165,7 +165,7 @@ class V8_EXPORT_PRIVATE ConstantArrayBuilder final {
       Handle<Object> handle_;
       Smi smi_;
       double heap_number_;
-      const AstRawString* raw_string_;
+      AstRawStringWrapper raw_string_;
       AstBigInt bigint_;
       const Scope* scope_;
     };

@@ -12,6 +12,7 @@
 #include "src/common/globals.h"
 #include "src/objects/objects-inl.h"
 #include "src/strings/string-builder-inl.h"
+#include "src/utils/ostreams.h"
 #include "src/utils/vector.h"
 
 namespace v8 {
@@ -600,8 +601,7 @@ void CallPrinter::PrintLiteral(Handle<Object> value, bool quote) {
   }
 }
 
-
-void CallPrinter::PrintLiteral(const AstRawString* value, bool quote) {
+void CallPrinter::PrintLiteral(AstRawStringWrapper value, bool quote) {
   PrintLiteral(value->string(), quote);
 }
 
@@ -694,14 +694,20 @@ void AstPrinter::PrintLiteral(Literal* literal, bool quote) {
   }
 }
 
-void AstPrinter::PrintLiteral(const AstRawString* value, bool quote) {
+void AstPrinter::PrintLiteral(AstRawStringWrapper value, bool quote) {
   if (quote) Print("\"");
   if (value != nullptr) {
-    const char* format = value->is_one_byte() ? "%c" : "%lc";
-    const int increment = value->is_one_byte() ? 1 : 2;
-    const unsigned char* raw_bytes = value->raw_data();
-    for (int i = 0; i < value->length(); i += increment) {
-      Print(format, raw_bytes[i]);
+    if (FLAG_finalize_streaming_on_background) {
+      OFStream os(stdout);
+      value.heap_string()->PrintUC16(os);
+    } else {
+      const AstRawString* s = value.ast_string();
+      const char* format = s->is_one_byte() ? "%c" : "%lc";
+      const int increment = s->is_one_byte() ? 1 : 2;
+      const unsigned char* raw_bytes = s->raw_data();
+      for (int i = 0; i < s->length(); i += increment) {
+        Print(format, raw_bytes[i]);
+      }
     }
   }
   if (quote) Print("\"");
@@ -710,8 +716,8 @@ void AstPrinter::PrintLiteral(const AstRawString* value, bool quote) {
 void AstPrinter::PrintLiteral(const AstConsString* value, bool quote) {
   if (quote) Print("\"");
   if (value != nullptr) {
-    std::forward_list<const AstRawString*> strings = value->ToRawStrings();
-    for (const AstRawString* string : strings) {
+    std::forward_list<AstRawStringWrapper> strings = value->ToRawStrings();
+    for (AstRawStringWrapper string : strings) {
       PrintLiteral(string, false);
     }
   }
@@ -774,7 +780,7 @@ void AstPrinter::PrintLiteralIndented(const char* info, Literal* literal,
 }
 
 void AstPrinter::PrintLiteralIndented(const char* info,
-                                      const AstRawString* value, bool quote) {
+                                      AstRawStringWrapper value, bool quote) {
   PrintIndented(info);
   Print(" ");
   PrintLiteral(value, quote);
@@ -790,7 +796,7 @@ void AstPrinter::PrintLiteralIndented(const char* info,
 }
 
 void AstPrinter::PrintLiteralWithModeIndented(const char* info, Variable* var,
-                                              const AstRawString* value) {
+                                              AstRawStringWrapper value) {
   if (var == nullptr) {
     PrintLiteralIndented(info, value, true);
   } else {
@@ -1420,7 +1426,7 @@ void AstPrinter::VisitGetTemplateObject(GetTemplateObject* node) {
 
 void AstPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
   IndentedScope indent(this, "TEMPLATE-LITERAL", node->position());
-  const AstRawString* string = node->string_parts()->first();
+  AstRawStringWrapper string = node->string_parts()->first();
   if (!string->IsEmpty()) PrintLiteralIndented("SPAN", string, true);
   for (int i = 0; i < node->substitutions()->length();) {
     PrintIndentedVisit("EXPR", node->substitutions()->at(i++));

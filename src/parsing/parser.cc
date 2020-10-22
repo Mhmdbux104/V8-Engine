@@ -33,7 +33,7 @@
 namespace v8 {
 namespace internal {
 
-FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
+FunctionLiteral* Parser::DefaultConstructor(AstRawStringWrapper name,
                                             bool call_super, int pos,
                                             int end_pos) {
   int expected_property_count = 0;
@@ -271,7 +271,7 @@ Expression* Parser::BuildUnaryExpression(Expression* expression,
 
 Expression* Parser::NewThrowError(Runtime::FunctionId id,
                                   MessageTemplate message,
-                                  const AstRawString* arg, int pos) {
+                                  AstRawStringWrapper arg, int pos) {
   ScopedPtrList<Expression> args(pointer_buffer());
   args.Add(factory()->NewSmiLiteral(static_cast<int>(message), pos));
   args.Add(factory()->NewStringLiteral(arg, pos));
@@ -339,7 +339,7 @@ Expression* Parser::ExpressionFromLiteral(Token::Value token, int pos) {
   return FailureExpression();
 }
 
-Expression* Parser::NewV8Intrinsic(const AstRawString* name,
+Expression* Parser::NewV8Intrinsic(AstRawStringWrapper name,
                                    const ScopedPtrList<Expression>& args,
                                    int pos) {
   if (extension_ != nullptr) {
@@ -416,11 +416,12 @@ Expression* Parser::NewV8RuntimeFunctionForFuzzing(
   return factory()->NewCallRuntime(function, permissive_args, pos);
 }
 
-Parser::Parser(ParseInfo* info)
+Parser::Parser(LocalIsolate* local_isolate, ParseInfo* info)
     : ParserBase<Parser>(
           info->zone(), &scanner_, info->stack_limit(), info->extension(),
-          info->GetOrCreateAstValueFactory(), info->pending_error_handler(),
-          info->runtime_call_stats(), info->logger(), info->flags(), true),
+          info->GetOrCreateAstValueFactory(local_isolate),
+          info->pending_error_handler(), info->runtime_call_stats(),
+          info->logger(), info->flags(), true),
       info_(info),
       scanner_(info->character_stream(), flags()),
       preparser_zone_(info->zone()->allocator(), "pre-parser-zone"),
@@ -711,16 +712,18 @@ void Parser::PostProcessParseResult(Isolate* isolate, ParseInfo* info,
   }
 }
 
-ZonePtrList<const AstRawString>* Parser::PrepareWrappedArguments(
-    Isolate* isolate, ParseInfo* info, Zone* zone) {
+ZoneList<AstRawStringWrapper>* Parser::PrepareWrappedArguments(Isolate* isolate,
+                                                               ParseInfo* info,
+                                                               Zone* zone) {
   DCHECK(parsing_on_main_thread_);
   DCHECK_NOT_NULL(isolate);
   Handle<FixedArray> arguments = maybe_wrapped_arguments_.ToHandleChecked();
   int arguments_length = arguments->length();
-  ZonePtrList<const AstRawString>* arguments_for_wrapped_function =
-      zone->New<ZonePtrList<const AstRawString>>(arguments_length, zone);
+  ZoneList<AstRawStringWrapper>* arguments_for_wrapped_function =
+      zone->New<ZoneList<AstRawStringWrapper>>(arguments_length, zone);
   for (int i = 0; i < arguments_length; i++) {
-    const AstRawString* argument_string = ast_value_factory()->GetString(
+    DCHECK(String::cast(arguments->get(i)).IsInternalizedString());
+    AstRawStringWrapper argument_string = ast_value_factory()->GetString(
         Handle<String>(String::cast(arguments->get(i)), isolate));
     arguments_for_wrapped_function->Add(argument_string, zone);
   }
@@ -738,10 +741,10 @@ void Parser::ParseWrapped(Isolate* isolate, ParseInfo* info,
   DCHECK(outer_scope->is_eval_scope());
   FunctionState function_state(&function_state_, &scope_, outer_scope);
 
-  const AstRawString* function_name = nullptr;
+  AstRawStringWrapper function_name;
   Scanner::Location location(0, 0);
 
-  ZonePtrList<const AstRawString>* arguments_for_wrapped_function =
+  ZoneList<AstRawStringWrapper>* arguments_for_wrapped_function =
       PrepareWrappedArguments(isolate, info, zone);
 
   FunctionLiteral* function_literal = ParseFunctionLiteral(
@@ -881,7 +884,7 @@ void Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
 FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
                                          int start_position, int end_position,
                                          int function_literal_id,
-                                         const AstRawString* raw_name) {
+                                         AstRawStringWrapper raw_name) {
   DCHECK_EQ(parsing_on_main_thread_, isolate != nullptr);
   DCHECK_NOT_NULL(raw_name);
   DCHECK_NULL(scope_);
@@ -990,7 +993,7 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
       result = DefaultConstructor(raw_name, IsDerivedConstructor(kind),
                                   start_position, end_position);
     } else {
-      ZonePtrList<const AstRawString>* arguments_for_wrapped_function =
+      ZoneList<AstRawStringWrapper>* arguments_for_wrapped_function =
           info->is_wrapped_as_function()
               ? PrepareWrappedArguments(isolate, info, zone())
               : nullptr;
@@ -1062,7 +1065,7 @@ void Parser::ParseModuleItemList(ScopedPtrList<Statement>* body) {
   }
 }
 
-const AstRawString* Parser::ParseModuleSpecifier() {
+AstRawStringWrapper Parser::ParseModuleSpecifier() {
   // ModuleSpecifier :
   //    StringLiteral
 
@@ -1098,8 +1101,8 @@ ZoneChunkList<Parser::ExportClauseData>* Parser::ParseExportClause(
                                   flags().is_module())) {
       *reserved_loc = scanner()->location();
     }
-    const AstRawString* local_name = ParsePropertyName();
-    const AstRawString* export_name = nullptr;
+    AstRawStringWrapper local_name = ParsePropertyName();
+    AstRawStringWrapper export_name;
     Scanner::Location location = scanner()->location();
     if (CheckContextualKeyword(ast_value_factory()->as_string())) {
       export_name = ParsePropertyName();
@@ -1140,8 +1143,8 @@ ZonePtrList<const Parser::NamedImport>* Parser::ParseNamedImports(int pos) {
 
   auto result = zone()->New<ZonePtrList<const NamedImport>>(1, zone());
   while (peek() != Token::RBRACE) {
-    const AstRawString* import_name = ParsePropertyName();
-    const AstRawString* local_name = import_name;
+    AstRawStringWrapper import_name = ParsePropertyName();
+    AstRawStringWrapper local_name = import_name;
     Scanner::Location location = scanner()->location();
     // In the presence of 'as', the left-side of the 'as' can
     // be any IdentifierName. But without 'as', it must be a valid
@@ -1202,7 +1205,7 @@ Parser::ImportAssertions* Parser::ParseImportAssertClause() {
   Expect(Token::LBRACE);
 
   while (peek() != Token::RBRACE) {
-    const AstRawString* attribute_key = nullptr;
+    AstRawStringWrapper attribute_key;
     if (Check(Token::STRING)) {
       attribute_key = GetSymbol();
     } else {
@@ -1214,7 +1217,7 @@ Parser::ImportAssertions* Parser::ParseImportAssertClause() {
     Expect(Token::COLON);
     Expect(Token::STRING);
 
-    const AstRawString* attribute_value = GetSymbol();
+    AstRawStringWrapper attribute_value = GetSymbol();
 
     // Set the location to the whole "key: 'value'"" string, so that it makes
     // sense both for errors due to the key and errors due to the value.
@@ -1267,7 +1270,7 @@ void Parser::ParseImportDeclaration() {
   // 'import' ModuleSpecifier ';'
   if (tok == Token::STRING) {
     Scanner::Location specifier_loc = scanner()->peek_location();
-    const AstRawString* module_specifier = ParseModuleSpecifier();
+    AstRawStringWrapper module_specifier = ParseModuleSpecifier();
     const ImportAssertions* import_assertions = ParseImportAssertClause();
     ExpectSemicolon();
     module()->AddEmptyImport(module_specifier, import_assertions,
@@ -1276,7 +1279,7 @@ void Parser::ParseImportDeclaration() {
   }
 
   // Parse ImportedDefaultBinding if present.
-  const AstRawString* import_default_binding = nullptr;
+  AstRawStringWrapper import_default_binding;
   Scanner::Location import_default_binding_loc;
   if (tok != Token::MUL && tok != Token::LBRACE) {
     import_default_binding = ParseNonRestrictedIdentifier();
@@ -1286,7 +1289,7 @@ void Parser::ParseImportDeclaration() {
   }
 
   // Parse NameSpaceImport or NamedImports if present.
-  const AstRawString* module_namespace_binding = nullptr;
+  AstRawStringWrapper module_namespace_binding;
   Scanner::Location module_namespace_binding_loc;
   const ZonePtrList<const NamedImport>* named_imports = nullptr;
   if (import_default_binding == nullptr || Check(Token::COMMA)) {
@@ -1313,7 +1316,7 @@ void Parser::ParseImportDeclaration() {
 
   ExpectContextualKeyword(ast_value_factory()->from_string());
   Scanner::Location specifier_loc = scanner()->peek_location();
-  const AstRawString* module_specifier = ParseModuleSpecifier();
+  AstRawStringWrapper module_specifier = ParseModuleSpecifier();
   const ImportAssertions* import_assertions = ParseImportAssertClause();
   ExpectSemicolon();
 
@@ -1361,7 +1364,7 @@ Statement* Parser::ParseExportDefault() {
   Expect(Token::DEFAULT);
   Scanner::Location default_loc = scanner()->location();
 
-  ZonePtrList<const AstRawString> local_names(1, zone());
+  ZoneList<AstRawStringWrapper> local_names(1, zone());
   Statement* result = nullptr;
   switch (peek()) {
     case Token::FUNCTION:
@@ -1388,7 +1391,7 @@ Statement* Parser::ParseExportDefault() {
       Expression* value = ParseAssignmentExpression();
       SetFunctionName(value, ast_value_factory()->default_string());
 
-      const AstRawString* local_name =
+      AstRawStringWrapper local_name =
           ast_value_factory()->dot_default_string();
       local_names.Add(local_name, zone());
 
@@ -1418,7 +1421,7 @@ Statement* Parser::ParseExportDefault() {
   return result;
 }
 
-const AstRawString* Parser::NextInternalNamespaceExportName() {
+AstRawStringWrapper Parser::NextInternalNamespaceExportName() {
   const char* prefix = ".ns-export";
   std::string s(prefix);
   s.append(std::to_string(number_of_named_namespace_exports_++));
@@ -1435,7 +1438,7 @@ void Parser::ParseExportStar() {
     Scanner::Location loc = scanner()->location();
     ExpectContextualKeyword(ast_value_factory()->from_string());
     Scanner::Location specifier_loc = scanner()->peek_location();
-    const AstRawString* module_specifier = ParseModuleSpecifier();
+    AstRawStringWrapper module_specifier = ParseModuleSpecifier();
     const ImportAssertions* import_assertions = ParseImportAssertClause();
     ExpectSemicolon();
     module()->AddStarExport(module_specifier, import_assertions, loc,
@@ -1452,16 +1455,16 @@ void Parser::ParseExportStar() {
   //   import * as .x from "..."; export {.x as x};
 
   ExpectContextualKeyword(ast_value_factory()->as_string());
-  const AstRawString* export_name = ParsePropertyName();
+  AstRawStringWrapper export_name = ParsePropertyName();
   Scanner::Location export_name_loc = scanner()->location();
-  const AstRawString* local_name = NextInternalNamespaceExportName();
+  AstRawStringWrapper local_name = NextInternalNamespaceExportName();
   Scanner::Location local_name_loc = Scanner::Location::invalid();
   DeclareUnboundVariable(local_name, VariableMode::kConst, kCreatedInitialized,
                          pos);
 
   ExpectContextualKeyword(ast_value_factory()->from_string());
   Scanner::Location specifier_loc = scanner()->peek_location();
-  const AstRawString* module_specifier = ParseModuleSpecifier();
+  AstRawStringWrapper module_specifier = ParseModuleSpecifier();
   const ImportAssertions* import_assertions = ParseImportAssertClause();
   ExpectSemicolon();
 
@@ -1487,7 +1490,7 @@ Statement* Parser::ParseExportDeclaration() {
 
   Expect(Token::EXPORT);
   Statement* result = nullptr;
-  ZonePtrList<const AstRawString> names(1, zone());
+  ZoneList<AstRawStringWrapper> names(1, zone());
   Scanner::Location loc = scanner()->peek_location();
   switch (peek()) {
     case Token::DEFAULT:
@@ -1514,7 +1517,7 @@ Statement* Parser::ParseExportDeclaration() {
           ParseExportClause(&reserved_loc);
       if (CheckContextualKeyword(ast_value_factory()->from_string())) {
         Scanner::Location specifier_loc = scanner()->peek_location();
-        const AstRawString* module_specifier = ParseModuleSpecifier();
+        AstRawStringWrapper module_specifier = ParseModuleSpecifier();
         const ImportAssertions* import_assertions = ParseImportAssertClause();
         ExpectSemicolon();
 
@@ -1576,14 +1579,14 @@ Statement* Parser::ParseExportDeclaration() {
   loc.end_pos = scanner()->location().end_pos;
 
   SourceTextModuleDescriptor* descriptor = module();
-  for (const AstRawString* name : names) {
+  for (AstRawStringWrapper name : names) {
     descriptor->AddExport(name, name, loc, zone());
   }
 
   return result;
 }
 
-void Parser::DeclareUnboundVariable(const AstRawString* name, VariableMode mode,
+void Parser::DeclareUnboundVariable(AstRawStringWrapper name, VariableMode mode,
                                     InitializationFlag init, int pos) {
   bool was_added;
   Variable* var = DeclareVariable(name, NORMAL_VARIABLE, mode, init, scope(),
@@ -1593,7 +1596,7 @@ void Parser::DeclareUnboundVariable(const AstRawString* name, VariableMode mode,
   USE(var);
 }
 
-VariableProxy* Parser::DeclareBoundVariable(const AstRawString* name,
+VariableProxy* Parser::DeclareBoundVariable(AstRawStringWrapper name,
                                             VariableMode mode, int pos) {
   DCHECK_NOT_NULL(name);
   VariableProxy* proxy =
@@ -1616,7 +1619,7 @@ void Parser::DeclareAndBindVariable(VariableProxy* proxy, VariableKind kind,
   proxy->BindTo(var);
 }
 
-Variable* Parser::DeclareVariable(const AstRawString* name, VariableKind kind,
+Variable* Parser::DeclareVariable(AstRawStringWrapper name, VariableKind kind,
                                   VariableMode mode, InitializationFlag init,
                                   Scope* scope, bool* was_added, int begin,
                                   int end) {
@@ -1631,7 +1634,7 @@ Variable* Parser::DeclareVariable(const AstRawString* name, VariableKind kind,
   return declaration->var();
 }
 
-void Parser::Declare(Declaration* declaration, const AstRawString* name,
+void Parser::Declare(Declaration* declaration, AstRawStringWrapper name,
                      VariableKind variable_kind, VariableMode mode,
                      InitializationFlag init, Scope* scope, bool* was_added,
                      int var_begin_pos, int var_end_pos) {
@@ -1669,10 +1672,10 @@ Statement* Parser::BuildInitializationBlock(
   return factory()->NewBlock(true, statements);
 }
 
-Statement* Parser::DeclareFunction(const AstRawString* variable_name,
+Statement* Parser::DeclareFunction(AstRawStringWrapper variable_name,
                                    FunctionLiteral* function, VariableMode mode,
                                    VariableKind kind, int beg_pos, int end_pos,
-                                   ZonePtrList<const AstRawString>* names) {
+                                   ZoneList<AstRawStringWrapper>* names) {
   Declaration* declaration =
       factory()->NewFunctionDeclaration(function, beg_pos);
   bool was_added;
@@ -1695,9 +1698,9 @@ Statement* Parser::DeclareFunction(const AstRawString* variable_name,
   return factory()->EmptyStatement();
 }
 
-Statement* Parser::DeclareClass(const AstRawString* variable_name,
+Statement* Parser::DeclareClass(AstRawStringWrapper variable_name,
                                 Expression* value,
-                                ZonePtrList<const AstRawString>* names,
+                                ZoneList<AstRawStringWrapper>* names,
                                 int class_token_pos, int end_pos) {
   VariableProxy* proxy =
       DeclareBoundVariable(variable_name, VariableMode::kLet, class_token_pos);
@@ -1710,7 +1713,7 @@ Statement* Parser::DeclareClass(const AstRawString* variable_name,
       factory()->NewExpressionStatement(assignment, kNoSourcePosition));
 }
 
-Statement* Parser::DeclareNative(const AstRawString* name, int pos) {
+Statement* Parser::DeclareNative(AstRawStringWrapper name, int pos) {
   // Make sure that the function containing the native declaration
   // isn't lazily compiled. The extension structures are only
   // accessible while parsing the first time not when reparsing
@@ -1831,7 +1834,7 @@ Block* Parser::RewriteCatchPattern(CatchInfo* catch_info) {
   return factory()->NewBlock(true, init_statements);
 }
 
-void Parser::ReportVarRedeclarationIn(const AstRawString* name, Scope* scope) {
+void Parser::ReportVarRedeclarationIn(AstRawStringWrapper name, Scope* scope) {
   for (Declaration* decl : *scope->declarations()) {
     if (decl->var()->raw_name() == name) {
       int position = decl->position();
@@ -1980,7 +1983,7 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
                                               kNoSourcePosition));
 }
 
-void Parser::DeclareFunctionNameVar(const AstRawString* function_name,
+void Parser::DeclareFunctionNameVar(AstRawStringWrapper function_name,
                                     FunctionSyntaxKind function_syntax_kind,
                                     DeclarationScope* function_scope) {
   if (function_syntax_kind == FunctionSyntaxKind::kNamedExpression &&
@@ -2012,7 +2015,7 @@ Block* Parser::RewriteForVarInLegacy(const ForInfo& for_info) {
   if (!IsLexicalVariableMode(for_info.parsing_result.descriptor.mode) &&
       decl.initializer != nullptr && decl.pattern->IsVariableProxy()) {
     ++use_counts_[v8::Isolate::kForInInitializer];
-    const AstRawString* name = decl.pattern->AsVariableProxy()->raw_name();
+    AstRawStringWrapper name = decl.pattern->AsVariableProxy()->raw_name();
     VariableProxy* single_var = NewUnresolved(name);
     Block* init_block = factory()->NewBlock(2, true);
     init_block->statements()->Add(
@@ -2067,7 +2070,7 @@ Block* Parser::CreateForEachStatementTDZ(Block* init_block,
 
     init_block = factory()->NewBlock(1, false);
 
-    for (const AstRawString* bound_name : for_info.bound_names) {
+    for (AstRawStringWrapper bound_name : for_info.bound_names) {
       // TODO(adamk): This needs to be some sort of special
       // INTERNAL variable that's invisible to the debugger
       // but visible to everything else.
@@ -2128,11 +2131,11 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
   // Add statement: let/const x = i.
   outer_block->statements()->Add(init, zone());
 
-  const AstRawString* temp_name = ast_value_factory()->dot_for_string();
+  AstRawStringWrapper temp_name = ast_value_factory()->dot_for_string();
 
   // For each lexical variable x:
   //   make statement: temp_x = x.
-  for (const AstRawString* bound_name : for_info.bound_names) {
+  for (AstRawStringWrapper bound_name : for_info.bound_names) {
     VariableProxy* proxy = NewUnresolved(bound_name);
     Variable* temp = NewTemporary(temp_name);
     VariableProxy* temp_proxy = factory()->NewVariableProxy(temp);
@@ -2425,11 +2428,11 @@ void Parser::PrepareGeneratorVariables() {
 }
 
 FunctionLiteral* Parser::ParseFunctionLiteral(
-    const AstRawString* function_name, Scanner::Location function_name_location,
+    AstRawStringWrapper function_name, Scanner::Location function_name_location,
     FunctionNameValidity function_name_validity, FunctionKind kind,
     int function_token_pos, FunctionSyntaxKind function_syntax_kind,
     LanguageMode language_mode,
-    ZonePtrList<const AstRawString>* arguments_for_wrapped_function) {
+    ZoneList<AstRawStringWrapper>* arguments_for_wrapped_function) {
   // Function ::
   //   '(' FormalParameterList? ')' '{' FunctionBody '}'
   //
@@ -2643,7 +2646,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   return function_literal;
 }
 
-bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
+bool Parser::SkipFunction(AstRawStringWrapper function_name, FunctionKind kind,
                           FunctionSyntaxKind function_syntax_kind,
                           DeclarationScope* function_scope, int* num_parameters,
                           int* function_length,
@@ -2843,12 +2846,12 @@ Expression* Parser::BuildInitialYield(int pos, FunctionKind kind) {
 }
 
 void Parser::ParseFunction(
-    ScopedPtrList<Statement>* body, const AstRawString* function_name, int pos,
+    ScopedPtrList<Statement>* body, AstRawStringWrapper function_name, int pos,
     FunctionKind kind, FunctionSyntaxKind function_syntax_kind,
     DeclarationScope* function_scope, int* num_parameters, int* function_length,
     bool* has_duplicate_parameters, int* expected_property_count,
     int* suspend_count,
-    ZonePtrList<const AstRawString>* arguments_for_wrapped_function) {
+    ZoneList<AstRawStringWrapper>* arguments_for_wrapped_function) {
   FunctionParsingScope function_parsing_scope(this);
   ParsingModeScope mode(this, allow_lazy_ ? PARSE_LAZILY : PARSE_EAGERLY);
 
@@ -2873,7 +2876,7 @@ void Parser::ParseFunction(
       // For a function implicitly wrapped in function header and footer, the
       // function arguments are provided separately to the source, and are
       // declared directly here.
-      for (const AstRawString* arg : *arguments_for_wrapped_function) {
+      for (AstRawStringWrapper arg : *arguments_for_wrapped_function) {
         const bool is_rest = false;
         Expression* argument = ExpressionFromIdentifier(arg, kNoSourcePosition);
         AddFormalParameter(&formals, argument, NullExpression(),
@@ -2925,7 +2928,7 @@ void Parser::ParseFunction(
   *suspend_count = function_state.suspend_count();
 }
 
-void Parser::DeclareClassVariable(ClassScope* scope, const AstRawString* name,
+void Parser::DeclareClassVariable(ClassScope* scope, AstRawStringWrapper name,
                                   ClassInfo* class_info, int class_token_pos) {
 #ifdef DEBUG
   scope->SetScopeName(name);
@@ -2944,7 +2947,7 @@ void Parser::DeclareClassVariable(ClassScope* scope, const AstRawString* name,
 // TODO(gsathya): Ideally, this should just bypass scope analysis and
 // allocate a slot directly on the context. We should just store this
 // index in the AST, instead of storing the variable.
-Variable* Parser::CreateSyntheticContextVariable(const AstRawString* name) {
+Variable* Parser::CreateSyntheticContextVariable(AstRawStringWrapper name) {
   VariableProxy* proxy =
       DeclareBoundVariable(name, VariableMode::kConst, kNoSourcePosition);
   proxy->var()->ForceContextAllocation();
@@ -2954,7 +2957,7 @@ Variable* Parser::CreateSyntheticContextVariable(const AstRawString* name) {
 Variable* Parser::CreatePrivateNameVariable(ClassScope* scope,
                                             VariableMode mode,
                                             IsStaticFlag is_static_flag,
-                                            const AstRawString* name) {
+                                            AstRawStringWrapper name) {
   DCHECK_NOT_NULL(name);
   int begin = position();
   int end = end_position();
@@ -2992,7 +2995,7 @@ void Parser::DeclarePublicClassField(ClassScope* scope,
 }
 
 void Parser::DeclarePrivateClassMember(ClassScope* scope,
-                                       const AstRawString* property_name,
+                                       AstRawStringWrapper property_name,
                                        ClassLiteralProperty* property,
                                        ClassLiteralProperty::Kind kind,
                                        bool is_static, ClassInfo* class_info) {
@@ -3024,7 +3027,7 @@ void Parser::DeclarePrivateClassMember(ClassScope* scope,
 // following fields of class_info, as appropriate:
 //   - constructor
 //   - properties
-void Parser::DeclarePublicClassMethod(const AstRawString* class_name,
+void Parser::DeclarePublicClassMethod(AstRawStringWrapper class_name,
                                       ClassLiteralProperty* property,
                                       bool is_constructor,
                                       ClassInfo* class_info) {
@@ -3072,7 +3075,7 @@ FunctionLiteral* Parser::CreateInitializerFunction(
 //   - has_name_static_property
 //   - has_static_computed_names
 Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
-                                        const AstRawString* name,
+                                        AstRawStringWrapper name,
                                         ClassInfo* class_info, int pos,
                                         int end_pos) {
   DCHECK_NOT_NULL(block_scope);
@@ -3139,7 +3142,7 @@ void Parser::InsertShadowingVarBindingInitializers(Block* inner_block) {
         !decl->IsVariableDeclaration()) {
       continue;
     }
-    const AstRawString* name = decl->var()->raw_name();
+    AstRawStringWrapper name = decl->var()->raw_name();
     Variable* parameter = function_scope->LookupLocal(name);
     if (parameter == nullptr) continue;
     VariableProxy* to = NewUnresolved(name);
@@ -3245,12 +3248,12 @@ Parser::TemplateLiteralState Parser::OpenTemplateLiteral(int pos) {
 void Parser::AddTemplateSpan(TemplateLiteralState* state, bool should_cook,
                              bool tail) {
   int end = scanner()->location().end_pos - (tail ? 1 : 2);
-  const AstRawString* raw = scanner()->CurrentRawSymbol(ast_value_factory());
+  AstRawStringWrapper raw = scanner()->CurrentRawSymbol(ast_value_factory());
   if (should_cook) {
-    const AstRawString* cooked = scanner()->CurrentSymbol(ast_value_factory());
+    AstRawStringWrapper cooked = scanner()->CurrentSymbol(ast_value_factory());
     (*state)->AddTemplateSpan(cooked, raw, end, zone());
   } else {
-    (*state)->AddTemplateSpan(nullptr, raw, end, zone());
+    (*state)->AddTemplateSpan(AstRawStringWrapper(), raw, end, zone());
   }
 }
 
@@ -3263,8 +3266,8 @@ Expression* Parser::CloseTemplateLiteral(TemplateLiteralState* state, int start,
                                          Expression* tag) {
   TemplateLiteral* lit = *state;
   int pos = lit->position();
-  const ZonePtrList<const AstRawString>* cooked_strings = lit->cooked();
-  const ZonePtrList<const AstRawString>* raw_strings = lit->raw();
+  const ZoneList<AstRawStringWrapper>* cooked_strings = lit->cooked();
+  const ZoneList<AstRawStringWrapper>* raw_strings = lit->raw();
   const ZonePtrList<Expression>* expressions = lit->expressions();
   DCHECK_EQ(cooked_strings->length(), raw_strings->length());
   DCHECK_EQ(cooked_strings->length(), expressions->length() + 1);
@@ -3425,14 +3428,14 @@ void Parser::RewriteAsyncFunctionBody(ScopedPtrList<Statement>* body,
 }
 
 void Parser::SetFunctionNameFromPropertyName(LiteralProperty* property,
-                                             const AstRawString* name,
-                                             const AstRawString* prefix) {
+                                             AstRawStringWrapper name,
+                                             AstRawStringWrapper prefix) {
   if (has_error()) return;
   // Ensure that the function we are going to create has shared name iff
   // we are not going to set it later.
   if (property->NeedsSetFunctionName()) {
-    name = nullptr;
-    prefix = nullptr;
+    name = AstRawStringWrapper();
+    prefix = AstRawStringWrapper();
   } else {
     // If the property value is an anonymous function or an anonymous class or
     // a concise method or an accessor function which doesn't require the name
@@ -3448,8 +3451,8 @@ void Parser::SetFunctionNameFromPropertyName(LiteralProperty* property,
 }
 
 void Parser::SetFunctionNameFromPropertyName(ObjectLiteralProperty* property,
-                                             const AstRawString* name,
-                                             const AstRawString* prefix) {
+                                             AstRawStringWrapper name,
+                                             AstRawStringWrapper prefix) {
   // Ignore "__proto__" as a name when it's being used to set the [[Prototype]]
   // of an object literal.
   // See ES #sec-__proto__-property-names-in-object-initializers.
@@ -3468,8 +3471,8 @@ void Parser::SetFunctionNameFromIdentifierRef(Expression* value,
   SetFunctionName(value, identifier->AsVariableProxy()->raw_name());
 }
 
-void Parser::SetFunctionName(Expression* value, const AstRawString* name,
-                             const AstRawString* prefix) {
+void Parser::SetFunctionName(Expression* value, AstRawStringWrapper name,
+                             AstRawStringWrapper prefix) {
   if (!value->IsAnonymousFunctionDefinition() &&
       !value->IsConciseMethodDefinition() &&
       !value->IsAccessorFunctionDefinition()) {

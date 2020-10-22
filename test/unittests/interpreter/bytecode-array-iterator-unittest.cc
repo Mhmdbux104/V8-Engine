@@ -16,7 +16,7 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-class BytecodeArrayIteratorTest : public TestWithIsolateAndZone {
+class BytecodeArrayIteratorTest : public TestWithLocalIsolateAndZone {
  public:
   BytecodeArrayIteratorTest() = default;
   ~BytecodeArrayIteratorTest() override = default;
@@ -27,7 +27,8 @@ TEST_F(BytecodeArrayIteratorTest, IteratesBytecodeArray) {
   // with 0, 1 and 2 operands.
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 3, 3, &feedback_spec);
-  AstValueFactory ast_factory(zone(), isolate()->ast_string_constants(),
+  AstValueFactory ast_factory(local_isolate(), zone(),
+                              isolate()->ast_string_constants(),
                               HashSeed(isolate()));
   double heap_num_0 = 2.718;
   double heap_num_1 = 2.0 * Smi::kMaxValue;
@@ -39,7 +40,7 @@ TEST_F(BytecodeArrayIteratorTest, IteratesBytecodeArray) {
   RegisterList pair = BytecodeUtils::NewRegisterList(0, 2);
   RegisterList triple = BytecodeUtils::NewRegisterList(0, 3);
   Register param = Register::FromParameterIndex(2, builder.parameter_count());
-  const AstRawString* name = ast_factory.GetOneByteString("abc");
+  AstRawStringWrapper name = ast_factory.GetOneByteString("abc");
   uint32_t name_index = 2;
   uint32_t load_feedback_slot = feedback_spec.AddLoadICSlot().ToInt();
   uint32_t forin_feedback_slot = feedback_spec.AddForInSlot().ToInt();

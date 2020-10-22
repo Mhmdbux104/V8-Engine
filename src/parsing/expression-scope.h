@@ -46,7 +46,7 @@ class ExpressionScope {
   using ParserT = typename Types::Impl;
   using ExpressionT = typename Types::Expression;
 
-  VariableProxy* NewVariable(const AstRawString* name,
+  VariableProxy* NewVariable(AstRawStringWrapper name,
                              int pos = kNoSourcePosition) {
     VariableProxy* result = parser_->NewRawVariable(name, pos);
     if (CanBeExpression()) {
@@ -105,7 +105,7 @@ class ExpressionScope {
     variable_list->MergeInto(AsExpressionParsingScope()->variable_list());
   }
 
-  Variable* Declare(const AstRawString* name, int pos = kNoSourcePosition) {
+  Variable* Declare(AstRawStringWrapper name, int pos = kNoSourcePosition) {
     if (type_ == kParameterDeclaration) {
       return AsParameterDeclarationParsingScope()->Declare(name, pos);
     }
@@ -355,14 +355,14 @@ class VariableDeclarationParsingScope : public ExpressionScope<Types> {
   using ScopeType = typename ExpressionScopeT::ScopeType;
 
   VariableDeclarationParsingScope(ParserT* parser, VariableMode mode,
-                                  ZonePtrList<const AstRawString>* names)
+                                  ZoneList<AstRawStringWrapper>* names)
       : ExpressionScopeT(parser, IsLexicalVariableMode(mode)
                                      ? ExpressionScopeT::kLexicalDeclaration
                                      : ExpressionScopeT::kVarDeclaration),
         mode_(mode),
         names_(names) {}
 
-  Variable* Declare(const AstRawString* name, int pos) {
+  Variable* Declare(AstRawStringWrapper name, int pos) {
     VariableKind kind = NORMAL_VARIABLE;
     bool was_added;
     Variable* var = this->parser()->DeclareVariable(
@@ -412,7 +412,7 @@ class VariableDeclarationParsingScope : public ExpressionScope<Types> {
   static const int kMaxNumFunctionLocals = (1 << 23) - 1;
 
   VariableMode mode_;
-  ZonePtrList<const AstRawString>* names_;
+  ZoneList<AstRawStringWrapper>* names_;
 
   DISALLOW_COPY_AND_ASSIGN(VariableDeclarationParsingScope);
 };
@@ -427,7 +427,7 @@ class ParameterDeclarationParsingScope : public ExpressionScope<Types> {
   explicit ParameterDeclarationParsingScope(ParserT* parser)
       : ExpressionScopeT(parser, ExpressionScopeT::kParameterDeclaration) {}
 
-  Variable* Declare(const AstRawString* name, int pos) {
+  Variable* Declare(AstRawStringWrapper name, int pos) {
     VariableKind kind = PARAMETER_VARIABLE;
     VariableMode mode = VariableMode::kVar;
     bool was_added;

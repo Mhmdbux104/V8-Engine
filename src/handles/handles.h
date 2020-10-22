@@ -122,6 +122,7 @@ class Handle final : public HandleBase {
 
   // Allocate a new handle for the object, do not canonicalize.
   V8_INLINE static Handle<T> New(T object, Isolate* isolate);
+  V8_INLINE static Handle<T> New(T object, LocalIsolate* isolate);
 
   // Constructor for handling automatic up casting.
   // Ex. Handle<JSFunction> can be passed when Handle<Object> is expected.

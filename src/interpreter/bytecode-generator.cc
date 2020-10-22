@@ -874,12 +874,12 @@ class BytecodeGenerator::FeedbackSlotCache : public ZoneObject {
   void Put(SlotKind slot_kind, AstNode* node, int slot_index) {
     PutImpl(slot_kind, 0, node, slot_index);
   }
-  void Put(SlotKind slot_kind, int variable_index, const AstRawString* name,
+  void Put(SlotKind slot_kind, int variable_index, AstRawStringWrapper name,
            int slot_index) {
-    PutImpl(slot_kind, variable_index, name, slot_index);
+    PutImpl(slot_kind, variable_index, name.location(), slot_index);
   }
-  void Put(SlotKind slot_kind, const AstRawString* name, int slot_index) {
-    PutImpl(slot_kind, 0, name, slot_index);
+  void Put(SlotKind slot_kind, AstRawStringWrapper name, int slot_index) {
+    PutImpl(slot_kind, 0, name.location(), slot_index);
   }
 
   int Get(SlotKind slot_kind, Variable* variable) const {
@@ -889,11 +889,11 @@ class BytecodeGenerator::FeedbackSlotCache : public ZoneObject {
     return GetImpl(slot_kind, 0, node);
   }
   int Get(SlotKind slot_kind, int variable_index,
-          const AstRawString* name) const {
-    return GetImpl(slot_kind, variable_index, name);
+          AstRawStringWrapper name) const {
+    return GetImpl(slot_kind, variable_index, name.location());
   }
-  int Get(SlotKind slot_kind, const AstRawString* name) const {
-    return GetImpl(slot_kind, 0, name);
+  int Get(SlotKind slot_kind, AstRawStringWrapper name) const {
+    return GetImpl(slot_kind, 0, name.location());
   }
 
  private:
@@ -1275,9 +1275,7 @@ bool NeedsContextInitialization(DeclarationScope* scope) {
 }  // namespace
 
 void BytecodeGenerator::GenerateBytecode(uintptr_t stack_limit) {
-  DisallowHeapAllocation no_allocation;
-  DisallowHandleAllocation no_handles;
-  DisallowHandleDereference no_deref;
+  DisallowHeapAccessIf no_gc(!FLAG_finalize_streaming_on_background);
 
   InitializeAstVisitor(stack_limit);
 
@@ -1941,7 +1939,7 @@ void BytecodeGenerator::VisitForStatement(ForStatement* stmt) {
 
 void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
   if (stmt->subject()->IsNullLiteral() ||
-      stmt->subject()->IsUndefinedLiteral()) {
+      stmt->subject()->IsUndefinedLiteral(ast_string_constants())) {
     // ForIn generates lots of code, skip if it wouldn't produce any effects.
     return;
   }
@@ -2178,7 +2176,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
   // in computed property keys throw.
   if (expr->scope()->brand() != nullptr) {
     Register brand = register_allocator()->NewRegister();
-    const AstRawString* class_name =
+    AstRawStringWrapper class_name =
         expr->scope()->class_variable() != nullptr
             ? expr->scope()->class_variable()->raw_name()
             : ast_string_constants()->empty_string();
@@ -2482,7 +2480,7 @@ void BytecodeGenerator::VisitInitializeClassMembersStatement(
 void BytecodeGenerator::BuildInvalidPropertyAccess(MessageTemplate tmpl,
                                                    Property* property) {
   RegisterAllocationScope register_scope(this);
-  const AstRawString* name = property->key()->AsVariableProxy()->raw_name();
+  AstRawStringWrapper name = property->key()->AsVariableProxy()->raw_name();
   RegisterList args = register_allocator()->NewRegisterList(2);
   builder()
       ->LoadLiteral(Smi::FromEnum(tmpl))
@@ -3403,7 +3401,7 @@ void BytecodeGenerator::BuildVariableAssignment(
 
 void BytecodeGenerator::BuildLoadNamedProperty(const Expression* object_expr,
                                                Register object,
-                                               const AstRawString* name) {
+                                               AstRawStringWrapper name) {
   if (ShouldOptimizeAsOneShot()) {
     builder()->LoadNamedPropertyNoFeedback(object, name);
   } else {
@@ -3414,7 +3412,7 @@ void BytecodeGenerator::BuildLoadNamedProperty(const Expression* object_expr,
 
 void BytecodeGenerator::BuildStoreNamedProperty(const Expression* object_expr,
                                                 Register object,
-                                                const AstRawString* name) {
+                                                AstRawStringWrapper name) {
   Register value;
   if (!execution_result()->IsEffect()) {
     value = register_allocator()->NewRegister();
@@ -3438,13 +3436,13 @@ void BytecodeGenerator::BuildStoreNamedProperty(const Expression* object_expr,
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::NonProperty(Expression* expr) {
   return AssignmentLhsData(NON_PROPERTY, expr, RegisterList(), Register(),
-                           Register(), nullptr, nullptr);
+                           Register(), nullptr, AstRawStringWrapper());
 }
 // static
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::NamedProperty(Expression* object_expr,
                                                     Register object,
-                                                    const AstRawString* name) {
+                                                    AstRawStringWrapper name) {
   return AssignmentLhsData(NAMED_PROPERTY, nullptr, RegisterList(), object,
                            Register(), object_expr, name);
 }
@@ -3453,28 +3451,30 @@ BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::KeyedProperty(Register object,
                                                     Register key) {
   return AssignmentLhsData(KEYED_PROPERTY, nullptr, RegisterList(), object, key,
-                           nullptr, nullptr);
+                           nullptr, AstRawStringWrapper());
 }
 // static
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::NamedSuperProperty(
     RegisterList super_property_args) {
   return AssignmentLhsData(NAMED_SUPER_PROPERTY, nullptr, super_property_args,
-                           Register(), Register(), nullptr, nullptr);
+                           Register(), Register(), nullptr,
+                           AstRawStringWrapper());
 }
 // static
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::PrivateMethodOrAccessor(
     AssignType type, Property* property) {
   return AssignmentLhsData(type, property, RegisterList(), Register(),
-                           Register(), nullptr, nullptr);
+                           Register(), nullptr, AstRawStringWrapper());
 }
 // static
 BytecodeGenerator::AssignmentLhsData
 BytecodeGenerator::AssignmentLhsData::KeyedSuperProperty(
     RegisterList super_property_args) {
   return AssignmentLhsData(KEYED_SUPER_PROPERTY, nullptr, super_property_args,
-                           Register(), Register(), nullptr, nullptr);
+                           Register(), Register(), nullptr,
+                           AstRawStringWrapper());
 }
 
 BytecodeGenerator::AssignmentLhsData BytecodeGenerator::PrepareAssignmentLhs(
@@ -3490,7 +3490,7 @@ BytecodeGenerator::AssignmentLhsData BytecodeGenerator::PrepareAssignmentLhs(
     case NAMED_PROPERTY: {
       AccumulatorPreservingScope scope(this, accumulator_preserving_mode);
       Register object = VisitForRegisterValue(property->obj());
-      const AstRawString* name =
+      AstRawStringWrapper name =
           property->key()->AsLiteral()->AsRawPropertyName();
       return AssignmentLhsData::NamedProperty(property->obj(), object, name);
     }
@@ -3932,7 +3932,7 @@ void BytecodeGenerator::BuildDestructuringObjectAssignment(
     //
     // The RHS is accessed using the key either by LoadNamedProperty (if
     // value_name is valid) or by LoadKeyedProperty (otherwise).
-    const AstRawString* value_name = nullptr;
+    AstRawStringWrapper value_name;
     Register value_key;
 
     if (pattern_property->kind() != ObjectLiteralProperty::Kind::SPREAD) {
@@ -4401,7 +4401,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
         STATIC_ASSERT(JSGeneratorObject::kReturn == 1);
         builder()->Bind(switch_jump_table, JSGeneratorObject::kReturn);
         {
-          const AstRawString* return_string =
+          AstRawStringWrapper return_string =
               ast_string_constants()->return_string();
           BytecodeLabels no_return_method(zone());
 
@@ -4422,7 +4422,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
         STATIC_ASSERT(JSGeneratorObject::kThrow == 2);
         builder()->Bind(switch_jump_table, JSGeneratorObject::kThrow);
         {
-          const AstRawString* throw_string =
+          AstRawStringWrapper throw_string =
               ast_string_constants()->throw_string();
           BytecodeLabels no_throw_method(zone());
           BuildCallIteratorMethod(iterator.object(), throw_string,
@@ -4601,7 +4601,7 @@ void BytecodeGenerator::VisitPropertyLoad(Register obj, Property* property) {
       UNREACHABLE();
     case NAMED_PROPERTY: {
       builder()->SetExpressionPosition(property);
-      const AstRawString* name =
+      AstRawStringWrapper name =
           property->key()->AsLiteral()->AsRawPropertyName();
       BuildLoadNamedProperty(property->obj(), obj, name);
       break;
@@ -5273,7 +5273,7 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
   // Evaluate LHS expression and get old value.
   Register object, key, old_value;
   RegisterList super_property_args;
-  const AstRawString* name;
+  AstRawStringWrapper name;
   switch (assign_type) {
     case NON_PROPERTY: {
       VariableProxy* proxy = expr->expression()->AsVariableProxy();
@@ -5513,7 +5513,8 @@ void BytecodeGenerator::VisitCompareOperation(CompareOperation* expr) {
     } else {
       builder()->CompareTypeOf(literal_flag);
     }
-  } else if (expr->IsLiteralCompareUndefined(&sub_expr)) {
+  } else if (expr->IsLiteralCompareUndefined(ast_string_constants(),
+                                             &sub_expr)) {
     VisitForAccumulatorValue(sub_expr);
     builder()->SetExpressionPosition(expr);
     BuildLiteralCompareNil(expr->op(), BytecodeArrayBuilder::kUndefinedValue);
@@ -5718,7 +5719,7 @@ void BytecodeGenerator::BuildIteratorNext(const IteratorRecord& iterator,
 }
 
 void BytecodeGenerator::BuildCallIteratorMethod(Register iterator,
-                                                const AstRawString* method_name,
+                                                AstRawStringWrapper method_name,
                                                 RegisterList receiver_and_args,
                                                 BytecodeLabel* if_called,
                                                 BytecodeLabels* if_notcalled) {
@@ -5772,7 +5773,7 @@ void BytecodeGenerator::VisitGetTemplateObject(GetTemplateObject* expr) {
 }
 
 void BytecodeGenerator::VisitTemplateLiteral(TemplateLiteral* expr) {
-  const ZonePtrList<const AstRawString>& parts = *expr->string_parts();
+  const ZoneList<AstRawStringWrapper>& parts = *expr->string_parts();
   const ZonePtrList<Expression>& substitutions = *expr->substitutions();
   // Template strings with no substitutions are turned into StringLiterals.
   DCHECK_GT(substitutions.length(), 0);
@@ -5954,11 +5955,11 @@ bool BytecodeGenerator::VisitLogicalAndSubExpression(Expression* expr,
 bool BytecodeGenerator::VisitNullishSubExpression(Expression* expr,
                                                   BytecodeLabels* end_labels,
                                                   int coverage_slot) {
-  if (expr->IsLiteralButNotNullOrUndefined()) {
+  if (expr->IsLiteralButNotNullOrUndefined(ast_string_constants())) {
     VisitForAccumulatorValue(expr);
     end_labels->Bind(builder());
     return true;
-  } else if (!expr->IsNullOrUndefinedLiteral()) {
+  } else if (!expr->IsNullOrUndefinedLiteral(ast_string_constants())) {
     VisitForAccumulatorValue(expr);
     BytecodeLabel is_null_or_undefined;
     builder()
@@ -6103,10 +6104,11 @@ void BytecodeGenerator::VisitNullishExpression(BinaryOperation* binop) {
 
   if (execution_result()->IsTest()) {
     TestResultScope* test_result = execution_result()->AsTest();
-    if (left->IsLiteralButNotNullOrUndefined() && left->ToBooleanIsTrue()) {
+    if (left->IsLiteralButNotNullOrUndefined(ast_string_constants()) &&
+        left->ToBooleanIsTrue()) {
       builder()->Jump(test_result->NewThenLabel());
-    } else if (left->IsNullOrUndefinedLiteral() &&
-               right->IsNullOrUndefinedLiteral()) {
+    } else if (left->IsNullOrUndefinedLiteral(ast_string_constants()) &&
+               right->IsNullOrUndefinedLiteral(ast_string_constants())) {
       BuildIncrementBlockCoverageCounterIfEnabled(right_coverage_slot);
       builder()->Jump(test_result->NewElseLabel());
     } else {
@@ -6131,7 +6133,8 @@ void BytecodeGenerator::VisitNaryNullishExpression(NaryOperation* expr) {
 
   if (execution_result()->IsTest()) {
     TestResultScope* test_result = execution_result()->AsTest();
-    if (first->IsLiteralButNotNullOrUndefined() && first->ToBooleanIsTrue()) {
+    if (first->IsLiteralButNotNullOrUndefined(ast_string_constants()) &&
+        first->ToBooleanIsTrue()) {
       builder()->Jump(test_result->NewThenLabel());
     } else {
       VisitNaryLogicalTest(Token::NULLISH, expr, &coverage_slots);
@@ -6581,7 +6584,7 @@ FeedbackSlot BytecodeGenerator::GetCachedStoreGlobalICSlot(
 }
 
 FeedbackSlot BytecodeGenerator::GetCachedLoadICSlot(const Expression* expr,
-                                                    const AstRawString* name) {
+                                                    AstRawStringWrapper name) {
   DCHECK(!expr->IsSuperPropertyReference());
   if (!FLAG_ignition_share_named_property_feedback) {
     return feedback_spec()->AddLoadICSlot();
@@ -6604,7 +6607,7 @@ FeedbackSlot BytecodeGenerator::GetCachedLoadICSlot(const Expression* expr,
 }
 
 FeedbackSlot BytecodeGenerator::GetCachedLoadSuperICSlot(
-    const AstRawString* name) {
+    AstRawStringWrapper name) {
   if (!FLAG_ignition_share_named_property_feedback) {
     return feedback_spec()->AddLoadICSlot();
   }
@@ -6621,7 +6624,7 @@ FeedbackSlot BytecodeGenerator::GetCachedLoadSuperICSlot(
 }
 
 FeedbackSlot BytecodeGenerator::GetCachedStoreICSlot(const Expression* expr,
-                                                     const AstRawString* name) {
+                                                     AstRawStringWrapper name) {
   if (!FLAG_ignition_share_named_property_feedback) {
     return feedback_spec()->AddStoreICSlot(language_mode());
   }

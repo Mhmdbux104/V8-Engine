@@ -113,9 +113,15 @@ class ReplacementStringBuilder {
   bool is_one_byte_;
 };
 
-class IncrementalStringBuilder {
+template <typename LocalIsolate>
+class IncrementalStringBuilderBase;
+
+using IncrementalStringBuilder = IncrementalStringBuilderBase<Isolate>;
+
+template <typename LocalIsolate>
+class IncrementalStringBuilderBase {
  public:
-  explicit IncrementalStringBuilder(Isolate* isolate);
+  explicit IncrementalStringBuilderBase(LocalIsolate* isolate);
 
   V8_INLINE String::Encoding CurrentEncoding() { return encoding_; }
 
@@ -257,7 +263,7 @@ class IncrementalStringBuilder {
   };
 
  private:
-  Factory* factory() { return isolate_->factory(); }
+  auto factory() { return isolate_->factory(); }
 
   V8_INLINE Handle<String> accumulator() { return accumulator_; }
 
@@ -292,7 +298,7 @@ class IncrementalStringBuilder {
   static const int kPartLengthGrowthFactor = 2;
   static const int kIntToCStringBufferSize = 100;
 
-  Isolate* isolate_;
+  LocalIsolate* isolate_;
   String::Encoding encoding_;
   bool overflowed_;
   int part_length_;
@@ -301,8 +307,9 @@ class IncrementalStringBuilder {
   Handle<String> current_part_;
 };
 
+template <typename LocalIsolate>
 template <typename SrcChar, typename DestChar>
-void IncrementalStringBuilder::Append(SrcChar c) {
+void IncrementalStringBuilderBase<LocalIsolate>::Append(SrcChar c) {
   DCHECK_EQ(encoding_ == String::ONE_BYTE_ENCODING, sizeof(DestChar) == 1);
   if (sizeof(DestChar) == 1) {
     DCHECK_EQ(String::ONE_BYTE_ENCODING, encoding_);

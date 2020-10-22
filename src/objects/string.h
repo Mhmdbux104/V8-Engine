@@ -205,9 +205,7 @@ class String : public TorqueGeneratedString<String, Name> {
   // Degenerate cons strings are handled specially by the garbage
   // collector (see IsShortcutCandidate).
 
-  static inline Handle<String> Flatten(
-      Isolate* isolate, Handle<String> string,
-      AllocationType allocation = AllocationType::kYoung);
+  template <typename LocalIsolate>
   static inline Handle<String> Flatten(
       LocalIsolate* isolate, Handle<String> string,
       AllocationType allocation = AllocationType::kYoung);
@@ -483,8 +481,10 @@ class String : public TorqueGeneratedString<String, Name> {
   friend class StringTableInsertionKey;
   friend class InternalizedStringKey;
 
+  template <typename LocalIsolate>
   V8_EXPORT_PRIVATE static Handle<String> SlowFlatten(
-      Isolate* isolate, Handle<ConsString> cons, AllocationType allocation);
+      LocalIsolate* isolate, Handle<ConsString> cons,
+      AllocationType allocation);
 
   // Slow case of String::Equals.  This implementation works on any strings
   // but it is most efficient on strings that are almost flat.

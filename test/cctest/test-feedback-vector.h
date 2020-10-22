@@ -56,11 +56,6 @@ Handle<FeedbackVector> NewFeedbackVector(Isolate* isolate, Spec* spec) {
                              &is_compiled_scope);
 }
 
-template <typename Spec>
-Handle<FeedbackMetadata> NewFeedbackMetadata(Isolate* isolate, Spec* spec) {
-  return FeedbackMetadata::New(isolate, spec);
-}
-
 }  // namespace internal
 }  // namespace v8
 

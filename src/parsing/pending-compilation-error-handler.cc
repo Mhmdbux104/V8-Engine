@@ -86,7 +86,7 @@ void PendingCompilationErrorHandler::ReportMessageAt(int start_position,
 void PendingCompilationErrorHandler::ReportMessageAt(int start_position,
                                                      int end_position,
                                                      MessageTemplate message,
-                                                     const AstRawString* arg) {
+                                                     AstRawStringWrapper arg) {
   if (has_pending_error_) return;
   has_pending_error_ = true;
 

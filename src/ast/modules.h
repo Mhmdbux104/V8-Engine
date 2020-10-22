@@ -27,8 +27,8 @@ class SourceTextModuleDescriptor : public ZoneObject {
         regular_imports_(zone) {}
 
   using ImportAssertions =
-      ZoneMap<const AstRawString*,
-              std::pair<const AstRawString*, Scanner::Location>>;
+      ZoneMap<AstRawStringWrapper,
+              std::pair<AstRawStringWrapper, Scanner::Location>>;
 
   // The following Add* methods are high-level convenience functions for use by
   // the parser.
@@ -36,16 +36,16 @@ class SourceTextModuleDescriptor : public ZoneObject {
   // import x from "foo.js";
   // import {x} from "foo.js";
   // import {x as y} from "foo.js";
-  void AddImport(const AstRawString* import_name,
-                 const AstRawString* local_name,
-                 const AstRawString* module_request,
+  void AddImport(AstRawStringWrapper import_name,
+                 AstRawStringWrapper local_name,
+                 AstRawStringWrapper module_request,
                  const ImportAssertions* import_assertions,
                  const Scanner::Location loc,
                  const Scanner::Location specifier_loc, Zone* zone);
 
   // import * as x from "foo.js";
-  void AddStarImport(const AstRawString* local_name,
-                     const AstRawString* module_request,
+  void AddStarImport(AstRawStringWrapper local_name,
+                     AstRawStringWrapper module_request,
                      const ImportAssertions* import_assertions,
                      const Scanner::Location loc,
                      const Scanner::Location specifier_loc, Zone* zone);
@@ -53,7 +53,7 @@ class SourceTextModuleDescriptor : public ZoneObject {
   // import "foo.js";
   // import {} from "foo.js";
   // export {} from "foo.js";  (sic!)
-  void AddEmptyImport(const AstRawString* module_request,
+  void AddEmptyImport(AstRawStringWrapper module_request,
                       const ImportAssertions* import_assertions,
                       const Scanner::Location specifier_loc);
 
@@ -62,21 +62,21 @@ class SourceTextModuleDescriptor : public ZoneObject {
   // export VariableStatement
   // export Declaration
   // export default ...
-  void AddExport(
-    const AstRawString* local_name, const AstRawString* export_name,
-    const Scanner::Location loc, Zone* zone);
+  void AddExport(AstRawStringWrapper local_name,
+                 AstRawStringWrapper export_name, const Scanner::Location loc,
+                 Zone* zone);
 
   // export {x} from "foo.js";
   // export {x as y} from "foo.js";
-  void AddExport(const AstRawString* export_name,
-                 const AstRawString* import_name,
-                 const AstRawString* module_request,
+  void AddExport(AstRawStringWrapper export_name,
+                 AstRawStringWrapper import_name,
+                 AstRawStringWrapper module_request,
                  const ImportAssertions* import_assertions,
                  const Scanner::Location loc,
                  const Scanner::Location specifier_loc, Zone* zone);
 
   // export * from "foo.js";
-  void AddStarExport(const AstRawString* module_request,
+  void AddStarExport(AstRawStringWrapper module_request,
                      const ImportAssertions* import_assertions,
                      const Scanner::Location loc,
                      const Scanner::Location specifier_loc, Zone* zone);
@@ -88,9 +88,9 @@ class SourceTextModuleDescriptor : public ZoneObject {
 
   struct Entry : public ZoneObject {
     Scanner::Location location;
-    const AstRawString* export_name;
-    const AstRawString* local_name;
-    const AstRawString* import_name;
+    AstRawStringWrapper export_name;
+    AstRawStringWrapper local_name;
+    AstRawStringWrapper import_name;
 
     // The module_request value records the order in which modules are
     // requested. It also functions as an index into the SourceTextModuleInfo's
@@ -110,9 +110,9 @@ class SourceTextModuleDescriptor : public ZoneObject {
     // TODO(neis): Remove local_name component?
     explicit Entry(Scanner::Location loc)
         : location(loc),
-          export_name(nullptr),
-          local_name(nullptr),
-          import_name(nullptr),
+          export_name(),
+          local_name(),
+          import_name(),
           module_request(-1),
           cell_index(0) {}
 
@@ -132,15 +132,15 @@ class SourceTextModuleDescriptor : public ZoneObject {
   // Custom content-based comparer for the below maps, to keep them stable
   // across parses.
   struct V8_EXPORT_PRIVATE AstRawStringComparer {
-    bool operator()(const AstRawString* lhs, const AstRawString* rhs) const;
+    bool operator()(AstRawStringWrapper lhs, AstRawStringWrapper rhs) const;
   };
 
   using ModuleRequestMap =
-      ZoneMap<const AstRawString*, ModuleRequest, AstRawStringComparer>;
+      ZoneMap<AstRawStringWrapper, ModuleRequest, AstRawStringComparer>;
   using RegularExportMap =
-      ZoneMultimap<const AstRawString*, Entry*, AstRawStringComparer>;
+      ZoneMultimap<AstRawStringWrapper, Entry*, AstRawStringComparer>;
   using RegularImportMap =
-      ZoneMap<const AstRawString*, Entry*, AstRawStringComparer>;
+      ZoneMap<AstRawStringWrapper, Entry*, AstRawStringComparer>;
 
   // Module requests.
   const ModuleRequestMap& module_requests() const { return module_requests_; }
@@ -232,7 +232,7 @@ class SourceTextModuleDescriptor : public ZoneObject {
   // Assign a cell_index of 0 to anything else.
   void AssignCellIndices();
 
-  int AddModuleRequest(const AstRawString* specifier,
+  int AddModuleRequest(AstRawStringWrapper specifier,
                        Scanner::Location specifier_loc) {
     DCHECK_NOT_NULL(specifier);
     int module_requests_count = static_cast<int>(module_requests_.size());

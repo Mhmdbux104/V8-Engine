@@ -163,7 +163,7 @@ class V8_EXPORT_PRIVATE UnoptimizedCompileState {
       DCHECK_NOT_NULL(dispatcher_);
     }
 
-    void Enqueue(ParseInfo* outer_parse_info, const AstRawString* function_name,
+    void Enqueue(ParseInfo* outer_parse_info, AstRawStringWrapper function_name,
                  FunctionLiteral* literal);
 
     using EnqueuedJobsIterator =
@@ -226,7 +226,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
 
   // Either returns the ast-value-factory associcated with this ParseInfo, or
   // creates and returns a new factory if none exists.
-  AstValueFactory* GetOrCreateAstValueFactory();
+  AstValueFactory* GetOrCreateAstValueFactory(LocalIsolate* local_isolate);
 
   Zone* zone() const { return zone_.get(); }
 
@@ -291,8 +291,8 @@ class V8_EXPORT_PRIVATE ParseInfo {
     return ast_value_factory_.get();
   }
 
-  const AstRawString* function_name() const { return function_name_; }
-  void set_function_name(const AstRawString* function_name) {
+  AstRawStringWrapper function_name() const { return function_name_; }
+  void set_function_name(AstRawStringWrapper function_name) {
     function_name_ = function_name;
   }
 
@@ -345,7 +345,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
   std::unique_ptr<Utf16CharacterStream> character_stream_;
   std::unique_ptr<ConsumedPreparseData> consumed_preparse_data_;
   std::unique_ptr<AstValueFactory> ast_value_factory_;
-  const AstRawString* function_name_;
+  AstRawStringWrapper function_name_;
   RuntimeCallStats* runtime_call_stats_;
   SourceRangeMap* source_range_map_;  // Used when block coverage is enabled.
 

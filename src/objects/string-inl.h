@@ -392,7 +392,8 @@ const Char* String::GetChars(const DisallowHeapAllocation& no_gc) {
              : CharTraits<Char>::String::cast(*this).GetChars(no_gc);
 }
 
-Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
+template <typename LocalIsolate>
+Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
                                AllocationType allocation) {
   if (string->IsConsString()) {
     Handle<ConsString> cons = Handle<ConsString>::cast(string);
@@ -406,13 +407,6 @@ Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
     string = handle(Handle<ThinString>::cast(string)->actual(), isolate);
     DCHECK(!string->IsConsString());
   }
-  return string;
-}
-
-Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
-                               AllocationType allocation) {
-  // We should never pass non-flat strings to String::Flatten when off-thread.
-  DCHECK(string->IsFlat());
   return string;
 }
 

@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "src/ast/ast-value-factory.h"
 #include "src/base/macros.h"
 #include "src/utils/pointer-with-payload.h"
 
@@ -64,12 +65,12 @@ class FuncNameInferrer {
   bool IsOpen() const { return scope_depth_ > 0; }
 
   // Pushes an enclosing the name of enclosing function onto names stack.
-  void PushEnclosingName(const AstRawString* name);
+  void PushEnclosingName(AstRawStringWrapper name);
 
   // Pushes an encountered name onto names stack when in collection state.
-  void PushLiteralName(const AstRawString* name);
+  void PushLiteralName(AstRawStringWrapper name);
 
-  void PushVariableName(const AstRawString* name);
+  void PushVariableName(AstRawStringWrapper name);
 
   // Adds a function to infer name for.
   void AddFunction(FunctionLiteral* func_to_infer) {
@@ -99,12 +100,12 @@ class FuncNameInferrer {
   struct Name {
     // Needed for names_stack_.resize()
     Name() { UNREACHABLE(); }
-    Name(const AstRawString* name, NameType type)
-        : name_and_type_(name, type) {}
+    Name(AstRawStringWrapper name, NameType type)
+        : name_and_type_(name.location(), type) {}
 
-    PointerWithPayload<const AstRawString, NameType, 2> name_and_type_;
-    inline const AstRawString* name() const {
-      return name_and_type_.GetPointer();
+    PointerWithPayload<const void, NameType, 2> name_and_type_;
+    inline AstRawStringWrapper name() const {
+      return AstRawStringWrapper::FromLocation(name_and_type_.GetPointer());
     }
     inline NameType type() const { return name_and_type_.GetPayload(); }
   };

@@ -69,15 +69,16 @@ class CompilerDispatcherTest : public TestWithNativeContext {
   static base::Optional<CompilerDispatcher::JobId> EnqueueUnoptimizedCompileJob(
       CompilerDispatcher* dispatcher, Isolate* isolate,
       Handle<SharedFunctionInfo> shared) {
+    DCHECK(!FLAG_finalize_streaming_on_background);
     UnoptimizedCompileState state(isolate);
     std::unique_ptr<ParseInfo> outer_parse_info =
         test::OuterParseInfoForShared(isolate, shared, &state);
     AstValueFactory* ast_value_factory =
-        outer_parse_info->GetOrCreateAstValueFactory();
+        outer_parse_info->GetOrCreateAstValueFactory(nullptr);
     AstNodeFactory ast_node_factory(ast_value_factory,
                                     outer_parse_info->zone());
 
-    const AstRawString* function_name =
+    AstRawStringWrapper function_name =
         ast_value_factory->GetOneByteString("f");
     DeclarationScope* script_scope =
         outer_parse_info->zone()->New<DeclarationScope>(
@@ -97,8 +98,8 @@ class CompilerDispatcherTest : public TestWithNativeContext {
             FunctionLiteral::kShouldEagerCompile, shared->StartPosition(), true,
             shared->function_literal_id(), nullptr);
 
-    return dispatcher->Enqueue(outer_parse_info.get(), function_name,
-                               function_literal);
+    return dispatcher->Enqueue(outer_parse_info.get(),
+                               function_name.ast_string(), function_literal);
   }
 
  private:
@@ -324,12 +325,14 @@ class MockPlatform : public v8::Platform {
 }  // namespace
 
 TEST_F(CompilerDispatcherTest, Construct) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
   dispatcher.AbortAll();
 }
 
 TEST_F(CompilerDispatcherTest, IsEnqueued) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -359,6 +362,7 @@ TEST_F(CompilerDispatcherTest, IsEnqueued) {
 }
 
 TEST_F(CompilerDispatcherTest, FinishNow) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -382,6 +386,7 @@ TEST_F(CompilerDispatcherTest, FinishNow) {
 }
 
 TEST_F(CompilerDispatcherTest, CompileAndFinalize) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -417,6 +422,7 @@ TEST_F(CompilerDispatcherTest, CompileAndFinalize) {
 }
 
 TEST_F(CompilerDispatcherTest, IdleTaskNoIdleTime) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -459,6 +465,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskNoIdleTime) {
 }
 
 TEST_F(CompilerDispatcherTest, IdleTaskSmallIdleTime) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -509,6 +516,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskSmallIdleTime) {
 }
 
 TEST_F(CompilerDispatcherTest, IdleTaskException) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, 50);
 
@@ -540,6 +548,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskException) {
 }
 
 TEST_F(CompilerDispatcherTest, FinishNowWithWorkerTask) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -573,6 +582,7 @@ TEST_F(CompilerDispatcherTest, FinishNowWithWorkerTask) {
 }
 
 TEST_F(CompilerDispatcherTest, IdleTaskMultipleJobs) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -608,6 +618,7 @@ TEST_F(CompilerDispatcherTest, IdleTaskMultipleJobs) {
 }
 
 TEST_F(CompilerDispatcherTest, FinishNowException) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, 50);
 
@@ -640,6 +651,7 @@ TEST_F(CompilerDispatcherTest, FinishNowException) {
 }
 
 TEST_F(CompilerDispatcherTest, AbortJobNotStarted) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -670,6 +682,7 @@ TEST_F(CompilerDispatcherTest, AbortJobNotStarted) {
 }
 
 TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -735,6 +748,7 @@ TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
 }
 
 TEST_F(CompilerDispatcherTest, CompileLazyFinishesDispatcherJob) {
+  if (FLAG_finalize_streaming_on_background) return;
   // Use the real dispatcher so that CompileLazy checks the same one for
   // enqueued functions.
   CompilerDispatcher* dispatcher = i_isolate()->compiler_dispatcher();
@@ -758,6 +772,7 @@ TEST_F(CompilerDispatcherTest, CompileLazyFinishesDispatcherJob) {
 }
 
 TEST_F(CompilerDispatcherTest, CompileLazy2FinishesDispatcherJob) {
+  if (FLAG_finalize_streaming_on_background) return;
   // Use the real dispatcher so that CompileLazy checks the same one for
   // enqueued functions.
   CompilerDispatcher* dispatcher = i_isolate()->compiler_dispatcher();
@@ -795,6 +810,7 @@ TEST_F(CompilerDispatcherTest, CompileLazy2FinishesDispatcherJob) {
 }
 
 TEST_F(CompilerDispatcherTest, CompileMultipleOnBackgroundThread) {
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 

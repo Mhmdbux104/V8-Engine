@@ -622,7 +622,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLiteral(double value) {
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLiteral(
-    const AstRawString* raw_string) {
+    AstRawStringWrapper raw_string) {
   size_t entry = GetConstantPoolEntry(raw_string);
   OutputLdaConstant(entry);
   return *this;
@@ -721,7 +721,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::MoveRegister(Register from,
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::LoadGlobal(const AstRawString* name,
+BytecodeArrayBuilder& BytecodeArrayBuilder::LoadGlobal(AstRawStringWrapper name,
                                                        int feedback_slot,
                                                        TypeofMode typeof_mode) {
   size_t name_index = GetConstantPoolEntry(name);
@@ -739,7 +739,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadGlobal(const AstRawString* name,
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreGlobal(
-    const AstRawString* name, int feedback_slot) {
+    AstRawStringWrapper name, int feedback_slot) {
   size_t name_index = GetConstantPoolEntry(name);
   OutputStaGlobal(name_index, feedback_slot);
   return *this;
@@ -776,7 +776,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreContextSlot(Register context,
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupSlot(
-    const AstRawString* name, TypeofMode typeof_mode) {
+    AstRawStringWrapper name, TypeofMode typeof_mode) {
   size_t name_index = GetConstantPoolEntry(name);
   if (typeof_mode == INSIDE_TYPEOF) {
     OutputLdaLookupSlotInsideTypeof(name_index);
@@ -788,7 +788,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupSlot(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupContextSlot(
-    const AstRawString* name, TypeofMode typeof_mode, int slot_index,
+    AstRawStringWrapper name, TypeofMode typeof_mode, int slot_index,
     int depth) {
   size_t name_index = GetConstantPoolEntry(name);
   if (typeof_mode == INSIDE_TYPEOF) {
@@ -801,7 +801,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupContextSlot(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupGlobalSlot(
-    const AstRawString* name, TypeofMode typeof_mode, int feedback_slot,
+    AstRawStringWrapper name, TypeofMode typeof_mode, int feedback_slot,
     int depth) {
   size_t name_index = GetConstantPoolEntry(name);
   if (typeof_mode == INSIDE_TYPEOF) {
@@ -814,7 +814,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupGlobalSlot(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreLookupSlot(
-    const AstRawString* name, LanguageMode language_mode,
+    AstRawStringWrapper name, LanguageMode language_mode,
     LookupHoistingMode lookup_hoisting_mode) {
   size_t name_index = GetConstantPoolEntry(name);
   uint8_t flags =
@@ -824,21 +824,21 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreLookupSlot(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedProperty(
-    Register object, const AstRawString* name, int feedback_slot) {
+    Register object, AstRawStringWrapper name, int feedback_slot) {
   size_t name_index = GetConstantPoolEntry(name);
   OutputLdaNamedProperty(object, name_index, feedback_slot);
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedPropertyFromSuper(
-    Register object, const AstRawString* name, int feedback_slot) {
+    Register object, AstRawStringWrapper name, int feedback_slot) {
   size_t name_index = GetConstantPoolEntry(name);
   OutputLdaNamedPropertyFromSuper(object, name_index, feedback_slot);
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadNamedPropertyNoFeedback(
-    Register object, const AstRawString* name) {
+    Register object, AstRawStringWrapper name) {
   size_t name_index = GetConstantPoolEntry(name);
   OutputLdaNamedPropertyNoFeedback(object, name_index);
   return *this;
@@ -894,14 +894,14 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreNamedProperty(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreNamedProperty(
-    Register object, const AstRawString* name, int feedback_slot,
+    Register object, AstRawStringWrapper name, int feedback_slot,
     LanguageMode language_mode) {
   size_t name_index = GetConstantPoolEntry(name);
   return StoreNamedProperty(object, name_index, feedback_slot, language_mode);
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreNamedPropertyNoFeedback(
-    Register object, const AstRawString* name, LanguageMode language_mode) {
+    Register object, AstRawStringWrapper name, LanguageMode language_mode) {
   size_t name_index = GetConstantPoolEntry(name);
   OutputStaNamedPropertyNoFeedback(object, name_index,
                                    static_cast<uint8_t>(language_mode));
@@ -909,7 +909,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreNamedPropertyNoFeedback(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreNamedOwnProperty(
-    Register object, const AstRawString* name, int feedback_slot) {
+    Register object, AstRawStringWrapper name, int feedback_slot) {
   size_t name_index = GetConstantPoolEntry(name);
   // Ensure that the store operation is in sync with the IC slot kind.
   DCHECK_EQ(
@@ -1016,7 +1016,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CreateArguments(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CreateRegExpLiteral(
-    const AstRawString* pattern, int literal_index, int flags) {
+    AstRawStringWrapper pattern, int literal_index, int flags) {
   size_t pattern_entry = GetConstantPoolEntry(pattern);
   OutputCreateRegExpLiteral(pattern_entry, literal_index, flags);
   return *this;
@@ -1314,7 +1314,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Return() {
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::ThrowReferenceErrorIfHole(
-    const AstRawString* name) {
+    AstRawStringWrapper name) {
   size_t entry = GetConstantPoolEntry(name);
   OutputThrowReferenceErrorIfHole(entry);
   return *this;
@@ -1532,7 +1532,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Delete(Register object,
 }
 
 size_t BytecodeArrayBuilder::GetConstantPoolEntry(
-    const AstRawString* raw_string) {
+    AstRawStringWrapper raw_string) {
   return constant_array_builder()->Insert(raw_string);
 }
 

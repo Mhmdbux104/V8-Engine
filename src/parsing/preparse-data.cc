@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "src/ast/ast-value-factory.h"
 #include "src/ast/scopes.h"
 #include "src/ast/variables.h"
 #include "src/handles/handles.h"
@@ -391,7 +392,7 @@ void PreparseDataBuilder::SaveDataForVariable(Variable* var) {
 #ifdef DEBUG
   // Store the variable name in debug mode; this way we can check that we
   // restore data to the correct variable.
-  const AstRawString* name = var->raw_name();
+  AstRawStringWrapper name = var->raw_name();
   byte_data_.Reserve(kUint32Size + (name->length() + 1) * kUint8Size);
   byte_data_.WriteUint8(name->is_one_byte());
   byte_data_.WriteUint32(name->length());
@@ -672,7 +673,7 @@ void BaseConsumedPreparseData<Data>::RestoreDataForScope(
     // methods. So create it now.
     if (scope->AsClassScope()->is_anonymous_class()) {
       var = scope->AsClassScope()->DeclareClassVariable(
-          ast_value_factory, nullptr, kNoSourcePosition);
+          ast_value_factory, AstRawStringWrapper(), kNoSourcePosition);
       AstNodeFactory factory(ast_value_factory, zone);
       Declaration* declaration =
           factory.NewVariableDeclaration(kNoSourcePosition);
@@ -701,7 +702,7 @@ void BaseConsumedPreparseData<Data>::RestoreDataForScope(
 template <typename Data>
 void BaseConsumedPreparseData<Data>::RestoreDataForVariable(Variable* var) {
 #ifdef DEBUG
-  const AstRawString* name = var->raw_name();
+  AstRawStringWrapper name = var->raw_name();
   bool data_one_byte = scope_data_->ReadUint8();
   DCHECK_IMPLIES(name->is_one_byte(), data_one_byte);
   DCHECK_EQ(scope_data_->ReadUint32(), static_cast<uint32_t>(name->length()));

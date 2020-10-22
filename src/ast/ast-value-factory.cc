@@ -27,15 +27,20 @@
 
 #include "src/ast/ast-value-factory.h"
 
+#include "src/base/hashmap-entry.h"
 #include "src/base/logging.h"
+#include "src/base/optional.h"
 #include "src/common/globals.h"
 #include "src/heap/factory-inl.h"
 #include "src/heap/local-factory-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/strings/char-predicates-inl.h"
+#include "src/strings/string-builder-inl.h"
 #include "src/strings/string-hasher.h"
 #include "src/utils/utils-inl.h"
+#include "src/utils/utils.h"
+#include "src/utils/vector.h"
 
 namespace v8 {
 namespace internal {
@@ -113,9 +118,8 @@ uint16_t AstRawString::FirstCharacter() const {
   return *c;
 }
 
-bool AstRawString::Compare(void* a, void* b) {
-  const AstRawString* lhs = static_cast<AstRawString*>(a);
-  const AstRawString* rhs = static_cast<AstRawString*>(b);
+// static
+bool AstRawString::Compare(const AstRawString* lhs, const AstRawString* rhs) {
   DCHECK_EQ(lhs->Hash(), rhs->Hash());
 
   if (lhs->length() != rhs->length()) return false;
@@ -144,6 +148,150 @@ bool AstRawString::Compare(void* a, void* b) {
                                   length) == 0;
     }
   }
+}
+
+bool AstRawStringMapMatcher::operator()(
+    uint32_t hash1, uint32_t hash2, Handle<String> lookup_key,
+    const AstRawStringWrapper& entry_key) const {
+  DCHECK(FLAG_finalize_streaming_on_background);
+  DCHECK(lookup_key->IsInternalizedString());
+  DCHECK(entry_key.heap_string()->IsInternalizedString());
+  return hash1 == hash2 && *lookup_key == *entry_key.heap_string();
+}
+
+// static
+bool AstRawStringWrapper::Compare(const AstRawString* lookup_key,
+                                  const AstRawStringWrapper& entry_key) {
+  DisallowGarbageCollection no_gc;
+  DisallowHeapAllocation no_alloc;
+  DCHECK_EQ(lookup_key->Hash(), entry_key->Hash());
+  if (FLAG_finalize_streaming_on_background) {
+    Handle<String> string = entry_key.heap_string();
+
+    if (lookup_key->length() != string->length()) return false;
+    if (lookup_key->length() == 0) return true;
+    const unsigned char* l = lookup_key->raw_data();
+    String::FlatContent r = entry_key.heap_string()->GetFlatContent(no_alloc);
+    size_t length = string->length();
+    if (lookup_key->is_one_byte()) {
+      if (r.IsOneByte()) {
+        return CompareCharsUnsigned(reinterpret_cast<const uint8_t*>(l),
+                                    r.ToOneByteVector().data(), length) == 0;
+      } else {
+        return CompareCharsUnsigned(reinterpret_cast<const uint8_t*>(l),
+                                    r.ToUC16Vector().data(), length) == 0;
+      }
+    } else {
+      if (r.IsOneByte()) {
+        return CompareCharsUnsigned(reinterpret_cast<const uint16_t*>(l),
+                                    r.ToOneByteVector().data(), length) == 0;
+      } else {
+        return CompareCharsUnsigned(reinterpret_cast<const uint16_t*>(l),
+                                    r.ToUC16Vector().data(), length) == 0;
+      }
+    }
+  } else {
+    return AstRawString::Compare(lookup_key, entry_key.ast_string());
+  }
+}
+
+uint32_t AstRawStringWrapper::Impl::Hash() const {
+  if (FLAG_finalize_streaming_on_background) {
+    return heap_string()->Hash();
+  } else {
+    return ast_string()->Hash();
+  }
+}
+
+bool AstRawStringWrapper::Impl::IsEmpty() const {
+  if (FLAG_finalize_streaming_on_background) {
+    return heap_string()->length() == 0;
+  } else {
+    return ast_string()->IsEmpty();
+  }
+}
+
+bool AstRawStringWrapper::Impl::IsPrivateName() const {
+  if (FLAG_finalize_streaming_on_background) {
+    return heap_string()->length() > 0 && heap_string()->Get(0) == '#';
+  } else {
+    return ast_string()->IsPrivateName();
+  }
+}
+
+bool AstRawStringWrapper::Impl::IsOneByteEqualTo(const char* s) const {
+  if (FLAG_finalize_streaming_on_background) {
+    return heap_string()->IsOneByteEqualTo(CStrVector(s));
+  } else {
+    return ast_string()->IsOneByteEqualTo(s);
+  }
+}
+
+bool AstRawStringWrapper::Impl::AsArrayIndex(uint32_t* index) const {
+  if (FLAG_finalize_streaming_on_background) {
+    return heap_string()->AsArrayIndex(index);
+  } else {
+    return ast_string()->AsArrayIndex(index);
+  }
+}
+
+int AstRawStringWrapper::Impl::length() const {
+  if (FLAG_finalize_streaming_on_background) {
+    return heap_string()->length();
+  } else {
+    return ast_string()->length();
+  }
+}
+
+int AstRawStringWrapper::Impl::byte_length() const {
+  if (FLAG_finalize_streaming_on_background) {
+    return heap_string()->IsOneByteRepresentation()
+               ? heap_string()->length()
+               : 2 * heap_string()->length();
+  } else {
+    return ast_string()->byte_length();
+  }
+}
+
+bool AstRawStringWrapper::Impl::is_one_byte() const {
+  if (FLAG_finalize_streaming_on_background) {
+    return heap_string()->IsOneByteRepresentation();
+  } else {
+    return ast_string()->is_one_byte();
+  }
+}
+
+const uint8_t* AstRawStringWrapper::Impl::raw_data() const {
+  if (FLAG_finalize_streaming_on_background) {
+    // TODO(leszeks): Do this more efficiently, or not at all (e.g. inline the
+    // uses of raw_data where the char type is known).
+    DisallowHeapAllocation no_alloc;
+    String::FlatContent r = heap_string()->GetFlatContent(no_alloc);
+    return r.IsOneByte() ? r.ToOneByteVector().data()
+                         : Vector<const uint8_t>::cast(r.ToUC16Vector()).data();
+  } else {
+    return ast_string()->raw_data();
+  }
+}
+
+uint16_t AstRawStringWrapper::Impl::FirstCharacter() const {
+  if (FLAG_finalize_streaming_on_background) {
+    return heap_string()->Get(0);
+  } else {
+    return ast_string()->FirstCharacter();
+  }
+}
+
+AstConsString* AstConsString::AddString(Zone* zone, AstRawStringWrapper s) {
+  if (s->IsEmpty()) return this;
+  if (!IsEmpty()) {
+    // We're putting the new string to the head of the list, meaning
+    // the string segments will be in reverse order.
+    Segment* tmp = zone->New<Segment>(segment_);
+    segment_.next = tmp;
+  }
+  segment_.string = s;
+  return this;
 }
 
 template <typename LocalIsolate>
@@ -199,7 +347,11 @@ Handle<String> AstConsString::AllocateFlat(LocalIsolate* isolate) const {
          current = current->next) {
       int length = current->string->length();
       dest -= length;
-      CopyChars(dest, current->string->raw_data(), length);
+      if (FLAG_finalize_streaming_on_background) {
+        String::WriteToFlat(*current->string.heap_string(), dest, 0, length);
+      } else {
+        CopyChars(dest, current->string.ast_string()->raw_data(), length);
+      }
     }
     DCHECK_EQ(dest, result->GetChars(no_gc));
     return result;
@@ -215,12 +367,17 @@ Handle<String> AstConsString::AllocateFlat(LocalIsolate* isolate) const {
        current = current->next) {
     int length = current->string->length();
     dest -= length;
-    if (current->string->is_one_byte()) {
-      CopyChars(dest, current->string->raw_data(), length);
+    if (FLAG_finalize_streaming_on_background) {
+      String::WriteToFlat(*current->string.heap_string(), dest, 0, length);
     } else {
-      CopyChars(dest,
-                reinterpret_cast<const uint16_t*>(current->string->raw_data()),
-                length);
+      if (current->string->is_one_byte()) {
+        CopyChars(dest, current->string.ast_string()->raw_data(), length);
+      } else {
+        CopyChars(dest,
+                  reinterpret_cast<const uint16_t*>(
+                      current->string.ast_string()->raw_data()),
+                  length);
+      }
     }
   }
   DCHECK_EQ(dest, result->GetChars(no_gc));
@@ -232,8 +389,8 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     Handle<String> AstConsString::AllocateFlat<LocalIsolate>(
         LocalIsolate* isolate) const;
 
-std::forward_list<const AstRawString*> AstConsString::ToRawStrings() const {
-  std::forward_list<const AstRawString*> result;
+std::forward_list<AstRawStringWrapper> AstConsString::ToRawStrings() const {
+  std::forward_list<AstRawStringWrapper> result;
   if (IsEmpty()) {
     return result;
   }
@@ -248,30 +405,31 @@ std::forward_list<const AstRawString*> AstConsString::ToRawStrings() const {
 
 AstStringConstants::AstStringConstants(Isolate* isolate, uint64_t hash_seed)
     : zone_(isolate->allocator(), ZONE_NAME),
-      string_table_(AstRawString::Compare),
+      string_table_(ZoneAllocationPolicy(&zone_)),
       hash_seed_(hash_seed) {
   DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
-#define F(name, str)                                                      \
-  {                                                                       \
-    const char* data = str;                                               \
-    Vector<const uint8_t> literal(reinterpret_cast<const uint8_t*>(data), \
-                                  static_cast<int>(strlen(data)));        \
-    uint32_t hash_field = StringHasher::HashSequentialString<uint8_t>(    \
-        literal.begin(), literal.length(), hash_seed_);                   \
-    name##_string_ = zone_.New<AstRawString>(true, literal, hash_field);  \
-    /* The Handle returned by the factory is located on the roots */      \
-    /* array, not on the temporary HandleScope, so this is safe.  */      \
-    name##_string_->set_string(isolate->factory()->name##_string());      \
-    base::HashMap::Entry* entry =                                         \
-        string_table_.InsertNew(name##_string_, name##_string_->Hash());  \
-    DCHECK_NULL(entry->value);                                            \
-    entry->value = reinterpret_cast<void*>(1);                            \
-  }
+#define F(name, str)                                                           \
+  if (FLAG_finalize_streaming_on_background) {                                 \
+    name##_string_ = AstRawStringWrapper(isolate->factory()->name##_string()); \
+  } else {                                                                     \
+    const char* data = str;                                                    \
+    Vector<const uint8_t> literal(reinterpret_cast<const uint8_t*>(data),      \
+                                  static_cast<int>(strlen(data)));             \
+    uint32_t hash_field = StringHasher::HashSequentialString<uint8_t>(         \
+        literal.begin(), literal.length(), hash_seed_);                        \
+    AstRawString* name##_string =                                              \
+        zone_.New<AstRawString>(true, literal, hash_field);                    \
+    /* The Handle returned by the factory is located on the roots */           \
+    /* array, not on the temporary HandleScope, so this is safe.  */           \
+    name##_string->set_string(isolate->factory()->name##_string());            \
+    name##_string_ = AstRawStringWrapper(name##_string);                       \
+  }                                                                            \
+  string_table_.InsertNew(name##_string_, name##_string_->Hash());
   AST_STRING_CONSTANTS(F)
 #undef F
 }
 
-AstRawString* AstValueFactory::GetOneByteStringInternal(
+AstRawStringWrapper AstValueFactory::GetOneByteStringInternal(
     Vector<const uint8_t> literal) {
   if (literal.length() == 1 && literal[0] < kMaxOneCharStringValue) {
     int key = literal[0];
@@ -287,44 +445,59 @@ AstRawString* AstValueFactory::GetOneByteStringInternal(
   return GetString(hash_field, true, literal);
 }
 
-AstRawString* AstValueFactory::GetTwoByteStringInternal(
+AstRawStringWrapper AstValueFactory::GetTwoByteStringInternal(
     Vector<const uint16_t> literal) {
   uint32_t hash_field = StringHasher::HashSequentialString<uint16_t>(
       literal.begin(), literal.length(), hash_seed_);
   return GetString(hash_field, false, Vector<const byte>::cast(literal));
 }
 
-const AstRawString* AstValueFactory::GetString(Handle<String> literal) {
-  AstRawString* result = nullptr;
+AstRawStringWrapper AstValueFactory::GetString(Handle<String> literal) {
+  if (FLAG_finalize_streaming_on_background) {
+    if (literal->IsInternalizedString()) {
+      // Internalize the string first to make the comparison during lookup
+      // cheap. literal =
+      //     local_isolate_->string_table()->LookupString(local_isolate_,
+      //     literal);
+      AstRawStringMap::Entry* entry = string_table_.LookupOrInsert(
+          literal, literal->Hash(),
+          [&]() { return AstRawStringWrapper(literal); },
+          []() { return base::NoHashMapValue(); });
+      return entry->key;
+    } else {
+      // Whatever.
+      return AstRawStringWrapper(literal);
+    }
+  }
+
   DisallowHeapAllocation no_gc;
   String::FlatContent content = literal->GetFlatContent(no_gc);
   if (content.IsOneByte()) {
-    result = GetOneByteStringInternal(content.ToOneByteVector());
+    return GetOneByteStringInternal(content.ToOneByteVector());
   } else {
     DCHECK(content.IsTwoByte());
-    result = GetTwoByteStringInternal(content.ToUC16Vector());
+    return GetTwoByteStringInternal(content.ToUC16Vector());
   }
-  return result;
 }
 
-const AstRawString* AstValueFactory::CloneFromOtherFactory(
-    const AstRawString* raw_string) {
-  const AstRawString* result = GetString(
+AstRawStringWrapper AstValueFactory::CloneFromOtherFactory(
+    AstRawStringWrapper string) {
+  const AstRawString* raw_string = string.ast_string();
+  return GetString(
       raw_string->hash_field(), raw_string->is_one_byte(),
       Vector<const byte>(raw_string->raw_data(), raw_string->byte_length()));
-  return result;
 }
 
 AstConsString* AstValueFactory::NewConsString() {
   return zone()->New<AstConsString>();
 }
 
-AstConsString* AstValueFactory::NewConsString(const AstRawString* str) {
+AstConsString* AstValueFactory::NewConsString(AstRawStringWrapper str) {
   return NewConsString()->AddString(zone(), str);
 }
 
-AstConsString* AstValueFactory::NewConsString(const AstRawString* str1,
-                                              const AstRawString* str2) {
+AstConsString* AstValueFactory::NewConsString(AstRawStringWrapper str1,
+                                              AstRawStringWrapper str2) {
   return NewConsString()->AddString(zone(), str1)->AddString(zone(), str2);
 }
 
@@ -348,27 +521,34 @@ template EXPORT_TEMPLATE_DEFINE(
 template EXPORT_TEMPLATE_DEFINE(
     V8_EXPORT_PRIVATE) void AstValueFactory::Internalize(LocalIsolate* isolate);
 
-AstRawString* AstValueFactory::GetString(uint32_t hash_field, bool is_one_byte,
-                                         Vector<const byte> literal_bytes) {
+AstRawStringWrapper AstValueFactory::GetString(
+    uint32_t hash_field, bool is_one_byte, Vector<const byte> literal_bytes) {
   // literal_bytes here points to whatever the user passed, and this is OK
   // because we use vector_compare (which checks the contents) to compare
   // against the AstRawStrings which are in the string_table_. We should not
   // return this AstRawString.
   AstRawString key(is_one_byte, literal_bytes, hash_field);
-  base::HashMap::Entry* entry = string_table_.LookupOrInsert(&key, key.Hash());
-  if (entry->value == nullptr) {
-    // Copy literal contents for later comparison.
-    int length = literal_bytes.length();
-    byte* new_literal_bytes = zone()->NewArray<byte>(length);
-    memcpy(new_literal_bytes, literal_bytes.begin(), length);
-    AstRawString* new_string = zone()->New<AstRawString>(
-        is_one_byte, Vector<const byte>(new_literal_bytes, length), hash_field);
-    CHECK_NOT_NULL(new_string);
-    AddString(new_string);
-    entry->key = new_string;
-    entry->value = reinterpret_cast<void*>(1);
-  }
-  return reinterpret_cast<AstRawString*>(entry->key);
+  AstRawStringMap::Entry* entry = string_table_.LookupOrInsert(
+      &key, key.Hash(),
+      [&]() {
+        if (FLAG_finalize_streaming_on_background) {
+          key.Internalize(local_isolate_);
+          return AstRawStringWrapper(key.string());
+        } else {
+          // Copy literal contents for later comparison.
+          int length = literal_bytes.length();
+          byte* new_literal_bytes = zone()->NewArray<byte>(length);
+          memcpy(new_literal_bytes, literal_bytes.begin(), length);
+          AstRawString* new_string = zone()->New<AstRawString>(
+              is_one_byte, Vector<const byte>(new_literal_bytes, length),
+              hash_field);
+          CHECK_NOT_NULL(new_string);
+          AddString(new_string);
+          return AstRawStringWrapper(new_string);
+        }
+      },
+      []() { return base::NoHashMapValue(); });
+  return entry->key;
 }
 
 }  // namespace internal

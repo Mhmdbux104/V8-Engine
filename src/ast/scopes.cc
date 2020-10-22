@@ -6,6 +6,7 @@
 
 #include <set>
 
+#include "src/ast/ast-value-factory.h"
 #include "src/ast/ast.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
@@ -47,7 +48,7 @@ VariableMap::VariableMap(const VariableMap& other, Zone* zone)
     : ZoneHashMap(other, ZoneAllocationPolicy(zone)) {}
 
 Variable* VariableMap::Declare(Zone* zone, Scope* scope,
-                               const AstRawString* name, VariableMode mode,
+                               AstRawStringWrapper name, VariableMode mode,
                                VariableKind kind,
                                InitializationFlag initialization_flag,
                                MaybeAssignedFlag maybe_assigned_flag,
@@ -56,12 +57,12 @@ Variable* VariableMap::Declare(Zone* zone, Scope* scope,
   // AstRawStrings are unambiguous, i.e., the same string is always represented
   // by the same AstRawString*.
   // FIXME(marja): fix the type of Lookup.
-  Entry* p = ZoneHashMap::LookupOrInsert(const_cast<AstRawString*>(name),
+  Entry* p = ZoneHashMap::LookupOrInsert(const_cast<void*>(name.location()),
                                          name->Hash());
   *was_added = p->value == nullptr;
   if (*was_added) {
     // The variable has not been declared yet -> insert it.
-    DCHECK_EQ(name, p->key);
+    DCHECK_EQ(name.location(), p->key);
     Variable* variable =
         zone->New<Variable>(scope, name, mode, kind, initialization_flag,
                             maybe_assigned_flag, is_static_flag);
@@ -71,23 +72,24 @@ Variable* VariableMap::Declare(Zone* zone, Scope* scope,
 }
 
 void VariableMap::Remove(Variable* var) {
-  const AstRawString* name = var->raw_name();
-  ZoneHashMap::Remove(const_cast<AstRawString*>(name), name->Hash());
+  AstRawStringWrapper name = var->raw_name();
+  ZoneHashMap::Remove(const_cast<void*>(name.location()), name->Hash());
 }
 
 void VariableMap::Add(Variable* var) {
-  const AstRawString* name = var->raw_name();
-  Entry* p = ZoneHashMap::LookupOrInsert(const_cast<AstRawString*>(name),
+  AstRawStringWrapper name = var->raw_name();
+  Entry* p = ZoneHashMap::LookupOrInsert(const_cast<void*>(name.location()),
                                          name->Hash());
   DCHECK_NULL(p->value);
-  DCHECK_EQ(name, p->key);
+  DCHECK_EQ(name.location(), p->key);
   p->value = var;
 }
 
-Variable* VariableMap::Lookup(const AstRawString* name) {
-  Entry* p = ZoneHashMap::Lookup(const_cast<AstRawString*>(name), name->Hash());
+Variable* VariableMap::Lookup(AstRawStringWrapper name) {
+  Entry* p =
+      ZoneHashMap::Lookup(const_cast<void*>(name.location()), name->Hash());
   if (p != nullptr) {
-    DCHECK(reinterpret_cast<const AstRawString*>(p->key) == name);
+    DCHECK_EQ(name.location(), p->key);
     DCHECK_NOT_NULL(p->value);
     return reinterpret_cast<Variable*>(p->value);
   }
@@ -225,7 +227,7 @@ DeclarationScope::DeclarationScope(Zone* zone, ScopeType scope_type,
   }
 }
 
-Scope::Scope(Zone* zone, const AstRawString* catch_variable_name,
+Scope::Scope(Zone* zone, AstRawStringWrapper catch_variable_name,
              MaybeAssignedFlag maybe_assigned, Handle<ScopeInfo> scope_info)
     : outer_scope_(nullptr),
       variables_(zone),
@@ -259,6 +261,7 @@ void DeclarationScope::SetDefaults() {
       (is_function_scope() && !is_arrow_scope()) || is_module_scope();
   needs_private_name_context_chain_recalc_ = false;
   has_rest_ = false;
+
   receiver_ = nullptr;
   new_target_ = nullptr;
   function_ = nullptr;
@@ -279,7 +282,7 @@ void DeclarationScope::SetDefaults() {
 
 void Scope::SetDefaults() {
 #ifdef DEBUG
-  scope_name_ = nullptr;
+  scope_name_ = AstRawStringWrapper();
   already_resolved_ = false;
   needs_migration_ = false;
 #endif
@@ -500,7 +503,7 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
   // block,
   for (SloppyBlockFunctionStatement* sloppy_block_function :
        sloppy_block_functions_) {
-    const AstRawString* name = sloppy_block_function->name();
+    AstRawStringWrapper name = sloppy_block_function->name();
 
     // If the variable wouldn't conflict with a lexical declaration
     // or parameter,
@@ -668,7 +671,7 @@ void DeclarationScope::DeclareDefaultFunctionVariables(
   }
 }
 
-Variable* DeclarationScope::DeclareFunctionVar(const AstRawString* name,
+Variable* DeclarationScope::DeclareFunctionVar(AstRawStringWrapper name,
                                                Scope* cache) {
   DCHECK(is_function_scope());
   DCHECK_NULL(function_);
@@ -688,7 +691,7 @@ Variable* DeclarationScope::DeclareFunctionVar(const AstRawString* name,
 }
 
 Variable* DeclarationScope::DeclareGeneratorObjectVar(
-    const AstRawString* name) {
+    AstRawStringWrapper name) {
   DCHECK(is_function_scope() || is_module_scope() || is_repl_mode_scope());
   DCHECK_NULL(generator_object_var());
 
@@ -825,7 +828,7 @@ void Scope::ReplaceOuterScope(Scope* outer) {
   outer_scope_ = outer;
 }
 
-Variable* Scope::LookupInScopeInfo(const AstRawString* name, Scope* cache) {
+Variable* Scope::LookupInScopeInfo(AstRawStringWrapper name, Scope* cache) {
   DCHECK(!scope_info_.is_null());
   DCHECK(this->IsOuterScopeOf(cache));
   DCHECK(!cache->deserialized_scope_uses_external_cache());
@@ -888,7 +891,7 @@ Variable* Scope::LookupInScopeInfo(const AstRawString* name, Scope* cache) {
   return var;
 }
 
-Variable* DeclarationScope::DeclareParameter(const AstRawString* name,
+Variable* DeclarationScope::DeclareParameter(AstRawStringWrapper name,
                                              VariableMode mode,
                                              bool is_optional, bool is_rest,
                                              AstValueFactory* ast_value_factory,
@@ -931,7 +934,7 @@ void DeclarationScope::RecordParameter(bool is_rest) {
   if (!is_rest) ++num_parameters_;
 }
 
-Variable* Scope::DeclareLocal(const AstRawString* name, VariableMode mode,
+Variable* Scope::DeclareLocal(AstRawStringWrapper name, VariableMode mode,
                               VariableKind kind, bool* was_added,
                               InitializationFlag init_flag) {
   DCHECK(!already_resolved_);
@@ -965,7 +968,7 @@ Variable* Scope::DeclareLocal(const AstRawString* name, VariableMode mode,
 }
 
 Variable* Scope::DeclareVariable(
-    Declaration* declaration, const AstRawString* name, int pos,
+    Declaration* declaration, AstRawStringWrapper name, int pos,
     VariableMode mode, VariableKind kind, InitializationFlag init,
     bool* was_added, bool* sloppy_mode_block_scope_function_redefinition,
     bool* ok) {
@@ -1050,7 +1053,7 @@ Variable* Scope::DeclareVariable(
   return var;
 }
 
-Variable* Scope::DeclareVariableName(const AstRawString* name,
+Variable* Scope::DeclareVariableName(AstRawStringWrapper name,
                                      VariableMode mode, bool* was_added,
                                      VariableKind kind) {
   DCHECK(IsDeclaredVariableMode(mode));
@@ -1086,7 +1089,7 @@ Variable* Scope::DeclareVariableName(const AstRawString* name,
   return var;
 }
 
-Variable* Scope::DeclareCatchVariableName(const AstRawString* name) {
+Variable* Scope::DeclareCatchVariableName(AstRawStringWrapper name) {
   DCHECK(!already_resolved_);
   DCHECK(is_catch_scope());
   DCHECK(scope_info_.is_null());
@@ -1104,7 +1107,7 @@ void Scope::AddUnresolved(VariableProxy* proxy) {
   unresolved_list_.Add(proxy);
 }
 
-Variable* DeclarationScope::DeclareDynamicGlobal(const AstRawString* name,
+Variable* DeclarationScope::DeclareDynamicGlobal(AstRawStringWrapper name,
                                                  VariableKind kind,
                                                  Scope* cache) {
   DCHECK(is_script_scope());
@@ -1124,11 +1127,11 @@ void Scope::DeleteUnresolved(VariableProxy* var) {
   var->mark_removed_from_unresolved();
 }
 
-Variable* Scope::NewTemporary(const AstRawString* name) {
+Variable* Scope::NewTemporary(AstRawStringWrapper name) {
   return NewTemporary(name, kMaybeAssigned);
 }
 
-Variable* Scope::NewTemporary(const AstRawString* name,
+Variable* Scope::NewTemporary(AstRawStringWrapper name,
                               MaybeAssignedFlag maybe_assigned) {
   DeclarationScope* scope = GetClosureScope();
   Variable* var = zone()->New<Variable>(scope, name, VariableMode::kTemporary,
@@ -1202,16 +1205,16 @@ Declaration* DeclarationScope::CheckConflictingVarDeclarations(
   return nullptr;
 }
 
-const AstRawString* Scope::FindVariableDeclaredIn(Scope* scope,
+AstRawStringWrapper Scope::FindVariableDeclaredIn(Scope* scope,
                                                   VariableMode mode_limit) {
   const VariableMap& variables = scope->variables_;
   for (ZoneHashMap::Entry* p = variables.Start(); p != nullptr;
        p = variables.Next(p)) {
-    const AstRawString* name = static_cast<const AstRawString*>(p->key);
+    AstRawStringWrapper name = AstRawStringWrapper::FromLocation(p->key);
     Variable* var = LookupLocal(name);
     if (var != nullptr && var->mode() <= mode_limit) return name;
   }
-  return nullptr;
+  return AstRawStringWrapper();
 }
 
 void DeclarationScope::DeserializeReceiver(AstValueFactory* ast_value_factory) {
@@ -1647,7 +1650,7 @@ const char* Header(ScopeType scope_type, FunctionKind function_kind,
 
 void Indent(int n, const char* str) { PrintF("%*s%s", n, "", str); }
 
-void PrintName(const AstRawString* name) {
+void PrintName(AstRawStringWrapper name) {
   PrintF("%.*s", name->length(), name->raw_data());
 }
 
@@ -1728,7 +1731,7 @@ void DeclarationScope::PrintParameters() {
   PrintF(" (");
   for (int i = 0; i < params_.length(); i++) {
     if (i > 0) PrintF(", ");
-    const AstRawString* name = params_[i]->raw_name();
+    AstRawStringWrapper name = params_[i]->raw_name();
     if (name->IsEmpty()) {
       PrintF(".%p", reinterpret_cast<void*>(params_[i]));
     } else {
@@ -1887,7 +1890,7 @@ void Scope::CheckZones() {
 }
 #endif  // DEBUG
 
-Variable* Scope::NonLocal(const AstRawString* name, VariableMode mode) {
+Variable* Scope::NonLocal(AstRawStringWrapper name, VariableMode mode) {
   // Declare a new non-local.
   DCHECK(IsDynamicVariableMode(mode));
   bool was_added;
@@ -2582,7 +2585,7 @@ bool IsComplementaryAccessorPair(VariableMode a, VariableMode b) {
   }
 }
 
-Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
+Variable* ClassScope::DeclarePrivateName(AstRawStringWrapper name,
                                          VariableMode mode,
                                          IsStaticFlag is_static_flag,
                                          bool* was_added) {
@@ -2604,7 +2607,7 @@ Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
   return result;
 }
 
-Variable* ClassScope::LookupLocalPrivateName(const AstRawString* name) {
+Variable* ClassScope::LookupLocalPrivateName(AstRawStringWrapper name) {
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr) {
     return nullptr;
@@ -2666,7 +2669,7 @@ void ClassScope::MigrateUnresolvedPrivateNameTail(
   rare_data->unresolved_private_names.Append(std::move(migrated_names));
 }
 
-Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
+Variable* ClassScope::LookupPrivateNameInScopeInfo(AstRawStringWrapper name) {
   DCHECK(!scope_info_.is_null());
   DCHECK_NULL(LookupLocalPrivateName(name));
   DisallowHeapAllocation no_gc;
@@ -2825,7 +2828,7 @@ Variable* ClassScope::DeclareBrandVariable(AstValueFactory* ast_value_factory,
 }
 
 Variable* ClassScope::DeclareClassVariable(AstValueFactory* ast_value_factory,
-                                           const AstRawString* name,
+                                           AstRawStringWrapper name,
                                            int class_token_pos) {
   DCHECK_NULL(class_variable_);
   bool was_added;

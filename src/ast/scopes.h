@@ -51,13 +51,13 @@ class VariableMap : public ZoneHashMap {
     return *this;
   }
 
-  Variable* Declare(Zone* zone, Scope* scope, const AstRawString* name,
+  Variable* Declare(Zone* zone, Scope* scope, AstRawStringWrapper name,
                     VariableMode mode, VariableKind kind,
                     InitializationFlag initialization_flag,
                     MaybeAssignedFlag maybe_assigned_flag,
                     IsStaticFlag is_static_flag, bool* was_added);
 
-  V8_EXPORT_PRIVATE Variable* Lookup(const AstRawString* name);
+  V8_EXPORT_PRIVATE Variable* Lookup(AstRawStringWrapper name);
   void Remove(Variable* var);
   void Add(Variable* var);
 
@@ -93,7 +93,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
 #ifdef DEBUG
   // The scope name is only used for printing/debugging.
-  void SetScopeName(const AstRawString* scope_name) {
+  void SetScopeName(AstRawStringWrapper scope_name) {
     scope_name_ = scope_name;
   }
 #endif
@@ -200,30 +200,30 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // Lookup a variable in this scope. Returns the variable or nullptr if not
   // found.
-  Variable* LookupLocal(const AstRawString* name) {
+  Variable* LookupLocal(AstRawStringWrapper name) {
     DCHECK(scope_info_.is_null());
     return variables_.Lookup(name);
   }
 
-  Variable* LookupInScopeInfo(const AstRawString* name, Scope* cache);
+  Variable* LookupInScopeInfo(AstRawStringWrapper name, Scope* cache);
 
   // Declare a local variable in this scope. If the variable has been
   // declared before, the previously declared variable is returned.
-  Variable* DeclareLocal(const AstRawString* name, VariableMode mode,
+  Variable* DeclareLocal(AstRawStringWrapper name, VariableMode mode,
                          VariableKind kind, bool* was_added,
                          InitializationFlag init_flag = kCreatedInitialized);
 
-  Variable* DeclareVariable(Declaration* declaration, const AstRawString* name,
+  Variable* DeclareVariable(Declaration* declaration, AstRawStringWrapper name,
                             int pos, VariableMode mode, VariableKind kind,
                             InitializationFlag init, bool* was_added,
                             bool* sloppy_mode_block_scope_function_redefinition,
                             bool* ok);
 
   // Returns nullptr if there was a declaration conflict.
-  Variable* DeclareVariableName(const AstRawString* name, VariableMode mode,
+  Variable* DeclareVariableName(AstRawStringWrapper name, VariableMode mode,
                                 bool* was_added,
                                 VariableKind kind = NORMAL_VARIABLE);
-  Variable* DeclareCatchVariableName(const AstRawString* name);
+  Variable* DeclareCatchVariableName(AstRawStringWrapper name);
 
   // Declarations list.
   base::ThreadedList<Declaration>* declarations() { return &decls_; }
@@ -232,7 +232,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // Create a new unresolved variable.
   VariableProxy* NewUnresolved(AstNodeFactory* factory,
-                               const AstRawString* name, int start_pos,
+                               AstRawStringWrapper name, int start_pos,
                                VariableKind kind = NORMAL_VARIABLE) {
     // Note that we must not share the unresolved variables with
     // the same name because they may be removed selectively via
@@ -266,14 +266,14 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // Variable* around.  The name should not clash with a legitimate variable
   // names.
   // TODO(verwaest): Move to DeclarationScope?
-  Variable* NewTemporary(const AstRawString* name);
+  Variable* NewTemporary(AstRawStringWrapper name);
 
   // Find variable with (variable->mode() <= |mode_limit|) that was declared in
   // |scope|. This is used to catch patterns like `try{}catch(e){let e;}` and
   // function([e]) { let e }, which are errors even though the two 'e's are each
   // time declared in different scopes. Returns the first duplicate variable
   // name if there is one, nullptr otherwise.
-  const AstRawString* FindVariableDeclaredIn(Scope* scope,
+  AstRawStringWrapper FindVariableDeclaredIn(Scope* scope,
                                              VariableMode mode_limit);
 
   // ---------------------------------------------------------------------------
@@ -586,13 +586,13 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     return false;
   }
 
-  Variable* LookupInScopeOrScopeInfo(const AstRawString* name, Scope* cache) {
+  Variable* LookupInScopeOrScopeInfo(AstRawStringWrapper name, Scope* cache) {
     Variable* var = variables_.Lookup(name);
     if (var != nullptr || scope_info_.is_null()) return var;
     return LookupInScopeInfo(name, cache);
   }
 
-  Variable* LookupForTesting(const AstRawString* name) {
+  Variable* LookupForTesting(AstRawStringWrapper name) {
     for (Scope* scope = this; scope != nullptr; scope = scope->outer_scope()) {
       Variable* var = scope->LookupInScopeOrScopeInfo(name, scope);
       if (var != nullptr) return var;
@@ -608,7 +608,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   }
 
  private:
-  Variable* Declare(Zone* zone, const AstRawString* name, VariableMode mode,
+  Variable* Declare(Zone* zone, AstRawStringWrapper name, VariableMode mode,
                     VariableKind kind, InitializationFlag initialization_flag,
                     MaybeAssignedFlag maybe_assigned_flag, bool* was_added) {
     // Static variables can only be declared using ClassScope methods.
@@ -625,7 +625,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // should also be invoked after resolution.
   bool NeedsScopeInfo() const;
 
-  Variable* NewTemporary(const AstRawString* name,
+  Variable* NewTemporary(AstRawStringWrapper name,
                          MaybeAssignedFlag maybe_assigned);
 
   // Walk the scope chain to find DeclarationScopes; call
@@ -634,7 +634,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // Create a non-local variable with a given name.
   // These variables are looked up dynamically at runtime.
-  Variable* NonLocal(const AstRawString* name, VariableMode mode);
+  Variable* NonLocal(AstRawStringWrapper name, VariableMode mode);
 
   enum ScopeLookupMode {
     kParsedScope,
@@ -694,7 +694,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   Scope(Zone* zone, ScopeType type, Handle<ScopeInfo> scope_info);
 
   // Construct a catch scope with a binding for the name.
-  Scope(Zone* zone, const AstRawString* catch_variable_name,
+  Scope(Zone* zone, AstRawStringWrapper catch_variable_name,
         MaybeAssignedFlag maybe_assigned, Handle<ScopeInfo> scope_info);
 
   void AddInnerScope(Scope* inner_scope) {
@@ -734,7 +734,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   Handle<ScopeInfo> scope_info_;
 // Debugging support.
 #ifdef DEBUG
-  const AstRawString* scope_name_;
+  AstRawStringWrapper scope_name_;
 
   // True if it doesn't need scope resolution (e.g., if the scope was
   // constructed based on a serialized scope info or a catch context).
@@ -891,7 +891,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 
   bool was_lazily_parsed() const { return was_lazily_parsed_; }
 
-  Variable* LookupInModule(const AstRawString* name) {
+  Variable* LookupInModule(AstRawStringWrapper name) {
     DCHECK(is_module_scope());
     Variable* var = variables_.Lookup(name);
     DCHECK_NOT_NULL(var);
@@ -965,17 +965,17 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   // declared in the scope. It will add a variable for {name} to {variables_};
   // either the function variable itself, or a non-local in case the function
   // calls sloppy eval.
-  Variable* DeclareFunctionVar(const AstRawString* name,
+  Variable* DeclareFunctionVar(AstRawStringWrapper name,
                                Scope* cache = nullptr);
 
   // Declare some special internal variables which must be accessible to
   // Ignition without ScopeInfo.
-  Variable* DeclareGeneratorObjectVar(const AstRawString* name);
+  Variable* DeclareGeneratorObjectVar(AstRawStringWrapper name);
 
   // Declare a parameter in this scope.  When there are duplicated
   // parameters the rightmost one 'wins'.  However, the implementation
   // expects all parameters to be declared and from left to right.
-  Variable* DeclareParameter(const AstRawString* name, VariableMode mode,
+  Variable* DeclareParameter(AstRawStringWrapper name, VariableMode mode,
                              bool is_optional, bool is_rest,
                              AstValueFactory* ast_value_factory, int position);
 
@@ -986,7 +986,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   // script scope.  The variable was introduced (possibly from an inner
   // scope) by a reference to an unresolved variable with no intervening
   // with statements or eval calls.
-  Variable* DeclareDynamicGlobal(const AstRawString* name,
+  Variable* DeclareDynamicGlobal(AstRawStringWrapper name,
                                  VariableKind variable_kind, Scope* cache);
 
   // The variable corresponding to the 'this' value.
@@ -1350,7 +1350,7 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
 
   // Declare a private name in the private name map and add it to the
   // local variables of this scope.
-  Variable* DeclarePrivateName(const AstRawString* name, VariableMode mode,
+  Variable* DeclarePrivateName(AstRawStringWrapper name, VariableMode mode,
                                IsStaticFlag is_static_flag, bool* was_added);
 
   // Try resolving all unresolved private names found in the current scope.
@@ -1386,7 +1386,7 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
                                  int class_token_pos);
 
   Variable* DeclareClassVariable(AstValueFactory* ast_value_factory,
-                                 const AstRawString* name, int class_token_pos);
+                                 AstRawStringWrapper name, int class_token_pos);
 
   Variable* brand() {
     return GetRareData() == nullptr ? nullptr : GetRareData()->brand;
@@ -1435,9 +1435,9 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
   Variable* LookupPrivateName(VariableProxy* proxy);
   // Lookup a private name from the local private name map of the current
   // scope.
-  Variable* LookupLocalPrivateName(const AstRawString* name);
+  Variable* LookupLocalPrivateName(AstRawStringWrapper name);
   // Lookup a private name from the scope info of the current scope.
-  Variable* LookupPrivateNameInScopeInfo(const AstRawString* name);
+  Variable* LookupPrivateNameInScopeInfo(AstRawStringWrapper name);
 
   struct RareData : public ZoneObject {
     explicit RareData(Zone* zone) : private_name_map(zone) {}

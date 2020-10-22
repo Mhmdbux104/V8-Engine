@@ -14,7 +14,7 @@ namespace internal {
 FuncNameInferrer::FuncNameInferrer(AstValueFactory* ast_value_factory)
     : ast_value_factory_(ast_value_factory) {}
 
-void FuncNameInferrer::PushEnclosingName(const AstRawString* name) {
+void FuncNameInferrer::PushEnclosingName(AstRawStringWrapper name) {
   // Enclosing name is a name of a constructor function. To check
   // that it is really a constructor, we check that it is not empty
   // and starts with a capital letter.
@@ -23,15 +23,13 @@ void FuncNameInferrer::PushEnclosingName(const AstRawString* name) {
   }
 }
 
-
-void FuncNameInferrer::PushLiteralName(const AstRawString* name) {
+void FuncNameInferrer::PushLiteralName(AstRawStringWrapper name) {
   if (IsOpen() && name != ast_value_factory_->prototype_string()) {
     names_stack_.push_back(Name(name, kLiteralName));
   }
 }
 
-
-void FuncNameInferrer::PushVariableName(const AstRawString* name) {
+void FuncNameInferrer::PushVariableName(AstRawStringWrapper name) {
   if (IsOpen() && name != ast_value_factory_->dot_result_string()) {
     names_stack_.push_back(Name(name, kVariableName));
   }

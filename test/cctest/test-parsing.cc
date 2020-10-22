@@ -673,8 +673,10 @@ TEST(ScanHTMLEndComments) {
     i::Scanner scanner(stream.get(), flags);
     scanner.Initialize();
     i::Zone zone(i_isolate->allocator(), ZONE_NAME);
-    i::AstValueFactory ast_value_factory(
-        &zone, i_isolate->ast_string_constants(), HashSeed(i_isolate));
+    i::LocalIsolate local_isolate(i_isolate, ThreadKind::kMain);
+    i::AstValueFactory ast_value_factory(&local_isolate, &zone,
+                                         i_isolate->ast_string_constants(),
+                                         HashSeed(i_isolate));
     i::PendingCompilationErrorHandler pending_error_handler;
     i::PreParser preparser(&zone, &scanner, stack_limit, &ast_value_factory,
                            &pending_error_handler,
@@ -691,8 +693,10 @@ TEST(ScanHTMLEndComments) {
     i::Scanner scanner(stream.get(), flags);
     scanner.Initialize();
     i::Zone zone(i_isolate->allocator(), ZONE_NAME);
-    i::AstValueFactory ast_value_factory(
-        &zone, i_isolate->ast_string_constants(), HashSeed(i_isolate));
+    i::LocalIsolate local_isolate(i_isolate, ThreadKind::kMain);
+    i::AstValueFactory ast_value_factory(&local_isolate, &zone,
+                                         i_isolate->ast_string_constants(),
+                                         HashSeed(i_isolate));
     i::PendingCompilationErrorHandler pending_error_handler;
     i::PreParser preparser(&zone, &scanner, stack_limit, &ast_value_factory,
                            &pending_error_handler,
@@ -771,8 +775,10 @@ TEST(StandAlonePreParser) {
     scanner.Initialize();
 
     i::Zone zone(i_isolate->allocator(), ZONE_NAME);
-    i::AstValueFactory ast_value_factory(
-        &zone, i_isolate->ast_string_constants(), HashSeed(i_isolate));
+    i::LocalIsolate local_isolate(i_isolate, ThreadKind::kMain);
+    i::AstValueFactory ast_value_factory(&local_isolate, &zone,
+                                         i_isolate->ast_string_constants(),
+                                         HashSeed(i_isolate));
     i::PendingCompilationErrorHandler pending_error_handler;
     i::PreParser preparser(&zone, &scanner, stack_limit, &ast_value_factory,
                            &pending_error_handler,
@@ -805,7 +811,9 @@ TEST(StandAlonePreParserNoNatives) {
 
     // Preparser defaults to disallowing natives syntax.
     i::Zone zone(isolate->allocator(), ZONE_NAME);
-    i::AstValueFactory ast_value_factory(&zone, isolate->ast_string_constants(),
+    i::LocalIsolate local_isolate(isolate, ThreadKind::kMain);
+    i::AstValueFactory ast_value_factory(&local_isolate, &zone,
+                                         isolate->ast_string_constants(),
                                          HashSeed(isolate));
     i::PendingCompilationErrorHandler pending_error_handler;
     i::PreParser preparser(&zone, &scanner, stack_limit, &ast_value_factory,
@@ -840,7 +848,9 @@ TEST(RegressChromium62639) {
   i::Scanner scanner(stream.get(), flags);
   scanner.Initialize();
   i::Zone zone(isolate->allocator(), ZONE_NAME);
-  i::AstValueFactory ast_value_factory(&zone, isolate->ast_string_constants(),
+  i::LocalIsolate local_isolate(isolate, ThreadKind::kMain);
+  i::AstValueFactory ast_value_factory(&local_isolate, &zone,
+                                       isolate->ast_string_constants(),
                                        HashSeed(isolate));
   i::PendingCompilationErrorHandler pending_error_handler;
   i::PreParser preparser(&zone, &scanner, isolate->stack_guard()->real_climit(),
@@ -876,7 +886,9 @@ TEST(PreParseOverflow) {
   scanner.Initialize();
 
   i::Zone zone(isolate->allocator(), ZONE_NAME);
-  i::AstValueFactory ast_value_factory(&zone, isolate->ast_string_constants(),
+  i::LocalIsolate local_isolate(isolate, ThreadKind::kMain);
+  i::AstValueFactory ast_value_factory(&local_isolate, &zone,
+                                       isolate->ast_string_constants(),
                                        HashSeed(isolate));
   i::PendingCompilationErrorHandler pending_error_handler;
   i::PreParser preparser(
@@ -971,10 +983,11 @@ void TestScanRegExp(const char* re_source, const char* expected) {
   CHECK(scanner.ScanRegExpPattern());
   scanner.Next();  // Current token is now the regexp literal.
   i::Zone zone(CcTest::i_isolate()->allocator(), ZONE_NAME);
+  i::LocalIsolate local_isolate(CcTest::i_isolate(), ThreadKind::kMain);
   i::AstValueFactory ast_value_factory(
-      &zone, CcTest::i_isolate()->ast_string_constants(),
+      &local_isolate, &zone, CcTest::i_isolate()->ast_string_constants(),
       HashSeed(CcTest::i_isolate()));
-  const i::AstRawString* current_symbol =
+  i::AstRawStringWrapper current_symbol =
       scanner.CurrentSymbol(&ast_value_factory);
   ast_value_factory.Internalize(CcTest::i_isolate());
   i::Handle<i::String> val = current_symbol->string();
@@ -1676,7 +1689,9 @@ void TestParserSyncWithFlags(i::Handle<i::String> source,
         i::ScannerStream::For(isolate, source));
     i::Scanner scanner(stream.get(), compile_flags);
     i::Zone zone(isolate->allocator(), ZONE_NAME);
-    i::AstValueFactory ast_value_factory(&zone, isolate->ast_string_constants(),
+    i::LocalIsolate local_isolate(isolate, ThreadKind::kMain);
+    i::AstValueFactory ast_value_factory(&local_isolate, &zone,
+                                         isolate->ast_string_constants(),
                                          HashSeed(isolate));
     i::PreParser preparser(&zone, &scanner, stack_limit, &ast_value_factory,
                            &pending_error_handler,
@@ -3368,9 +3383,10 @@ TEST(SerializationOfMaybeAssignmentFlag) {
   i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
   i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
   i::Handle<i::Context> context(f->context(), isolate);
-  i::AstValueFactory avf(&zone, isolate->ast_string_constants(),
+  i::LocalIsolate local_isolate(isolate, ThreadKind::kMain);
+  i::AstValueFactory avf(&local_isolate, &zone, isolate->ast_string_constants(),
                          HashSeed(isolate));
-  const i::AstRawString* name = avf.GetOneByteString("result");
+  i::AstRawStringWrapper name = avf.GetOneByteString("result");
   avf.Internalize(isolate);
   i::Handle<i::String> str = name->string();
   CHECK(str->IsInternalizedString());
@@ -3418,9 +3434,10 @@ TEST(IfArgumentsArrayAccessedThenParametersMaybeAssigned) {
   i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
   i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
   i::Handle<i::Context> context(f->context(), isolate);
-  i::AstValueFactory avf(&zone, isolate->ast_string_constants(),
+  i::LocalIsolate local_isolate(isolate, ThreadKind::kMain);
+  i::AstValueFactory avf(&local_isolate, &zone, isolate->ast_string_constants(),
                          HashSeed(isolate));
-  const i::AstRawString* name_x = avf.GetOneByteString("x");
+  i::AstRawStringWrapper name_x = avf.GetOneByteString("x");
   avf.Internalize(isolate);
 
   i::DeclarationScope* script_scope =
@@ -3602,7 +3619,7 @@ TEST(InnerAssignment) {
         DCHECK_NOT_NULL(scope);
         DCHECK_NULL(scope->sibling());
         DCHECK(scope->is_function_scope());
-        const i::AstRawString* var_name =
+        i::AstRawStringWrapper var_name =
             info->ast_value_factory()->GetOneByteString("x");
         i::Variable* var = scope->LookupForTesting(var_name);
         bool expected = outers[i].assigned || inners[j].assigned;
@@ -3707,7 +3724,7 @@ TEST(MaybeAssignedParameters) {
       CHECK(!scope->AsDeclarationScope()->was_lazily_parsed());
       CHECK_NULL(scope->sibling());
       CHECK(scope->is_function_scope());
-      const i::AstRawString* var_name =
+      i::AstRawStringWrapper var_name =
           info->ast_value_factory()->GetOneByteString("arg");
       i::Variable* var = scope->LookupForTesting(var_name);
       CHECK(var->is_used() || !assigned);
@@ -3752,7 +3769,7 @@ static void TestMaybeAssigned(Input input, const char* variable, bool module,
   {
     // Find the variable.
     scope = i::ScopeTestHelper::FindScope(scope, input.location);
-    const i::AstRawString* var_name =
+    i::AstRawStringWrapper var_name =
         info->ast_value_factory()->GetOneByteString(variable);
     var = scope->LookupForTesting(var_name);
   }
@@ -4344,7 +4361,8 @@ namespace {
 
 i::Scope* DeserializeFunctionScope(i::Isolate* isolate, i::Zone* zone,
                                    i::Handle<i::JSObject> m, const char* name) {
-  i::AstValueFactory avf(zone, isolate->ast_string_constants(),
+  i::LocalIsolate local_isolate(isolate, ThreadKind::kMain);
+  i::AstValueFactory avf(&local_isolate, zone, isolate->ast_string_constants(),
                          HashSeed(isolate));
   i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(
       i::JSReceiver::GetProperty(isolate, m, name).ToHandleChecked());
@@ -11057,7 +11075,7 @@ TEST(NoPessimisticContextAllocation) {
       DCHECK_NOT_NULL(scope);
       DCHECK_NULL(scope->sibling());
       DCHECK(scope->is_function_scope());
-      const i::AstRawString* var_name =
+      i::AstRawStringWrapper var_name =
           info.ast_value_factory()->GetOneByteString("my_var");
       i::Variable* var = scope->LookupForTesting(var_name);
       CHECK_EQ(inners[i].ctxt_allocate,
@@ -11648,7 +11666,7 @@ TEST(LexicalLoopVariable) {
       if (loop_block->is_function_scope()) loop_block = loop_block->sibling();
       CHECK(loop_block->is_block_scope());
 
-      const i::AstRawString* var_name =
+      i::AstRawStringWrapper var_name =
           info.ast_value_factory()->GetOneByteString("loop_var");
       i::Variable* loop_var = loop_block->LookupLocal(var_name);
       CHECK_NOT_NULL(loop_var);
@@ -11681,7 +11699,7 @@ TEST(LexicalLoopVariable) {
       i::Scope* loop_block = fn->inner_scope();
       CHECK(loop_block->is_block_scope());
 
-      const i::AstRawString* var_name =
+      i::AstRawStringWrapper var_name =
           info.ast_value_factory()->GetOneByteString("loop_var");
       i::Variable* loop_var = loop_block->LookupLocal(var_name);
       CHECK_NOT_NULL(loop_var);
@@ -11725,7 +11743,7 @@ TEST(LexicalLoopVariable) {
       i::Scope* loop_block = fn->inner_scope();
       CHECK(loop_block->is_block_scope());
 
-      const i::AstRawString* var_name =
+      i::AstRawStringWrapper var_name =
           info.ast_value_factory()->GetOneByteString("loop_var");
       i::Variable* loop_var = loop_block->LookupLocal(var_name);
       CHECK_NOT_NULL(loop_var);
@@ -11768,7 +11786,7 @@ TEST(LexicalLoopVariable) {
       i::Scope* loop_block = fn->inner_scope();
       CHECK(loop_block->is_block_scope());
 
-      const i::AstRawString* var_name =
+      i::AstRawStringWrapper var_name =
           info.ast_value_factory()->GetOneByteString("loop_var");
       i::Variable* loop_var = loop_block->LookupLocal(var_name);
       CHECK_NOT_NULL(loop_var);

@@ -28,13 +28,19 @@
 #ifndef V8_AST_AST_VALUE_FACTORY_H_
 #define V8_AST_AST_VALUE_FACTORY_H_
 
+#include <cstddef>
 #include <forward_list>
 
+#include "src/base/hashmap-entry.h"
 #include "src/base/hashmap.h"
 #include "src/base/logging.h"
+#include "src/common/assert-scope.h"
 #include "src/common/globals.h"
+#include "src/execution/local-isolate.h"
 #include "src/heap/factory.h"
+#include "src/heap/local-factory.h"
 #include "src/numbers/conversions.h"
+#include "src/objects/string.h"
 
 // Ast(Raw|Cons)String and AstValueFactory are for storing strings and
 // values independent of the V8 heap and internalizing them later. During
@@ -48,6 +54,8 @@ class Isolate;
 
 class AstRawString final : public ZoneObject {
  public:
+  static bool Compare(const AstRawString* a, const AstRawString* b);
+
   bool IsEmpty() const { return literal_bytes_.length() == 0; }
   int length() const {
     return is_one_byte() ? literal_bytes_.length()
@@ -82,10 +90,10 @@ class AstRawString final : public ZoneObject {
   friend class AstRawStringInternalizationKey;
   friend class AstStringConstants;
   friend class AstValueFactory;
+  friend class AstRawStringWrapper;
   friend Zone;
 
   // Members accessed only by the AstValueFactory & related classes:
-  static bool Compare(void* a, void* b);
   AstRawString(bool is_one_byte, const Vector<const byte>& literal_bytes,
                uint32_t hash_field)
       : next_(nullptr),
@@ -131,19 +139,96 @@ extern template EXPORT_TEMPLATE_DECLARE(
 extern template EXPORT_TEMPLATE_DECLARE(
     V8_EXPORT_PRIVATE) void AstRawString::Internalize(LocalIsolate* isolate);
 
+class AstRawStringWrapper {
+ public:
+  // Impl class for AstRawStringWrapper::operator-> to work.
+  class Impl {
+   public:
+    Handle<String> string() const {
+      if (FLAG_finalize_streaming_on_background) {
+        return heap_string();
+      } else {
+        return ast_string()->string();
+      }
+    }
+
+    uint32_t Hash() const;
+    bool IsEmpty() const;
+    bool IsPrivateName() const;
+    bool IsOneByteEqualTo(const char* other) const;
+    bool AsArrayIndex(uint32_t* index) const;
+    int length() const;
+    int byte_length() const;
+    bool is_one_byte() const;
+    const uint8_t* raw_data() const;
+    uint16_t FirstCharacter() const;
+
+   private:
+    friend class AstRawStringWrapper;
+
+    Impl() : ptr_(nullptr) {}
+
+    explicit Impl(const void* ptr) : ptr_(ptr) {}
+    explicit Impl(const AstRawString* string) : ptr_(string) {
+      DCHECK(!FLAG_finalize_streaming_on_background);
+    }
+    explicit Impl(Handle<String> string) : ptr_(string.location()) {
+      DCHECK(FLAG_finalize_streaming_on_background);
+      DCHECK_EQ(*heap_string(), *string);
+    }
+
+    const AstRawString* ast_string() const {
+      DCHECK(!FLAG_finalize_streaming_on_background);
+      return static_cast<const AstRawString*>(ptr_);
+    }
+    Handle<String> heap_string() const {
+      DCHECK(FLAG_finalize_streaming_on_background);
+      return Handle<String>(
+          const_cast<Address*>(static_cast<const Address*>(ptr_)));
+    }
+    const void* ptr_;
+  };
+
+  static bool Compare(const AstRawString* lookup_key,
+                      const AstRawStringWrapper& entry_key);
+
+  static AstRawStringWrapper FromLocation(const void* location) {
+    return AstRawStringWrapper(location);
+  }
+
+  AstRawStringWrapper() = default;
+  explicit AstRawStringWrapper(const AstRawString* string) : impl_(string) {}
+  explicit AstRawStringWrapper(Handle<String> string) : impl_(string) {}
+
+  const Impl* operator->() const { return &impl_; }
+  Impl* operator->() { return &impl_; }
+
+  const AstRawString* ast_string() const { return impl_.ast_string(); }
+  Handle<String> heap_string() const { return impl_.heap_string(); }
+  const void* location() const { return impl_.ptr_; }
+
+  explicit operator bool() const { return *this != nullptr; }
+  bool operator==(const AstRawStringWrapper& other) const {
+    return impl_.ptr_ == other.impl_.ptr_;
+  }
+  bool operator!=(const AstRawStringWrapper& other) const {
+    return impl_.ptr_ != other.impl_.ptr_;
+  }
+  bool operator==(std::nullptr_t) const { return impl_.ptr_ == nullptr; }
+  bool operator!=(std::nullptr_t) const { return impl_.ptr_ != nullptr; }
+
+  bool operator<(const AstRawStringWrapper& other) const {
+    return impl_.ptr_ < other.impl_.ptr_;
+  }
+
+ private:
+  explicit AstRawStringWrapper(const void* ptr) : impl_(ptr) {}
+  Impl impl_;
+};
+
 class AstConsString final : public ZoneObject {
  public:
-  AstConsString* AddString(Zone* zone, const AstRawString* s) {
-    if (s->IsEmpty()) return this;
-    if (!IsEmpty()) {
-      // We're putting the new string to the head of the list, meaning
-      // the string segments will be in reverse order.
-      Segment* tmp = zone->New<Segment>(segment_);
-      segment_.next = tmp;
-    }
-    segment_.string = s;
-    return this;
-  }
+  AstConsString* AddString(Zone* zone, AstRawStringWrapper s);
 
   bool IsEmpty() const {
     DCHECK_IMPLIES(segment_.string == nullptr, segment_.next == nullptr);
@@ -163,13 +248,13 @@ class AstConsString final : public ZoneObject {
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   Handle<String> AllocateFlat(LocalIsolate* isolate) const;
 
-  std::forward_list<const AstRawString*> ToRawStrings() const;
+  std::forward_list<AstRawStringWrapper> ToRawStrings() const;
 
  private:
   friend class AstValueFactory;
   friend Zone;
 
-  AstConsString() : string_(), segment_({nullptr, nullptr}) {}
+  AstConsString() : string_(), segment_({AstRawStringWrapper(), nullptr}) {}
 
   template <typename LocalIsolate>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
@@ -184,10 +269,17 @@ class AstConsString final : public ZoneObject {
   //   * Appended raw strings are added to the head of the list, so they are in
   //     reverse order
   struct Segment {
-    const AstRawString* string;
+    AstRawStringWrapper string;
     AstConsString::Segment* next;
   };
   Segment segment_;
+};
+
+class AstConsStringWrapper {
+  union {
+    AstConsString* ast_string;
+    Handle<String> heap_string;
+  };
 };
 
 enum class AstSymbol : uint8_t { kHomeObjectSymbol };
@@ -204,6 +296,27 @@ class AstBigInt {
  private:
   const char* bigint_;
 };
+
+struct AstRawStringMapMatcher {
+  bool operator()(uint32_t hash1, uint32_t hash2,
+                  const AstRawString* lookup_key,
+                  const AstRawStringWrapper& entry_key) const {
+    return hash1 == hash2 &&
+           AstRawStringWrapper::Compare(lookup_key, entry_key);
+  }
+  bool operator()(uint32_t hash1, uint32_t hash2, Handle<String> lookup_key,
+                  const AstRawStringWrapper& entry_key) const;
+  bool operator()(uint32_t hash1, uint32_t hash2,
+                  const AstRawStringWrapper& lookup_key,
+                  const AstRawStringWrapper& entry_key) const {
+    // Only used for rehashing.
+    return lookup_key == entry_key;
+  }
+};
+
+using AstRawStringMap =
+    base::TemplateHashMapImpl<AstRawStringWrapper, base::NoHashMapValue,
+                              AstRawStringMapMatcher, ZoneAllocationPolicy>;
 
 // For generating constants.
 #define AST_STRING_CONSTANTS(F)                 \
@@ -265,21 +378,19 @@ class AstStringConstants final {
   AstStringConstants(Isolate* isolate, uint64_t hash_seed);
 
 #define F(name, str) \
-  const AstRawString* name##_string() const { return name##_string_; }
+  AstRawStringWrapper name##_string() const { return name##_string_; }
   AST_STRING_CONSTANTS(F)
 #undef F
 
   uint64_t hash_seed() const { return hash_seed_; }
-  const base::CustomMatcherHashMap* string_table() const {
-    return &string_table_;
-  }
+  const AstRawStringMap* string_table() const { return &string_table_; }
 
  private:
   Zone zone_;
-  base::CustomMatcherHashMap string_table_;
+  AstRawStringMap string_table_;
   uint64_t hash_seed_;
 
-#define F(name, str) AstRawString* name##_string_;
+#define F(name, str) AstRawStringWrapper name##_string_;
   AST_STRING_CONSTANTS(F)
 #undef F
 
@@ -288,20 +399,27 @@ class AstStringConstants final {
 
 class AstValueFactory {
  public:
-  AstValueFactory(Zone* zone, const AstStringConstants* string_constants,
+  // TODO(leszeks): Infer string_constants and hash_seed from LocalIsolate
+  // parameter.
+  AstValueFactory(LocalIsolate* local_isolate, Zone* zone,
+                  const AstStringConstants* string_constants,
                   uint64_t hash_seed)
-      : string_table_(string_constants->string_table()),
+      : local_isolate_(local_isolate),
+        string_table_(string_constants->string_table(),
+                      ZoneAllocationPolicy(zone)),
         strings_(nullptr),
         strings_end_(&strings_),
         string_constants_(string_constants),
         empty_cons_string_(nullptr),
         zone_(zone),
         hash_seed_(hash_seed) {
+    DCHECK_IMPLIES(FLAG_finalize_streaming_on_background,
+                   local_isolate_ != nullptr);
     DCHECK_NOT_NULL(zone_);
     DCHECK_EQ(hash_seed, string_constants->hash_seed());
     std::fill(one_character_strings_,
               one_character_strings_ + arraysize(one_character_strings_),
-              nullptr);
+              AstRawStringWrapper());
     empty_cons_string_ = NewConsString();
   }
 
@@ -310,25 +428,25 @@ class AstValueFactory {
     return zone_;
   }
 
-  const AstRawString* GetOneByteString(Vector<const uint8_t> literal) {
+  AstRawStringWrapper GetOneByteString(Vector<const uint8_t> literal) {
     return GetOneByteStringInternal(literal);
   }
-  const AstRawString* GetOneByteString(const char* string) {
+  AstRawStringWrapper GetOneByteString(const char* string) {
     return GetOneByteString(OneByteVector(string));
   }
-  const AstRawString* GetTwoByteString(Vector<const uint16_t> literal) {
+  AstRawStringWrapper GetTwoByteString(Vector<const uint16_t> literal) {
     return GetTwoByteStringInternal(literal);
   }
-  const AstRawString* GetString(Handle<String> literal);
+  AstRawStringWrapper GetString(Handle<String> literal);
 
   // Clones an AstRawString from another ast value factory, adding it to this
   // factory and returning the clone.
-  const AstRawString* CloneFromOtherFactory(const AstRawString* raw_string);
+  AstRawStringWrapper CloneFromOtherFactory(AstRawStringWrapper raw_string);
 
   V8_EXPORT_PRIVATE AstConsString* NewConsString();
-  V8_EXPORT_PRIVATE AstConsString* NewConsString(const AstRawString* str);
-  V8_EXPORT_PRIVATE AstConsString* NewConsString(const AstRawString* str1,
-                                                 const AstRawString* str2);
+  V8_EXPORT_PRIVATE AstConsString* NewConsString(AstRawStringWrapper str);
+  V8_EXPORT_PRIVATE AstConsString* NewConsString(AstRawStringWrapper str1,
+                                                 AstRawStringWrapper str2);
 
   // Internalize all the strings in the factory, and prevent any more from being
   // allocated. Multiple calls to Internalize are allowed, for simplicity, where
@@ -337,7 +455,7 @@ class AstValueFactory {
   void Internalize(LocalIsolate* isolate);
 
 #define F(name, str)                           \
-  const AstRawString* name##_string() const {  \
+  AstRawStringWrapper name##_string() const {  \
     return string_constants_->name##_string(); \
   }
   AST_STRING_CONSTANTS(F)
@@ -354,14 +472,16 @@ class AstValueFactory {
     strings_ = nullptr;
     strings_end_ = &strings_;
   }
-  V8_EXPORT_PRIVATE AstRawString* GetOneByteStringInternal(
-      Vector<const uint8_t> literal);
-  AstRawString* GetTwoByteStringInternal(Vector<const uint16_t> literal);
-  AstRawString* GetString(uint32_t hash, bool is_one_byte,
-                          Vector<const byte> literal_bytes);
+  V8_EXPORT_PRIVATE AstRawStringWrapper
+  GetOneByteStringInternal(Vector<const uint8_t> literal);
+  AstRawStringWrapper GetTwoByteStringInternal(Vector<const uint16_t> literal);
+  AstRawStringWrapper GetString(uint32_t hash, bool is_one_byte,
+                                Vector<const byte> literal_bytes);
 
-  // All strings are copied here, one after another (no zeroes inbetween).
-  base::CustomMatcherHashMap string_table_;
+  LocalIsolate* local_isolate_;
+
+  // All strings are copied here.
+  AstRawStringMap string_table_;
 
   AstRawString* strings_;
   AstRawString** strings_end_;
@@ -373,7 +493,7 @@ class AstValueFactory {
 
   // Caches one character lowercase strings (for minified code).
   static const int kMaxOneCharStringValue = 128;
-  AstRawString* one_character_strings_[kMaxOneCharStringValue];
+  AstRawStringWrapper one_character_strings_[kMaxOneCharStringValue];
 
   Zone* zone_;
 
