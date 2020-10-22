@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79ebd396_73bc4663",
+        "filename": "src/heap/cppgc/compaction-worklists.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T14:35:25Z",
+      "side": 1,
+      "message": "There are no changes expected for the current implementation. Future generic compaction implementations might require changes or more worklists, but that was not the rationale behind this class.\nThe main reason for structuring the code like is to align it with what we have for marking (e.g. marking-worklists.h used by marker.h, etc.) so different components of the GC maintain a similar look and feel.",
+      "parentUuid": "b098c843_8305dcf1",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00e09a61_5263371d",
         "filename": "src/heap/cppgc/compactor.h",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-22T14:07:39Z",
       "side": 1,
       "message": "A random thought. Can we instead use base::Optional\u003cCompactor\u003e, move is_enabled() checks to the caller, e.g.\nif (compactor) compactor-\u003eCompact()\nThis would also allows us to move InitializeIfShouldCompact to the constructor, which is a bit more idiomatic and IMO a bit clearer specifies the intent?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fffe863_9a0d45e9",
+        "filename": "src/heap/cppgc/compactor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T14:35:25Z",
+      "side": 1,
+      "message": "The problem I see here is that InitializeIfShouldCompact needs to be called per GC cycle while the Compactor object needs to be persisted for the lifetime of the heap (to cleanly support EnableForNextGCForTesting()). That means we cannot initialize compaction in the ctor of Compactor. If we didn\u0027t need to support EnableForNextGCForTesting() I would also rather not persist the compactor and initialize during creation.\n\nNote that is_enabled_ is used only internally by the Compactor (and in tests) and other classes use pointers (and use nullptr to denote compaction is not enabled). MarkingState is an example of that. (I renamed is_enabled() to IsEnabledForTesting() since all other uses are internal and can use the field directly.)",
+      "parentUuid": "00e09a61_5263371d",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2770f4_a6006018",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T14:35:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d995a0fc_f1f1f237",
+      "range": {
+        "startLine": 98,
+        "startChar": 35,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af061947_c5fdb94f",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d013ab2c_9cad8926",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T14:35:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af061947_c5fdb94f",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e03b608_4c8befce",
@@ -123,6 +219,30 @@
       "writtenOn": "2020-10-22T14:07:39Z",
       "side": 1,
       "message": "nit: maybe no const since we ignore top-level const for parameters?",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe81eb8_f1a42fdb",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T14:35:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e03b608_4c8befce",
       "range": {
         "startLine": 41,
         "startChar": 13,
