@@ -842,6 +842,7 @@ class StringRef : public NameRef {
   base::Optional<double> ToNumber();
   bool IsSeqString() const;
   bool IsExternalString() const;
+  bool IsInternalString() const;
 };
 
 class SymbolRef : public NameRef {

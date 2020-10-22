@@ -828,6 +828,7 @@ class StringData : public NameData {
   uint16_t first_char() const { return first_char_; }
   base::Optional<double> to_number() const { return to_number_; }
   bool is_external_string() const { return is_external_string_; }
+  bool is_internal_string() const { return is_internal_string_; }
   bool is_seq_string() const { return is_seq_string_; }
 
   ObjectData* GetCharAsString(
@@ -839,6 +840,7 @@ class StringData : public NameData {
   uint16_t const first_char_;
   base::Optional<double> to_number_;
   bool const is_external_string_;
+  bool const is_internal_string_;
   bool const is_seq_string_;
 
   // Known individual characters as strings, corresponding to the semantics of
@@ -881,6 +883,7 @@ StringData::StringData(JSHeapBroker* broker, ObjectData** storage,
       first_char_(length_ > 0 ? object->Get(0) : 0),
       to_number_(StringToDouble(object)),
       is_external_string_(object->IsExternalString()),
+      is_internal_string_(object->IsInternalizedString()),
       is_seq_string_(object->IsSeqString()),
       chars_as_strings_(broker->zone()) {}
 
@@ -3670,6 +3673,11 @@ void ScopeInfoRef::SerializeScopeInfoChain() {
 bool StringRef::IsExternalString() const {
   IF_ACCESS_FROM_HEAP_C(IsExternalString);
   return data()->AsString()->is_external_string();
+}
+
+bool StringRef::IsInternalString() const {
+  IF_ACCESS_FROM_HEAP_C(IsInternalizedString);
+  return data()->AsString()->is_internal_string();
 }
 
 Address CallHandlerInfoRef::callback() const {

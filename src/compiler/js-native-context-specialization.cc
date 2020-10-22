@@ -138,6 +138,7 @@ base::Optional<size_t> JSNativeContextSpecialization::GetMaxStringLength(
   HeapObjectMatcher matcher(node);
   if (matcher.HasValue() && matcher.Ref(broker).IsString()) {
     StringRef input = matcher.Ref(broker).AsString();
+    CHECK(input.IsInternalString());
     return input.length();
   }
 
@@ -192,6 +193,7 @@ JSNativeContextSpecialization::CreateDelayedStringConstant(Node* node) {
       HeapObjectMatcher matcher(node);
       if (matcher.HasValue() && matcher.Ref(broker()).IsString()) {
         StringRef s = matcher.Ref(broker()).AsString();
+        CHECK(s.IsInternalString());
         return shared_zone()->New<StringLiteral>(
             s.object(), static_cast<size_t>(s.length()));
       } else {
