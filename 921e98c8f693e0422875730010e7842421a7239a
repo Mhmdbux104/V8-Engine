@@ -22,6 +22,30 @@
       },
       "revId": "921e98c8f693e0422875730010e7842421a7239a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ed4534_e0534b03",
+        "filename": "src/base/platform/wrappers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2020-10-22T09:32:40Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "0913ede8_7080ccd7",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 36
+      },
+      "revId": "921e98c8f693e0422875730010e7842421a7239a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
