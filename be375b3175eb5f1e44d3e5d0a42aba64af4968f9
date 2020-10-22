@@ -443,6 +443,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2998dea_d0ca876e",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T12:41:04Z",
+      "side": 1,
+      "message": "std::accumulate then? :)",
+      "parentUuid": "23cefd4c_7f8f8ac5",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 5
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c287cd05_2def7a54",
         "filename": "src/heap/cppgc/compactor.cc",
         "patchSetId": 7
