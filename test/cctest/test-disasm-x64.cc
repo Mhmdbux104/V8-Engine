@@ -991,6 +991,7 @@ TEST(DisasmX64) {
   __ pause();
   __ ret(0);
 
+  assm.Align(Code::kMetadataAlignment);
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(

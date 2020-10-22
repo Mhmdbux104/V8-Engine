@@ -1014,6 +1014,8 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
 
   FixupCodeRelativePositions();
 
+  masm_.Align(Code::kMetadataAlignment);
+
   CodeDesc code_desc;
   Isolate* isolate = this->isolate();
   masm_.GetCode(isolate, &code_desc);
