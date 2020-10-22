@@ -355,7 +355,8 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
 
   bool needs_source_positions = isolate->NeedsSourcePositionsForProfiling();
 
-  if (log_code_creation || FLAG_log_function_events) {
+  if (log_code_creation || FLAG_log_function_events ||
+      FLAG_trace_ic_extension) {
     Handle<Script> script(Script::cast(result->script()), isolate);
     Handle<String> name(script->name().IsString()
                             ? String::cast(script->name())
@@ -368,7 +369,7 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
                         timer.Elapsed().InMillisecondsF(),
                         result->StartPosition(), result->EndPosition(), *name));
     }
-    if (log_code_creation) {
+    if (log_code_creation || FLAG_trace_ic_extension) {
       Script::InitLineEnds(isolate, script);
 
       SharedFunctionInfo::ScriptIterator iter(isolate, *script);
