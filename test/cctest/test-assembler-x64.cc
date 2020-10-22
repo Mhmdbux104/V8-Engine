@@ -71,6 +71,17 @@ static const Register arg2 = rsi;
 
 #define __ masm.
 
+namespace {
+Handle<Code> BuildCode(Isolate* isolate, Assembler* masm) {
+  masm->Align(Code::kMetadataAlignment);
+  CodeDesc desc;
+  masm->GetCode(isolate, &desc);
+  return Factory::CodeBuilder(isolate, desc,
+                              CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
+      .Build();
+}
+}  // namespace
+
 TEST(AssemblerX64ReturnOperation) {
   CcTest::InitializeVM();
   auto buffer = AllocateAssemblerBuffer();
@@ -741,11 +752,7 @@ TEST(AssemblerMultiByteNop) {
   __ popq(rbx);
   __ ret(0);
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 
   auto f = GeneratedCode<F0>::FromCode(*code);
   int res = f.Call();
@@ -799,11 +806,7 @@ void DoSSE2(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
   __ ret(0);
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 
   auto f = GeneratedCode<F0>::FromCode(*code);
   int res = f.Call();
@@ -865,11 +868,7 @@ TEST(AssemblerX64Extractps) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -903,11 +902,7 @@ TEST(AssemblerX64SSE) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -935,11 +930,7 @@ TEST(AssemblerX64SSE3) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -1161,11 +1152,7 @@ TEST(AssemblerX64FMA_sd) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -1388,11 +1375,7 @@ TEST(AssemblerX64FMA_ss) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -1465,11 +1448,7 @@ TEST(AssemblerX64SSE_ss) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -1552,11 +1531,7 @@ TEST(AssemblerX64AVX_ss) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -1793,11 +1768,7 @@ TEST(AssemblerX64AVX_sd) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -1986,11 +1957,7 @@ TEST(AssemblerX64BMI1) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -2047,11 +2014,7 @@ TEST(AssemblerX64LZCNT) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -2108,11 +2071,7 @@ TEST(AssemblerX64POPCNT) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -2372,11 +2331,7 @@ TEST(AssemblerX64BMI2) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);
@@ -2417,11 +2372,7 @@ TEST(AssemblerX64JumpTables1) {
   __ bind(&done);
   __ ret(0);
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   code->Print(std::cout);
 #endif
@@ -2466,11 +2417,7 @@ TEST(AssemblerX64JumpTables2) {
     __ dq(&labels[i]);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   code->Print(std::cout);
 #endif
@@ -2524,11 +2471,7 @@ TEST(AssemblerX64vmovups) {
     __ ret(0);
   }
 
-  CodeDesc desc;
-  masm.GetCode(isolate, &desc);
-  Handle<Code> code = Factory::CodeBuilder(
-                          isolate, desc, CodeKind::DEOPT_ENTRIES_OR_FOR_TESTING)
-                          .Build();
+  Handle<Code> code = BuildCode(isolate, &masm);
 #ifdef OBJECT_PRINT
   StdoutStream os;
   code->Print(os);

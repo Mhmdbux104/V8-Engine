@@ -2048,6 +2048,7 @@ void Deoptimizer::EnsureCodeForDeoptimizationEntry(Isolate* isolate,
                       NewAssemblerBuffer(16 * KB));
   masm.set_emit_debug_code(false);
   GenerateDeoptimizationEntries(&masm, masm.isolate(), kind);
+  masm.Align(Code::kMetadataAlignment);
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
   DCHECK(!RelocInfo::RequiresRelocationAfterCodegen(desc));

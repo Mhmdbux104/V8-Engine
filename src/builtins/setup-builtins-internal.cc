@@ -98,6 +98,7 @@ Code BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
   DCHECK(!masm.has_frame());
   masm.CodeEntry();
   generator(&masm);
+  masm.Align(Code::kMetadataAlignment);
 
   int handler_table_offset = 0;
 

@@ -4065,6 +4065,7 @@ TEST(WeakReference) {
   // Create a Code.
   i::Assembler assm(i::AssemblerOptions{});
   assm.nop();  // supported on all architectures
+  assm.Align(i::Code::kMetadataAlignment);
   i::CodeDesc desc;
   assm.GetCode(i_isolate, &desc);
   i::Handle<i::Code> code =
