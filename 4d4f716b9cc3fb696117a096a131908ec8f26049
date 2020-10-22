@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c8fb38_bc0d50a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-22T15:16:54Z",
+      "side": 1,
+      "message": "Hello,\n\nAfter this CL a number of cctests have been failing on PPC64 and S390x, i.e:\n\ncctest test-orderedhashtable/OrderedNameDictionaryHandlerDeletion\n\nThe failure happen on this dcheck:\n#\n# Fatal error in ../../src/objects/tagged-impl.h, line 92\n# Debug check failed: kCanBeWeak || (!IsSmi() \u003d\u003d (((static_cast\u003ci::Tagged_t\u003e(ptr_) \u0026 ::i::kHeapObjectTagMask) \u003d\u003d ::i::kHeapObjectTag))).\n\nSeems like it\u0027s related to pointer compression. S390x and PPC64 don\u0027t have it enabled by\ndefault. When I do enable it the test passes on ppc:\n\nBUILD.gn:\n if (v8_enable_pointer_compression \u003d\u003d \"\") {\n   v8_enable_pointer_compression \u003d\n-      v8_current_cpu \u003d\u003d \"arm64\" || v8_current_cpu \u003d\u003d \"x64\"\n+      v8_current_cpu \u003d\u003d \"arm64\" || v8_current_cpu \u003d\u003d \"x64\" || v8_current_cpu \u003d\u003d \"ppc64\"\n }\n\n\nI noticed the same failure happens on arm64 if I disable ptr compression by removing it from the above if block.",
+      "revId": "4d4f716b9cc3fb696117a096a131908ec8f26049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
