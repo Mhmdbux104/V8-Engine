@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3885c780_eafb709d",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8cb32d_ad5b8419",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df936572_eedbce0c",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-10-22T05:43:39Z",
       "side": 1,
       "message": "Note CSA has a slightly more convenient `IsSetWord32\u003cFeedbackVector::OptimizationTierBits\u003e(x)` override for Flags.",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c25dc4_a08de806",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "df936572_eedbce0c",
       "range": {
         "startLine": 56,
         "startChar": 11,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce795bda_1f8f61cd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2703a301_43ee9796",
+      "range": {
+        "startLine": 1116,
+        "startChar": 68,
+        "endLine": 1116,
+        "endChar": 74
+      },
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02bc8e05_d2c05c26",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acba988b_60f06028",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02bc8e05_d2c05c26",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2065fea_be692429",
@@ -111,6 +195,24 @@
       "writtenOn": "2020-10-22T05:43:39Z",
       "side": 1,
       "message": "Looking at other definitions, there\u0027s Type::Unsigned32() (not sure how/if that differs from the cached kUint32) and MachineType::Uint32().",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0448226f_1b412470",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2065fea_be692429",
       "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9878a326_f1843864",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a872c0c_5be86882",
+      "range": {
+        "startLine": 348,
+        "startChar": 21,
+        "endLine": 348,
+        "endChar": 55
+      },
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b9669f4_39822a0d",
@@ -151,6 +277,24 @@
       "writtenOn": "2020-10-22T05:43:39Z",
       "side": 1,
       "message": "nit: feels like this should be renamed now. Perhaps we can find a generic name like if_action_needed, to avoid having to rename every time an implementation detail changes?",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee339ce0_1bb189b4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3696,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b9669f4_39822a0d",
       "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df90c03_7adc162a",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "117ab760_ad8605d6",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a687818_6b565304",
@@ -202,6 +364,30 @@
       "writtenOn": "2020-10-22T05:43:39Z",
       "side": 1,
       "message": "naming: arguably this is a kHasOptimizationTierOrMarkerMask, since the masked result is non-zero if it has a tier or a marker. Wdyt?",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 35
+      },
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b1603a_62a835a4",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a687818_6b565304",
       "range": {
         "startLine": 193,
         "startChar": 4,

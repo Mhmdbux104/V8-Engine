@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c91b9fa_a06d5bdf",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done. We don\u0027t. I just used for consistency but missed that comparing zero is more compact.",
+      "parentUuid": "7c3ca08c_03e2ae4d",
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a75e9d6_12ac1327",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afeeeeb_a12d6a89",
+        "filename": "src/objects/code-kind.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Yes, fixed it. Once I have FLAG_turboprop_as_midtier in a followup cl I will use that similar to what I do for nci code below.",
+      "parentUuid": "7a75e9d6_12ac1327",
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f694b133_c439c2ae",
@@ -48,6 +84,24 @@
       "writtenOn": "2020-10-21T14:23:25Z",
       "side": 1,
       "message": "Can we avoid having this as a sepertate function and just have something like InstallOptimizedCode(..) which both sets the code object and sets the tier in the marker?",
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e075025_4a106679",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done. I still have ClearOptimizationTier, if it\u0027s better I can also inline this and remove this function. It is just called from two places.",
+      "parentUuid": "f694b133_c439c2ae",
       "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76fc9e4_e0459b64",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76e53e1_546a3141",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 7
+      },
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a0755a7_c48325c1",
@@ -112,6 +190,24 @@
       "writtenOn": "2020-10-21T14:23:25Z",
       "side": 1,
       "message": "Could you add a DCHECK in the optimized_code and optimization_tier() functions that the tier and code match.",
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb2440b_b5b45288",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0755a7_c48325c1",
       "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
