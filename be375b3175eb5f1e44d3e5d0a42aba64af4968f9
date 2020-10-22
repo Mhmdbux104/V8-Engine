@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ceffa74_becab8f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "Almost there :) Quite an improvement over Blink I\u0027d say",
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ccbe0b_b1a337c6",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 222,
+        "startChar": 22,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91b1255_51c53d78",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "DCHECK_LE",
+      "range": {
+        "startLine": 265,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 10
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7979f648_02f44a6c",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "This is only called once. Can we inline into FinishCompactingSpace()?",
+      "range": {
+        "startLine": 308,
+        "startChar": 7,
+        "endLine": 308,
+        "endChar": 28
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093155bc_043f433e",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "nit: You can mention that this generally follows \"Jonker\u0027s algorithm\" which is the proper literature for the sliding window compaction.",
+      "range": {
+        "startLine": 385,
+        "startChar": 3,
+        "endLine": 385,
+        "endChar": 4
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a68c436_896bbd4c",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "It\u0027s a pair of (current_page_, used_bytes_in_current_page_), right?",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 394,
+        "endChar": 18
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3344d94_87960213",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "nit: Move below pages.empty() branch.",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 411,
+        "endChar": 17
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfda339_323793e1",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "nit: You can use NormalPage::From and avoid the DCHECK above.",
+      "range": {
+        "startLine": 419,
+        "startChar": 28,
+        "endLine": 419,
+        "endChar": 38
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab0d1a9_3634ae93",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "Dead code. Probably also in Blink? :)",
+      "range": {
+        "startLine": 427,
+        "startChar": 9,
+        "endLine": 427,
+        "endChar": 25
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e36bab0_26b8de81",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "nit: Maybe std::reduce?",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 5
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c287cd05_2def7a54",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "nit: Pass by ref and avoid DCHECK?",
+      "range": {
+        "startLine": 443,
+        "startChar": 28,
+        "endLine": 443,
+        "endChar": 29
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a4cf07_35aaec25",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "nit: CompactSpacesIfEnabled?\n\n(Finish() doesn\u0027t indicate well that it\u0027s doing most of the work.)",
+      "range": {
+        "startLine": 499,
+        "startChar": 47,
+        "endLine": 499,
+        "endChar": 53
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c15d76_ad3e9e1c",
+        "filename": "src/heap/cppgc/compactor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T11:58:16Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 15,
+        "startChar": 34,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
