@@ -217,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379eff23_932970c6",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:29:16Z",
+      "side": 1,
+      "message": "I am sorry I forgot to mention, this is same as Type::Unsigned32. https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/type-cache.h;l\u003d38;drc\u003d929e790ad17a54008b3dac86cbe30751c968c2ce",
+      "parentUuid": "0448226f_1b412470",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a872c0c_5be86882",
@@ -388,6 +406,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "8a687818_6b565304",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 35
+      },
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27366d9a_a3fe0773",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T17:29:16Z",
+      "side": 1,
+      "message": "When addressing Ross\u0027s comments I don\u0027t use this mask anymore. I use it as a value so we can compare against 0. So changed the name to Value.",
+      "parentUuid": "18b1603a_62a835a4",
       "range": {
         "startLine": 193,
         "startChar": 4,
