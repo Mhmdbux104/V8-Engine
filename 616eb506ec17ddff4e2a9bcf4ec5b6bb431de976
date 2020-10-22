@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff38ec93_37acc941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-22T22:58:36Z",
+      "side": 1,
+      "message": "I was wrong. This is in fact observable, because argument evaluation can change the [[Prototype]] of the active function.",
+      "revId": "616eb506ec17ddff4e2a9bcf4ec5b6bb431de976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
