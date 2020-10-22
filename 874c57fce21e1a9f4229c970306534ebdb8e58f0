@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7379bc53_0eaa158b",
+        "filename": "src/strings/unicode-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-22T08:06:33Z",
+      "side": 1,
+      "message": "Oops, my mistake, uint16_t is indeed what I meant.",
+      "parentUuid": "6579b88b_1781d101",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "874c57fce21e1a9f4229c970306534ebdb8e58f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b27c40f5_efc65a7f",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "The pattern seems to be variable names of type `uchar` are named \"character\" or \"c\", while those with a specific int type have more specific names, like \"char_code\". In light of the inability to actually use the `uchar`, where \"characters\" and \"c\" would make more sense, I\u0027ll leave these named `code_unit(s)`.",
       "parentUuid": "b27c40f5_efc65a7f",
+      "range": {
+        "startLine": 63,
+        "startChar": 50,
+        "endLine": 63,
+        "endChar": 60
+      },
+      "revId": "874c57fce21e1a9f4229c970306534ebdb8e58f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0fff57_f2db2dba",
+        "filename": "src/strings/unicode-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-22T08:06:33Z",
+      "side": 1,
+      "message": "You\u0027re right, and I agree with leaving it.",
+      "parentUuid": "c2051e64_47ac9ccc",
       "range": {
         "startLine": 63,
         "startChar": 50,
