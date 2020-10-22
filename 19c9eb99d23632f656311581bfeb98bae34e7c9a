@@ -52,6 +52,24 @@
       "parentUuid": "18c1814b_3b4a487e",
       "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f8b26f_409a2b62",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-wrong-handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2020-10-22T08:36:50Z",
+      "side": 0,
+      "message": "Sure, something like this where we deprecate the map because of a different field:\n\n  function load(obj){\n    return obj.x;\n  }\n\n  %PrepareFunctionForOptimization(load);\n  obj \u003d {};\n  obj.x \u003d 1;\n  obj.y \u003d 1;\n\n  load(obj);\n  %OptimizeFunctionOnNextCall(load);\n  load(obj);\n  assertOptimized(load);\n\n  // deprecate map because of a different field\n  obj.y \u003d 2.3\n\n  load(obj); // bails out to runtime\n  assertOptimized(load); // still optimized\n  load(obj); // runs optimized code",
+      "parentUuid": "66bdd362_df95894e",
+      "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
