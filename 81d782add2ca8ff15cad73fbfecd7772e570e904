@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06715990_cab47415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-10-22T16:00:55Z",
+      "side": 1,
+      "message": "This the response to a request from @jgruber.\nPTAL\nThanks!",
+      "revId": "81d782add2ca8ff15cad73fbfecd7772e570e904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
