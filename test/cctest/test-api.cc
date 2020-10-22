@@ -4193,9 +4193,9 @@ TEST(TwoPassPhantomCallbacksTriggeredByStringAlloc) {
   v8::HandleScope handle_scope(isolate);
   // Creating a few large strings suffices to trigger GC.
   while (metadata.instance_counter == 1) {
-    USE(v8::String::NewFromOneByte(isolate, source.begin(),
+    USE(v8::String::FromOneByte(isolate, source.begin(),
                                    v8::NewStringType::kNormal,
-                                   static_cast<int>(source.size())));
+                                   static_cast<int>(source.size()));
   }
   EmptyMessageQueues(isolate);
 }
@@ -24780,45 +24780,6 @@ TEST(StreamingScriptWithSourceMappingURLInTheMiddle) {
                           " sourceMappingURL=bar2.js\n", "foo();", nullptr};
   RunStreamingTest(chunks, v8::ScriptCompiler::StreamedSource::UTF8, true,
                    nullptr, "bar2.js");
-}
-
-
-TEST(NewStringRangeError) {
-  // This test uses a lot of memory and fails with flaky OOM when run
-  // with --stress-incremental-marking on TSAN.
-  i::FLAG_stress_incremental_marking = false;
-  v8::Isolate* isolate = CcTest::isolate();
-  v8::HandleScope handle_scope(isolate);
-  const int length = i::String::kMaxLength + 1;
-  const int buffer_size = length * sizeof(uint16_t);
-  void* buffer = malloc(buffer_size);
-  if (buffer == nullptr) return;
-  memset(buffer, 'A', buffer_size);
-  {
-    v8::TryCatch try_catch(isolate);
-    char* data = reinterpret_cast<char*>(buffer);
-    CHECK(v8::String::NewFromUtf8(isolate, data, v8::NewStringType::kNormal,
-                                  length)
-              .IsEmpty());
-    CHECK(!try_catch.HasCaught());
-  }
-  {
-    v8::TryCatch try_catch(isolate);
-    uint8_t* data = reinterpret_cast<uint8_t*>(buffer);
-    CHECK(v8::String::NewFromOneByte(isolate, data, v8::NewStringType::kNormal,
-                                     length)
-              .IsEmpty());
-    CHECK(!try_catch.HasCaught());
-  }
-  {
-    v8::TryCatch try_catch(isolate);
-    uint16_t* data = reinterpret_cast<uint16_t*>(buffer);
-    CHECK(v8::String::NewFromTwoByte(isolate, data, v8::NewStringType::kNormal,
-                                     length)
-              .IsEmpty());
-    CHECK(!try_catch.HasCaught());
-  }
-  free(buffer);
 }
 
 

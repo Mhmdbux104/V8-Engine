@@ -109,9 +109,8 @@ class InjectedScript::ProtocolPromiseHandler {
  private:
   static v8::Local<v8::String> GetDotReplResultString(v8::Isolate* isolate) {
     // TODO(szuend): Cache the string in a v8::Persistent handle.
-    return v8::String::NewFromOneByte(
-               isolate, reinterpret_cast<const uint8_t*>(".repl_result"))
-        .ToLocalChecked();
+    return v8::String::FromOneByte(
+        isolate, reinterpret_cast<const uint8_t*>(".repl_result"));
   }
 
   static void thenCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {

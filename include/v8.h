@@ -3286,30 +3286,50 @@ class V8_EXPORT String : public Name {
    * returned by strlen.
    **/
   template <int N>
+  V8_DEPRECATE_SOON("Use FromUtf8Literal().")
   static V8_WARN_UNUSED_RESULT Local<String> NewFromUtf8Literal(
       Isolate* isolate, const char (&literal)[N],
       NewStringType type = NewStringType::kNormal) {
+    return FromUtf8Literal(isolate, literal, type);
+  }
+
+  template <int N>
+  static Local<String> FromUtf8Literal(
+      Isolate* isolate, const char (&literal)[N],
+      NewStringType type = NewStringType::kNormal) {
     static_assert(N <= kMaxLength, "String is too long");
-    return NewFromUtf8Literal(isolate, literal, type, N - 1);
+    return FromUtf8Literal(isolate, literal, type, N - 1);
   }
 
   /** Allocates a new string from UTF-8 data. Only returns an empty value when
    * length > kMaxLength. **/
+  V8_DEPRECATE_SOON("Use FromUtf8().")
   static V8_WARN_UNUSED_RESULT MaybeLocal<String> NewFromUtf8(
       Isolate* isolate, const char* data,
       NewStringType type = NewStringType::kNormal, int length = -1);
+  static Local<String> FromUtf8(Isolate* isolate, const char* data,
+                                NewStringType type = NewStringType::kNormal,
+                                int length = -1);
 
   /** Allocates a new string from Latin-1 data.  Only returns an empty value
    * when length > kMaxLength. **/
+  V8_DEPRECATE_SOON("Use FromOneByte().")
   static V8_WARN_UNUSED_RESULT MaybeLocal<String> NewFromOneByte(
       Isolate* isolate, const uint8_t* data,
       NewStringType type = NewStringType::kNormal, int length = -1);
+  static Local<String> FromOneByte(Isolate* isolate, const uint8_t* data,
+                                   NewStringType type = NewStringType::kNormal,
+                                   int length = -1);
 
   /** Allocates a new string from UTF-16 data. Only returns an empty value when
    * length > kMaxLength. **/
+  V8_DEPRECATE_SOON("Use FromTwoByte().")
   static V8_WARN_UNUSED_RESULT MaybeLocal<String> NewFromTwoByte(
       Isolate* isolate, const uint16_t* data,
       NewStringType type = NewStringType::kNormal, int length = -1);
+  static Local<String> FromTwoByte(Isolate* isolate, const uint16_t* data,
+                                   NewStringType type = NewStringType::kNormal,
+                                   int length = -1);
 
   /**
    * Creates a new string by concatenating the left and the right strings
@@ -3427,9 +3447,9 @@ class V8_EXPORT String : public Name {
   ExternalStringResourceBase* GetExternalStringResourceBaseSlow(
       String::Encoding* encoding_out) const;
 
-  static Local<v8::String> NewFromUtf8Literal(Isolate* isolate,
-                                              const char* literal,
-                                              NewStringType type, int length);
+  static Local<v8::String> FromUtf8Literal(Isolate* isolate,
+                                           const char* literal,
+                                           NewStringType type, int length);
 
   static void CheckCast(v8::Value* obj);
 };

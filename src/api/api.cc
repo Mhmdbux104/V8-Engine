@@ -6418,55 +6418,57 @@ STATIC_ASSERT(v8::String::kMaxLength == i::String::kMaxLength);
 }  // anonymous namespace
 
 // TODO(dcarney): throw a context free exception.
-#define NEW_STRING(isolate, class_name, function_name, Char, data, type,   \
-                   length)                                                 \
-  MaybeLocal<String> result;                                               \
-  if (length == 0) {                                                       \
-    result = String::Empty(isolate);                                       \
-  } else if (length > i::String::kMaxLength) {                             \
-    result = MaybeLocal<String>();                                         \
-  } else {                                                                 \
-    i::Isolate* i_isolate = reinterpret_cast<internal::Isolate*>(isolate); \
-    ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);                            \
-    LOG_API(i_isolate, class_name, function_name);                         \
-    if (length < 0) length = StringLength(data);                           \
-    i::Handle<i::String> handle_result =                                   \
-        NewString(i_isolate->factory(), type,                              \
-                  i::Vector<const Char>(data, length))                     \
-            .ToHandleChecked();                                            \
-    result = Utils::ToLocal(handle_result);                                \
-  }
-
-Local<String> String::NewFromUtf8Literal(Isolate* isolate, const char* literal,
-                                         NewStringType type, int length) {
-  DCHECK_LE(length, i::String::kMaxLength);
-  i::Isolate* i_isolate = reinterpret_cast<internal::Isolate*>(isolate);
-  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
-  LOG_API(i_isolate, String, NewFromUtf8Literal);
-  i::Handle<i::String> handle_result =
-      NewString(i_isolate->factory(), type,
-                i::Vector<const char>(literal, length))
-          .ToHandleChecked();
+#define NEW_STRING(isolate, class_name, function_name, Char, data, type, \
+                   length)                                               \
+  if (length == 0) return String::Empty(isolate);                        \
+  i::Isolate* i_isolate = reinterpret_cast<internal::Isolate*>(isolate); \
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);                            \
+  LOG_API(i_isolate, class_name, function_name);                         \
+  if (length < 0) length = StringLength(data);                           \
+  CHECK_LE(length, i::String::kMaxLength);                               \
+  i::Handle<i::String> handle_result =                                   \
+      NewString(i_isolate->factory(), type,                              \
+                i::Vector<const Char>(data, length))                     \
+          .ToHandleChecked();                                            \
   return Utils::ToLocal(handle_result);
+
+Local<String> String::FromUtf8Literal(Isolate* isolate, const char* literal,
+                                      NewStringType type, int length) {
+  NEW_STRING(isolate, String, FromUtf8Literal, char, literal, type, length);
 }
 
 MaybeLocal<String> String::NewFromUtf8(Isolate* isolate, const char* data,
                                        NewStringType type, int length) {
-  NEW_STRING(isolate, String, NewFromUtf8, char, data, type, length);
-  return result;
+  if (length > i::String::kMaxLength) return MaybeLocal<String>();
+  return FromUtf8(isolate, data, type, length);
+}
+
+Local<String> String::FromUtf8(Isolate* isolate, const char* data,
+                               NewStringType type, int length) {
+  NEW_STRING(isolate, String, FromUtf8, char, data, type, length);
 }
 
 MaybeLocal<String> String::NewFromOneByte(Isolate* isolate, const uint8_t* data,
                                           NewStringType type, int length) {
-  NEW_STRING(isolate, String, NewFromOneByte, uint8_t, data, type, length);
-  return result;
+  if (length > i::String::kMaxLength) return MaybeLocal<String>();
+  return FromOneByte(isolate, data, type, length);
+}
+
+Local<String> String::FromOneByte(Isolate* isolate, const uint8_t* data,
+                                  NewStringType type, int length) {
+  NEW_STRING(isolate, String, FromOneByte, uint8_t, data, type, length);
 }
 
 MaybeLocal<String> String::NewFromTwoByte(Isolate* isolate,
                                           const uint16_t* data,
                                           NewStringType type, int length) {
-  NEW_STRING(isolate, String, NewFromTwoByte, uint16_t, data, type, length);
-  return result;
+  if (length > i::String::kMaxLength) return MaybeLocal<String>();
+  return FromTwoByte(isolate, data, type, length);
+}
+
+Local<String> String::FromTwoByte(Isolate* isolate, const uint16_t* data,
+                                  NewStringType type, int length) {
+  NEW_STRING(isolate, String, FromTwoByte, uint16_t, data, type, length);
 }
 
 Local<String> v8::String::Concat(Isolate* v8_isolate, Local<String> left,
@@ -6497,16 +6499,15 @@ MaybeLocal<String> v8::String::NewExternalTwoByte(
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   LOG_API(i_isolate, String, NewExternalTwoByte);
-  if (resource->length() > 0) {
+  if (resource->length() == 0) {
+    // The resource isn't going to be used, free it immediately.
+    resource->Dispose();
+    return String::Empty(isolate);
+  }
     i::Handle<i::String> string = i_isolate->factory()
                                       ->NewExternalStringFromTwoByte(resource)
                                       .ToHandleChecked();
     return Utils::ToLocal(string);
-  } else {
-    // The resource isn't going to be used, free it immediately.
-    resource->Dispose();
-    return Utils::ToLocal(i_isolate->factory()->empty_string());
-  }
 }
 
 MaybeLocal<String> v8::String::NewExternalOneByte(
@@ -6522,7 +6523,7 @@ MaybeLocal<String> v8::String::NewExternalOneByte(
   if (resource->length() == 0) {
     // The resource isn't going to be used, free it immediately.
     resource->Dispose();
-    return Utils::ToLocal(i_isolate->factory()->empty_string());
+    return String::Empty(isolate);
   }
   CHECK_NOT_NULL(resource->data());
   i::Handle<i::String> string = i_isolate->factory()
@@ -6540,9 +6541,7 @@ bool v8::String::MakeExternal(v8::String::ExternalStringResource* resource) {
     obj = i::ThinString::cast(obj).actual();
   }
 
-  if (!obj.SupportsExternalization()) {
-    return false;
-  }
+  if (!obj.SupportsExternalization()) return false;
 
   // It is safe to call GetIsolateFromWritableHeapObject because
   // SupportsExternalization already checked that the object is writable.
@@ -6567,9 +6566,7 @@ bool v8::String::MakeExternal(
     obj = i::ThinString::cast(obj).actual();
   }
 
-  if (!obj.SupportsExternalization()) {
-    return false;
-  }
+  if (!obj.SupportsExternalization()) return false;
 
   // It is safe to call GetIsolateFromWritableHeapObject because
   // SupportsExternalization already checked that the object is writable.
@@ -6591,9 +6588,7 @@ bool v8::String::CanMakeExternal() {
     obj = i::ThinString::cast(obj).actual();
   }
 
-  if (!obj.SupportsExternalization()) {
-    return false;
-  }
+  if (!obj.SupportsExternalization()) return false;
 
   // Only old space strings should be externalized.
   return !i::Heap::InYoungGeneration(obj);

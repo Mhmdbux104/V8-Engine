@@ -11,9 +11,7 @@
 
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   // Ignore too long inputs as they tend to find OOM or timeouts, not real bugs.
-  if (size > 16 * 1024) {
-    return false;
-  }
+  if (size > 16 * 1024) return false;
 
   v8_fuzzer::FuzzerSupport* support = v8_fuzzer::FuzzerSupport::Get();
   v8::Isolate* isolate = support->GetIsolate();
@@ -24,12 +22,8 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   v8::TryCatch try_catch(isolate);
 
   if (size > INT_MAX) return 0;
-  v8::Local<v8::String> source;
-  if (!v8::String::NewFromOneByte(isolate, data, v8::NewStringType::kNormal,
-                                  static_cast<int>(size))
-           .ToLocal(&source)) {
-    return 0;
-  }
+  v8::Local<v8::String> source = v8::String::FromOneByte(
+      isolate, data, v8::NewStringType::kNormal, static_cast<int>(size));
 
   v8::JSON::Parse(support->GetContext(), source).IsEmpty();
   isolate->RequestGarbageCollectionForTesting(

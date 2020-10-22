@@ -70,31 +70,28 @@ std::vector<uint8_t> ToBytes(v8::Isolate* isolate, v8::Local<v8::String> str) {
 }
 
 v8::Local<v8::String> ToV8String(v8::Isolate* isolate, const char* str) {
-  return v8::String::NewFromUtf8(isolate, str).ToLocalChecked();
+  return v8::String::FromUtf8(isolate, str);
 }
 
 v8::Local<v8::String> ToV8String(v8::Isolate* isolate,
                                  const std::vector<uint8_t>& bytes) {
-  return v8::String::NewFromOneByte(isolate, bytes.data(),
+  return v8::String::FromOneByte(isolate, bytes.data(),
                                     v8::NewStringType::kNormal,
-                                    static_cast<int>(bytes.size()))
-      .ToLocalChecked();
+                                    static_cast<int>(bytes.size());
 }
 
 v8::Local<v8::String> ToV8String(v8::Isolate* isolate,
                                  const std::string& buffer) {
   int length = static_cast<int>(buffer.size());
-  return v8::String::NewFromUtf8(isolate, buffer.data(),
-                                 v8::NewStringType::kNormal, length)
-      .ToLocalChecked();
+  return v8::String::FromUtf8(isolate, buffer.data(),
+                              v8::NewStringType::kNormal, length);
 }
 
 v8::Local<v8::String> ToV8String(v8::Isolate* isolate,
                                  const std::vector<uint16_t>& buffer) {
   int length = static_cast<int>(buffer.size());
-  return v8::String::NewFromTwoByte(isolate, buffer.data(),
-                                    v8::NewStringType::kNormal, length)
-      .ToLocalChecked();
+  return v8::String::FromTwoByte(isolate, buffer.data(),
+                                 v8::NewStringType::kNormal, length);
 }
 
 std::vector<uint16_t> ToVector(const v8_inspector::StringView& string) {

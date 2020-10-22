@@ -91,10 +91,8 @@ bool IsWasmInstantiateAllowed(v8::Isolate* isolate,
 
 v8::Local<v8::Value> NewRangeException(v8::Isolate* isolate,
                                        const char* message) {
-  return v8::Exception::RangeError(
-      v8::String::NewFromOneByte(isolate,
-                                 reinterpret_cast<const uint8_t*>(message))
-          .ToLocalChecked());
+  return v8::Exception::RangeError(v8::String::FromOneByte(
+      isolate, reinterpret_cast<const uint8_t*>(message)));
 }
 
 void ThrowRangeException(v8::Isolate* isolate, const char* message) {

@@ -837,10 +837,10 @@ class RuntimeCallTimer final {
   V(String_Concat)                                         \
   V(String_NewExternalOneByte)                             \
   V(String_NewExternalTwoByte)                             \
-  V(String_NewFromOneByte)                                 \
-  V(String_NewFromTwoByte)                                 \
-  V(String_NewFromUtf8)                                    \
-  V(String_NewFromUtf8Literal)                             \
+  V(String_FromOneByte)                                    \
+  V(String_FromTwoByte)                                    \
+  V(String_FromUtf8)                                       \
+  V(String_FromUtf8Literal)                                \
   V(StringObject_New)                                      \
   V(StringObject_StringValue)                              \
   V(String_Write)                                          \

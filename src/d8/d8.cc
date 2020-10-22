@@ -2729,17 +2729,16 @@ class InspectorFrontend final : public v8_inspector::V8Inspector::Channel {
     int length = static_cast<int>(string.length());
     DCHECK_LT(length, v8::String::kMaxLength);
     Local<String> message =
-        (string.is8Bit()
-             ? v8::String::NewFromOneByte(
-                   isolate_,
-                   reinterpret_cast<const uint8_t*>(string.characters8()),
-                   v8::NewStringType::kNormal, length)
-             : v8::String::NewFromTwoByte(
-                   isolate_,
-                   reinterpret_cast<const uint16_t*>(string.characters16()),
-                   v8::NewStringType::kNormal, length))
-            .ToLocalChecked();
-    Local<String> callback_name = v8::String::NewFromUtf8Literal(
+        string.is8Bit()
+            ? v8::String::FromOneByte(
+                  isolate_,
+                  reinterpret_cast<const uint8_t*>(string.characters8()),
+                  v8::NewStringType::kNormal, length)
+            : v8::String::FromTwoByte(
+                  isolate_,
+                  reinterpret_cast<const uint16_t*>(string.characters16()),
+                  v8::NewStringType::kNormal, length);
+    Local<String> callback_name = v8::String::FromUtf8Literal(
         isolate_, "receive", NewStringType::kInternalized);
     Local<Context> context = context_.Get(isolate_);
     Local<Value> callback =
@@ -2752,9 +2751,9 @@ class InspectorFrontend final : public v8_inspector::V8Inspector::Channel {
 #ifdef DEBUG
       if (try_catch.HasCaught()) {
         Local<Object> exception = Local<Object>::Cast(try_catch.Exception());
-        Local<String> key = v8::String::NewFromUtf8Literal(
+        Local<String> key = v8::String::FromUtf8Literal(
             isolate_, "message", NewStringType::kInternalized);
-        Local<String> expected = v8::String::NewFromUtf8Literal(
+        Local<String> expected = v8::String::FromUtf8Literal(
             isolate_, "Maximum call stack size exceeded");
         Local<Value> value = exception->Get(context, key).ToLocalChecked();
         DCHECK(value->StrictEquals(expected));
