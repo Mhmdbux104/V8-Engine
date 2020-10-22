@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b595d606_131c8346",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T10:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1784f765_9aadbd58",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "9fc44f34954e9f5a7aa52f41fa73dd0c6b072386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93dc515a_b88cd94c",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-22T07:49:56Z",
       "side": 1,
       "message": "the",
+      "range": {
+        "startLine": 188,
+        "startChar": 71,
+        "endLine": 188,
+        "endChar": 72
+      },
+      "revId": "9fc44f34954e9f5a7aa52f41fa73dd0c6b072386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf96da7_b395cc9b",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T10:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93dc515a_b88cd94c",
       "range": {
         "startLine": 188,
         "startChar": 71,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06bc5cce_87fc615e",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T10:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba26854_ab551b17",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 27
+      },
+      "revId": "9fc44f34954e9f5a7aa52f41fa73dd0c6b072386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "177af0c3_a53cf68a",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-10-22T07:49:56Z",
       "side": 1,
       "message": "nit: Maybe rewrite as\n  if (compactor_.CancelIfUnsupported(...)) {\n    marker-\u003eNotifyCompactionCancelled();\n  }",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 205,
+        "endChar": 16
+      },
+      "revId": "9fc44f34954e9f5a7aa52f41fa73dd0c6b072386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ed215e_435260c0",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T10:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177af0c3_a53cf68a",
       "range": {
         "startLine": 205,
         "startChar": 6,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8681a1_a886f17d",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T10:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d33b6a4_ee7fd838",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 24
+      },
+      "revId": "9fc44f34954e9f5a7aa52f41fa73dd0c6b072386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f9003b8_3bdfff34",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34b5020_cd5e6bde",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T10:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f9003b8_3bdfff34",
+      "range": {
+        "startLine": 453,
+        "startChar": 64,
+        "endLine": 453,
+        "endChar": 67
+      },
+      "revId": "9fc44f34954e9f5a7aa52f41fa73dd0c6b072386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd1ffb78_a2512ecc",
@@ -169,6 +313,30 @@
       "writtenOn": "2020-10-22T07:49:56Z",
       "side": 1,
       "message": "Add a comment that the existence of the movable_slot_worklist_ denotes that compaction is currently enabled and slots must be recorded.\n\nMaybe also add\n  bool IsCompactionEnabled();\nand use that in the DCHECK in\n  NotifyCompactionCancelled()",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 17
+      },
+      "revId": "9fc44f34954e9f5a7aa52f41fa73dd0c6b072386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d238a5_acd6d1e2",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T10:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd1ffb78_a2512ecc",
       "range": {
         "startLine": 115,
         "startChar": 7,
