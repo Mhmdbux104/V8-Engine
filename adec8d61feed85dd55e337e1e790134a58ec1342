@@ -16,6 +16,23 @@
       "message": "Could you please take a look?",
       "revId": "adec8d61feed85dd55e337e1e790134a58ec1342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6e1bfc_93aa5e6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-22T10:16:09Z",
+      "side": 1,
+      "message": "The fix lgtm. Adding Camillo to double-check as Camillo reviewed the original CL: https://codereview.chromium.org/2304563004/",
+      "revId": "adec8d61feed85dd55e337e1e790134a58ec1342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
