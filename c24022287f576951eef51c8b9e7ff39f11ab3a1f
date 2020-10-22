@@ -482,6 +482,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "748bd40b_18660ce1",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T13:57:16Z",
+      "side": 1,
+      "message": "I think it needs to be\nDCHECK_EQ(number_of_elements, descriptor_index);\ninstead.\nThe loop runs for each (non-hole) element in the dictionary (therefore, number_of_elements times), whereas number_of_fields only counts those elements whose kind in their property details is  kData.",
+      "parentUuid": "bd3cf66a_7f04ad46",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6f1f9f0_90960891",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 2
@@ -580,6 +598,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "081d1de2_afefa573",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T13:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50552053_b863faf5",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ae05183_917c9042",
@@ -668,6 +704,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c09a24_55f5c738",
+        "filename": "src/objects/keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T13:57:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c25c1d3e_c162d9ab",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e4114d2_7776de81",
@@ -752,6 +806,24 @@
       "side": 1,
       "message": "The property_details_ field is supposed to contain the cached up-to-date value of the current property details, so that we don\u0027t have to fetch it from the dictionary or descriptor array every time.",
       "parentUuid": "e275ae65_530e9140",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae2e2a2_e8cd1692",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-22T13:57:16Z",
+      "side": 1,
+      "message": "Yes, but doesn\u0027t that mean that we need to do the line above (getting the property details from the current property), so that we can set them using \nproperty_details_ \u003d details;\ntwo lines further down?\n\nOr is this redundant because setting up the property details as (see line 497)\nPropertyDetails details(kData, attributes, PropertyCellType::kMutable);\nalready gives us the \"up-to-date value of the current property details\"?",
+      "parentUuid": "2dfe0bdd_69d5ef70",
       "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
