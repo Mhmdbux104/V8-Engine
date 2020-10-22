@@ -48,6 +48,7 @@ TEST(WeakReferencesBasic) {
     // Create a new Code.
     Assembler assm(AssemblerOptions{});
     assm.nop();  // supported on all architectures
+    assm.Align(Code::kMetadataAlignment);
     CodeDesc desc;
     assm.GetCode(isolate, &desc);
     Handle<Code> code =

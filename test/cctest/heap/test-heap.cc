@@ -203,6 +203,7 @@ HEAP_TEST(TestNewSpaceRefsInCopiedCode) {
                       ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   // Add a new-space reference to the code.
   masm.Push(value);
+  masm.Align(Code::kMetadataAlignment);
 
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
@@ -228,6 +229,7 @@ static void CheckFindCodeObject(Isolate* isolate) {
   Assembler assm(AssemblerOptions{});
 
   __ nop();  // supported on all architectures
+  assm.Align(Code::kMetadataAlignment);
 
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
@@ -4487,6 +4489,7 @@ static Handle<Code> DummyOptimizedCode(Isolate* isolate) {
   masm.Push(isolate->factory()->undefined_value());
   masm.Push(isolate->factory()->undefined_value());
   masm.Drop(2);
+  masm.Align(Code::kMetadataAlignment);
   masm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::TURBOFAN)
                           .set_self_reference(masm.CodeObject())
@@ -6529,6 +6532,7 @@ Handle<Code> GenerateDummyImmovableCode(Isolate* isolate) {
     assm.nop();  // supported on all architectures
   }
 
+  assm.Align(Code::kMetadataAlignment);
   CodeDesc desc;
   assm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(
@@ -7321,6 +7325,7 @@ TEST(Regress10900) {
   MacroAssembler masm(isolate, v8::internal::CodeObjectRequired::kYes,
                       ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   masm.Push(ReadOnlyRoots(heap).undefined_value_handle());
+  masm.Align(Code::kMetadataAlignment);
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(

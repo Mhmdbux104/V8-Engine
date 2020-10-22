@@ -447,6 +447,8 @@ TEST(EmbeddedObj) {
   ExitCode(masm);
   __ ret(0);
 
+  masm->Align(Code::kMetadataAlignment);
+
   CodeDesc desc;
   masm->GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(
