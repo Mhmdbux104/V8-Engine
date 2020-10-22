@@ -34,6 +34,24 @@
       "parentUuid": "f3014401_7104c406",
       "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66bdd362_df95894e",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-wrong-handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-22T08:03:40Z",
+      "side": 0,
+      "message": "Right, but in the original test after bailing out when we reexecute the function we now have a different handler and so depot anyway. Are there situations when this second depot wouldn\u0027t happen or would we always depot in the end regardless?",
+      "parentUuid": "18c1814b_3b4a487e",
+      "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
