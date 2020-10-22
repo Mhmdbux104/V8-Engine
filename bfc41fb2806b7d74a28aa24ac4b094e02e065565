@@ -16,6 +16,23 @@
       "message": "PTAL. I think it\u0027s time to add Santiago as an OWNER :).",
       "revId": "bfc41fb2806b7d74a28aa24ac4b094e02e065565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03de3d3c_d02dc836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-22T12:44:20Z",
+      "side": 1,
+      "message": "Michael: friendly ping",
+      "revId": "bfc41fb2806b7d74a28aa24ac4b094e02e065565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
