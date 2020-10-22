@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "12e624c50d9ef4ed820d07f6093ad5f55059623e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c711473_fee5acbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-22T15:48:16Z",
+      "side": 1,
+      "message": "LGTM % nit, thanks!",
+      "revId": "12e624c50d9ef4ed820d07f6093ad5f55059623e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d29d12_32d7e694",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-22T15:48:16Z",
+      "side": 1,
+      "message": "nit: The \"ALWAYS\" section usually lives at the top of the files.",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 7
+      },
+      "revId": "12e624c50d9ef4ed820d07f6093ad5f55059623e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
