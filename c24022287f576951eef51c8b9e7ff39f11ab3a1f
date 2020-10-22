@@ -498,6 +498,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e65b508_448503b7",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-22T14:40:50Z",
+      "side": 1,
+      "message": "Ah, yes. Thanks. Copy-pasted wrong variable name ))",
+      "parentUuid": "748bd40b_18660ce1",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6f1f9f0_90960891",
@@ -824,6 +842,24 @@
       "side": 1,
       "message": "Yes, but doesn\u0027t that mean that we need to do the line above (getting the property details from the current property), so that we can set them using \nproperty_details_ \u003d details;\ntwo lines further down?\n\nOr is this redundant because setting up the property details as (see line 497)\nPropertyDetails details(kData, attributes, PropertyCellType::kMutable);\nalready gives us the \"up-to-date value of the current property details\"?",
       "parentUuid": "2dfe0bdd_69d5ef70",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1127615_26d02e11",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-22T14:40:50Z",
+      "side": 1,
+      "message": "Yes, I think it\u0027s redundant. Let\u0027s put a DCHECK_EQ to be sure.",
+      "parentUuid": "aae2e2a2_e8cd1692",
       "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
