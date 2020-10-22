@@ -101,6 +101,24 @@
       "message": "Yes, we usually read that counter as \"memory required for the compiled code\", so I think it makes sense to include metadata there. So this TODO can be dropped.",
       "revId": "bed5991a1c6765bb8143d78dd4becb4afa0961fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7ef794_63969c9a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T10:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03cef19_3aa3c39e",
+      "revId": "bed5991a1c6765bb8143d78dd4becb4afa0961fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
