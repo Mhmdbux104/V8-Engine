@@ -133,6 +133,8 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
   def __init__(self):
     super(VerboseProgressIndicator, self).__init__()
     self._last_printed_time = time.time()
+    self._printed_tests = set()
+    self._nskipped = 0
 
   def _print(self, text):
     print(text)
@@ -153,7 +155,12 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
 
   def _on_result_for(self, test, result):
     super(VerboseProgressIndicator, self)._on_result_for(test, result)
-    self._print(self._message(test, result))
+    if test.name not in self._printed_tests or result.has_unexpected_output:
+      self._printed_tests.add(test.name)
+      self._print(self._message(test, result))
+    elif self._ensure_delay(60):
+      self._nskipped += 1
+      self._print('Still working...')
 
   # TODO(machenbach): Remove this platform specific hack and implement a proper
   # feedback channel from the workers, providing which tests are currently run.
@@ -168,8 +175,8 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
     return time.time() - self._last_printed_time > delay
 
   def _on_heartbeat(self):
-    if self._ensure_delay(30):
-      # Print something every 30 seconds to not get killed by an output
+    if self._ensure_delay(60):
+      # Print something every 60 seconds to not get killed by an output
       # timeout.
       self._print('Still working...')
       self._print_processes_linux()
@@ -177,6 +184,11 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
   def _on_event(self, event):
     self._print(event)
     self._print_processes_linux()
+
+  def finished(self):
+    if self._nskipped:
+      self._print('Skipped printing %d tests.' % self._nskipped)
+    super(VerboseProgressIndicator, self).finished()
 
 
 class CIProgressIndicator(VerboseProgressIndicator):
