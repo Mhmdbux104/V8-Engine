@@ -88,6 +88,24 @@
       "parentUuid": "d3f8b26f_409a2b62",
       "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf65c540_2a5da5df",
+        "filename": "test/mjsunit/compiler/test-dynamic-map-checks-wrong-handler.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-22T09:00:55Z",
+      "side": 0,
+      "message": "Yes, I can think of situations where the second one doesn\u0027t happen. For example, if the map in the feedback vector is deprecated but we see a new map which uses the same handler. In that case, the expected_map won\u0027t be in feedback vector anymore, we just drop it and stay monomorphic. For example, this case:\n\nobj \u003d {};\nobj.y \u003d 10;\nobj.x \u003d 1;\n\n//get mono feedback\nload(obj);\n\n// optimize as mono\n%OptimizeFunctionOnNextCall(load);\nload(obj);\nassertOptimized(load);\nload(obj);\n\n// change the object\u0027s representation.\nobj.y \u003d 2.3;\n\n// This is a new map similar to obj and would have the same handler.\nobj1 \u003d {};\nobj1.z \u003d 20;\nobj1.x \u003d 1;\nload(obj1);\n// deoptimizes on a wrong map but retains the code\nassertOptimized(load);\n\nload(obj1);\nassertOptimized(load);\n\n\n I am not sure how common it is though. From my experience maps is the one which might have this behaviour. It does have lot of deprecated maps and a couple of such transitions from \nMono-\u003eMono with a new map. I don\u0027t think I would be too worried about this, if we can reduce optimize-background / optimize duration or improve octane score. If the improvements aren\u0027t much, I like the earlier one since it is simpler.",
+      "parentUuid": "66bdd362_df95894e",
+      "revId": "19c9eb99d23632f656311581bfeb98bae34e7c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
