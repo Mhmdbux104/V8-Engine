@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9541ce56_135db4af",
+        "filename": "test/mjsunit/wasm/many-memories-no-trap-handler.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-22T19:31:06Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97256e7f_a066f5d0",
+        "filename": "test/mjsunit/wasm/many-memories.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-22T19:31:06Z",
+      "side": 1,
+      "message": "I think this will just lead to a crash on the GC-stress bot, does it not? I would expect that you actually have to disable this test in the status file.",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546feab0_1fca7cd8",
+        "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-22T19:31:06Z",
+      "side": 1,
+      "message": "Why is this change needed?",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
