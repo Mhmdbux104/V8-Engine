@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b76e53e1_546a3141",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "+1 or just plain integer constants on FeedbackVector.",
+      "parentUuid": "70280e52_f34a9f47",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 7
+      },
+      "revId": "1b08840c4718d398629c6803ba5853c9c315c1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a0755a7_c48325c1",
         "filename": "src/objects/feedback-vector.h",
         "patchSetId": 12

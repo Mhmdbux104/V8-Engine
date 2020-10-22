@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d80e6d_bd3097ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "Thanks! Approach also lgtm, some minor comments on details below.",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8cb32d_ad5b8419",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "nit: we can remove the block, now that it\u0027s not part of a bound label any more.",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df936572_eedbce0c",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "Note CSA has a slightly more convenient `IsSetWord32\u003cFeedbackVector::OptimizationTierBits\u003e(x)` override for Flags.",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2703a301_43ee9796",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 1116,
+        "startChar": 68,
+        "endLine": 1116,
+        "endChar": 74
+      },
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02bc8e05_d2c05c26",
+        "filename": "src/common/globals.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "A few minor remarks: \n\n- Do these bits have meanings? If so, please document them.\n- Please consider moving the mask outside the enum, that way we avoid having to add UNREACHABLE cases to all switches. Something like\n\nenum OptimizationMarker { ... };\nstatic constexpr int kNoneOrInOptimizationQueueMask \u003d 0b110;\n\n- Since this must fit into X bits, please add a kLastOptimizationMarker and static assert that it fits into the bits at a reasonable spot in the code. \n\nSame for OptimizationTier below.",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2065fea_be692429",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "Looking at other definitions, there\u0027s Type::Unsigned32() (not sure how/if that differs from the cached kUint32) and MachineType::Uint32().",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a872c0c_5be86882",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "Since this is essentially now \u0027Flags\u0027, should we call it that? That\u0027ll avoid churn in future CLs which may add more flags here.",
+      "range": {
+        "startLine": 348,
+        "startChar": 21,
+        "endLine": 348,
+        "endChar": 55
+      },
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b9669f4_39822a0d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3696,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "nit: feels like this should be renamed now. Perhaps we can find a generic name like if_action_needed, to avoid having to rename every time an implementation detail changes?",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1008063e_53f678cb",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3698,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "117ab760_ad8605d6",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "The previous approach (return true, if not kNone/kLog) seems a bit more future-proof.",
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a687818_6b565304",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T05:43:39Z",
+      "side": 1,
+      "message": "naming: arguably this is a kHasOptimizationTierOrMarkerMask, since the masked result is non-zero if it has a tier or a marker. Wdyt?",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 35
+      },
+      "revId": "f9cdae9e882b95f000c8c785c2e104dcacb885a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
