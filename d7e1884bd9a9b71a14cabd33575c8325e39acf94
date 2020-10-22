@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70eef67c_356afbdb",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T12:57:44Z",
+      "side": 1,
+      "message": "src/heap/cppgc/globals.h provides kKB",
+      "range": {
+        "startLine": 25,
+        "startChar": 55,
+        "endLine": 25,
+        "endChar": 59
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4db6ba_cb149375",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T12:57:44Z",
+      "side": 1,
+      "message": "nit: ObjectHeaderFromInnerAddress?",
+      "range": {
+        "startLine": 92,
+        "startChar": 17,
+        "endLine": 92,
+        "endChar": 48
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59da541_c48ece22",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T12:57:44Z",
+      "side": 1,
+      "message": "nit: Such arenas don\u0027t exist anymore.",
+      "range": {
+        "startLine": 107,
+        "startChar": 43,
+        "endLine": 107,
+        "endChar": 64
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7776740a_58b09636",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T12:57:44Z",
+      "side": 1,
+      "message": "ObjectHeaderFromInnerAddress() (The comment mentions the case where it\u0027s an interior pointer.)",
+      "range": {
+        "startLine": 111,
+        "startChar": 59,
+        "endLine": 111,
+        "endChar": 70
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b40e1c_f37c23a4",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T12:57:44Z",
+      "side": 1,
+      "message": "I don\u0027t think this always holds per above case.",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 55
+      },
+      "revId": "d7e1884bd9a9b71a14cabd33575c8325e39acf94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

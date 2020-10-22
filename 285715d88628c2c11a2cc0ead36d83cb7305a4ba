@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334be2b3_ff78e904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-22T12:57:44Z",
+      "side": 1,
+      "message": "LGTM!\n\nThe actual compaction algorithm is the same except for the comment I noted below, right? In case it\u0027s not, can you please flag a delta as I probably missed it then.",
+      "revId": "285715d88628c2c11a2cc0ead36d83cb7305a4ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
