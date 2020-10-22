@@ -564,6 +564,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50552053_b863faf5",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-22T11:46:23Z",
+      "side": 1,
+      "message": "Then you can use UNREACHABLE() here.",
+      "parentUuid": "bdeab084_298e1d92",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ae05183_917c9042",
         "filename": "src/objects/keys.h",
         "patchSetId": 2
@@ -634,6 +652,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c25c1d3e_c162d9ab",
+        "filename": "src/objects/keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-22T11:46:23Z",
+      "side": 1,
+      "message": "Ah, indeed. Then dictionary.h might be a better place for it.",
+      "parentUuid": "f0fdeacd_ea8e29fa",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e4114d2_7776de81",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 2
@@ -698,6 +734,24 @@
       "side": 1,
       "message": "The reason I put this there is that I thought that this function establishes that property_details_ (the member of the LookupIterator) is set to the property details of the property that was just handled. Is is not okay to set property_details_ here?",
       "parentUuid": "453b362a_f812939f",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dfe0bdd_69d5ef70",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-22T11:46:23Z",
+      "side": 1,
+      "message": "The property_details_ field is supposed to contain the cached up-to-date value of the current property details, so that we don\u0027t have to fetch it from the dictionary or descriptor array every time.",
+      "parentUuid": "e275ae65_530e9140",
       "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
