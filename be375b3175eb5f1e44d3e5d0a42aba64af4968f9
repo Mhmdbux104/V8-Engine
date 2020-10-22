@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0295cd3_857f2108",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ccbe0b_b1a337c6",
+      "range": {
+        "startLine": 222,
+        "startChar": 22,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e91b1255_51c53d78",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-22T11:58:16Z",
       "side": 1,
       "message": "DCHECK_LE",
+      "range": {
+        "startLine": 265,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 10
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bda6018_18ce4f49",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e91b1255_51c53d78",
       "range": {
         "startLine": 265,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bad27dc_6babe771",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7979f648_02f44a6c",
+      "range": {
+        "startLine": 308,
+        "startChar": 7,
+        "endLine": 308,
+        "endChar": 28
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093155bc_043f433e",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-10-22T11:58:16Z",
       "side": 1,
       "message": "nit: You can mention that this generally follows \"Jonker\u0027s algorithm\" which is the proper literature for the sliding window compaction.",
+      "range": {
+        "startLine": 385,
+        "startChar": 3,
+        "endLine": 385,
+        "endChar": 4
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0bb919c_08963bf2",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "093155bc_043f433e",
       "range": {
         "startLine": 385,
         "startChar": 3,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8486438b_04a215d9",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a68c436_896bbd4c",
+      "range": {
+        "startLine": 394,
+        "startChar": 7,
+        "endLine": 394,
+        "endChar": 18
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3344d94_87960213",
@@ -146,6 +266,30 @@
       "writtenOn": "2020-10-22T11:58:16Z",
       "side": 1,
       "message": "nit: Move below pages.empty() branch.",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 411,
+        "endChar": 17
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73643241_aec14c3c",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3344d94_87960213",
       "range": {
         "startLine": 411,
         "startChar": 2,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35b2fd1_e15811ce",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cfda339_323793e1",
+      "range": {
+        "startLine": 419,
+        "startChar": 28,
+        "endLine": 419,
+        "endChar": 38
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fab0d1a9_3634ae93",
@@ -192,6 +360,30 @@
       "writtenOn": "2020-10-22T11:58:16Z",
       "side": 1,
       "message": "Dead code. Probably also in Blink? :)",
+      "range": {
+        "startLine": 427,
+        "startChar": 9,
+        "endLine": 427,
+        "endChar": 25
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c866c63a_2c51d2a0",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fab0d1a9_3634ae93",
       "range": {
         "startLine": 427,
         "startChar": 9,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cefd4c_7f8f8ac5",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "std::reduce is C++17. I don\u0027t think we can use it yet.",
+      "parentUuid": "6e36bab0_26b8de81",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 430,
+        "endChar": 5
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c287cd05_2def7a54",
@@ -238,6 +454,30 @@
       "writtenOn": "2020-10-22T11:58:16Z",
       "side": 1,
       "message": "nit: Pass by ref and avoid DCHECK?",
+      "range": {
+        "startLine": 443,
+        "startChar": 28,
+        "endLine": 443,
+        "endChar": 29
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3140c6_508bbeea",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c287cd05_2def7a54",
       "range": {
         "startLine": 443,
         "startChar": 28,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c65fec_6ec37f4e",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51a4cf07_35aaec25",
+      "range": {
+        "startLine": 499,
+        "startChar": 47,
+        "endLine": 499,
+        "endChar": 53
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90c15d76_ad3e9e1c",
@@ -284,6 +548,30 @@
       "writtenOn": "2020-10-22T11:58:16Z",
       "side": 1,
       "message": "nit: final",
+      "range": {
+        "startLine": 15,
+        "startChar": 34,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "be375b3175eb5f1e44d3e5d0a42aba64af4968f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077875b3_e7380f89",
+        "filename": "src/heap/cppgc/compactor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-22T12:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90c15d76_ad3e9e1c",
       "range": {
         "startLine": 15,
         "startChar": 34,
