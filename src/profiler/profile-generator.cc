@@ -504,6 +504,22 @@ bool CpuProfile::CheckSubsample(base::TimeDelta source_sampling_interval) {
   return false;
 }
 
+// HERE //
+
+class CpuProfileCallbackTask final : public v8::Task {
+ public:
+  CpuProfileCallbackTask(v8::Isolate* isolate, void* data,
+                         MaxSamplesReachedCallbackFunction* callback_function)
+      : isolate_(isolate), data_(data), callback_function_(callback_function) {}
+
+  void Run() override { (*callback_function_)(isolate_, data_); }
+
+ private:
+  v8::Isolate* isolate_;
+  void* data_;
+  MaxSamplesReachedCallbackFunction* callback_function_;
+};
+
 void CpuProfile::AddPath(base::TimeTicks timestamp,
                          const ProfileStackTrace& path, int src_line,
                          bool update_stats, base::TimeDelta sampling_interval) {
@@ -517,8 +533,19 @@ void CpuProfile::AddPath(base::TimeTicks timestamp,
       (options_.max_samples() == CpuProfilingOptions::kNoSampleLimit ||
        samples_.size() < options_.max_samples());
 
-  if (should_record_sample)
+  if (should_record_sample) {
     samples_.push_back({top_frame_node, timestamp, src_line});
+  } else if (samples_.size() >= options_.max_samples() &&
+             options_.max_samples_callback() != nullptr) {
+    DCHECK_NULL(pending_foreground_task_);
+
+    const auto& callback = options_.max_samples_callback();
+    const auto taskRunner =
+        callback->platform()->GetForegroundTaskRunner(callback->isolate());
+
+    taskRunner->PostTask(std::make_unique<CpuProfileCallbackTask>(
+        callback->isolate(), callback->data(), callback->callback_function()));
+  }
 
   const int kSamplesFlushCount = 100;
   const int kNodesFlushCount = 10;

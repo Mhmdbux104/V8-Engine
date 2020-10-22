@@ -503,6 +503,97 @@ TEST(SampleIds) {
   }
 }
 
+// Mock stuff for MaxSamples TEST, below
+namespace {
+class MockPlatform : public TestPlatform {
+ public:
+  MockPlatform() : TestPlatform(), mock_task_runner_(new MockTaskRunner()) {
+    // Make this the current platform.
+    i::V8::SetPlatformForTesting(this);
+  }
+
+  std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(
+      v8::Isolate*) override {
+    return mock_task_runner_;
+  }
+
+ private:
+  class MockTaskRunner : public v8::TaskRunner {
+   public:
+    // Implementation of v8::TaskRunner.
+    void PostTask(std::unique_ptr<v8::Task> task) override { task->Run(); }
+
+    void PostDelayedTask(std::unique_ptr<Task> task,
+                         double delay_in_seconds) override {}
+
+    void PostIdleTask(std::unique_ptr<IdleTask> task) override {}
+
+    bool IdleTasksEnabled() override { return true; }
+  };
+
+  std::shared_ptr<MockTaskRunner> mock_task_runner_;
+};
+
+// function converts void* to int*, and increments by one.
+void maxSamplesTestFunction(v8::Isolate* isolate, void* data) {
+  int* int_data = reinterpret_cast<int*>(data);
+  (*int_data)++;
+}
+}  // namespace
+
+TEST(MaxSamples) {
+  i::Isolate* isolate = CcTest::i_isolate();
+  CpuProfilesCollection profiles(isolate);
+  CpuProfiler profiler(isolate);
+  profiles.set_cpu_profiler(&profiler);
+
+  int x = 1;
+  void* p = &x;
+
+  MaxSamplesReachedCallbackFunction func = maxSamplesTestFunction;
+
+  LocalContext env;
+  v8::Isolate* v8_isolate = env->GetIsolate();
+
+  MaxSamplesReachedCallback callback =
+      MaxSamplesReachedCallback(v8_isolate, new MockPlatform(), p, &func);
+
+  profiles.StartProfiling("1us", {v8::CpuProfilingMode::kLeafNodeLineNumbers, 1,
+                                  1, MaybeLocal<v8::Context>(), &callback});
+
+  CodeMap code_map;
+  Symbolizer symbolizer(&code_map);
+
+  // Not sure I need this block
+  CodeEntry* entry1 = new CodeEntry(i::Logger::FUNCTION_TAG, "aaa");
+  symbolizer.code_map()->AddCode(ToAddress(0x1500), entry1, 0x200);
+
+  // Launch two samples, add to current profiles, check if function is run
+  TickSample sample1;
+  sample1.timestamp = v8::base::TimeTicks::HighResolutionNow();
+  sample1.pc = ToPointer(0x1600);
+  sample1.stack[0] = ToPointer(0x1510);
+  sample1.frames_count = 1;
+  auto symbolized = symbolizer.SymbolizeTickSample(sample1);
+  profiles.AddPathToCurrentProfiles(sample1.timestamp, symbolized.stack_trace,
+                                    symbolized.src_line, true,
+                                    base::TimeDelta());
+
+  TickSample sample2;
+  sample2.timestamp = v8::base::TimeTicks::HighResolutionNow();
+  sample2.pc = ToPointer(0x1925);
+  sample2.stack[0] = ToPointer(0x1780);
+  // sample2.stack[1] = ToPointer(0x10000);  // non-existent.
+  // sample2.stack[2] = ToPointer(0x1620);
+  sample2.frames_count = 3;
+  symbolized = symbolizer.SymbolizeTickSample(sample2);
+  profiles.AddPathToCurrentProfiles(sample2.timestamp, symbolized.stack_trace,
+                                    symbolized.src_line, true,
+                                    base::TimeDelta());
+
+  CHECK_EQ(x, 2);
+}
+
 TEST(NoSamples) {
   TestSetup test_setup;
   i::Isolate* isolate = CcTest::i_isolate();
