@@ -54,7 +54,7 @@ LOAD_PATTERN = re.compile(
 # import {foo, bar} from "path/to/file.js"
 # import("module.mjs").catch()...
 MODULE_RESOURCES_PATTERN = re.compile(
-    r"(?:import|export)(?:[^'\"]*?from)?\s*\(?['\"]([^'\"]+)['\"]",
+    r"(?:import|export).*?(?:from)?\s*\(?['\"]([^'\"]+)['\"]",
     re.MULTILINE | re.DOTALL)
 
 TIMEOUT_LONG = "long"
