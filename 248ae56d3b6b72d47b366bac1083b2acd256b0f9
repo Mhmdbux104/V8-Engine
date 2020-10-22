@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce18cc7_6dd7c0d5",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T06:01:45Z",
+      "side": 0,
+      "message": "Note: we used to require calls of the form \n\n Code::SizeFor(Code::AlignedBodySizeFor(unaligned_body_size))\n\nSizeFor already does all of the required alignment so there\u0027s no need pre-align the input param..",
+      "revId": "248ae56d3b6b72d47b366bac1083b2acd256b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1ab4c6_a45a72fd",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-22T06:01:45Z",
+      "side": 0,
+      "message": "Note: was unused except in a test.",
+      "revId": "248ae56d3b6b72d47b366bac1083b2acd256b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
