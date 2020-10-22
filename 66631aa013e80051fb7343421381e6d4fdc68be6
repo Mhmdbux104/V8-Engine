@@ -16,6 +16,24 @@
       "message": "Strange, the regexp looks like it should work. The tests that fails here, don\u0027t even fail on the CI builders...\nMaybe we need to add some debug output about which files got pushed to the device for each test...\n\nAlso it looks like test262 needs some more shards...",
       "revId": "66631aa013e80051fb7343421381e6d4fdc68be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b48b29_95a8d6e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-22T18:31:26Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s weird. In local testing of the regexp on my workstation, it does successfully match the missing files the bot reports.\n\nWhere do I add the debug output and how do I fetch it from the bot?",
+      "parentUuid": "ddfd134f_661d92b2",
+      "revId": "66631aa013e80051fb7343421381e6d4fdc68be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
