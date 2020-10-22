@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d8e883_0087e35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-22T14:07:39Z",
+      "side": 1,
+      "message": "LGTM % tiny stylish nits",
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b098c843_8305dcf1",
+        "filename": "src/heap/cppgc/compaction-worklists.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-22T14:07:39Z",
+      "side": 1,
+      "message": "nit (sibjective): Since there are no invariants that need to be preserved between members (only a single member), maybe we could keep the class as a struct and avoid the getter (or just have a using declaration)? Please ignore if there are future changes/emprovemetns expected.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e09a61_5263371d",
+        "filename": "src/heap/cppgc/compactor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-22T14:07:39Z",
+      "side": 1,
+      "message": "A random thought. Can we instead use base::Optional\u003cCompactor\u003e, move is_enabled() checks to the caller, e.g.\nif (compactor) compactor-\u003eCompact()\nThis would also allows us to move InitializeIfShouldCompact to the constructor, which is a bit more idiomatic and IMO a bit clearer specifies the intent?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d995a0fc_f1f1f237",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-22T14:07:39Z",
+      "side": 1,
+      "message": "nit: const?",
+      "range": {
+        "startLine": 98,
+        "startChar": 35,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af061947_c5fdb94f",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-22T14:07:39Z",
+      "side": 1,
+      "message": "nit: redundant, but fine",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e03b608_4c8befce",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2020-10-22T14:07:39Z",
+      "side": 1,
+      "message": "nit: maybe no const since we ignore top-level const for parameters?",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "056584edfd3736270f4e0991a316f224babad82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
