@@ -16,6 +16,24 @@
       "message": "Should this be \"const module \u003d %Deserialize...\"?",
       "revId": "870b178c7b6852439c9163e648dbf52fbfa3a777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a270fd6_47e19785",
+        "filename": "test/mjsunit/regress/wasm/regress-11024.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-23T15:52:42Z",
+      "side": 1,
+      "message": "hehe, editing in gerrit is always a bit dangerous ;p",
+      "parentUuid": "9c62b177_ae742ecd",
+      "revId": "870b178c7b6852439c9163e648dbf52fbfa3a777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
