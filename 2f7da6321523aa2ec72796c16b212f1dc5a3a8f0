@@ -16,6 +16,29 @@
       "message": "I tried to borrow this CL here https://chromium-review.googlesource.com/c/v8/v8/+/2494701/ to fix the current error and later experiment with debug output, but now I ran into the builder being completely broken. Filed https://crbug.com/1141795 for now...",
       "revId": "2f7da6321523aa2ec72796c16b212f1dc5a3a8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45760b7a_72a56f43",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-23T10:59:53Z",
+      "side": 1,
+      "message": "Would\u0027t it be easier to match \"from (.*)\" and then filter the files that don\u0027t exist on the filesystem? (I thought we do that already, maybe not everywhere)",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "2f7da6321523aa2ec72796c16b212f1dc5a3a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
