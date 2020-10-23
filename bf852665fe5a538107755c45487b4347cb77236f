@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea546987_b34b5b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-23T11:29:03Z",
+      "side": 1,
+      "message": "Yes. The bugfix is orthogonal to compaction, so it will land separately (so that we don\u0027t need to revert everything in case it causes more issues). This CL is a rebase and moving the push to weak containers worklist to a method of MarkingState (which I consider cleanup of the interface).",
+      "parentUuid": "5e9bfa8d_32d4210b",
+      "revId": "bf852665fe5a538107755c45487b4347cb77236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a31159b_5fa1caab",
