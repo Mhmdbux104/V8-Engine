@@ -34,6 +34,24 @@
       "parentUuid": "3b173579_856cd686",
       "revId": "243e589c37a7b21546d71f7faba8dcb7340639f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9beafc9a_1282b5da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-23T20:51:01Z",
+      "side": 1,
+      "message": "Thanks for the update, I guess we don\u0027t have to disable the test if a fix is under review.",
+      "parentUuid": "6b6de9dd_8f2e8a21",
+      "revId": "243e589c37a7b21546d71f7faba8dcb7340639f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
