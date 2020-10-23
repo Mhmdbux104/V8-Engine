@@ -32,30 +32,9 @@
 # Allow:
 # _GLOBAL__sub_I_d8.cc
 # _GLOBAL__sub_I_iostream.cpp
-expected_static_init_count=2
 
-v8_root=$(readlink -f $(dirname $BASH_SOURCE)/../)
+for i in {1..1000000}
+do
+   echo "Long output line with a bunch of text.... this is line number $i."
+done
 
-if [ -n "$1" ] ; then
-  d8="${v8_root}/$1"
-else
-  d8="${v8_root}/d8"
-fi
-
-if [ ! -f "$d8" ]; then
-  echo "d8 binary not found: $d8"
-  exit 1
-fi
-
-static_inits=$(nm "$d8" | grep _GLOBAL_ | grep _I_ | awk '{ print $NF; }')
-
-static_init_count=$(echo "$static_inits" | wc -l)
-
-if [ $static_init_count -gt $expected_static_init_count ]; then
-  echo "Too many static initializers."
-  echo "$static_inits"
-  exit 1
-else
-  echo "Static initializer check passed ($static_init_count initializers)."
-  exit 0
-fi
