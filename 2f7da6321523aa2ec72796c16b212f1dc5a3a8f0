@@ -39,6 +39,29 @@
       },
       "revId": "2f7da6321523aa2ec72796c16b212f1dc5a3a8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ffd36a_cb0a15fc",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-23T12:41:04Z",
+      "side": 1,
+      "message": "Just this small fix required here:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2494701/1..2\n\nI testes in the borrowed CL and this works. So I didn\u0027t experiment further with adding debug output.",
+      "range": {
+        "startLine": 413,
+        "startChar": 37,
+        "endLine": 415,
+        "endChar": 58
+      },
+      "revId": "2f7da6321523aa2ec72796c16b212f1dc5a3a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
