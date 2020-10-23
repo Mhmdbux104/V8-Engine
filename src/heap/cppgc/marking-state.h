@@ -34,6 +34,11 @@ class MarkingStateBase {
                                             WeakCallback, const void*);
   inline void RegisterWeakCallback(WeakCallback, const void*);
 
+  void RegisterMovableReference(const void** slot) {
+    if (!movable_slots_worklist_) return;
+    movable_slots_worklist_->Push(slot);
+  }
+
   // Weak containers are special in that they may require re-tracing if
   // reachable through stack, even if the container was already traced before.
   // ProcessWeakContainer records which weak containers were already marked so

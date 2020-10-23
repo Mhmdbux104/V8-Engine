@@ -44,9 +44,7 @@ void MarkingVisitorBase::RegisterWeakCallback(WeakCallback callback,
 }
 
 void MarkingVisitorBase::HandleMovableReference(const void** slot) {
-  auto* worklist = marking_state_.movable_slots_worklist();
-  if (!worklist) return;
-  worklist->Push(slot);
+  marking_state_.RegisterMovableReference(slot);
 }
 
 ConservativeMarkingVisitor::ConservativeMarkingVisitor(
