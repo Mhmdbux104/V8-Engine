@@ -16,6 +16,29 @@
       "message": "Liviu PTAL",
       "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19cb7ee_57bb4a35",
+        "filename": "flakes/flakes.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-23T11:12:46Z",
+      "side": 1,
+      "message": "Is this hand-crafted or from a flako run? Note, when running flako, you get the flakes.pyl output as a step and you can just copy that.\n\nThis entry here must be the builder that compiled this, e.g. I think \"V8 Linux64 - debug builder\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
