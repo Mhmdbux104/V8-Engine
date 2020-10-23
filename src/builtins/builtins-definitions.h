@@ -138,6 +138,7 @@ namespace internal {
   TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
   TFC(InstantiateAsmJs, JSTrampoline)                                          \
   ASM(NotifyDeoptimized, Dummy)                                                \
+  ASM(NotifyDeoptimizedFPResult, Dummy)                                        \
   ASM(DeoptimizationEntry_Eager, DeoptimizationEntry)                          \
   ASM(DeoptimizationEntry_Soft, DeoptimizationEntry)                           \
   ASM(DeoptimizationEntry_Bailout, DeoptimizationEntry)                        \
@@ -165,6 +166,7 @@ namespace internal {
   /* and has no such special handling. */                                      \
   ASM(ContinueToCodeStubBuiltin, Dummy)                                        \
   ASM(ContinueToCodeStubBuiltinWithResult, Dummy)                              \
+  ASM(ContinueToCodeStubBuiltinWithFPResult, Dummy)                            \
   ASM(ContinueToJavaScriptBuiltin, Dummy)                                      \
   ASM(ContinueToJavaScriptBuiltinWithResult, Dummy)                            \
                                                                                \
@@ -816,6 +818,11 @@ namespace internal {
   TFC(WasmI32AtomicWait32, WasmI32AtomicWait32)                                \
   TFC(WasmI64AtomicWait32, WasmI64AtomicWait32)                                \
   TFS(WasmAllocatePair, kValue1, kValue2)                                      \
+  TFC(JSToWasmLazyDeoptContinuation_void, JSToWasmCallStackParameter_void)     \
+  TFC(JSToWasmLazyDeoptContinuation_i32, JSToWasmCallStackParameter_i32)       \
+  TFC(JSToWasmLazyDeoptContinuation_i64, JSToWasmCallStackParameter_i64)       \
+  TFC(JSToWasmLazyDeoptContinuation_f32, JSToWasmCallStackParameter_f32)       \
+  TFC(JSToWasmLazyDeoptContinuation_f64, JSToWasmCallStackParameter_f64)       \
                                                                                \
   /* WeakMap */                                                                \
   TFJ(WeakMapConstructor, kDontAdaptArgumentsSentinel)                         \

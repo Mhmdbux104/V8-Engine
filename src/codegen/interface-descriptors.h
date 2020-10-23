@@ -95,6 +95,11 @@ namespace internal {
   V(TypeConversion)                      \
   V(TypeConversionNoContext)             \
   V(TypeConversionStackParameter)        \
+  V(JSToWasmCallStackParameter_void)     \
+  V(JSToWasmCallStackParameter_i32)      \
+  V(JSToWasmCallStackParameter_i64)      \
+  V(JSToWasmCallStackParameter_f32)      \
+  V(JSToWasmCallStackParameter_f64)      \
   V(Typeof)                              \
   V(UnaryOp_WithFeedback)                \
   V(Void)                                \
@@ -926,6 +931,71 @@ class TypeConversionStackParameterDescriptor final
   DEFINE_PARAMETERS(kArgument)
   DEFINE_PARAMETER_TYPES(MachineType::AnyTagged())
   DECLARE_DESCRIPTOR(TypeConversionStackParameterDescriptor,
+                     CallInterfaceDescriptor)
+};
+
+class JSToWasmCallStackParameter_voidDescriptor final
+    : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kArgument)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged())
+  DECLARE_DESCRIPTOR(JSToWasmCallStackParameter_voidDescriptor,
+                     CallInterfaceDescriptor)
+};
+
+class JSToWasmCallStackParameter_i32Descriptor final
+    : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kArgument)
+
+  DEFINE_RESULT_AND_PARAMETER_TYPES_WITH_FLAG(
+      CallInterfaceDescriptorData::kNoStackScan,  // allow untagged stack params
+      MachineType::AnyTagged(),                   // result
+      MachineType::Int32())                       // callee result
+
+  DECLARE_DESCRIPTOR(JSToWasmCallStackParameter_i32Descriptor,
+                     CallInterfaceDescriptor)
+};
+
+class JSToWasmCallStackParameter_i64Descriptor final
+    : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kArgument)
+
+  DEFINE_RESULT_AND_PARAMETER_TYPES_WITH_FLAG(
+      CallInterfaceDescriptorData::kNoStackScan,  // allow untagged stack params
+      MachineType::AnyTagged(),                   // result
+      MachineType::Int64())                       // callee result
+
+  DECLARE_DESCRIPTOR(JSToWasmCallStackParameter_i64Descriptor,
+                     CallInterfaceDescriptor)
+};
+
+class JSToWasmCallStackParameter_f32Descriptor final
+    : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kArgument)
+
+  DEFINE_RESULT_AND_PARAMETER_TYPES_WITH_FLAG(
+      CallInterfaceDescriptorData::kNoStackScan,  // allow untagged stack params
+      MachineType::AnyTagged(),                   // result
+      MachineType::Float32())                     // callee result
+
+  DECLARE_DESCRIPTOR(JSToWasmCallStackParameter_f32Descriptor,
+                     CallInterfaceDescriptor)
+};
+
+class JSToWasmCallStackParameter_f64Descriptor final
+    : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS(kArgument)
+
+  DEFINE_RESULT_AND_PARAMETER_TYPES_WITH_FLAG(
+      CallInterfaceDescriptorData::kNoStackScan,  // allow untagged stack params
+      MachineType::AnyTagged(),                   // result
+      MachineType::Float64())                     // callee result
+
+  DECLARE_DESCRIPTOR(JSToWasmCallStackParameter_f64Descriptor,
                      CallInterfaceDescriptor)
 };
 

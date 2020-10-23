@@ -27,6 +27,9 @@ class WasmBuiltinsAssembler : public CodeStubAssembler {
 
   TNode<FixedArray> LoadManagedObjectMapsFromInstance(
       TNode<WasmInstanceObject> instance);
+
+ protected:
+  void ResetThreadInWasmFlag();
 };
 
 }  // namespace internal

@@ -9,6 +9,7 @@ extern "C" {
 void Builtins_InterpreterEnterBytecodeAdvance();
 void Builtins_InterpreterEnterBytecodeDispatch();
 void Builtins_ContinueToCodeStubBuiltinWithResult();
+void Builtins_ContinueToCodeStubBuiltinWithFPResult();
 void Builtins_ContinueToCodeStubBuiltin();
 void Builtins_ContinueToJavaScriptBuiltinWithResult();
 void Builtins_ContinueToJavaScriptBuiltin();
@@ -26,6 +27,7 @@ constexpr function_ptr builtins[] = {
     &Builtins_InterpreterEnterBytecodeAdvance,
     &Builtins_InterpreterEnterBytecodeDispatch,
     &Builtins_ContinueToCodeStubBuiltinWithResult,
+    &Builtins_ContinueToCodeStubBuiltinWithFPResult,
     &Builtins_ContinueToCodeStubBuiltin,
     &Builtins_ContinueToJavaScriptBuiltinWithResult,
     &Builtins_ContinueToJavaScriptBuiltin,

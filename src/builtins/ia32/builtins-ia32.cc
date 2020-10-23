@@ -1575,9 +1575,13 @@ void Builtins::Generate_InterpreterEnterBytecodeDispatch(MacroAssembler* masm) {
 namespace {
 void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
                                       bool java_script_builtin,
-                                      bool with_result) {
+                                      bool with_result,
+                                      bool floating_point_result) {
   const RegisterConfiguration* config(RegisterConfiguration::Default());
   int allocatable_register_count = config->num_allocatable_general_registers();
+
+  if (floating_point_result) __ movd(eax, xmm1);
+
   if (with_result) {
     if (java_script_builtin) {
       // xmm0 is not included in the allocateable registers.
@@ -1629,21 +1633,26 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
 }  // namespace
 
 void Builtins::Generate_ContinueToCodeStubBuiltin(MacroAssembler* masm) {
-  Generate_ContinueToBuiltinHelper(masm, false, false);
+  Generate_ContinueToBuiltinHelper(masm, false, false, false);
 }
 
 void Builtins::Generate_ContinueToCodeStubBuiltinWithResult(
     MacroAssembler* masm) {
-  Generate_ContinueToBuiltinHelper(masm, false, true);
+  Generate_ContinueToBuiltinHelper(masm, false, true, false);
+}
+
+void Builtins::Generate_ContinueToCodeStubBuiltinWithFPResult(
+    MacroAssembler* masm) {
+  Generate_ContinueToBuiltinHelper(masm, false, true, true);
 }
 
 void Builtins::Generate_ContinueToJavaScriptBuiltin(MacroAssembler* masm) {
-  Generate_ContinueToBuiltinHelper(masm, true, false);
+  Generate_ContinueToBuiltinHelper(masm, true, false, false);
 }
 
 void Builtins::Generate_ContinueToJavaScriptBuiltinWithResult(
     MacroAssembler* masm) {
-  Generate_ContinueToBuiltinHelper(masm, true, true);
+  Generate_ContinueToBuiltinHelper(masm, true, true, false);
 }
 
 void Builtins::Generate_NotifyDeoptimized(MacroAssembler* masm) {
@@ -1656,6 +1665,18 @@ void Builtins::Generate_NotifyDeoptimized(MacroAssembler* masm) {
   DCHECK_EQ(kInterpreterAccumulatorRegister.code(), eax.code());
   __ mov(eax, Operand(esp, 1 * kSystemPointerSize));
   __ ret(1 * kSystemPointerSize);  // Remove eax.
+}
+
+void Builtins::Generate_NotifyDeoptimizedFPResult(MacroAssembler* masm) {
+  // Enter an internal frame.
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ CallRuntime(Runtime::kNotifyDeoptimized);
+    // Tear down internal frame.
+  }
+
+  __ movq(xmm1, Operand(esp, 1 * kSystemPointerSize));
+  __ ret(1 * kSystemPointerSize);  // Remove xmm1.
 }
 
 // static
