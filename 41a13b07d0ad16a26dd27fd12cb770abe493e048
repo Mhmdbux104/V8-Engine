@@ -182,6 +182,30 @@
       },
       "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff602fcb_ceec1cfd",
+        "filename": "flakes/flakes.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-23T17:28:35Z",
+      "side": 1,
+      "message": "The bb thing triggers flako. It outputs a link to the flako run and that has output of a generated entry for flakes.pyl, but only in case it can reproduce it. Because the entries for e.g. \"repetitions\", \"num_shards\" or \"total_timeout_sec\" are dependent on the config actually needed to repro this bug. Some flakes repro faster, others slower, some very rarely...",
+      "parentUuid": "36c7c507_172a4795",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
