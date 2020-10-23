@@ -158,6 +158,30 @@
       },
       "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c7c507_172a4795",
+        "filename": "flakes/flakes.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-23T13:06:25Z",
+      "side": 1,
+      "message": "I got the command from https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8869814961891165136/+/steps/OptimizeForSize__flakes_/0/logs/pause-on-oom-extrawide/0 and I run it in my command line.\n\nFull command: bb add v8/try.triggered/v8_flako -p \u0027to_revision\u003d\"95aa697b2fe6abe36db5d1a48d44c228009baada\"\u0027 -p \u0027bisect_buildername\u003d\"V8 Linux64 - debug builder\"\u0027 -p \u0027timeout_sec\u003d60\u0027 -p \u0027variant\u003d\"default\"\u0027 -p \u0027swarming_dimensions\u003d[\"cpu:x86-64-avx2\", \"gpu:none\", \"os:Ubuntu-16.04\", \"pool:chromium.tests\"]\u0027 -p \u0027bisect_builder_group\u003d\"client.v8\"\u0027 -p \u0027test_name\u003d\"inspector/debugger/pause-on-oom-extrawide\"\u0027 -p \u0027build_config\u003d\"Debug\"\u0027 -p \u0027isolated_name\u003d\"optimize_for_size\"\u0027 -p \u0027extra_args\u003d[\"--extra-flags\u003d--optimize-for-size\"]\u0027 -p \u0027total_timeout_sec\u003d120\u0027",
+      "parentUuid": "25940d35_8a9ded58",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
