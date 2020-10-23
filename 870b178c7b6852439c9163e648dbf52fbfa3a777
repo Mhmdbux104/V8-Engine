@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c62b177_ae742ecd",
+        "filename": "test/mjsunit/regress/wasm/regress-11024.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-23T14:22:23Z",
+      "side": 1,
+      "message": "Should this be \"const module \u003d %Deserialize...\"?",
+      "revId": "870b178c7b6852439c9163e648dbf52fbfa3a777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
