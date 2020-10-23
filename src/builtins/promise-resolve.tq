@@ -103,6 +103,9 @@ ResolvePromise(implicit context: Context)(
       return runtime::ResolvePromise(promise, resolution);
     }
 
+  RunContextPromiseHook(
+      ContextSlot::PROMISE_HOOK_RESOLVE_FUNCTION_INDEX, promise, Undefined);
+
   let then: Object = Undefined;
   try {
     // 8. If Type(resolution) is not Object, then

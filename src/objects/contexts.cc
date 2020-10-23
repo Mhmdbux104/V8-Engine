@@ -511,5 +511,51 @@ STATIC_ASSERT(NativeContext::kSize ==
               (Context::SizeFor(NativeContext::NATIVE_CONTEXT_SLOTS) +
                kSystemPointerSize));
 
+void NativeContext::RunPromiseHook(PromiseHookType type,
+                                   Handle<JSPromise> promise,
+                                   Handle<Object> parent) {
+  int contextSlot;
+  switch (type) {
+    case PromiseHookType::kInit:
+      contextSlot = PROMISE_HOOK_INIT_FUNCTION_INDEX;
+      break;
+    case PromiseHookType::kResolve:
+      contextSlot = PROMISE_HOOK_RESOLVE_FUNCTION_INDEX;
+      break;
+    case PromiseHookType::kBefore:
+      contextSlot = PROMISE_HOOK_BEFORE_FUNCTION_INDEX;
+      break;
+    case PromiseHookType::kAfter:
+      contextSlot = PROMISE_HOOK_AFTER_FUNCTION_INDEX;
+      break;
+    default:
+      UNREACHABLE();
+  }
+
+  RunPromiseHook(contextSlot, promise, parent);
+}
+
+void NativeContext::RunPromiseHook(int type, Handle<JSPromise> promise,
+                                   Handle<Object> parent) {
+  Isolate* isolate = promise->GetIsolate();
+  Handle<Object> maybe_hook(isolate->native_context()->get(type), isolate);
+  if (maybe_hook->IsUndefined()) return;
+
+  Handle<JSFunction> hook = Handle<JSFunction>::cast(maybe_hook);
+  Handle<Object> receiver = isolate->global_proxy();
+
+  if (type == PROMISE_HOOK_INIT_FUNCTION_INDEX) {
+    Handle<Object> argv[] = {Handle<Object>::cast(promise), parent};
+
+    Execution::Call(isolate, hook, receiver, arraysize(argv), argv)
+        .ToHandleChecked();
+  } else {
+    Handle<Object> argv[] = {Handle<Object>::cast(promise)};
+
+    Execution::Call(isolate, hook, receiver, arraysize(argv), argv)
+        .ToHandleChecked();
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
