@@ -260,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42329b9e_7987150a",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-23T15:23:29Z",
+      "side": 1,
+      "message": "See https://stackoverflow.com/questions/47726503/calling-non-constexpr-function-from-constexpr-allowed-in-some-conditions and linked pages.\n\nWith the removal of the STATIC_ASSERTs (see other thread), the function doesn\u0027t need to be marked as constexpr anymore, so I\u0027ve removed the \"constexpr\" tag (it was confusing to both you and me).",
+      "parentUuid": "0a7b88b9_2e69d98c",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29acbedd_4b8a3ef8",
@@ -432,6 +456,24 @@
       "side": 1,
       "message": "Yes please, let\u0027s keep the 7F-\u003eFF change here and for everything related to the new flag, add a new testcase.",
       "parentUuid": "a947ee79_39c4dcc2",
+      "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd3b35d_6f7141dd",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-23T15:23:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c0c81a_565dbed9",
       "revId": "87e76ccfa229653e6a21f03130f93fa731e4417a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
