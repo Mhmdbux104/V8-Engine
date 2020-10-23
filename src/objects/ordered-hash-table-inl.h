@@ -31,6 +31,12 @@ template <class Derived, int entrysize>
 OrderedHashTable<Derived, entrysize>::OrderedHashTable(Address ptr)
     : FixedArray(ptr) {}
 
+template <class Derived, int entrysize>
+bool OrderedHashTable<Derived, entrysize>::IsKey(ReadOnlyRoots roots,
+                                                 Object k) {
+  return k != roots.the_hole_value();
+}
+
 OrderedHashSet::OrderedHashSet(Address ptr)
     : OrderedHashTable<OrderedHashSet, 1>(ptr) {
   SLOW_DCHECK(IsOrderedHashSet());
@@ -107,6 +113,10 @@ inline Object OrderedNameDictionary::ValueAt(int entry) {
   DCHECK_NE(entry, kNotFound);
   DCHECK_LT(entry, UsedCapacity());
   return get(EntryToIndex(entry) + kValueOffset);
+}
+
+Name OrderedNameDictionary::NameAt(int entry) {
+  return Name::cast(KeyAt(entry));
 }
 
 // Set the value for entry.
