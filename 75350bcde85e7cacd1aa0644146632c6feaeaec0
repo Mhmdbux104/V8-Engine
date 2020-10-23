@@ -16,6 +16,23 @@
       "message": "Mythri / Sathya PTAL. We would have needed to do something like this once Mythri\u0027s tiering CL lands anyway otherwise we would have got dynamic map checks on TurboFan code in the three-tier config. This also has the benifit of no longer using an implication, which meant we couldn\u0027t turn off dynamic map checks on the command line before due to the implication flag checks. ",
       "revId": "75350bcde85e7cacd1aa0644146632c6feaeaec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fde4ea9_d58949ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-23T12:11:23Z",
+      "side": 1,
+      "message": "Thanks! lgtm from my side. The reason we kept it as an independent flag is so that we could enable it on NCI / TF for investigations. I think enabling it on TF isn\u0027t worth doing for now till we fix other performance issues with TF. For NCI, we already deviated a bit by using expected map checks and we anyway need to adapt the implementation when we want to enable dynamic map checks for NCI code. So enabling NCI dynamic map checks could use another flag and implement the necessary changes behind the flag. So limiting dynamic map checks for now to only TP to enable more optimizations on dynamic map checks sgtm.\n\n+jgruber@ who might be interested in these changes too",
+      "revId": "75350bcde85e7cacd1aa0644146632c6feaeaec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
