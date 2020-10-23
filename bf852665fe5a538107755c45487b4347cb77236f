@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dcbcfbc_b816f313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-23T10:11:40Z",
+      "side": 1,
+      "message": "ptal. see https://chromium-review.googlesource.com/c/v8/v8/+/2492331/2..3 for the fix.",
+      "revId": "bf852665fe5a538107755c45487b4347cb77236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a31159b_5fa1caab",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-23T10:11:40Z",
+      "side": 1,
+      "message": "This is a bug on ToT. I tried to fix it as a drive-by by passing stack_state in the original CL, but it break unified heap tests. I will address this in a followup CL.",
+      "range": {
+        "startLine": 203,
+        "startChar": 28,
+        "endLine": 203,
+        "endChar": 68
+      },
+      "revId": "bf852665fe5a538107755c45487b4347cb77236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
