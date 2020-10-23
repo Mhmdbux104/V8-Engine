@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46784b88_e8caf7ac",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-23T09:47:14Z",
+      "side": 1,
+      "message": "This corrected version produces a failure and an output like\n\n    [Top down]:\n     3982  (root):0 3 0 #1\n        4    CallFunction_ReceiverIsAny:0 1 0 #4\n        2    Call_ReceiverIsAny:0 1 0 #7\n        1    JSEntryTrampoline:0 1 0 #8\n        8    InterpreterEntryTrampoline:0 1 0 #5\n        2    HandleApiCall:0 1 0 #6\n    191931    foo:1 0 3 #2\n                ;;; deopted at script_id: 3 position: 57 with reason \u0027Insufficient type feedback for     compare operation\u0027.\n      192      api_func:0 2 0 #3\n    ProfilerStats:\n      kTickBufferFull               \t\t 0\n      kIsolateNotLocked             \t\t 0\n      kSimulatorFillRegistersFailed \t\t 0\n      kNoFrameRegion                \t\t 0\n      kInCallOrApply                \t\t 0\n      kNoSymbolizedFrames           \t\t 0\n      kNullPC                       \t\t 0\n    \n    \n    #\n    # Fatal error in ../../test/cctest/test-cpu-profiler.cc, line 3888\n    # Check failed: std::abs(api_func_ticks * num_runs_arg - foo_ticks) \u003c\u003d samples * dropped_threshold     (172731 vs. 1000).\n    #",
+      "range": {
+        "startLine": 3888,
+        "startChar": 2,
+        "endLine": 3888,
+        "endChar": 10
+      },
+      "revId": "7c141191d80bea907060a1e68b5640c4962cf0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
