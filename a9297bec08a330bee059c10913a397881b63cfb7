@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7221eac6_ac480cd8",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-23T08:28:16Z",
+      "side": 1,
+      "message": "Why isn\u0027t this called \"capacity\"? Is there a semantic difference?",
+      "range": {
+        "startLine": 160,
+        "startChar": 47,
+        "endLine": 160,
+        "endChar": 65
+      },
+      "revId": "a9297bec08a330bee059c10913a397881b63cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfefd4ea_a316c952",
+        "filename": "src/objects/dictionary.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-23T08:28:16Z",
+      "side": 1,
+      "message": "I only understood this comment once I understood what the code does 😊\n\nNow I can\u0027t recover the mental state of not knowing what the code does anymore, but maybe this comment could be enhanced to say something like:\n\n\"The comparator is passed two indices a and b, and it returns \u003c 0 when the property at index a comes before the property at index b in the enumeration order.\"",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 80
+      },
+      "revId": "a9297bec08a330bee059c10913a397881b63cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea056e8_f8b04af3",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-23T08:28:16Z",
+      "side": 1,
+      "message": "Btw, sometimes I add checks like DCHECK(V8_DICT_MODE_PROTOTYPES_BOOL); inside branches like this. Might be a bit overzealous. Your call.",
+      "range": {
+        "startLine": 658,
+        "startChar": 2,
+        "endLine": 658,
+        "endChar": 45
+      },
+      "revId": "a9297bec08a330bee059c10913a397881b63cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a9fc39_3da9e8e8",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-23T08:28:16Z",
+      "side": 1,
+      "message": "Would it make sense to unify the names (kMinNonZeroCapacity and kInitialCapacity) or is there some fundamental difference wrt how the initial capacities work in OrderedNameDictionary and NameDictionary?\n\n(E.g., can we have an empty NameDictionary and once we try to add to it, it gets sized up to kInitialCapacity, the same way as OrderedNameDictionary?)",
+      "range": {
+        "startLine": 2090,
+        "startChar": 54,
+        "endLine": 2090,
+        "endChar": 73
+      },
+      "revId": "a9297bec08a330bee059c10913a397881b63cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
