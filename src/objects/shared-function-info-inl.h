@@ -504,7 +504,8 @@ void SharedFunctionInfo::set_bytecode_array(BytecodeArray bytecode) {
 }
 
 bool SharedFunctionInfo::ShouldFlushBytecode(BytecodeFlushMode mode) {
-  if (mode == BytecodeFlushMode::kDoNotFlushBytecode) return false;
+  return false;
+  /*if (mode == BytecodeFlushMode::kDoNotFlushBytecode) return false;
 
   // TODO(rmcilroy): Enable bytecode flushing for resumable functions.
   if (IsResumableFunction(kind()) || !allows_lazy_compilation()) {
@@ -521,7 +522,7 @@ bool SharedFunctionInfo::ShouldFlushBytecode(BytecodeFlushMode mode) {
 
   BytecodeArray bytecode = BytecodeArray::cast(data);
 
-  return bytecode.IsOld();
+  return bytecode.IsOld();*/
 }
 
 Code SharedFunctionInfo::InterpreterTrampoline() const {

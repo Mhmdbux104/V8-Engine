@@ -6204,7 +6204,8 @@ void CompilationCacheTable::Age() {
       } else {
         NoWriteBarrierSet(*this, value_index, count);
       }
-    } else if (get(entry_index).IsFixedArray()) {
+    }
+    /*else if (get(entry_index).IsFixedArray()) {
       SharedFunctionInfo info = SharedFunctionInfo::cast(get(value_index));
       if (info.IsInterpreted() && info.GetBytecodeArray().IsOld()) {
         for (int i = 0; i < kEntrySize; i++) {
@@ -6212,7 +6213,7 @@ void CompilationCacheTable::Age() {
         }
         ElementRemoved();
       }
-    }
+    }*/
   }
 }
 
