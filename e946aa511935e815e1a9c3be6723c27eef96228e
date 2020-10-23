@@ -52,6 +52,60 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75b83b7_db00a8c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Thanks for the review! There are still a few TODO(paolosev) left, but these are questions that need some clarification.\n\nTests are still missing, I am adding them and I am also working on adding the %ObserveNode intrinsic that could be very useful to test whether actually the JSToWasm wrapper gets inlined in the caller function: https://chromium-review.googlesource.com/c/v8/v8/+/2469606.",
+      "parentUuid": "ec5cd1dd_114850dd",
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306a241b_eb69d82b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "(Sorry, I didn\u0027t see Tobias\u0027s message...)",
+      "parentUuid": "6546560e_9a10de18",
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7993ffa_abe2cf6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "I replaced the ASM builtin with CSA builtins. Since they have different InterfaceDescriptors based on the type of the result of the Wasm function, I created 5 very small CSA builtins for the cases of Wasm function returning void|i32|i64|f32|f64.\n\nI tried to come up with a way to expand the existing builtin continuation to stub mechanism. As you suggested, I extend ContinueToCodeStubBuiltinWithResult so that it can also take the result from a register other than rax for floating point results; I added a new ContinueToCodeStubBuiltinWithFPResult for this, with a tiny change to Generate_ContinueToBuiltinHelper and with a new version of Generate_NotifyDeoptimized for floating point results.\n\nThere is still the problem that in Deoptimizer::DoComputeBuiltinContinuation we need to store the value returned from the callee into the output FrameDescriptor used to restore the state, and we need to do this before calling the trampoline (ContinueToCodeStubBuiltinWithResult). This means that Deoptimizer::DoComputeBuiltinContinuation needs to know what is the (Wasm) callee return type, and it can only get this information from the TranslatedFrame that is passed as argument to it.\nTo propagate the Wasm-function return type to TranslatedFrame requires a few simple but a bit verbose changes to the code for FrameStateFunctionInfo/FrameStateType/BuiltinContinuationFrame. \n\nSo what was \n  frame_writer.PushRawValue(input_-\u003eGetRegister(result_reg.code()), \"callback result\\n\");\nbecomes more complicated now, because if the return type is float/double we need to get the result from the value of a different register stored in the input FrameDescriptor.",
+      "parentUuid": "ba00ae6b_0fdbd0db",
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fccf78a_0f22438f",
@@ -65,6 +119,30 @@
       "writtenOn": "2020-10-19T20:25:40Z",
       "side": 1,
       "message": "It would be good to avoid these magical numbers.",
+      "range": {
+        "startLine": 3990,
+        "startChar": 32,
+        "endLine": 3990,
+        "endChar": 36
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d721daf_a31d6b62",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3990,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Done (this is now in CSA)",
+      "parentUuid": "4fccf78a_0f22438f",
       "range": {
         "startLine": 3990,
         "startChar": 32,
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "105d5be7_5d8003af",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4036,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60b2ba6_cc694ff3",
+      "range": {
+        "startLine": 4036,
+        "startChar": 33,
+        "endLine": 4036,
+        "endChar": 34
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170f2836_7a9a81f2",
@@ -111,6 +213,30 @@
       "writtenOn": "2020-10-16T07:56:30Z",
       "side": 1,
       "message": "nit: No need of the else clause, this will save us 1 level of indentation.",
+      "range": {
+        "startLine": 3225,
+        "startChar": 4,
+        "endLine": 3225,
+        "endChar": 8
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9570c776_4e6e797c",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "170f2836_7a9a81f2",
       "range": {
         "startLine": 3225,
         "startChar": 4,
@@ -144,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3058b35_a26da064",
+        "filename": "src/compiler/frame-states.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "089da971_3b87aef7",
+      "range": {
+        "startLine": 136,
+        "startChar": 11,
+        "endLine": 136,
+        "endChar": 69
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5515aae_e4004763",
@@ -157,6 +307,30 @@
       "writtenOn": "2020-10-16T07:56:30Z",
       "side": 1,
       "message": "nit: If signature is guaranteed to be !\u003d nullptr, please add a `CHECK_NOT_NULL(signature)` before the return.",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 10
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2decf16b_1ed443a9",
+        "filename": "src/compiler/frame-states.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5515aae_e4004763",
       "range": {
         "startLine": 195,
         "startChar": 4,
@@ -190,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83f6896_2a398b42",
+        "filename": "src/compiler/frame-states.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a54e33ce_0c3afb2b",
+      "range": {
+        "startLine": 217,
+        "startChar": 29,
+        "endLine": 217,
+        "endChar": 30
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e5bfe4d_441e0a52",
@@ -203,6 +401,30 @@
       "writtenOn": "2020-10-16T07:56:30Z",
       "side": 1,
       "message": "Just for my own information, what is the background of this question?",
+      "range": {
+        "startLine": 3477,
+        "startChar": 5,
+        "endLine": 3477,
+        "endChar": 9
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67363f9f_7cafb25c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "I was wondering if it might be ever possible to have a Wasm function that has types other than i32|i64|f32|f64 as arguments and return type. Now it is not possible, but maybe this could change in the future.",
+      "parentUuid": "9e5bfe4d_441e0a52",
       "range": {
         "startLine": 3477,
         "startChar": 5,
@@ -236,6 +458,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d675ac_dc3ed5a7",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fbae975_8bea4769",
+      "range": {
+        "startLine": 163,
+        "startChar": 7,
+        "endLine": 163,
+        "endChar": 11
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72a799db_fb08b0ab",
@@ -249,6 +495,30 @@
       "writtenOn": "2020-10-16T07:56:30Z",
       "side": 1,
       "message": "nit: please check this with !\u003d 0, otherwise one might get confused it\u0027s a boolean (as I did).",
+      "range": {
+        "startLine": 2652,
+        "startChar": 6,
+        "endLine": 2652,
+        "endChar": 21
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d05a98_703e6082",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a799db_fb08b0ab",
       "range": {
         "startLine": 2652,
         "startChar": 6,
@@ -284,6 +554,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a553ea4_f3898749",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6459,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "This is a recent change (https://github.com/v8/v8/commit/66300a0422205cb26987ce87bc96f4907ff15689) that I picked up after rebasing, but I have not touched this code.",
+      "parentUuid": "378b227f_23cdd0ed",
+      "range": {
+        "startLine": 6459,
+        "startChar": 7,
+        "endLine": 6459,
+        "endChar": 32
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d55c170f_a21d62ff",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 10
@@ -295,6 +589,30 @@
       "writtenOn": "2020-10-16T07:56:30Z",
       "side": 1,
       "message": "nit: wasm_param_count or similar could be a more descriptive name.",
+      "range": {
+        "startLine": 6531,
+        "startChar": 14,
+        "endLine": 6531,
+        "endChar": 24
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200e31d4_69e9580f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6531,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d55c170f_a21d62ff",
       "range": {
         "startLine": 6531,
         "startChar": 14,
@@ -328,6 +646,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed114fca_507c53ed",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6569,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d4e904_b4d2f3fd",
+      "range": {
+        "startLine": 6569,
+        "startChar": 29,
+        "endLine": 6569,
+        "endChar": 39
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8320356_3c94c85a",
@@ -351,6 +693,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b095c61_7d87107b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3157,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Yes, sorry.",
+      "parentUuid": "c8320356_3c94c85a",
+      "range": {
+        "startLine": 3157,
+        "startChar": 25,
+        "endLine": 3157,
+        "endChar": 41
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b02bfb3_826d7796",
@@ -364,6 +730,30 @@
       "writtenOn": "2020-10-16T07:56:30Z",
       "side": 1,
       "message": "If the TODO is not to be addressed in this CL, please add some description to it. Same below.",
+      "range": {
+        "startLine": 253,
+        "startChar": 58,
+        "endLine": 253,
+        "endChar": 62
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8909684e_92228ddd",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Is it acceptable to add a data member to TranslatedFrame which is only valid when kind is kJSToWasmBuiltinContinuationFrame?",
+      "parentUuid": "7b02bfb3_826d7796",
       "range": {
         "startLine": 253,
         "startChar": 58,

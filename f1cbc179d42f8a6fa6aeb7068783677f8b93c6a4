@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97f4a9a_4a37ca99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "I replaced the ASM builtin with CSA builtins. Since they have different InterfaceDescriptors based on the type of the result of the Wasm function, I created 5 very small CSA builtins for the cases of Wasm function returning void|i32|i64|f32|f64.\n\nI tried to come up with a way to expand the existing builtin continuation to stub mechanism. As Tobias suggested, I extended ContinueToCodeStubBuiltinWithResult so that it can also take the result from a register other than rax for floating point results; I added a new ContinueToCodeStubBuiltinWithFPResult for this, with a tiny change to Generate_ContinueToBuiltinHelper and with a new version of Generate_NotifyDeoptimized for floating point results.\n\nThere is still the problem that in Deoptimizer::DoComputeBuiltinContinuation we need to store the value returned from the callee into the output FrameDescriptor used to restore the state, and we need to do this before calling the trampoline (ContinueToCodeStubBuiltinWithResult). This means that Deoptimizer::DoComputeBuiltinContinuation needs to know what is the (Wasm) callee return type, and it can only get this information from the TranslatedFrame that is passed as argument to it.\nTo propagate the Wasm-function return type to TranslatedFrame requires a few simple but a bit verbose changes to the code for FrameStateFunctionInfo/FrameStateType/BuiltinContinuationFrame. \n\nSo what was \n  frame_writer.PushRawValue(input_-\u003eGetRegister(result_reg.code()), \"callback result\\n\");\nbecomes more complicated now, because if the return type is float/double we need to get the result from the value of a different register stored in the input FrameDescriptor.",
+      "revId": "f1cbc179d42f8a6fa6aeb7068783677f8b93c6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

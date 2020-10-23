@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4704a972_9ca6f8f8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3572,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "This code should not have changed.",
+      "parentUuid": "950245b9_c07b4fc1",
+      "range": {
+        "startLine": 3572,
+        "startChar": 10,
+        "endLine": 3572,
+        "endChar": 21
+      },
+      "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fff7221d_62be8c1d",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 8
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "@Paolo - ping",
       "parentUuid": "fff7221d_62be8c1d",
+      "range": {
+        "startLine": 1832,
+        "startChar": 22,
+        "endLine": 1832,
+        "endChar": 62
+      },
+      "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf85851_ccf1c625",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Sorry I had missed this comment.\nGood catch! I wonder how it did work...",
+      "parentUuid": "61d6ad38_3f943346",
       "range": {
         "startLine": 1832,
         "startChar": 22,
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "Nice, thanks! But then, is that the semantics we currently have? @Nico, WDYT?",
       "parentUuid": "ab57de5d_5de1b1d3",
+      "range": {
+        "startLine": 1837,
+        "startChar": 11,
+        "endLine": 1837,
+        "endChar": 32
+      },
+      "revId": "7a5dca0dd179ef44093982c478c700dd59a14c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56e2214_47bb1cbe",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-23T06:31:39Z",
+      "side": 1,
+      "message": "Yes, this test works:\n\n// load wasm instance\n[...]\nlet square \u003d instance.exports.i64_square;\nvar b \u003d false;\nvar n \u003d 0;\n\nfunction testi64() {\n    let square \u003d instance.exports.i64_square;\n    var result \u003d 0;\n    for(var i \u003d 0; i \u003c 1e5 + 5; i++) {\n        if (b) print(result);\n        result \u003d (BigInt(square(BigInt(42+b))) + BigInt(n));\n    }\n}\n\n// Compiled into a wasm module...\nint64_t i64_square(int64_t i64) {\n  static int count \u003d 0;\n\n  if (++count \u003d\u003d 1e5) {\n    callback(i64);\n  }\n  return i64 * i64;\n}\n\nWhere square is a Wasm function that calls a JS function that modifies \u0027b\u0027 and \u0027n\u0027, to trigger lazy deoptimization. I can pass BigInts as parameters, and the result is a BigInt.",
+      "parentUuid": "b891db61_990de654",
       "range": {
         "startLine": 1837,
         "startChar": 11,
