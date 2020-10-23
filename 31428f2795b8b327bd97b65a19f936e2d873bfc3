@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50d55d1_69125b50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-23T12:54:30Z",
+      "side": 1,
+      "message": "Ulan, PTAL, I see this failing locally under off-thread finalization + stress bg compile.",
+      "revId": "31428f2795b8b327bd97b65a19f936e2d873bfc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
