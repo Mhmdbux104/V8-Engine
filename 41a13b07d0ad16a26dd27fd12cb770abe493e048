@@ -62,6 +62,30 @@
       },
       "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a74ebf_7a6bbd57",
+        "filename": "flakes/flakes.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-23T11:14:23Z",
+      "side": 1,
+      "message": "Manual. Will update with the bot to prevent typo mistakes like that one.",
+      "parentUuid": "e19cb7ee_57bb4a35",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
