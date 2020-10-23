@@ -70,6 +70,30 @@
       },
       "revId": "a6a301b7359b67ddb82b94c1857dc5e500ba1e00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e302fd8b_51ffcf88",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-23T12:43:35Z",
+      "side": 0,
+      "message": "Ack, it was a \"nice to have\", but we are not relying on these kinds of mitigations any more.",
+      "parentUuid": "1719b253_846c138e",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "a6a301b7359b67ddb82b94c1857dc5e500ba1e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

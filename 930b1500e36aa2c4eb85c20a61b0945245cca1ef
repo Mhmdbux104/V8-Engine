@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6fc3991_15e8879e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-23T12:43:35Z",
+      "side": 1,
+      "message": "Looks like all issues are resolved, landing.",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9541ce56_135db4af",
@@ -105,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7229e7c_f0a9026e",
+        "filename": "test/mjsunit/wasm/many-memories.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-23T12:43:35Z",
+      "side": 1,
+      "message": "Seems like it works, and also other tests are doing nit. Setting resolved.",
+      "parentUuid": "c639889d_069e3669",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "546feab0_1fca7cd8",
@@ -154,6 +189,24 @@
       "side": 1,
       "message": "Is \"IsTrapHandlerEnabled\" internal? In other words, would we disable a calling sequence?\nif (!IsTrapHandlerEnabled) EnableTrapHandler()?\n\nI think such a check could be a good idea.",
       "parentUuid": "9c639b25_58a8c32d",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e10532_5e91dc6e",
+        "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-23T12:43:35Z",
+      "side": 1,
+      "message": "Yes, \"IsTrapHandlerEnabled\" is internal. Only \"EnableTrapHandler\" is exposed via \"EnableWebAssemblyTrapHandler\". And that should be called before generating any code or allocating any wasm memory.\n\nWill try to add such a check in a follow-up CL. Some tests need refactoring then.",
+      "parentUuid": "e83ba701_70a95eb9",
       "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
