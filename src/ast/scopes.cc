@@ -36,10 +36,6 @@ namespace internal {
 //       use. Because a Variable holding a handle with the same location exists
 //       this is ensured.
 
-static_assert(sizeof(VariableMap) == (sizeof(void*) + 2 * sizeof(uint32_t) +
-                                      sizeof(ZoneAllocationPolicy)),
-              "Empty base optimization didn't kick in for VariableMap");
-
 VariableMap::VariableMap(Zone* zone)
     : ZoneHashMap(8, ZoneAllocationPolicy(zone)) {}
 
@@ -1205,9 +1201,8 @@ Declaration* DeclarationScope::CheckConflictingVarDeclarations(
 const AstRawString* Scope::FindVariableDeclaredIn(Scope* scope,
                                                   VariableMode mode_limit) {
   const VariableMap& variables = scope->variables_;
-  for (ZoneHashMap::Entry* p = variables.Start(); p != nullptr;
-       p = variables.Next(p)) {
-    const AstRawString* name = static_cast<const AstRawString*>(p->key);
+  for (const ZoneHashMap::Entry& entry : variables) {
+    const AstRawString* name = static_cast<const AstRawString*>(entry.key);
     Variable* var = LookupLocal(name);
     if (var != nullptr && var->mode() <= mode_limit) return name;
   }
@@ -1615,9 +1610,8 @@ void DeclarationScope::RewriteReplGlobalVariables() {
   DCHECK(is_script_scope());
   if (!is_repl_mode_scope()) return;
 
-  for (VariableMap::Entry* p = variables_.Start(); p != nullptr;
-       p = variables_.Next(p)) {
-    Variable* var = reinterpret_cast<Variable*>(p->value);
+  for (const ZoneHashMap::Entry& entry : variables_) {
+    Variable* var = reinterpret_cast<Variable*>(entry.value);
     var->RewriteLocationForRepl();
   }
 }
@@ -1707,8 +1701,8 @@ void PrintVar(int indent, Variable* var) {
 void PrintMap(int indent, const char* label, VariableMap* map, bool locals,
               Variable* function_var) {
   bool printed_label = false;
-  for (VariableMap::Entry* p = map->Start(); p != nullptr; p = map->Next(p)) {
-    Variable* var = reinterpret_cast<Variable*>(p->value);
+  for (const VariableMap::Entry& entry : *map) {
+    Variable* var = reinterpret_cast<Variable*>(entry.value);
     if (var == function_var) continue;
     bool local = !IsDynamicVariableMode(var->mode());
     if ((locals ? local : !local) &&

@@ -72,8 +72,8 @@ class IntSet {
 
   uint32_t occupancy() const {
     uint32_t count = 0;
-    for (v8::base::HashMap::Entry* p = map_.Start(); p != nullptr;
-         p = map_.Next(p)) {
+    for (const v8::base::HashMap::Entry& p : map_) {
+      USE(p);
       count++;
     }
     CHECK_EQ(map_.occupancy(), static_cast<double>(count));

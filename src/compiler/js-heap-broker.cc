@@ -2509,9 +2509,8 @@ void JSHeapBroker::StopSerializing() {
 void JSHeapBroker::PrintRefsAnalysis() const {
   // Usage counts
   size_t used_total = 0, unused_total = 0, identity_used_total = 0;
-  for (RefsMap::Entry* ref = refs_->Start(); ref != nullptr;
-       ref = refs_->Next(ref)) {
-    switch (ref->value->used_status) {
+  for (const RefsMap::Entry& ref : *refs_) {
+    switch (ref.value->used_status) {
       case ObjectData::Usage::kUnused:
         ++unused_total;
         break;
@@ -2533,10 +2532,9 @@ void JSHeapBroker::PrintRefsAnalysis() const {
   size_t used[LAST_TYPE + 1] = {0};
   size_t unused[LAST_TYPE + 1] = {0};
   size_t identity_used[LAST_TYPE + 1] = {0};
-  for (RefsMap::Entry* ref = refs_->Start(); ref != nullptr;
-       ref = refs_->Next(ref)) {
-    if (ref->value->is_smi()) {
-      switch (ref->value->used_status) {
+  for (const RefsMap::Entry& ref : *refs_) {
+    if (ref.value->is_smi()) {
+      switch (ref.value->used_status) {
         case ObjectData::Usage::kUnused:
           ++unused_smis;
           break;
@@ -2549,16 +2547,16 @@ void JSHeapBroker::PrintRefsAnalysis() const {
       }
     } else {
       InstanceType instance_type;
-      if (ref->value->should_access_heap()) {
-        instance_type = Handle<HeapObject>::cast(ref->value->object())
+      if (ref.value->should_access_heap()) {
+        instance_type = Handle<HeapObject>::cast(ref.value->object())
                             ->map()
                             .instance_type();
       } else {
-        instance_type = ref->value->AsHeapObject()->GetMapInstanceType();
+        instance_type = ref.value->AsHeapObject()->GetMapInstanceType();
       }
       CHECK_LE(FIRST_TYPE, instance_type);
       CHECK_LE(instance_type, LAST_TYPE);
-      switch (ref->value->used_status) {
+      switch (ref.value->used_status) {
         case ObjectData::Usage::kUnused:
           ++unused[instance_type];
           break;

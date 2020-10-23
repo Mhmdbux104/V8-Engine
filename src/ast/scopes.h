@@ -456,7 +456,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   Variable* catch_variable() const {
     DCHECK(is_catch_scope());
     DCHECK_EQ(1, num_var());
-    return static_cast<Variable*>(variables_.Start()->value);
+    return static_cast<Variable*>(variables_.begin()->value);
   }
 
   bool ShouldBanArguments();
@@ -1047,9 +1047,8 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 
   void MakeParametersNonSimple() {
     SetHasNonSimpleParameters();
-    for (ZoneHashMap::Entry* p = variables_.Start(); p != nullptr;
-         p = variables_.Next(p)) {
-      Variable* var = reinterpret_cast<Variable*>(p->value);
+    for (const ZoneHashMap::Entry& entry : variables_) {
+      Variable* var = reinterpret_cast<Variable*>(entry.value);
       if (var->is_parameter()) var->MakeParameterNonSimple();
     }
   }

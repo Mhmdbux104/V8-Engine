@@ -20,29 +20,7 @@ struct TemplateHashMapEntry {
   uint32_t hash;  // The full hash value for key
 
   TemplateHashMapEntry(Key key, Value value, uint32_t hash)
-      : key(key), value(value), hash(hash), exists_(true) {}
-
-  bool exists() const { return exists_; }
-
-  void clear() { exists_ = false; }
-
- private:
-  bool exists_;
-};
-
-// Specialization for pointer-valued keys
-template <typename Key, typename Value>
-struct TemplateHashMapEntry<Key*, Value> {
-  Key* key;
-  Value value;
-  uint32_t hash;  // The full hash value for key
-
-  TemplateHashMapEntry(Key* key, Value value, uint32_t hash)
       : key(key), value(value), hash(hash) {}
-
-  bool exists() const { return key != nullptr; }
-
-  void clear() { key = nullptr; }
 };
 
 // TODO(leszeks): There could be a specialisation for void values (e.g. for

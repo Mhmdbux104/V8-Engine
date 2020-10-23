@@ -48,9 +48,8 @@ void SimulatorBase::GlobalTearDown() {
   i_cache_mutex_ = nullptr;
 
   if (i_cache_ != nullptr) {
-    for (base::HashMap::Entry* entry = i_cache_->Start(); entry != nullptr;
-         entry = i_cache_->Next(entry)) {
-      delete static_cast<CachePage*>(entry->value);
+    for (const base::HashMap::Entry& entry : *i_cache_) {
+      delete static_cast<CachePage*>(entry.value);
     }
   }
   delete i_cache_;

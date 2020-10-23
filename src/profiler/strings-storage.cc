@@ -20,9 +20,8 @@ bool StringsStorage::StringsMatch(void* key1, void* key2) {
 StringsStorage::StringsStorage() : names_(StringsMatch) {}
 
 StringsStorage::~StringsStorage() {
-  for (base::HashMap::Entry* p = names_.Start(); p != nullptr;
-       p = names_.Next(p)) {
-    DeleteArray(reinterpret_cast<const char*>(p->key));
+  for (const base::HashMap::Entry& entry : names_) {
+    DeleteArray(reinterpret_cast<const char*>(entry.key));
   }
 }
 

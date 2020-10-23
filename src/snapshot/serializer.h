@@ -49,9 +49,8 @@ class CodeAddressMap : public CodeEventLogger {
     NameMap() : impl_() {}
 
     ~NameMap() {
-      for (base::HashMap::Entry* p = impl_.Start(); p != nullptr;
-           p = impl_.Next(p)) {
-        DeleteArray(static_cast<const char*>(p->value));
+      for (const base::HashMap::Entry& entry : impl_) {
+        DeleteArray(static_cast<const char*>(entry.value));
       }
     }
 

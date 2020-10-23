@@ -265,6 +265,9 @@ class ZoneObject {
   void operator delete(void* pointer, Zone* zone) = delete;
 };
 
+template <typename T>
+class ZoneAllocator;
+
 // The ZoneAllocationPolicy is used to specialize generic data
 // structures to allocate themselves and their elements in the Zone.
 class ZoneAllocationPolicy {
@@ -280,6 +283,14 @@ class ZoneAllocationPolicy {
   template <typename T, typename TypeTag = T[]>
   V8_INLINE void DeleteArray(T* p, size_t length) {
     zone()->DeleteArray<T, TypeTag>(p, length);
+  }
+
+  template <typename T>
+  using Allocator = ZoneAllocator<T>;
+
+  template <typename T>
+  Allocator<T> MakeAllocator() {
+    return ZoneAllocator<T>(zone_);
   }
 
   Zone* zone() const { return zone_; }
