@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ecf2bcc_ded125c5",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-23T15:20:44Z",
+      "side": 1,
+      "message": "Nope, because we need to handle `import(\"foo.js\")` and `import \"foo.js\"`, but _not_ \"foo\" in `import { \"foo\" } from \"bar.js\"`. For the last case, I couldn\u0027t craft a regexp that would match \"bar.js\", because the pattern, in trying to handle bare imports without `from`, would match \"foo\" and stop.\n\nThis is the devil\u0027s regexp.",
+      "parentUuid": "45760b7a_72a56f43",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "2f7da6321523aa2ec72796c16b212f1dc5a3a8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3ffd36a_cb0a15fc",
         "filename": "tools/testrunner/objects/testcase.py",
         "patchSetId": 8
