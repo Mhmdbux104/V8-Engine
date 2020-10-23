@@ -3191,6 +3191,15 @@ bool MapRef::IsUnboxedDoubleField(InternalIndex descriptor_index) const {
       .is_unboxed_double_field;
 }
 
+int StringRef::length() const {
+  if (data_->should_access_heap()) {
+    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
+                                                            broker()->mode());
+    return object()->synchronized_length();
+  }
+  return data()->AsString()->length();
+}
+
 uint16_t StringRef::GetFirstChar() {
   if (data_->should_access_heap()) {
     AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
@@ -3569,8 +3578,6 @@ BIMODAL_ACCESSOR(SharedFunctionInfo, BytecodeArray, GetBytecodeArray)
 BROKER_SFI_FIELDS(DEF_SFI_ACCESSOR)
 #undef DEF_SFI_ACCESSOR
 
-BIMODAL_ACCESSOR_C(String, int, length)
-
 BIMODAL_ACCESSOR(FeedbackCell, HeapObject, value)
 
 base::Optional<ObjectRef> MapRef::GetStrongValue(
@@ -3668,8 +3675,16 @@ void ScopeInfoRef::SerializeScopeInfoChain() {
 }
 
 bool StringRef::IsExternalString() const {
-  IF_ACCESS_FROM_HEAP_C(IsExternalString);
-  return data()->AsString()->is_external_string();
+  if (data_->should_access_heap()) {
+    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
+                                                            broker()->mode());
+    AllowHandleAllocationIfNeeded allow_handle_allocation(data()->kind(),
+                                                          broker()->mode());
+    StringShape shape(object()->synchronized_map());
+    return shape.IsExternal();
+  }
+  StringData* string_data(data()->AsString());
+  return string_data->is_external_string();
 }
 
 Address CallHandlerInfoRef::callback() const {
@@ -3694,8 +3709,16 @@ const CFunctionInfo* FunctionTemplateInfoRef::c_signature() const {
 }
 
 bool StringRef::IsSeqString() const {
-  IF_ACCESS_FROM_HEAP_C(IsSeqString);
-  return data()->AsString()->is_seq_string();
+  if (data_->should_access_heap()) {
+    AllowHandleDereferenceIfNeeded allow_handle_dereference(data()->kind(),
+                                                            broker()->mode());
+    AllowHandleAllocationIfNeeded allow_handle_allocation(data()->kind(),
+                                                          broker()->mode());
+    StringShape shape(object()->synchronized_map());
+    return shape.IsSequential();
+  }
+  StringData* string_data(data()->AsString());
+  return string_data->is_seq_string();
 }
 
 ScopeInfoRef NativeContextRef::scope_info() const {
