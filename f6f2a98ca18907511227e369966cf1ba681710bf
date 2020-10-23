@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4db7c44_27f37db6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-23T07:10:54Z",
+      "side": 1,
+      "message": "Looks great, some comments for followups",
+      "revId": "f6f2a98ca18907511227e369966cf1ba681710bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3cbac87_aa5cc819",
+        "filename": "src/objects/code.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-23T07:10:54Z",
+      "side": 1,
+      "message": "Not necessarily this CL, but could you add a diagram of a Code object with off-heap data, to clarify the difference between raw_instruction_start and InstructionStart (etc.)?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "f6f2a98ca18907511227e369966cf1ba681710bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1355b00f_4e4ff042",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-23T07:10:54Z",
+      "side": 1,
+      "message": "(not this CL) BlobLayout sounds like a perfectly fine name :)",
+      "range": {
+        "startLine": 111,
+        "startChar": 58,
+        "endLine": 111,
+        "endChar": 65
+      },
+      "revId": "f6f2a98ca18907511227e369966cf1ba681710bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
