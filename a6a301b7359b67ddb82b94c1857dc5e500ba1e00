@@ -46,6 +46,30 @@
       },
       "revId": "a6a301b7359b67ddb82b94c1857dc5e500ba1e00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1719b253_846c138e",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-23T10:59:54Z",
+      "side": 0,
+      "message": "As discussed offline, this mitigation may not be applicable anymore, with site isolation being enabled, and memory masking being enabled anyways. The name of the guard regions was Gigacage.",
+      "parentUuid": "0e912b06_8f041e75",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "a6a301b7359b67ddb82b94c1857dc5e500ba1e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "486f4059_3f6ace2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-23T10:59:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9541ce56_135db4af",
@@ -72,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c639889d_069e3669",
+        "filename": "test/mjsunit/wasm/many-memories.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-23T10:59:54Z",
+      "side": 1,
+      "message": "I thought it would crash due to conflicting flags.",
+      "parentUuid": "2a8560f3_cb08acc3",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "546feab0_1fca7cd8",
         "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
         "patchSetId": 3
@@ -101,6 +136,24 @@
       "side": 1,
       "message": "The \"backing_store_-\u003ehas_guard_regions()\" check below would fail otherwise. We only allocate guard regions if the trap handler was enabled before.\n\nDo you think we should guard against embedders enabling the trap handler too late, when memories were already allocated? We could set some flag in \"IsTrapHandlerEnabled\", and disallow calling \"EnableTrapHandler\" if that flag is set.",
       "parentUuid": "546feab0_1fca7cd8",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83ba701_70a95eb9",
+        "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-23T10:59:54Z",
+      "side": 1,
+      "message": "Is \"IsTrapHandlerEnabled\" internal? In other words, would we disable a calling sequence?\nif (!IsTrapHandlerEnabled) EnableTrapHandler()?\n\nI think such a check could be a good idea.",
+      "parentUuid": "9c639b25_58a8c32d",
       "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
