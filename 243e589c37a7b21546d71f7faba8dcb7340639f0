@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b173579_856cd686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-23T20:31:32Z",
+      "side": 1,
+      "message": "Hello, \n\nAfter this CL, the added flag is making a test fail on most architectures:\n\nout/x64.release/cctest test-heap-profiler/GlobalObjectName --random-seed\u003d2101627226 --nohard-abort --testing-d8-test-runner --stress-background-compile --finalize-streaming-on-background --stress-wasm-code-gc\n\nTest gets executed when using the \"--variants\u003dexhaustive\" flag:\n\ntools/run-tests.py --outdir out/x64.release --variants\u003dexhaustive\n\nI also noticed test wont fail before this CL (while still passing the --finalize-streaming-on-background flag):\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2425339\n",
+      "revId": "243e589c37a7b21546d71f7faba8dcb7340639f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
