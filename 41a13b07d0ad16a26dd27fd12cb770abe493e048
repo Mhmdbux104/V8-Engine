@@ -134,6 +134,30 @@
       },
       "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25940d35_8a9ded58",
+        "filename": "flakes/flakes.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-23T12:22:37Z",
+      "side": 1,
+      "message": "Can you point me to the link from the bot? E.g. I refer to something like:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8866663641338766032/+/steps/flakes.pyl_entry/0/logs/config/0\n\nThe bisect_buildername and test_name are correct now, but I don\u0027t think you need the other added fields.",
+      "parentUuid": "44d8576c_9f94fc7c",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
