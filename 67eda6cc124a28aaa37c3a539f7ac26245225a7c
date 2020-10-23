@@ -33,6 +33,24 @@
       "message": "The fix LGTM, but wouldn\u0027t it be easy to add a serializer test for this (in test/cctest/wasm/test-wasm-serialization.cc)? It would create a module, serialize it, garbage-collect the original, then deserialize and serialize again.",
       "revId": "67eda6cc124a28aaa37c3a539f7ac26245225a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8da01ea_a3088bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-23T14:07:59Z",
+      "side": 1,
+      "message": "indeed, with GC it works.",
+      "parentUuid": "b04a1264_5f2c4f83",
+      "revId": "67eda6cc124a28aaa37c3a539f7ac26245225a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
