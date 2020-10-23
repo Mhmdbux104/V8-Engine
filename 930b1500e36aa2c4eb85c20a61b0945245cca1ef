@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a8560f3_cb08acc3",
+        "filename": "test/mjsunit/wasm/many-memories.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-23T09:44:52Z",
+      "side": 1,
+      "message": "Why would it lead to a crash? This was copied from the existing many-modules.js test.\nAdded gc-stress bots now, let\u0027s see what they think :)",
+      "parentUuid": "97256e7f_a066f5d0",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "546feab0_1fca7cd8",
         "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2020-10-22T19:31:06Z",
       "side": 1,
       "message": "Why is this change needed?",
+      "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c639b25_58a8c32d",
+        "filename": "test/unittests/wasm/trap-handler-x64-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-23T09:44:52Z",
+      "side": 1,
+      "message": "The \"backing_store_-\u003ehas_guard_regions()\" check below would fail otherwise. We only allocate guard regions if the trap handler was enabled before.\n\nDo you think we should guard against embedders enabling the trap handler too late, when memories were already allocated? We could set some flag in \"IsTrapHandlerEnabled\", and disallow calling \"EnableTrapHandler\" if that flag is set.",
+      "parentUuid": "546feab0_1fca7cd8",
       "revId": "930b1500e36aa2c4eb85c20a61b0945245cca1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

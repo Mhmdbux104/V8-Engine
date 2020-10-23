@@ -22,6 +22,30 @@
       },
       "revId": "a6a301b7359b67ddb82b94c1857dc5e500ba1e00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e912b06_8f041e75",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-23T09:44:52Z",
+      "side": 0,
+      "message": "Hm, I don\u0027t remember that guard regions were seen as a protection against spectre-like attack vectors.\nWe still have memory masking in place, which will restrict speculative accesses to the next power of two. This is the same spectre protection we have on 32-bit systems.",
+      "parentUuid": "6326d39d_941296b4",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "a6a301b7359b67ddb82b94c1857dc5e500ba1e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
