@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b962b0d_c3722168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-23T09:37:08Z",
+      "side": 1,
+      "message": "I addressed some of @marja\u0027s comments. The ones I haven\u0027t responded to so far depend on our decisions regarding the comments I commented on.",
+      "revId": "b0288e0ccf1707bc42bf72ddecd26ff3f5a55a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

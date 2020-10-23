@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acf7ba92_124c7356",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-23T09:37:08Z",
+      "side": 1,
+      "message": "Yes there is a slight difference:\nWhen creating an unordered hash tables with arg |at_least_space_for|, then the hash table will be allocated with space for |at_least_space_for| * 1.5 elements. (But see [1] below.)\n\nWhen creating an unordered hash table with arg |capacity|, then we allocate an ordered table with space for |capacity| elements in the data part, and |capacity| / 2 entries in the hash table part.\n\nGiven the implementation of both tables, the end result is however that \nNewNameDictionary(n)         and \nNewOrderedNameDictionary(n)\nboth return tables in which you can insert |n| elements without a reallocation happening.\n\n[1] There is a small caveat: The NameDictionary::New function for unordered hash tables has an extra optional parameter that determines whether the |at_least_space_for| should be taken with the aforementioned * 1.5 factor or in verbatim. However, if NewNameDictionary called NameDictionary::New in this way then we would lose the property above about when a reallocation may be necessary. I thought that was important to keep.",
+      "parentUuid": "7221eac6_ac480cd8",
+      "range": {
+        "startLine": 160,
+        "startChar": 47,
+        "endLine": 160,
+        "endChar": 65
+      },
+      "revId": "a9297bec08a330bee059c10913a397881b63cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfefd4ea_a316c952",
         "filename": "src/objects/dictionary.h",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-23T08:28:16Z",
       "side": 1,
       "message": "I only understood this comment once I understood what the code does 😊\n\nNow I can\u0027t recover the mental state of not knowing what the code does anymore, but maybe this comment could be enhanced to say something like:\n\n\"The comparator is passed two indices a and b, and it returns \u003c 0 when the property at index a comes before the property at index b in the enumeration order.\"",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 80
+      },
+      "revId": "a9297bec08a330bee059c10913a397881b63cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22785fd1_17ec804c",
+        "filename": "src/objects/dictionary.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-23T09:37:08Z",
+      "side": 1,
+      "message": "That comment is much better than my version, thanks!",
+      "parentUuid": "dfefd4ea_a316c952",
       "range": {
         "startLine": 356,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbc4dd5_1efd735f",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-23T09:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea056e8_f8b04af3",
+      "range": {
+        "startLine": 658,
+        "startChar": 2,
+        "endLine": 658,
+        "endChar": 45
+      },
+      "revId": "a9297bec08a330bee059c10913a397881b63cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a9fc39_3da9e8e8",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-10-23T08:28:16Z",
       "side": 1,
       "message": "Would it make sense to unify the names (kMinNonZeroCapacity and kInitialCapacity) or is there some fundamental difference wrt how the initial capacities work in OrderedNameDictionary and NameDictionary?\n\n(E.g., can we have an empty NameDictionary and once we try to add to it, it gets sized up to kInitialCapacity, the same way as OrderedNameDictionary?)",
+      "range": {
+        "startLine": 2090,
+        "startChar": 54,
+        "endLine": 2090,
+        "endChar": 73
+      },
+      "revId": "a9297bec08a330bee059c10913a397881b63cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a92a95_2ffe605e",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-23T09:37:08Z",
+      "side": 1,
+      "message": "I don\u0027t think there is a difference that would justify the two names being different.\n\nThe first one was originally called kMinCapacity, but I changed that after ensuring that 0 is indeed a valid capacity (after which the name kMinCapacity felt misleading). Any preference for the shared name? I would be okay with using kInitialCapacity for both, because \"initial\" doesn\u0027t claim to be minimal in any way.",
+      "parentUuid": "38a9fc39_3da9e8e8",
       "range": {
         "startLine": 2090,
         "startChar": 54,

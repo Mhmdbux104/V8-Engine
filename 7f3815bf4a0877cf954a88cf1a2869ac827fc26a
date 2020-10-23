@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc519e3_0404e92b",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-23T09:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21423170_394c8a5c",
+      "range": {
+        "startLine": 1188,
+        "startChar": 4,
+        "endLine": 1188,
+        "endChar": 47
+      },
+      "revId": "7f3815bf4a0877cf954a88cf1a2869ac827fc26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b880c4f_94f96846",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "348f6fd4_0b5d27e4",
+        "filename": "src/objects/keys.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-23T09:37:08Z",
+      "side": 1,
+      "message": "I think we clarified this offline, but just for the record, it is used by functions in keys.cc and by BaseNameDictionary\u003c...\u003e::IterationIndices in objects.cc\nNote that this definition is moved to dictionary.h in a later patchset of this CL and got a comment to describe what it does.",
+      "parentUuid": "8b880c4f_94f96846",
+      "range": {
+        "startLine": 201,
+        "startChar": 7,
+        "endLine": 201,
+        "endChar": 26
+      },
+      "revId": "7f3815bf4a0877cf954a88cf1a2869ac827fc26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35742ee7_1ba82811",
@@ -83,6 +131,30 @@
       "writtenOn": "2020-10-23T08:28:16Z",
       "side": 1,
       "message": "This might be clearer the other way around:\n\nstatic inline bool IsDeletedEntry();\n\nBecause it\u0027s not immediately clear why we need to check whether something returned by KeyAt is a key. But IsDeletedEntry would be clear.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 58
+      },
+      "revId": "7f3815bf4a0877cf954a88cf1a2869ac827fc26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d41edca_0f2242d6",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-23T09:37:08Z",
+      "side": 1,
+      "message": "I agree that IsDeletedEntry is a better name, the only complication is to keep the interfaces between NameDictionary and OrderedNameDictionary similar in order to allow templated functions to act on both of them.\n\nThe problem that the name IsDeletedEntry only makes sense for OrderedNameDictionary, but not for NameDictionary:\nFor OrderedNameDictionary, the call KeyAt(n) is only valid if 0 \u003c\u003d n \u003c UsedCapacity(). Thus, you will never get an undefined value back, but the entry may be deleted.\n\nHowever, for NameDictionary, KeyAt(n) is a valid call for 0 \u003c\u003d n \u003c |number_of_buckets|, which means that the returned value can either be a proper key, or the hole value, or the undefined value (if the bucket wasn\u0027t used before).\nTherefore, NameDictionary::IsKey must test for the given key being the hole value or the undefined value. So we can\u0027t just rename this function to IsDeletedKey in NameDictionary.",
+      "parentUuid": "35742ee7_1ba82811",
       "range": {
         "startLine": 80,
         "startChar": 0,
