@@ -33,6 +33,23 @@
       "message": "Michael: friendly ping",
       "revId": "bfc41fb2806b7d74a28aa24ac4b094e02e065565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a587463_78340cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2020-10-23T08:48:46Z",
+      "side": 1,
+      "message": "Yep! LGTM.",
+      "revId": "bfc41fb2806b7d74a28aa24ac4b094e02e065565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
