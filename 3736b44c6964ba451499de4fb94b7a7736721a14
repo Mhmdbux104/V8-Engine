@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fedfe017_1f6b78a9",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "okay cool - I wasn\u0027t sure if it was the same instance",
+      "parentUuid": "a9e6f96b_836222ce",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937edc2d_1cc23d66",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-22T22:39:55Z",
       "side": 1,
       "message": "This is a small struct, and would be safer to copy-by-value (rather than pass around a pointer). That way, we don\u0027t have to depend on whatever code sets up this callback to free this.",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4068dd78_38f00281",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10692,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "ok cool - fixed",
+      "parentUuid": "937edc2d_1cc23d66",
       "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec81070_3a996a13",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "oops",
+      "parentUuid": "5c6bbd9f_c55a6784",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00111168_494508a8",
@@ -65,6 +119,24 @@
       "writtenOn": "2020-10-22T22:39:55Z",
       "side": 1,
       "message": "nit: if we depend on MaxSamplesReachedCallbackFunction, we should probably have this class\u0027s name allude to the fact this is used for sample buffer callbacks as well.",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffc1fb8_e825b4ba",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "00111168_494508a8",
       "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd60ded4_9bab9e9d",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "I think I had seen it in another module prior to executing a task, and assumed it was a global/came along with an import. I\u0027ll just remove it.",
+      "parentUuid": "a942a5e0_7822b3aa",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46df205b_d957c32e",
@@ -99,6 +189,24 @@
       "writtenOn": "2020-10-22T22:39:55Z",
       "side": 1,
       "message": "nit: use snake_case for local vars",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0cca0c9_0d1356b9",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "updated - force of habit",
+      "parentUuid": "46df205b_d957c32e",
       "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ca36438_8b1bc87e",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "Okay - I thought we wanted to run it for every sample after reaching the limit. I\u0027ll make a fix, + add a test.",
+      "parentUuid": "24631f16_dd00b54d",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05b3666a_cb419784",
         "filename": "test/cctest/test-profile-generator.cc",
         "patchSetId": 2
@@ -133,6 +259,24 @@
       "writtenOn": "2020-10-22T22:39:55Z",
       "side": 1,
       "message": "nit: rename to MaxSamplesCallback",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8d35f3_92b25209",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05b3666a_cb419784",
       "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dd73e4_17b67151",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "Good idea actually - I just had it as \u0027an integer that increments, to make sure the function was invoked\u0027, but actually tying it to something logically is even better",
+      "parentUuid": "f8b3d84a_4faf965a",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57f4439e_9c123a87",
@@ -167,6 +329,24 @@
       "writtenOn": "2020-10-22T22:39:55Z",
       "side": 1,
       "message": "We should also test here that the callback only fires once.",
+      "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e240d3_94d4906a",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-24T03:24:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57f4439e_9c123a87",
       "revId": "3736b44c6964ba451499de4fb94b7a7736721a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
