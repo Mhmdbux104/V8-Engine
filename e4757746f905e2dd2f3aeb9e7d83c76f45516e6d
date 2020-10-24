@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae749b8c_f9d4b0fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-24T02:08:27Z",
+      "side": 1,
+      "message": "I ran into this while trying to fix https://bugs.chromium.org/p/v8/issues/detail?id\u003d10111\n\nMy plan for fixing that bug is to split the current single `GetSuperConstructor` bytecode into two:\n\n1. GetSuperConstructor, which gets the super constructor without checking that it is in fact a constructor\n2. ThrowNotSuperConstructorIfNotConstructor, which checks if the input is in fact a construct and throws if not.\n\nI was inserting a TypeGuard for the input register for ThrowNotSuperConstructorIfNotConstructor in the graph builder phase. This ended up prohibiting many optimizations in the subsequent phases. It comes down to HeapConstants being wrapped by TypeGuards becoming opaque to the matcher.",
+      "revId": "e4757746f905e2dd2f3aeb9e7d83c76f45516e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
