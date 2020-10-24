@@ -386,6 +386,7 @@ class CpuProfile {
 
   const char* title_;
   const CpuProfilingOptions options_;
+  bool max_samples_reached_;
   base::TimeTicks start_time_;
   base::TimeTicks end_time_;
   std::deque<SampleInfo> samples_;

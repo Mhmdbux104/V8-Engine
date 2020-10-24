@@ -471,6 +471,7 @@ CpuProfile::CpuProfile(CpuProfiler* profiler, const char* title,
                        CpuProfilingOptions options)
     : title_(title),
       options_(options),
+      max_samples_reached_(false),
       start_time_(base::TimeTicks::HighResolutionNow()),
       top_down_(profiler->isolate()),
       profiler_(profiler),
@@ -504,6 +505,21 @@ bool CpuProfile::CheckSubsample(base::TimeDelta source_sampling_interval) {
   return false;
 }
 
+class CpuProfileMaxSamplesCallbackTask final : public v8::Task {
+ public:
+  CpuProfileMaxSamplesCallbackTask(
+      v8::Isolate* isolate, void* data,
+      MaxSamplesReachedCallbackFunction* callback_function)
+      : isolate_(isolate), data_(data), callback_function_(callback_function) {}
+
+  void Run() override { (*callback_function_)(isolate_, data_); }
+
+ private:
+  v8::Isolate* isolate_;
+  void* data_;
+  MaxSamplesReachedCallbackFunction* callback_function_;
+};
+
 void CpuProfile::AddPath(base::TimeTicks timestamp,
                          const ProfileStackTrace& path, int src_line,
                          bool update_stats, base::TimeDelta sampling_interval) {
@@ -517,8 +533,22 @@ void CpuProfile::AddPath(base::TimeTicks timestamp,
       (options_.max_samples() == CpuProfilingOptions::kNoSampleLimit ||
        samples_.size() < options_.max_samples());
 
-  if (should_record_sample)
+  if (should_record_sample) {
     samples_.push_back({top_frame_node, timestamp, src_line});
+  } else if (samples_.size() >= options_.max_samples() &&
+             options_.max_samples_callback().platform() != nullptr &&
+             !max_samples_reached_) {
+    v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(profiler_->isolate());
+    const auto callback = options_.max_samples_callback();
+    const auto task_runner =
+        callback.platform()->GetForegroundTaskRunner(isolate);
+
+    MaxSamplesReachedCallbackFunction* function = callback.callback_function();
+    task_runner->PostTask(std::make_unique<CpuProfileMaxSamplesCallbackTask>(
+        isolate, callback.data(), function));
+
+    max_samples_reached_ = true;
+  }
 
   const int kSamplesFlushCount = 100;
   const int kNodesFlushCount = 10;
