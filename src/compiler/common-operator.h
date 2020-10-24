@@ -380,6 +380,13 @@ std::ostream& operator<<(std::ostream& os,
 
 Type TypeGuardTypeOf(Operator const*) V8_WARN_UNUSED_RESULT;
 
+V8_WARN_UNUSED_RESULT inline Node* SkipTypeGuards(Node* node) {
+  while (node->opcode() == IrOpcode::kTypeGuard) {
+    node = NodeProperties::GetValueInput(node, 0);
+  }
+  return node;
+}
+
 int OsrValueIndexOf(Operator const*) V8_WARN_UNUSED_RESULT;
 
 SparseInputMask SparseInputMaskOf(Operator const*) V8_WARN_UNUSED_RESULT;

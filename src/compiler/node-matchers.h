@@ -11,6 +11,7 @@
 #include "src/base/compiler-specific.h"
 #include "src/codegen/external-reference.h"
 #include "src/common/globals.h"
+#include "src/compiler/common-operator.h"
 #include "src/compiler/node.h"
 #include "src/compiler/operator.h"
 #include "src/numbers/double.h"
@@ -132,6 +133,7 @@ template <>
 inline ValueMatcher<Handle<HeapObject>, IrOpcode::kHeapConstant>::ValueMatcher(
     Node* node)
     : NodeMatcher(node), value_(), has_value_(false) {
+  node = SkipTypeGuards(node);
   if (node->opcode() == IrOpcode::kHeapConstant) {
     value_ = OpParameter<Handle<HeapObject>>(node->op());
     has_value_ = true;
