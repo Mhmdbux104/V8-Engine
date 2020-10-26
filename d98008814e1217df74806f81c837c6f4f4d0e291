@@ -16,6 +16,483 @@
       "message": "This is a pretty big change, it\u0027s a no-op refactoring (tests still pass fine), for disassembly.",
       "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4242de3_4c8e6344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "LGTM; with a couple of comments. Feel free to treat them as optional. I haven\u0027t compared this to the text of the DDI, and would be convinced by an argument that sticking closely to that trumps all other stylistic considerations. I also haven\u0027t manually verified that the behavior is the same as it was with the old code.",
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ee3961_9cedd069",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "I dislike shadowing outer-scope variables (see line 1864). If renaming isn\u0027t great (for staying in sync with the DDI?), then maybe consider a helper function?\nSame in the next line.",
+      "range": {
+        "startLine": 1874,
+        "startChar": 8,
+        "endLine": 1874,
+        "endChar": 11
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619ca529_1c14bea2",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "put this after line 1894 and use `sz` here?",
+      "range": {
+        "startLine": 1888,
+        "startChar": 38,
+        "endLine": 1888,
+        "endChar": 57
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c7c057_26466747",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "Duplicate with `op1` (line 1875), is that intentional?",
+      "range": {
+        "startLine": 1893,
+        "startChar": 6,
+        "endLine": 1893,
+        "endChar": 29
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f3e168_d1f76cf6",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "op1. Again a few times below.",
+      "range": {
+        "startLine": 1929,
+        "startChar": 26,
+        "endLine": 1929,
+        "endChar": 39
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1c39b8_58dfbb1e",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "I guess this intentionally doesn\u0027t use `sz` because the bits have different meaning here?",
+      "range": {
+        "startLine": 1966,
+        "startChar": 26,
+        "endLine": 1966,
+        "endChar": 45
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc4a91f_3a2be254",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "Would `instr-\u003eBit(20)` be clearer here?",
+      "range": {
+        "startLine": 2048,
+        "startChar": 37,
+        "endLine": 2048,
+        "endChar": 48
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec1f039_3b5142db",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "here, too, please avoid shadowing if possible.",
+      "range": {
+        "startLine": 2059,
+        "startChar": 10,
+        "endLine": 2059,
+        "endChar": 13
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a310b260_660f2cbf",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "This can re-use the outer-scope `size`, which illustrates how confusing shadowed variables are ;-)\nAgain in 2108, 2114, 2119, 2130, 2148.",
+      "range": {
+        "startLine": 2089,
+        "startChar": 42,
+        "endLine": 2089,
+        "endChar": 61
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362ea9eb_f7012640",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "isn\u0027t this guaranteed to be 0, given lines 2076 and 2088?",
+      "range": {
+        "startLine": 2091,
+        "startChar": 50,
+        "endLine": 2091,
+        "endChar": 67
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50416576_2924be45",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "this overlaps with op0 (line 2059), is that intentional?",
+      "range": {
+        "startLine": 2250,
+        "startChar": 11,
+        "endLine": 2250,
+        "endChar": 30
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7d69de_90015e3e",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "\"The instructions specified by this encoding\"",
+      "range": {
+        "startLine": 2272,
+        "startChar": 11,
+        "endLine": 2272,
+        "endChar": 57
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d069f7f0_de8a1cef",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "Why shift by 3, when the right-hand operand is 1 bit? Maybe \"l \u003c\u003c 3 | imm3H \" would make more sense (cf. line 2295)?",
+      "range": {
+        "startLine": 2290,
+        "startChar": 31,
+        "endLine": 2290,
+        "endChar": 32
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e765c907_a8644228",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "Optionally, you could express this branch-free as:\n\n  int imm7 \u003d (l \u003c\u003c 6) | instr-\u003eBits(21, 16);\n\nOf course performance doesn\u0027t matter here, you can choose which you find more readable.",
+      "range": {
+        "startLine": 2295,
+        "startChar": 10,
+        "endLine": 2295,
+        "endChar": 45
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26058857_9a32e39b",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "re-use imm3H?",
+      "range": {
+        "startLine": 2308,
+        "startChar": 14,
+        "endLine": 2308,
+        "endChar": 18
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5930813_39edb3d5",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "another shadow. \n\nAlso, per lines 1864 and 2348 we already know that Bit(25) \u003d\u003d 0 here.",
+      "range": {
+        "startLine": 2350,
+        "startChar": 8,
+        "endLine": 2350,
+        "endChar": 11
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2650d54e_39ff8a0a",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "probably most elegant to inline this into its single use (2371).",
+      "range": {
+        "startLine": 2351,
+        "startChar": 4,
+        "endLine": 2351,
+        "endChar": 28
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b5ab68_7e6b9cac",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "equivalent to: `!instr-\u003eBit(21)` (see comment on line 2350).",
+      "range": {
+        "startLine": 2371,
+        "startChar": 15,
+        "endLine": 2371,
+        "endChar": 41
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599f662a_8f6fd7ee",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "another shadow",
+      "range": {
+        "startLine": 2390,
+        "startChar": 8,
+        "endLine": 2390,
+        "endChar": 11
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2576de6_fc3ba085",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2399,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "Identical to `itype`, and we even know its value per line 2395.\n\nSame in 2412. In fact, maybe follow the style used above and combine these two blocks (2395 through 2420) into one, with `const char* op \u003d l ? \"vld1\" : \"vst1\";`?",
+      "range": {
+        "startLine": 2399,
+        "startChar": 8,
+        "endLine": 2399,
+        "endChar": 38
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4bfa6d_4fe92da2",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T19:55:02Z",
+      "side": 1,
+      "message": "More shadowing",
+      "range": {
+        "startLine": 2442,
+        "startChar": 8,
+        "endLine": 2442,
+        "endChar": 11
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
