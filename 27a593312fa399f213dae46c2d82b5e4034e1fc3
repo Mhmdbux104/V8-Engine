@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "732d249a_c5c42a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-26T19:46:16Z",
+      "side": 1,
+      "message": "Yes, will do!",
+      "parentUuid": "47820a87_ac43f348",
+      "revId": "27a593312fa399f213dae46c2d82b5e4034e1fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb26f24_4dfd31f2",
@@ -66,6 +84,30 @@
       "writtenOn": "2020-10-26T08:57:01Z",
       "side": 1,
       "message": "Let\u0027s make 1:N between tasks and pages here to avoid spawning very short tasks. I guess N \u003d 2 or 4 would work here.",
+      "range": {
+        "startLine": 101,
+        "startChar": 24,
+        "endLine": 101,
+        "endChar": 62
+      },
+      "revId": "27a593312fa399f213dae46c2d82b5e4034e1fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb4d7f26_c4ab8503",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-26T19:46:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb26f24_4dfd31f2",
       "range": {
         "startLine": 101,
         "startChar": 24,
