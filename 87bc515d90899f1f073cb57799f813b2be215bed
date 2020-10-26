@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6aa43a6_c98613b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "Cool, thanks a lot! LGTM with comments (mostly nits).",
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6c8291_bb999374",
+        "filename": "src/tasks/operations-barrier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ede6f38_93bad71c",
+        "filename": "src/tasks/operations-barrier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "If I had to guess, I would guess that the failing tests are blocked here, because `guard` (from line 20) is still active and blocks calls to `Release()` at line 29.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfdfb635_bff2c122",
+        "filename": "src/tasks/operations-barrier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79da4eab_66825637",
+        "filename": "src/tasks/operations-barrier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "nit: multi",
+      "range": {
+        "startLine": 17,
+        "startChar": 47,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453465cc_cc97a166",
+        "filename": "src/tasks/operations-barrier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "There is no such function; I guess you can just drop the entire comment?",
+      "range": {
+        "startLine": 72,
+        "startChar": 31,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ac2d90_bd644d43",
+        "filename": "src/tasks/operations-barrier.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "This comment needs updating too",
+      "range": {
+        "startLine": 79,
+        "startChar": 49,
+        "endLine": 79,
+        "endChar": 73
+      },
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc7b940_c95dd94c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "nit: please #include \"src/tasks/operations-barrier.h\" in this file, to get us a little closer to IWYU.",
+      "range": {
+        "startLine": 1195,
+        "startChar": 17,
+        "endLine": 1195,
+        "endChar": 41
+      },
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e923830b_3f696c30",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2700,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "nit: {} around multi-line `if` please. (This is one of the few divergences between Chromium style and V8 style.)",
+      "range": {
+        "startLine": 2700,
+        "startChar": 4,
+        "endLine": 2700,
+        "endChar": 44
+      },
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d543ab_9812c2b4",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-10-26T20:25:53Z",
+      "side": 1,
+      "message": "nit: please drop this line (and update or drop the preceding comment)",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 63
+      },
+      "revId": "87bc515d90899f1f073cb57799f813b2be215bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
