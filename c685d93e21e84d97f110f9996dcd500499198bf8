@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc3c67c_5b9ca81e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464067
+      },
+      "writtenOn": "2020-10-26T22:22:37Z",
+      "side": 1,
+      "message": "By the way, I don\u0027t have dryrun permissions -- could one of the reviewers please trigger a dry run on this CL?",
+      "revId": "c685d93e21e84d97f110f9996dcd500499198bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
