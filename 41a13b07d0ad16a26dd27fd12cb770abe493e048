@@ -230,6 +230,30 @@
       },
       "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d89340b_973654af",
+        "filename": "flakes/flakes.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-26T11:59:21Z",
+      "side": 1,
+      "message": "Adding this here doesn\u0027t hurt much, but might also not help much. Note that the main purpose of the flake-verifier is to keep checking on flakes that we know reproduced. We want to check if known flakes maybe got fixed. Then we can enable skipped tests again.\n\nSome more thoughts on the flako attempts:\n1) There are some rare flakes that seem to only repro with some other particular tests running in the same time... if it\u0027s one of those, you are out of luck from an infra p-o-v.\n2) Rarely it is --random-seed dependent. Per default, the flako stress runs create new random seeds. But you could also pass a random seed in the extra flags parameter to use the same for all stress runs.\n3) You could override the default params for shard_count and total timeout to use some more.",
+      "parentUuid": "c7d4d214_27c55919",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "41a13b07d0ad16a26dd27fd12cb770abe493e048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
