@@ -119,7 +119,7 @@ class BytecodeGraphBuilder {
   // installs the finished code object.
   // Only relevant for specific code kinds (see
   // CodeKindChecksOptimizationMarker).
-  void MaybeBuildTierUpCheck();
+  void MaybeBuildTierUpCheck(int parameter_count);
 
   // Like bytecode, NCI code must collect call feedback to preserve proper
   // behavior of inlining heuristics when tiering up to Turbofan in the future.
@@ -1115,9 +1115,23 @@ Node* BytecodeGraphBuilder::BuildLoadNativeContext() {
                  context_map);
 }
 
-void BytecodeGraphBuilder::MaybeBuildTierUpCheck() {
+void BytecodeGraphBuilder::MaybeBuildTierUpCheck(int parameter_count) {
   if (!CodeKindChecksOptimizationMarker(code_kind())) return;
-  NewNode(simplified()->TierUpCheck(), feedback_vector_node());
+  Node* target = GetFunctionClosure();
+  Node* new_target = graph()->NewNode(
+      common()->Parameter(
+          Linkage::GetJSCallNewTargetParamIndex(parameter_count),
+          "%new.target"),
+      graph()->start());
+  Node* argc = graph()->NewNode(
+      common()->Parameter(Linkage::GetJSCallArgCountParamIndex(parameter_count),
+                          "%argc"),
+      graph()->start());
+  DCHECK_EQ(environment()->Context()->opcode(), IrOpcode::kParameter);
+  Node* context = environment()->Context();
+
+  NewNode(simplified()->TierUpCheck(), feedback_vector_node(), target,
+          new_target, argc, context);
 }
 
 void BytecodeGraphBuilder::MaybeBuildIncrementInvocationCount() {
@@ -1168,7 +1182,7 @@ void BytecodeGraphBuilder::CreateGraph() {
 
   CreateFeedbackCellNode();
   CreateFeedbackVectorNode();
-  MaybeBuildTierUpCheck();
+  MaybeBuildTierUpCheck(bytecode_array().parameter_count());
   MaybeBuildIncrementInvocationCount();
   CreateNativeContextNode();
 
