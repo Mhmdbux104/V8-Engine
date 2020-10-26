@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c083b8_b349706a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-26T13:16:09Z",
+      "side": 1,
+      "message": "Georgia, Ross, ptal. This was introduced with the recent port of deopt entries to builtins (https://chromium.googlesource.com/v8/v8/+/7f58ced72eb65b6b5530ccabaf2eaebe45bf9d33).",
+      "revId": "6b11637ffd05b52b2e5caa4c810be2b6c366ff91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
