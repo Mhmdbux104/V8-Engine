@@ -1,0 +1,385 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995a168e_cd37e93e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Here\u0027s a first round of lower-level comments.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01ca021_2a5a1709",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "What are these? Please add an explaining comment.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2289fc32_bef74bfb",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Please use a name that indicates that this has to with with map words, e.g. kMapWordXorMask.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411faa78_9bcb56a4",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Is this comment obsolete?",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5038700_671772c2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "This is obsolete, please remove.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50702557_7f7062d7",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Please use CAST instead.",
+      "range": {
+        "startLine": 1524,
+        "startChar": 19,
+        "endLine": 1524,
+        "endChar": 32
+      },
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfcbcd6_72483ce3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "LoadMap already does AssertIsUnpackedMapWord. Please remove one of the calls and inline AssertIsUnpackedMapWord into the remaining one and remove AssertIsUnpackedMapWord.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5aaa9b_878226b6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "This looks a bit random here. Is there something special about LoadArrayElement?",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0650180_31ebb9ad",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "CAST",
+      "range": {
+        "startLine": 2814,
+        "startChar": 21,
+        "endLine": 2814,
+        "endChar": 46
+      },
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b84c182_35f282aa",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Please use CAST instead of TNode\u003cT\u003e::UncheckedCast.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b659aa_f3714531",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1170,
+        "startChar": 52,
+        "endLine": 1170,
+        "endChar": 65
+      },
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2069e35_6628038b",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Please keep this comment right above IsStrong and add a new line before and after your three declarations.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4a822f_d41c3871",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "This function is unused, please delete.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8b3ac3_00ab1a0d",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Please make this private.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27afdd2_46cc8ee4",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Please make this private and rename it to AssertHasValidMap.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7484ab4e_3b5a4824",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2684,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "You can remove this DCHECK. This object is never a map.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be2a503_ab01c709",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2763,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86b70ca_238d8d42",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Unlike the other two implementations of unpacking, this one doesn\u0027t AND with ~kMapWordMetadataMask. Why?",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d009d669_d487728a",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "CAST here and below",
+      "range": {
+        "startLine": 531,
+        "startChar": 9,
+        "endLine": 531,
+        "endChar": 34
+      },
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d21b035_57ed0f44",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "Why not just \"if (m.Is(HeapObject::kMapOffset))\"?",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddaa9f8_d5796c9a",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T18:10:25Z",
+      "side": 1,
+      "message": "You can remove this comment.",
+      "revId": "c75ccb60cde433fc44727904f118bc011ced34ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
