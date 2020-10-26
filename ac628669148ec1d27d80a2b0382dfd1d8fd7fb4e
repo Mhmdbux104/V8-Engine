@@ -104,6 +104,30 @@
       },
       "revId": "ac628669148ec1d27d80a2b0382dfd1d8fd7fb4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d46fd8a_a69c5a0d",
+        "filename": "test/mjsunit/regress/regress-542823.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-26T16:49:56Z",
+      "side": 1,
+      "message": "That one I\u0027m not sure about, a single iteration would have been fine as near as I can tell but I assume (maybe incorrectly) that there\u0027s a reason it\u0027s there. I didn\u0027t dive into it since it wasn\u0027t affecting performance badly.",
+      "parentUuid": "c6719d0f_15849d6f",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "ac628669148ec1d27d80a2b0382dfd1d8fd7fb4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
