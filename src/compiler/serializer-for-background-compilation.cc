@@ -500,7 +500,7 @@ class SerializerForBackgroundCompilation {
                                      bool honor_bailout_on_uninitialized);
 
   PropertyAccessInfo ProcessMapForNamedPropertyAccess(
-      Hints* receiver, MapRef receiver_map, MapRef lookup_start_object_map,
+      Hints* receiver, base::Optional<MapRef> receiver_map, MapRef lookup_start_object_map,
       NameRef const& name, AccessMode access_mode,
       base::Optional<JSObjectRef> concrete_receiver, Hints* result_hints);
 
@@ -2968,7 +2968,7 @@ void SerializerForBackgroundCompilation::ProcessUnaryOrBinaryOperation(
 
 PropertyAccessInfo
 SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
-    Hints* receiver, MapRef receiver_map, MapRef lookup_start_object_map,
+    Hints* receiver, base::Optional<MapRef> receiver_map, MapRef lookup_start_object_map,
     NameRef const& name, AccessMode access_mode,
     base::Optional<JSObjectRef> concrete_receiver, Hints* result_hints) {
   // For JSNativeContextSpecialization::InferReceiverRootMap
@@ -2993,12 +2993,12 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
 
   // For JSNativeContextSpecialization::InlinePropertySetterCall
   // and InlinePropertyGetterCall.
-  if (access_info.IsAccessorConstant() && !access_info.constant().is_null()) {
+  if (access_info.IsAccessorConstant() && !access_info.constant().is_null() && receiver_map.has_value()) {
     if (access_info.constant()->IsJSFunction()) {
       JSFunctionRef function(broker(), access_info.constant());
 
       // For JSCallReducer and JSInlining(Heuristic).
-      HintsVector arguments({Hints::SingleMap(receiver_map.object(), zone())},
+      HintsVector arguments({Hints::SingleMap(receiver_map->object(), zone())},
                             zone());
       // In the case of a setter any added result hints won't make sense, but
       // they will be ignored anyways by Process*PropertyAccess due to the
@@ -3015,7 +3015,7 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
             broker(), handle(sfi->get_api_func_data(), broker()->isolate()));
         if (fti_ref.has_call_code()) {
           fti_ref.SerializeCallCode();
-          ProcessReceiverMapForApiCall(fti_ref, receiver_map.object());
+          ProcessReceiverMapForApiCall(fti_ref, receiver_map->object());
         }
       }
     } else if (access_info.constant()->IsJSBoundFunction()) {
@@ -3043,7 +3043,7 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
           holder = JSObjectRef(broker(), prototype);
         } else {
           CHECK_IMPLIES(concrete_receiver.has_value(),
-                        concrete_receiver->map().equals(receiver_map));
+                        concrete_receiver->map().equals(*receiver_map));
           holder = concrete_receiver;
         }
 
@@ -3235,8 +3235,8 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
 void SerializerForBackgroundCompilation::ProcessNamedSuperAccess(
     Hints* receiver, NamedAccessFeedback const& feedback,
     AccessMode access_mode, Hints* result_hints) {
-  for (Handle<Map> receiver_map :
-       GetRelevantReceiverMaps(broker()->isolate(), receiver->maps())) {
+  MapHandles receiver_maps = GetRelevantReceiverMaps(broker()->isolate(), receiver->maps());
+  for (Handle<Map> receiver_map : receiver_maps) {
     MapRef receiver_map_ref(broker(), receiver_map);
 
     for (Handle<Map> feedback_map : feedback.maps()) {
@@ -3244,6 +3244,16 @@ void SerializerForBackgroundCompilation::ProcessNamedSuperAccess(
 
       ProcessMapForNamedPropertyAccess(
           receiver, receiver_map_ref, feedback_map_ref, feedback.name(),
+          access_mode, base::nullopt, result_hints);
+    }
+  }
+  if (receiver_maps.size() == 0) {
+    base::Optional<MapRef> empty_receiver_map_ref;
+    for (Handle<Map> feedback_map : feedback.maps()) {
+      MapRef feedback_map_ref(broker(), feedback_map);
+
+      ProcessMapForNamedPropertyAccess(
+          receiver, empty_receiver_map_ref, feedback_map_ref, feedback.name(),
           access_mode, base::nullopt, result_hints);
     }
   }
