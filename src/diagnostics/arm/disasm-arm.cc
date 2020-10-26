@@ -1859,6 +1859,114 @@ static const char* const barrier_option_names[] = {
 };
 
 void Decoder::DecodeSpecialCondition(Instruction* instr) {
+  int op0 = instr->Bits(25, 24);
+  int op1 = instr->Bits(11, 9);
+  int op2 = instr->Bit(4);
+
+  if ((instr->Bits(27, 26) == 0b11) && (op0 == 0b10) &&
+      ((op1 & 110) == 0b100) && (op2 == 0)) {
+    // Floating-point data processing, F4.1.14.
+    int op0 = instr->Bits(23, 20);
+    int op1 = instr->Bits(19, 16);
+    int op2 = instr->Bits(9, 8);
+    int op3 = instr->Bit(6);
+    if (((op0 & 0b1000) == 0) && op2 && !op3) {
+      // Floating-point conditional select.
+      // VSEL* (floating-point)
+      bool dp_operation = (instr->SzValue() == 1);
+      switch (instr->Bits(21, 20)) {
+        case 0x0:
+          if (dp_operation) {
+            Format(instr, "vseleq.f64 'Dd, 'Dn, 'Dm");
+          } else {
+            Format(instr, "vseleq.f32 'Sd, 'Sn, 'Sm");
+          }
+          break;
+        case 0x1:
+          if (dp_operation) {
+            Format(instr, "vselvs.f64 'Dd, 'Dn, 'Dm");
+          } else {
+            Format(instr, "vselvs.f32 'Sd, 'Sn, 'Sm");
+          }
+          break;
+        case 0x2:
+          if (dp_operation) {
+            Format(instr, "vselge.f64 'Dd, 'Dn, 'Dm");
+          } else {
+            Format(instr, "vselge.f32 'Sd, 'Sn, 'Sm");
+          }
+          break;
+        case 0x3:
+          if (dp_operation) {
+            Format(instr, "vselgt.f64 'Dd, 'Dn, 'Dm");
+          } else {
+            Format(instr, "vselgt.f32 'Sd, 'Sn, 'Sm");
+          }
+          break;
+        default:
+          UNREACHABLE();  // Case analysis is exhaustive.
+          break;
+      }
+    } else if (instr->Opc1Value() == 0x4 && op2) {
+      // Floating-point minNum/maxNum.
+      // VMAXNM, VMINNM (floating-point)
+      if (instr->SzValue() == 0x1) {
+        if (instr->Bit(6) == 0x1) {
+          Format(instr, "vminnm.f64 'Dd, 'Dn, 'Dm");
+        } else {
+          Format(instr, "vmaxnm.f64 'Dd, 'Dn, 'Dm");
+        }
+      } else {
+        if (instr->Bit(6) == 0x1) {
+          Format(instr, "vminnm.f32 'Sd, 'Sn, 'Sm");
+        } else {
+          Format(instr, "vmaxnm.f32 'Sd, 'Sn, 'Sm");
+        }
+      }
+    } else if (instr->Opc1Value() == 0x7 && (op1 >> 3) && op2 && op3) {
+      // Floating-point directed convert to integer.
+      // VRINTA, VRINTN, VRINTP, VRINTM (floating-point)
+      bool dp_operation = (instr->SzValue() == 1);
+      int rounding_mode = instr->Bits(17, 16);
+      switch (rounding_mode) {
+        case 0x0:
+          if (dp_operation) {
+            Format(instr, "vrinta.f64.f64 'Dd, 'Dm");
+          } else {
+            Format(instr, "vrinta.f32.f32 'Sd, 'Sm");
+          }
+          break;
+        case 0x1:
+          if (dp_operation) {
+            Format(instr, "vrintn.f64.f64 'Dd, 'Dm");
+          } else {
+            Format(instr, "vrintn.f32.f32 'Sd, 'Sm");
+          }
+          break;
+        case 0x2:
+          if (dp_operation) {
+            Format(instr, "vrintp.f64.f64 'Dd, 'Dm");
+          } else {
+            Format(instr, "vrintp.f32.f32 'Sd, 'Sm");
+          }
+          break;
+        case 0x3:
+          if (dp_operation) {
+            Format(instr, "vrintm.f64.f64 'Dd, 'Dm");
+          } else {
+            Format(instr, "vrintm.f32.f32 'Sd, 'Sm");
+          }
+          break;
+        default:
+          UNREACHABLE();  // Case analysis is exhaustive.
+          break;
+      }
+    }
+    // One class of decoding is missing here: Floating-point extraction and
+    // insertion, but it is not used in V8 now, and thus omitted.
+    return;
+  }
+
   switch (instr->SpecialValue()) {
     case 4: {
       int Vd, Vm, Vn;
@@ -2554,108 +2662,6 @@ void Decoder::DecodeSpecialCondition(Instruction* instr) {
             break;
           default:
             Unknown(instr);
-        }
-      } else {
-        Unknown(instr);
-      }
-      break;
-    case 0x1D:
-      if (instr->Opc1Value() == 0x7 && instr->Bits(19, 18) == 0x2 &&
-          instr->Bits(11, 9) == 0x5 && instr->Bits(7, 6) == 0x1 &&
-          instr->Bit(4) == 0x0) {
-        // VRINTA, VRINTN, VRINTP, VRINTM (floating-point)
-        bool dp_operation = (instr->SzValue() == 1);
-        int rounding_mode = instr->Bits(17, 16);
-        switch (rounding_mode) {
-          case 0x0:
-            if (dp_operation) {
-              Format(instr, "vrinta.f64.f64 'Dd, 'Dm");
-            } else {
-              Format(instr, "vrinta.f32.f32 'Sd, 'Sm");
-            }
-            break;
-          case 0x1:
-            if (dp_operation) {
-              Format(instr, "vrintn.f64.f64 'Dd, 'Dm");
-            } else {
-              Format(instr, "vrintn.f32.f32 'Sd, 'Sm");
-            }
-            break;
-          case 0x2:
-            if (dp_operation) {
-              Format(instr, "vrintp.f64.f64 'Dd, 'Dm");
-            } else {
-              Format(instr, "vrintp.f32.f32 'Sd, 'Sm");
-            }
-            break;
-          case 0x3:
-            if (dp_operation) {
-              Format(instr, "vrintm.f64.f64 'Dd, 'Dm");
-            } else {
-              Format(instr, "vrintm.f32.f32 'Sd, 'Sm");
-            }
-            break;
-          default:
-            UNREACHABLE();  // Case analysis is exhaustive.
-            break;
-        }
-      } else if ((instr->Opc1Value() == 0x4) && (instr->Bits(11, 9) == 0x5) &&
-                 (instr->Bit(4) == 0x0)) {
-        // VMAXNM, VMINNM (floating-point)
-        if (instr->SzValue() == 0x1) {
-          if (instr->Bit(6) == 0x1) {
-            Format(instr, "vminnm.f64 'Dd, 'Dn, 'Dm");
-          } else {
-            Format(instr, "vmaxnm.f64 'Dd, 'Dn, 'Dm");
-          }
-        } else {
-          if (instr->Bit(6) == 0x1) {
-            Format(instr, "vminnm.f32 'Sd, 'Sn, 'Sm");
-          } else {
-            Format(instr, "vmaxnm.f32 'Sd, 'Sn, 'Sm");
-          }
-        }
-      } else {
-        Unknown(instr);
-      }
-      break;
-    case 0x1C:
-      if ((instr->Bits(11, 9) == 0x5) && (instr->Bit(6) == 0) &&
-          (instr->Bit(4) == 0)) {
-        // VSEL* (floating-point)
-        bool dp_operation = (instr->SzValue() == 1);
-        switch (instr->Bits(21, 20)) {
-          case 0x0:
-            if (dp_operation) {
-              Format(instr, "vseleq.f64 'Dd, 'Dn, 'Dm");
-            } else {
-              Format(instr, "vseleq.f32 'Sd, 'Sn, 'Sm");
-            }
-            break;
-          case 0x1:
-            if (dp_operation) {
-              Format(instr, "vselvs.f64 'Dd, 'Dn, 'Dm");
-            } else {
-              Format(instr, "vselvs.f32 'Sd, 'Sn, 'Sm");
-            }
-            break;
-          case 0x2:
-            if (dp_operation) {
-              Format(instr, "vselge.f64 'Dd, 'Dn, 'Dm");
-            } else {
-              Format(instr, "vselge.f32 'Sd, 'Sn, 'Sm");
-            }
-            break;
-          case 0x3:
-            if (dp_operation) {
-              Format(instr, "vselgt.f64 'Dd, 'Dn, 'Dm");
-            } else {
-              Format(instr, "vselgt.f32 'Sd, 'Sn, 'Sm");
-            }
-            break;
-          default:
-            UNREACHABLE();  // Case analysis is exhaustive.
-            break;
         }
       } else {
         Unknown(instr);
