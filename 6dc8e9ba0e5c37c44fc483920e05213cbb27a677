@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b2e154_e6f4ea93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-26T09:54:34Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ll check on this not-so-important builder that the value is correct, then switch the others, then clean-up with some better starlark code.\n\nSee also https://source.chromium.org/chromium/chromium/tools/build/+/master:recipes/recipe_modules/v8/api.py;l\u003d341 where we set the old var type.",
+      "revId": "6dc8e9ba0e5c37c44fc483920e05213cbb27a677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
