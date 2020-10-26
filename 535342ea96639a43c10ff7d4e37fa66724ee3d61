@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "757fe1c4_f19a49f6",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-26T06:42:50Z",
+      "side": 1,
+      "message": "We\u0027ll have to update the the initial prototype that builtins compared against, see https://source.chromium.org/chromium/chromium/src/+/master:v8/src/init/bootstrapper.cc;l\u003d5298;drc\u003d1aa7e197201a979c8d22ac49d17e19f2aa3fad8a where this happens for String.\n\nPlease add a short test somewhere that a regexp is still fast even with FLAG_enable_experimental_regexp_engine.",
+      "parentUuid": "e44979ed_1f3b18da",
+      "revId": "535342ea96639a43c10ff7d4e37fa66724ee3d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "647330bf_61c15f7d",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 21
