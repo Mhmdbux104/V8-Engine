@@ -39,6 +39,30 @@
       },
       "revId": "4e6ea9a86a958f88eca647b1191c6170a1cbe5cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49957eb_a4092d7b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T10:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e2ae51_bc7fd816",
+      "range": {
+        "startLine": 1540,
+        "startChar": 42,
+        "endLine": 1540,
+        "endChar": 47
+      },
+      "revId": "4e6ea9a86a958f88eca647b1191c6170a1cbe5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
