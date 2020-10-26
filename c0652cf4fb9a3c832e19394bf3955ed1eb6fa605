@@ -50,6 +50,24 @@
       "message": "nit: this check is already contained in \"IsBeforeGCCause\".",
       "revId": "c0652cf4fb9a3c832e19394bf3955ed1eb6fa605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b60e206_07e9d667",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-26T16:23:39Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "27a7c072_1b5a4dfb",
+      "revId": "c0652cf4fb9a3c832e19394bf3955ed1eb6fa605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
