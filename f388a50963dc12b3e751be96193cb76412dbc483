@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe5c208_fd130844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-26T09:54:35Z",
+      "side": 1,
+      "message": "lgtm, thanks!\n\n\nYang, Benedikt: it seems that the performance of takeHeapSnapshot is important for Electron. Do we track that in a benchmark to avoid future regressions?",
+      "revId": "f388a50963dc12b3e751be96193cb76412dbc483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33ccdce_a8141ab5",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4823,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-26T09:54:35Z",
+      "side": 1,
+      "message": "Nit: we can get this passed as a reference from GetPositionInfo",
+      "range": {
+        "startLine": 4823,
+        "startChar": 2,
+        "endLine": 4823,
+        "endChar": 37
+      },
+      "revId": "f388a50963dc12b3e751be96193cb76412dbc483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
