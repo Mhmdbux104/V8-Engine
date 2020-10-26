@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae6aee1_87588e13",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-26T14:31:03Z",
+      "side": 1,
+      "message": "Hello Jakob,\n\nWe are getting a DCHECK failure on this call when building a ppc debug image:\n\n#\n# Fatal error in ../../src/objects/code-inl.h, line 563\n# Debug check failed: value \u003c\u003d InstructionSize() (1876 vs. 1868).\n#\n\nAre there changes we need to make related to the const pool?",
+      "revId": "a4449f261ad2b198617995470913b15bdbe82d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
