@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f29879_3eec88f1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-26T16:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "923f0af8_7b403695",
+      "revId": "4b7d4266c8be782fb863d1b141e4a1b85ad5b891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498214ca_cf9bf8c5",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-10-26T15:45:26Z",
       "side": 1,
       "message": "To make sure we spot this in the future, could you add something like the following in instruction-selector.cc at https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/backend/instruction-selector.cc;l\u003d1333\n\n  // Parameters should always be scheduled to the first block. \n  DCHECK_EQ(schedule()-\u003eblock(node)-\u003erpo_number(), RpoNumber(0));",
+      "revId": "4b7d4266c8be782fb863d1b141e4a1b85ad5b891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8d7169_342bac2e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3721,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-26T16:08:07Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "498214ca_cf9bf8c5",
       "revId": "4b7d4266c8be782fb863d1b141e4a1b85ad5b891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
