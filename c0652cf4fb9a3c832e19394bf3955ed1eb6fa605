@@ -16,6 +16,40 @@
       "message": "Thanks for the comments, trying again.",
       "revId": "c0652cf4fb9a3c832e19394bf3955ed1eb6fa605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61537b34_88c6f96a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-26T16:12:42Z",
+      "side": 1,
+      "message": "Thanks, just spotted a redundant check, sorry for not spotting earlier. Otherwise LGTM!",
+      "revId": "c0652cf4fb9a3c832e19394bf3955ed1eb6fa605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a7c072_1b5a4dfb",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-26T16:12:42Z",
+      "side": 1,
+      "message": "nit: this check is already contained in \"IsBeforeGCCause\".",
+      "revId": "c0652cf4fb9a3c832e19394bf3955ed1eb6fa605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
