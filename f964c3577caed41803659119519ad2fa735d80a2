@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778740d3_a015c404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-26T23:24:49Z",
+      "side": 1,
+      "message": "rmcilroy@ for general review + bytecode parts\n\nI don\u0027t _want_ to introduce a new bytecode here and increased bytecode size of derviced class constructors, but I couldn\u0027t come up with a palatable alternative. I tried to fold the constructor check by introducing `ConstructSuper` and `ConstructSuperWithSpread` variants, but ran into needless complexity in the compiler + the \"spread in the middle\" case (i.e. super(a, ...b, c)), which generates a call to Reflect.construct in bytecode.\n\nneis@ for compiler parts\n\nThis CL is dependent on the TypeGuard CL because the BytecodeGraphBuilder refines the type of the input register to ThrowNotSuperConstructorIfNotConstructor to be Callable using a TypeGuard. And that refinement is done because the output of GetSuperConstructor had to have its type broadened due to splitting out the check.",
+      "revId": "f964c3577caed41803659119519ad2fa735d80a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
