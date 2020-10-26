@@ -188,6 +188,8 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
 
   // Byte size of the external String object.
   int new_size = this->SizeFromMap(new_map);
+  base::SharedMutexGuard<base::kExclusive> shared_mutex_guard(
+      isolate->string_access());
   isolate->heap()->CreateFillerObjectAt(
       this->address() + new_size, size - new_size,
       has_pointers ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
@@ -259,6 +261,8 @@ bool String::MakeExternal(v8::String::ExternalOneByteStringResource* resource) {
 
   // Byte size of the external String object.
   int new_size = this->SizeFromMap(new_map);
+  base::SharedMutexGuard<base::kExclusive> shared_mutex_guard(
+      isolate->string_access());
   isolate->heap()->CreateFillerObjectAt(
       this->address() + new_size, size - new_size,
       has_pointers ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
@@ -1474,6 +1478,9 @@ void SeqTwoByteString::clear_padding() {
 
 uint16_t ConsString::Get(int index) {
   DCHECK(index >= 0 && index < this->length());
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  base::SharedMutexGuard<base::kShared> shared_mutex_guard(
+      isolate->string_access());
 
   // Check for a flattened cons string
   if (second().length() == 0) {
