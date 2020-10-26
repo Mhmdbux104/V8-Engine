@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "88c310bcb8f45512e1414b1c8fd8574359ee378e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3918ea3_b7a3c31e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-26T05:40:00Z",
+      "side": 1,
+      "message": "LGTM\n\nI thought a bit more about it. Enabling trap handlers too late should actually not be a big issue. It means that we generated code with bounds checks initially, even though it turns out later that this was not necessary. This means the generated code is just not as fast as possible. It is still correct though.\n\nEnabling trap handlers twice may be bad though, it\u0027s good to check against that.",
+      "revId": "88c310bcb8f45512e1414b1c8fd8574359ee378e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
