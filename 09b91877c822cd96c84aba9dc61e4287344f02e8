@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e918eaaa_9d133caa",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-26T20:44:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48859985_b5438293",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 537,
+        "endChar": 73
+      },
+      "revId": "09b91877c822cd96c84aba9dc61e4287344f02e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9585db2f_2c281bb8",
@@ -108,6 +132,30 @@
       "writtenOn": "2020-10-21T15:06:20Z",
       "side": 1,
       "message": "Looks like asan wants you to delete this, you could stack alloc instead?",
+      "range": {
+        "startLine": 3314,
+        "startChar": 27,
+        "endLine": 3314,
+        "endChar": 52
+      },
+      "revId": "09b91877c822cd96c84aba9dc61e4287344f02e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d466e6_e5dd12a3",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3314,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-26T20:44:48Z",
+      "side": 1,
+      "message": "sounds good - updated, instantiating strings on the spot now.",
+      "parentUuid": "13391037_2961cf74",
       "range": {
         "startLine": 3314,
         "startChar": 27,
