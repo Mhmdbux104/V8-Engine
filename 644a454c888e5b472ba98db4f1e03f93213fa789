@@ -16,6 +16,63 @@
       "message": "Hi Clemens, PTAL at this relatively small fix of GCMole\u0027s recognition of GC guards. For context: https://bugs.chromium.org/p/v8/issues/detail?id\u003d10071#c2",
       "revId": "644a454c888e5b472ba98db4f1e03f93213fa789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0f70ba_e2e60a80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-26T15:06:16Z",
+      "side": 1,
+      "message": "Thanks, LGTM with two nits (the first one not caused by this CL, so maybe something for a follow-up cleanup).",
+      "revId": "644a454c888e5b472ba98db4f1e03f93213fa789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2079234f_2dee19d2",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-26T15:06:16Z",
+      "side": 1,
+      "message": "Isn\u0027t this an odd name for this struct? Should it just be \"Scope\" instead?",
+      "revId": "644a454c888e5b472ba98db4f1e03f93213fa789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a879ad19_2424468c",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-26T15:06:16Z",
+      "side": 1,
+      "message": "Are these bools still needed, or could we just use \"guard_location.isValid()\" and \"gccause_location.IsValid()\" instead?",
+      "range": {
+        "startLine": 1519,
+        "startChar": 0,
+        "endLine": 1520,
+        "endChar": 29
+      },
+      "revId": "644a454c888e5b472ba98db4f1e03f93213fa789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
