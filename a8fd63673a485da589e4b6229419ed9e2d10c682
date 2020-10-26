@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab6fccb_a4765564",
+        "filename": "src/common/globals.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-26T15:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2fccee8_fdd10709",
+      "revId": "a8fd63673a485da589e4b6229419ed9e2d10c682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f228a4fd_393d4483",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-10-26T06:35:11Z",
       "side": 1,
       "message": "nit: FeedbackVectorFlags to avoid confusion with other types. (Everything is visible everywhere in torque, and there\u0027s no namespacing here, so we need to disambiguate by name.)",
+      "revId": "a8fd63673a485da589e4b6229419ed9e2d10c682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b3ad5e_1befa564",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-26T15:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f228a4fd_393d4483",
       "revId": "a8fd63673a485da589e4b6229419ed9e2d10c682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
