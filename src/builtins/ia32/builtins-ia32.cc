@@ -1578,6 +1578,7 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
                                       bool with_result) {
   const RegisterConfiguration* config(RegisterConfiguration::Default());
   int allocatable_register_count = config->num_allocatable_general_registers();
+
   if (with_result) {
     if (java_script_builtin) {
       // xmm0 is not included in the allocateable registers.
@@ -1646,6 +1647,44 @@ void Builtins::Generate_ContinueToJavaScriptBuiltinWithResult(
   Generate_ContinueToBuiltinHelper(masm, true, true);
 }
 
+void Builtins::Generate_ContinueToJSToWasmCodeStubBuiltin(
+    MacroAssembler* masm) {
+  const RegisterConfiguration* config(RegisterConfiguration::Default());
+  int allocatable_register_count = config->num_allocatable_general_registers();
+
+  // Overwrite the hole inserted by the deoptimizer with the Wasm call return
+  // type.
+  Register return_type = ecx;
+  // TODO(paolosev): calculate the 0x20 offset as a constant.
+  __ mov(return_type, Operand(esp, 0x20));
+  __ mov(Operand(esp, config->num_allocatable_general_registers() *
+                              kSystemPointerSize +
+                          BuiltinContinuationFrameConstants::kFixedFrameSize),
+         return_type);
+
+  // Replace the builtin index Smi on the stack with the start address of the
+  // builtin loaded from the builtins table. The ret below will return to this
+  // address.
+  int offset_to_builtin_index = allocatable_register_count * kSystemPointerSize;
+  __ mov(ecx, Operand(esp, offset_to_builtin_index));
+  __ LoadEntryFromBuiltinIndex(ecx);
+  __ mov(Operand(esp, offset_to_builtin_index), ecx);
+
+  for (int i = allocatable_register_count - 1; i >= 0; --i) {
+    __ pop(ecx);  // We don't need to restore these registers.
+  }
+
+  __ mov(
+      ebp,
+      Operand(esp, BuiltinContinuationFrameConstants::kFixedFrameSizeFromFp));
+  const int offsetToPC =
+      BuiltinContinuationFrameConstants::kFixedFrameSizeFromFp -
+      kSystemPointerSize;
+  __ pop(Operand(esp, offsetToPC));
+  __ Drop(offsetToPC / kSystemPointerSize);
+  __ ret(0);
+}
+
 void Builtins::Generate_NotifyDeoptimized(MacroAssembler* masm) {
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
@@ -1656,6 +1695,31 @@ void Builtins::Generate_NotifyDeoptimized(MacroAssembler* masm) {
   DCHECK_EQ(kInterpreterAccumulatorRegister.code(), eax.code());
   __ mov(eax, Operand(esp, 1 * kSystemPointerSize));
   __ ret(1 * kSystemPointerSize);  // Remove eax.
+}
+
+void Builtins::Generate_NotifyDeoptimizedJSToWasm(MacroAssembler* masm) {
+  // Enter an internal frame.
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ CallRuntime(Runtime::kNotifyDeoptimized);
+    // Tear down internal frame.
+  }
+
+  // Store callee result in rax/xmm1 according to the return type.
+  Label floating_point_result;
+  // TODO(paolosev): calculate the 0x88 offset as a constant.
+  Register return_type = eax;
+  __ mov(return_type, Operand(esp, 0x28));
+  __ SmiUntag(return_type);
+  __ cmp(return_type, Immediate(static_cast<int>(WasmCallReturnType::kF32)));
+  __ j(greater_equal, &floating_point_result);
+
+  __ mov(eax, Operand(esp, kPCOnStackSize));
+  __ ret(1 * kSystemPointerSize);  // Remove result.
+
+  __ bind(&floating_point_result);
+  __ movd(xmm1, Operand(esp, kPCOnStackSize));
+  __ ret(1 * kSystemPointerSize);  // Remove result.
 }
 
 // static
@@ -3066,6 +3130,102 @@ void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
 void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // TODO(v8:10701): Implement for this platform.
   __ Trap();
+}
+
+// Lazy deopt continuation for a JS to Wasm call.
+void Builtins::Generate_JSToWasmLazyDeoptContinuation(MacroAssembler* masm) {
+  constexpr int kResultTypeOffset = kSystemPointerSize;
+
+  // Unset thread_in_wasm_flag.
+  Register thread_in_wasm_flag_addr = ecx;
+  __ mov(
+      thread_in_wasm_flag_addr,
+      MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
+  __ mov(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(0));
+  thread_in_wasm_flag_addr = no_reg;
+
+  // Handle returns.
+
+  // Get return type from signature
+  Register return_type = ecx;
+  __ mov(return_type, MemOperand(esp, kResultTypeOffset));
+  __ SmiUntag(return_type);
+
+  // Save kRootRegister
+  __ push(kRootRegister);
+
+  // If we have a return value, then jump to conversion.
+  __ cmp(return_type, Immediate(static_cast<int>(WasmCallReturnType::kVoid)));
+  Label convert_return;
+  __ j(not_equal, &convert_return);
+
+  // Otherwise load undefined.
+  Register return_reg = eax;
+  __ LoadRoot(return_reg, RootIndex::kUndefinedValue);
+
+  // Return
+  Label return_done;
+  __ bind(&return_done);
+  __ pop(kRootRegister);
+  __ ret(0);
+
+  // Convert Wasm return value to tagged value.
+  __ bind(&convert_return);
+
+  Label convert_i32, i32_to_heapnumber, convert_float, f32_to_heapnumber;
+
+  __ cmp(return_type, Immediate(static_cast<int>(WasmCallReturnType::kF32)));
+  __ j(above_equal, &convert_float);
+
+  // Convert integer return value, passed in eax.
+  __ mov(return_reg, eax);
+
+  __ cmp(return_type, Immediate(static_cast<int>(WasmCallReturnType::kI32)));
+  __ j(equal, &convert_i32);
+
+  // WasmCallReturnType::kI64
+  __ Call(BUILTIN_CODE(masm->isolate(), I64ToBigInt), RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
+
+  // WasmCallReturnType::kI32
+  __ bind(&convert_i32);
+  // If pointer compression is disabled, we can convert the return to a smi.
+  if (SmiValuesAre32Bits()) {
+    __ SmiTag(return_reg);
+  } else {
+    Register temp = ebx;
+    __ mov(temp, return_reg);
+    // Double the return value to test if it can be a Smi.
+    __ add(temp, return_reg);
+    // If there was overflow, convert the return value to a HeapNumber.
+    __ j(overflow, &i32_to_heapnumber);
+    // If there was no overflow, we can convert to Smi.
+    __ SmiTag(return_reg);
+  }
+  __ jmp(&return_done);
+
+  // Handle the conversion of the return value to HeapNumber when it cannot be a
+  // smi.
+  __ bind(&i32_to_heapnumber);
+  __ Call(BUILTIN_CODE(masm->isolate(), WasmInt32ToHeapNumber),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
+
+  // Convert floating point return value, passed on xmm1.
+  __ bind(&convert_float);
+  __ cmp(return_type, Immediate(static_cast<int>(WasmCallReturnType::kF32)));
+  __ j(equal, &f32_to_heapnumber);
+
+  // WasmCallReturnType::kF64
+  __ Call(BUILTIN_CODE(masm->isolate(), WasmFloat64ToNumber),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
+
+  // WasmCallReturnType::kF32
+  __ bind(&f32_to_heapnumber);
+  __ Call(BUILTIN_CODE(masm->isolate(), WasmFloat32ToNumber),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&return_done);
 }
 
 namespace {

@@ -7,6 +7,7 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/codegen/code-stub-assembler.h"
 #include "src/codegen/interface-descriptors.h"
+#include "src/deoptimizer/deoptimizer.h"
 #include "src/objects/objects-inl.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-opcodes.h"
@@ -147,6 +148,17 @@ TF_BUILTIN(WasmAllocatePair, WasmBuiltinsAssembler) {
   StoreObjectField(result, Tuple2::kValue2Offset, value2);
 
   Return(result);
+}
+
+void WasmBuiltinsAssembler::ResetThreadInWasmFlag() {
+  TNode<ExternalReference> isolate_root =
+      ExternalConstant(ExternalReference::isolate_root(isolate()));
+  int offset = Isolate::thread_in_wasm_flag_address_offset();
+  auto thread_in_wasm_flag_address =
+      Load<RawPtrT>(isolate_root, IntPtrConstant(offset));
+  StoreNoWriteBarrier(MachineType::PointerRepresentation(),
+                      thread_in_wasm_flag_address, IntPtrConstant(0),
+                      SmiConstant(0));
 }
 
 }  // namespace internal

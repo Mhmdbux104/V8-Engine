@@ -3467,6 +3467,47 @@ bool HasFPParamsInSignature(const CFunctionInfo* c_signature) {
 }  // namespace
 #endif
 
+bool JSCallReducer::CanInlineJSToWasmCall(
+    const Signature<wasm::ValueType>* wasm_signature) {
+#if defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
+  if (wasm_signature->return_count() > 1) {
+    return false;
+  }
+
+#if defined(V8_TARGET_ARCH_IA32)
+  for (auto type : wasm_signature->all()) {
+    if (type == wasm::kWasmI64 || type == wasm::kWasmF64) return false;
+  }
+#endif
+
+  return FLAG_experimental_inline_js_wasm_calls;
+#else
+  return false;
+#endif  // defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
+}
+
+Reduction JSCallReducer::ReduceCallWasmFunction(
+    Node* node, const SharedFunctionInfoRef& shared) {
+  DisallowHeapAccessIf no_heap_access(should_disallow_heap_access());
+
+  const wasm::WasmModule* wasm_module = shared.wasm_module();
+  const Signature<wasm::ValueType>* wasm_signature =
+      shared.wasm_function_signature();
+  if (CanInlineJSToWasmCall(wasm_signature)) {
+    CallParameters const& p = CallParametersOf(node->op());
+    JSWasmCallParameters parameters(wasm_module, wasm_signature, p.feedback());
+    Operator* op = graph()->zone()->New<Operator1<JSWasmCallParameters>>(
+        IrOpcode::kJSWasmCall, Operator::kNoProperties,  // opcode
+        "JSWasmCall",                                    // name
+        parameters.arity(), 1, 1, 1, 1, 2,               // inputs/outputs
+        parameters);                                     // parameter
+    NodeProperties::ChangeOp(node, op);
+
+    return Changed(node);
+  }
+  return NoChange();
+}
+
 Reduction JSCallReducer::ReduceCallApiFunction(
     Node* node, const SharedFunctionInfoRef& shared) {
   DisallowHeapAccessIf no_heap_access(should_disallow_heap_access());
@@ -4535,6 +4576,11 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
   if (shared.function_template_info().has_value()) {
     return ReduceCallApiFunction(node, shared);
   }
+
+  if (shared.wasm_function_signature()) {
+    return ReduceCallWasmFunction(node, shared);
+  }
+
   return NoChange();
 }
 
