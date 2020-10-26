@@ -2213,9 +2213,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ psrld(kScratchDoubleReg, 1);
         __ andps(dst, kScratchDoubleReg);
       } else {
+        // TODO(zhin) Improve codegen for this case.
         __ pcmpeqd(dst, dst);
+        __ movups(kScratchDoubleReg, src);
         __ psrld(dst, 1);
-        __ andps(dst, src);
+        __ andps(dst, kScratchDoubleReg);
       }
       break;
     }
@@ -2235,9 +2237,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ pslld(kScratchDoubleReg, 31);
         __ xorps(dst, kScratchDoubleReg);
       } else {
+        // TODO(zhin) Improve codegen for this case.
         __ pcmpeqd(dst, dst);
+        __ movups(kScratchDoubleReg, src);
         __ pslld(dst, 31);
-        __ xorps(dst, src);
+        __ xorps(dst, kScratchDoubleReg);
       }
       break;
     }
