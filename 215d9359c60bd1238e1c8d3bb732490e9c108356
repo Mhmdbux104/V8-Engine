@@ -16,6 +16,46 @@
       "message": "Simon PTAL",
       "revId": "215d9359c60bd1238e1c8d3bb732490e9c108356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2be557_54a4a07c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-26T10:05:24Z",
+      "side": 1,
+      "message": "lgtm % one comment",
+      "revId": "215d9359c60bd1238e1c8d3bb732490e9c108356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83599907_e36c9a64",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-10-26T10:05:24Z",
+      "side": 1,
+      "message": "From looking at the code, it seems that this can be called multiple times without any issues. Can you confirm?\n\nShould we add a unit test that calls `clear` multiple times? For the case where future code adds new data fields to CodeMap that could possible violate that invariant.",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 649,
+        "endChar": 23
+      },
+      "revId": "215d9359c60bd1238e1c8d3bb732490e9c108356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
