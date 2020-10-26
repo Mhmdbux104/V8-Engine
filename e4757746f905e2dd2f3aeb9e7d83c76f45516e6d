@@ -50,6 +50,24 @@
       "message": "Georg ptal, you have more context on this.",
       "revId": "e4757746f905e2dd2f3aeb9e7d83c76f45516e6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a298f968_03db3e85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-26T10:47:59Z",
+      "side": 1,
+      "message": "I\u0027m not aware of a good reason. This kind of thing is done in several ad-hoc ways at the moment. As you can see, the FoldConstant operator is handled in these matchers directly. LoadElimination defines its own version of renamings (ResolveRenames), and so does TypedOptimization (ResolveSameValueRenames). These also take care not to look into dead nodes. There are probably other places too.\n\nI think it makes sense to define a generic piercing/resolving operation and use that in all node matchers (and wherever else it\u0027s useful) but we need to get a good understanding of what assumptions the existing uses of node matchers make to ensure they aren\u0027t violated. We probably don\u0027t want to look through deopting operators, so something like LoadElimination will still have to add its own logic on top.\n\nCC Tobias: we talked about this some time ago.",
+      "parentUuid": "4ab5d7d4_292717bb",
+      "revId": "e4757746f905e2dd2f3aeb9e7d83c76f45516e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
