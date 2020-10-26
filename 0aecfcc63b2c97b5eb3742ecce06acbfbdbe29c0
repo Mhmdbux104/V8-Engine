@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8da081_d71d775e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2020-10-26T07:37:49Z",
+      "side": 1,
+      "message": "PTAL.\n\nContext: the Intl team has started to work on sequence (or “property of string”) support in ICU, and they’re looking at V8’s implementation. This patch makes things easier to follow by minimizing the delta between our current implementation and (hopefully) a future ICU-based implementation.",
+      "revId": "0aecfcc63b2c97b5eb3742ecce06acbfbdbe29c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
