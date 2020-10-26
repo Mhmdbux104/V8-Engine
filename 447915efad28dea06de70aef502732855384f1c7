@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab03ea85_cf2f4749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-26T05:42:39Z",
+      "side": 1,
+      "message": "Hey, this fails fyi bots with\n\n# Fatal error in , line 0\n# Contradictory values for d8 flag --stress-snapshot\n\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8865526605930769472/+/steps/Mjsunit_-_stress_snapshot/0/logs/import-from-instantiation-errored/0\n\nI think the proper way to skip this test in stress-snapshot mode is to add it to .status files.",
+      "revId": "447915efad28dea06de70aef502732855384f1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
