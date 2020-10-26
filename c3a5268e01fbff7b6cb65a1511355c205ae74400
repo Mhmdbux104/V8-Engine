@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2e0078_e58d6c94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-26T15:53:09Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "03ba8183_f988667b",
+      "revId": "c3a5268e01fbff7b6cb65a1511355c205ae74400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a98219b2_84a3a445",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-10-26T15:40:13Z",
       "side": 1,
       "message": "What does relatex mean?",
+      "range": {
+        "startLine": 76,
+        "startChar": 71,
+        "endLine": 76,
+        "endChar": 78
+      },
+      "revId": "c3a5268e01fbff7b6cb65a1511355c205ae74400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbb4570_8a591cee",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-26T15:53:09Z",
+      "side": 1,
+      "message": "Typo, meant \"relaxed\". Fixed.",
+      "parentUuid": "a98219b2_84a3a445",
       "range": {
         "startLine": 76,
         "startChar": 71,
