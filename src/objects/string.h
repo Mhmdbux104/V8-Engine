@@ -845,6 +845,7 @@ class V8_EXPORT_PRIVATE FlatStringReader : public Relocatable {
 
  private:
   Address* str_;
+  Isolate* isolate_;
   bool is_one_byte_;
   int length_;
   const void* start_;
