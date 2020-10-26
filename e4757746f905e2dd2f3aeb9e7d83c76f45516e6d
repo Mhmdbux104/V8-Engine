@@ -85,6 +85,24 @@
       "message": "Tobias, please see my comment, forgot to add you earlier.",
       "revId": "e4757746f905e2dd2f3aeb9e7d83c76f45516e6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a1ddc7f_e88fb906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-26T17:33:33Z",
+      "side": 1,
+      "message": "Espcially in load elimination, I vaguely remember that renamings were handled in a weird way and it could constitute a soundness bug to resolve them. So we certainly can\u0027t just always ignore the difference. But for the HeapConstant node matcher, I\u0027m pretty confident it\u0027s safe. In general, I don\u0027t see a problem with value matchers that determine a node is constant, because it is no matter what TypeGuards are there. But at other times we might be interested in more subtle properties of nodes where TypeGuards can make a difference.",
+      "parentUuid": "a298f968_03db3e85",
+      "revId": "e4757746f905e2dd2f3aeb9e7d83c76f45516e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
