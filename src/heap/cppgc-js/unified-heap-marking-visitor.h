@@ -7,6 +7,7 @@
 
 #include "include/cppgc/trace-trait.h"
 #include "include/v8-cppgc.h"
+#include "include/v8.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc-js/unified-heap-marking-state.h"
 #include "src/heap/cppgc/marking-visitor.h"
@@ -51,7 +52,7 @@ class V8_EXPORT_PRIVATE UnifiedHeapMarkingVisitorBase : public JSVisitor {
   void HandleMovableReference(const void**) final;
 
   // JS handling.
-  void Visit(const internal::JSMemberBase& ref) final;
+  void Visit(const BasicTracedReference& ref) final;
 
   MarkingStateBase& marking_state_;
   UnifiedHeapMarkingState& unified_heap_marking_state_;
