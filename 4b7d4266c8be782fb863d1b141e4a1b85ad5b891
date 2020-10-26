@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f1f988_c5236902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-26T15:33:06Z",
+      "side": 1,
+      "message": "PTAL. This is the fix we discussed this morning. I verified this works. Thanks for your inputs!",
+      "revId": "4b7d4266c8be782fb863d1b141e4a1b85ad5b891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
