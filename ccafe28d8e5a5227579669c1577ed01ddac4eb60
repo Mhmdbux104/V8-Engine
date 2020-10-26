@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9eafb89_fbda8f1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-26T14:40:23Z",
+      "side": 1,
+      "message": "PTAL. Mostly mechanical refactoring. Will add the snapshot code as followup.",
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d557b85_a6ef7ea9",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-26T14:40:23Z",
+      "side": 1,
+      "message": "We generally name stuff \"FooBase\" -\u003e \"BasicFoo\u003cT\u003e\" -\u003e \"Foo\u003cT\u003e\".\n\nUnfortunately, we already have \"TracedReferenceBase\u003cT\u003e\", so I reversed that scheme here :/\n\nWe do need the ref type without type that we pass along.",
+      "range": {
+        "startLine": 831,
+        "startChar": 6,
+        "endLine": 831,
+        "endChar": 26
+      },
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e768a706_ee95a432",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 11002,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-26T14:40:23Z",
+      "side": 1,
+      "message": "I reworked operator\u003d\u003d and friends to be free functions (some friend), work on all classes of the hierarchy, and accept arbitrary argument order.",
+      "range": {
+        "startLine": 11002,
+        "startChar": 15,
+        "endLine": 11002,
+        "endChar": 23
+      },
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
