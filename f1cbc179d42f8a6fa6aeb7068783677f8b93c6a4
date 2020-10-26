@@ -39,6 +39,30 @@
       },
       "revId": "f1cbc179d42f8a6fa6aeb7068783677f8b93c6a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c3f66d_acb61c33",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-26T06:56:17Z",
+      "side": 1,
+      "message": "Good point! I modified the code in a way that could work, I hope:\n- The builtins now have one parameter, which is the Wasm return type we need to convert.\n- On x64, the actual return type is passed in register rax (I32, I64) or xmm0 (F32, F64). The value is set by NotifyDeoptimizedJSToWasm, a different version of the trampoline NotifyDeoptimized used for JSToWasmLazyContinuations.\n- Also, ContinueToJSToWasmCodeStubBuiltin is a new version of ContinueToCodeStubBuiltin that prepares the return_type parameter on the stack and preserves rax/xmm0.\n- JSToWasmLazyDeoptContinuation is now a single builtin that handles conversion for all return types. For the moment it is ASM, it should be easy to be converted to CSA as it was before, if I can find a way to retrieve the value correct register in CSA.",
+      "parentUuid": "4e4f9075_93966e70",
+      "range": {
+        "startLine": 994,
+        "startChar": 6,
+        "endLine": 994,
+        "endChar": 80
+      },
+      "revId": "f1cbc179d42f8a6fa6aeb7068783677f8b93c6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
