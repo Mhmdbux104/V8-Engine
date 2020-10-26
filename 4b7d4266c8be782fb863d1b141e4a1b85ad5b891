@@ -16,6 +16,57 @@
       "message": "PTAL. This is the fix we discussed this morning. I verified this works. Thanks for your inputs!",
       "revId": "4b7d4266c8be782fb863d1b141e4a1b85ad5b891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5d1f2a_59318b3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-26T15:45:26Z",
+      "side": 1,
+      "message": "Approach LGTM with some comments. Thanks.",
+      "revId": "4b7d4266c8be782fb863d1b141e4a1b85ad5b891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923f0af8_7b403695",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-26T15:45:26Z",
+      "side": 1,
+      "message": "Can we not just use bytecode_array().parameter_count() internally here instead of passing it as an argument?",
+      "revId": "4b7d4266c8be782fb863d1b141e4a1b85ad5b891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498214ca_cf9bf8c5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3721,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-26T15:45:26Z",
+      "side": 1,
+      "message": "To make sure we spot this in the future, could you add something like the following in instruction-selector.cc at https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/backend/instruction-selector.cc;l\u003d1333\n\n  // Parameters should always be scheduled to the first block. \n  DCHECK_EQ(schedule()-\u003eblock(node)-\u003erpo_number(), RpoNumber(0));",
+      "revId": "4b7d4266c8be782fb863d1b141e4a1b85ad5b891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
