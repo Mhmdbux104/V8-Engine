@@ -33,6 +33,52 @@
       "message": "Bill for everything, Tobias for machine-operator.\nOne TODO I left is whether it is okay to overwrite xmm0 (input). pblendvb has an implicit xmm0 operand, so I called UseFixedRegister(xmm0). But we need to modify xmm0. The alternative is to specify a fixed temporary register xmm0, but will lead to extra moves.",
       "revId": "5ee30fd61ef3170acf3a92edddec628b090f7401",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da530779_c4e0f03c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3549,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-26T17:30:02Z",
+      "side": 1,
+      "message": "I believe xmm0 is allocatable on x64, as well as being the FP return register. I think you need to allocate it or a temp.",
+      "range": {
+        "startLine": 3549,
+        "startChar": 0,
+        "endLine": 3549,
+        "endChar": 57
+      },
+      "revId": "5ee30fd61ef3170acf3a92edddec628b090f7401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea56ed1_30b8a35a",
+        "filename": "test/common/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-26T17:30:02Z",
+      "side": 1,
+      "message": "Could we have a static assert here that s_type is a signed type?",
+      "range": {
+        "startLine": 2897,
+        "startChar": 0,
+        "endLine": 2897,
+        "endChar": 27
+      },
+      "revId": "5ee30fd61ef3170acf3a92edddec628b090f7401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
