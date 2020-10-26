@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048ac0f2_b1c4ffc1",
+        "filename": "test/mjsunit/regress/regress-542823.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-26T18:14:19Z",
+      "side": 1,
+      "message": "Hello,\n\nThis assertion is failing on PPC:\n\ntest/mjsunit/mjsunit.js:316: Failure: expected \u003ctrue\u003e found \u003cfalse\u003e\n\nStack: MjsUnitAssertionError\n    at assertTrue test/mjsunit/mjsunit.js 458:5\n    at            test/mjsunit/regress/regress-542823.js 17:5\n\nCould it be due to the page size being different on PPC?",
+      "revId": "2361c7c6d6f6f2ca441e89827ce4758b65c14072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
