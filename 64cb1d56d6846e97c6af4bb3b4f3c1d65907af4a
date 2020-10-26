@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be5abc5_bf19a00c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-26T14:42:33Z",
+      "side": 1,
+      "message": "Whoops, nice fix! LGTM with one comment that looks like a bug.\n\nThanks,\nPierre",
+      "revId": "64cb1d56d6846e97c6af4bb3b4f3c1d65907af4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cab798e_a2b3c6f8",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2149,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-26T14:42:33Z",
+      "side": 1,
+      "message": "Did you mean to use `vldm` here?\n\nI assume the C calls just happens to not clobber any of the D registers and so get lucky here. In arm64, the simulator actively clobbers callee-saved registers on C calls IIRC [0], in order to catch these sort of things. It might be useful to have it for aarch32 as well.\n\n[0]: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/arm64/simulator-arm64.cc;l\u003d550;drc\u003d9b1f9e5dca001ae9774bd689e276572e86775265",
+      "revId": "64cb1d56d6846e97c6af4bb3b4f3c1d65907af4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
