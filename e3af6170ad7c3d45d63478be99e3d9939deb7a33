@@ -52,6 +52,24 @@
       "parentUuid": "0f3369b5_a9c01722",
       "revId": "e3af6170ad7c3d45d63478be99e3d9939deb7a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "347423ae_6b98ff51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-26T21:49:21Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "230b1cf8_77bd5456",
+      "revId": "e3af6170ad7c3d45d63478be99e3d9939deb7a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
