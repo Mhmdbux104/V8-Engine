@@ -576,6 +576,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6db165d_2c2d0d5a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6459,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-26T16:44:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a553ea4_f3898749",
+      "range": {
+        "startLine": 6459,
+        "startChar": 7,
+        "endLine": 6459,
+        "endChar": 32
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d55c170f_a21d62ff",
@@ -754,6 +778,30 @@
       "side": 1,
       "message": "Is it acceptable to add a data member to TranslatedFrame which is only valid when kind is kJSToWasmBuiltinContinuationFrame?",
       "parentUuid": "7b02bfb3_826d7796",
+      "range": {
+        "startLine": 253,
+        "startChar": 58,
+        "endLine": 253,
+        "endChar": 62
+      },
+      "revId": "e946aa511935e815e1a9c3be6723c27eef96228e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ef832b_6dcf6eb8",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-26T16:44:30Z",
+      "side": 1,
+      "message": "I guess so, but you could add a e.g. DCHECK_EQ(kind(), kJSToWasmBuiltinContinuationFrame).",
+      "parentUuid": "8909684e_92228ddd",
       "range": {
         "startLine": 253,
         "startChar": 58,
