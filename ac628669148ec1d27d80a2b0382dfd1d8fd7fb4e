@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ac628669148ec1d27d80a2b0382dfd1d8fd7fb4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85598f3e_1a7d3f21",
+        "filename": "test/mjsunit/regress/regress-542823.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-26T14:20:13Z",
+      "side": 1,
+      "message": "Isn\u0027t this still a static number? Why is this dynamic?",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "ac628669148ec1d27d80a2b0382dfd1d8fd7fb4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
