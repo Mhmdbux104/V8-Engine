@@ -16,6 +16,24 @@
       "message": "Is it possible to write a test for this?",
       "revId": "e3af6170ad7c3d45d63478be99e3d9939deb7a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3369b5_a9c01722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-26T21:16:37Z",
+      "side": 1,
+      "message": "It\u0027s tricky to generate the memory operand (have to force a register spill, or get a parameter at an unaligned frame position.) I think the existing tests will catch any errors in the CL, and we have fixed these issues before, though usually by modifying the instruction selector. I opted for a safer change here, with TODOs for improving this later.",
+      "parentUuid": "6c387fd3_d5b04f4e",
+      "revId": "e3af6170ad7c3d45d63478be99e3d9939deb7a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
