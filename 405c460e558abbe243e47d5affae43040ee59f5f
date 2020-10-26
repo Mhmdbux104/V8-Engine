@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f521d98b_4fc39bc6",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-26T09:36:33Z",
+      "side": 1,
+      "message": "The ownership of |data| is unclear to me. The task may run after the CpuProfiler is disposed. IIUC that may lead to a use-after-free.\n\nSince we want to get notified about discarded samples, I wonder if we could model that using a shared delegate:\n\nclass V8_EXPORT DiscardedSamplesDelegate (or MaxSamplesReachedDelegate) {\n  public:\n   // Invoked for every discarded sample on the CpuProfiler thread.\n   virtual void Notify() \u003d 0;\n};\n\nStartProfiling takes std::shared_ptr\u003cDiscardedSamplesDelegate\u003e.\n\nThe implementation of DiscardedSamplesDelegate is responsible for posting the task using v8::Platform and keeping track of whether the task was already posted or not. Additionally the task could keep the shared pointer and safely query whether the profiler was disposed or not. In the latter case the task would become a no-op. Wdyt?",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 14
+      },
+      "revId": "405c460e558abbe243e47d5affae43040ee59f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
