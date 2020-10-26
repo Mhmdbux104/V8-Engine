@@ -33,6 +33,24 @@
       "message": "LGTM\n\nI thought a bit more about it. Enabling trap handlers too late should actually not be a big issue. It means that we generated code with bounds checks initially, even though it turns out later that this was not necessary. This means the generated code is just not as fast as possible. It is still correct though.\n\nEnabling trap handlers twice may be bad though, it\u0027s good to check against that.",
       "revId": "88c310bcb8f45512e1414b1c8fd8574359ee378e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa9d40f_c9a34e53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-26T08:30:17Z",
+      "side": 1,
+      "message": "This is what happens if you enable trap handlers late:\nIf you create a wasm memory before enabling trap handlers, it will not have guard regions. Code created later will not have bounds checks though, so you can access out of bounds.",
+      "parentUuid": "d3918ea3_b7a3c31e",
+      "revId": "88c310bcb8f45512e1414b1c8fd8574359ee378e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
