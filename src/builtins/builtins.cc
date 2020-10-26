@@ -349,6 +349,7 @@ class OffHeapTrampolineGenerator {
       } else {
         masm_.Trap();
       }
+      masm_.Align(Code::kMetadataAlignment);
     }
 
     CodeDesc desc;
