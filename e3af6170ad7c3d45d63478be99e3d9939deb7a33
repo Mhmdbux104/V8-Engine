@@ -34,6 +34,24 @@
       "parentUuid": "6c387fd3_d5b04f4e",
       "revId": "e3af6170ad7c3d45d63478be99e3d9939deb7a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230b1cf8_77bd5456",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2020-10-26T21:22:27Z",
+      "side": 1,
+      "message": "In the interest of trying to get a canary with this fixed, I\u0027ll LGTM this, but I\u0027d like this to be a pretty temporary condition.",
+      "parentUuid": "0f3369b5_a9c01722",
+      "revId": "e3af6170ad7c3d45d63478be99e3d9939deb7a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
