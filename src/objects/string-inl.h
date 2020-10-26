@@ -238,11 +238,16 @@ template <typename Char>
 Char FlatStringReader::Get(int index) {
   DCHECK_EQ(is_one_byte_, sizeof(Char) == 1);
   DCHECK(0 <= index && index <= length_);
+  // TODO(solanes): worth doing the if(str_) optimization?
+  if (str_) isolate_->string_access()->LockShared();
+  Char result;
   if (sizeof(Char) == 1) {
-    return static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
+    result = static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
   } else {
-    return static_cast<Char>(static_cast<const uc16*>(start_)[index]);
+    result = static_cast<Char>(static_cast<const uc16*>(start_)[index]);
   }
+  if (str_) isolate_->string_access()->UnlockShared();
+  return result;
 }
 
 template <typename Char>
@@ -545,6 +550,9 @@ uint32_t String::ToValidIndex(Object number) {
 
 uint8_t SeqOneByteString::Get(int index) {
   DCHECK(index >= 0 && index < length());
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  base::SharedMutexGuard<base::kShared> shared_mutex_guard(
+      isolate->string_access());
   return ReadField<byte>(kHeaderSize + index * kCharSize);
 }
 
@@ -573,6 +581,9 @@ uc16* SeqTwoByteString::GetChars(const DisallowHeapAllocation& no_gc) {
 
 uint16_t SeqTwoByteString::Get(int index) {
   DCHECK(index >= 0 && index < length());
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  base::SharedMutexGuard<base::kShared> shared_mutex_guard(
+      isolate->string_access());
   return ReadField<uint16_t>(kHeaderSize + index * kShortSize);
 }
 
