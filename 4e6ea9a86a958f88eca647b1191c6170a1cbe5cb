@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ec43e9_0336a573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-26T10:04:25Z",
+      "side": 1,
+      "message": "LGTM % clarification necessary, thanks!",
+      "revId": "4e6ea9a86a958f88eca647b1191c6170a1cbe5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e2ae51_bc7fd816",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2020-10-26T10:04:25Z",
+      "side": 1,
+      "message": "Please add a couple of words why we do the reset, it\u0027s clear what we do, but not why, especially that we early return in this case.",
+      "range": {
+        "startLine": 1540,
+        "startChar": 42,
+        "endLine": 1540,
+        "endChar": 47
+      },
+      "revId": "4e6ea9a86a958f88eca647b1191c6170a1cbe5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
