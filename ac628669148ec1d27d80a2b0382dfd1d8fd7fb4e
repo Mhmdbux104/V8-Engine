@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6073bb9d_50f20ea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-26T16:48:25Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ac628669148ec1d27d80a2b0382dfd1d8fd7fb4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85598f3e_1a7d3f21",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "It\u0027s static, this calculation just makes it a bit more explicit where the magic size value comes from (specifically, from the magic page_size_bits value). I could make the calculation a comment and hard-code the value, this just seemed neater.",
       "parentUuid": "85598f3e_1a7d3f21",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "ac628669148ec1d27d80a2b0382dfd1d8fd7fb4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6719d0f_15849d6f",
+        "filename": "test/mjsunit/regress/regress-542823.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-26T16:48:25Z",
+      "side": 1,
+      "message": "OK, makes sense. Does the loop size 10 below also make sense? It seems so arbitrary...",
+      "parentUuid": "2e639dcb_000f9757",
       "range": {
         "startLine": 14,
         "startChar": 20,
