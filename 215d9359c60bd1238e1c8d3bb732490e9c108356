@@ -56,6 +56,30 @@
       },
       "revId": "215d9359c60bd1238e1c8d3bb732490e9c108356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c35af3_35252e9d",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-10-27T10:07:08Z",
+      "side": 1,
+      "message": "That\u0027s true. hard to write a test other than doing it twice and assuming nothing crashes - I added that. Also a unit test makes sense here in general",
+      "parentUuid": "83599907_e36c9a64",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 649,
+        "endChar": 23
+      },
+      "revId": "215d9359c60bd1238e1c8d3bb732490e9c108356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
