@@ -33,6 +33,24 @@
       "message": "This event contains now nearly everything the wasm.ExecuteCompilationUnits event contained. Should we remove the wasm.ExecuteCompilationUnits event?",
       "revId": "f8290fe4a4e1d20096eb1c73c5007f539c974aa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4125631_a3c0b5ab",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-27T15:31:13Z",
+      "side": 1,
+      "message": "Hm, not sure about that. I found it nice to still have the one overall event for \"ExecuteCompilationUnits\". It contains everything the background tasks do, so if there is significant time which is not attributed to either wrapper compilation, baseline compilation, or top-tier compilation, it hints at problems. Similarly, if there are too many (small) \"ExecuteCompilationUnits\" events, this also tells us something (e.g. that data is coming in too slowly). So I still see *some* value in them.\n\nThe cost should be small, no? It\u0027s only one event per worker typically.",
+      "parentUuid": "0ee8af2c_3551e363",
+      "revId": "f8290fe4a4e1d20096eb1c73c5007f539c974aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
