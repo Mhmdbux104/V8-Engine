@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd633ff_28b561e5",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T15:26:12Z",
+      "side": 1,
+      "message": "What\u0027s the reasoning behind this? \u0027default\u0027 will hide the exhaustive switch error when missing to add new types.",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 331,
+        "endChar": 11
+      },
+      "revId": "9241942a1ebcd64925ae407a21bf52fa2b444c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
