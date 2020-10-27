@@ -324,12 +324,16 @@ class MockPlatform : public v8::Platform {
 }  // namespace
 
 TEST_F(CompilerDispatcherTest, Construct) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
   dispatcher.AbortAll();
 }
 
 TEST_F(CompilerDispatcherTest, IsEnqueued) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -359,6 +363,8 @@ TEST_F(CompilerDispatcherTest, IsEnqueued) {
 }
 
 TEST_F(CompilerDispatcherTest, FinishNow) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -382,6 +388,8 @@ TEST_F(CompilerDispatcherTest, FinishNow) {
 }
 
 TEST_F(CompilerDispatcherTest, CompileAndFinalize) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -417,6 +425,8 @@ TEST_F(CompilerDispatcherTest, CompileAndFinalize) {
 }
 
 TEST_F(CompilerDispatcherTest, IdleTaskNoIdleTime) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -459,6 +469,8 @@ TEST_F(CompilerDispatcherTest, IdleTaskNoIdleTime) {
 }
 
 TEST_F(CompilerDispatcherTest, IdleTaskSmallIdleTime) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -509,6 +521,8 @@ TEST_F(CompilerDispatcherTest, IdleTaskSmallIdleTime) {
 }
 
 TEST_F(CompilerDispatcherTest, IdleTaskException) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, 50);
 
@@ -540,6 +554,8 @@ TEST_F(CompilerDispatcherTest, IdleTaskException) {
 }
 
 TEST_F(CompilerDispatcherTest, FinishNowWithWorkerTask) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -573,6 +589,8 @@ TEST_F(CompilerDispatcherTest, FinishNowWithWorkerTask) {
 }
 
 TEST_F(CompilerDispatcherTest, IdleTaskMultipleJobs) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -608,6 +626,8 @@ TEST_F(CompilerDispatcherTest, IdleTaskMultipleJobs) {
 }
 
 TEST_F(CompilerDispatcherTest, FinishNowException) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, 50);
 
@@ -640,6 +660,8 @@ TEST_F(CompilerDispatcherTest, FinishNowException) {
 }
 
 TEST_F(CompilerDispatcherTest, AbortJobNotStarted) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -670,6 +692,8 @@ TEST_F(CompilerDispatcherTest, AbortJobNotStarted) {
 }
 
 TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 
@@ -735,6 +759,8 @@ TEST_F(CompilerDispatcherTest, AbortJobAlreadyStarted) {
 }
 
 TEST_F(CompilerDispatcherTest, CompileLazyFinishesDispatcherJob) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   // Use the real dispatcher so that CompileLazy checks the same one for
   // enqueued functions.
   CompilerDispatcher* dispatcher = i_isolate()->compiler_dispatcher();
@@ -758,6 +784,8 @@ TEST_F(CompilerDispatcherTest, CompileLazyFinishesDispatcherJob) {
 }
 
 TEST_F(CompilerDispatcherTest, CompileLazy2FinishesDispatcherJob) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   // Use the real dispatcher so that CompileLazy checks the same one for
   // enqueued functions.
   CompilerDispatcher* dispatcher = i_isolate()->compiler_dispatcher();
@@ -795,6 +823,8 @@ TEST_F(CompilerDispatcherTest, CompileLazy2FinishesDispatcherJob) {
 }
 
 TEST_F(CompilerDispatcherTest, CompileMultipleOnBackgroundThread) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   MockPlatform platform;
   CompilerDispatcher dispatcher(i_isolate(), &platform, FLAG_stack_size);
 

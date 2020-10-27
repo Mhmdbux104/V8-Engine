@@ -92,6 +92,8 @@ class BackgroundCompileTaskTest : public TestWithNativeContext {
 SaveFlags* BackgroundCompileTaskTest::save_flags_ = nullptr;
 
 TEST_F(BackgroundCompileTaskTest, Construct) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   Handle<SharedFunctionInfo> shared =
       test::CreateSharedFunctionInfo(isolate(), nullptr);
   ASSERT_FALSE(shared->is_compiled());
@@ -100,6 +102,8 @@ TEST_F(BackgroundCompileTaskTest, Construct) {
 }
 
 TEST_F(BackgroundCompileTaskTest, SyntaxError) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   test::ScriptResource* script = new test::ScriptResource("^^^", strlen("^^^"));
   Handle<SharedFunctionInfo> shared =
       test::CreateSharedFunctionInfo(isolate(), script);
@@ -115,6 +119,8 @@ TEST_F(BackgroundCompileTaskTest, SyntaxError) {
 }
 
 TEST_F(BackgroundCompileTaskTest, CompileAndRun) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   const char raw_script[] =
       "function g() {\n"
       "  f = function(a) {\n"
@@ -142,6 +148,8 @@ TEST_F(BackgroundCompileTaskTest, CompileAndRun) {
 }
 
 TEST_F(BackgroundCompileTaskTest, CompileFailure) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   std::string raw_script("() { var a = ");
   for (int i = 0; i < 10000; i++) {
     // TODO(leszeks): Figure out a more "unit-test-y" way of forcing an analysis
@@ -184,6 +192,8 @@ class CompileTask : public Task {
 };
 
 TEST_F(BackgroundCompileTaskTest, CompileOnBackgroundThread) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   const char* raw_script =
       "(a, b) {\n"
       "  var c = a + b;\n"
@@ -209,6 +219,8 @@ TEST_F(BackgroundCompileTaskTest, CompileOnBackgroundThread) {
 }
 
 TEST_F(BackgroundCompileTaskTest, EagerInnerFunctions) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   const char raw_script[] =
       "function g() {\n"
       "  f = function() {\n"
@@ -238,6 +250,8 @@ TEST_F(BackgroundCompileTaskTest, EagerInnerFunctions) {
 }
 
 TEST_F(BackgroundCompileTaskTest, LazyInnerFunctions) {
+  // TODO(leszeks): Support background finalization in compiler dispatcher.
+  if (FLAG_finalize_streaming_on_background) return;
   const char raw_script[] =
       "function g() {\n"
       "  f = function() {\n"
