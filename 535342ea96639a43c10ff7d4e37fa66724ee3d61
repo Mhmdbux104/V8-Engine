@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "820633a8_92411663",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4315,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-27T15:48:48Z",
+      "side": 1,
+      "message": "Ok, I went along with the natives syntax. IsUnmodifiedRegExp is now exposed/forwarded from regexp.h.",
+      "parentUuid": "6ea315b4_fef26bac",
+      "revId": "535342ea96639a43c10ff7d4e37fa66724ee3d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "647330bf_61c15f7d",
