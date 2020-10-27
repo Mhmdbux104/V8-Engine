@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "456060c1_f0e90028",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-27T15:08:18Z",
+      "side": 1,
+      "message": "PTAL. This fixes the comment I made on your document about the compilation pipeline. It also restores a view similar to the one shown in the liftoff blog post.",
+      "revId": "f8290fe4a4e1d20096eb1c73c5007f539c974aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
