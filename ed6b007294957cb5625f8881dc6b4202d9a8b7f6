@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db3fe70_424b7a09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-27T11:33:13Z",
+      "side": 1,
+      "message": "Thanks, LGTM.\n\nJust to be clear: We expect either AVX or SSE3 to be there? Otherwise the code would fail, right?",
+      "revId": "ed6b007294957cb5625f8881dc6b4202d9a8b7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
