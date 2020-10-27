@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84767f47_ee190cda",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-27T13:55:30Z",
+      "side": 1,
+      "message": "Please do a switch instead.",
+      "revId": "35e51c2f4f94c0ac504348fba20e0f75c385ce78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cedaeb4e_4b564298",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-27T13:55:30Z",
+      "side": 1,
+      "message": "For consistency let\u0027s use GetValueInput here too.",
+      "revId": "35e51c2f4f94c0ac504348fba20e0f75c385ce78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5f0b8ee_1f1295a7",
         "filename": "src/compiler/node-matchers.h",
         "patchSetId": 4
@@ -31,6 +65,30 @@
       "writtenOn": "2020-10-27T10:25:06Z",
       "side": 1,
       "message": "We now run SkipWrapperNodes twice. Could we store the result of the first run somewhere, perhaps as a field of ValueMatcher?",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "revId": "35e51c2f4f94c0ac504348fba20e0f75c385ce78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18510626_917d0ce1",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-27T13:55:30Z",
+      "side": 1,
+      "message": "Why are we running it twice? This is a template specialization.",
+      "parentUuid": "f5f0b8ee_1f1295a7",
       "range": {
         "startLine": 108,
         "startChar": 9,

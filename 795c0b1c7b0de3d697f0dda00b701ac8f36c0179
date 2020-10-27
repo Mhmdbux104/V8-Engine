@@ -16,6 +16,24 @@
       "message": "I refactored this because the current version seems to be bogus: FoldConstants are skipped, but then the line `opcode() \u003d\u003d kOpcode` checks the original node, which would never match if the input was a FoldConstant.",
       "revId": "795c0b1c7b0de3d697f0dda00b701ac8f36c0179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa3f845_70c9a9c5",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-27T13:55:30Z",
+      "side": 0,
+      "message": "Right, this code was nonsense.\n\nI\u0027m wondering now if we shouldn\u0027t keep the node matchers simple and do the unwrapping at the use sites. This avoids the confusion that some methods (HasValue and Value) work on the unwrapped node while the inherited methods work on the original node.\n\nIf we are fine with this distinction we should at least document it in bold fat letters above the ValueMatcher class. I also need to check the uses to make sure that this makes sense.",
+      "parentUuid": "79723a37_b234a0ca",
+      "revId": "795c0b1c7b0de3d697f0dda00b701ac8f36c0179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
