@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b29b0b_8eb05e24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-27T19:00:38Z",
+      "side": 1,
+      "message": "As discussed elsewhere, there are a few FIXMEs marking positions where we may use the fact\nthat casting `std::numeric_limits\u003csize_t\u003e::max()` to int yields -1 (and backwards).\n\nIn its current state, this CL does not change the small versions of the ordered tables, and the *Handler interfaces (which abstract over small vs large versions) still use int and cast to InternalIndex when using the large versions. ",
+      "revId": "61ff166b3ec1bfa61e629db145c6b13b75a0a728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
