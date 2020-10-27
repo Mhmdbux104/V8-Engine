@@ -2236,8 +2236,15 @@ void Decoder::DecodeSpecialCondition(Instruction* instr) {
       break;
     }
     case 7:
-      if ((instr->Bits(18, 16) == 0) && (instr->Bits(11, 6) == 0x28) &&
-          (instr->Bit(4) == 1)) {
+      if (instr->Bits(21, 19) == 0 && instr->Bit(7) == 0 &&
+          instr->Bit(4) == 1) {
+        // Following Table A7.12 in A7.4.4, if [L (21,19), imm3 (7)] == 0b0000,
+        // this should be decoded as "One register and a modified immediate
+        // value". One register and a modified immediate value, see ARM DDI
+        // 0406C.d A7.4.6.
+        DecodeVmovImmediate(instr);
+      } else if ((instr->Bits(18, 16) == 0) && (instr->Bits(11, 6) == 0x28) &&
+                 (instr->Bit(4) == 1)) {
         // vmovl unsigned
         if ((instr->VdValue() & 1) != 0) Unknown(instr);
         int Vd = (instr->Bit(22) << 3) | (instr->VdValue() >> 1);
@@ -2482,11 +2489,6 @@ void Decoder::DecodeSpecialCondition(Instruction* instr) {
         out_buffer_pos_ +=
             SNPrintF(out_buffer_ + out_buffer_pos_, "vmull.u%d q%d, d%d, d%d",
                      size, Vd, Vn, Vm);
-      } else if (instr->Bits(21, 19) == 0 && instr->Bit(7) == 0 &&
-                 instr->Bit(4) == 1) {
-        // One register and a modified immediate value, see ARM DDI 0406C.d
-        // A7.4.6.
-        DecodeVmovImmediate(instr);
       } else {
         Unknown(instr);
       }
@@ -2522,6 +2524,26 @@ void Decoder::DecodeSpecialCondition(Instruction* instr) {
         Unknown(instr);
       }
       break;
+    case 9: {
+      if (instr->Bits(21, 20) == 2) {
+        if (instr->Bits(11, 8) == 8 || ((instr->Bits(11, 8) & 0b1011) == 0)) {
+          // vld1 (single element to one lane)
+          int Vd = (instr->Bit(22) << 4) | instr->VdValue();
+          int Rn = instr->VnValue();
+          int Rm = instr->VmValue();
+          int size = instr->Bits(11, 10);
+          int index_align = instr->Bits(7, 4);
+          int index = index_align >> (size + 1);
+          // Omit alignment.
+          out_buffer_pos_ +=
+              SNPrintF(out_buffer_ + out_buffer_pos_, "vld1.%d {d%d[%d]}",
+                       (1 << size) << 3, Vd, index);
+          Print(", ");
+          FormatNeonMemory(Rn, 0, Rm);
+        }
+      }
+      break;
+    }
     case 0xA:
     case 0xB:
       if ((instr->Bits(22, 20) == 5) && (instr->Bits(15, 12) == 0xF)) {
