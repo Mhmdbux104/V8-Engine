@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bb01d77_981c28da",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-27T12:17:00Z",
+      "side": 1,
+      "message": "Also, the code in blink doesn\u0027t refer to the TraceReferenceBase type, so I also think that renaming it is safe and shouldn\u0027t break blink.\nAccording to code search, blink has no references to TracedReferenceBase.",
+      "parentUuid": "9111ea8d_04f37264",
+      "range": {
+        "startLine": 831,
+        "startChar": 6,
+        "endLine": 831,
+        "endChar": 26
+      },
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e768a706_ee95a432",
         "filename": "include/v8.h",
         "patchSetId": 12
