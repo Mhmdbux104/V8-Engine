@@ -69,6 +69,24 @@
       "parentUuid": "d4125631_a3c0b5ab",
       "revId": "f8290fe4a4e1d20096eb1c73c5007f539c974aa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f56f37f_d660a2c6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-27T15:39:36Z",
+      "side": 1,
+      "message": "No quite. There are typically several things happening within a single invocation of ExecuteCompilationUnits (wrappers, baseline, top tier). Which reminds me that we should also add something generally for compiling js-to-wasm wrappers. Will prepare a follow-up CL for that.",
+      "parentUuid": "987e62e3_afa37717",
+      "revId": "f8290fe4a4e1d20096eb1c73c5007f539c974aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
