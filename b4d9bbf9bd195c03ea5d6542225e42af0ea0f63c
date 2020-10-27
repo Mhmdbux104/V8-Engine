@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd4b92e_c1a45005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-27T19:08:04Z",
+      "side": 1,
+      "message": "Thanks for the Code Review +1s - are we able to move it to CQ + 2? I don\u0027t have permissions",
+      "revId": "b4d9bbf9bd195c03ea5d6542225e42af0ea0f63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
