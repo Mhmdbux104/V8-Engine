@@ -16,6 +16,23 @@
       "message": "+clemensb@ for input\nI found an issue explaining red CQ: because of BackgroundCompileScope keeping NativeModule alive, it is possible that NativeModule gets destroyed on a background thread (when BackgroundCompileScope goes out of scope). This in turns calls CancelCompilation (causing reentrant lock).\nI can fix that in jobs for CancelAndDetach to avoid using a lock. \nHowever, I\u0027m wondering if this is expected; what other bad thing can happen if NativeModule is destroyed on a background thread?\nAn alternative is to use JobHandle::Cancel() (that blocks until all workers return), which fixes both lifetime issue and destruction of NativeModule; however, this will block on the main thread. WDYT?",
       "revId": "45a4590e25426d3757d57151baaaed851be98def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2058e79c_5bc44fbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-27T18:23:15Z",
+      "side": 1,
+      "message": "+clemensb@ for realz",
+      "revId": "45a4590e25426d3757d57151baaaed851be98def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
