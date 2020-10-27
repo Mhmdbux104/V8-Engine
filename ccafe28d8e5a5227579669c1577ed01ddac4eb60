@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9111ea8d_04f37264",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-27T12:08:34Z",
+      "side": 1,
+      "message": "It\u0027s used in the signature of a EmbedderHeapTracer::RegisterEmbedderReference() which is also used in Blink [1]. It\u0027s only used to call back to V8 though and since that is non-virtual, and we would allow a similarly general type, I think it\u0027s safe to change. Ulan, thoughts?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/api/api.cc;l\u003d11093?q\u003dTracedReferenceBase\u0026ss\u003dchromium",
+      "parentUuid": "826ebd2e_76555c36",
+      "range": {
+        "startLine": 831,
+        "startChar": 6,
+        "endLine": 831,
+        "endChar": 26
+      },
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e768a706_ee95a432",
         "filename": "include/v8.h",
         "patchSetId": 12
