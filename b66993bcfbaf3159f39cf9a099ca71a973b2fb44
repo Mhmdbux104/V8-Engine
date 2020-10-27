@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6ddaf8_408cee25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-27T08:29:17Z",
+      "side": 1,
+      "message": "Comments addressed in https://chromium-review.googlesource.com/c/v8/v8/+/2501284.",
+      "revId": "b66993bcfbaf3159f39cf9a099ca71a973b2fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
