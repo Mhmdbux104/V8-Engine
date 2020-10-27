@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd528a7c_9026935f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-27T14:36:09Z",
+      "side": 1,
+      "message": "One last time, ptal, Dominik heap/, Clemens wasm/. Thanks!",
+      "revId": "561e9d338b7834a5ce4a8565d4ac2123d34cab61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
