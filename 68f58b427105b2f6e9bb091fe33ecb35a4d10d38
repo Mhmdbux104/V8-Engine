@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633139b1_98e4bd0e",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-10-27T15:18:41Z",
+      "side": 1,
+      "message": "I think this could also be the first thing that clientMirror does, then everything would be in one place, what do you think?",
+      "range": {
+        "startLine": 1823,
+        "startChar": 3,
+        "endLine": 1828,
+        "endChar": 12
+      },
+      "revId": "68f58b427105b2f6e9bb091fe33ecb35a4d10d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
