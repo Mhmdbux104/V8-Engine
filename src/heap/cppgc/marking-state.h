@@ -301,7 +301,7 @@ class MutatorMarkingState : public MarkingStateBase {
     return MutatorMarkingState::MarkingStateBase::MarkNoPush(header);
   }
 
-  inline void PushMarkedWeakContainer(HeapObjectHeader&);
+  inline void PushIfIsMarkedWeakContainer(HeapObjectHeader&);
 
   inline void DynamicallyMarkAddress(ConstAddress);
 
@@ -319,9 +319,9 @@ class MutatorMarkingState : public MarkingStateBase {
   inline bool IsMarkedWeakContainer(HeapObjectHeader&);
 };
 
-void MutatorMarkingState::PushMarkedWeakContainer(HeapObjectHeader& header) {
-  DCHECK(weak_containers_worklist_.Contains(&header));
-  weak_containers_worklist_.Erase(&header);
+void MutatorMarkingState::PushIfIsMarkedWeakContainer(
+    HeapObjectHeader& header) {
+  if (!weak_containers_worklist_.EraseIfContains(&header)) return;
   PushMarked(
       header,
       {header.Payload(),

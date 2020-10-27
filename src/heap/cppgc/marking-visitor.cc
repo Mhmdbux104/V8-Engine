@@ -55,8 +55,7 @@ ConservativeMarkingVisitor::ConservativeMarkingVisitor(
 void ConservativeMarkingVisitor::VisitFullyConstructedConservatively(
     HeapObjectHeader& header) {
   if (header.IsMarked()) {
-    if (marking_state_.IsMarkedWeakContainer(header))
-      marking_state_.PushMarkedWeakContainer(header);
+    marking_state_.PushIfIsMarkedWeakContainer(header);
     return;
   }
   ConservativeTracingVisitor::VisitFullyConstructedConservatively(header);
