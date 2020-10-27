@@ -16,6 +16,23 @@
       "message": "Almost there.",
       "revId": "84a64761c19249bbc1ac563dfa83b1e1e619a2ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4ab7bd_e505c9e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-27T14:33:27Z",
+      "side": 1,
+      "message": "very nice!",
+      "revId": "84a64761c19249bbc1ac563dfa83b1e1e619a2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
