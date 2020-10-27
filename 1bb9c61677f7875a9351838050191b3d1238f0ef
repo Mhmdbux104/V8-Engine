@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9634553_e217316f",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-27T01:26:16Z",
+      "side": 1,
+      "message": "This change is to save a byte in the ThrowNotSuperConstructoIfNotConstructor bytecode from having to take another input register and to prevent needlessly extending the live range of the callee register.",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
