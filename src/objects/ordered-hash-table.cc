@@ -6,6 +6,7 @@
 
 #include "src/execution/isolate.h"
 #include "src/heap/heap-inl.h"
+#include "src/objects/internal-index.h"
 #include "src/objects/js-collection-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/ordered-hash-table-inl.h"
@@ -124,20 +125,20 @@ bool OrderedHashTable<Derived, entrysize>::HasKey(Isolate* isolate,
   DCHECK_IMPLIES(entrysize == 1, table.IsOrderedHashSet());
   DCHECK_IMPLIES(entrysize == 2, table.IsOrderedHashMap());
   DisallowHeapAllocation no_gc;
-  int entry = table.FindEntry(isolate, key);
-  return entry != kNotFound;
+  InternalIndex entry = table.FindEntry(isolate, key);
+  return !entry.is_not_found();
 }
 
 template <class Derived, int entrysize>
-int OrderedHashTable<Derived, entrysize>::FindEntry(Isolate* isolate,
-                                                    Object key) {
+InternalIndex OrderedHashTable<Derived, entrysize>::FindEntry(Isolate* isolate,
+                                                              Object key) {
   if (NumberOfElements() == 0) {
     // This is not just an optimization but also ensures that we do the right
     // thing if Capacity() == 0
-    return kNotFound;
+    return InternalIndex::NotFound();
   }
 
-  int entry;
+  InternalIndex entry = InternalIndex::NotFound();
   // This special cases for Smi, so that we avoid the HandleScope
   // creation below.
   if (key.IsSmi()) {
@@ -147,12 +148,12 @@ int OrderedHashTable<Derived, entrysize>::FindEntry(Isolate* isolate,
     HandleScope scope(isolate);
     Object hash = key.GetHash();
     // If the object does not have an identity hash, it was never used as a key
-    if (hash.IsUndefined(isolate)) return kNotFound;
+    if (hash.IsUndefined(isolate)) return InternalIndex::NotFound();
     entry = HashToEntry(Smi::ToInt(hash));
   }
 
   // Walk the chain in the bucket to find the key.
-  while (entry != kNotFound) {
+  while (!entry.is_not_found()) {
     Object candidate_key = KeyAt(entry);
     if (candidate_key.SameValueZero(key)) break;
     entry = NextChainEntry(entry);
@@ -166,9 +167,9 @@ MaybeHandle<OrderedHashSet> OrderedHashSet::Add(Isolate* isolate,
                                                 Handle<Object> key) {
   int hash = key->GetOrCreateHash(isolate).value();
   if (table->NumberOfElements() > 0) {
-    int entry = table->HashToEntry(hash);
+    InternalIndex entry = table->HashToEntry(hash);
     // Walk the chain of the bucket and try finding the key.
-    while (entry != kNotFound) {
+    while (!entry.is_not_found()) {
       Object candidate_key = table->KeyAt(entry);
       // Do not add if we have the key already
       if (candidate_key.SameValueZero(*key)) return table;
@@ -183,13 +184,23 @@ MaybeHandle<OrderedHashSet> OrderedHashSet::Add(Isolate* isolate,
   }
   // Read the existing bucket values.
   int bucket = table->HashToBucket(hash);
-  int previous_entry = table->HashToEntry(hash);
+  InternalIndex previous_entry = table->HashToEntry(hash);
   int nof = table->NumberOfElements();
   // Insert a new entry at the end,
   int new_entry = nof + table->NumberOfDeletedElements();
-  int new_index = table->EntryToIndex(new_entry);
+  int new_index = table->EntryToIndex(InternalIndex(new_entry));
   table->set(new_index, *key);
-  table->set(new_index + kChainOffset, Smi::FromInt(previous_entry));
+  // FIXME : InternalIndex::NotFound() is represented by
+  // std::numeric_limits<size_t>::max()
+  // Downcasting that to int seems to yield -1, aka kNotFound
+  // If we can convince ourselves that this isn't relying on undefined behavior,
+  // we could avoid the branch here.
+  // Note that there are two more locations with the same problem in this file.
+  if (previous_entry.is_not_found()) {
+    table->set(new_index + kChainOffset, Smi::FromInt(kNotFound));
+  } else {
+    table->set(new_index + kChainOffset, Smi::FromInt(previous_entry.as_int()));
+  }
   // and point the bucket to the new entry.
   table->set(HashTableStartIndex() + bucket, Smi::FromInt(new_entry));
   table->SetNumberOfElements(nof + 1);
@@ -262,7 +273,8 @@ MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
 
   DisallowHeapAllocation no_gc;
   for (int old_entry = 0; old_entry < (nof + nod); ++old_entry) {
-    Object key = table->KeyAt(old_entry);
+    InternalIndex old_int_index(old_entry);
+    Object key = table->KeyAt(old_int_index);
     if (key.IsTheHole(isolate)) {
       table->SetRemovedIndexAt(removed_holes_index++, old_entry);
       continue;
@@ -272,8 +284,8 @@ MaybeHandle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
     int bucket = Smi::ToInt(hash) & (new_buckets - 1);
     Object chain_entry = new_table->get(HashTableStartIndex() + bucket);
     new_table->set(HashTableStartIndex() + bucket, Smi::FromInt(new_entry));
-    int new_index = new_table->EntryToIndex(new_entry);
-    int old_index = table->EntryToIndex(old_entry);
+    int new_index = new_table->EntryToIndex(InternalIndex(new_entry));
+    int old_index = table->EntryToIndex(old_int_index);
     for (int i = 0; i < entrysize; ++i) {
       Object value = table->get(old_index + i);
       new_table->set(new_index + i, value);
@@ -330,8 +342,8 @@ template <class Derived, int entrysize>
 bool OrderedHashTable<Derived, entrysize>::Delete(Isolate* isolate,
                                                   Derived table, Object key) {
   DisallowHeapAllocation no_gc;
-  int entry = table.FindEntry(isolate, key);
-  if (entry == kNotFound) return false;
+  InternalIndex entry = table.FindEntry(isolate, key);
+  if (entry.is_not_found()) return false;
 
   int nof = table.NumberOfElements();
   int nod = table.NumberOfDeletedElements();
@@ -365,12 +377,12 @@ MaybeHandle<OrderedHashMap> OrderedHashMap::Add(Isolate* isolate,
                                                 Handle<Object> value) {
   int hash = key->GetOrCreateHash(isolate).value();
   if (table->NumberOfElements() > 0) {
-    int entry = table->HashToEntry(hash);
+    InternalIndex entry = table->HashToEntry(hash);
     // Walk the chain of the bucket and try finding the key.
     {
       DisallowHeapAllocation no_gc;
       Object raw_key = *key;
-      while (entry != kNotFound) {
+      while (!entry.is_not_found()) {
         Object candidate_key = table->KeyAt(entry);
         // Do not add if we have the key already
         if (candidate_key.SameValueZero(raw_key)) return table;
@@ -386,21 +398,25 @@ MaybeHandle<OrderedHashMap> OrderedHashMap::Add(Isolate* isolate,
   }
   // Read the existing bucket values.
   int bucket = table->HashToBucket(hash);
-  int previous_entry = table->HashToEntry(hash);
+  InternalIndex previous_entry = table->HashToEntry(hash);
   int nof = table->NumberOfElements();
   // Insert a new entry at the end,
   int new_entry = nof + table->NumberOfDeletedElements();
-  int new_index = table->EntryToIndex(new_entry);
+  int new_index = table->EntryToIndex(InternalIndex(new_entry));
   table->set(new_index, *key);
   table->set(new_index + kValueOffset, *value);
-  table->set(new_index + kChainOffset, Smi::FromInt(previous_entry));
+  if (previous_entry.is_not_found()) {
+    table->set(new_index + kChainOffset, Smi::FromInt(kNotFound));
+  } else {
+    table->set(new_index + kChainOffset, Smi::FromInt(previous_entry.as_int()));
+  }
   // and point the bucket to the new entry.
   table->set(HashTableStartIndex() + bucket, Smi::FromInt(new_entry));
   table->SetNumberOfElements(nof + 1);
   return table;
 }
 
-int OrderedNameDictionary::FindEntry(Isolate* isolate, Object key) {
+InternalIndex OrderedNameDictionary::FindEntry(Isolate* isolate, Object key) {
   DisallowHeapAllocation no_gc;
 
   DCHECK(key.IsUniqueName());
@@ -409,11 +425,11 @@ int OrderedNameDictionary::FindEntry(Isolate* isolate, Object key) {
   if (NumberOfElements() == 0) {
     // This is not just an optimization but also ensures that we do the right
     // thing if Capacity() == 0
-    return kNotFound;
+    return InternalIndex::NotFound();
   }
 
-  int entry = HashToEntry(raw_key.Hash());
-  while (entry != kNotFound) {
+  InternalIndex entry = HashToEntry(raw_key.Hash());
+  while (!entry.is_not_found()) {
     Object candidate_key = KeyAt(entry);
     DCHECK(candidate_key.IsTheHole() ||
            Name::cast(candidate_key).IsUniqueName());
@@ -425,13 +441,13 @@ int OrderedNameDictionary::FindEntry(Isolate* isolate, Object key) {
     entry = NextChainEntry(entry);
   }
 
-  return kNotFound;
+  return InternalIndex::NotFound();
 }
 
 MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Add(
     Isolate* isolate, Handle<OrderedNameDictionary> table, Handle<Name> key,
     Handle<Object> value, PropertyDetails details) {
-  DCHECK_EQ(kNotFound, table->FindEntry(isolate, *key));
+  DCHECK(table->FindEntry(isolate, *key).is_not_found());
 
   MaybeHandle<OrderedNameDictionary> table_candidate =
       OrderedNameDictionary::EnsureGrowable(isolate, table);
@@ -441,11 +457,11 @@ MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Add(
   // Read the existing bucket values.
   int hash = key->Hash();
   int bucket = table->HashToBucket(hash);
-  int previous_entry = table->HashToEntry(hash);
+  InternalIndex previous_entry = table->HashToEntry(hash);
   int nof = table->NumberOfElements();
   // Insert a new entry at the end,
   int new_entry = nof + table->NumberOfDeletedElements();
-  int new_index = table->EntryToIndex(new_entry);
+  int new_index = table->EntryToIndex(InternalIndex(new_entry));
   table->set(new_index, *key);
   table->set(new_index + kValueOffset, *value);
 
@@ -453,16 +469,19 @@ MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Add(
   // dictionary to save memory (by reusing padding?) and performance
   // (by not doing the Smi conversion).
   table->set(new_index + kPropertyDetailsOffset, details.AsSmi());
-
-  table->set(new_index + kChainOffset, Smi::FromInt(previous_entry));
+  if (previous_entry.is_not_found()) {
+    table->set(new_index + kChainOffset, Smi::FromInt(kNotFound));
+  } else {
+    table->set(new_index + kChainOffset, Smi::FromInt(previous_entry.as_int()));
+  }
   // and point the bucket to the new entry.
   table->set(HashTableStartIndex() + bucket, Smi::FromInt(new_entry));
   table->SetNumberOfElements(nof + 1);
   return table;
 }
 
-void OrderedNameDictionary::SetEntry(int entry, Object key, Object value,
-                                     PropertyDetails details) {
+void OrderedNameDictionary::SetEntry(InternalIndex entry, Object key,
+                                     Object value, PropertyDetails details) {
   DisallowHeapAllocation gc;
   DCHECK_IMPLIES(!key.IsName(), key.IsTheHole());
   DisallowHeapAllocation no_gc;
@@ -477,8 +496,9 @@ void OrderedNameDictionary::SetEntry(int entry, Object key, Object value,
 }
 
 Handle<OrderedNameDictionary> OrderedNameDictionary::DeleteEntry(
-    Isolate* isolate, Handle<OrderedNameDictionary> table, int entry) {
-  DCHECK_NE(entry, kNotFound);
+    Isolate* isolate, Handle<OrderedNameDictionary> table,
+    InternalIndex entry) {
+  DCHECK(!entry.is_not_found());
 
   Object hole = ReadOnlyRoots(isolate).the_hole_value();
   PropertyDetails details = PropertyDetails::Empty();
@@ -556,8 +576,8 @@ template V8_EXPORT_PRIVATE bool OrderedHashTable<OrderedHashSet, 1>::HasKey(
 template V8_EXPORT_PRIVATE bool OrderedHashTable<OrderedHashSet, 1>::Delete(
     Isolate* isolate, OrderedHashSet table, Object key);
 
-template V8_EXPORT_PRIVATE int OrderedHashTable<OrderedHashSet, 1>::FindEntry(
-    Isolate* isolate, Object key);
+template V8_EXPORT_PRIVATE InternalIndex
+OrderedHashTable<OrderedHashSet, 1>::FindEntry(Isolate* isolate, Object key);
 
 template V8_EXPORT_PRIVATE MaybeHandle<OrderedHashMap>
 OrderedHashTable<OrderedHashMap, 2>::EnsureGrowable(
@@ -577,8 +597,8 @@ template V8_EXPORT_PRIVATE bool OrderedHashTable<OrderedHashMap, 2>::HasKey(
 template V8_EXPORT_PRIVATE bool OrderedHashTable<OrderedHashMap, 2>::Delete(
     Isolate* isolate, OrderedHashMap table, Object key);
 
-template V8_EXPORT_PRIVATE int OrderedHashTable<OrderedHashMap, 2>::FindEntry(
-    Isolate* isolate, Object key);
+template V8_EXPORT_PRIVATE InternalIndex
+OrderedHashTable<OrderedHashMap, 2>::FindEntry(Isolate* isolate, Object key);
 
 template V8_EXPORT_PRIVATE Handle<OrderedNameDictionary>
 OrderedHashTable<OrderedNameDictionary, 3>::Shrink(
@@ -1254,8 +1274,8 @@ void OrderedNameDictionaryHandler::SetEntry(HeapObject table, int entry,
   }
 
   DCHECK(table.IsOrderedNameDictionary());
-  return OrderedNameDictionary::cast(table).SetEntry(entry, key, value,
-                                                     details);
+  return OrderedNameDictionary::cast(table).SetEntry(InternalIndex(entry), key,
+                                                     value, details);
 }
 
 int OrderedNameDictionaryHandler::FindEntry(Isolate* isolate, HeapObject table,
@@ -1269,10 +1289,10 @@ int OrderedNameDictionaryHandler::FindEntry(Isolate* isolate, HeapObject table,
   }
 
   DCHECK(table.IsOrderedNameDictionary());
-  int entry = OrderedNameDictionary::cast(table).FindEntry(isolate, key);
-  return entry == OrderedNameDictionary::kNotFound
-             ? OrderedNameDictionaryHandler::kNotFound
-             : entry;
+  InternalIndex entry =
+      OrderedNameDictionary::cast(table).FindEntry(isolate, key);
+  return entry.is_not_found() ? OrderedNameDictionaryHandler::kNotFound
+                              : entry.as_int();
 }
 
 Object OrderedNameDictionaryHandler::ValueAt(HeapObject table, int entry) {
@@ -1281,7 +1301,7 @@ Object OrderedNameDictionaryHandler::ValueAt(HeapObject table, int entry) {
   }
 
   DCHECK(table.IsOrderedNameDictionary());
-  return OrderedNameDictionary::cast(table).ValueAt(entry);
+  return OrderedNameDictionary::cast(table).ValueAt(InternalIndex(entry));
 }
 
 void OrderedNameDictionaryHandler::ValueAtPut(HeapObject table, int entry,
@@ -1291,7 +1311,7 @@ void OrderedNameDictionaryHandler::ValueAtPut(HeapObject table, int entry,
   }
 
   DCHECK(table.IsOrderedNameDictionary());
-  OrderedNameDictionary::cast(table).ValueAtPut(entry, value);
+  OrderedNameDictionary::cast(table).ValueAtPut(InternalIndex(entry), value);
 }
 
 PropertyDetails OrderedNameDictionaryHandler::DetailsAt(HeapObject table,
@@ -1301,7 +1321,7 @@ PropertyDetails OrderedNameDictionaryHandler::DetailsAt(HeapObject table,
   }
 
   DCHECK(table.IsOrderedNameDictionary());
-  return OrderedNameDictionary::cast(table).DetailsAt(entry);
+  return OrderedNameDictionary::cast(table).DetailsAt(InternalIndex(entry));
 }
 
 void OrderedNameDictionaryHandler::DetailsAtPut(HeapObject table, int entry,
@@ -1311,7 +1331,8 @@ void OrderedNameDictionaryHandler::DetailsAtPut(HeapObject table, int entry,
   }
 
   DCHECK(table.IsOrderedNameDictionary());
-  OrderedNameDictionary::cast(table).DetailsAtPut(entry, details);
+  OrderedNameDictionary::cast(table).DetailsAtPut(InternalIndex(entry),
+                                                  details);
 }
 
 int OrderedNameDictionaryHandler::Hash(HeapObject table) {
@@ -1337,7 +1358,8 @@ Name OrderedNameDictionaryHandler::KeyAt(HeapObject table, int entry) {
     return Name::cast(SmallOrderedNameDictionary::cast(table).KeyAt(entry));
   }
 
-  return Name::cast(OrderedNameDictionary::cast(table).KeyAt(entry));
+  return Name::cast(
+      OrderedNameDictionary::cast(table).KeyAt(InternalIndex(entry)));
 }
 
 int OrderedNameDictionaryHandler::NumberOfElements(HeapObject table) {
@@ -1380,7 +1402,8 @@ Handle<HeapObject> OrderedNameDictionaryHandler::DeleteEntry(
 
   Handle<OrderedNameDictionary> large_dict =
       Handle<OrderedNameDictionary>::cast(table);
-  return OrderedNameDictionary::DeleteEntry(isolate, large_dict, entry);
+  return OrderedNameDictionary::DeleteEntry(isolate, large_dict,
+                                            InternalIndex(entry));
 }
 
 template <class Derived, class TableType>
@@ -1426,7 +1449,8 @@ bool OrderedHashTableIterator<Derived, TableType>::HasMore() {
   int index = Smi::ToInt(this->index());
   int used_capacity = table.UsedCapacity();
 
-  while (index < used_capacity && table.KeyAt(index).IsTheHole(ro_roots)) {
+  while (index < used_capacity &&
+         table.KeyAt(InternalIndex(index)).IsTheHole(ro_roots)) {
     index++;
   }
 

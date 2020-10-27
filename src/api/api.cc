@@ -6994,7 +6994,7 @@ i::Handle<i::JSArray> MapAsArray(i::Isolate* isolate, i::Object table_obj,
   {
     i::DisallowHeapAllocation no_gc;
     i::Oddball the_hole = i::ReadOnlyRoots(isolate).the_hole_value();
-    for (int i = offset; i < capacity; ++i) {
+    for (i::InternalIndex i : table->IterateEntries()) {
       i::Object key = table->KeyAt(i);
       if (key == the_hole) continue;
       if (collect_keys) result->set(result_index++, key);
@@ -7097,7 +7097,7 @@ i::Handle<i::JSArray> SetAsArray(i::Isolate* isolate, i::Object table_obj,
   {
     i::DisallowHeapAllocation no_gc;
     i::Oddball the_hole = i::ReadOnlyRoots(isolate).the_hole_value();
-    for (int i = offset; i < capacity; ++i) {
+    for (i::InternalIndex i : table->IterateEntries()) {
       i::Object key = table->KeyAt(i);
       if (key == the_hole) continue;
       result->set(result_index++, key);
