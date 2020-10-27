@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3691c47f_c669640f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T17:11:14Z",
+      "side": 1,
+      "message": "Overall interpreteter LG, but a couple of comments.",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb495beb_87b543ad",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T17:11:14Z",
+      "side": 1,
+      "message": "Is this builtin useful any longer? It feels like we could just inline the operation in JSGenericLowering now given it\u0027s so simple and no longer throws.",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "478be60e_4aaf4571",
@@ -60,6 +94,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d1764c1_a9dda28b",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T17:11:14Z",
+      "side": 1,
+      "message": "Maybe we just call this ThrowIfNotSuperConstructor ?",
+      "range": {
+        "startLine": 2746,
+        "startChar": 17,
+        "endLine": 2746,
+        "endChar": 57
+      },
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9634553_e217316f",
         "filename": "src/runtime/runtime-classes.cc",
         "patchSetId": 5
@@ -88,6 +145,24 @@
       "writtenOn": "2020-10-27T17:05:58Z",
       "side": 1,
       "message": "Can\u0027t you get that directly in the bytecode handler via Register::function_closure() and pass it to the runtime function?",
+      "parentUuid": "e9634553_e217316f",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9f9f93_d000ee30",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T17:11:14Z",
+      "side": 1,
+      "message": "Just to check, do we ever call this function from TurboFan? If we do then this won\u0027t be guaranteed to work since TurboFan can inline functions, and the function on the stack would be the outer one, while we might be calling ThrowNotSuperConstructor from the inner inlined function.\n\nI just checked, looks like we do call the function from TurboFan code, so this could be wrong if there is inining.  What you could do to avoid this is keep the runtime function as having a function argument, but rather than adding an extra bytecode operand, simply read the JSFunction directly in interpreter-generator using:\n  TNode\u003cJSFunction\u003e closure \u003d CAST(LoadRegister(Register::function_closure()));\n\nwe do this in a bunch of other places in the interpreter.",
       "parentUuid": "e9634553_e217316f",
       "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
