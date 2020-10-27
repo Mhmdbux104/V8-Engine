@@ -39,6 +39,30 @@
       },
       "revId": "e610a438046fa034665729f6dc3efbdd7e2efbf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65cda55_0b3044cd",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9844,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-27T13:03:13Z",
+      "side": 1,
+      "message": "Good question. I was thinking about other Spectre mitigations here, but this could easily have been called AllowSharedArrayBuffers as well.",
+      "parentUuid": "0c0ffdf0_60ea3628",
+      "range": {
+        "startLine": 9844,
+        "startChar": 0,
+        "endLine": 9844,
+        "endChar": 41
+      },
+      "revId": "e610a438046fa034665729f6dc3efbdd7e2efbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
