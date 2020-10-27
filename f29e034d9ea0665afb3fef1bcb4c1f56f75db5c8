@@ -92,6 +92,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "857dd694_67ef7e6b",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T09:32:58Z",
+      "side": 1,
+      "message": "This depends on how we end up implementing GetInlineability, but if it stays a simple forward to SFI, then I will move it back into the macro.",
+      "parentUuid": "737c9d29_af2f47c2",
+      "range": {
+        "startLine": 812,
+        "startChar": 2,
+        "endLine": 812,
+        "endChar": 61
+      },
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ee1cca_90de3ca2",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T09:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "942f58c0_9aed82e9",
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b80c2f2_90c09fb9",
@@ -105,6 +147,24 @@
       "writtenOn": "2020-10-12T10:24:50Z",
       "side": 1,
       "message": "Here too.",
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca658dbf_e5d3715f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T09:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b80c2f2_90c09fb9",
       "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "859e7473_069a0803",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T09:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eca3203c_77b318df",
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a6e2a45_a86fd9e7",
@@ -139,6 +217,30 @@
       "writtenOn": "2020-10-12T09:54:41Z",
       "side": 1,
       "message": "I think it would be better to do the acquire load only once like:\n{\n auto value \u003d script_or_debug_info(kAcquireLoad);\n CHECK(value.IsUndefined(roots) ||\n        value.IsScript() || value.IsDebugInfo());\n}\n\nWDYT?",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 73
+      },
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6601acc9_087888d5",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T09:32:58Z",
+      "side": 1,
+      "message": "Sure, why not.",
+      "parentUuid": "3a6e2a45_a86fd9e7",
       "range": {
         "startLine": 844,
         "startChar": 0,
@@ -172,6 +274,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc93a18e_fa358a1a",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T09:32:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f20eab7d_25b13abf",
+      "range": {
+        "startLine": 715,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 61
+      },
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5035cec6_a2ceb11f",
@@ -185,6 +311,30 @@
       "writtenOn": "2020-10-12T09:54:41Z",
       "side": 1,
       "message": "Slightly unrelated: I am not understanding why we would need to set it again here. Does it lose its debug info?",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 25
+      },
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82daa0de_cbcad28a",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T09:32:58Z",
+      "side": 1,
+      "message": "If I understand it correctly - saying that without ever having looked into code-serializer.cc - the SFI can either hold a script directly or a debug info object that then contains the actual script. The serializer seems to serialize SFI without debug info (so with script contained directly) so it temporarily removes the debug info wrapper and reinstalls it after serialization.",
+      "parentUuid": "5035cec6_a2ceb11f",
       "range": {
         "startLine": 180,
         "startChar": 0,
