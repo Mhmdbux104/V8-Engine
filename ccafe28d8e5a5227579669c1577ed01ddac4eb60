@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "826ebd2e_76555c36",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-27T12:02:44Z",
+      "side": 1,
+      "message": "There are only a few references to TracedReferenceBase (and none in blink). We could rename it to BasicTracedReference to preserve the naming convention.",
+      "parentUuid": "5d557b85_a6ef7ea9",
+      "range": {
+        "startLine": 831,
+        "startChar": 6,
+        "endLine": 831,
+        "endChar": 26
+      },
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e768a706_ee95a432",
         "filename": "include/v8.h",
         "patchSetId": 12
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-26T14:40:23Z",
       "side": 1,
       "message": "I reworked operator\u003d\u003d and friends to be free functions (some friend), work on all classes of the hierarchy, and accept arbitrary argument order.",
+      "range": {
+        "startLine": 11002,
+        "startChar": 15,
+        "endLine": 11002,
+        "endChar": 23
+      },
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff884736_6e2acc84",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 11002,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-27T12:02:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure we want TracedReference\u003cT\u003e and TracedReference\u003cU\u003e to be considered equal is for some reason they have the same value for val_ but U and T are not related by inheritance.\nThe current implementation will consider such a case as equal.",
+      "parentUuid": "e768a706_ee95a432",
       "range": {
         "startLine": 11002,
         "startChar": 15,
