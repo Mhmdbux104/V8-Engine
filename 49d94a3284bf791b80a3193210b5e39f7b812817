@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb34378_37347de7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-27T11:19:02Z",
+      "side": 1,
+      "message": "LGTM!\n\nI just noticed an existing problem wrt. the calling convention, but it should probably be fixed separately.\n\nThanks!",
+      "revId": "49d94a3284bf791b80a3193210b5e39f7b812817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0212b3_57255a6a",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-27T11:19:02Z",
+      "side": 1,
+      "message": "Oh, I hadn\u0027t seen this part of the code before, this looks wrong :-/. In the calling convention, you can only use d0-d7 to pass double parameters. This is done exactly to prevent compatibility issues between cores with and without d16-d31. Which could have been a problem here since this code can be in the builtins, and so should be compatible when we build for arm v6.\n\nBut in practice, I suppose we\u0027ve been OK since we never pass more than a couple of double parameters at once AFACT.\n\nLet me know if you plan on fixing this!",
+      "revId": "49d94a3284bf791b80a3193210b5e39f7b812817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
