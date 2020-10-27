@@ -1818,9 +1818,17 @@ std::unique_ptr<ValueMirror> ValueMirror::create(v8::Local<v8::Context> context,
   auto clientSubtype = (value->IsUndefined() || value->IsObject())
                            ? clientFor(context)->valueSubtype(value)
                            : nullptr;
+
   if (clientSubtype) {
     String16 subtype = toString16(clientSubtype->string());
-    return clientMirror(context, value, subtype);
+    auto descriptionForValueSubtype =
+        clientFor(context)->descriptionForValueSubtype(value);
+    if (descriptionForValueSubtype) {
+      return std::make_unique<ObjectMirror>(
+          value, subtype, toString16(descriptionForValueSubtype->string()));
+    } else {
+      return clientMirror(context, value, subtype);
+    }
   }
   if (value->IsUndefined()) {
     return std::make_unique<PrimitiveValueMirror>(
