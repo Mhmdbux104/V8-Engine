@@ -1738,18 +1738,6 @@ String16 descriptionForNode(v8::Local<v8::Context> context,
   return description;
 }
 
-String16 descriptionForTrustedType(v8::Local<v8::Context> context,
-                                   v8::Local<v8::Value> value) {
-  if (!value->IsObject()) return String16();
-  v8::Local<v8::Object> object = value.As<v8::Object>();
-  v8::Isolate* isolate = context->GetIsolate();
-  v8::TryCatch tryCatch(isolate);
-
-  v8::Local<v8::String> description;
-  if (!object->ToString(context).ToLocal(&description)) return String16();
-  return toProtocolString(isolate, description);
-}
-
 std::unique_ptr<ValueMirror> clientMirror(v8::Local<v8::Context> context,
                                           v8::Local<v8::Value> value,
                                           const String16& subtype) {
@@ -1757,10 +1745,6 @@ std::unique_ptr<ValueMirror> clientMirror(v8::Local<v8::Context> context,
   if (subtype == "node") {
     return std::make_unique<ObjectMirror>(value, subtype,
                                           descriptionForNode(context, value));
-  }
-  if (subtype == "trustedtype") {
-    return std::make_unique<ObjectMirror>(
-        value, subtype, descriptionForTrustedType(context, value));
   }
   if (subtype == "error") {
     return std::make_unique<ObjectMirror>(
@@ -1820,7 +1804,14 @@ std::unique_ptr<ValueMirror> ValueMirror::create(v8::Local<v8::Context> context,
                            : nullptr;
   if (clientSubtype) {
     String16 subtype = toString16(clientSubtype->string());
-    return clientMirror(context, value, subtype);
+    auto descriptionForValueSubtype =
+        clientFor(context)->descriptionForValueSubtype(value);
+    if (descriptionForValueSubtype) {
+      return std::make_unique<ObjectMirror>(
+          value, subtype, toString16(descriptionForValueSubtype->string()));
+    } else {
+      return clientMirror(context, value, subtype);
+    }
   }
   if (value->IsUndefined()) {
     return std::make_unique<PrimitiveValueMirror>(
