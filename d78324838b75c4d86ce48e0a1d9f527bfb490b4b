@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d90e2408_787f4d81",
+        "filename": "src/objects/all-objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-27T14:55:38Z",
+      "side": 1,
+      "message": "Yeah, I just took a list of essentially all inline headers used for printing and heap verifiers, which seemingly relies on transitive includes. It would be more principled to explicitly include everything from src/objecs/*-inl.h. I will do that, plus a comment what this file is about. I don\u0027t think saving includes here pays off for the usecases where all-objects-inl.h is used.",
+      "parentUuid": "64c078ce_31fa8c82",
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b0a167e_6c048cb6",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 12
@@ -71,6 +89,30 @@
       "writtenOn": "2020-10-27T14:13:44Z",
       "side": 1,
       "message": "Imho this doesn\u0027t really belong into a \"BeginGeneratedFiles()\" function. I\u0027m okay with leaving it there, but please consider if there is a better place for this.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6bd5ef_48719c48",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-27T14:55:38Z",
+      "side": 1,
+      "message": "This is essentially local to this function. I could implement it with a local std::set instead, which I think is better.",
+      "parentUuid": "5b0a167e_6c048cb6",
       "range": {
         "startLine": 61,
         "startChar": 2,
@@ -106,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a71981e0_6992b3c8",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-27T14:55:38Z",
+      "side": 1,
+      "message": "I think the name of the function plus the first line of each of these blocks already makes it pretty clear what this block is about. If I were to add a comment, it would be\n\n// Output beginning of CSA .cc files.\n\nsince it\u0027s not only includes, but also opening namespaces.",
+      "parentUuid": "04b96227_e996bca2",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 5
+      },
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c06a4c5_a8a2253e",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 12
@@ -117,6 +183,30 @@
       "writtenOn": "2020-10-27T14:13:44Z",
       "side": 1,
       "message": "I think we should use a different name here. \"IsScriptNotInlined()\", \"IsAllocationSiteNotInlined()\", and some others (where Inlined could make some sense?) can be confusing. What about something like \"IsXyz_NonInlined()\", or, if those are only used by generated stuff for DCHECKS and such, just keeping IsXyz() and moving it to a private namespace/scope?",
+      "range": {
+        "startLine": 3719,
+        "startChar": 34,
+        "endLine": 3719,
+        "endChar": 75
+      },
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3303ae18_f99a98de",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3719,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-27T14:55:38Z",
+      "side": 1,
+      "message": "Good point, this is easy to misread, i like the _NonInlined suffix, or perhaps even _NonInline in reference to the C++ keyword.\nI tried to add it to the class before, which I undid because of an unrelated linking error I thought was caused by templates. (It was the missing V8_EXPORT_PRIVATE.) I can do that again.",
+      "parentUuid": "2c06a4c5_a8a2253e",
       "range": {
         "startLine": 3719,
         "startChar": 34,
