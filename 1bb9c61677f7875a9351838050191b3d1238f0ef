@@ -3,6 +3,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "478be60e_4aaf4571",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-27T17:05:58Z",
+      "side": 1,
+      "message": "Nit: just inline this",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e253e555_f08c6ecf",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-27T17:05:58Z",
+      "side": 1,
+      "message": "Please keep sorted.",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d722890b_c7e97afa",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-27T17:05:58Z",
+      "side": 1,
+      "message": "Can\u0027t you make this stronger by requiring NonInternal?",
+      "range": {
+        "startLine": 775,
+        "startChar": 30,
+        "endLine": 775,
+        "endChar": 33
+      },
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9634553_e217316f",
         "filename": "src/runtime/runtime-classes.cc",
         "patchSetId": 5
@@ -14,6 +71,24 @@
       "writtenOn": "2020-10-27T01:26:16Z",
       "side": 1,
       "message": "This change is to save a byte in the ThrowNotSuperConstructoIfNotConstructor bytecode from having to take another input register and to prevent needlessly extending the live range of the callee register.",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2abd73d_f1f8e399",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-27T17:05:58Z",
+      "side": 1,
+      "message": "Can\u0027t you get that directly in the bytecode handler via Register::function_closure() and pass it to the runtime function?",
+      "parentUuid": "e9634553_e217316f",
       "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
