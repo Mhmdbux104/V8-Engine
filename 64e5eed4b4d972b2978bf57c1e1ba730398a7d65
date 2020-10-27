@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7a7117_11e82308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-27T12:50:31Z",
+      "side": 1,
+      "message": "lgtm % I think we need a bit more documentation into how this works.",
+      "revId": "64e5eed4b4d972b2978bf57c1e1ba730398a7d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b8a71c8_7b19e9c7",
@@ -84,6 +101,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6930052e_6855fc54",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-27T12:50:31Z",
+      "side": 1,
+      "message": "Please add a comment explaining how the embedder fields work (or a reference to somewhere else where it is explained.\nWhat is expected to be stored in slots 0 and 1 below?",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 302,
+        "endChar": 4
+      },
+      "revId": "64e5eed4b4d972b2978bf57c1e1ba730398a7d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0de2c01_b1ff5947",
         "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
         "patchSetId": 1
@@ -100,6 +140,29 @@
         "startChar": 2,
         "endLine": 310,
         "endChar": 57
+      },
+      "revId": "64e5eed4b4d972b2978bf57c1e1ba730398a7d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b77521f_cca7a57e",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-27T12:50:31Z",
+      "side": 1,
+      "message": "Please add a comment that merging doesn\u0027t happen here and uses the WrapperNode method you added above. Took me awhile to understand what actually does the merging.",
+      "range": {
+        "startLine": 405,
+        "startChar": 14,
+        "endLine": 405,
+        "endChar": 32
       },
       "revId": "64e5eed4b4d972b2978bf57c1e1ba730398a7d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
