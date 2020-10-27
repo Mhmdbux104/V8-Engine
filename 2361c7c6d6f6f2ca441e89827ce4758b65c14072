@@ -52,6 +52,24 @@
       "parentUuid": "d75b1986_6c807a99",
       "revId": "2361c7c6d6f6f2ca441e89827ce4758b65c14072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8655844b_8b86e22c",
+        "filename": "test/mjsunit/regress/regress-542823.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-27T12:12:04Z",
+      "side": 1,
+      "message": "Thanks for your help.",
+      "parentUuid": "527ddd33_e47067a1",
+      "revId": "2361c7c6d6f6f2ca441e89827ce4758b65c14072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
