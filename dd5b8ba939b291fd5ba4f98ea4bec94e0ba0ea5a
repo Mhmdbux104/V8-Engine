@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8779f62_8b22ad08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-27T20:31:55Z",
+      "side": 1,
+      "message": "ptal, this should conclude the snapshot work",
+      "revId": "dd5b8ba939b291fd5ba4f98ea4bec94e0ba0ea5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fac10ec_d0b30227",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-27T20:31:55Z",
+      "side": 1,
+      "message": "I am open for other ideas here. The callback falls in line with what we generally do.",
+      "range": {
+        "startLine": 813,
+        "startChar": 8,
+        "endLine": 813,
+        "endChar": 31
+      },
+      "revId": "dd5b8ba939b291fd5ba4f98ea4bec94e0ba0ea5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
