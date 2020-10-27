@@ -39,6 +39,30 @@
       },
       "revId": "ed0630f25a831faf5bdbafd012fbd40d524c544d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0957e78f_b32ada2d",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5437,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-10-27T08:01:43Z",
+      "side": 1,
+      "message": "I think we need to return the exception sentinel (ReadOnlyRoots(isolate).exception()) here because this function is called by Runtime_ResolvePromise, and the contract is that when there is a pending exception, we return the exception sentinel from runtime.",
+      "parentUuid": "544c7b6a_2095bbe6",
+      "range": {
+        "startLine": 5435,
+        "startChar": 0,
+        "endLine": 5437,
+        "endChar": 5
+      },
+      "revId": "ed0630f25a831faf5bdbafd012fbd40d524c544d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
