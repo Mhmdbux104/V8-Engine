@@ -75,6 +75,10 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
   int GetNextUniqueSharedFunctionInfoId();
 #endif  // V8_SFI_HAS_UNIQUE_ID
 
+  bool NeedsSourcePositionsForProfiling() const {
+    return isolate_->NeedsSourcePositionsForProfiling();
+  }
+
   bool is_collecting_type_profile() const;
 
   LocalLogger* logger() const { return logger_.get(); }
