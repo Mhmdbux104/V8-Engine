@@ -39,7 +39,7 @@ struct SharedWasmMemoryData;
 // they do not own the memory, and upon destruction, they do not deallocate it.
 class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
  public:
-  ~BackingStore();
+  ~BackingStore() override;
 
   // Allocate an array buffer backing store using the default method,
   // which currently is the embedder-provided array buffer allocator.

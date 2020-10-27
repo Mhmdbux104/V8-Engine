@@ -2,10 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "include/v8.h"
 #include "src/api/api-inl.h"
 #include "src/objects/backing-store.h"
 #include "src/wasm/wasm-objects.h"
-
 #include "test/cctest/cctest.h"
 #include "test/cctest/manually-externalized-buffer.h"
 
@@ -80,6 +80,30 @@ TEST(BackingStore_Reclaim) {
   }
 }
 #endif
+
+void BackingStoreDeleter(void* data, size_t length, void* deleter_data) {
+  bool* deleter_called = static_cast<bool*>(deleter_data);
+  *deleter_called = true;
+}
+
+TEST(BackingStoreWithDeleter) {
+  v8::Isolate::Scope isolate_scope(CcTest::isolate());
+  const v8::HandleScope handle_scope(CcTest::isolate());
+
+  v8::Local<v8::Context> context = v8::Context::New(CcTest::isolate());
+  v8::Context::Scope context_scope(context);
+
+  bool deleter_called = false;
+  char data[] = "data";
+  v8::Local<v8::ArrayBuffer> ab;
+  {
+    std::unique_ptr<v8::BackingStore> bs = ArrayBuffer::NewBackingStore(
+        data, sizeof(data), BackingStoreDeleter, &deleter_called);
+    ab = v8::ArrayBuffer::New(CcTest::isolate(), std::move(bs));
+  }
+  ab->Detach();
+  CHECK(deleter_called);
+}
 
 }  // namespace internal
 }  // namespace v8

@@ -5053,8 +5053,6 @@ enum class ArrayBufferCreationMode { kInternalized, kExternalized };
  */
 class V8_EXPORT BackingStore : public v8::internal::BackingStoreBase {
  public:
-  ~BackingStore();
-
   /**
    * Return a pointer to the beginning of the memory block for this backing
    * store. The pointer is only valid as long as this backing store object

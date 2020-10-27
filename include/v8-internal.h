@@ -452,7 +452,10 @@ V8_INLINE void PerformCastCheck(T* data) {
 
 // A base class for backing stores, which is needed due to vagaries of
 // how static casts work with std::shared_ptr.
-class BackingStoreBase {};
+class BackingStoreBase {
+ public:
+  virtual ~BackingStoreBase() {}
+};
 
 }  // namespace internal
 }  // namespace v8

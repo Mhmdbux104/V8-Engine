@@ -3823,11 +3823,6 @@ void v8::debug::WasmValue::CheckCast(Value* that) {
                   "Value is not a debug::WasmValue");
 }
 
-v8::BackingStore::~BackingStore() {
-  auto i_this = reinterpret_cast<const i::BackingStore*>(this);
-  i_this->~BackingStore();  // manually call internal destructor
-}
-
 void* v8::BackingStore::Data() const {
   return reinterpret_cast<const i::BackingStore*>(this)->buffer_start();
 }
