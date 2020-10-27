@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e40a6b1_f18ef7b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2020-10-27T21:02:48Z",
+      "side": 1,
+      "message": "Not suggesting we should complicate the code, but an alternative maybe to use an LAY which provides up to +/- 20 bits signed disp before VLBR and VSTBR.    ",
+      "revId": "0122af03b01c034935026f392dd44f115b50fcbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
