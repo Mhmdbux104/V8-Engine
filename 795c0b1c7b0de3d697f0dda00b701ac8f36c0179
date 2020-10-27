@@ -52,6 +52,24 @@
       "parentUuid": "7fa3f845_70c9a9c5",
       "revId": "795c0b1c7b0de3d697f0dda00b701ac8f36c0179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f31e018_dba96862",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-27T17:27:21Z",
+      "side": 0,
+      "message": "(I looked at some of the uses and haven\u0027t found any issue so far. But I think just having a comment wouldn\u0027t be good enough, we really should make clear what\u0027s going on by renaming the methods to something like ResolvedValue() or UnwrappedValue() instead of just Value() etc., also for the subclasses.)",
+      "parentUuid": "a8cfcfc9_77d24300",
+      "revId": "795c0b1c7b0de3d697f0dda00b701ac8f36c0179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
