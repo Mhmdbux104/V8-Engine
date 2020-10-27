@@ -390,7 +390,9 @@ void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
           code->kind() == CodeKind::TURBOFAN));
   DCHECK(vector->optimization_marker() == OptimizationMarker::kNone ||
          vector->optimization_marker() ==
-             OptimizationMarker::kInOptimizationQueue);
+             OptimizationMarker::kInOptimizationQueue ||
+         vector->optimization_marker() ==
+             OptimizationMarker::kCompileOptimized);
   vector->set_maybe_optimized_code(HeapObjectReference::Weak(*code));
   int32_t state = vector->flags();
   state = OptimizationTierBits::update(state, GetTierForCodeKind(code->kind()));
