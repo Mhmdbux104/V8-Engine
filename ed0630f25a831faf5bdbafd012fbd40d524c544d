@@ -80,6 +80,30 @@
       },
       "revId": "ed0630f25a831faf5bdbafd012fbd40d524c544d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13dbebe1_bdc27832",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5437,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2020-10-27T08:32:58Z",
+      "side": 1,
+      "message": "Never mind this. Empty handle is converted to exception sentinel later.",
+      "parentUuid": "0957e78f_b32ada2d",
+      "range": {
+        "startLine": 5435,
+        "startChar": 0,
+        "endLine": 5437,
+        "endChar": 5
+      },
+      "revId": "ed0630f25a831faf5bdbafd012fbd40d524c544d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
