@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac9e42a_9b2fccaf",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3826,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2020-10-27T13:12:19Z",
+      "side": 1,
+      "message": "nit: pre-increment to match other loops in this file",
+      "range": {
+        "startLine": 3826,
+        "startChar": 59,
+        "endLine": 3826,
+        "endChar": 62
+      },
+      "revId": "9d8b3cbde3cb20cf10de79cb72ca0ace1ac7b7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
