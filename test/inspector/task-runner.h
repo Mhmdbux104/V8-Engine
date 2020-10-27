@@ -17,7 +17,10 @@
 #include "src/utils/vector.h"
 #include "test/inspector/isolate-data.h"
 
-class TaskRunner : public v8::base::Thread {
+namespace v8 {
+namespace internal {
+
+class V8_EXPORT_PRIVATE TaskRunner : public v8::base::Thread {
  public:
   class Task {
    public:
@@ -68,5 +71,8 @@ class TaskRunner : public v8::base::Thread {
 
   DISALLOW_COPY_AND_ASSIGN(TaskRunner);
 };
+
+}  // namespace internal
+}  // namespace v8
 
 #endif  //  V8_TEST_INSPECTOR_PROTOCOL_TASK_RUNNER_H_
