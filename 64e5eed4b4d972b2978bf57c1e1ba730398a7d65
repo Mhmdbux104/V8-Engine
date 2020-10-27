@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8329ec_1f17a833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-27T12:47:18Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "64e5eed4b4d972b2978bf57c1e1ba730398a7d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b8a71c8_7b19e9c7",
@@ -36,6 +53,53 @@
         "startChar": 5,
         "endLine": 293,
         "endChar": 27
+      },
+      "revId": "64e5eed4b4d972b2978bf57c1e1ba730398a7d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d732fdf_c25af69e",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-27T12:47:18Z",
+      "side": 1,
+      "message": "It is a bit tricky with mutable data here.\n\nI guess we could make the bit conservative: if it is 0, then we use this function, otherwise we know (?) that it has the back-ref.",
+      "parentUuid": "4b8a71c8_7b19e9c7",
+      "range": {
+        "startLine": 293,
+        "startChar": 5,
+        "endLine": 293,
+        "endChar": 27
+      },
+      "revId": "64e5eed4b4d972b2978bf57c1e1ba730398a7d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0de2c01_b1ff5947",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-27T12:47:18Z",
+      "side": 1,
+      "message": "I saw this code in other places. Is it worthwhile to define a helper for it to avoid duplication?",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 57
       },
       "revId": "64e5eed4b4d972b2978bf57c1e1ba730398a7d65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
