@@ -34,6 +34,24 @@
       "parentUuid": "2ae6aee1_87588e13",
       "revId": "a4449f261ad2b198617995470913b15bdbe82d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b2c4a3_7d489fe4",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-27T05:27:58Z",
+      "side": 1,
+      "message": "Thank you, fixed here: https://chromium-review.googlesource.com/c/v8/v8/+/2501281",
+      "parentUuid": "f6e0e9b5_70c2c6cc",
+      "revId": "a4449f261ad2b198617995470913b15bdbe82d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
