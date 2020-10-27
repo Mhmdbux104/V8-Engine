@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c348ef0f_02dc923f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-27T20:53:17Z",
+      "side": 1,
+      "message": "The rename from Value -\u003e ResolvedValue is very noisy. The interesting PS to review is Base .. Patchset 6. PS7 is all mechanical renaming.",
+      "revId": "53c922274fc918e95e4a8022ec38cc16885572b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

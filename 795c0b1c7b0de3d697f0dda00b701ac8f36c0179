@@ -88,6 +88,24 @@
       "parentUuid": "8f31e018_dba96862",
       "revId": "795c0b1c7b0de3d697f0dda00b701ac8f36c0179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066c4d01_bee8ce5a",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-27T20:53:17Z",
+      "side": 0,
+      "message": "I\u0027ve taken your suggestion and renamed Value() to ResolvedValue().",
+      "parentUuid": "7333fcc1_1772eedd",
+      "revId": "795c0b1c7b0de3d697f0dda00b701ac8f36c0179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
