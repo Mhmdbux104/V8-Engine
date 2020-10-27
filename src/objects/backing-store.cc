@@ -700,7 +700,7 @@ void GlobalBackingStoreRegistry::Unregister(BackingStore* backing_store) {
   base::MutexGuard scope_lock(&impl()->mutex_);
   const auto& result = impl()->map_.find(backing_store->buffer_start());
   if (result != impl()->map_.end()) {
-    DCHECK(!result->second.lock());
+    DCHECK(result->second.use_count() == 0);
     impl()->map_.erase(result);
   }
   backing_store->globally_registered_ = false;
