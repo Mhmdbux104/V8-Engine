@@ -51,6 +51,24 @@
       "parentUuid": "7cab798e_a2b3c6f8",
       "revId": "64cb1d56d6846e97c6af4bb3b4f3c1d65907af4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7f4f83_0f8ac6c5",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2149,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-27T05:21:56Z",
+      "side": 1,
+      "message": "Done.\n\nRe clobbering registers, that sounds like a good idea. I filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d11067 to track this, but won\u0027t have time to work on this myself.",
+      "parentUuid": "6182fed6_f8c79e14",
+      "revId": "64cb1d56d6846e97c6af4bb3b4f3c1d65907af4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
