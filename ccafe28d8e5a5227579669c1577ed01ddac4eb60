@@ -134,6 +134,30 @@
       },
       "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b0306b_73c5fd71",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 11002,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-27T12:12:40Z",
+      "side": 1,
+      "message": "T and U are JS objects and related by JS prototype-based inheritance. TracedReference just creates from either T or U, respectively. The casts from T to U and vice versa have the type checks (runtime) in them, so I think this should all be safe.\n\n(We have similar mechanisms for Local, PersistentBase, and so on.)",
+      "parentUuid": "ff884736_6e2acc84",
+      "range": {
+        "startLine": 11002,
+        "startChar": 15,
+        "endLine": 11002,
+        "endChar": 23
+      },
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
