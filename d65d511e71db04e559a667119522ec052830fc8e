@@ -1,0 +1,443 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c0a513_971c49de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "I think it\u0027s the right direction modulo the kNotFound re-encoding issue you mentioned.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be48d93_b912f127",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6998,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Here and in all other places, please name the locals and parameters of InternalIndex type \"entry\".",
+      "range": {
+        "startLine": 6998,
+        "startChar": 23,
+        "endLine": 6998,
+        "endChar": 28
+      },
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a6faff_ab7fb9ca",
+        "filename": "src/objects/internal-index.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "While you are here, please make this one const too.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39cc69da_7b58aad3",
+        "filename": "src/objects/js-collection-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Please split this into two lines and put a DCHECK in the middle that the result of Smi::ToInt() call is \u003e\u003d 0.",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fecabf_664d6f9e",
+        "filename": "src/objects/ordered-hash-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "This DCHECK is redundant since as_int() has it too.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6fec43_d7ce2bbc",
+        "filename": "src/objects/ordered-hash-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951da34c_1f5ddff0",
+        "filename": "src/objects/ordered-hash-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e67cc9a_a13a2bf8",
+        "filename": "src/objects/ordered-hash-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60825893_3e776ce1",
+        "filename": "src/objects/ordered-hash-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4042b150_ecbd4a06",
+        "filename": "src/objects/ordered-hash-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Please split this into two lines and put a DCHECK in the middle that the result of Smi::ToInt() call is \u003e\u003d 0.",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 47
+      },
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d132bc1_5ec4d661",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "We can workaround the problem below by introducing HashToEntryRaw() returning Smi. Fortunately, we don\u0027t have to decode the previous_entry value, we just need to copy it to the new location.",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 15
+      },
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716c2ad5_5afdbd35",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "How about\n for (InternalIndex old_entry : table-\u003eIterateEntries()) {\n\nor\n for (InternalIndex old_entry : InternalIndex::Range(nof + nod)) {",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 62
+      },
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d45475_69397def",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Same here: HashToEntryRaw()",
+      "range": {
+        "startLine": 401,
+        "startChar": 40,
+        "endLine": 401,
+        "endChar": 51
+      },
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60db22e_ff5d47db",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Same here: HashToEntryRaw()",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87cb5b5_a118f212",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Just entry.is_found().",
+      "range": {
+        "startLine": 501,
+        "startChar": 9,
+        "endLine": 501,
+        "endChar": 30
+      },
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64793e82_d6ed9690",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "It would be nice to migrate OrderedNameDictionaryHandler class to InternalIndex too.",
+      "range": {
+        "startLine": 1267,
+        "startChar": 62,
+        "endLine": 1267,
+        "endChar": 65
+      },
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11918d1b_567e67e6",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Please add DCHECK_LE(0, index).",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcd85fe_73f4ac91",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "entry.as_int() has this check already, let\u0027s drop this one.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a485836b_836bc36d",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Well, this is indeed unfortunate.\nThis function and the next one seem to be the part of implementation details and should not be a part of public API, so I think it might help if we rename them to XxxEntryRaw() and make them returning the read Smi value as is. And on the caller side keep comparing them with kNotFound value.\nThus iteration over the bucket chain will be as efficient as before but the public interface would still be nice.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2848acc_22a62ffa",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Please add DCHECK_LE(0, entry_int).",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef613cff_97246cc6",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba89807_93b4e172",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "Here and below: It\u0027s nicer to not use double negation, so just .is_found().",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41064ec_8ac72f82",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-27T23:20:38Z",
+      "side": 1,
+      "message": "While you are here, please remove this \"else\" to make the code look a bit nicer.",
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
