@@ -50,7 +50,7 @@ CAST_ACCESSOR(JSMapIterator)
 
 Object JSMapIterator::CurrentValue() {
   OrderedHashMap table = OrderedHashMap::cast(this->table());
-  int index = Smi::ToInt(this->index());
+  InternalIndex index(Smi::ToInt(this->index()));
   Object value = table.ValueAt(index);
   DCHECK(!value.IsTheHole());
   return value;
