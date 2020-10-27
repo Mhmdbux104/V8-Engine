@@ -34,6 +34,24 @@
       "parentUuid": "79723a37_b234a0ca",
       "revId": "795c0b1c7b0de3d697f0dda00b701ac8f36c0179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8cfcfc9_77d24300",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-27T16:14:21Z",
+      "side": 0,
+      "message": "Sure, I can take a look at doing it at the call sites and see the diff in readability.",
+      "parentUuid": "7fa3f845_70c9a9c5",
+      "revId": "795c0b1c7b0de3d697f0dda00b701ac8f36c0179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
