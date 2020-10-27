@@ -1931,6 +1931,36 @@ TEST(AllocateNameDictionary) {
   }
 }
 
+TEST(AllocateOrderedNameDictionary) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  const int kNumParams = 1;
+  CodeAssemblerTester asm_tester(isolate, kNumParams + 1);  // Include receiver.
+  CodeStubAssembler m(asm_tester.state());
+
+  {
+    auto capacity = m.Parameter<Smi>(1);
+    TNode<OrderedNameDictionary> result =
+        m.AllocateOrderedNameDictionary(m.SmiUntag(capacity));
+    m.Return(result);
+  }
+
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+
+  {
+    for (int i = 0; i < 256; i = i * 1.1 + 1) {
+      Handle<HeapObject> result = Handle<HeapObject>::cast(
+          ft.Call(handle(Smi::FromInt(i), isolate)).ToHandleChecked());
+      Handle<OrderedNameDictionary> dict =
+          OrderedNameDictionary::Allocate(isolate, i).ToHandleChecked();
+      // Both dictionaries should be memory equal.
+      int size = dict->Size();
+      CHECK_EQ(0, memcmp(reinterpret_cast<void*>(dict->address()),
+                         reinterpret_cast<void*>(result->address()), size));
+    }
+  }
+}
+
 TEST(PopAndReturnFromJSBuiltinWithStackParameters) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 
