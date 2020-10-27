@@ -56,6 +56,30 @@
       },
       "revId": "012c618aa8bd95577425fd0b15783262fcf01a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3848c9cd_4be55244",
+        "filename": "src/objects/code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-27T09:00:35Z",
+      "side": 1,
+      "message": "Almost - the instruction section still contains either an int3 or an actual trampoline to the off-heap section. See https://source.chromium.org/chromium/chromium/src/+/master:v8/src/builtins/builtins.cc;l\u003d347;drc\u003dd54901b51b1d0815d91524b6bd3e92101ae94bb2.\n\nThe metadata section is guaranteed to be empty.",
+      "parentUuid": "ad15aa6e_3955fb9c",
+      "range": {
+        "startLine": 117,
+        "startChar": 30,
+        "endLine": 117,
+        "endChar": 53
+      },
+      "revId": "012c618aa8bd95577425fd0b15783262fcf01a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
