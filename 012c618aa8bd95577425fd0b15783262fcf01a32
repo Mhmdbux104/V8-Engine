@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "012c618aa8bd95577425fd0b15783262fcf01a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5372562_4bce0d09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-27T08:57:39Z",
+      "side": 1,
+      "message": "Nice :)",
+      "revId": "012c618aa8bd95577425fd0b15783262fcf01a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad15aa6e_3955fb9c",
+        "filename": "src/objects/code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-27T08:57:39Z",
+      "side": 1,
+      "message": "just to make sure I understand correctly, the on-heap Code object will be something like this?\n\n```\n  //  +--------------------------+\n  //  |          header          |\n  //  +--------------------------+  \u003c-- raw_body_start()\n  //                                 \u003d\u003d raw_instruction_start()\n  //                                 \u003d\u003d raw_instruction_end()\n  //                                 \u003d\u003d raw_metadata_start()\n  //                                 \u003d\u003d raw_metadata_end()\n  //                                 \u003d\u003d raw_body_end()\n``",
+      "range": {
+        "startLine": 117,
+        "startChar": 30,
+        "endLine": 117,
+        "endChar": 53
+      },
+      "revId": "012c618aa8bd95577425fd0b15783262fcf01a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
