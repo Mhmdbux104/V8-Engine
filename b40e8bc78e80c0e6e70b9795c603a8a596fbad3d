@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ee14b9_31eef0f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-27T16:46:59Z",
+      "side": 1,
+      "message": "Michael PTAL\nThe fix is the modifications in pipeline.cc\nThe redness in the no cm bot is already in tip of tree (i.e. unrelated to this CL) and I filed a bug https://bugs.chromium.org/p/v8/issues/detail?id\u003d11070",
+      "revId": "b40e8bc78e80c0e6e70b9795c603a8a596fbad3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
