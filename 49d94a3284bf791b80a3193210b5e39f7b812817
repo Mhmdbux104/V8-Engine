@@ -51,6 +51,24 @@
       "parentUuid": "ef0212b3_57255a6a",
       "revId": "49d94a3284bf791b80a3193210b5e39f7b812817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f8f5e1_ebd42689",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-27T12:03:57Z",
+      "side": 1,
+      "message": "\u003e Interesting.. No I don\u0027t plan to fix this, please go ahead.\n\u003e \n\u003e Side-track: is there an easy way to determine double register counts for specific arm CPUs? For example, does the Cortex A53 have 16 or 32 double regs in 32-bit mode?\n\nIt\u0027s mandated with Arm v8, so all Cortex CPUs that also support 64-bit will have 32 D registers, so that covers A53 and beyond. I\u0027m afraid prior Cortex cores are v7 for which there isn\u0027t an easy way to know, a given core may be configured with or without.",
+      "parentUuid": "6aa38b1f_71e56086",
+      "revId": "49d94a3284bf791b80a3193210b5e39f7b812817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
