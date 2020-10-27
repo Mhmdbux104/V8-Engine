@@ -22,6 +22,30 @@
       },
       "revId": "9241942a1ebcd64925ae407a21bf52fa2b444c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7d6a76_e438eb50",
+        "filename": "src/compiler/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-27T15:34:17Z",
+      "side": 1,
+      "message": "We still get a dynamic error, so it\u0027s not really unsafe.\nThe reason is that Oddball has special handling above, so we shouldn\u0027t add it with \n\n#define MAKE_TORQUE_CLASS_TYPE(INSTANCE_TYPE, Name, name) case INSTANCE_TYPE:\n      TORQUE_DEFINED_INSTANCE_TYPE_LIST(MAKE_TORQUE_CLASS_TYPE)\n#undef MAKE_TORQUE_CLASS_TYPE\n\nbelow. And I expect us to add more types with special handling in the future. Introducing another annotation for this seems excessively complex for what we would gain. Especially since we already add classes to the effective default case automatically, we wouldn\u0027t even gain anything real from such an annotation.",
+      "parentUuid": "7cd633ff_28b561e5",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 331,
+        "endChar": 11
+      },
+      "revId": "9241942a1ebcd64925ae407a21bf52fa2b444c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
