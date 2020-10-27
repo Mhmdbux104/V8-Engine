@@ -16,6 +16,29 @@
       "message": "This is needed since Chrome Renderer processes may not be cross-origin-isolated when V8 is initially set up. This CL allows us to expose SABs later on in the process lifetime.",
       "revId": "e610a438046fa034665729f6dc3efbdd7e2efbf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0ffdf0_60ea3628",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9844,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-27T12:41:23Z",
+      "side": 1,
+      "message": "Will we actually ever have something else behind SetIsCrossOriginIsolated?",
+      "range": {
+        "startLine": 9844,
+        "startChar": 0,
+        "endLine": 9844,
+        "endChar": 41
+      },
+      "revId": "e610a438046fa034665729f6dc3efbdd7e2efbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
