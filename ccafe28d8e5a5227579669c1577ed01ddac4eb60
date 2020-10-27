@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "108ceb39_9e185fbf",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-27T13:46:30Z",
+      "side": 1,
+      "message": "Renamed the following:\nTracedReferenceBase \u003c- BasicTracedReference\u003cT\u003e \u003c- TracedReference\u003cT\u003e / TracedGlobal\u003cT\u003e",
+      "parentUuid": "ec8f49ba_e62278d1",
+      "range": {
+        "startLine": 831,
+        "startChar": 6,
+        "endLine": 831,
+        "endChar": 26
+      },
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e768a706_ee95a432",
@@ -222,6 +246,30 @@
       "side": 1,
       "message": "To summarize, are you saying that the situation I described where T and U are unrelated is not possible? If that\u0027s the case then I agree that this should be safe.\n\nBtw, for Persistent I don\u0027t think it\u0027s so clear since T and U can be unrelated. Should Persistent\u003cT\u003e and Persistent\u003cU\u003e that are both empty (point to nullptr) be considered equal? I\u0027m not sure. We might want to rethink it for Persistents.",
       "parentUuid": "c2b0306b_73c5fd71",
+      "range": {
+        "startLine": 11002,
+        "startChar": 15,
+        "endLine": 11002,
+        "endChar": 23
+      },
+      "revId": "ccafe28d8e5a5227579669c1577ed01ddac4eb60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f5f7a1_fc0c0276",
+        "filename": "include/v8.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 11002,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-27T13:46:30Z",
+      "side": 1,
+      "message": "I realized that we generally have type checks on the API when we \"set/move/copy\" stuff, we do not have the checks in place for operator\u003d\u003d and friends.\n\n\u003e Btw, for Persistent I don\u0027t think it\u0027s so clear since T and U can be unrelated. Should Persistent\u003cT\u003e and Persistent\u003cU\u003e that are both empty (point to nullptr) be considered equal? I\u0027m not sure. We might want to rethink it for Persistents.\n\nWell, that argument can go both ways, since they are equal in the sense that they do not have any value set :)\n\nIf this changes, it must change for all the types in PersistentBase, Eternal, Local, TracedReferenceBase because references may be converted in all directions.\n\nI think this can stay as is as it\u0027s compatible with all other handles.",
+      "parentUuid": "a297cb59_2bca7804",
       "range": {
         "startLine": 11002,
         "startChar": 15,
