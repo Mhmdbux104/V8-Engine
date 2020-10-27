@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af2ac69_b4e281ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Fantastic, thanks for the thorough review! I fixed up almost of your comments, and there will be future patches for more cleanup. ",
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ee3961_9cedd069",
@@ -48,6 +65,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "I dislike shadowing outer-scope variables (see line 1864). If renaming isn\u0027t great (for staying in sync with the DDI?), then maybe consider a helper function?\nSame in the next line.",
+      "range": {
+        "startLine": 1874,
+        "startChar": 8,
+        "endLine": 1874,
+        "endChar": 11
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16617f31_d24a3128",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1874,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "I pulled each of these 3 classes into a helper function to avoid shadowing the variables op0 and op1 here.",
+      "parentUuid": "30ee3961_9cedd069",
       "range": {
         "startLine": 1874,
         "startChar": 8,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406780f9_3626a149",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "619ca529_1c14bea2",
+      "range": {
+        "startLine": 1888,
+        "startChar": 38,
+        "endLine": 1888,
+        "endChar": 57
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48c7c057_26466747",
@@ -94,6 +159,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "Duplicate with `op1` (line 1875), is that intentional?",
+      "range": {
+        "startLine": 1893,
+        "startChar": 6,
+        "endLine": 1893,
+        "endChar": 29
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0387f4bd_99a22e9e",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Yes, to follow the naming used in \"F4.1.20 Advanced SIMD data-processing\" Advanced SIMD three registers of the same length, page F4-4226.\nAlthough it could be that they ran out of space and decided to name it o1 instead of op1.\nI will make it consistently use op1.",
+      "parentUuid": "48c7c057_26466747",
       "range": {
         "startLine": 1893,
         "startChar": 6,
@@ -129,6 +218,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "565b5aee_17b94609",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57f3e168_d1f76cf6",
+      "range": {
+        "startLine": 1929,
+        "startChar": 26,
+        "endLine": 1929,
+        "endChar": 39
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ab1c39b8_58dfbb1e",
         "filename": "src/diagnostics/arm/disasm-arm.cc",
         "patchSetId": 1
@@ -140,6 +253,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "I guess this intentionally doesn\u0027t use `sz` because the bits have different meaning here?",
+      "range": {
+        "startLine": 1966,
+        "startChar": 26,
+        "endLine": 1966,
+        "endChar": 45
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9beb1008_9f6e276b",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Not really, this is copied from the previous implementation, which probably didn\u0027t have \"sz\" defined. I can clean this up in a separate pass (future patch).",
+      "parentUuid": "ab1c39b8_58dfbb1e",
       "range": {
         "startLine": 1966,
         "startChar": 26,
@@ -173,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd86d5c_e4ba1cd3",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "This is an incorrect check, I removed it.",
+      "parentUuid": "9dc4a91f_3a2be254",
+      "range": {
+        "startLine": 2048,
+        "startChar": 37,
+        "endLine": 2048,
+        "endChar": 48
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ec1f039_3b5142db",
@@ -186,6 +347,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "here, too, please avoid shadowing if possible.",
+      "range": {
+        "startLine": 2059,
+        "startChar": 10,
+        "endLine": 2059,
+        "endChar": 13
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdefb02f_5cbe4198",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec1f039_3b5142db",
       "range": {
         "startLine": 2059,
         "startChar": 10,
@@ -219,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7016842a_109ee64d",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "renamed to esize, there\u0027s a bunch of duplication inside each opcode, I can clean those up in a future patch.",
+      "parentUuid": "a310b260_660f2cbf",
+      "range": {
+        "startLine": 2089,
+        "startChar": 42,
+        "endLine": 2089,
+        "endChar": 61
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "362ea9eb_f7012640",
@@ -232,6 +441,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "isn\u0027t this guaranteed to be 0, given lines 2076 and 2088?",
+      "range": {
+        "startLine": 2091,
+        "startChar": 50,
+        "endLine": 2091,
+        "endChar": 67
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfaeb38c_317593e4",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "oh the disassembly is wrong, we\u0027re not testing rev32 and rev16, I\u0027ll fix this, and add a test.",
+      "parentUuid": "362ea9eb_f7012640",
       "range": {
         "startLine": 2091,
         "startChar": 50,
@@ -265,6 +498,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef26664_c942aa50",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Yup, they call it \"u\" in that section.",
+      "parentUuid": "50416576_2924be45",
+      "range": {
+        "startLine": 2250,
+        "startChar": 11,
+        "endLine": 2250,
+        "endChar": 30
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b7d69de_90015e3e",
@@ -278,6 +535,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "\"The instructions specified by this encoding\"",
+      "range": {
+        "startLine": 2272,
+        "startChar": 11,
+        "endLine": 2272,
+        "endChar": 57
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3c202b_9a9c0b2d",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7d69de_90015e3e",
       "range": {
         "startLine": 2272,
         "startChar": 11,
@@ -313,6 +594,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "969c9779_8e0ef4a7",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "good catch, it should be shift by 1. Luckily (or unluckily) this doesn\u0027t play a bit role in disassembly (since we only check it for !\u003d 0, the incorrect shift gives the same result).",
+      "parentUuid": "d069f7f0_de8a1cef",
+      "range": {
+        "startLine": 2290,
+        "startChar": 31,
+        "endLine": 2290,
+        "endChar": 32
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e765c907_a8644228",
         "filename": "src/diagnostics/arm/disasm-arm.cc",
         "patchSetId": 1
@@ -324,6 +629,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "Optionally, you could express this branch-free as:\n\n  int imm7 \u003d (l \u003c\u003c 6) | instr-\u003eBits(21, 16);\n\nOf course performance doesn\u0027t matter here, you can choose which you find more readable.",
+      "range": {
+        "startLine": 2295,
+        "startChar": 10,
+        "endLine": 2295,
+        "endChar": 45
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2194ab64_f24ea5c1",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Cool! Fixed all cases.",
+      "parentUuid": "e765c907_a8644228",
       "range": {
         "startLine": 2295,
         "startChar": 10,
@@ -357,6 +686,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c7c25b_c2797cca",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26058857_9a32e39b",
+      "range": {
+        "startLine": 2308,
+        "startChar": 14,
+        "endLine": 2308,
+        "endChar": 18
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5930813_39edb3d5",
@@ -370,6 +723,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "another shadow. \n\nAlso, per lines 1864 and 2348 we already know that Bit(25) \u003d\u003d 0 here.",
+      "range": {
+        "startLine": 2350,
+        "startChar": 8,
+        "endLine": 2350,
+        "endChar": 11
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e5e8bb_a2b9a4ee",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5930813_39edb3d5",
       "range": {
         "startLine": 2350,
         "startChar": 8,
@@ -403,6 +780,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86d79b8_3a86e9e5",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2650d54e_39ff8a0a",
+      "range": {
+        "startLine": 2351,
+        "startChar": 4,
+        "endLine": 2351,
+        "endChar": 28
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27b5ab68_7e6b9cac",
@@ -416,6 +817,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "equivalent to: `!instr-\u003eBit(21)` (see comment on line 2350).",
+      "range": {
+        "startLine": 2371,
+        "startChar": 15,
+        "endLine": 2371,
+        "endChar": 41
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "090d3806_d7dc7d16",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "I\u0027ll keep this so it reads more closely with the decoding tables in the manual.\nAlso, this is Preload (immediate), fixed the comment on the line below.",
+      "parentUuid": "27b5ab68_7e6b9cac",
       "range": {
         "startLine": 2371,
         "startChar": 15,
@@ -449,6 +874,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97a2d85_9b7a679c",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599f662a_8f6fd7ee",
+      "range": {
+        "startLine": 2390,
+        "startChar": 8,
+        "endLine": 2390,
+        "endChar": 11
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2576de6_fc3ba085",
@@ -472,6 +921,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c127c8f_3ac5d51f",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2399,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Good suggestion, done!",
+      "parentUuid": "d2576de6_fc3ba085",
+      "range": {
+        "startLine": 2399,
+        "startChar": 8,
+        "endLine": 2399,
+        "endChar": 38
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c4bfa6d_4fe92da2",
@@ -485,6 +958,30 @@
       "writtenOn": "2020-10-26T19:55:02Z",
       "side": 1,
       "message": "More shadowing",
+      "range": {
+        "startLine": 2442,
+        "startChar": 8,
+        "endLine": 2442,
+        "endChar": 11
+      },
+      "revId": "d98008814e1217df74806f81c837c6f4f4d0e291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e36e53_73193637",
+        "filename": "src/diagnostics/arm/disasm-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2442,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-27T01:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c4bfa6d_4fe92da2",
       "range": {
         "startLine": 2442,
         "startChar": 8,
