@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fbbcd1_787962e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-27T17:00:29Z",
+      "side": 1,
+      "message": "PTAL. It\u0027s mostly the same cl with a minor fix in feedback-vector.cc: https://chromium-review.googlesource.com/c/v8/v8/+/2502871/1..4.\n\nWe should also expect CompileOptimized marker there because we sometimes re-mark the function for CompileOptimized even when we have triggered a concurrent compilation mostly from tests but also\nwhen we OSR a function, we re-mark it for non-concurrent compilation here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/runtime/runtime-compiler.cc;l\u003d367. \n\n",
+      "revId": "e02b3a4c98552d73cea018d6125cb0851cb5f5bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
