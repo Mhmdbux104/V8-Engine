@@ -80,6 +80,30 @@
       },
       "revId": "012c618aa8bd95577425fd0b15783262fcf01a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140fd1f2_8c584b39",
+        "filename": "src/objects/code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-27T09:02:48Z",
+      "side": 1,
+      "message": "Ah yes, right. Thanks!",
+      "parentUuid": "3848c9cd_4be55244",
+      "range": {
+        "startLine": 117,
+        "startChar": 30,
+        "endLine": 117,
+        "endChar": 53
+      },
+      "revId": "012c618aa8bd95577425fd0b15783262fcf01a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
