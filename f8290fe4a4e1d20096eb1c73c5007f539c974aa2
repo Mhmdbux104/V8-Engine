@@ -51,6 +51,24 @@
       "parentUuid": "0ee8af2c_3551e363",
       "revId": "f8290fe4a4e1d20096eb1c73c5007f539c974aa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "987e62e3_afa37717",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-27T15:34:48Z",
+      "side": 1,
+      "message": "I guess it doubles the number of events in the v8.wasm category ;)",
+      "parentUuid": "d4125631_a3c0b5ab",
+      "revId": "f8290fe4a4e1d20096eb1c73c5007f539c974aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
