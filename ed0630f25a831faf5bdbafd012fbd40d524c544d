@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb6ad06_1257dfa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-27T08:53:57Z",
+      "side": 1,
+      "message": "LGTM\n\nSeems like we should probably almost never call ToHandle in the runtime manually without returning immediately. 😊\nI\u0027ve seen some other places where we to ToHandle, maybe worth looking into it systematically again.\nA Symbol.toPrimtive property with side-effects might trigger unwanted execution.",
+      "revId": "ed0630f25a831faf5bdbafd012fbd40d524c544d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "544c7b6a_2095bbe6",
@@ -95,6 +112,30 @@
       "writtenOn": "2020-10-27T08:32:58Z",
       "side": 1,
       "message": "Never mind this. Empty handle is converted to exception sentinel later.",
+      "parentUuid": "0957e78f_b32ada2d",
+      "range": {
+        "startLine": 5435,
+        "startChar": 0,
+        "endLine": 5437,
+        "endChar": 5
+      },
+      "revId": "ed0630f25a831faf5bdbafd012fbd40d524c544d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ce204f_42164086",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5437,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-27T08:53:57Z",
+      "side": 1,
+      "message": "kNullMaybeHandle is good here, the runtime function uses  ASSIGN_RETURN_FAILURE_ON_EXCEPTION which does return the exception sentinel when an empty MaybeHandle is returned.",
       "parentUuid": "0957e78f_b32ada2d",
       "range": {
         "startLine": 5435,
