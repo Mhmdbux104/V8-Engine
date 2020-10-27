@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f49ff91b_1479f2ae",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4315,
+      "author": {
+        "id": 1447863
+      },
+      "writtenOn": "2020-10-27T14:07:21Z",
+      "side": 1,
+      "message": "Thanks, I think it worked.\n\nHow would I test that a regexp is fast? I couldn\u0027t find a js test that does something like this, or natives syntax to check it.  I\u0027ve found RegExpUtils::IsUnmodifiedRegExp.  Do you think I should call this from a new unittest? Or perhaps expose it via natives syntax?",
+      "parentUuid": "757fe1c4_f19a49f6",
+      "revId": "535342ea96639a43c10ff7d4e37fa66724ee3d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "647330bf_61c15f7d",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 21
