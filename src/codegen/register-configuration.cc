@@ -42,6 +42,9 @@ STATIC_ASSERT(RegisterConfiguration::kMaxFPRegisters >=
 STATIC_ASSERT(RegisterConfiguration::kMaxFPRegisters >=
               Simd128Register::kNumRegisters);
 
+// Callers on architectures other than arm expect this to be be constant
+// between compile- and runtime. Don't add more variability without making sure
+// it's safe and beneficial.
 static int get_num_allocatable_double_registers() {
   return
 #if V8_TARGET_ARCH_IA32
@@ -71,6 +74,9 @@ static int get_num_allocatable_double_registers() {
 
 #undef REGISTER_COUNT
 
+// Callers on architectures other than arm expect this to be be constant
+// between compile- and runtime. Don't add more variability without making sure
+// it's safe and beneficial.
 static const int* get_allocatable_double_codes() {
   return
 #if V8_TARGET_ARCH_ARM
