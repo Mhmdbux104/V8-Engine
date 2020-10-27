@@ -237,12 +237,24 @@ uc32 FlatStringReader::Get(int index) {
 template <typename Char>
 Char FlatStringReader::Get(int index) {
   DCHECK_EQ(is_one_byte_, sizeof(Char) == 1);
-  DCHECK(0 <= index && index <= length_);
-  if (sizeof(Char) == 1) {
-    return static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
-  } else {
-    return static_cast<Char>(static_cast<const uc16*>(start_)[index]);
+  DCHECK(0 <= index && index < length_);
+
+  Isolate* isolate;
+  bool not_in_ro_space = false;
+  if (str_) {
+    Handle<String> str(str_);
+    not_in_ro_space = GetIsolateFromHeapObject(*str, &isolate);
+    if (not_in_ro_space) isolate->string_access()->LockShared();
   }
+  Char result;
+  if (sizeof(Char) == 1) {
+    result = static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
+  } else {
+    result = static_cast<Char>(static_cast<const uc16*>(start_)[index]);
+  }
+
+  if (not_in_ro_space) isolate->string_access()->UnlockShared();
+  return result;
 }
 
 template <typename Char>
@@ -418,6 +430,10 @@ Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
 
 uint16_t String::Get(int index) {
   DCHECK(index >= 0 && index < length());
+  // TODO(solanes): Do this in a more elegant way?
+  Isolate* isolate;
+  const bool not_in_ro_space = GetIsolateFromHeapObject(*this, &isolate);
+  if (not_in_ro_space) isolate->string_access()->LockShared();
 
   class StringGetDispatcher : public AllStatic {
    public:
@@ -432,8 +448,11 @@ uint16_t String::Get(int index) {
     }
   };
 
-  return StringShape(*this)
-      .DispatchToSpecificType<StringGetDispatcher, uint16_t>(*this, index);
+  uint16_t result =
+      StringShape(*this).DispatchToSpecificType<StringGetDispatcher, uint16_t>(
+          *this, index);
+  if (not_in_ro_space) isolate->string_access()->UnlockShared();
+  return result;
 }
 
 void String::Set(int index, uint16_t value) {
