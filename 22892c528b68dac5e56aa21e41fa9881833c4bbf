@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f808d864_3de036ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T10:36:16Z",
+      "side": 1,
+      "message": "LGTM with some nits.",
+      "revId": "22892c528b68dac5e56aa21e41fa9881833c4bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecb5d1e_b39808e1",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T10:36:16Z",
+      "side": 1,
+      "message": "Should the IMPORTANT not live next to IsEnabled?",
+      "range": {
+        "startLine": 226,
+        "startChar": 19,
+        "endLine": 226,
+        "endChar": 20
+      },
+      "revId": "22892c528b68dac5e56aa21e41fa9881833c4bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef1f439_d83fef32",
+        "filename": "src/codegen/register-configuration.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T10:36:16Z",
+      "side": 1,
+      "message": "drop \"-\" and \"compile\" -\u003e \"build\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "22892c528b68dac5e56aa21e41fa9881833c4bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7bc10e_e9afbed2",
+        "filename": "src/codegen/register-configuration.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T10:36:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this means?",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "22892c528b68dac5e56aa21e41fa9881833c4bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a319d7_e15a291c",
+        "filename": "src/codegen/register-configuration.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T10:36:16Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "22892c528b68dac5e56aa21e41fa9881833c4bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cebadbe_ab7d6911",
+        "filename": "src/codegen/register-configuration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T10:36:16Z",
+      "side": 1,
+      "message": "delete \"-\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "22892c528b68dac5e56aa21e41fa9881833c4bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e2b603_8f2950e8",
+        "filename": "src/codegen/register-configuration.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-27T10:36:16Z",
+      "side": 1,
+      "message": "Arm (and below)",
+      "range": {
+        "startLine": 62,
+        "startChar": 49,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "revId": "22892c528b68dac5e56aa21e41fa9881833c4bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
