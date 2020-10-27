@@ -2483,6 +2483,22 @@ void Decoder::DecodeAdvancedSIMDElementOrStructureLoadStore(
     } else {
       Unknown(instr);
     }
+  } else if (op1 == 0b11) {
+    // Advanced SIMD load single structure to all lanes.
+    // vld1r(replicate) single element to all lanes
+    DCHECK_EQ(instr->Bits(11, 8), 0b1100);  // Type field.
+    int Vd = (instr->DValue() << 4) | instr->VdValue();
+    int Rn = instr->VnValue();
+    int Rm = instr->VmValue();
+    int size = instr->Bits(7, 6);
+    DCHECK_NE(0b11, size);
+    int type = instr->Bit(5) ? nlt_2 : nlt_1;
+    out_buffer_pos_ +=
+        SNPrintF(out_buffer_ + out_buffer_pos_, "vld1.%d ", (1 << size) << 3);
+    FormatNeonList(Vd, type);
+    DCHECK_EQ(0, instr->Bit(4));  // Alignment not supported.
+    Print(", ");
+    FormatNeonMemory(Rn, 0, Rm);
   } else if (op1 != 0b11) {
     // Advanced SIMD load/store single structure to one lane.
     int size = op1;  // size and op1 occupy the same bits in decoding.
