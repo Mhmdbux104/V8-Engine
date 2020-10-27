@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8953e881_9ae25305",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2020-10-27T15:26:22Z",
+      "side": 1,
+      "message": "nit: let\u0027s return nullptr here.",
+      "range": {
+        "startLine": 186,
+        "startChar": 11,
+        "endLine": 186,
+        "endChar": 13
+      },
+      "revId": "bf32f0df9b761ab738a7cde9bde2948dc823d718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
