@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e344183_eee03e56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1459972
+      },
+      "writtenOn": "2020-10-27T15:35:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2469e270_4238bd47",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 74
+      },
+      "revId": "68f58b427105b2f6e9bb091fe33ecb35a4d10d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b526bcce_6a458cd4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d077ddf9_93d18eeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1459972
+      },
+      "writtenOn": "2020-10-27T15:35:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b526bcce_6a458cd4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 82
+      },
+      "revId": "68f58b427105b2f6e9bb091fe33ecb35a4d10d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "633139b1_98e4bd0e",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-10-27T15:18:41Z",
       "side": 1,
       "message": "I think this could also be the first thing that clientMirror does, then everything would be in one place, what do you think?",
+      "range": {
+        "startLine": 1823,
+        "startChar": 3,
+        "endLine": 1828,
+        "endChar": 12
+      },
+      "revId": "68f58b427105b2f6e9bb091fe33ecb35a4d10d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3286dbfc_e5378424",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1459972
+      },
+      "writtenOn": "2020-10-27T15:35:37Z",
+      "side": 1,
+      "message": "I agree, better to keep this logic in one place.",
+      "parentUuid": "633139b1_98e4bd0e",
       "range": {
         "startLine": 1823,
         "startChar": 3,
