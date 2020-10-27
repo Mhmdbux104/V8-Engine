@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b19509_a67e3eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T14:13:44Z",
+      "side": 1,
+      "message": "LGTM, thanks for the great work!",
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0673bcdc_83576bc7",
+        "filename": "src/objects/all-objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T14:13:44Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c078ce_31fa8c82",
+        "filename": "src/objects/all-objects-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T14:13:44Z",
+      "side": 1,
+      "message": "Is all-objects-inl.h supposed to contain all the objects in src/objects/ and do new object files need to be added here? If so, please add a short comment for that.",
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0a167e_6c048cb6",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T14:13:44Z",
+      "side": 1,
+      "message": "Imho this doesn\u0027t really belong into a \"BeginGeneratedFiles()\" function. I\u0027m okay with leaving it there, but please consider if there is a better place for this.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b96227_e996bca2",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T14:13:44Z",
+      "side": 1,
+      "message": "I appreciate using block scopes to structure this function.\nnit: How about a 1-line comment above each block about what the block is doing, e.g.\n// Write all #include statements to *-tq.cc files.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 5
+      },
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c06a4c5_a8a2253e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3719,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-27T14:13:44Z",
+      "side": 1,
+      "message": "I think we should use a different name here. \"IsScriptNotInlined()\", \"IsAllocationSiteNotInlined()\", and some others (where Inlined could make some sense?) can be confusing. What about something like \"IsXyz_NonInlined()\", or, if those are only used by generated stuff for DCHECKS and such, just keeping IsXyz() and moving it to a private namespace/scope?",
+      "range": {
+        "startLine": 3719,
+        "startChar": 34,
+        "endLine": 3719,
+        "endChar": 75
+      },
+      "revId": "d78324838b75c4d86ce48e0a1d9f527bfb490b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
