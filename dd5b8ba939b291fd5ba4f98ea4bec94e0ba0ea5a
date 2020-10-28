@@ -103,6 +103,30 @@
       },
       "revId": "dd5b8ba939b291fd5ba4f98ea4bec94e0ba0ea5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760dd24c_c0ba0c15",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-28T08:50:18Z",
+      "side": 1,
+      "message": "Reason: We currently do not allow directly referencing anything but Local\u003c\u003e. We actually cannot deref TracedReferenceBase properly because we do not have a concrete type. If we pass TracedReferenceBase here we need to create another Local\u003cValue\u003e in case class_id matches.\n\nMaybe that one handle doesn\u0027t matter too much.",
+      "parentUuid": "067b3663_6eff1080",
+      "range": {
+        "startLine": 814,
+        "startChar": 28,
+        "endLine": 815,
+        "endChar": 35
+      },
+      "revId": "dd5b8ba939b291fd5ba4f98ea4bec94e0ba0ea5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
