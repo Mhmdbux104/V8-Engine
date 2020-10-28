@@ -47,9 +47,11 @@ class SimplifiedLoweringTest : public GraphTest {
       typer.Run();
     }
 
+    // TODO(mythria): Pass the correct CallDescriptor here based on the
+    // num_parameters passed.
     SimplifiedLowering lowering(
         jsgraph(), broker(), zone(), source_positions(), node_origins(),
-        PoisoningMitigationLevel::kDontPoison, tick_counter());
+        PoisoningMitigationLevel::kDontPoison, tick_counter(), nullptr);
     lowering.LowerAllNodes();
   }
 
