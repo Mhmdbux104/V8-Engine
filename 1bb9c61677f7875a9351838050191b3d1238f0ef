@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07972be_f8c56346",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-28T01:08:28Z",
+      "side": 1,
+      "message": "Removed and inlined in JSGenericLowering.",
+      "parentUuid": "eb495beb_87b543ad",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "478be60e_4aaf4571",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c54729_0d5165e1",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-28T01:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478be60e_4aaf4571",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e253e555_f08c6ecf",
@@ -65,6 +101,24 @@
       "writtenOn": "2020-10-27T17:05:58Z",
       "side": 1,
       "message": "Please keep sorted.",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8e1b3f_5f64904c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-28T01:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e253e555_f08c6ecf",
       "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b2c370_71611434",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-28T01:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d722890b_c7e97afa",
+      "range": {
+        "startLine": 775,
+        "startChar": 30,
+        "endLine": 775,
+        "endChar": 33
+      },
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d1764c1_a9dda28b",
@@ -105,6 +183,30 @@
       "writtenOn": "2020-10-27T17:11:14Z",
       "side": 1,
       "message": "Maybe we just call this ThrowIfNotSuperConstructor ?",
+      "range": {
+        "startLine": 2746,
+        "startChar": 17,
+        "endLine": 2746,
+        "endChar": 57
+      },
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb28300_e600e795",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-28T01:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d1764c1_a9dda28b",
       "range": {
         "startLine": 2746,
         "startChar": 17,
@@ -164,6 +266,24 @@
       "side": 1,
       "message": "Just to check, do we ever call this function from TurboFan? If we do then this won\u0027t be guaranteed to work since TurboFan can inline functions, and the function on the stack would be the outer one, while we might be calling ThrowNotSuperConstructor from the inner inlined function.\n\nI just checked, looks like we do call the function from TurboFan code, so this could be wrong if there is inining.  What you could do to avoid this is keep the runtime function as having a function argument, but rather than adding an extra bytecode operand, simply read the JSFunction directly in interpreter-generator using:\n  TNode\u003cJSFunction\u003e closure \u003d CAST(LoadRegister(Register::function_closure()));\n\nwe do this in a bunch of other places in the interpreter.",
       "parentUuid": "e9634553_e217316f",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6825d3_d6ec5bec",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2020-10-28T01:08:28Z",
+      "side": 1,
+      "message": "Oh nice, I didn\u0027t know about function_closure, thanks!\n\nThough I\u0027m surprised that JavaScriptFrameIterator can\u0027t unpack inlined frames. How does Error.stack generate the correct stack traces then?",
+      "parentUuid": "ed9f9f93_d000ee30",
       "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
