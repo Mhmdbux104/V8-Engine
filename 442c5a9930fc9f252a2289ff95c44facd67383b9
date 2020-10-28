@@ -51,6 +51,24 @@
       "message": "LGTM. Is it possible though to add a test for this? What would it take to make the fuzzer find such problems?",
       "revId": "442c5a9930fc9f252a2289ff95c44facd67383b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40855e8_d861a56a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-28T06:37:27Z",
+      "side": 1,
+      "message": "There is this test [0] that does a pretty good job of catching this.\n\nWhen running locally on ia32.debug [1] it almost always segfaults. However, we don\u0027t test this configuration on our bots (we have --no-enable-avx but only 64-bit, I filed https://crbug.com/v8/11072 to request for a 32-bit version)\n\nRunning locally on x64.debug doesn\u0027t reproduce this, I suspect because we have been fixing up cases as we encountered them, and we look at x64 more. And also all the arch shuffles on x64 require regs for both operands (see [2]).\n\nI guess another reason why our fuzzers don\u0027t catch this is because we have so many instructions, whereas the test I linked above will only exercise the shuffles.\n\n[0] https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/wasm/test-run-wasm-simd.cc;l\u003d3114;drc\u003d9124b7f97374bb1c6397889754ca14648e56e4d3\n[1] out/ia32.debug/cctest test-run-wasm-simd/RunWasm_S8x16MultiShuffleFuzz_turbofan --random-seed\u003d-131322466 --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner --no-enable-avx\n[2] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/backend/x64/instruction-selector-x64.cc;l\u003d3297;drc\u003d165a7ad6db1526bc9c08d8f4476142feb33de339",
+      "parentUuid": "1ea2a12c_992bf2da",
+      "revId": "442c5a9930fc9f252a2289ff95c44facd67383b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
