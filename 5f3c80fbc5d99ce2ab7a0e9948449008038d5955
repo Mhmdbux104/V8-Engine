@@ -33,6 +33,24 @@
       "message": "Please remove the is_constructor condition here now. That makes it clearer that the semantics of this operator is now simply a \"get prototype of a JSObject\" and might enable some further optimization.\n\nI will think about merging the handling of JSGetSuperConstructor with that of prototype loads via Object.getPrototypeOf and foo.__proto__ (see ReduceObjectGetPrototype in JSCallReducer).",
       "revId": "5f3c80fbc5d99ce2ab7a0e9948449008038d5955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "952c6da6_7ea9520a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-28T14:53:01Z",
+      "side": 1,
+      "message": "To be clear: that last sentence is about future work, not your CL.",
+      "parentUuid": "cd659870_72991bb8",
+      "revId": "5f3c80fbc5d99ce2ab7a0e9948449008038d5955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
