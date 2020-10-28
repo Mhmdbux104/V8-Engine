@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016050f2_e8f94607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-28T15:44:39Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nI am fine with leaving the DCHECK comment fix for a follow-up, but please remember to do it.",
+      "revId": "1fc203370b850190736d43c3ef431825b4a8d34a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

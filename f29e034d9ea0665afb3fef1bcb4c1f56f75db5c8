@@ -343,6 +343,30 @@
       },
       "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68739be9_fe347a79",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-28T15:44:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82daa0de_cbcad28a",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 25
+      },
+      "revId": "f29e034d9ea0665afb3fef1bcb4c1f56f75db5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
