@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2929f1b4_46ad96a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-28T23:32:00Z",
+      "side": 1,
+      "message": "This was reverted due to failures, but the failures are not due to this change, but because of CI changes to add --no-enable-avx to ia32 bot. See https://bugs.chromium.org/p/v8/issues/detail?id\u003d11072#c6\n\nThe CQ dry run (and optional bot) will confirm this.",
+      "revId": "4a3cf4bc1eef5acd0a079ff211bf5ad06edf3842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
