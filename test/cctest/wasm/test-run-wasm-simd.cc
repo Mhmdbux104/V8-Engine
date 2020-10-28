@@ -3791,7 +3791,7 @@ void RunLoadLaneTest(TestExecutionTier execution_tier, LowerSimd lower_simd,
 
   constexpr int lanes_s = kSimd128Size / sizeof(T);
   constexpr int mem_index = 16;  // Load from mem index 16 (bytes).
-  constexpr int splat_value = 33;
+  constexpr byte splat_value = 33;
   T sentinel = T{-1};
 
   T* memory;
