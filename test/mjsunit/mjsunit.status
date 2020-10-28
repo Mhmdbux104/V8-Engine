@@ -1282,6 +1282,7 @@
   'wasm/*': [SKIP],
   # Investigate (IsScript).
   'harmony/import-from-compilation-errored': [SKIP],
+  'tools/processor': [SKIP],
   'harmony/private-fields-special-object': [SKIP],
   # Skip, since import errors since they refer to the script via debug symbols
   'harmony/import-from-instantiation-errored': [SKIP],
