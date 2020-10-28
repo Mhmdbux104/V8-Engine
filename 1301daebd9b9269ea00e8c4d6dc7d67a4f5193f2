@@ -16,6 +16,24 @@
       "message": "Thanks for fixing! How hard would it be to add more deterministic test coverage that could have caught this case?",
       "revId": "1301daebd9b9269ea00e8c4d6dc7d67a4f5193f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36777668_e0ec2c5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2020-10-28T13:00:05Z",
+      "side": 1,
+      "message": "Interesting question -- I think to guarantee catching something like this, we\u0027d need a heavyweight write barrier stress mode that, e.g., makes every GC a full evacuation of all pages, and runs a full incremental slot recording mark immediately after the evacuation (forcing all sets after it to either trigger the write barrier, or miss it). I\u0027m not sure we have the resources for a test like that.",
+      "parentUuid": "91b86fbd_23c276f2",
+      "revId": "1301daebd9b9269ea00e8c4d6dc7d67a4f5193f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
