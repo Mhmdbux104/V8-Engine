@@ -16,6 +16,24 @@
       "message": "neis@: I had initially tried to make this Operator::kEliminatable, since it can\u0027t deopt or throw. However, that ended up eliminating the the control input, which in turn meant I didn\u0027t have a control node to pass to the LoadField lowering in JSGenericInlining. Should it be kEliminatable?",
       "revId": "1bc60fbe1064ea228e340a0d8ec1f248f367a0e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83ed01c_604d5215",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-28T11:38:43Z",
+      "side": 1,
+      "message": "It should ... but it can\u0027t for the reason you mentioned :D\nIt\u0027s fine to not mark it as NoDeopt. JS operators are all declared following the same scheme but it doesn\u0027t always fit. An alternative would be to make that operator a simplified operator.",
+      "parentUuid": "957296ee_9774f553",
+      "revId": "1bc60fbe1064ea228e340a0d8ec1f248f367a0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
