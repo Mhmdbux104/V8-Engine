@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1a3187_b86dd201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-28T02:19:32Z",
+      "side": 1,
+      "message": "+Adam since this is related to the crashes we\u0027re seeing due to unaligned loads https://crbug.com/1142528, shuffles are rarer so I think we will see this less. Nonetheless it might be good to get some canary coverage and then merge this onto 87.\n\n+Andreas to help review some of the logic changes here\n\n(Bill to cc as he will be OOO next few days and if we want this on 87 this should be merged soon.)",
+      "revId": "442c5a9930fc9f252a2289ff95c44facd67383b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
