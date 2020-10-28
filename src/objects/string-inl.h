@@ -24,6 +24,20 @@
 namespace v8 {
 namespace internal {
 
+// Creates a SharedMutexGuard of type kIsShared for the string access iff
+// {is_needed} is true.
+template <base::MutexSharedType kIsShared>
+class SharedMutexGuardIfNeeded {
+ public:
+  explicit SharedMutexGuardIfNeeded(Isolate* isolate, bool is_needed) {
+    DCHECK_IMPLIES(is_needed, isolate != nullptr);
+    if (is_needed) mutex_guard.emplace(isolate->string_access());
+  }
+
+ private:
+  base::Optional<base::SharedMutexGuard<kIsShared>> mutex_guard;
+};
+
 int String::synchronized_length() const {
   return base::AsAtomic32::Acquire_Load(
       reinterpret_cast<const int32_t*>(field_address(kLengthOffset)));
@@ -237,7 +251,16 @@ uc32 FlatStringReader::Get(int index) {
 template <typename Char>
 Char FlatStringReader::Get(int index) {
   DCHECK_EQ(is_one_byte_, sizeof(Char) == 1);
-  DCHECK(0 <= index && index <= length_);
+  DCHECK(0 <= index && index < length_);
+
+  Isolate* isolate = nullptr;
+  bool not_in_ro_space = false;
+  if (str_) {
+    Handle<String> str(str_);
+    not_in_ro_space = GetIsolateFromHeapObject(*str, &isolate);
+  }
+
+  SharedMutexGuardIfNeeded<base::kShared> scope(isolate, not_in_ro_space);
   if (sizeof(Char) == 1) {
     return static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
   } else {
@@ -418,6 +441,9 @@ Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
 
 uint16_t String::Get(int index) {
   DCHECK(index >= 0 && index < length());
+  Isolate* isolate;
+  const bool not_in_ro_space = GetIsolateFromHeapObject(*this, &isolate);
+  SharedMutexGuardIfNeeded<base::kShared> scope(isolate, not_in_ro_space);
 
   class StringGetDispatcher : public AllStatic {
    public:
