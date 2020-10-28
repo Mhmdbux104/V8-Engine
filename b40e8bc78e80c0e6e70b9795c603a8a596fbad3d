@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "be77e40b_d14c8fff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-28T10:06:37Z",
+      "side": 1,
+      "message": "This was the failure that triggered the speculative revert from what I can tell.",
+      "parentUuid": "f4208318_23f19faa",
+      "revId": "b40e8bc78e80c0e6e70b9795c603a8a596fbad3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f0ee14b9_31eef0f2",
