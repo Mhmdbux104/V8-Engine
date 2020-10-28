@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b86fbd_23c276f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-28T12:53:20Z",
+      "side": 1,
+      "message": "Thanks for fixing! How hard would it be to add more deterministic test coverage that could have caught this case?",
+      "revId": "1301daebd9b9269ea00e8c4d6dc7d67a4f5193f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
