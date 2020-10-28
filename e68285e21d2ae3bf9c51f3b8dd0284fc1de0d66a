@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f379ff32_1557be15",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-28T18:29:53Z",
+      "side": 0,
+      "message": "Drive-by fix: this is equivalent to ContributeToSweepingMain(0, 0, ...)",
+      "range": {
+        "startLine": 905,
+        "startChar": 4,
+        "endLine": 913,
+        "endChar": 5
+      },
+      "revId": "e68285e21d2ae3bf9c51f3b8dd0284fc1de0d66a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
