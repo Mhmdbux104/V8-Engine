@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469e41d7_c952bfa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-28T08:55:24Z",
+      "side": 1,
+      "message": "Leszek, tbr for reverting a minor part of the previous CL https://chromium-review.googlesource.com/c/v8/v8/+/2502334.",
+      "revId": "3547dcc9d59df4db06fa7002da8386c81d46f43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
