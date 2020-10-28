@@ -36,6 +36,29 @@
 namespace v8 {
 namespace internal {
 
+WasmCallReturnType WasmReturnTypeFromSignature(
+    const Signature<wasm::ValueType>* wasm_signature) {
+  if (wasm_signature->return_count() == 0) {
+    return WasmCallReturnType::kVoid;
+  } else {
+    DCHECK_EQ(wasm_signature->return_count(), 1);
+    wasm::ValueType return_type = wasm_signature->GetReturn(0);
+    switch (return_type.kind()) {
+      case wasm::ValueType::kI32:
+        return WasmCallReturnType::kI32;
+      case wasm::ValueType::kI64:
+        return WasmCallReturnType::kI64;
+      case wasm::ValueType::kF32:
+        return WasmCallReturnType::kF32;
+      case wasm::ValueType::kF64:
+        return WasmCallReturnType::kF64;
+      default:
+        DCHECK(false);
+        return WasmCallReturnType::kVoid;
+    }
+  }
+}
+
 // {FrameWriter} offers a stack writer abstraction for writing
 // FrameDescriptions. The main service the class provides is managing
 // {top_offset_}, i.e. the offset of the next slot to write to.
@@ -905,6 +928,7 @@ void Deoptimizer::DoComputeOutputFrames() {
         DoComputeConstructStubFrame(translated_frame, frame_index);
         break;
       case TranslatedFrame::kBuiltinContinuation:
+      case TranslatedFrame::kJSToWasmBuiltinContinuation:
         DoComputeBuiltinContinuation(translated_frame, frame_index,
                                      BuiltinContinuationMode::STUB);
         break;
@@ -1606,6 +1630,35 @@ Builtins::Name Deoptimizer::TrampolineForBuiltinContinuation(
   UNREACHABLE();
 }
 
+TranslatedValue Deoptimizer::TranslatedValueForWasmReturnType(
+    WasmCallReturnType wasm_call_return_type) {
+  switch (wasm_call_return_type) {
+    case WasmCallReturnType::kVoid:
+      return TranslatedValue::NewTagged(
+          &translated_state_, ReadOnlyRoots(isolate()).undefined_value());
+    case WasmCallReturnType::kI32:
+      return TranslatedValue::NewInt32(
+          &translated_state_,
+          (int32_t)input_->GetRegister(kReturnRegister0.code()));
+    case WasmCallReturnType::kI64:
+      return TranslatedValue::NewInt64(
+          &translated_state_,
+          (int64_t)input_->GetRegister(kReturnRegister0.code()));
+    case WasmCallReturnType::kF32:
+      return TranslatedValue::NewFloat(
+          &translated_state_,
+          Float32(*reinterpret_cast<float*>(
+              input_->GetDoubleRegister(kFPReturnRegisterWasm.code())
+                  .get_bits_address())));
+    case WasmCallReturnType::kF64:
+      return TranslatedValue::NewDouble(
+          &translated_state_,
+          input_->GetDoubleRegister(kFPReturnRegisterWasm.code()));
+    default:
+      UNREACHABLE();
+  }
+}
+
 // BuiltinContinuationFrames capture the machine state that is expected as input
 // to a builtin, including both input register values and stack parameters. When
 // the frame is reactivated (i.e. the frame below it returns), a
@@ -1667,6 +1720,21 @@ Builtins::Name Deoptimizer::TrampolineForBuiltinContinuation(
 void Deoptimizer::DoComputeBuiltinContinuation(
     TranslatedFrame* translated_frame, int frame_index,
     BuiltinContinuationMode mode) {
+  TranslatedFrame::iterator result_iterator = translated_frame->end();
+
+  bool is_js_to_wasm_builtin_continuation =
+      translated_frame->kind() == TranslatedFrame::kJSToWasmBuiltinContinuation;
+  if (is_js_to_wasm_builtin_continuation) {
+    // For JSToWasmBuiltinContinuations, add a TranslatedValue with the result
+    // of the Wasm call, extracted from the input FrameDescription.
+    // This TranslatedValue will be written in the output frame in place of the
+    // hole and we'll use ContinueToCodeStubBuiltin in place of
+    // ContinueToCodeStubBuiltinWithResult.
+    TranslatedValue result = TranslatedValueForWasmReturnType(
+        translated_frame->wasm_call_return_type());
+    translated_frame->Add(result);
+  }
+
   TranslatedFrame::iterator value_iterator = translated_frame->begin();
 
   const BailoutId bailout_id = translated_frame->node_id();
@@ -1697,6 +1765,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   for (int i = 0; i < register_parameter_count; ++i) {
     MachineType type = continuation_descriptor.GetParameterType(i);
     int code = continuation_descriptor.GetRegisterParameter(i).code();
+
     // Only tagged and int32 arguments are supported, and int32 only for the
     // arguments count on JavaScript builtins.
     if (type == MachineType::Int32()) {
@@ -1750,9 +1819,15 @@ void Deoptimizer::DoComputeBuiltinContinuation(
       frame_writer.PushTranslatedValue(value_iterator, "stack parameter");
     }
     if (frame_info.frame_has_result_stack_slot()) {
-      frame_writer.PushRawObject(
-          roots.the_hole_value(),
-          "placeholder for return result on lazy deopt\n");
+      if (is_js_to_wasm_builtin_continuation) {
+        frame_writer.PushTranslatedValue(result_iterator,
+                                         "return result on lazy deopt\n");
+      } else {
+        DCHECK_EQ(result_iterator, translated_frame->end());
+        frame_writer.PushRawObject(
+            roots.the_hole_value(),
+            "placeholder for return result on lazy deopt\n");
+      }
     }
   } else {
     // JavaScript builtin.
@@ -1847,7 +1922,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   frame_writer.PushRawObject(Smi::FromInt(output_frame_size_above_fp),
                              "frame height at deoptimization\n");
 
-  // The context even if this is a stub contininuation frame. We can't use the
+  // The context even if this is a stub continuation frame. We can't use the
   // usual context slot, because we must store the frame marker there.
   frame_writer.PushTranslatedValue(context_register_value,
                                    "builtin JavaScript context\n");
@@ -1900,7 +1975,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
     }
   }
 
-  CHECK_EQ(translated_frame->end(), value_iterator);
+  CHECK_EQ(result_iterator, value_iterator);
   CHECK_EQ(0u, frame_writer.top_offset());
 
   // Clear the context register. The context might be a de-materialized object
@@ -1916,10 +1991,13 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   // will build its own frame once we continue to it.
   Register fp_reg = JavaScriptFrame::fp_register();
   output_frame->SetRegister(fp_reg.code(), fp_value);
-
+  // For JSToWasmBuiltinContinuations use ContinueToCodeStubBuiltin, and not
+  // ContinueToCodeStubBuiltinWithResult because we don't want to overwrite the
+  // return value that we have already set.
   Code continue_to_builtin =
       isolate()->builtins()->builtin(TrampolineForBuiltinContinuation(
-          mode, frame_info.frame_has_result_stack_slot()));
+          mode, frame_info.frame_has_result_stack_slot() &&
+                    !is_js_to_wasm_builtin_continuation));
   if (is_topmost) {
     // Only the pc of the topmost frame needs to be signed since it is
     // authenticated at the end of the DeoptimizationEntry builtin.
@@ -2104,6 +2182,16 @@ void Translation::BeginBuiltinContinuationFrame(BailoutId bailout_id,
   buffer_->Add(height);
 }
 
+void Translation::BeginJSToWasmBuiltinContinuationFrame(
+    BailoutId bailout_id, int literal_id, unsigned height,
+    WasmCallReturnType return_type) {
+  buffer_->Add(JS_TO_WASM_BUILTIN_CONTINUATION_FRAME);
+  buffer_->Add(bailout_id.ToInt());
+  buffer_->Add(literal_id);
+  buffer_->Add(height);
+  buffer_->Add(static_cast<int>(return_type));
+}
+
 void Translation::BeginJavaScriptBuiltinContinuationFrame(BailoutId bailout_id,
                                                           int literal_id,
                                                           unsigned height) {
@@ -2280,6 +2368,7 @@ int Translation::NumberOfOperandsFor(Opcode opcode) {
     case BEGIN:
     case CONSTRUCT_STUB_FRAME:
     case BUILTIN_CONTINUATION_FRAME:
+    case JS_TO_WASM_BUILTIN_CONTINUATION_FRAME:
     case JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME:
     case JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH_FRAME:
       return 3;
@@ -2831,6 +2920,15 @@ TranslatedFrame TranslatedFrame::BuiltinContinuationFrame(
   return frame;
 }
 
+TranslatedFrame TranslatedFrame::JSToWasmBuiltinContinuationFrame(
+    BailoutId bailout_id, SharedFunctionInfo shared_info, int height,
+    WasmCallReturnType return_type) {
+  TranslatedFrame frame(kJSToWasmBuiltinContinuation, shared_info, height);
+  frame.node_id_ = bailout_id;
+  frame.return_type_ = return_type;
+  return frame;
+}
+
 TranslatedFrame TranslatedFrame::JavaScriptBuiltinContinuationFrame(
     BailoutId bailout_id, SharedFunctionInfo shared_info, int height) {
   TranslatedFrame frame(kJavaScriptBuiltinContinuation, shared_info, height);
@@ -2866,6 +2964,7 @@ int TranslatedFrame::GetValueCount() {
 
     case kConstructStub:
     case kBuiltinContinuation:
+    case kJSToWasmBuiltinContinuation:
     case kJavaScriptBuiltinContinuation:
     case kJavaScriptBuiltinContinuationWithCatch: {
       static constexpr int kTheContext = 1;
@@ -2958,6 +3057,25 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
       }
       return TranslatedFrame::BuiltinContinuationFrame(bailout_id, shared_info,
                                                        height);
+    }
+
+    case Translation::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME: {
+      BailoutId bailout_id = BailoutId(iterator->Next());
+      SharedFunctionInfo shared_info =
+          SharedFunctionInfo::cast(literal_array.get(iterator->Next()));
+      int height = iterator->Next();
+      WasmCallReturnType return_type =
+          static_cast<WasmCallReturnType>(iterator->Next());
+      if (trace_file != nullptr) {
+        std::unique_ptr<char[]> name = shared_info.DebugName().ToCString();
+        PrintF(trace_file, "  reading JS to Wasm builtin continuation frame %s",
+               name.get());
+        PrintF(trace_file,
+               " => bailout_id=%d, height=%d return_type=%d; inputs:\n",
+               bailout_id.ToInt(), height, return_type);
+      }
+      return TranslatedFrame::JSToWasmBuiltinContinuationFrame(
+          bailout_id, shared_info, height, return_type);
     }
 
     case Translation::JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME: {
@@ -3149,6 +3267,7 @@ int TranslatedState::CreateNextTranslatedValue(
     case Translation::JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME:
     case Translation::JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH_FRAME:
     case Translation::BUILTIN_CONTINUATION_FRAME:
+    case Translation::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME:
     case Translation::UPDATE_FEEDBACK:
       // Peeled off before getting here.
       break;

@@ -1578,6 +1578,7 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
                                       bool with_result) {
   const RegisterConfiguration* config(RegisterConfiguration::Default());
   int allocatable_register_count = config->num_allocatable_general_registers();
+
   if (with_result) {
     if (java_script_builtin) {
       // xmm0 is not included in the allocateable registers.
