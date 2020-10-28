@@ -34,6 +34,23 @@
       "parentUuid": "7a1a3187_b86dd201",
       "revId": "442c5a9930fc9f252a2289ff95c44facd67383b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea2a12c_992bf2da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-28T05:49:17Z",
+      "side": 1,
+      "message": "LGTM. Is it possible though to add a test for this? What would it take to make the fuzzer find such problems?",
+      "revId": "442c5a9930fc9f252a2289ff95c44facd67383b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
