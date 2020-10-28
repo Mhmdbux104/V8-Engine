@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801515c8_017d3504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-28T11:31:26Z",
+      "side": 1,
+      "message": "Addressed all comments, left the hint to also port OrderedNameDictionaryHandler and the small tables open, which I will have a look at next.",
+      "revId": "b847dcc90fa4e9eed49bf03d2505789609996c3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
