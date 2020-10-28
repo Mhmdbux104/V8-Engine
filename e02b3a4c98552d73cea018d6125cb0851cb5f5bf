@@ -16,6 +16,40 @@
       "message": "PTAL. It\u0027s mostly the same cl with a minor fix in feedback-vector.cc: https://chromium-review.googlesource.com/c/v8/v8/+/2502871/1..4.\n\nWe should also expect CompileOptimized marker there because we sometimes re-mark the function for CompileOptimized even when we have triggered a concurrent compilation mostly from tests but also\nwhen we OSR a function, we re-mark it for non-concurrent compilation here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/runtime/runtime-compiler.cc;l\u003d367. \n\n",
       "revId": "e02b3a4c98552d73cea018d6125cb0851cb5f5bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47ff6bd_c4978b0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-28T09:56:02Z",
+      "side": 1,
+      "message": "LGTM thanks.",
+      "revId": "e02b3a4c98552d73cea018d6125cb0851cb5f5bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e30d654_261c8442",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-28T09:56:02Z",
+      "side": 1,
+      "message": "Please add a TODO to remove kCompileOptimized from the allowed markers when setting code once we\u0027ve fixed cases where this can happen.",
+      "revId": "e02b3a4c98552d73cea018d6125cb0851cb5f5bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
