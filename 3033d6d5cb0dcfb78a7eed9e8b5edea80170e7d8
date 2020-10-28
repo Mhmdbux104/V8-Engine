@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b790e400_938a3080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-28T08:55:49Z",
+      "side": 1,
+      "message": "lgtm with comments, pls wait for final review from ishell@ before landing",
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863131c9_0a211ab5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-28T08:55:49Z",
+      "side": 1,
+      "message": "Nit: would be clearer to have them right at the start of the function, since they assert things about the parameter.",
+      "range": {
+        "startLine": 3395,
+        "startChar": 0,
+        "endLine": 3401,
+        "endChar": 75
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ef300d_477ef26d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3420,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-28T08:55:49Z",
+      "side": 1,
+      "message": "Can\u0027t tell from the variable name \"result_word\" what it means.\n\nWould\u0027ve suggested calling this \"data_start_address\", but you already use that name later for another thing. Some ideas: object_data_start_address, untagged_object, object_address, table_data_start_address, untagged_table, table_address.",
+      "range": {
+        "startLine": 3420,
+        "startChar": 17,
+        "endLine": 3420,
+        "endChar": 28
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0731e8e7_31342da2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-28T08:55:49Z",
+      "side": 1,
+      "message": "This assert is now unnecessary, given how you construct data_table_start_index.\n\nThe corresponding previous assert was asserting that CollectionType:: constants make sense.",
+      "range": {
+        "startLine": 3426,
+        "startChar": 0,
+        "endLine": 3430,
+        "endChar": 40
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5caf9790_4c1ad5ce",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3442,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-28T08:55:49Z",
+      "side": 1,
+      "message": "Ditto, unnecessary given how you construct fixed_array_length.",
+      "range": {
+        "startLine": 3440,
+        "startChar": 0,
+        "endLine": 3442,
+        "endChar": 46
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e85026c_0b89f391",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-10-28T08:55:49Z",
+      "side": 1,
+      "message": "This comment could be more useful; now it only describes the types which we can read from the code 😊\n\nIf you want, you could add typedefs for the function types, and in the comment describe briefly what they do and what the test does. Like \"Tests that the CSA allocation function csa_alloc and the \u003cinsert description here\u003e alloc return identical objects.\"",
+      "range": {
+        "startLine": 1905,
+        "startChar": 0,
+        "endLine": 1908,
+        "endChar": 16
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
