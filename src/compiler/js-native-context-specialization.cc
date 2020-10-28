@@ -372,7 +372,6 @@ Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
     ReplaceWithValue(node, value);
     return Replace(value);
   }
-
   return NoChange();
 }
 
