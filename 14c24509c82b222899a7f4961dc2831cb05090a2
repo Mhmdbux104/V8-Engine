@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cec8f2_7b6f2c8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-28T11:17:50Z",
+      "side": 1,
+      "message": "Why should detachedness not be queried in other cases?",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de21d5aa_067a48f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-28T11:17:50Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c136226_caa0b673",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-28T11:17:50Z",
+      "side": 1,
+      "message": "You never use this method. Do we need it?",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1a700d_8cf88a51",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-28T11:17:50Z",
+      "side": 1,
+      "message": "Why do we need the arguments? We set to nullptr regardless.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 66
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b76c7e_346cf7b5",
+        "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-28T11:17:50Z",
+      "side": 1,
+      "message": "nit: This part seems to repeat itself in all tests. I think we can encapsulate it in a scope that takes the name of the object as a ctor argument and can be queried to get a pointer to gc_w_js_ref.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 0
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3383b8af_43d7a91a",
+        "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-28T11:17:50Z",
+      "side": 1,
+      "message": "Can we use the Detachedness enum from v8-profiler.h to initialize these? It\u0027s on the api anyway and would be less fragile.",
+      "range": {
+        "startLine": 379,
+        "startChar": 53,
+        "endLine": 379,
+        "endChar": 54
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
