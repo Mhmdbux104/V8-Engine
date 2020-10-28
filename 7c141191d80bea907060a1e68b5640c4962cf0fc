@@ -22,6 +22,30 @@
       },
       "revId": "7c141191d80bea907060a1e68b5640c4962cf0fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc608122_dd92523e",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2020-10-28T12:18:38Z",
+      "side": 1,
+      "message": "Why do we multiply by num_runs_arg? What I understand here is that we are trying to check that most of the ticks that happened while \"foo\" was running end up inside \"api_func\"?\n\nWhen you implement the fix, we\u0027d expect that api_func has almost all ticks, and foo has very few. So you could check that foo_ticks is at most 10% of api_func_ticks?\n\nOtherwise this looks like a good approach. We might need to tweak this when you have your fix, as I\u0027m not sure if we will get two api_func nodes in the resulting profile or if they will be merged into one.",
+      "parentUuid": "46784b88_e8caf7ac",
+      "range": {
+        "startLine": 3888,
+        "startChar": 2,
+        "endLine": 3888,
+        "endChar": 10
+      },
+      "revId": "7c141191d80bea907060a1e68b5640c4962cf0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
