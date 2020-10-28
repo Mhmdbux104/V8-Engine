@@ -16,6 +16,23 @@
       "message": "Thanks! I fixed the test too now. I didn\u0027t realize we had a nice helper function on Linkage earlier.  PTAL. ",
       "revId": "560c72e84dd698faf1942d4a37c6777a43f84d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e916c5ff_f012eeba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-28T18:01:20Z",
+      "side": 1,
+      "message": "Still LGTM thanks.",
+      "revId": "560c72e84dd698faf1942d4a37c6777a43f84d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
