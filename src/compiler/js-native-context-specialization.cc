@@ -348,6 +348,7 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
 
 Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
     Node* node) {
+#if 0
   DCHECK_EQ(IrOpcode::kJSGetSuperConstructor, node->opcode());
   Node* constructor = NodeProperties::GetValueInput(node, 0);
 
@@ -372,7 +373,7 @@ Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
     ReplaceWithValue(node, value);
     return Replace(value);
   }
-
+#endif
   return NoChange();
 }
 
