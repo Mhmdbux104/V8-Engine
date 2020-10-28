@@ -286,6 +286,24 @@
       "parentUuid": "ed9f9f93_d000ee30",
       "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e274ee_c755dc57",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-28T10:21:14Z",
+      "side": 1,
+      "message": "AFAIK Error.stack generates correct stack traces by looking up the deoptimization data for the pc() on the frame, namely here: \nhttps://source.chromium.org/chromium/chromium/src/+/master:v8/src/execution/frames.cc;l\u003d1537?q\u003dSummarize\u0026ss\u003dchromium\n\nI don\u0027t think the code you had here would have done that, but I haven\u0027t looked too closely.",
+      "parentUuid": "1f6825d3_d6ec5bec",
+      "revId": "1bb9c61677f7875a9351838050191b3d1238f0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
