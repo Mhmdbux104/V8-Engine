@@ -354,6 +354,7 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
       // early so the second execution uses the already compiled OSR code and
       // the optimization occurs concurrently off main thread.
       if (!function->HasAvailableOptimizedCode() &&
+          !function->IsInOptimizationQueue() &&
           function->feedback_vector().invocation_count() > 1) {
         // If we're not already optimized, set to optimize non-concurrently on
         // the next call, otherwise we'd run unoptimized once more and
