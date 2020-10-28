@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f69ddf_140d4a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-28T11:18:13Z",
+      "side": 1,
+      "message": "I think I have finally found a reasonable way to manage lazy deoptimization! 😊 \n\nIn the end what we need to do in the Deoptimizer is just to store a TranslatedValue that represents the result (in Wasm native type) into the output frame. Once the result is there, rather than temporarily storing the hole, and writing then the actual result in ContinueToCodeStubBuiltinWithResult we can just use ContinueToCodeStubBuiltin.\n\nIn NotifyDeoptimized, Deoptimizer::MaterializeHeapObjects() is called that transforms the \u0027native\u0027 TranslatedValue into a Tagged object (Smi or HeapNumber).\nThe resulting code is MUCH simpler. No need to write a new JSToWasm-specific version of the NotifyDeoptimized trampoline and of ContinueToCodeStubBuiltinWithResult.\nThe actual lazy deoptimization builtin is just a few lines of CSA code.\n\nThis patchset supports x86 and x64, but as there is no platform-specific code it should be easy to extend this to other platform; the only platform-specific detail are the codes of the general register that contains the i32|i64 and the floating point register that contains the f32|f64 result of Wasm calls.\n\nPTAL, if this is ok I can start working on tests.\nThanks!!!\n\n",
+      "revId": "f51d6e631302d82bcaee43e8fddf19d46636b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

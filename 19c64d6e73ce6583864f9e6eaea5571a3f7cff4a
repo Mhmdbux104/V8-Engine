@@ -16,6 +16,24 @@
       "message": "Two minor points from me and again a nudge about tests - do you plan to add them as a separate CL?",
       "revId": "19c64d6e73ce6583864f9e6eaea5571a3f7cff4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd84118a_9bc02a40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-10-28T11:18:13Z",
+      "side": 1,
+      "message": "I definitely need to add tests in this CL. But since writing the code to handle lazy deoptimizations has been very laborious and complicated, I\u0027d like to complete that part before adding tests.",
+      "parentUuid": "08a71823_1228b93f",
+      "revId": "19c64d6e73ce6583864f9e6eaea5571a3f7cff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
