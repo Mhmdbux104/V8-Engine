@@ -26,9 +26,6 @@ extern class SourceTextModule extends Module {
   // SourceTextModuleInfo::module_requests.
   requested_modules: FixedArray;
 
-  // Script from which the module originates.
-  script: Script;
-
   // The value of import.meta inside of this module.
   // Lazily initialized on first access. It's the hole before first access and
   // a JSObject afterwards.

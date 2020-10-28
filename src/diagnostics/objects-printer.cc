@@ -1605,10 +1605,11 @@ void Module::ModulePrint(std::ostream& os) {  // NOLINT
 void SourceTextModule::SourceTextModulePrint(std::ostream& os) {  // NOLINT
   PrintHeader(os, "SourceTextModule");
   PrintModuleFields(*this, os);
-  os << "\n - origin: " << Brief(script().GetNameOrSourceURL());
+  Script script = GetScript();
+  os << "\n - origin: " << Brief(script.GetNameOrSourceURL());
   os << "\n - code: " << Brief(code());
   os << "\n - requested_modules: " << Brief(requested_modules());
-  os << "\n - script: " << Brief(script());
+  os << "\n - script: " << Brief(script);
   os << "\n - import_meta: " << Brief(import_meta());
   os << "\n";
 }
