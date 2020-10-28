@@ -16,6 +16,24 @@
       "message": "Does this need updating now that we want to provide the context to descriptionForValueSubtype?",
       "revId": "11078a0751bcaa422e476bf81f6f44f258a3e7a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8594b3_cb637081",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459972
+      },
+      "writtenOn": "2020-10-28T12:04:25Z",
+      "side": 1,
+      "message": "Yes, better to update it now.",
+      "parentUuid": "605193bb_e34a001a",
+      "revId": "11078a0751bcaa422e476bf81f6f44f258a3e7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
