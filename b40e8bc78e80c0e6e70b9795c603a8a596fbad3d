@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d31724eb_00c63533",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-28T10:28:09Z",
+      "side": 1,
+      "message": "I reverted due to a clusterfuzz bug. I could repro the failure before and checked that it was solved after the change.\nCCing you in that bug now.",
+      "parentUuid": "be77e40b_d14c8fff",
+      "revId": "b40e8bc78e80c0e6e70b9795c603a8a596fbad3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f0ee14b9_31eef0f2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
