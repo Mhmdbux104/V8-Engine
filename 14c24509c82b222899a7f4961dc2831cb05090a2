@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0d19350e_6d3795fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-28T11:52:15Z",
+      "side": 1,
+      "message": "No good reason: Currently in Blink we use a different set of APIs to iterate the handles and we filter upfront [1]. The fewer callbacks we have the faster the snapshot will be. \n\nAll of this is tailored to the web, so I think we can leave that as is.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/renderer/bindings/core/v8/v8_embedder_graph_builder.cc;l\u003d493;drc\u003d2aaf88ba67d2381d2bb4b9cddfba8f9d19604b1a;bpv\u003d1;bpt\u003d1?q\u003dv8_embedder_graph_builder.cc\u0026ss\u003dchromium",
+      "parentUuid": "51cec8f2_7b6f2c8a",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "de21d5aa_067a48f2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de61b9b_78fe72d3",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-28T11:52:15Z",
+      "side": 1,
+      "message": "As with all other callbacks: We should allow the embedder to remove it.",
+      "parentUuid": "2c136226_caa0b673",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db1a700d_8cf88a51",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-10-28T11:17:50Z",
       "side": 1,
       "message": "Why do we need the arguments? We set to nullptr regardless.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 66
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a46837_3235c1bd",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-28T11:52:15Z",
+      "side": 1,
+      "message": "We internally set nullptr but the embedder may use this parameter to pass in state it needs. We do this with other callbacks as well. In Blink we often get Isolate or ThreadState from such parameters.",
+      "parentUuid": "db1a700d_8cf88a51",
       "range": {
         "startLine": 73,
         "startChar": 4,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "637d96c0_e2991b89",
+        "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-28T11:52:15Z",
+      "side": 1,
+      "message": "Done: I created a JsTestScope to hold the JS related stuff and a helper function that sets up the wrapper/wrappable pair (feels weird in a scope). We can refine this in a followup.\n\nIt\u0027s probably useful to have unified-heap-utils.h provide a helper that sets up a complete JS/C++ pair that can be used.",
+      "parentUuid": "a0b76c7e_346cf7b5",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 0
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3383b8af_43d7a91a",
@@ -123,6 +219,30 @@
       "writtenOn": "2020-10-28T11:17:50Z",
       "side": 1,
       "message": "Can we use the Detachedness enum from v8-profiler.h to initialize these? It\u0027s on the api anyway and would be less fragile.",
+      "range": {
+        "startLine": 379,
+        "startChar": 53,
+        "endLine": 379,
+        "endChar": 54
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f91c037_25a0e9ba",
+        "filename": "test/unittests/heap/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-28T11:52:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3383b8af_43d7a91a",
       "range": {
         "startLine": 379,
         "startChar": 53,
