@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16728857_7e8fed5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-28T10:39:51Z",
+      "side": 1,
+      "message": "I was referring to the speculative revert.\n\n\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027\nReland \"[compiler] Replace Symbol with direct reads\"\n\nThis is a reland of d3b295fa52dc2e7e49e64d2f678bcd694f4a13df\n\nGot speculatively reverted in https://crrev.com/c/v8/v8/+/2403256 but\ndoesn\u0027t seem to have been causing the TSAN failures\n\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027\u0027",
+      "parentUuid": "d31724eb_00c63533",
+      "revId": "b40e8bc78e80c0e6e70b9795c603a8a596fbad3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f0ee14b9_31eef0f2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
