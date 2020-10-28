@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8729ef12_06e17b3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-28T09:28:35Z",
+      "side": 1,
+      "message": "Nit: Can you link here the CL that made it not SLOW?",
+      "revId": "8cc95d86791b8d0cbe43a005161e84125c56ef99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c4bb39_b2bc16f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-28T09:28:35Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "8cc95d86791b8d0cbe43a005161e84125c56ef99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
