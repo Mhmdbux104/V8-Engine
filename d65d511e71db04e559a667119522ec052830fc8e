@@ -632,6 +632,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1f2ab4_7c6fb82c",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-28T17:34:50Z",
+      "side": 1,
+      "message": "This is done here now:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2505720/1",
+      "parentUuid": "64793e82_d6ed9690",
+      "range": {
+        "startLine": 1267,
+        "startChar": 62,
+        "endLine": 1267,
+        "endChar": 65
+      },
+      "revId": "d65d511e71db04e559a667119522ec052830fc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11918d1b_567e67e6",
