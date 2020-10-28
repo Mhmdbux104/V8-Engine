@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26acf04d_8ac32768",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3549,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-28T02:44:30Z",
+      "side": 1,
+      "message": "Got it, I added a movapd at the end to restore \"mask\" from kScratchDoubleReg (which is unchanged).",
+      "parentUuid": "da530779_c4e0f03c",
+      "range": {
+        "startLine": 3549,
+        "startChar": 0,
+        "endLine": 3549,
+        "endChar": 57
+      },
+      "revId": "5ee30fd61ef3170acf3a92edddec628b090f7401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ea56ed1_30b8a35a",
