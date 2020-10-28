@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4e0567_092f9ea7",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2020-10-28T13:58:53Z",
+      "side": 1,
+      "message": "nit: You can always use the Set* method and pass nullptr as the callback.",
+      "parentUuid": "6de61b9b_78fe72d3",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "14c24509c82b222899a7f4961dc2831cb05090a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db1a700d_8cf88a51",
