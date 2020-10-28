@@ -294,6 +294,33 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
 
   if (function->shared().HasAsmWasmData()) return CrashUnlessFuzzing(isolate);
 
+  ConcurrencyMode concurrency_mode = ConcurrencyMode::kNotConcurrent;
+  if (args.length() == 2) {
+    CONVERT_ARG_HANDLE_CHECKED(Object, type, 1);
+    if (!type->IsString()) return CrashUnlessFuzzing(isolate);
+    if (Handle<String>::cast(type)->IsOneByteEqualTo(
+            StaticCharVector("concurrent")) &&
+        isolate->concurrent_recompilation_enabled()) {
+      concurrency_mode = ConcurrencyMode::kConcurrent;
+    }
+  }
+
+  if (function->IsInOptimizationQueue()) {
+    // When running tests we use %OptimizeFunctionOnNextCall to trigger
+    // optimizations at specific points. If we have already triggered an
+    // optimization fail here for tests.
+    CHECK(!FLAG_testing_d8_test_runner);
+
+    if (FLAG_trace_opt && concurrency_mode == ConcurrencyMode::kNotConcurrent) {
+      PrintF("[not manually marking ");
+      function->ShortPrint();
+      PrintF(
+          " for non-concurrent optimization as a concurrent optimization is in "
+          "progress]\n");
+    }
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
   if (FLAG_testing_d8_test_runner) {
     PendingOptimizationTable::MarkedForOptimization(isolate, function);
   }
@@ -307,16 +334,6 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
 
-  ConcurrencyMode concurrency_mode = ConcurrencyMode::kNotConcurrent;
-  if (args.length() == 2) {
-    CONVERT_ARG_HANDLE_CHECKED(Object, type, 1);
-    if (!type->IsString()) return CrashUnlessFuzzing(isolate);
-    if (Handle<String>::cast(type)->IsOneByteEqualTo(
-            StaticCharVector("concurrent")) &&
-        isolate->concurrent_recompilation_enabled()) {
-      concurrency_mode = ConcurrencyMode::kConcurrent;
-    }
-  }
   if (FLAG_trace_opt) {
     PrintF("[manually marking ");
     function->ShortPrint();
