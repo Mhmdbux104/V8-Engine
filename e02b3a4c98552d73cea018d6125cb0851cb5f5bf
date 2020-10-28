@@ -50,6 +50,24 @@
       "message": "Please add a TODO to remove kCompileOptimized from the allowed markers when setting code once we\u0027ve fixed cases where this can happen.",
       "revId": "e02b3a4c98552d73cea018d6125cb0851cb5f5bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ee8b30_24b34ed2",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2020-10-28T10:23:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e30d654_261c8442",
+      "revId": "e02b3a4c98552d73cea018d6125cb0851cb5f5bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
