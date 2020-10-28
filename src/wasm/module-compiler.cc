@@ -20,6 +20,7 @@
 #include "src/logging/counters.h"
 #include "src/logging/metrics.h"
 #include "src/objects/property-descriptor.h"
+#include "src/tasks/operations-barrier.h"
 #include "src/tasks/task-utils.h"
 #include "src/tracing/trace-event.h"
 #include "src/trap-handler/trap-handler.h"
@@ -79,24 +80,38 @@ enum class CompileStrategy : uint8_t {
   kDefault = kEager,
 };
 
-class CompilationStateImpl;
-
-class BackgroundCompileScope {
+template <class T>
+class TrackedPtr {
  public:
-  explicit BackgroundCompileScope(std::weak_ptr<NativeModule> native_module)
-      : native_module_(native_module.lock()) {}
+  class Guard {
+   public:
+    operator bool() const { return !!guard_; }
 
-  NativeModule* native_module() const {
-    DCHECK(native_module_);
-    return native_module_.get();
+    T* get() { return ptr_; }
+
+    T* operator->() { return ptr_; }
+    T& operator*() { return *ptr_; }
+
+   private:
+    friend class TrackedPtr;
+    Guard(T* ptr, OperationsBarrier::Guard guard)
+        : ptr_(ptr), guard_(std::move(guard)) {}
+    T* ptr_;
+    OperationsBarrier::Guard guard_;
+  };
+
+  TrackedPtr(T* ptr, std::weak_ptr<OperationsBarrier> barrier)
+      : ptr_(ptr), barrier_(barrier) {}
+
+  Guard TryLock() const {
+    auto shared_barrier = barrier_.lock();
+    if (!shared_barrier) return Guard(nullptr, {});
+    return Guard(ptr_, shared_barrier->TryLock());
   }
-  inline CompilationStateImpl* compilation_state() const;
-
-  bool cancelled() const;
 
  private:
-  // Keep the native module alive while in this scope.
-  std::shared_ptr<NativeModule> native_module_;
+  T* ptr_;
+  std::weak_ptr<OperationsBarrier> barrier_;
 };
 
 enum CompileBaselineOnly : bool {
@@ -640,7 +655,7 @@ class CompilationStateImpl {
   void PublishCode(Vector<std::unique_ptr<WasmCode>> codes);
 
   NativeModule* const native_module_;
-  std::weak_ptr<NativeModule> const native_module_weak_;
+  std::shared_ptr<OperationsBarrier> operations_barrier_;
   const CompileMode compile_mode_;
   const std::shared_ptr<Counters> async_counters_;
 
@@ -724,16 +739,6 @@ CompilationStateImpl* Impl(CompilationState* compilation_state) {
 }
 const CompilationStateImpl* Impl(const CompilationState* compilation_state) {
   return reinterpret_cast<const CompilationStateImpl*>(compilation_state);
-}
-
-CompilationStateImpl* BackgroundCompileScope::compilation_state() const {
-  DCHECK(native_module_);
-  return Impl(native_module_->compilation_state());
-}
-
-bool BackgroundCompileScope::cancelled() const {
-  return native_module_ == nullptr ||
-         Impl(native_module_->compilation_state())->cancelled();
 }
 
 void UpdateFeatureUseCounts(Isolate* isolate, const WasmFeatures& detected) {
@@ -1158,14 +1163,14 @@ void RecordStats(const Code code, Counters* counters) {
 enum CompilationExecutionResult : int8_t { kNoMoreUnits, kYield };
 
 CompilationExecutionResult ExecuteJSToWasmWrapperCompilationUnits(
-    std::weak_ptr<NativeModule> native_module, JobDelegate* delegate) {
+    TrackedPtr<NativeModule> native_module, JobDelegate* delegate) {
   std::shared_ptr<JSToWasmWrapperCompilationUnit> wrapper_unit = nullptr;
   int num_processed_wrappers = 0;
 
   {
-    BackgroundCompileScope compile_scope(native_module);
-    if (compile_scope.cancelled()) return kNoMoreUnits;
-    wrapper_unit = compile_scope.compilation_state()
+    auto native_module_scope = native_module.TryLock();
+    if (!native_module_scope) return kYield;
+    wrapper_unit = Impl(native_module_scope->compilation_state())
                        ->GetNextJSToWasmWrapperCompilationUnit();
     if (!wrapper_unit) return kNoMoreUnits;
   }
@@ -1175,13 +1180,13 @@ CompilationExecutionResult ExecuteJSToWasmWrapperCompilationUnits(
     wrapper_unit->Execute();
     ++num_processed_wrappers;
     bool yield = delegate && delegate->ShouldYield();
-    BackgroundCompileScope compile_scope(native_module);
-    if (compile_scope.cancelled()) return kNoMoreUnits;
+    auto native_module_scope = native_module.TryLock();
+    if (!native_module_scope) return kYield;
     if (yield ||
-        !(wrapper_unit = compile_scope.compilation_state()
+        !(wrapper_unit = Impl(native_module_scope->compilation_state())
                              ->GetNextJSToWasmWrapperCompilationUnit())) {
-      compile_scope.compilation_state()->OnFinishedJSToWasmWrapperUnits(
-          num_processed_wrappers);
+      Impl(native_module_scope->compilation_state())
+          ->OnFinishedJSToWasmWrapperUnits(num_processed_wrappers);
       return yield ? kYield : kNoMoreUnits;
     }
   }
@@ -1189,8 +1194,9 @@ CompilationExecutionResult ExecuteJSToWasmWrapperCompilationUnits(
 
 // Run by the {BackgroundCompileJob} (on any thread).
 CompilationExecutionResult ExecuteCompilationUnits(
-    std::weak_ptr<NativeModule> native_module, Counters* counters,
-    JobDelegate* delegate, CompileBaselineOnly baseline_only) {
+    TrackedPtr<NativeModule> native_module, WasmEngine* wasm_engine,
+    Counters* counters, JobDelegate* delegate,
+    CompileBaselineOnly baseline_only) {
   TRACE_EVENT0("v8.wasm", "wasm.ExecuteCompilationUnits");
 
   // Execute JS to Wasm wrapper units first, so that they are ready to be
@@ -1206,7 +1212,6 @@ CompilationExecutionResult ExecuteCompilationUnits(
   base::Optional<CompilationEnv> env;
   std::shared_ptr<WireBytesStorage> wire_bytes;
   std::shared_ptr<const WasmModule> module;
-  WasmEngine* wasm_engine;
   // Task 0 is any main thread (there might be multiple from multiple isolates),
   // worker threads start at 1 (thus the "+ 1").
   int task_id = delegate ? (int{delegate->GetTaskId()} + 1) : 0;
@@ -1219,13 +1224,12 @@ CompilationExecutionResult ExecuteCompilationUnits(
   // Preparation (synchronized): Initialize the fields above and get the first
   // compilation unit.
   {
-    BackgroundCompileScope compile_scope(native_module);
-    if (compile_scope.cancelled()) return kNoMoreUnits;
-    auto* compilation_state = compile_scope.compilation_state();
-    env.emplace(compile_scope.native_module()->CreateCompilationEnv());
+    auto native_module_scope = native_module.TryLock();
+    if (native_module_scope) return kYield;
+    auto* compilation_state = Impl(native_module_scope->compilation_state());
+    env.emplace(native_module_scope->CreateCompilationEnv());
     wire_bytes = compilation_state->GetWireBytesStorage();
-    module = compile_scope.native_module()->shared_module();
-    wasm_engine = compile_scope.native_module()->engine();
+    module = native_module_scope->shared_module();
     queue = compilation_state->GetQueueForCompileTask(task_id);
     unit = compilation_state->GetNextCompilationUnit(queue, baseline_only);
     if (!unit) return kNoMoreUnits;
@@ -1250,26 +1254,26 @@ CompilationExecutionResult ExecuteCompilationUnits(
       bool yield = delegate && delegate->ShouldYield();
 
       // (synchronized): Publish the compilation result and get the next unit.
-      BackgroundCompileScope compile_scope(native_module);
-      if (compile_scope.cancelled()) return kNoMoreUnits;
+      auto native_module_scope = native_module.TryLock();
+      if (!native_module_scope) return kYield;
 
       if (!results_to_publish.back().succeeded()) {
-        compile_scope.compilation_state()->SetError();
+        Impl(native_module_scope->compilation_state())->SetError();
         return kNoMoreUnits;
       }
 
       // Yield or get next unit.
       if (yield ||
-          !(unit = compile_scope.compilation_state()->GetNextCompilationUnit(
-                queue, baseline_only))) {
+          !(unit = Impl(native_module_scope->compilation_state())
+                       ->GetNextCompilationUnit(queue, baseline_only))) {
         std::vector<std::unique_ptr<WasmCode>> unpublished_code =
-            compile_scope.native_module()->AddCompiledCode(
+            native_module_scope->AddCompiledCode(
                 VectorOf(std::move(results_to_publish)));
         results_to_publish.clear();
-        compile_scope.compilation_state()->SchedulePublishCompilationResults(
-            std::move(unpublished_code));
-        compile_scope.compilation_state()->OnCompilationStopped(
-            detected_features);
+        Impl(native_module_scope->compilation_state())
+            ->SchedulePublishCompilationResults(std::move(unpublished_code));
+        Impl(native_module_scope->compilation_state())
+            ->OnCompilationStopped(detected_features);
         return yield ? kYield : kNoMoreUnits;
       }
 
@@ -1282,11 +1286,11 @@ CompilationExecutionResult ExecuteCompilationUnits(
       if (unit->tier() == ExecutionTier::kTurbofan ||
           queue->ShouldPublish(static_cast<int>(results_to_publish.size()))) {
         std::vector<std::unique_ptr<WasmCode>> unpublished_code =
-            compile_scope.native_module()->AddCompiledCode(
+            native_module_scope->AddCompiledCode(
                 VectorOf(std::move(results_to_publish)));
         results_to_publish.clear();
-        compile_scope.compilation_state()->SchedulePublishCompilationResults(
-            std::move(unpublished_code));
+        Impl(native_module_scope->compilation_state())
+            ->SchedulePublishCompilationResults(std::move(unpublished_code));
       }
     }
   }
@@ -1547,30 +1551,36 @@ void CompileNativeModule(Isolate* isolate,
 
 class BackgroundCompileJob final : public JobTask {
  public:
-  explicit BackgroundCompileJob(std::weak_ptr<NativeModule> native_module,
+  explicit BackgroundCompileJob(TrackedPtr<NativeModule> native_module,
+                                TrackedPtr<WasmEngine> engine,
                                 std::shared_ptr<Counters> async_counters)
       : native_module_(std::move(native_module)),
+        engine_(std::move(engine)),
         async_counters_(std::move(async_counters)) {}
 
   void Run(JobDelegate* delegate) override {
-    ExecuteCompilationUnits(native_module_, async_counters_.get(), delegate,
+    auto engine_scope = engine_.TryLock();
+    if (!engine_scope) return;
+    ExecuteCompilationUnits(native_module_, engine_scope.get(),
+                            async_counters_.get(), delegate,
                             kBaselineOrTopTier);
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
-    BackgroundCompileScope scope(native_module_);
-    if (scope.cancelled()) return 0;
+    auto native_module = native_module_.TryLock();
+    if (!native_module) return 0;
     // NumOutstandingCompilations() does not reflect the units that running
     // workers are processing, thus add the current worker count to that number.
     size_t flag_limit =
         static_cast<size_t>(std::max(1, FLAG_wasm_num_compilation_tasks));
-    return std::min(
-        flag_limit,
-        worker_count + scope.compilation_state()->NumOutstandingCompilations());
+    return std::min(flag_limit,
+                    worker_count + Impl(native_module->compilation_state())
+                                       ->NumOutstandingCompilations());
   }
 
  private:
-  const std::weak_ptr<NativeModule> native_module_;
+  TrackedPtr<NativeModule> native_module_;
+  TrackedPtr<WasmEngine> engine_;
   const std::shared_ptr<Counters> async_counters_;
 };
 
@@ -2683,7 +2693,7 @@ CompilationStateImpl::CompilationStateImpl(
     const std::shared_ptr<NativeModule>& native_module,
     std::shared_ptr<Counters> async_counters)
     : native_module_(native_module.get()),
-      native_module_weak_(std::move(native_module)),
+      operations_barrier_(std::make_shared<OperationsBarrier>()),
       compile_mode_(FLAG_wasm_tier_up &&
                             native_module->module()->origin == kWasmOrigin
                         ? CompileMode::kTiering
@@ -2692,6 +2702,10 @@ CompilationStateImpl::CompilationStateImpl(
       compilation_unit_queues_(native_module->num_functions()) {}
 
 void CompilationStateImpl::CancelCompilation() {
+  if (current_compile_job_ && current_compile_job_->IsRunning()) {
+    current_compile_job_->CancelAndDetach();
+  }
+  operations_barrier_->CancelAndWait();
   // No more callbacks after abort.
   base::MutexGuard callbacks_guard(&callbacks_mutex_);
   // std::memory_order_relaxed is sufficient because no other state is
@@ -3204,13 +3218,16 @@ void CompilationStateImpl::ScheduleCompileJobForNewUnits() {
   }
   if (failed()) return;
 
+  WasmEngine* engine = native_module_->engine();
   std::unique_ptr<JobTask> new_compile_job =
-      std::make_unique<BackgroundCompileJob>(native_module_weak_,
-                                             async_counters_);
+      std::make_unique<BackgroundCompileJob>(
+          TrackedPtr<NativeModule>(native_module_, operations_barrier_),
+          TrackedPtr<WasmEngine>(engine,
+                                 engine->GetBarrierForBackgroundCompile()),
+          async_counters_);
   // TODO(wasm): Lower priority for TurboFan-only jobs.
   current_compile_job_ = V8::GetCurrentPlatform()->PostJob(
       TaskPriority::kUserVisible, std::move(new_compile_job));
-  native_module_->engine()->ShepherdCompileJobHandle(current_compile_job_);
 }
 
 size_t CompilationStateImpl::NumOutstandingCompilations() const {
@@ -3249,8 +3266,10 @@ void CompilationStateImpl::WaitForCompilationEvent(
   }
 
   constexpr JobDelegate* kNoDelegate = nullptr;
-  ExecuteCompilationUnits(native_module_weak_, async_counters_.get(),
-                          kNoDelegate, kBaselineOnly);
+  ExecuteCompilationUnits(
+      TrackedPtr<NativeModule>(native_module_, operations_barrier_),
+      native_module_->engine(), async_counters_.get(), kNoDelegate,
+      kBaselineOnly);
   compilation_event_semaphore->Wait();
 }
 
