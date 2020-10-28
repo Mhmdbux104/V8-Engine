@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd52bff3_b248a564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-10-28T15:38:40Z",
+      "side": 1,
+      "message": "TBRing Hannes for trivial refactorings in various OWNER files.",
+      "revId": "01bdb5ea2e3b506403c0be9cecee5dd421795e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
