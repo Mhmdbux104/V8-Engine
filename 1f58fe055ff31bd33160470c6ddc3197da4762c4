@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef43597_11ca2058",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-29T00:48:14Z",
+      "side": 1,
+      "message": "Had a go at implementing with a DiscardedSamplesDelegate; Let me know if this is what you had in mind, I left a few comments/thoughts in my cr as well",
+      "revId": "1f58fe055ff31bd33160470c6ddc3197da4762c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de221b0_5399f699",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-29T00:48:14Z",
+      "side": 1,
+      "message": "Kept this as clients need to pass in some values, and DiscardedSamplesDelegate doesn\u0027t provide them a vehicle for this; essentially gets mutated into DiscardedSamplesDelegateImpl further down the call stack, with the Notify() interface implemented; Thoughts?",
+      "revId": "1f58fe055ff31bd33160470c6ddc3197da4762c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b59cb88_872a5063",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-29T00:48:14Z",
+      "side": 1,
+      "message": "I wanted to take the cleanest way of doing this, and settled on an inline conditional - thoughts? \n\nIt\u0027s a bit bulky, but avoids repeated code.",
+      "revId": "1f58fe055ff31bd33160470c6ddc3197da4762c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f2f7cb_6d8be693",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-29T00:48:14Z",
+      "side": 1,
+      "message": "Is this more or less what you had in mind? the DiscardedSamplesDelegate is thus couples to a Profile; Or did we want the same DiscardedSamplesDelegate for *all* Profiles on a Profiler, i.e. coupled to the Profiler?",
+      "revId": "1f58fe055ff31bd33160470c6ddc3197da4762c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "405c460e558abbe243e47d5affae43040ee59f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611ea5b5_807f1147",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-10-29T00:48:14Z",
+      "side": 1,
+      "message": "I like it - I\u0027ll have a crack at it. \n\nIn the meantime, wondering if you have some insights - my test is passing, but crashing after it runs. Most of it is taken from other tests, and the TaskRunner and Platform are mocks that I\u0027ve extended to only invoke the function once, would you have any insight into why it\u0027s crashing? I\u0027m taking care to call StopProfiling as well",
+      "parentUuid": "f521d98b_4fc39bc6",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 14
+      },
+      "revId": "405c460e558abbe243e47d5affae43040ee59f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
