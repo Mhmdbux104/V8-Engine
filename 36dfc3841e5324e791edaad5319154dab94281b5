@@ -16,6 +16,24 @@
       "message": "drive-by: scavenge.process_array_buffers was used by the old array buffer tracking.",
       "revId": "36dfc3841e5324e791edaad5319154dab94281b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55822d51_181571b1",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-29T13:22:42Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "747ac5fc_15e84760",
+      "revId": "36dfc3841e5324e791edaad5319154dab94281b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
