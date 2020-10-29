@@ -16,6 +16,23 @@
       "message": "Hey Clemens,\n\nHere\u0027s the removal we\u0027ve discussed.\nPlease take a look.\n\nThanks,\nBenedikt",
       "revId": "a753b48d5ed48d53f2bfe7eba1e07561218c5412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a5bab6_4e2c2511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-29T16:27:27Z",
+      "side": 1,
+      "message": "It looks like the CL that added this functionality added some more methods: https://crrev.com/c/2218284\nSo I guess this removal leaves some dead code behind. Can we also remove that?",
+      "revId": "a753b48d5ed48d53f2bfe7eba1e07561218c5412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
