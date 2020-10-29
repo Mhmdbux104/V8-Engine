@@ -855,7 +855,8 @@ static void TailCallRuntimeIfMarkerEquals(MacroAssembler* masm,
                                           OptimizationMarker expected_marker,
                                           Runtime::FunctionId function_id) {
   Label no_match;
-  __ cmpi(actual_marker, Operand(expected_marker));
+  __ mov(r0, Operand(expected_marker));
+  __ cmp(actual_marker, r0);
   __ bne(&no_match);
   GenerateTailCallToReturnedCode(masm, function_id);
   __ bind(&no_match);
@@ -933,8 +934,8 @@ static void MaybeOptimizeCode(MacroAssembler* masm, Register feedback_vector,
   // Otherwise, the marker is InOptimizationQueue, so fall through hoping
   // that an interrupt will eventually update the slot with optimized code.
   if (FLAG_debug_code) {
-    __ cmpi(optimization_marker,
-            Operand(OptimizationMarker::kInOptimizationQueue));
+    __ mov(r0, Operand(OptimizationMarker::kInOptimizationQueue));
+    __ cmp(optimization_marker, r0);
     __ Assert(eq, AbortReason::kExpectedOptimizationSentinel);
   }
 }
@@ -1075,13 +1076,14 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   Register optimization_state = r7;
 
   // Read off the optimization state in the feedback vector.
-  __ LoadP(optimization_state,
-           FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
+  __ LoadWord(optimization_state,
+              FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset),
+              r0);
 
   // Check if the optimized code slot is not empty or has a optimization marker.
   Label has_optimized_code_or_marker;
-  __ cmpi(optimization_state,
-          Operand(FeedbackVector::kHasNoOptimizedCodeOrMarkerValue));
+  __ mov(r0, Operand(FeedbackVector::kHasNoOptimizedCodeOrMarkerValue));
+  __ cmp(optimization_state, r0);
   __ bne(&has_optimized_code_or_marker);
 
   Label not_optimized;
