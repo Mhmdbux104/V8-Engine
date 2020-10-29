@@ -166,8 +166,14 @@ in_category(
         properties = {"builder_group": "client.v8"},
     ),
     main_multibranch_builder(
-        name = "V8 Linux - full debug",
+        name = "V8 Linux - full debug - builder",
         dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+        properties = {"builder_group": "client.v8", "triggers": ["V8 Linux - full debug"]},
+        use_goma = GOMA.DEFAULT,
+    ),
+    main_multibranch_builder(
+        name = "V8 Linux - full debug",
+        dimensions = {"host_class": "multibot"},
         properties = {"builder_group": "client.v8"},
         use_goma = GOMA.DEFAULT,
     ),
@@ -298,14 +304,26 @@ in_category(
         use_goma = GOMA.ATS,
     ),
     main_multibranch_builder(
-        name = "V8 Win64 - debug",
+        name = "V8 Win64 - debug - builder",
         dimensions = {"os": "Windows-10", "cpu": "x86-64"},
+        properties = {"builder_group": "client.v8", "triggers": ["V8 Win64 - debug"]},
+        use_goma = GOMA.ATS,
+    ),
+    main_multibranch_builder(
+        name = "V8 Win64 - debug",
+        dimensions = {"host_class": "multibot"},
         properties = {"builder_group": "client.v8"},
         use_goma = GOMA.ATS,
     ),
     main_multibranch_builder(
-        name = "V8 Win64 - msvc",
+        name = "V8 Win64 - msvc - builder",
         dimensions = {"os": "Windows-10", "cpu": "x86-64"},
+        properties = {"use_goma": False, "builder_group": "client.v8", "triggers": ["V8 Win64 - msvc"]},
+        use_goma = GOMA.NO,
+    ),
+    main_multibranch_builder(
+        name = "V8 Win64 - msvc",
+        dimensions = {"host_class": "multibot"},
         properties = {"use_goma": False, "builder_group": "client.v8"},
         use_goma = GOMA.NO,
     ),
@@ -370,14 +388,26 @@ in_category(
 in_category(
     "Sanitizers",
     main_multibranch_builder(
-        name = "V8 Linux64 ASAN",
+        name = "V8 Linux64 ASAN - builder",
         dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+        properties = {"builder_group": "client.v8", "triggers": ["V8 Linux64 ASAN"]},
+        use_goma = GOMA.DEFAULT,
+    ),
+    main_multibranch_builder(
+        name = "V8 Linux64 ASAN",
+        dimensions = {"host_class": "multibot"},
         properties = {"builder_group": "client.v8"},
         use_goma = GOMA.DEFAULT,
     ),
     main_multibranch_builder(
-        name = "V8 Linux64 - cfi",
+        name = "V8 Linux64 - cfi - builder",
         dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+        properties = {"builder_group": "client.v8", "triggers": ["V8 Linux64 - cfi"]},
+        use_goma = GOMA.DEFAULT,
+    ),
+    main_multibranch_builder(
+        name = "V8 Linux64 - cfi",
+        dimensions = {"host_class": "multibot"},
         properties = {"builder_group": "client.v8"},
         use_goma = GOMA.DEFAULT,
     ),
@@ -418,15 +448,33 @@ in_category(
         use_goma = GOMA.DEFAULT,
     ),
     main_multibranch_builder(
-        name = "V8 Linux64 UBSan",
+        name = "V8 Linux64 UBSan - builder",
         dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+        properties = {"builder_group": "client.v8", "triggers": ["V8 Linux64 UBSan"]},
+        use_goma = GOMA.DEFAULT,
+    ),
+    main_multibranch_builder(
+        name = "V8 Linux64 UBSan",
+        dimensions = {"host_class": "multibot"},
         properties = {"builder_group": "client.v8"},
         use_goma = GOMA.DEFAULT,
     ),
     main_multibranch_builder(
-        name = "V8 Mac64 ASAN",
+        name = "V8 Mac64 ASAN - builder",
         triggered_by_gitiles = True,
         dimensions = {"os": "Mac-10.15", "cpu": "x86-64"},
+        properties = {"builder_group": "client.v8", "triggers": ["V8 Mac64 ASAN"]},
+        caches = [
+            swarming.cache(
+                path = "osx_sdk",
+                name = "osx_sdk",
+            ),
+        ],
+    ),
+    main_multibranch_builder(
+        name = "V8 Mac64 ASAN",
+        triggered_by_gitiles = True,
+        dimensions = {"host_class": "multibot"},
         properties = {"builder_group": "client.v8"},
         caches = [
             swarming.cache(
@@ -436,8 +484,14 @@ in_category(
         ],
     ),
     main_multibranch_builder(
-        name = "V8 Win64 ASAN",
+        name = "V8 Win64 ASAN - builder",
         dimensions = {"os": "Windows-10", "cpu": "x86-64"},
+        properties = {"builder_group": "client.v8", "triggers": ["V8 Win64 ASAN"]},
+        use_goma = GOMA.ATS,
+    ),
+    main_multibranch_builder(
+        name = "V8 Win64 ASAN",
+        dimensions = {"host_class": "multibot"},
         properties = {"builder_group": "client.v8"},
         use_goma = GOMA.ATS,
     ),
@@ -463,8 +517,15 @@ in_category(
         properties = {"builder_group": "client.v8"},
     ),
     main_multibranch_builder(
-        name = "V8 Linux gcc",
+        name = "V8 Linux gcc - builder",
         dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+        gclient_vars = [GCLIENT_VARS.V8_HEADER_INCLUDES],
+        use_goma = GOMA.NO,
+        properties = {"triggers": ["V8 Linux gcc"]},
+    ),
+    main_multibranch_builder(
+        name = "V8 Linux gcc",
+        dimensions = {"host_class": "multibot"},
         gclient_vars = [GCLIENT_VARS.V8_HEADER_INCLUDES],
         use_goma = GOMA.NO,
     ),

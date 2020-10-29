@@ -49,10 +49,21 @@ experiment_builder(
 )
 
 experiment_builder(
-    name = "V8 Linux64 gcc - debug",
+    name = "V8 Linux64 gcc - debug - builder",
     bucket = "ci",
     triggered_by = ["v8-trigger"],
     dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8", "triggers": ["V8 Linux64 gcc - debug"]},
+    gclient_vars = [GCLIENT_VARS.V8_HEADER_INCLUDES],
+    use_goma = GOMA.NO,
+    to_notify = ["v8-waterfall-sheriff@grotations.appspotmail.com"],
+)
+
+experiment_builder(
+    name = "V8 Linux64 gcc - debug",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"host_class": "multibot"},
     properties = {"builder_group": "client.v8"},
     gclient_vars = [GCLIENT_VARS.V8_HEADER_INCLUDES],
     use_goma = GOMA.NO,
@@ -87,10 +98,19 @@ experiment_builder(
 )
 
 experiment_builder(
-    name = "V8 Linux64 - gcov coverage",
+    name = "V8 Linux64 - gcov coverage - builder",
     bucket = "ci",
     triggered_by = ["v8-trigger"],
     dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+    properties = {"enable_swarming": False, "builder_group": "client.v8", "clobber": True, "coverage": "gcov", "triggers": ["V8 Linux64 - gcov coverage"]},
+    use_goma = GOMA.NO,
+)
+
+experiment_builder(
+    name = "V8 Linux64 - gcov coverage",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"host_class": "multibot"},
     properties = {"enable_swarming": False, "builder_group": "client.v8", "clobber": True, "coverage": "gcov"},
     use_goma = GOMA.NO,
 )
