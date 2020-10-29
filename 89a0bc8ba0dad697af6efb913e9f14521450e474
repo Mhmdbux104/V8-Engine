@@ -68,6 +68,24 @@
       "parentUuid": "05011b4d_fa7f5344",
       "revId": "89a0bc8ba0dad697af6efb913e9f14521450e474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00943df_d7f2f233",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-29T09:20:04Z",
+      "side": 1,
+      "message": "For context here is where most of the discussion happened: https://chromium-review.googlesource.com/c/v8/v8/+/2424130/comment/59dd38ae_cb39a62f/",
+      "parentUuid": "8fad1b24_ae8990b9",
+      "revId": "89a0bc8ba0dad697af6efb913e9f14521450e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
