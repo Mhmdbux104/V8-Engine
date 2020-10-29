@@ -440,6 +440,53 @@ DEFINE_LAZY_LEAKY_OBJECT_GETTER(CpuProfilersManager, GetProfilersManager)
 
 }  // namespace
 
+class CpuProfileMaxSamplesCallbackTask final : public v8::Task {
+ public:
+  CpuProfileMaxSamplesCallbackTask(
+      v8::Isolate* isolate, void* data,
+      MaxSamplesReachedCallbackFunction* callback_function)
+      : isolate_(isolate), data_(data), callback_function_(callback_function) {}
+
+  void Run() override { (*callback_function_)(isolate_, data_); }
+
+ private:
+  v8::Isolate* isolate_;
+  void* data_;
+  MaxSamplesReachedCallbackFunction* callback_function_;
+};
+
+class DiscardedSamplesDelegateImpl : public DiscardedSamplesDelegate {
+ public:
+  DiscardedSamplesDelegateImpl(
+      v8::Isolate* isolate, v8::Platform* platform, void* data,
+      MaxSamplesReachedCallbackFunction* callback_function)
+      : isolate_(isolate),
+        platform_(platform),
+        data_(data),
+        callback_function_(callback_function),
+        invoked_(false) {}
+
+  void Notify() override;
+
+  ~DiscardedSamplesDelegateImpl() override = default;
+
+ private:
+  v8::Isolate* isolate_;
+  v8::Platform* platform_;
+  void* data_;
+  MaxSamplesReachedCallbackFunction* callback_function_;
+  bool invoked_;
+};
+
+void DiscardedSamplesDelegateImpl::Notify() {
+  if (!invoked_) {
+    const auto task_runner = platform_->GetForegroundTaskRunner(isolate_);
+    task_runner->PostTask(std::make_unique<CpuProfileMaxSamplesCallbackTask>(
+        isolate_, data_, callback_function_));
+    invoked_ = true;
+  }
+}
+
 CpuProfiler::CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
                          CpuProfilingLoggingMode logging_mode)
     : CpuProfiler(isolate, naming_mode, logging_mode,
@@ -532,7 +579,21 @@ void CpuProfiler::CollectSample() {
 
 void CpuProfiler::StartProfiling(const char* title,
                                  CpuProfilingOptions options) {
-  if (profiles_->StartProfiling(title, options)) {
+  bool started =
+      (options.max_samples_callback().platform() != nullptr)
+          // If callback is set, call StartProfiling with delegate object
+          ? profiles_->StartProfiling(
+                title, options,
+                std::make_shared<DiscardedSamplesDelegateImpl>(
+                    DiscardedSamplesDelegateImpl(
+                        reinterpret_cast<v8::Isolate*>(isolate_),
+                        options.max_samples_callback().platform(),
+                        options.max_samples_callback().data(),
+                        options.max_samples_callback().callback_function())))
+          // else, call without
+          : profiles_->StartProfiling(title, options);
+
+  if (started) {
     TRACE_EVENT0("v8", "CpuProfiler::StartProfiling");
     AdjustSamplingInterval();
     StartProcessorIfNotStarted();
