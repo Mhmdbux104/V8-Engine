@@ -131,6 +131,47 @@
       },
       "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7131cd_7d746db4",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-29T16:46:39Z",
+      "side": 1,
+      "message": "+1 for adding typedefs for functions.",
+      "parentUuid": "0e85026c_0b89f391",
+      "range": {
+        "startLine": 1905,
+        "startChar": 0,
+        "endLine": 1908,
+        "endChar": 16
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf31e7c8_6bdd22c2",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-29T16:46:39Z",
+      "side": 1,
+      "message": "Please add an anonymous namespace around the helper function:\n  namespace {\n  ...\n  }  // namespace",
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
