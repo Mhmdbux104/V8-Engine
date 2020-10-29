@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edd811f_50f4804e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-10-29T16:25:07Z",
+      "side": 1,
+      "message": "Hey Clemens,\n\nHere\u0027s the removal we\u0027ve discussed.\nPlease take a look.\n\nThanks,\nBenedikt",
+      "revId": "a753b48d5ed48d53f2bfe7eba1e07561218c5412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
