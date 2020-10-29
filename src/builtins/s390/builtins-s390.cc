@@ -1133,13 +1133,13 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   Register optimization_state = r6;
 
   // Read off the optimization state in the feedback vector.
-  __ LoadP(optimization_state,
+  __ LoadW(optimization_state,
            FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
 
   // Check if the optimized code slot is not empty or has a optimization marker.
   Label has_optimized_code_or_marker;
-  __ CmpP(optimization_state,
-          Operand(FeedbackVector::kHasNoOptimizedCodeOrMarkerValue));
+  __ mov(r0, Operand(FeedbackVector::kHasNoOptimizedCodeOrMarkerValue));
+  __ CmpP(optimization_state, r0);
   __ bne(&has_optimized_code_or_marker);
 
   Label not_optimized;
