@@ -258,10 +258,16 @@ Char FlatStringReader::Get(int index) {
   DCHECK(0 <= index && index < length_);
 
   SharedMutexGuardIfNeeded<base::kShared> scope(*str_);
+
+  // TODO(solanes): Maybe create a macro for these acquire loads?
   if (sizeof(Char) == 1) {
-    return static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
+    auto start_casted = static_cast<const uint8_t*>(start_);
+    return static_cast<Char>(base::Acquire_Load(
+        reinterpret_cast<const base::Atomic8*>(start_casted + index)));
   } else {
-    return static_cast<Char>(static_cast<const uc16*>(start_)[index]);
+    auto start_casted = static_cast<const uc16*>(start_);
+    return static_cast<Char>(base::Acquire_Load(
+        reinterpret_cast<const base::Atomic16*>(start_casted + index)));
   }
 }
 
@@ -567,12 +573,16 @@ uint32_t String::ToValidIndex(Object number) {
 
 uint8_t SeqOneByteString::Get(int index) {
   DCHECK(index >= 0 && index < length());
-  return ReadField<byte>(kHeaderSize + index * kCharSize);
+  return static_cast<uint8_t>(
+      base::Acquire_Load(reinterpret_cast<const base::Atomic8*>(
+          field_address(kHeaderSize + index * kCharSize))));
 }
 
 void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {
   DCHECK(index >= 0 && index < length() && value <= kMaxOneByteCharCode);
-  WriteField<byte>(kHeaderSize + index * kCharSize, static_cast<byte>(value));
+  base::Release_Store(reinterpret_cast<base::Atomic8*>(
+                          field_address(kHeaderSize + index * kCharSize)),
+                      static_cast<byte>(value));
 }
 
 Address SeqOneByteString::GetCharsAddress() {
@@ -595,12 +605,16 @@ uc16* SeqTwoByteString::GetChars(const DisallowHeapAllocation& no_gc) {
 
 uint16_t SeqTwoByteString::Get(int index) {
   DCHECK(index >= 0 && index < length());
-  return ReadField<uint16_t>(kHeaderSize + index * kShortSize);
+  return static_cast<uint16_t>(
+      base::Acquire_Load(reinterpret_cast<const base::Atomic16*>(
+          field_address(kHeaderSize + index * kShortSize))));
 }
 
 void SeqTwoByteString::SeqTwoByteStringSet(int index, uint16_t value) {
   DCHECK(index >= 0 && index < length());
-  WriteField<uint16_t>(kHeaderSize + index * kShortSize, value);
+  base::Release_Store(reinterpret_cast<base::Atomic16*>(
+                          field_address(kHeaderSize + index * kShortSize)),
+                      value);
 }
 
 // Due to ThinString rewriting, concurrent visitors need to read the length with
@@ -717,7 +731,8 @@ const uint8_t* ExternalOneByteString::GetChars() {
 
 uint8_t ExternalOneByteString::Get(int index) {
   DCHECK(index >= 0 && index < length());
-  return GetChars()[index];
+  return static_cast<uint8_t>(base::Acquire_Load(
+      reinterpret_cast<const base::Atomic8*>(GetChars() + index)));
 }
 
 DEF_GETTER(ExternalTwoByteString, resource,
@@ -753,7 +768,8 @@ const uint16_t* ExternalTwoByteString::GetChars() { return resource()->data(); }
 
 uint16_t ExternalTwoByteString::Get(int index) {
   DCHECK(index >= 0 && index < length());
-  return GetChars()[index];
+  return static_cast<uint16_t>(base::Acquire_Load(
+      reinterpret_cast<const base::Atomic16*>(GetChars() + index)));
 }
 
 const uint16_t* ExternalTwoByteString::ExternalTwoByteStringGetData(
