@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b767eb68_9189e3b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-29T16:35:39Z",
+      "side": 1,
+      "message": "I also took a look at the whole CL now. Nice stuff! Left some (very minor) comments.",
+      "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ff5e99_08993545",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-29T16:35:39Z",
+      "side": 1,
+      "message": "nit: std::move(barrier)",
+      "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a331ba_46205d0a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-29T16:35:39Z",
+      "side": 1,
+      "message": "Can we add a little comment about the use of this OperationsBarrier?",
+      "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83826ef3_30a87d2c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-29T16:35:39Z",
+      "side": 1,
+      "message": "nit: Can we move this initialization to the field definition instead? This makes it more visible that each compilation state has its own OperationsBarrier.",
+      "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf67d45_3ea83d66",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-29T16:35:39Z",
+      "side": 1,
+      "message": "Same here: Moving this to the field definition increases readability IMO. If there is a reason why it can\u0027t be there, then please ignore this comment :)",
+      "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
