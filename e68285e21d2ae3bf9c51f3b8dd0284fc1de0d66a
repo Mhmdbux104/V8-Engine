@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33bc65cb_dd67248c",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2020-10-29T05:45:41Z",
+      "side": 0,
+      "message": "We don\u0027t check `max_freed \u003e\u003d size_in_bytes` here, but we do in ContributeToSweeping. Should we remove that check there as well? AFAICS TryAllocationFromFreeListMain might still succeed because concurrent sweepers might have found a large enough region.",
+      "revId": "e68285e21d2ae3bf9c51f3b8dd0284fc1de0d66a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f379ff32_1557be15",
         "filename": "src/heap/paged-spaces.cc",
         "patchSetId": 1
