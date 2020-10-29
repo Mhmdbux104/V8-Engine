@@ -33,6 +33,24 @@
       "message": "+clemensb@ for realz",
       "revId": "45a4590e25426d3757d57151baaaed851be98def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "128c5081_303df00f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-29T16:21:39Z",
+      "side": 1,
+      "message": "Oh, sorry, I totally forgot about this. Yes, it\u0027s expected that background threads hold modules alive, so it can also happen that they drop the last reference to them, hence delete them. We had locking issues with that before :/\nThis is one of the cases where lock-free algorithms have a clear advantage, since we don\u0027t need to figure out a specific order in which you are allowed to take locks.\nBlocking on the main thread is something we try to avoid if possible, and since compilation of a single function can easily take 100s of milliseconds, I think we want to avoid this here.\nIf going lock-free (in OperationBarrier and/or CancelAndDetach) is an option, then I think this only has advantages anyway.",
+      "parentUuid": "3a8c634c_f709353f",
+      "revId": "45a4590e25426d3757d57151baaaed851be98def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
