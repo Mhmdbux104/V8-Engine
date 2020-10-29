@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a702f6fd_169a0d2f",
+        "filename": "DEPS",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-29T16:40:54Z",
+      "side": 1,
+      "message": "not sure if this is necessary. I don\u0027t think Chromium recurses into V8 on sync.",
+      "range": {
+        "startLine": 314,
+        "startChar": 4,
+        "endLine": 314,
+        "endChar": 43
+      },
+      "revId": "3c49308ac6acbb7d41c01b0c3d8bd14604ea7b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
