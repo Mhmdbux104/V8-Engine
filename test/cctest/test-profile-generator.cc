@@ -503,6 +503,109 @@ TEST(SampleIds) {
   }
 }
 
+// Mock stuff for MaxSamples TEST, below
+namespace {
+class MockPlatform : public TestPlatform {
+ public:
+  MockPlatform() : TestPlatform(), mock_task_runner_(new MockTaskRunner()) {
+    // Make this the current platform.
+    i::V8::SetPlatformForTesting(this);
+  }
+
+  std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(
+      v8::Isolate*) override {
+    return mock_task_runner_;
+  }
+
+ private:
+  class MockTaskRunner : public v8::TaskRunner {
+   public:
+    // Implementation of v8::TaskRunner.
+    void PostTask(std::unique_ptr<v8::Task> task) override { task->Run(); }
+
+    void PostDelayedTask(std::unique_ptr<Task> task,
+                         double delay_in_seconds) override {}
+
+    void PostIdleTask(std::unique_ptr<IdleTask> task) override {}
+
+    bool IdleTasksEnabled() override { return true; }
+  };
+
+  std::shared_ptr<MockTaskRunner> mock_task_runner_;
+};
+
+// function converts void* to int*, and increments by one ever time
+// invoked
+void invocationCounts(v8::Isolate* isolate, void* data) {
+  int* x = reinterpret_cast<int*>(data);
+  (*x)++;
+}
+}  // namespace
+
+TEST(MaxSamplesCallback) {
+  i::Isolate* isolate = CcTest::i_isolate();
+  CpuProfilesCollection profiles(isolate);
+  CpuProfiler profiler(isolate);
+  profiles.set_cpu_profiler(&profiler);
+
+  volatile int* invocation_count = 0;
+  MaxSamplesReachedCallbackFunction func = invocationCounts;
+
+  profiler.StartProfiling(
+      "", {v8::CpuProfilingMode::kLeafNodeLineNumbers, 1, 1,
+           MaybeLocal<v8::Context>(),
+           MaxSamplesReachedCallback(new MockPlatform(), &invocation_count,
+                                     &func)});
+  CodeMap code_map;
+  Symbolizer symbolizer(&code_map);
+  CodeEntry* entry1 = new CodeEntry(i::Logger::FUNCTION_TAG, "aaa");
+  CodeEntry* entry2 = new CodeEntry(i::Logger::FUNCTION_TAG, "bbb");
+  CodeEntry* entry3 = new CodeEntry(i::Logger::FUNCTION_TAG, "ccc");
+  symbolizer.code_map()->AddCode(ToAddress(0x1500), entry1, 0x200);
+  symbolizer.code_map()->AddCode(ToAddress(0x1700), entry2, 0x100);
+  symbolizer.code_map()->AddCode(ToAddress(0x1900), entry3, 0x50);
+
+  // We are building the following calls tree:
+  //                    -> aaa #3           - sample1
+  // (root)#1 -> aaa #2 -> bbb #4 -> ccc #5 - sample2
+  //                    -> ccc #6 -> aaa #7 - sample3
+  TickSample sample1;
+  sample1.timestamp = v8::base::TimeTicks::HighResolutionNow();
+  sample1.pc = ToPointer(0x1600);
+  sample1.stack[0] = ToPointer(0x1510);
+  sample1.frames_count = 1;
+  auto symbolized = symbolizer.SymbolizeTickSample(sample1);
+  profiles.AddPathToCurrentProfiles(sample1.timestamp, symbolized.stack_trace,
+                                    symbolized.src_line, true,
+                                    base::TimeDelta());
+
+  TickSample sample2;
+  sample2.timestamp = v8::base::TimeTicks::HighResolutionNow();
+  sample2.pc = ToPointer(0x1925);
+  sample2.stack[0] = ToPointer(0x1780);
+  sample2.stack[1] = ToPointer(0x10000);  // non-existent.
+  sample2.stack[2] = ToPointer(0x1620);
+  sample2.frames_count = 3;
+  symbolized = symbolizer.SymbolizeTickSample(sample2);
+  profiles.AddPathToCurrentProfiles(sample2.timestamp, symbolized.stack_trace,
+                                    symbolized.src_line, true,
+                                    base::TimeDelta());
+
+  TickSample sample3;
+  sample3.timestamp = v8::base::TimeTicks::HighResolutionNow();
+  sample3.pc = ToPointer(0x1510);
+  sample3.stack[0] = ToPointer(0x1910);
+  sample3.stack[1] = ToPointer(0x1610);
+  sample3.frames_count = 2;
+  symbolized = symbolizer.SymbolizeTickSample(sample3);
+  profiles.AddPathToCurrentProfiles(sample3.timestamp, symbolized.stack_trace,
+                                    symbolized.src_line, true,
+                                    base::TimeDelta());
+
+  profiles.StopProfiling("");
+  CHECK_EQ(1, *invocation_count);
+}
+
 TEST(NoSamples) {
   TestSetup test_setup;
   i::Isolate* isolate = CcTest::i_isolate();
