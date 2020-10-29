@@ -51,6 +51,24 @@
       "parentUuid": "3a8c634c_f709353f",
       "revId": "45a4590e25426d3757d57151baaaed851be98def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c296d88_18e01377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-29T20:59:27Z",
+      "side": 1,
+      "message": "Sounds good, I figured we should avoid waiting. \nThe current patch uses OperationBarrier for protecting access to both WasmEngine and NativeModule, which means destroying NativeModule blocks after BackgroundCompileScope (which is not as bad as a full function compilation). \nI\u0027d like to try fixing lock in CancelAndDetach to avoid the waiting in ~NativeModule (ideally OperationBarrier is only be used for WasmEngine). I\u0027ll let you know when this is ready.",
+      "parentUuid": "128c5081_303df00f",
+      "revId": "45a4590e25426d3757d57151baaaed851be98def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
