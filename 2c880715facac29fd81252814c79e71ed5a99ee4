@@ -39,6 +39,30 @@
       },
       "revId": "2c880715facac29fd81252814c79e71ed5a99ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451905df_5ccc2c1b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-29T08:24:39Z",
+      "side": 1,
+      "message": "Yes, it does. You could change the static type of function_prototype to HeapObjectRef but it doesn\u0027t really matter here anymore.",
+      "parentUuid": "02fee0e0_d5fbc878",
+      "range": {
+        "startLine": 368,
+        "startChar": 30,
+        "endLine": 368,
+        "endChar": 67
+      },
+      "revId": "2c880715facac29fd81252814c79e71ed5a99ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
