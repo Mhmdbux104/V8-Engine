@@ -16,6 +16,40 @@
       "message": "Hey Jakob and Ulan, I need some owner LGMTs from you for src/heap/ src/profiler/ and src/snapshot/ from you, please.\n\nThanks!",
       "revId": "89a0bc8ba0dad697af6efb913e9f14521450e474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f165190e_a2b41016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-29T08:34:55Z",
+      "side": 1,
+      "message": "snapshot lgtm with a q",
+      "revId": "89a0bc8ba0dad697af6efb913e9f14521450e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05011b4d_fa7f5344",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-10-29T08:34:55Z",
+      "side": 1,
+      "message": "I\u0027m curious.. are stores ever called with !\u003d kReleaseStore, loads ever called with !\u003d kAcquireLoad? If release/acquire are the safe variants, why not make them default values?",
+      "revId": "89a0bc8ba0dad697af6efb913e9f14521450e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
