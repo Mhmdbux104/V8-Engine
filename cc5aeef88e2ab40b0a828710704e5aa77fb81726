@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca50d2b_16d9c40a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-10-29T00:48:38Z",
+      "side": 1,
+      "message": "+Adam, not sure if we want to cherry-pick this onto 87, this could show up in similar situations to https://crbug.com/1142528 on 32-bit systems (though this has nothing to do with memory alignment.)",
+      "revId": "cc5aeef88e2ab40b0a828710704e5aa77fb81726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
