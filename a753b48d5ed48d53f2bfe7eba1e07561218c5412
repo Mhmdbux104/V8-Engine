@@ -33,6 +33,24 @@
       "message": "It looks like the CL that added this functionality added some more methods: https://crrev.com/c/2218284\nSo I guess this removal leaves some dead code behind. Can we also remove that?",
       "revId": "a753b48d5ed48d53f2bfe7eba1e07561218c5412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa5b81c_5e8a9b7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2020-10-29T18:38:54Z",
+      "side": 1,
+      "message": "These functions are used for the debug evaluate support now (The formatters work by Philip), so it\u0027s not dead code.",
+      "parentUuid": "c8a5bab6_4e2c2511",
+      "revId": "a753b48d5ed48d53f2bfe7eba1e07561218c5412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
