@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ae503e_12efbebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-29T16:14:00Z",
+      "side": 1,
+      "message": "PTAL. I decided to go for the simple approach for now, and bump to slightly below 4GB. Before bumping further, we will have to fix the uint32_t uses across the code base.",
+      "revId": "754e26cc7ddcc1d8bec045743191fa000dbd1c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
