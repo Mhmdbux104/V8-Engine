@@ -16,6 +16,41 @@ def experiment_builder(**kwargs):
 
     v8_builder(in_console = "experiments/V8", **kwargs)
 
+def experiment_builder_pair(name, **kwargs):
+    ci_properties_triggered = kwargs.pop("properties", None)
+    ci_properties_trigger = ci_properties_triggered
+    ci_dimensions = kwargs.pop("dimensions", None)
+    ci_triggered_by = kwargs.pop("triggered_by", None)
+
+    to_notify = kwargs.pop("to_notify", None)
+    if to_notify:
+        builder_name = name
+        v8_notifier(
+            name = "notification for %s" % builder_name,
+            notify_emails = to_notify,
+            notified_by = [builder_name],
+        )
+
+    v8_builder(
+        in_console = "experiments/V8",
+        name = name,
+        triggered_by = [name + " - builder"],
+        dimensions = {"host_class": "multibot"},
+        properties = ci_properties_triggered,
+        **kwargs
+    )
+
+    ci_properties_trigger["triggers"] = [name]
+
+    v8_builder(
+        in_console = "experiments/V8",
+        name = name + " - builder",
+        properties = ci_properties_trigger,
+        dimensions = ci_dimensions,
+        triggered_by = ci_triggered_by,
+        **kwargs
+    )
+
 experiment_builder(
     name = "V8 iOS - sim",
     bucket = "ci",
@@ -48,7 +83,7 @@ experiment_builder(
     properties = {"builder_group": "client.v8"},
 )
 
-experiment_builder(
+experiment_builder_pair(
     name = "V8 Linux64 gcc - debug",
     bucket = "ci",
     triggered_by = ["v8-trigger"],
@@ -86,7 +121,7 @@ experiment_builder(
     to_notify = ["jgruber@chromium.org"],
 )
 
-experiment_builder(
+experiment_builder_pair(
     name = "V8 Linux64 - gcov coverage",
     bucket = "ci",
     triggered_by = ["v8-trigger"],
