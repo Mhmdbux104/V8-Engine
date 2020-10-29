@@ -186,7 +186,15 @@ class V8CustomElement extends HTMLElement {
   removeAllChildren(node) { return removeAllChildren(node); }
 }
 
+function delay(time) {
+  return new Promise(resolver => setTimeout(resolver, time));
+}
+
 export {
   defineCustomElement, V8CustomElement, removeAllChildren,
+<<<<<<< HEAD
+  $, div, kColors, typeToColor, CSSColor, delay
+=======
   $, div, typeToColor, CSSColor
+>>>>>>> cd06e5f19a3d05df142f9aa432fc7ec5d8c0789b
 };
