@@ -50,6 +50,24 @@
       "message": "I\u0027m curious.. are stores ever called with !\u003d kReleaseStore, loads ever called with !\u003d kAcquireLoad? If release/acquire are the safe variants, why not make them default values?",
       "revId": "89a0bc8ba0dad697af6efb913e9f14521450e474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fad1b24_ae8990b9",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2020-10-29T08:54:10Z",
+      "side": 1,
+      "message": "Currently, the functions are defined in such a way that kReleaseStore resp. kAcquireLoad are the only valid arguments. Although I have raised some concerns regarding this way of doing things myself, this has been agreed to be the way. The primary idea behind this is to make it explicit in function call that these have the corresponding synchronization semantics. In other words, set(..., kReleaseStore) is just an alternative to release_set(...).",
+      "parentUuid": "05011b4d_fa7f5344",
+      "revId": "89a0bc8ba0dad697af6efb913e9f14521450e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
