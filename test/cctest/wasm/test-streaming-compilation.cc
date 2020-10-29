@@ -219,21 +219,30 @@ class StreamTester {
 };
 }  // namespace
 
+#define RUN_STREAM(name)                                                   \
+  MockPlatform mock_platform;                                              \
+  CHECK_EQ(V8::GetCurrentPlatform(), &mock_platform);                      \
+  v8::Isolate::CreateParams create_params;                                 \
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator(); \
+  v8::Isolate* isolate = v8::Isolate::New(create_params);                  \
+  {                                                                        \
+    v8::HandleScope handle_scope(isolate);                                 \
+    v8::Local<v8::Context> context = v8::Context::New(isolate);            \
+    v8::Context::Scope context_scope(context);                             \
+    Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);           \
+    RunStream_##name(&mock_platform, i_isolate);                           \
+  }                                                                        \
+  isolate->Dispose();
+
 #define STREAM_TEST(name)                                                     \
-  void RunStream_##name();                                                    \
-  TEST(Async##name) {                                                         \
-    MockPlatform platform;                                                    \
-    CcTest::InitializeVM();                                                   \
-    RunStream_##name();                                                       \
-  }                                                                           \
+  void RunStream_##name(MockPlatform*, i::Isolate*);                          \
+  UNINITIALIZED_TEST(Async##name) { RUN_STREAM(name); }                       \
                                                                               \
-  TEST(SingleThreaded##name) {                                                \
+  UNINITIALIZED_TEST(SingleThreaded##name) {                                  \
     i::FlagScope<bool> single_threaded_scope(&i::FLAG_single_threaded, true); \
-    MockPlatform platform;                                                    \
-    CcTest::InitializeVM();                                                   \
-    RunStream_##name();                                                       \
+    RUN_STREAM(name);                                                         \
   }                                                                           \
-  void RunStream_##name()
+  void RunStream_##name(MockPlatform* platform, i::Isolate* isolate)
 
 // Create a valid module with 3 functions.
 ZoneBuffer GetValidModuleBytes(Zone* zone) {
@@ -1305,8 +1314,6 @@ STREAM_TEST(TestSetModuleCodeSection) {
 // Test that profiler does not crash when module is only partly compiled.
 STREAM_TEST(TestProfilingMidStreaming) {
   StreamTester tester;
-  v8::Isolate* isolate = CcTest::isolate();
-  Isolate* i_isolate = CcTest::i_isolate();
   Zone* zone = tester.zone();
 
   // Build module with one exported (named) function.
@@ -1331,8 +1338,8 @@ STREAM_TEST(TestProfilingMidStreaming) {
   tester.RunCompilerTasks();
 
   // Trigger code logging explicitly like the profiler would do.
-  CHECK(WasmCode::ShouldBeLogged(i_isolate));
-  i_isolate->wasm_engine()->LogOutstandingCodesForIsolate(i_isolate);
+  CHECK(WasmCode::ShouldBeLogged(isolate));
+  isolate->wasm_engine()->LogOutstandingCodesForIsolate(isolate);
   CHECK(tester.IsPromisePending());
 
   // Finalize stream, stop profiler and clean up.
