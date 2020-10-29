@@ -16,6 +16,23 @@
       "message": "PTAL. I decided to go for the simple approach for now, and bump to slightly below 4GB. Before bumping further, we will have to fix the uint32_t uses across the code base.",
       "revId": "754e26cc7ddcc1d8bec045743191fa000dbd1c29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83ee010_d0b9fd54",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2020-10-29T16:27:35Z",
+      "side": 1,
+      "message": "Just a small nit: I\u0027m not a big fan of abbreviations as they barely save anything and can make comments harder to read.",
+      "revId": "754e26cc7ddcc1d8bec045743191fa000dbd1c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
