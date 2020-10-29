@@ -33,6 +33,24 @@
       "message": "Just a small nit: I\u0027m not a big fan of abbreviations as they barely save anything and can make comments harder to read.",
       "revId": "754e26cc7ddcc1d8bec045743191fa000dbd1c29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99be6873_ea5f1436",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-29T16:37:20Z",
+      "side": 1,
+      "message": "Fair enough. Fixed.",
+      "parentUuid": "b83ee010_d0b9fd54",
+      "revId": "754e26cc7ddcc1d8bec045743191fa000dbd1c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
