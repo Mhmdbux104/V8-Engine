@@ -8,6 +8,7 @@
 #include "src/base/export-template.h"
 #include "src/common/globals.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/internal-index.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/smi.h"
 #include "src/roots/roots.h"
@@ -82,7 +83,7 @@ class OrderedHashTable : public FixedArray {
   // the key has been deleted. This does not shrink the table.
   static bool Delete(Isolate* isolate, Derived table, Object key);
 
-  int FindEntry(Isolate* isolate, Object key);
+  InternalIndex FindEntry(Isolate* isolate, Object key);
 
   int NumberOfElements() const {
     return Smi::ToInt(get(NumberOfElementsIndex()));
@@ -102,27 +103,13 @@ class OrderedHashTable : public FixedArray {
     return Smi::ToInt(get(NumberOfBucketsIndex()));
   }
 
-  // Returns an index into |this| for the given entry.
-  int EntryToIndex(int entry) {
-    return HashTableStartIndex() + NumberOfBuckets() + (entry * kEntrySize);
-  }
-
-  int HashToBucket(int hash) { return hash & (NumberOfBuckets() - 1); }
-
-  int HashToEntry(int hash) {
-    int bucket = HashToBucket(hash);
-    Object entry = this->get(HashTableStartIndex() + bucket);
-    return Smi::ToInt(entry);
-  }
-
-  int NextChainEntry(int entry) {
-    Object next_entry = get(EntryToIndex(entry) + kChainOffset);
-    return Smi::ToInt(next_entry);
+  InternalIndex::Range IterateEntries() {
+    return InternalIndex::Range(UsedCapacity());
   }
 
   // use KeyAt(i)->IsTheHole(isolate) to determine if this is a deleted entry.
-  Object KeyAt(int entry) {
-    DCHECK_LT(entry, this->UsedCapacity());
+  Object KeyAt(InternalIndex entry) {
+    DCHECK_LT(entry.as_int(), this->UsedCapacity());
     return get(EntryToIndex(entry));
   }
 
@@ -212,6 +199,33 @@ class OrderedHashTable : public FixedArray {
   static MaybeHandle<Derived> Rehash(Isolate* isolate, Handle<Derived> table,
                                      int new_capacity);
 
+  int HashToEntryRaw(int hash) {
+    int bucket = HashToBucket(hash);
+    Object entry = this->get(HashTableStartIndex() + bucket);
+    int entry_int = Smi::ToInt(entry);
+    DCHECK(entry_int == kNotFound || entry_int >= 0);
+    return entry_int;
+  }
+
+  int NextChainEntryRaw(int entry) {
+    DCHECK_LT(entry, this->UsedCapacity());
+    Object next_entry = get(EntryToIndexRaw(entry) + kChainOffset);
+    int next_entry_int = Smi::ToInt(next_entry);
+    DCHECK(next_entry_int == kNotFound || next_entry_int >= 0);
+    return next_entry_int;
+  }
+
+  // Returns an index into |this| for the given entry.
+  int EntryToIndexRaw(int entry) {
+    return HashTableStartIndex() + NumberOfBuckets() + (entry * kEntrySize);
+  }
+
+  int EntryToIndex(InternalIndex entry) {
+    return EntryToIndexRaw(entry.as_int());
+  }
+
+  int HashToBucket(int hash) { return hash & (NumberOfBuckets() - 1); }
+
   void SetNumberOfBuckets(int num) {
     set(NumberOfBucketsIndex(), Smi::FromInt(num));
   }
@@ -298,7 +312,7 @@ class V8_EXPORT_PRIVATE OrderedHashMap
                                             int new_capacity);
   static MaybeHandle<OrderedHashMap> Rehash(Isolate* isolate,
                                             Handle<OrderedHashMap> table);
-  Object ValueAt(int entry);
+  Object ValueAt(InternalIndex entry);
 
   // This takes and returns raw Address values containing tagged Object
   // pointers because it is called via ExternalReference.
@@ -389,7 +403,7 @@ class SmallOrderedHashTable : public HeapObject {
   // we've already reached MaxCapacity.
   static MaybeHandle<Derived> Grow(Isolate* isolate, Handle<Derived> table);
 
-  int FindEntry(Isolate* isolate, Object key);
+  InternalIndex FindEntry(Isolate* isolate, Object key);
   static Handle<Derived> Shrink(Isolate* isolate, Handle<Derived> table);
 
   // Iterates only fields in the DataTable.
@@ -436,7 +450,11 @@ class SmallOrderedHashTable : public HeapObject {
 
   int NumberOfBuckets() const { return getByte(NumberOfBucketsOffset(), 0); }
 
-  V8_INLINE Object KeyAt(int entry) const;
+  V8_INLINE Object KeyAt(InternalIndex entry) const;
+
+  InternalIndex::Range IterateEntries() {
+    return InternalIndex::Range(UsedCapacity());
+  }
 
   DECL_VERIFIER(SmallOrderedHashTable)
 
@@ -727,12 +745,14 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
       Isolate* isolate, Handle<OrderedNameDictionary> table, Handle<Name> key,
       Handle<Object> value, PropertyDetails details);
 
-  void SetEntry(int entry, Object key, Object value, PropertyDetails details);
+  void SetEntry(InternalIndex entry, Object key, Object value,
+                PropertyDetails details);
 
-  int FindEntry(Isolate* isolate, Object key);
+  InternalIndex FindEntry(Isolate* isolate, Object key);
 
   static Handle<OrderedNameDictionary> DeleteEntry(
-      Isolate* isolate, Handle<OrderedNameDictionary> table, int entry);
+      Isolate* isolate, Handle<OrderedNameDictionary> table,
+      InternalIndex entry);
 
   static MaybeHandle<OrderedNameDictionary> Allocate(
       Isolate* isolate, int capacity,
@@ -745,16 +765,16 @@ class V8_EXPORT_PRIVATE OrderedNameDictionary
       Isolate* isolate, Handle<OrderedNameDictionary> table, int new_capacity);
 
   // Returns the value for entry.
-  inline Object ValueAt(int entry);
+  inline Object ValueAt(InternalIndex entry);
 
   // Set the value for entry.
-  inline void ValueAtPut(int entry, Object value);
+  inline void ValueAtPut(InternalIndex entry, Object value);
 
   // Returns the property details for the property at entry.
-  inline PropertyDetails DetailsAt(int entry);
+  inline PropertyDetails DetailsAt(InternalIndex entry);
 
   // Set the details for entry.
-  inline void DetailsAtPut(int entry, PropertyDetails value);
+  inline void DetailsAtPut(InternalIndex entry, PropertyDetails value);
 
   inline void SetHash(int hash);
   inline int Hash();
@@ -784,32 +804,32 @@ class V8_EXPORT_PRIVATE OrderedNameDictionaryHandler
   static Handle<HeapObject> Shrink(Isolate* isolate, Handle<HeapObject> table);
 
   static Handle<HeapObject> DeleteEntry(Isolate* isolate,
-                                        Handle<HeapObject> table, int entry);
-  static int FindEntry(Isolate* isolate, HeapObject table, Name key);
-  static void SetEntry(HeapObject table, int entry, Object key, Object value,
-                       PropertyDetails details);
+                                        Handle<HeapObject> table,
+                                        InternalIndex entry);
+  static InternalIndex FindEntry(Isolate* isolate, HeapObject table, Name key);
+  static void SetEntry(HeapObject table, InternalIndex entry, Object key,
+                       Object value, PropertyDetails details);
 
   // Returns the value for entry.
-  static Object ValueAt(HeapObject table, int entry);
+  static Object ValueAt(HeapObject table, InternalIndex entry);
 
   // Set the value for entry.
-  static void ValueAtPut(HeapObject table, int entry, Object value);
+  static void ValueAtPut(HeapObject table, InternalIndex entry, Object value);
 
   // Returns the property details for the property at entry.
-  static PropertyDetails DetailsAt(HeapObject table, int entry);
+  static PropertyDetails DetailsAt(HeapObject table, InternalIndex entry);
 
   // Set the details for entry.
-  static void DetailsAtPut(HeapObject table, int entry, PropertyDetails value);
+  static void DetailsAtPut(HeapObject table, InternalIndex entry,
+                           PropertyDetails value);
 
-  static Name KeyAt(HeapObject table, int entry);
+  static Name KeyAt(HeapObject table, InternalIndex entry);
 
   static void SetHash(HeapObject table, int hash);
   static int Hash(HeapObject table);
 
   static int NumberOfElements(HeapObject table);
   static int Capacity(HeapObject table);
-
-  static const int kNotFound = -1;
 
  protected:
   static MaybeHandle<OrderedNameDictionary> AdjustRepresentation(
@@ -825,23 +845,24 @@ class SmallOrderedNameDictionary
   DECL_VERIFIER(SmallOrderedNameDictionary)
 
   // Returns the value for entry.
-  inline Object ValueAt(int entry);
+  inline Object ValueAt(InternalIndex entry);
 
   static Handle<SmallOrderedNameDictionary> Rehash(
       Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
       int new_capacity);
 
   V8_EXPORT_PRIVATE static Handle<SmallOrderedNameDictionary> DeleteEntry(
-      Isolate* isolate, Handle<SmallOrderedNameDictionary> table, int entry);
+      Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
+      InternalIndex entry);
 
   // Set the value for entry.
-  inline void ValueAtPut(int entry, Object value);
+  inline void ValueAtPut(InternalIndex entry, Object value);
 
   // Returns the property details for the property at entry.
-  inline PropertyDetails DetailsAt(int entry);
+  inline PropertyDetails DetailsAt(InternalIndex entry);
 
   // Set the details for entry.
-  inline void DetailsAtPut(int entry, PropertyDetails value);
+  inline void DetailsAtPut(InternalIndex entry, PropertyDetails value);
 
   inline void SetHash(int hash);
   inline int Hash();
@@ -859,7 +880,7 @@ class SmallOrderedNameDictionary
       Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
       Handle<Name> key, Handle<Object> value, PropertyDetails details);
 
-  V8_EXPORT_PRIVATE void SetEntry(int entry, Object key, Object value,
+  V8_EXPORT_PRIVATE void SetEntry(InternalIndex entry, Object key, Object value,
                                   PropertyDetails details);
 
   static inline Handle<Map> GetMap(ReadOnlyRoots roots);

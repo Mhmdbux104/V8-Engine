@@ -91,7 +91,7 @@ class Sweeper::SweeperJob final : public JobTask {
       // Do not sweep code space concurrently.
       if (space_id == CODE_SPACE) continue;
       DCHECK(IsValidSweepingSpace(space_id));
-      sweeper_->ConcurrentSweepSpace(space_id, delegate);
+      if (!sweeper_->ConcurrentSweepSpace(space_id, delegate)) return;
     }
   }
 
@@ -422,17 +422,18 @@ size_t Sweeper::ConcurrentSweepingPageCount() {
          sweeping_list_[GetSweepSpaceIndex(MAP_SPACE)].size();
 }
 
-void Sweeper::ConcurrentSweepSpace(AllocationSpace identity,
+bool Sweeper::ConcurrentSweepSpace(AllocationSpace identity,
                                    JobDelegate* delegate) {
-  Page* page = nullptr;
-  while (!delegate->ShouldYield() &&
-         ((page = GetSweepingPageSafe(identity)) != nullptr)) {
+  while (!delegate->ShouldYield()) {
+    Page* page = GetSweepingPageSafe(identity);
+    if (page == nullptr) return true;
     // Typed slot sets are only recorded on code pages. Code pages
     // are not swept concurrently to the application to ensure W^X.
     DCHECK(!page->typed_slot_set<OLD_TO_NEW>() &&
            !page->typed_slot_set<OLD_TO_OLD>());
     ParallelSweepPage(page, identity);
   }
+  return false;
 }
 
 bool Sweeper::IncrementalSweepSpace(AllocationSpace identity) {

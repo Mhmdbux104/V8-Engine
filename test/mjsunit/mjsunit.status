@@ -70,10 +70,6 @@
   # Enable once serializing a running isolate is fully implemented.
   'serialize-deserialize-now': [SKIP],
 
-  # https://crbug.com/v8/issues/10486
-  # Enable once multi-byte prefixed opcodes are correctly handled
-  'regress/wasm/regress-1065599': [SKIP],
-
   # BUG(v8:9506): times out.
   'wasm/shared-memory-worker-explicit-gc-stress': [PASS, SLOW],
   'wasm/shared-memory-worker-gc-stress': [PASS, SLOW],
@@ -150,11 +146,8 @@
   'regress/wasm/regress-810973': [PASS, SLOW],
   'sealed-array-reduce': [PASS, SLOW],
   'string-replace-gc': [PASS, SLOW],
-  'wasm/asm-wasm-f32': [PASS, SLOW],
-  'wasm/asm-wasm-f64': [PASS, SLOW],
   'wasm/embenchen/*': [PASS, SLOW],
   'wasm/futex': [PASS, SLOW],
-  'wasm/grow-memory': [PASS, SLOW],
   'wasm/unreachable-validation': [PASS, SLOW],
   'wasm/atomics-stress': [PASS, SLOW, NO_VARIANTS, ['mode != release or dcheck_always_on', SKIP], ['tsan', SKIP]],
   'wasm/atomics64-stress': [PASS, SLOW, NO_VARIANTS, ['mode != release or dcheck_always_on', SKIP], ['tsan', SKIP]],
@@ -1061,16 +1054,12 @@
   'es6/large-classes-properties': [SKIP],
   'generated-transition-stub': [SKIP],
   'regress/regress-336820': [SKIP],
-  'wasm/grow-memory': [SKIP],
 }],  # variant == stress and (arch == arm or arch == arm64) and simulator_run
 
 ##############################################################################
 ['variant in (nooptimization, jitless) and arch in (arm, arm64) and simulator_run', {
   # Slow tests: https://crbug.com/v8/7783
   'regress/regress-crbug-319860': [SKIP],
-  'wasm/asm-wasm-f32': [SKIP],
-  'wasm/asm-wasm-f64': [SKIP],
-  'wasm/grow-memory': [SKIP],
 }],  # variant == nooptimization and (arch == arm or arch == arm64) and simulator_run
 
 ##############################################################################
@@ -1330,10 +1319,6 @@
   'compiler/test-dynamic-map-*': [SKIP],
   'es6/collections-constructor-iterator-side-effect': [SKIP],
   'es6/collections-constructor-with-modified-protoype': [SKIP],
-  # Deopts due to different behavior in BytecodeGraphBuilder::GetForInMode.  In
-  # default TF, the ForInHint is kAny, in NCI mode kNone (because we currently
-  # don't use feedback).
-  'regress/regress-3650-3': [SKIP],
   # assertUnoptimized: assumes full turbofan pipeline.
   'allocation-site-info': [SKIP],
   'array-bounds-check-removal': [SKIP],

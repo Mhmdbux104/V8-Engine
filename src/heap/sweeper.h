@@ -176,7 +176,7 @@ class Sweeper {
 
   size_t ConcurrentSweepingPageCount();
 
-  void ConcurrentSweepSpace(AllocationSpace identity, JobDelegate* delegate);
+  bool ConcurrentSweepSpace(AllocationSpace identity, JobDelegate* delegate);
 
   // Sweeps incrementally one page from the given space. Returns true if
   // there are no more pages to sweep in the given space.
