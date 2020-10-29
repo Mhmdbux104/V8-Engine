@@ -1190,8 +1190,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ bind(&has_optimized_code_or_marker);
   Label maybe_has_optimized_code;
   // Check if optimized code marker is available
-  __ andi(t0, optimization_state,
-          FeedbackVector::OptimizationTierBits::kMask);
+  __ andi(t0, optimization_state, FeedbackVector::OptimizationTierBits::kMask);
   __ Branch(&maybe_has_optimized_code, ne, t0, Operand(zero_reg));
 
   Register optimization_marker = optimization_state;
@@ -1203,8 +1202,8 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ bind(&maybe_has_optimized_code);
   Register optimized_code_entry = optimization_state;
   __ Ld(optimization_marker,
-         FieldMemOperand(feedback_vector,
-                         FeedbackVector::kMaybeOptimizedCodeOffset));
+        FieldMemOperand(feedback_vector,
+                        FeedbackVector::kMaybeOptimizedCodeOffset));
 
   TailCallOptimizedCodeSlot(masm, optimized_code_entry, t3, a5);
 
