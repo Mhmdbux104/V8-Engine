@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c10300b_1e6769ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2020-10-29T18:20:37Z",
+      "side": 1,
+      "message": "Hi there,\n\nI noticed this low-hanging fruit optimisation this week while looking at code that materialized {0x1, 0x1, 0x1, 0x1} as a f32x4. I haven\u0027t done more analysis on where we could optimize this further, so I\u0027ve left the TODO.\n\nWDYT?\n\nPierre",
+      "revId": "fee5a506f5bbde0a8baf27e45f8ee0f743e5b69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
