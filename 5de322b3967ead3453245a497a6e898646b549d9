@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08f322f_bc0c8bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-29T09:41:15Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "5de322b3967ead3453245a497a6e898646b549d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b862aee4_1adfc47a",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-29T09:41:15Z",
+      "side": 1,
+      "message": "Just to be explicit and independent of the values of kNotFound and InternalIndex::NotFound(), this should be \n  return InternalIndex(raw_entry);",
+      "range": {
+        "startLine": 158,
+        "startChar": 42,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "5de322b3967ead3453245a497a6e898646b549d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "174bdd5a_d2a60cb9",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-29T09:41:15Z",
+      "side": 1,
+      "message": "... and here\n  return InternalIndex::NotFound();",
+      "revId": "5de322b3967ead3453245a497a6e898646b549d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
