@@ -46,6 +46,30 @@
       },
       "revId": "405c460e558abbe243e47d5affae43040ee59f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df2daca_dd2e1622",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2020-10-29T14:00:35Z",
+      "side": 1,
+      "message": "What is the error that you see?\n\nIt may be caused by the lifetime of the mock platform (the isolate may continue to use the mock platform after it is freed). A fix would be to use UNINITIALIZED_TEST similar to https://chromium-review.googlesource.com/c/v8/v8/+/2502809",
+      "parentUuid": "611ea5b5_807f1147",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 14
+      },
+      "revId": "405c460e558abbe243e47d5affae43040ee59f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
