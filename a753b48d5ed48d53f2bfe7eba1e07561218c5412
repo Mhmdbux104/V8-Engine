@@ -51,6 +51,24 @@
       "parentUuid": "c8a5bab6_4e2c2511",
       "revId": "a753b48d5ed48d53f2bfe7eba1e07561218c5412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6966f7a7_a089d863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-30T11:30:39Z",
+      "side": 1,
+      "message": "I see. LGTM then! Sorry for the delay.",
+      "parentUuid": "eaa5b81c_5e8a9b7b",
+      "revId": "a753b48d5ed48d53f2bfe7eba1e07561218c5412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
