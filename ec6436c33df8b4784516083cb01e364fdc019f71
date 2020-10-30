@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67829dba_e47791cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2020-10-30T06:31:21Z",
+      "side": 1,
+      "message": "the commit message is not correct, why remove this check, why x64/arm remove this too",
+      "revId": "ec6436c33df8b4784516083cb01e364fdc019f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
