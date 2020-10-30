@@ -24,7 +24,10 @@ AllocationResult ConcurrentAllocator::AllocateRaw(int object_size,
   CHECK(FLAG_concurrent_allocation);
 
   // Ensure that we are on the right thread
-  DCHECK_EQ(LocalHeap::Current(), local_heap_);
+  DCHECK_IMPLIES(local_heap_->is_main_thread(),
+                 LocalHeap::Current() == nullptr);
+  DCHECK_IMPLIES(!local_heap_->is_main_thread(),
+                 LocalHeap::Current() == local_heap_);
 
   if (object_size > kMaxLabObjectSize) {
     return AllocateOutsideLab(object_size, alignment, origin);
