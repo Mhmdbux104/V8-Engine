@@ -16,6 +16,24 @@
       "message": "Principally this is the right change for the infra/config CL. But see comments there, it might not land like that.\n\nTo make this smooth, you could prepare a 3-way change: Instead of adding \" - builder\" suffix to the existing config, add bot entries in mb_config with and without \" - builder\". Then land mbconfig. Possibly merge mbconfig change back to beta/stable if it affects it. Then land infra/config change, then remove the second entry from mbconfig.",
       "revId": "134bbd9052f6b44dc203448fdbe70d651b29a641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c1bda2_37e71a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2020-10-30T13:17:40Z",
+      "side": 1,
+      "message": "s/bot/both",
+      "parentUuid": "d0925d74_8baaded8",
+      "revId": "134bbd9052f6b44dc203448fdbe70d651b29a641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
