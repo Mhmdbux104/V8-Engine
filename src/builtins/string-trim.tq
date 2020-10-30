@@ -1,0 +1,85 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/builtins/builtins-string-gen.h'
+
+namespace string {
+
+const kStringTrim: constexpr int31 = 0;
+const kStringTrimStart: constexpr int31 = 1;
+const kStringTrimEnd: constexpr int31 = 2;
+
+extern macro StringTrimAssembler::GotoIfNotWhiteSpaceOrLineTerminator(int32):
+    void labels IfNotWhiteSpaceOrLine;
+
+macro IsWhiteSpaceOrLineTerminator(charCode: int32): bool {
+  GotoIfNotWhiteSpaceOrLineTerminator(charCode) otherwise return false;
+  return true;
+}
+
+transitioning macro StringTrim(implicit context: Context)(
+    receiver: JSAny, _arguments: Arguments, methodName: constexpr string,
+    variant: constexpr int31): String {
+  const receiverString: String = ToThisString(receiver, methodName);
+  const stringLength: intptr = receiverString.length_intptr;
+
+  const directString = Cast<DirectString>(receiverString)
+      otherwise return runtime::StringTrim(receiverString, SmiConstant(variant));
+
+  let startIndex: intptr = 0;
+  let endIndex: intptr = stringLength - 1;
+  if (variant == kStringTrim || variant == kStringTrimStart) {
+    while (startIndex < stringLength &&
+           IsWhiteSpaceOrLineTerminator(
+               StringCharCodeAt(directString, Unsigned(startIndex)))) {
+      startIndex++;
+    }
+    if (startIndex == stringLength) {
+      return EmptyStringConstant();
+    }
+  }
+
+  if (variant == kStringTrim || variant == kStringTrimEnd) {
+    while (endIndex > -1 &&
+           IsWhiteSpaceOrLineTerminator(
+               StringCharCodeAt(directString, Unsigned(endIndex)))) {
+      endIndex--;
+    }
+    if (endIndex == -1) {
+      return EmptyStringConstant();
+    }
+  }
+
+  return SubString(
+      receiverString, Unsigned(startIndex), Unsigned(endIndex + 1));
+}
+
+// ES6 #sec-string.prototype.trim
+transitioning javascript builtin
+StringPrototypeTrim(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): String {
+  const methodName: constexpr string = 'String.prototype.trim';
+  return StringTrim(receiver, arguments, methodName, kStringTrim);
+}
+
+// https://github.com/tc39/proposal-string-left-right-trim
+transitioning javascript builtin
+StringPrototypeTrimStart(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): String {
+  const methodName: constexpr string = 'String.prototype.trimLeft';
+  return StringTrim(receiver, arguments, methodName, kStringTrimStart);
+}
+
+// https://github.com/tc39/proposal-string-left-right-trim
+transitioning javascript builtin
+StringPrototypeTrimEnd(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): String {
+  const methodName: constexpr string = 'String.prototype.trimRight';
+  return StringTrim(receiver, arguments, methodName, kStringTrimEnd);
+}
+}
+
+namespace runtime {
+extern runtime StringTrim(implicit context: Context)(String, Smi): String;
+}
