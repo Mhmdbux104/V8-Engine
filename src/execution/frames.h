@@ -1254,13 +1254,13 @@ class SafeStackFrameIterator : public StackFrameIteratorBase {
                          Address lr, Address js_entry_sp);
 
   inline StackFrame* frame() const;
-  void Advance();
+  void Advance(Isolate* isolate);
 
   StackFrame::Type top_frame_type() const { return top_frame_type_; }
   Address top_context_address() const { return top_context_address_; }
 
  private:
-  void AdvanceOneFrame();
+  void AdvanceOneFrame(Isolate* isolate);
 
   bool IsValidStackAddress(Address addr) const {
     return low_bound_ <= addr && addr <= high_bound_;
@@ -1284,6 +1284,7 @@ class SafeStackFrameIterator : public StackFrameIteratorBase {
   Address top_context_address_;
   ExternalCallbackScope* external_callback_scope_;
   Address top_link_register_;
+  bool fast_api_frame_emitted_ = false;
 };
 
 // Frame layout helper classes. Used by the deoptimizer and instruction
