@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f438d71b_cc1c65d3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3817,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T11:42:20Z",
+      "side": 1,
+      "message": "later",
+      "range": {
+        "startLine": 3817,
+        "startChar": 52,
+        "endLine": 3817,
+        "endChar": 58
+      },
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8a407e_1f5cad89",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T11:42:20Z",
+      "side": 1,
+      "message": "I think you should be able to do And(sp, sp, ...).",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa0e991_10eaef8e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3826,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T11:42:20Z",
+      "side": 1,
+      "message": "If I\u0027m reading [1] correctly, then on 32-bit ARM we need sp to be 8-byte aligned here. But we only know it\u0027s 4-byte aligned, right?\n\n[1] https://community.arm.com/developer/ip-products/processors/b/processors-ip-blog/posts/using-the-stack-in-aarch32-and-aarch64\nEspecially the part about sp at \"public interfaces\", since we are calling a C function below.",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719bfe08_2e0643d6",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T11:42:20Z",
+      "side": 1,
+      "message": "Didn\u0027t you make this an enum class in the other CLs?",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
