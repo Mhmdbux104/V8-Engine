@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca75f5c7_f432db4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-30T09:32:18Z",
+      "side": 1,
+      "message": "Can you be more precise about the problem here? Also in Chrome, the platform deregisters itself before the isolate is disposed. So if we see problems caused by the MockPlatform dying before the Isolate, it could actually point to a bug somewhere else.",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "42f65ce9bae4aa3a6f90b21cb0a3ece847f24cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1088599c_756b67fd",
