@@ -277,20 +277,27 @@ bool StringEndsWithMethodName(Isolate* isolate, Handle<String> subject,
                               Handle<String> pattern) {
   if (String::Equals(isolate, subject, pattern)) return true;
 
-  FlatStringReader subject_reader(isolate, String::Flatten(isolate, subject));
-  FlatStringReader pattern_reader(isolate, String::Flatten(isolate, pattern));
+  // TODO(solanes): The case `1. the subject ends with '.' + pattern` can be
+  // done in a easier way by asking first for the correct lenghts, then for the
+  // '.', and finally check that the strings end in the same way. In this way,
+  // we will be going forward and it makes it easier to understand for
+  // first-time readers. Also, nit: turn around cases 1. and 2. so that 1. is
+  // the one we check first.
 
-  int pattern_index = pattern_reader.length() - 1;
-  int subject_index = subject_reader.length() - 1;
-  for (int i = 0; i <= pattern_reader.length(); i++) {  // Iterate over len + 1.
+  Handle<String> subject_flat = String::Flatten(isolate, subject);
+  Handle<String> pattern_flat = String::Flatten(isolate, pattern);
+
+  int pattern_index = pattern_flat->length() - 1;
+  int subject_index = subject_flat->length() - 1;
+  for (int i = 0; i <= pattern_flat->length(); i++) {  // Iterate over len + 1.
     if (subject_index < 0) {
       return false;
     }
 
-    const uc32 subject_char = subject_reader.Get(subject_index);
-    if (i == pattern_reader.length()) {
+    const uc32 subject_char = subject_flat->Get(subject_index);
+    if (i == pattern_flat->length()) {
       if (subject_char != '.') return false;
-    } else if (subject_char != pattern_reader.Get(pattern_index)) {
+    } else if (subject_char != pattern_flat->Get(pattern_index)) {
       return false;
     }
 

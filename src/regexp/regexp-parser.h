@@ -154,15 +154,11 @@ class RegExpBuilder : public ZoneObject {
 
 class V8_EXPORT_PRIVATE RegExpParser {
  public:
-  RegExpParser(FlatStringReader* in, JSRegExp::Flags flags, Isolate* isolate,
+  RegExpParser(Handle<String> in, JSRegExp::Flags flags, Isolate* isolate,
                Zone* zone);
 
-  static bool ParseRegExp(Isolate* isolate, Zone* zone, FlatStringReader* input,
+  static bool ParseRegExp(Isolate* isolate, Zone* zone, Handle<String> input,
                           JSRegExp::Flags flags, RegExpCompileData* result);
-  static bool VerifyRegExpSyntax(Isolate* isolate, Zone* zone,
-                                 FlatStringReader* input, JSRegExp::Flags flags,
-                                 RegExpCompileData* result,
-                                 const DisallowHeapAllocation& no_gc);
 
  private:
   bool Parse(RegExpCompileData* result, const DisallowHeapAllocation&);
@@ -330,7 +326,7 @@ class V8_EXPORT_PRIVATE RegExpParser {
   uc32 Next();
   template <bool update_position>
   uc32 ReadNext();
-  FlatStringReader* in() { return in_; }
+  Handle<String> in() { return in_; }
   void ScanForCaptures();
 
   struct RegExpCaptureNameLess {
@@ -348,7 +344,7 @@ class V8_EXPORT_PRIVATE RegExpParser {
   ZoneList<RegExpCapture*>* captures_;
   ZoneSet<RegExpCapture*, RegExpCaptureNameLess>* named_captures_;
   ZoneList<RegExpBackReference*>* named_back_references_;
-  FlatStringReader* in_;
+  Handle<String> in_;
   uc32 current_;
   // These are the flags specified outside the regexp syntax ie after the
   // terminating '/' or in the second argument to the constructor.  The current

@@ -24,7 +24,7 @@
 namespace v8 {
 namespace internal {
 
-RegExpParser::RegExpParser(FlatStringReader* in, JSRegExp::Flags flags,
+RegExpParser::RegExpParser(Handle<String> in, JSRegExp::Flags flags,
                            Isolate* isolate, Zone* zone)
     : isolate_(isolate),
       zone_(zone),
@@ -1815,7 +1815,7 @@ bool RegExpParser::Parse(RegExpCompileData* result,
 }
 
 bool RegExpParser::ParseRegExp(Isolate* isolate, Zone* zone,
-                               FlatStringReader* input, JSRegExp::Flags flags,
+                               Handle<String> input, JSRegExp::Flags flags,
                                RegExpCompileData* result) {
   RegExpParser parser(input, flags, isolate, zone);
   bool success;
@@ -1827,15 +1827,6 @@ bool RegExpParser::ParseRegExp(Isolate* isolate, Zone* zone,
     result->capture_name_map = parser.CreateCaptureNameMap();
   }
   return success;
-}
-
-bool RegExpParser::VerifyRegExpSyntax(Isolate* isolate, Zone* zone,
-                                      FlatStringReader* input,
-                                      JSRegExp::Flags flags,
-                                      RegExpCompileData* result,
-                                      const DisallowHeapAllocation& no_gc) {
-  RegExpParser parser(input, flags, isolate, zone);
-  return parser.Parse(result, no_gc);
 }
 
 RegExpBuilder::RegExpBuilder(Zone* zone, JSRegExp::Flags flags)

@@ -1510,25 +1510,6 @@ int ExternalString::ExternalPayloadSize() const {
   return length() * length_multiplier;
 }
 
-FlatStringReader::FlatStringReader(Isolate* isolate, Handle<String> str)
-    : Relocatable(isolate), str_(str), length_(str->length()) {
-  PostGarbageCollection();
-}
-
-void FlatStringReader::PostGarbageCollection() {
-  DCHECK(str_->IsFlat());
-  DisallowHeapAllocation no_gc;
-  // This does not actually prevent the vector from being relocated later.
-  String::FlatContent content = str_->GetFlatContent(no_gc);
-  DCHECK(content.IsFlat());
-  is_one_byte_ = content.IsOneByte();
-  if (is_one_byte_) {
-    start_ = content.ToOneByteVector().begin();
-  } else {
-    start_ = content.ToUC16Vector().begin();
-  }
-}
-
 void ConsStringIterator::Initialize(ConsString cons_string, int offset) {
   DCHECK(!cons_string.is_null());
   root_ = cons_string;
