@@ -22,6 +22,12 @@ class Heap;
 class Safepoint;
 class LocalHandles;
 
+class LocalHeapScope {
+ public:
+  explicit LocalHeapScope(LocalIsolate* isolate);
+  ~LocalHeapScope();
+};
+
 // LocalHeap is used by the GC to track all threads with heap access in order to
 // stop them before performing a collection. LocalHeaps can be either Parked or
 // Running and are in Parked mode when initialized.
