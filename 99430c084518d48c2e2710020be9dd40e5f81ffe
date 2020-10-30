@@ -67,6 +67,24 @@
       "message": "Are these ppc/OWNERS files necessary? It looks like none of the other architectures have them and instead rely on PPC_OWNERS applying to all *-ppc* files. Could we remove them (can be in a seperate CL)?",
       "revId": "99430c084518d48c2e2710020be9dd40e5f81ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b3e5eb_750f7e66",
+        "filename": "src/compiler/backend/ppc/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2020-10-30T19:43:23Z",
+      "side": 1,
+      "message": "Yes we can definitely make that change is a separate CL, thank you.",
+      "parentUuid": "9df3d6a1_91488d4c",
+      "revId": "99430c084518d48c2e2710020be9dd40e5f81ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
