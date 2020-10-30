@@ -44,7 +44,7 @@ bool HandleBase::IsDereferenceAllowed() const {
   if (isolate->IsBuiltinsTableHandleLocation(location_)) return true;
 
   LocalHeap* local_heap = LocalHeap::Current();
-  if (FLAG_local_heaps && local_heap) {
+  if (FLAG_local_heaps && local_heap && !local_heap->is_main_thread()) {
     // Local heap can't access handles when parked
     if (!local_heap->IsHandleDereferenceAllowed()) return false;
 

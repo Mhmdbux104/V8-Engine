@@ -16,7 +16,8 @@ AllocationResult LocalHeap::AllocateRaw(int size_in_bytes, AllocationType type,
                                         AllocationOrigin origin,
                                         AllocationAlignment alignment) {
 #if DEBUG
-  DCHECK_EQ(LocalHeap::Current(), this);
+  DCHECK_IMPLIES(is_main_thread(), LocalHeap::Current() == nullptr);
+  DCHECK_IMPLIES(!is_main_thread(), LocalHeap::Current() == this);
   DCHECK(AllowHandleAllocation::IsAllowed());
   DCHECK(AllowHeapAllocation::IsAllowed());
   DCHECK(AllowGarbageCollection::IsAllowed());
