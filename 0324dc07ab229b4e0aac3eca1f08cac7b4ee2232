@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "0324dc07ab229b4e0aac3eca1f08cac7b4ee2232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e28b50_b7d31c5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-30T19:55:55Z",
+      "side": 1,
+      "message": "Thanks, committing!",
+      "revId": "0324dc07ab229b4e0aac3eca1f08cac7b4ee2232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
