@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46014f78_48a3d833",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3826,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T11:55:29Z",
+      "side": 1,
+      "message": "It looks like TurboAssembler::PrepareCallCFunction is taking care of that. \nHmm, why is that missing here?",
+      "parentUuid": "2fa0e991_10eaef8e",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "719bfe08_2e0643d6",
         "filename": "src/codegen/arm64/macro-assembler-arm64.h",
         "patchSetId": 5
