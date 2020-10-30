@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcb1e60_bcbf04c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-10-30T10:50:13Z",
+      "side": 1,
+      "message": "Nice! See my comments.",
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6935cce2_d31ff75a",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-10-30T10:50:13Z",
+      "side": 1,
+      "message": "nit: this suffix makes me think you want to work with a certain property, but you actually get a ref to the whole properties dict. Actually even the prefix can be removed, but at least the suffix is not misleading.",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6809ad7b_7797a954",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-10-30T10:50:13Z",
+      "side": 1,
+      "message": "I think you want the pair to notify, not only the tester.",
+      "range": {
+        "startLine": 31,
+        "startChar": 27,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05602efe_b41911b6",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-10-30T10:50:13Z",
+      "side": 1,
+      "message": "so hear you pass the original properties, but I kind of read that you work specifically with triggers. quite confusing",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f73a65a_303d3eee",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-10-30T10:50:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the order be reversed? It is going to be strange to see in Milo the builder trigger by gittiles and after completion the tester starting behind the builder.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

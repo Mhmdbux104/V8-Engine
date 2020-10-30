@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c043d150_4dfaecaa",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2020-10-30T10:50:13Z",
+      "side": 0,
+      "message": "I wonder why did this got removed?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 57
+      },
+      "revId": "b19f559ecc07e99b9a743226170c01a505c5da93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
