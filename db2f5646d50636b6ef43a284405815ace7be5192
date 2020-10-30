@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedf2d2e_111eacf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-30T15:17:30Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "db2f5646d50636b6ef43a284405815ace7be5192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e28811c_e5c84d28",
+        "filename": "src/objects/dictionary.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-30T15:17:30Z",
+      "side": 1,
+      "message": "Please refer to a and b this way: |a| and |b|.",
+      "range": {
+        "startLine": 352,
+        "startChar": 40,
+        "endLine": 352,
+        "endChar": 47
+      },
+      "revId": "db2f5646d50636b6ef43a284405815ace7be5192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29b75bf_c61a7fab",
+        "filename": "src/objects/dictionary.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-10-30T15:17:30Z",
+      "side": 1,
+      "message": "Please put a dot at the end of the sentence.",
+      "revId": "db2f5646d50636b6ef43a284405815ace7be5192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
