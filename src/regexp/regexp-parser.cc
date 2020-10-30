@@ -9,6 +9,7 @@
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/string-inl.h"
 #include "src/regexp/property-sequences.h"
 #include "src/regexp/regexp-macro-assembler.h"
 #include "src/regexp/regexp.h"
@@ -24,7 +25,7 @@
 namespace v8 {
 namespace internal {
 
-RegExpParser::RegExpParser(FlatStringReader* in, JSRegExp::Flags flags,
+RegExpParser::RegExpParser(Handle<String> in, JSRegExp::Flags flags,
                            Isolate* isolate, Zone* zone)
     : isolate_(isolate),
       zone_(zone),
@@ -64,6 +65,7 @@ inline uc32 RegExpParser::ReadNext() {
   return c0;
 }
 
+bool RegExpParser::has_next() { return next_pos_ < in()->length(); }
 
 uc32 RegExpParser::Next() {
   if (has_next()) {
@@ -1815,7 +1817,7 @@ bool RegExpParser::Parse(RegExpCompileData* result,
 }
 
 bool RegExpParser::ParseRegExp(Isolate* isolate, Zone* zone,
-                               FlatStringReader* input, JSRegExp::Flags flags,
+                               Handle<String> input, JSRegExp::Flags flags,
                                RegExpCompileData* result) {
   RegExpParser parser(input, flags, isolate, zone);
   bool success;
@@ -1827,15 +1829,6 @@ bool RegExpParser::ParseRegExp(Isolate* isolate, Zone* zone,
     result->capture_name_map = parser.CreateCaptureNameMap();
   }
   return success;
-}
-
-bool RegExpParser::VerifyRegExpSyntax(Isolate* isolate, Zone* zone,
-                                      FlatStringReader* input,
-                                      JSRegExp::Flags flags,
-                                      RegExpCompileData* result,
-                                      const DisallowHeapAllocation& no_gc) {
-  RegExpParser parser(input, flags, isolate, zone);
-  return parser.Parse(result, no_gc);
 }
 
 RegExpBuilder::RegExpBuilder(Zone* zone, JSRegExp::Flags flags)
