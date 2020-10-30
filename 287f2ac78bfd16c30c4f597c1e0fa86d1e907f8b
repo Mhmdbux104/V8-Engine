@@ -96,6 +96,97 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee17f9b7_691348dc",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T13:28:52Z",
+      "side": 1,
+      "message": "Please move that down to where it\u0027s used.",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f66430_b47abaf4",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T13:28:52Z",
+      "side": 1,
+      "message": "How about padding_count or similar, for clarity (there may of course be actual undefined values amongst the arguments).",
+      "range": {
+        "startLine": 2125,
+        "startChar": 11,
+        "endLine": 2125,
+        "endChar": 26
+      },
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4523f3_8a59654f",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T13:28:52Z",
+      "side": 1,
+      "message": "Dito.",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e70a643_c7b03c77",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2127,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T13:28:52Z",
+      "side": 1,
+      "message": "Skip what...",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1070d5f_21a4bc92",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2020-10-30T13:28:52Z",
+      "side": 1,
+      "message": "This is hard to follow. It\u0027s not clear at this point what \"slots to claim\" are, i.e. what we are computing, and it\u0027s not clear why we know these things.",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "719bfe08_2e0643d6",
         "filename": "src/codegen/arm64/macro-assembler-arm64.h",
         "patchSetId": 5
