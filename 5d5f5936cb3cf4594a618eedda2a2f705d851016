@@ -18,6 +18,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85881708_720c9937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-30T17:58:15Z",
+      "side": 1,
+      "message": "I\u0027m fine with this, but one thing it does is require dispatching on the instance type of the string in the map on every Get(), which might be more expensive than the is_one_byte_ dispatching done in FlatStringReader. Hopefully this isn\u0027t an issue, but maybe you could run some of the RegExp and Json benchmarks to see if anything moves (or just keep an eye out after landing).",
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6d80a6_4529de92",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-30T17:58:15Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 280,
+        "startChar": 68,
+        "endLine": 280,
+        "endChar": 69
+      },
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1069b156_838f5005",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-30T17:58:15Z",
+      "side": 1,
+      "message": "nit \"",
+      "range": {
+        "startLine": 280,
+        "startChar": 29,
+        "endLine": 280,
+        "endChar": 30
+      },
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc3fcab_2004a64a",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-30T17:58:15Z",
+      "side": 1,
+      "message": "lengths",
+      "range": {
+        "startLine": 281,
+        "startChar": 58,
+        "endLine": 281,
+        "endChar": 65
+      },
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9d813a1_13176015",
@@ -31,6 +117,30 @@
       "writtenOn": "2020-10-30T16:01:35Z",
       "side": 1,
       "message": "Is flattening serving a purpose? Or was it only done to provide a flat string for the FlatStringReader?",
+      "range": {
+        "startLine": 287,
+        "startChar": 32,
+        "endLine": 287,
+        "endChar": 47
+      },
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ec73b4_db3f2783",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-10-30T17:58:15Z",
+      "side": 1,
+      "message": "I don\u0027t know the details, but I\u0027m guessing that the Get operations below might be more expensive on non-flat strings. I\u0027m not sure on where the tipping point on slow access vs having to allocate and flatten a string is though.",
+      "parentUuid": "c9d813a1_13176015",
       "range": {
         "startLine": 287,
         "startChar": 32,
