@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32deadf9_f3918695",
+        "filename": "src/utils/utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-30T13:54:36Z",
+      "side": 0,
+      "message": "base::Stack::GetCurrentStackPosition is implemented the same way.",
+      "range": {
+        "startLine": 306,
+        "startChar": 10,
+        "endLine": 306,
+        "endChar": 33
+      },
+      "revId": "45c96163b012c1ffdd876e725420e789da542dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
