@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abe68b6_522459a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-30T21:44:50Z",
+      "side": 1,
+      "message": "Alright, I fix the code in base:: and I\u0027m happy with the current CL:\n- weak_ptr is used to keep NativeModule alive (thus destructor might be invoked on background thread - this is *now* ok because CancelAndDetach is a simple atomic store)\n- OperationsBarrier is used to protect accesses to WasmEngine. CancelAndWait blocks, but this was already the case. \nPTAnL?",
+      "revId": "8c7e1ce8c19df0ee9783e6f4ca4bfbba92d5a2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

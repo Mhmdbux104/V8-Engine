@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef75e24_d9368793",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-30T21:44:50Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "00ff5e99_08993545",
+      "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7a331ba_46205d0a",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-10-29T16:35:39Z",
       "side": 1,
       "message": "Can we add a little comment about the use of this OperationsBarrier?",
+      "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2fa31d_da4cbd17",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-30T21:44:50Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "f7a331ba_46205d0a",
       "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95361a92_0c7e02b9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-30T21:44:50Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "83826ef3_30a87d2c",
+      "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cf67d45_3ea83d66",
@@ -82,6 +136,24 @@
       "writtenOn": "2020-10-29T16:35:39Z",
       "side": 1,
       "message": "Same here: Moving this to the field definition increases readability IMO. If there is a reason why it can\u0027t be there, then please ignore this comment :)",
+      "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74878911_dae0d321",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-30T21:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf67d45_3ea83d66",
       "revId": "bee0bcfef168e90301b2f36a899ae9ca8bd6b419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
