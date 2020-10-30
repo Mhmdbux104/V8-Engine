@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5750850a_c3b211fc",
+        "filename": "src/regexp/regexp-parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-10-30T16:01:35Z",
+      "side": 0,
+      "message": "Unused, remove.",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 32
+      },
+      "revId": "bd768bd627c7aa69a1c238328a3fd9b0711dd3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
