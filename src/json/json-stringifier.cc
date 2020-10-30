@@ -943,8 +943,9 @@ void JsonStringifier::SerializeString_(Handle<String> string) {
     SerializeStringUnchecked_(vector, &no_extend);
   } else {
     FlatStringReader reader(isolate_, string);
+    DCHECK_EQ(reader.is_one_byte(), sizeof(SrcChar) == 1);
     for (int i = 0; i < reader.length(); i++) {
-      SrcChar c = reader.Get<SrcChar>(i);
+      SrcChar c = reader.Get(i);
       if (DoNotEscape(c)) {
         builder_.Append<SrcChar, DestChar>(c);
       } else if (c >= 0xD800 && c <= 0xDFFF) {
@@ -953,7 +954,7 @@ void JsonStringifier::SerializeString_(Handle<String> string) {
           // The current character is a leading surrogate.
           if (i + 1 < reader.length()) {
             // There is a next character.
-            SrcChar next = reader.Get<SrcChar>(i + 1);
+            SrcChar next = reader.Get(i + 1);
             if (next >= 0xDC00 && next <= 0xDFFF) {
               // The next character is a trailing surrogate, meaning this is a
               // surrogate pair.

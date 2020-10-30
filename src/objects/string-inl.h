@@ -26,6 +26,21 @@ namespace internal {
 
 #include "torque-generated/src/objects/string-tq-inl.inc"
 
+// Creates a SharedMutexGuard of type kIsShared for the string access if we can
+// get the isolate from it (i.e. it is not a read only string).
+template <base::MutexSharedType kIsShared>
+class StringAccessGuardIfNeeded {
+ public:
+  explicit StringAccessGuardIfNeeded(String str) {
+    Isolate* isolate;
+    if (GetIsolateFromHeapObject(str, &isolate))
+      mutex_guard.emplace(isolate->string_access());
+  }
+
+ private:
+  base::Optional<base::SharedMutexGuard<kIsShared>> mutex_guard;
+};
+
 int String::synchronized_length() const {
   return base::AsAtomic32::Acquire_Load(
       reinterpret_cast<const int32_t*>(field_address(kLengthOffset)));
@@ -52,7 +67,8 @@ CAST_ACCESSOR(ExternalOneByteString)
 CAST_ACCESSOR(ExternalString)
 CAST_ACCESSOR(ExternalTwoByteString)
 
-StringShape::StringShape(const String str) : type_(str.map().instance_type()) {
+StringShape::StringShape(const String str)
+    : type_(str.synchronized_map().instance_type()) {
   set_valid();
   DCHECK_EQ(type_ & kIsNotStringMask, kStringTag);
 }
@@ -229,21 +245,12 @@ bool String::IsOneByteRepresentationUnderneath(String string) {
 }
 
 uc32 FlatStringReader::Get(int index) {
+  StringAccessGuardIfNeeded<base::kShared> scope(*str_);
+  DCHECK(0 <= index && index < length_);
   if (is_one_byte_) {
-    return Get<uint8_t>(index);
+    return static_cast<uint8_t>(static_cast<const uint8_t*>(start_)[index]);
   } else {
-    return Get<uc16>(index);
-  }
-}
-
-template <typename Char>
-Char FlatStringReader::Get(int index) {
-  DCHECK_EQ(is_one_byte_, sizeof(Char) == 1);
-  DCHECK(0 <= index && index <= length_);
-  if (sizeof(Char) == 1) {
-    return static_cast<Char>(static_cast<const uint8_t*>(start_)[index]);
-  } else {
-    return static_cast<Char>(static_cast<const uc16*>(start_)[index]);
+    return static_cast<uc16>(static_cast<const uc16*>(start_)[index]);
   }
 }
 
@@ -420,6 +427,8 @@ Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
 
 uint16_t String::Get(int index) {
   DCHECK(index >= 0 && index < length());
+
+  StringAccessGuardIfNeeded<base::kShared> scope(*this);
 
   class StringGetDispatcher : public AllStatic {
    public:

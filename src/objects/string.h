@@ -841,8 +841,7 @@ class V8_EXPORT_PRIVATE FlatStringReader : public Relocatable {
   FlatStringReader(Isolate* isolate, Handle<String> str);
   void PostGarbageCollection() override;
   inline uc32 Get(int index);
-  template <typename Char>
-  inline Char Get(int index);
+  bool is_one_byte() { return is_one_byte_; }
   int length() { return length_; }
 
  private:
