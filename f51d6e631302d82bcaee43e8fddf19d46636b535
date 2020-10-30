@@ -33,6 +33,46 @@
       "message": "Thanks, still LGTM from my side, as long as Tobias and Andreas are onboard.",
       "revId": "f51d6e631302d82bcaee43e8fddf19d46636b535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7ea7ac_26a6cacc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-30T07:13:44Z",
+      "side": 1,
+      "message": "The changes in wasm-compiler.cc look good, although I don\u0027t like it to have code cleanups in such a CL. They should be extracted to separate CLs, IMO. The rest of the CL is outside my expertise.",
+      "revId": "f51d6e631302d82bcaee43e8fddf19d46636b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c94793_a8a88541",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-10-30T07:13:44Z",
+      "side": 1,
+      "message": "Why do you generate a new type here, instead of just using the ValueType class?",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "f51d6e631302d82bcaee43e8fddf19d46636b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
