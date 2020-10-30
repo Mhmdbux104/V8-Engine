@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce69c9d6_4efa88bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-10-30T14:27:27Z",
+      "side": 1,
+      "message": "This was my understanding as well. \nIt seems like the issues hasn\u0027t manifested until I tried to land\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2502808\nFailure:\nhttps://ci.chromium.org/p/v8/builders/try.triggered/v8_linux64_tsan_no_cm_rel_ng_triggered/b8865081591537296144?\nIt actually shows up as data race. Come to think of it, the issue is better described as:\n- Isolate is created first and might schedule background tasks with the default TestPlatform.\n- the platform is changed to MockPlatform causing to races with background tasks.\n(Updated CL description)\n\n\nI had another CL that hit a similar failure, I\u0027m following the same pattern that was applied in that CL:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2461726",
+      "parentUuid": "d7a9e0bc_fde66608",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "42f65ce9bae4aa3a6f90b21cb0a3ece847f24cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1088599c_756b67fd",
