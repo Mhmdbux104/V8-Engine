@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9141d4c0_7fcf64a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-10-30T22:14:47Z",
+      "side": 1,
+      "message": "PTAL, follow-up work will \n-  use let/const variables\n- format the migrated code",
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
