@@ -33,6 +33,24 @@
       "message": "nit: This needs curly braces now.",
       "revId": "a21166f68c8112a71910dbb5cd157138b60b02d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7a3684_bb36b577",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2020-10-30T14:18:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b400f3_366a80c6",
+      "revId": "a21166f68c8112a71910dbb5cd157138b60b02d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
