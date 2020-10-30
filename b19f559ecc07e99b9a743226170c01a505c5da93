@@ -22,6 +22,30 @@
       },
       "revId": "b19f559ecc07e99b9a743226170c01a505c5da93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c556e22_bd430b55",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-10-30T15:32:53Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "c043d150_4dfaecaa",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 57
+      },
+      "revId": "b19f559ecc07e99b9a743226170c01a505c5da93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "250fa63e_0004f68a",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-10-30T15:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6935cce2_d31ff75a",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6809ad7b_7797a954",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-30T10:50:13Z",
       "side": 1,
       "message": "I think you want the pair to notify, not only the tester.",
+      "range": {
+        "startLine": 31,
+        "startChar": 27,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a83244d_c872be35",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-10-30T15:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6809ad7b_7797a954",
       "range": {
         "startLine": 31,
         "startChar": 27,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0548e4f2_b6632ad5",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-10-30T15:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05602efe_b41911b6",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f73a65a_303d3eee",
@@ -117,6 +189,30 @@
       "writtenOn": "2020-10-30T10:50:13Z",
       "side": 1,
       "message": "Shouldn\u0027t the order be reversed? It is going to be strange to see in Milo the builder trigger by gittiles and after completion the tester starting behind the builder.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce3a482_0f9864e3",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-10-30T15:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f73a65a_303d3eee",
       "range": {
         "startLine": 47,
         "startChar": 8,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1a7e75_76a1686e",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-10-30T15:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb3b24c3_104805d5",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 23
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "094f9243_90507a1d",
@@ -163,6 +283,30 @@
       "writtenOn": "2020-10-30T13:10:16Z",
       "side": 1,
       "message": "I should have mentioned: This is the only V8 recipe builder that can\u0027t be split. It doesn\u0027t run tests on swarming, but locally, since we never made gcov coverage work on swarming.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 23
+      },
+      "revId": "82938a07256c721edbd84ca3c55d30d480406aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99ce13b_0e82949f",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2020-10-30T15:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094f9243_90507a1d",
       "range": {
         "startLine": 124,
         "startChar": 0,
