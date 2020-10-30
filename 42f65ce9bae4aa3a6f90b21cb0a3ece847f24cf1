@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a9e0bc_fde66608",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-10-30T13:08:30Z",
+      "side": 1,
+      "message": "What do you mean by \"the platform deregisters itself before the isolate is disposed\"? I thought all isolates need to be disposed *before* the platform is destroyed. The test clearly violates this, because the platform goes out of scope before CcTest::TierDown is being called.",
+      "parentUuid": "ca75f5c7_f432db4a",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "42f65ce9bae4aa3a6f90b21cb0a3ece847f24cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1088599c_756b67fd",
