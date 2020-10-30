@@ -16,6 +16,23 @@
       "message": "Hi Ross, would you please review this CL, thank you.",
       "revId": "99430c084518d48c2e2710020be9dd40e5f81ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b3daed_00b0a26b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453216
+      },
+      "writtenOn": "2020-10-30T16:02:40Z",
+      "side": 1,
+      "message": "+1",
+      "revId": "99430c084518d48c2e2710020be9dd40e5f81ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
