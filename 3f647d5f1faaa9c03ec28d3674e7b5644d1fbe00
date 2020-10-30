@@ -33,6 +33,23 @@
       "message": "Ping :) ",
       "revId": "3f647d5f1faaa9c03ec28d3674e7b5644d1fbe00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83652ac3_6782557d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2020-10-30T13:51:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3f647d5f1faaa9c03ec28d3674e7b5644d1fbe00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
