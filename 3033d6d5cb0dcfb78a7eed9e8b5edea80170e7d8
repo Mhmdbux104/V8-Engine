@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f627bca_7aad0da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-30T08:55:13Z",
+      "side": 1,
+      "message": "I\u0027ve addressed all comments.\nFurther, following ishell@\u0027s suggestion, I implemented new logic for the case that the size of the array is constant, in which case we don\u0027t have to emit a loop for filling the buckets and data table entries.\nThere is an open question about whether or not we want to keep using StoreFieldsNoWriteBarrier in the non-constant case, which requires us to calculate addresses pointing into the FixedArray but supports writing a whole range, or if we should use some of the helpers like ElementOffsetFromIndex for this.",
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "863131c9_0a211ab5",
@@ -31,6 +48,30 @@
       "writtenOn": "2020-10-28T08:55:49Z",
       "side": 1,
       "message": "Nit: would be clearer to have them right at the start of the function, since they assert things about the parameter.",
+      "range": {
+        "startLine": 3395,
+        "startChar": 0,
+        "endLine": 3401,
+        "endChar": 75
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea07ac9_a70c81d3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-30T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "863131c9_0a211ab5",
       "range": {
         "startLine": 3395,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbcaa64a_53471570",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3420,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-30T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57ef300d_477ef26d",
+      "range": {
+        "startLine": 3420,
+        "startChar": 17,
+        "endLine": 3420,
+        "endChar": 28
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0731e8e7_31342da2",
@@ -87,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7865d35_5e41271b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-30T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0731e8e7_31342da2",
+      "range": {
+        "startLine": 3426,
+        "startChar": 0,
+        "endLine": 3430,
+        "endChar": 40
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5caf9790_4c1ad5ce",
@@ -100,6 +189,30 @@
       "writtenOn": "2020-10-28T08:55:49Z",
       "side": 1,
       "message": "Ditto, unnecessary given how you construct fixed_array_length.",
+      "range": {
+        "startLine": 3440,
+        "startChar": 0,
+        "endLine": 3442,
+        "endChar": 46
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9ea389_1b20a859",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3442,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-30T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5caf9790_4c1ad5ce",
       "range": {
         "startLine": 3440,
         "startChar": 0,
@@ -157,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "980ca5b7_deab3661",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-30T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c7131cd_7d746db4",
+      "range": {
+        "startLine": 1905,
+        "startChar": 0,
+        "endLine": 1908,
+        "endChar": 16
+      },
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf31e7c8_6bdd22c2",
@@ -170,6 +307,24 @@
       "writtenOn": "2020-10-29T16:46:39Z",
       "side": 1,
       "message": "Please add an anonymous namespace around the helper function:\n  namespace {\n  ...\n  }  // namespace",
+      "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1d6bce_63b26ea3",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-10-30T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf31e7c8_6bdd22c2",
       "revId": "3033d6d5cb0dcfb78a7eed9e8b5edea80170e7d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
