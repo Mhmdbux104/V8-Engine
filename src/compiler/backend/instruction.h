@@ -474,6 +474,12 @@ class LocationOperand : public InstructionOperand {
                   MachineRepresentation rep, int index)
       : InstructionOperand(operand_kind) {
     DCHECK_IMPLIES(location_kind == REGISTER, index >= 0);
+#if V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_X64
+    DCHECK_IMPLIES(
+        location_kind == STACK_SLOT,
+        (index + 1 &
+         (std::max(1, ElementSizeInBytes(rep) / kSystemPointerSize) - 1)) == 0);
+#endif
     DCHECK(IsSupportedRepresentation(rep));
     value_ |= LocationKindField::encode(location_kind);
     value_ |= RepresentationField::encode(rep);
