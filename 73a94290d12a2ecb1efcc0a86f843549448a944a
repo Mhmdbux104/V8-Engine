@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a8b7fd_b7af5102",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2020-10-31T03:26:27Z",
+      "side": 1,
+      "message": "Do we want to ensure that the builtins and entries for RCS don\u0027t get removed from the code map here as well?\n\nWe could just call the logic in the constructor again here, or maybe change this object to be deleted when we want to fully shutdown the code map (and re-created on starting profiling again).",
+      "revId": "73a94290d12a2ecb1efcc0a86f843549448a944a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
