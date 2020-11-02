@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ee8ac9_8ae3d789",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-11-02T12:43:56Z",
+      "side": 1,
+      "message": "Only mipsel and mips64el, because v8 doesn\u0027t support big endian mips machines any more.",
+      "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3576066f_0093e793",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-11-02T12:43:56Z",
+      "side": 1,
+      "message": "Could we use `slt` and `movn` to eliminate this Branch? Because branch instructions are slower.",
+      "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c60ad0_b1cdd4ff",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4746,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-11-02T12:43:56Z",
+      "side": 1,
+      "message": "This CHECK doesn\u0027t exist in arm64, do we need it and the static_cast below?",
+      "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e124ebd4_7dd18dc2",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4803,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2020-11-02T12:43:56Z",
+      "side": 1,
+      "message": "Why don\u0027t use `mov` like the instruction above?",
+      "revId": "e5d9e530f8f545fedd2f6934e7cfdc5f3cb0d92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
