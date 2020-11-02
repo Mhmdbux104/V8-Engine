@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e81bc77_99cb7e02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2020-11-02T15:28:00Z",
+      "side": 1,
+      "message": "The task that runs on background thread is posted here:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2502808/5/src/heap/sweeper.cc#173\nwith tsan logs here:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8865183419701734320/+/steps/Check__flakes_/0/logs/AsyncTestModuleWithDataSection/0\n\nI don\u0027t have a full stack trace of the job being posted, but I strongly suspect that it\u0027s posted before MockPlatform is created, since it runs on a separate thread and the job is not joined (flipping isolate/platform initialization fixes the race). \nOtherwise, all tasks posted *after* MockPlatform is created should run on the main thread.",
+      "parentUuid": "e55656c0_8acbb4f4",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "42f65ce9bae4aa3a6f90b21cb0a3ece847f24cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1088599c_756b67fd",
