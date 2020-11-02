@@ -627,11 +627,13 @@ Maybe<bool> ValueSerializer::WriteJSObjectSlow(Handle<JSObject> object) {
   WriteTag(SerializationTag::kBeginJSObject);
   Handle<FixedArray> keys;
   uint32_t properties_written = 0;
-  if (!KeyAccumulator::GetKeys(object, KeyCollectionMode::kOwnOnly,
-                               ENUMERABLE_STRINGS)
-           .ToHandle(&keys) ||
-      !WriteJSObjectPropertiesSlow(object, keys).To(&properties_written)) {
-    return Nothing<bool>();
+  if (object->map().EnumLength() != 0) {
+    if (!KeyAccumulator::GetKeys(object, KeyCollectionMode::kOwnOnly,
+                                 ENUMERABLE_STRINGS)
+             .ToHandle(&keys) ||
+        !WriteJSObjectPropertiesSlow(object, keys).To(&properties_written)) {
+      return Nothing<bool>();
+    }
   }
   WriteTag(SerializationTag::kEndJSObject);
   WriteVarint<uint32_t>(properties_written);
@@ -717,16 +719,18 @@ Maybe<bool> ValueSerializer::WriteJSArray(Handle<JSArray> array) {
       }
     }
 
-    KeyAccumulator accumulator(isolate_, KeyCollectionMode::kOwnOnly,
-                               ENUMERABLE_STRINGS);
-    if (!accumulator.CollectOwnPropertyNames(array, array).FromMaybe(false)) {
-      return Nothing<bool>();
-    }
-    Handle<FixedArray> keys =
-        accumulator.GetKeys(GetKeysConversion::kConvertToString);
-    uint32_t properties_written;
-    if (!WriteJSObjectPropertiesSlow(array, keys).To(&properties_written)) {
-      return Nothing<bool>();
+    uint32_t properties_written = 0;
+    if (array->map().EnumLength() != 0) {
+      KeyAccumulator accumulator(isolate_, KeyCollectionMode::kOwnOnly,
+                                 ENUMERABLE_STRINGS);
+      if (!accumulator.CollectOwnPropertyNames(array, array).FromMaybe(false)) {
+        return Nothing<bool>();
+      }
+      Handle<FixedArray> keys =
+          accumulator.GetKeys(GetKeysConversion::kConvertToString);
+      if (!WriteJSObjectPropertiesSlow(array, keys).To(&properties_written)) {
+        return Nothing<bool>();
+      }
     }
     WriteTag(SerializationTag::kEndDenseJSArray);
     WriteVarint<uint32_t>(properties_written);
