@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922f405a_01cb055d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2020-11-02T09:12:02Z",
+      "side": 1,
+      "message": "lgtm, assuming the move was trivial (didn\u0027t read through the contants)",
+      "revId": "2a9caa1011e4cab628e39016069184d0f09faaf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
