@@ -61,10 +61,12 @@ static bool CheckParse(const char* input) {
 
   v8::HandleScope scope(CcTest::isolate());
   Zone zone(isolate->allocator(), ZONE_NAME);
-  Handle<String> str = isolate->factory()->NewStringFromAsciiChecked(input);
-  FlatStringReader reader(isolate, str);
+  Handle<String> str = String::Flatten(
+      isolate, isolate->factory()->NewStringFromAsciiChecked(input));
+  DisallowHeapAllocation no_gc;
+  const String::FlatContent& content = str->GetFlatContent(no_gc);
   RegExpCompileData result;
-  return v8::internal::RegExpParser::ParseRegExp(isolate, &zone, &reader,
+  return v8::internal::RegExpParser::ParseRegExp(isolate, &zone, content,
                                                  JSRegExp::kNone, &result);
 }
 
@@ -75,13 +77,19 @@ static void CheckParseEq(const char* input, const char* expected,
 
   v8::HandleScope scope(CcTest::isolate());
   Zone zone(isolate->allocator(), ZONE_NAME);
-  Handle<String> str = isolate->factory()->NewStringFromAsciiChecked(input);
-  FlatStringReader reader(isolate, str);
+  Handle<String> str = String::Flatten(
+      isolate, isolate->factory()->NewStringFromAsciiChecked(input));
   RegExpCompileData result;
   JSRegExp::Flags flags = JSRegExp::kNone;
   if (unicode) flags |= JSRegExp::kUnicode;
-  CHECK(v8::internal::RegExpParser::ParseRegExp(isolate, &zone, &reader, flags,
-                                                &result));
+
+  {
+    DisallowHeapAllocation no_gc;
+    const String::FlatContent& content = str->GetFlatContent(no_gc);
+    CHECK(v8::internal::RegExpParser::ParseRegExp(isolate, &zone, content,
+                                                  flags, &result));
+  }
+
   CHECK_NOT_NULL(result.tree);
   CHECK(result.error == RegExpError::kNone);
   std::ostringstream os;
@@ -98,11 +106,15 @@ static bool CheckSimple(const char* input) {
 
   v8::HandleScope scope(CcTest::isolate());
   Zone zone(isolate->allocator(), ZONE_NAME);
-  Handle<String> str = isolate->factory()->NewStringFromAsciiChecked(input);
-  FlatStringReader reader(isolate, str);
+  Handle<String> str = String::Flatten(
+      isolate, isolate->factory()->NewStringFromAsciiChecked(input));
   RegExpCompileData result;
-  CHECK(v8::internal::RegExpParser::ParseRegExp(isolate, &zone, &reader,
-                                                JSRegExp::kNone, &result));
+  {
+    DisallowHeapAllocation no_gc;
+    const String::FlatContent& content = str->GetFlatContent(no_gc);
+    CHECK(v8::internal::RegExpParser::ParseRegExp(isolate, &zone, content,
+                                                  JSRegExp::kNone, &result));
+  }
   CHECK_NOT_NULL(result.tree);
   CHECK(result.error == RegExpError::kNone);
   return result.simple;
@@ -119,11 +131,15 @@ static MinMaxPair CheckMinMaxMatch(const char* input) {
 
   v8::HandleScope scope(CcTest::isolate());
   Zone zone(isolate->allocator(), ZONE_NAME);
-  Handle<String> str = isolate->factory()->NewStringFromAsciiChecked(input);
-  FlatStringReader reader(isolate, str);
+  Handle<String> str = String::Flatten(
+      isolate, isolate->factory()->NewStringFromAsciiChecked(input));
   RegExpCompileData result;
-  CHECK(v8::internal::RegExpParser::ParseRegExp(isolate, &zone, &reader,
-                                                JSRegExp::kNone, &result));
+  {
+    DisallowHeapAllocation no_gc;
+    const String::FlatContent& content = str->GetFlatContent(no_gc);
+    CHECK(v8::internal::RegExpParser::ParseRegExp(isolate, &zone, content,
+                                                  JSRegExp::kNone, &result));
+  }
   CHECK_NOT_NULL(result.tree);
   CHECK(result.error == RegExpError::kNone);
   int min_match = result.tree->min_match();
@@ -434,13 +450,17 @@ static void ExpectError(const char* input, const char* expected,
 
   v8::HandleScope scope(CcTest::isolate());
   Zone zone(isolate->allocator(), ZONE_NAME);
-  Handle<String> str = isolate->factory()->NewStringFromAsciiChecked(input);
-  FlatStringReader reader(isolate, str);
+  Handle<String> str = String::Flatten(
+      isolate, isolate->factory()->NewStringFromAsciiChecked(input));
   RegExpCompileData result;
   JSRegExp::Flags flags = JSRegExp::kNone;
   if (unicode) flags |= JSRegExp::kUnicode;
-  CHECK(!v8::internal::RegExpParser::ParseRegExp(isolate, &zone, &reader, flags,
-                                                 &result));
+  {
+    DisallowHeapAllocation no_gc;
+    const String::FlatContent& content = str->GetFlatContent(no_gc);
+    CHECK(!v8::internal::RegExpParser::ParseRegExp(isolate, &zone, content,
+                                                   flags, &result));
+  }
   CHECK_NULL(result.tree);
   CHECK(result.error != RegExpError::kNone);
   CHECK_EQ(0, strcmp(expected, RegExpErrorString(result.error)));
@@ -537,16 +557,20 @@ TEST(CharacterClassEscapes) {
 static RegExpNode* Compile(const char* input, bool multiline, bool unicode,
                            bool is_one_byte, Zone* zone) {
   Isolate* isolate = CcTest::i_isolate();
-  Handle<String> str = isolate->factory()->NewStringFromAsciiChecked(input);
-  FlatStringReader reader(isolate, str);
+  Handle<String> str = String::Flatten(
+      isolate, isolate->factory()->NewStringFromAsciiChecked(input));
   RegExpCompileData compile_data;
   compile_data.compilation_target = RegExpCompilationTarget::kNative;
   JSRegExp::Flags flags = JSRegExp::kNone;
   if (multiline) flags = JSRegExp::kMultiline;
   if (unicode) flags = JSRegExp::kUnicode;
-  if (!v8::internal::RegExpParser::ParseRegExp(isolate, zone, &reader, flags,
-                                               &compile_data))
-    return nullptr;
+  {
+    DisallowHeapAllocation no_gc;
+    const String::FlatContent& content = str->GetFlatContent(no_gc);
+    if (!v8::internal::RegExpParser::ParseRegExp(isolate, zone, content, flags,
+                                                 &compile_data))
+      return nullptr;
+  }
   Handle<String> pattern = isolate->factory()
                                ->NewStringFromUtf8(CStrVector(input))
                                .ToHandleChecked();

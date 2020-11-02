@@ -72,11 +72,17 @@ base::Optional<CompilationResult> CompileImpl(Isolate* isolate,
 
   // Parse and compile the regexp source.
   RegExpCompileData parse_result;
-  FlatStringReader reader(isolate, source);
   DCHECK(!isolate->has_pending_exception());
 
-  bool parse_success =
-      RegExpParser::ParseRegExp(isolate, &zone, &reader, flags, &parse_result);
+  bool parse_success;
+  {
+    Handle<String> source_flat = String::Flatten(isolate, source);
+    DisallowHeapAllocation no_gc;
+    const String::FlatContent& content = source_flat->GetFlatContent(no_gc);
+    parse_success = RegExpParser::ParseRegExp(isolate, &zone, content, flags,
+                                              &parse_result);
+  }
+
   if (!parse_success) {
     // The pattern was already parsed successfully during initialization, so
     // the only way parsing can fail now is because of stack overflow.
