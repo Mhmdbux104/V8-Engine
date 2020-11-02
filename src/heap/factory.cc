@@ -519,22 +519,26 @@ Handle<SmallOrderedNameDictionary> Factory::NewSmallOrderedNameDictionary(
   return dict;
 }
 
-Handle<OrderedHashSet> Factory::NewOrderedHashSet() {
-  return OrderedHashSet::Allocate(isolate(),
-                                  OrderedHashSet::kMinNonZeroCapacity)
+Handle<OrderedHashSet> Factory::NewOrderedHashSet(int capacity,
+                                                  AllocationType allocation) {
+  return OrderedHashSet::Allocate(isolate(), capacity, allocation)
       .ToHandleChecked();
 }
 
-Handle<OrderedHashMap> Factory::NewOrderedHashMap() {
-  return OrderedHashMap::Allocate(isolate(),
-                                  OrderedHashMap::kMinNonZeroCapacity)
+Handle<OrderedHashMap> Factory::NewOrderedHashMap(int capacity,
+                                                  AllocationType allocation) {
+  return OrderedHashMap::Allocate(isolate(), capacity, allocation)
       .ToHandleChecked();
 }
 
-Handle<OrderedNameDictionary> Factory::NewOrderedNameDictionary() {
-  return OrderedNameDictionary::Allocate(
-             isolate(), OrderedNameDictionary::kMinNonZeroCapacity)
+Handle<OrderedNameDictionary> Factory::NewOrderedNameDictionary(
+    int capacity, AllocationType allocation) {
+  return OrderedNameDictionary::Allocate(isolate(), capacity, allocation)
       .ToHandleChecked();
+}
+
+Handle<NameDictionary> Factory::NewNameDictionary(int at_least_space_for) {
+  return NameDictionary::New(isolate(), at_least_space_for);
 }
 
 Handle<PropertyDescriptorObject> Factory::NewPropertyDescriptorObject() {
