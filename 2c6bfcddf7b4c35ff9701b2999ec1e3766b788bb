@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b3ab14_4fcfa540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:24:49Z",
+      "side": 1,
+      "message": "Rubberstamp LGTM (since \"Code is all copy paste\") with the same comment as on the other CL: please verify that this patch is performance neutral on test suite execution times with simulator builds.",
+      "revId": "2c6bfcddf7b4c35ff9701b2999ec1e3766b788bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
