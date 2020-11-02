@@ -3110,9 +3110,13 @@ void TranslatedState::CreateArgumentsElementsTranslatedValues(
     // Skip the receiver.
     int offset = i + start_index + 1;
 #ifdef V8_NO_ARGUMENTS_ADAPTOR
-    Address arguments_frame = offset > formal_parameter_count_
-                                  ? stack_frame_pointer_
-                                  : input_frame_pointer;
+    // If the bottom most frame and extra argument (ie, arguments with index
+    // bigger than the formal parameter), we should use the value already in the
+    // stack.
+    Address arguments_frame =
+        frame_index == 0 && offset > formal_parameter_count_
+            ? stack_frame_pointer_
+            : input_frame_pointer;
 #endif
     Address argument_slot = arguments_frame +
                             CommonFrameConstants::kFixedFrameSizeAboveFp +
@@ -3464,7 +3468,7 @@ TranslatedState::TranslatedState(const JavaScriptFrame* frame) {
   DCHECK(!data.is_null() && deopt_index != Safepoint::kNoDeoptimizationIndex);
   TranslationIterator it(data.TranslationByteArray(),
                          data.TranslationIndex(deopt_index).value());
-#ifdef V8_NO_ARGUMENT_ADAPTOR
+#ifdef V8_NO_ARGUMENTS_ADAPTOR
   int actual_argc = frame->GetActualArgumentCount();
 #else
   int actual_argc = 0;
