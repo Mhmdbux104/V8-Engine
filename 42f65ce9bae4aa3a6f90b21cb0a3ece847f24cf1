@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55656c0_8acbb4f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2020-11-02T06:35:57Z",
+      "side": 1,
+      "message": "During an isolate shutdown, the platform first removes its IsolateData from the isolate and only after that the isolate gets disposed. This means that in the time between removing the IsolateData and disposing the isolate the isolate should not access the platform anymore (which it doesn\u0027t, because no foreground task is executed anymore in that time).\n\nThe reason TaskRunners were introduced was because background tasks could not be stopped to post new tasks during that time window. With the TaskRunner, if tasks get posted in that time window, the task will simply get ignored.\n\nWith the MockPlatform everything gets executed on the main thread, does it not? And what task is already posted before the test even starts?",
+      "parentUuid": "ce69c9d6_4efa88bd",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "42f65ce9bae4aa3a6f90b21cb0a3ece847f24cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1088599c_756b67fd",
