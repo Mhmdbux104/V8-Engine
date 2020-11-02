@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f772072_258011a0",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2020-11-02T16:49:59Z",
+      "side": 1,
+      "message": "No. We never intended to disable this on PPC.",
+      "parentUuid": "dc49f287_b24c8253",
+      "revId": "5e0d44b16d4be364591d4dbbbf9c0c3ae78761fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1153ae88_f01262e2",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-11-02T06:18:45Z",
       "side": 1,
       "message": "Please add:\n\n // Builtins do not use the constant pool (see is_constant_pool_available).\n STATIC_ASSERT(Code::kOnHeapBodyIsContiguous);\n\nSame below in LoadConstantPoolPointerRegister.",
+      "revId": "5e0d44b16d4be364591d4dbbbf9c0c3ae78761fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35c1943_863538e1",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2020-11-02T16:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1153ae88_f01262e2",
       "revId": "5e0d44b16d4be364591d4dbbbf9c0c3ae78761fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
