@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "20506abe_408895d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:07:36Z",
+      "side": 1,
+      "message": "v8",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8b534aad_544841c5",
@@ -31,6 +54,161 @@
       "writtenOn": "2020-10-30T22:14:47Z",
       "side": 1,
       "message": "PTAL, follow-up work will \n-  use let/const variables\n- format the migrated code",
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f98c213_0bf07fa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:07:36Z",
+      "side": 1,
+      "message": "LGTM with minor comments. Feel free to ignore the formatting nits for now, if you prefer to do all the formatting separately.",
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0409c0d_078ae6ec",
+        "filename": "tools/codemap.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:07:36Z",
+      "side": 1,
+      "message": "I guess using a `Map` here is one of the promised future code cleanups?",
+      "range": {
+        "startLine": 289,
+        "startChar": 16,
+        "endLine": 289,
+        "endChar": 34
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca950331_43fa6a88",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:07:36Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 251,
+        "startChar": 70,
+        "endLine": 251,
+        "endChar": 88
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b6ce3e_1564650a",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:07:36Z",
+      "side": 1,
+      "message": "nit: indentation is off",
+      "range": {
+        "startLine": 479,
+        "startChar": 6,
+        "endLine": 479,
+        "endChar": 8
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1117871b_6f45e328",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:07:36Z",
+      "side": 1,
+      "message": "what\u0027s this?",
+      "range": {
+        "startLine": 481,
+        "startChar": 8,
+        "endLine": 481,
+        "endChar": 12
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9f67e05_3162a5db",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:07:36Z",
+      "side": 1,
+      "message": "nit: superfluous space",
+      "range": {
+        "startLine": 519,
+        "startChar": 9,
+        "endLine": 519,
+        "endChar": 10
+      },
+      "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404b7f20_724ac240",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:07:36Z",
+      "side": 1,
+      "message": "any particular reason this isn\u0027t a class yet?",
+      "range": {
+        "startLine": 861,
+        "startChar": 7,
+        "endLine": 861,
+        "endChar": 15
+      },
       "revId": "92b5358c4337d6a1cb2dd6324dcb679ad114089f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
