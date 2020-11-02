@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45a8d81_7196e874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2020-11-02T10:00:22Z",
+      "side": 1,
+      "message": "@Ulan: PTAL at emitted write-barrier changes in implementation-visitor.cc and OWNER review for trivial refactorings in src/heap",
+      "revId": "bf78225d1abc60d3e3bf44238128e87a0063c75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
