@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db91455_fec5fc5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T17:34:42Z",
+      "side": 1,
+      "message": "Maybe just \n  [dict-proto] Add support for ordered property dicts, pt.1\nand similar changes below.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db491607_954e44b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T17:34:42Z",
+      "side": 1,
+      "message": "Please remove extra space and extra blank line.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d83e55ae_d8c41fd0",
