@@ -88,6 +88,23 @@ class CodeDeoptEventRecord : public CodeEventRecord {
   V8_INLINE void UpdateCodeMap(CodeMap* code_map);
 };
 
+class V8_EXPORT_PRIVATE DiscardedSamplesDelegateImpl
+    : public DiscardedSamplesDelegate {
+ public:
+  DiscardedSamplesDelegateImpl(
+      v8::Isolate* isolate, v8::Platform* platform, void* data,
+      MaxSamplesReachedCallbackFunction* callback_function);
+
+  void Notify() override;
+  ~DiscardedSamplesDelegateImpl() override = default;
+
+ private:
+  v8::Isolate* isolate_;
+  v8::Platform* platform_;
+  void* data_;
+  MaxSamplesReachedCallbackFunction* callback_function_;
+  bool invoked_;
+};
 
 class ReportBuiltinEventRecord : public CodeEventRecord {
  public:

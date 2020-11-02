@@ -440,6 +440,39 @@ DEFINE_LAZY_LEAKY_OBJECT_GETTER(CpuProfilersManager, GetProfilersManager)
 
 }  // namespace
 
+class CpuProfileMaxSamplesCallbackTask final : public v8::Task {
+ public:
+  CpuProfileMaxSamplesCallbackTask(
+      v8::Isolate* isolate, void* data,
+      MaxSamplesReachedCallbackFunction* callback_function)
+      : isolate_(isolate), data_(data), callback_function_(callback_function) {}
+
+  void Run() override { (*callback_function_)(isolate_, data_); }
+
+ private:
+  v8::Isolate* isolate_;
+  void* data_;
+  MaxSamplesReachedCallbackFunction* callback_function_;
+};
+
+DiscardedSamplesDelegateImpl::DiscardedSamplesDelegateImpl(
+    v8::Isolate* isolate, v8::Platform* platform, void* data,
+    MaxSamplesReachedCallbackFunction* callback_function)
+    : isolate_(isolate),
+      platform_(platform),
+      data_(data),
+      callback_function_(callback_function),
+      invoked_(false) {}
+
+void DiscardedSamplesDelegateImpl::Notify() {
+  if (!invoked_) {
+    const auto task_runner = platform_->GetForegroundTaskRunner(isolate_);
+    task_runner->PostTask(std::make_unique<CpuProfileMaxSamplesCallbackTask>(
+        isolate_, data_, callback_function_));
+    invoked_ = true;
+  }
+}
+
 CpuProfiler::CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
                          CpuProfilingLoggingMode logging_mode)
     : CpuProfiler(isolate, naming_mode, logging_mode,

@@ -250,6 +250,22 @@ enum CpuProfilingLoggingMode {
 };
 
 /**
+ * Delegate for when max samples reached and samples are discarded.
+ */
+class V8_EXPORT DiscardedSamplesDelegate {
+ public:
+  // Invoked for every discarded sample on the CpuProfiler thread.
+  virtual void Notify();
+  virtual ~DiscardedSamplesDelegate() {}
+};
+
+/**
+ * Callback function invoked during profiling when max samples is reached.
+ */
+typedef void (*MaxSamplesReachedCallbackFunction)(v8::Isolate* isolate,
+                                                  void* data);
+
+/**
  * Optional profiling attributes.
  */
 class V8_EXPORT CpuProfilingOptions {
@@ -271,15 +287,23 @@ class V8_EXPORT CpuProfilingOptions {
    *                             the profiler's sampling interval.
    * \param filter_context Deprecated option to filter by context, currently a
    *                       no-op.
+   * \param discarded_samples_delegate optional delegate function passed in by
+   * the client; executed once max_samples is reached by the profiler, and
+   * samples beyond max_samples are being discarded.
    */
   CpuProfilingOptions(
       CpuProfilingMode mode = kLeafNodeLineNumbers,
       unsigned max_samples = kNoSampleLimit, int sampling_interval_us = 0,
-      MaybeLocal<Context> filter_context = MaybeLocal<Context>());
+      MaybeLocal<Context> filter_context = MaybeLocal<Context>(),
+      std::shared_ptr<DiscardedSamplesDelegate> discarded_samples_delegate =
+          nullptr);
 
   CpuProfilingMode mode() const { return mode_; }
   unsigned max_samples() const { return max_samples_; }
   int sampling_interval_us() const { return sampling_interval_us_; }
+  std::shared_ptr<DiscardedSamplesDelegate> discarded_samples_delegate() const {
+    return discarded_samples_delegate_;
+  }
 
  private:
   friend class internal::CpuProfile;
@@ -287,6 +311,7 @@ class V8_EXPORT CpuProfilingOptions {
   CpuProfilingMode mode_;
   unsigned max_samples_;
   int sampling_interval_us_;
+  std::shared_ptr<DiscardedSamplesDelegate> discarded_samples_delegate_;
 };
 
 /**
@@ -338,6 +363,13 @@ class V8_EXPORT CpuProfiler {
    * profiles with the same title are silently ignored.
    */
   void StartProfiling(Local<String> title, CpuProfilingOptions options);
+
+  /**
+   * Starts profiling with the same semantics as above, except with delegate
+   * callback object included.
+   */
+  void StartProfiling(Local<String> title, CpuProfilingOptions options,
+                      std::shared_ptr<DiscardedSamplesDelegate> delegate);
 
   /**
    * Starts profiling with the same semantics as above, except with expanded
