@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f33ff216_5abde85a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-02T09:41:35Z",
+      "side": 1,
+      "message": "To be clear, I don\u0027t think we should spend substantial time microbenchmarking this. Removing this class is helping unblock concurrent turbofan which has potential to significantly improve performance. If removing this doesn\u0027t move the needle on existing JSON or Regexp microbenchmarks, or real-world pages then I don\u0027t think we should spend too much time on it. \n\nPut another way, if this class didn\u0027t already exist, we likely wouldn\u0027t be spending time optimizing it unless the dispatch cost was noticable on real-world benchmarks, so I think we should balance the opportunity cost of trying to optimize for a microbenchmark against the improvements we will get from concurrent TurboFan.",
+      "parentUuid": "e2485852_8a4f3e64",
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c6d80a6_4529de92",
         "filename": "src/objects/stack-frame-info.cc",
         "patchSetId": 2
