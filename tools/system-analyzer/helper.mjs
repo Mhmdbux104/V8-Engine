@@ -23,12 +23,12 @@ function formatSeconds(millis) {
 }
 
 function defineCustomElement(path, generator) {
-  let name = path.substring(path.lastIndexOf("/") + 1, path.length);
+  let name = path.substring(path.lastIndexOf('/') + 1, path.length);
   path = path + '-template.html';
   fetch(path)
-    .then(stream => stream.text())
-    .then(
-      templateText => customElements.define(name, generator(templateText)));
+      .then(stream => stream.text())
+      .then(
+          templateText => customElements.define(name, generator(templateText)));
 }
 
 // DOM Helpers
@@ -101,7 +101,6 @@ class CSSColor {
   static get violet() {
     return CSSColor.getColor('violet');
   }
-
 }
 
 const kColors = [
@@ -163,7 +162,7 @@ function div(classes) {
 class V8CustomElement extends HTMLElement {
   constructor(templateText) {
     super();
-    const shadowRoot = this.attachShadow({ mode: 'open' });
+    const shadowRoot = this.attachShadow({mode: 'open'});
     shadowRoot.innerHTML = templateText;
   }
   $(id) {
@@ -174,12 +173,13 @@ class V8CustomElement extends HTMLElement {
     return this.shadowRoot.querySelectorAll(query);
   }
 
-  div(classes) { return div(classes) }
+  div(classes) {
+    return div(classes)
+  }
 
   table(className) {
     let node = document.createElement('table')
-    if (className) node.classList.add(className)
-    return node;
+    if (className) node.classList.add(className) return node;
   }
 
   td(textOrNode) {
@@ -196,10 +196,18 @@ class V8CustomElement extends HTMLElement {
     return document.createElement('tr');
   }
 
-  removeAllChildren(node) { return removeAllChildren(node); }
+  removeAllChildren(node) {
+    return removeAllChildren(node);
+  }
 }
 
 export {
-  defineCustomElement, V8CustomElement, removeAllChildren,
-  $, div, kColors, typeToColor, CSSColor
+  defineCustomElement,
+  V8CustomElement,
+  removeAllChildren,
+  $,
+  div,
+  kColors,
+  typeToColor,
+  CSSColor
 };

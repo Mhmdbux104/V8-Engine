@@ -1,22 +1,21 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-import { V8CustomElement, defineCustomElement } from "./helper.mjs";
-import { SelectionEvent, FocusEvent } from "./events.mjs";
-import { MapLogEntry } from "./log/map.mjs";
-import { IcLogEntry } from "./log/ic.mjs";
+import {FocusEvent, SelectionEvent} from './events.mjs';
+import {defineCustomElement, V8CustomElement} from './helper.mjs';
+import {IcLogEntry} from './log/ic.mjs';
+import {MapLogEntry} from './log/map.mjs';
 
 defineCustomElement(
-  "source-panel",
-  (templateText) =>
-    class SourcePanel extends V8CustomElement {
+    'source-panel',
+    (templateText) => class SourcePanel extends V8CustomElement {
       _selectedSourcePositions;
       _scripts = [];
       _script;
       constructor() {
         super(templateText);
         this.scriptDropdown.addEventListener(
-          'change', e => this.handleSelectScript(e));
+            'change', e => this.handleSelectScript(e));
       }
       get script() {
         return this.$('#script');
@@ -41,14 +40,14 @@ defineCustomElement(
         this.script = this._scripts[0];
       }
       get scriptDropdown() {
-        return this.$("#script-dropdown");
+        return this.$('#script-dropdown');
       }
       initializeScriptDropdown() {
         this._scripts.sort((a, b) => a.name.localeCompare(b.name));
         let select = this.scriptDropdown;
         select.options.length = 0;
         for (const script of this._scripts) {
-          const option = document.createElement("option");
+          const option = document.createElement('option');
           option.text = `${script.name} (id=${script.id})`;
           option.script = script;
           select.add(option);
@@ -63,7 +62,8 @@ defineCustomElement(
       }
 
       handleSelectScript(e) {
-        const option = this.scriptDropdown.options[this.scriptDropdown.selectedIndex];
+        const option =
+            this.scriptDropdown.options[this.scriptDropdown.selectedIndex];
         this.script = option.script;
       }
 
@@ -77,7 +77,7 @@ defineCustomElement(
             icLogEntries.push(entry);
           }
         }
-        if (icLogEntries.length > 0 ) {
+        if (icLogEntries.length > 0) {
           this.dispatchEvent(new SelectionEvent(icLogEntries));
           this.dispatchEvent(new FocusEvent(icLogEntries[0]));
         }
@@ -86,10 +86,7 @@ defineCustomElement(
           this.dispatchEvent(new FocusEvent(mapLogEntries[0]));
         }
       }
-
-    }
-);
-
+    });
 
 class SourcePositionIterator {
   _entries;
@@ -98,8 +95,8 @@ class SourcePositionIterator {
     this._entries = sourcePositions;
   }
 
-  *forLine(lineIndex) {
-    while(!this._done() && this._current().line === lineIndex) {
+  * forLine(lineIndex) {
+    while (!this._done() && this._current().line === lineIndex) {
       yield this._current();
       this._next();
     }
@@ -118,11 +115,11 @@ class SourcePositionIterator {
   }
 }
 
-function * lineIterator(source) {
+function* lineIterator(source) {
   let current = 0;
   let line = 1;
-  while(current < source.length) {
-    const next = source.indexOf("\n", current);
+  while (current < source.length) {
+    const next = source.indexOf('\n', current);
     if (next === -1) break;
     yield [line, source.substring(current, next)];
     line++;
@@ -140,17 +137,16 @@ class LineBuilder {
     this._script = script;
     this._clickHandler = panel.handleSourcePositionClick.bind(panel);
     // TODO: sort on script finalization.
-    script.sourcePositions.sort((a, b) => {
-      if (a.line === b.line) return a.column - b.column;
-      return a.line - b.line;
-    })
-    this._sourcePositions
-        = new SourcePositionIterator(script.sourcePositions);
-
+    script.sourcePositions
+        .sort((a, b) => {
+          if (a.line === b.line) return a.column - b.column;
+          return a.line - b.line;
+        }) this._sourcePositions =
+        new SourcePositionIterator(script.sourcePositions);
   }
 
   createScriptNode() {
-    const scriptNode = document.createElement("pre");
+    const scriptNode = document.createElement('pre');
     scriptNode.classList.add('scriptNode');
     for (let [lineIndex, line] of lineIterator(this._script.source)) {
       scriptNode.appendChild(this._createLineNode(lineIndex, line));
@@ -159,13 +155,12 @@ class LineBuilder {
   }
 
   _createLineNode(lineIndex, line) {
-    const lineNode = document.createElement("span");
-    let columnIndex  = 0;
+    const lineNode = document.createElement('span');
+    let columnIndex = 0;
     for (const sourcePosition of this._sourcePositions.forLine(lineIndex)) {
       const nextColumnIndex = sourcePosition.column - 1;
-      lineNode.appendChild(
-          document.createTextNode(
-            line.substring(columnIndex, nextColumnIndex)));
+      lineNode.appendChild(document.createTextNode(
+          line.substring(columnIndex, nextColumnIndex)));
       columnIndex = nextColumnIndex;
 
       lineNode.appendChild(
@@ -173,12 +168,12 @@ class LineBuilder {
       columnIndex++;
     }
     lineNode.appendChild(
-        document.createTextNode(line.substring(columnIndex) + "\n"));
+        document.createTextNode(line.substring(columnIndex) + '\n'));
     return lineNode;
   }
 
   _createMarkerNode(text, sourcePosition) {
-    const marker = document.createElement("mark");
+    const marker = document.createElement('mark');
     marker.classList.add('marked');
     marker.textContent = text;
     marker.sourcePosition = sourcePosition;
