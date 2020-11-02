@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2485852_8a4f3e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-02T06:41:32Z",
+      "side": 1,
+      "message": "+1 on concerns over a more expensive Get(). Consider a long string, dispatching on *each char access* (rather than having a simple bool check+array access) seems very wasteful.\n\nGiven there\u0027s other spots that use array-accesses to access string chars, not sure how removing this one class will help much?\n\nIt may be difficult to expose the cost in normal benchmarks since regexp parsing is usually rather fast and thus not a big part of benchmarks, and the other use was inside the experimental engine, which is not enabled by default. \n\nIMO we should know more about costs before simply removing it. Perhaps a microbenchmark that shows perf differences on several long strings of multiple kinds (1/2-byte, sequential, cons with shallow/deep nesting, ...).",
+      "parentUuid": "85881708_720c9937",
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c6d80a6_4529de92",
         "filename": "src/objects/stack-frame-info.cc",
         "patchSetId": 2

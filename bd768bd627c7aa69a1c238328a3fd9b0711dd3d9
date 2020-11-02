@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9f47fd56_cd1d15a3",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2020-11-02T06:41:32Z",
+      "side": 0,
+      "message": "Yeah this seems unsafe - sounds like the DisallowHeapAllocation should\u0027ve been a class member.",
+      "revId": "bd768bd627c7aa69a1c238328a3fd9b0711dd3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5750850a_c3b211fc",
         "filename": "src/regexp/regexp-parser.h",
         "patchSetId": 2
