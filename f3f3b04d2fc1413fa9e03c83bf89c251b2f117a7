@@ -16,6 +16,23 @@
       "message": "Hi Camillo,\n\nThis is a follow-on to https://chromium-review.googlesource.com/c/v8/v8/+/2339618, and renames \"code-kind\" to \"code-like\". This came up as feedback in a Chromium CL that wants to make use of this feature. (https://chromium-review.googlesource.com/c/chromium/src/+/2340905)\n\nIMHO, the feedback makes sense. I could live with it either way, though.\n\nPro:\n- Consistency across V8, Blink, proposed spec.\n- Disambiguates \"code kind\" from v8::internal::CodeKind type, which is an unrelated concept.\n- The old name hasn\u0027t been in any released API yet.\n\nCon:\n- Code churn.\n\nWdyt?",
       "revId": "f3f3b04d2fc1413fa9e03c83bf89c251b2f117a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10cdcef5_bb8d5343",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-02T13:18:32Z",
+      "side": 1,
+      "message": "nice! LGTM (you will need some more owners I think)",
+      "revId": "f3f3b04d2fc1413fa9e03c83bf89c251b2f117a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
