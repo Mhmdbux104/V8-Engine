@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7eae757_7e5e762f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:11:02Z",
+      "side": 1,
+      "message": "LGTM.\n\n+Shu for DEPS owners.",
+      "revId": "abcae8a464a4d42603f29433b2ac980ec024ebb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
