@@ -16,6 +16,7 @@
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/source-text-module.h"
 #include "src/objects/synthetic-module-inl.h"
 #include "src/utils/ostreams.h"
 
@@ -25,8 +26,9 @@ namespace internal {
 namespace {
 #ifdef DEBUG
 void PrintModuleName(Module module, std::ostream& os) {
-  if (module.IsSourceTextModule()) {
-    SourceTextModule::cast(module).script().GetNameOrSourceURL().Print(os);
+  if (module.IsSourceTextModule() &&
+      SourceTextModule::cast(module).status() != Module::kErrored) {
+    SourceTextModule::cast(module).GetScript().GetNameOrSourceURL().Print(os);
   } else {
     SyntheticModule::cast(module).name().Print(os);
   }
