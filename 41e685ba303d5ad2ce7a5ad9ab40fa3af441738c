@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea998e0a_a266b38d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-02T17:22:10Z",
+      "side": 1,
+      "message": "LGTM (mostly rubber-stamping).\n\nPlease check whether running the test suite (or a relevant subset of it, given that this CL affects vector instructions) takes about the same time before and after this patch -- in both Debug and Release mode! Our simulators are sort-of performance sensitive because they affect test execution times; if it\u0027s measurable, it could make sense to optimize some of the repeated conditions (e.g. \"!u \u0026\u0026 q \u0026\u0026 op1\") into a deeper-nested branch structure with fewer repetitions.",
+      "revId": "41e685ba303d5ad2ce7a5ad9ab40fa3af441738c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
