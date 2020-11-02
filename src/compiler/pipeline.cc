@@ -3025,17 +3025,15 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
     }
   }
 
-  {
-    LocalIsolate local_isolate(isolate, ThreadKind::kMain);
-    LocalIsolateScope local_isolate_scope(data.broker(), info, &local_isolate);
-    if (data.broker()->is_concurrent_inlining()) {
-      if (!pipeline.CreateGraph()) return MaybeHandle<Code>();
-    }
-    // We selectively Unpark inside OptimizeGraph.
-    if (!pipeline.OptimizeGraph(&linkage)) return MaybeHandle<Code>();
-
-    pipeline.AssembleCode(&linkage);
+  LocalIsolateScope local_isolate_scope(data.broker(), info,
+                                        isolate->main_thread_local_isolate());
+  if (data.broker()->is_concurrent_inlining()) {
+    if (!pipeline.CreateGraph()) return MaybeHandle<Code>();
   }
+  // We selectively Unpark inside OptimizeGraph.
+  if (!pipeline.OptimizeGraph(&linkage)) return MaybeHandle<Code>();
+
+  pipeline.AssembleCode(&linkage);
 
   const bool will_retire_broker = out_broker == nullptr;
   if (!will_retire_broker) {

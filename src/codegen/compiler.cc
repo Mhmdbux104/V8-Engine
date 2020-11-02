@@ -944,13 +944,10 @@ bool GetOptimizedCodeNow(OptimizedCompilationJob* job, Isolate* isolate,
     return false;
   }
 
-  {
-    LocalIsolate local_isolate(isolate, ThreadKind::kMain);
-    if (job->ExecuteJob(isolate->counters()->runtime_call_stats(),
-                        &local_isolate)) {
-      CompilerTracer::TraceAbortedJob(isolate, compilation_info);
-      return false;
-    }
+  if (job->ExecuteJob(isolate->counters()->runtime_call_stats(),
+                      isolate->main_thread_local_isolate())) {
+    CompilerTracer::TraceAbortedJob(isolate, compilation_info);
+    return false;
   }
 
   if (job->FinalizeJob(isolate) != CompilationJob::SUCCEEDED) {
