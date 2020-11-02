@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10c94a2_2a5b925e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-02T15:35:03Z",
+      "side": 1,
+      "message": "Created a new patchset using FlatContent instead of FlatStringReader. There has to be a specific order of events:\n1) Flatten the string\n2) Create DisallowHeapAccess\n3) Create the FlatContent\n\n1) needs to happen before 2) as Flatten can call into SlowFlatten which allocates. 2) needs to happen before 3) because otherwise the FlatContent might be invalid.",
+      "parentUuid": "f33ff216_5abde85a",
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c6d80a6_4529de92",
@@ -117,6 +135,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5182b08_4604c8ec",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-02T15:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1069b156_838f5005",
+      "range": {
+        "startLine": 280,
+        "startChar": 29,
+        "endLine": 280,
+        "endChar": 30
+      },
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff1cc47_2addb947",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-02T15:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c6d80a6_4529de92",
+      "range": {
+        "startLine": 280,
+        "startChar": 68,
+        "endLine": 280,
+        "endChar": 69
+      },
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfc3fcab_2004a64a",
@@ -130,6 +196,30 @@
       "writtenOn": "2020-10-30T17:58:15Z",
       "side": 1,
       "message": "lengths",
+      "range": {
+        "startLine": 281,
+        "startChar": 58,
+        "endLine": 281,
+        "endChar": 65
+      },
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6410821d_ab4ee0c9",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-02T15:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfc3fcab_2004a64a",
       "range": {
         "startLine": 281,
         "startChar": 58,
@@ -177,6 +267,30 @@
       "side": 1,
       "message": "I don\u0027t know the details, but I\u0027m guessing that the Get operations below might be more expensive on non-flat strings. I\u0027m not sure on where the tipping point on slow access vs having to allocate and flatten a string is though.",
       "parentUuid": "c9d813a1_13176015",
+      "range": {
+        "startLine": 287,
+        "startChar": 32,
+        "endLine": 287,
+        "endChar": 47
+      },
+      "revId": "5d5f5936cb3cf4594a618eedda2a2f705d851016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88aec06_69f230df",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-02T15:35:03Z",
+      "side": 1,
+      "message": "Ack, let\u0027s keep the flatten for now.",
+      "parentUuid": "00ec73b4_db3f2783",
       "range": {
         "startLine": 287,
         "startChar": 32,
