@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "237adc29_a845a69b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3817,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-02T18:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f438d71b_cc1c65d3",
+      "range": {
+        "startLine": 3817,
+        "startChar": 52,
+        "endLine": 3817,
+        "endChar": 58
+      },
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef8a407e_1f5cad89",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-10-30T11:42:20Z",
       "side": 1,
       "message": "I think you should be able to do And(sp, sp, ...).",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba19859b_0d48343b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-02T18:41:17Z",
+      "side": 1,
+      "message": "No, unfortunately it does not work. That was the first thing I tried! 😊\nIt fails here: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/arm64/assembler-arm64.h;drc\u003dc65c1c10a58d4e705497186f301696acd87ef828;l\u003d2089\nwhich comes TurboAssembler::And -\u003e TurboAssembler::LogicalMacro -\u003e Assembler::LogicalImmediate -\u003e Assembler::Rn.\nIf you know a better way to do this, I am all ears! 😊",
+      "parentUuid": "ef8a407e_1f5cad89",
       "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "677c9aa9_2916f0ba",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3826,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-02T18:41:17Z",
+      "side": 1,
+      "message": "I guess you answered your own question! 😜\n\nMore context: every access on the stack for arm needs to be 4-bytes aligned, but arm64 needs to be 16-bytes aligned. FrameDescription::frame_size_offset used to always be 16bytes aligned in arm64 because of the adaptor frame. This is not the case anymore, since it now depends on the number extra arguments already in the stack.",
+      "parentUuid": "b7589bd8_4a864d71",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee17f9b7_691348dc",
@@ -107,6 +167,24 @@
       "writtenOn": "2020-10-30T13:28:52Z",
       "side": 1,
       "message": "Please move that down to where it\u0027s used.",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17409fd0_7d842d09",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-02T18:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee17f9b7_691348dc",
       "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +229,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cdb841_6d3ea9bc",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-02T18:41:17Z",
+      "side": 1,
+      "message": "extra_argument_count ?",
+      "parentUuid": "39f66430_b47abaf4",
+      "range": {
+        "startLine": 2125,
+        "startChar": 11,
+        "endLine": 2125,
+        "endChar": 26
+      },
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d9faa1_6b8cdee7",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-02T18:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a4523f3_8a59654f",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e70a643_c7b03c77",
@@ -164,6 +284,24 @@
       "writtenOn": "2020-10-30T13:28:52Z",
       "side": 1,
       "message": "Skip what...",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207287b4_bce11703",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2127,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-02T18:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e70a643_c7b03c77",
       "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -185,6 +323,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f19723_76ecb975",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-02T18:41:17Z",
+      "side": 1,
+      "message": "I\u0027ve added an explanation above. Wdty?",
+      "parentUuid": "e1070d5f_21a4bc92",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "719bfe08_2e0643d6",
@@ -198,6 +354,24 @@
       "writtenOn": "2020-10-30T11:42:20Z",
       "side": 1,
       "message": "Didn\u0027t you make this an enum class in the other CLs?",
+      "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a41081_a25b4950",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2020-11-02T18:41:17Z",
+      "side": 1,
+      "message": "Yes I did. This is old code... I\u0027ve now updated to be like the other CLs.",
+      "parentUuid": "719bfe08_2e0643d6",
       "revId": "287f2ac78bfd16c30c4f597c1e0fa86d1e907f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
