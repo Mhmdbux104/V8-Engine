@@ -495,12 +495,17 @@ RUNTIME_FUNCTION(Runtime_StringCompareSequence) {
   // Check if start + searchLength is in bounds.
   DCHECK_LE(start + search_string->length(), string->length());
 
-  FlatStringReader string_reader(isolate, String::Flatten(isolate, string));
-  FlatStringReader search_reader(isolate,
-                                 String::Flatten(isolate, search_string));
+  Handle<String> string_flat = String::Flatten(isolate, string);
+  Handle<String> search_flat = String::Flatten(isolate, search_string);
+
+  DisallowHeapAllocation no_gc;
+  const String::FlatContent& string_content =
+      string_flat->GetFlatContent(no_gc);
+  const String::FlatContent& search_content =
+      search_flat->GetFlatContent(no_gc);
 
   for (int i = 0; i < search_string->length(); i++) {
-    if (string_reader.Get(start + i) != search_reader.Get(i)) {
+    if (string_content.Get(start + i) != search_content.Get(i)) {
       return ReadOnlyRoots(isolate).false_value();
     }
   }

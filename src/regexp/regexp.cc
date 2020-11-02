@@ -171,10 +171,17 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
 
   PostponeInterruptsScope postpone(isolate);
   RegExpCompileData parse_result;
-  FlatStringReader reader(isolate, pattern);
   DCHECK(!isolate->has_pending_exception());
-  if (!RegExpParser::ParseRegExp(isolate, &zone, &reader, flags,
-                                 &parse_result)) {
+
+  bool parsed = false;
+  {
+    DisallowHeapAllocation no_gc;
+    const String::FlatContent& content = pattern->GetFlatContent(no_gc);
+    parsed = RegExpParser::ParseRegExp(isolate, &zone, content, flags,
+                                       &parse_result);
+  }
+
+  if (!parsed) {
     // Throw an exception if we fail to parse the pattern.
     return RegExp::ThrowRegExpException(isolate, re, pattern,
                                         parse_result.error);
@@ -439,17 +446,24 @@ bool RegExpImpl::CompileIrregexp(Isolate* isolate, Handle<JSRegExp> re,
 
   JSRegExp::Flags flags = re->GetFlags();
 
-  Handle<String> pattern(re->Pattern(), isolate);
-  pattern = String::Flatten(isolate, pattern);
+  Handle<String> pattern =
+      String::Flatten(isolate, Handle<String>(re->Pattern(), isolate));
   RegExpCompileData compile_data;
-  FlatStringReader reader(isolate, pattern);
-  if (!RegExpParser::ParseRegExp(isolate, &zone, &reader, flags,
-                                 &compile_data)) {
+
+  bool parsed = false;
+  {
+    DisallowHeapAllocation no_gc;
+    const String::FlatContent& content = pattern->GetFlatContent(no_gc);
+    parsed = RegExpParser::ParseRegExp(isolate, &zone, content, flags,
+                                       &compile_data);
+  }
+  if (!parsed) {
     // Throw an exception if we fail to parse the pattern.
     // THIS SHOULD NOT HAPPEN. We already pre-parsed it successfully once.
     USE(RegExp::ThrowRegExpException(isolate, re, pattern, compile_data.error));
     return false;
   }
+
   // The compilation target is a kBytecode if we're interpreting all regexp
   // objects, or if we're using the tier-up strategy but the tier-up hasn't
   // happened yet. The compilation target is a kNative if we're using the

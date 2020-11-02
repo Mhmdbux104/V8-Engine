@@ -9,6 +9,7 @@
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/string-inl.h"
 #include "src/regexp/property-sequences.h"
 #include "src/regexp/regexp-macro-assembler.h"
 #include "src/regexp/regexp.h"
@@ -24,7 +25,7 @@
 namespace v8 {
 namespace internal {
 
-RegExpParser::RegExpParser(FlatStringReader* in, JSRegExp::Flags flags,
+RegExpParser::RegExpParser(const String::FlatContent& in, JSRegExp::Flags flags,
                            Isolate* isolate, Zone* zone)
     : isolate_(isolate),
       zone_(zone),
@@ -49,12 +50,12 @@ RegExpParser::RegExpParser(FlatStringReader* in, JSRegExp::Flags flags,
 template <bool update_position>
 inline uc32 RegExpParser::ReadNext() {
   int position = next_pos_;
-  uc32 c0 = in()->Get(position);
+  uc32 c0 = in().Get(position);
   position++;
   // Read the whole surrogate pair in case of unicode flag, if possible.
-  if (unicode() && position < in()->length() &&
+  if (unicode() && position < in().length() &&
       unibrow::Utf16::IsLeadSurrogate(static_cast<uc16>(c0))) {
-    uc16 c1 = in()->Get(position);
+    uc16 c1 = in().Get(position);
     if (unibrow::Utf16::IsTrailSurrogate(c1)) {
       c0 = unibrow::Utf16::CombineSurrogatePair(static_cast<uc16>(c0), c1);
       position++;
@@ -64,6 +65,7 @@ inline uc32 RegExpParser::ReadNext() {
   return c0;
 }
 
+bool RegExpParser::has_next() { return next_pos_ < in().length(); }
 
 uc32 RegExpParser::Next() {
   if (has_next()) {
@@ -93,7 +95,7 @@ void RegExpParser::Advance() {
     current_ = kEndMarker;
     // Advance so that position() points to 1-after-the-last-character. This is
     // important so that Reset() to this position works correctly.
-    next_pos_ = in()->length() + 1;
+    next_pos_ = in().length() + 1;
     has_more_ = false;
   }
 }
@@ -101,7 +103,7 @@ void RegExpParser::Advance() {
 
 void RegExpParser::Reset(int pos) {
   next_pos_ = pos;
-  has_more_ = (pos < in()->length());
+  has_more_ = (pos < in().length());
   Advance();
 }
 
@@ -144,7 +146,7 @@ RegExpTree* RegExpParser::ReportError(RegExpError error) {
   error_pos_ = position();
   // Zip to the end to make sure no more input is read.
   current_ = kEndMarker;
-  next_pos_ = in()->length();
+  next_pos_ = in().length();
   return nullptr;
 }
 
@@ -160,7 +162,7 @@ RegExpTree* RegExpParser::ParsePattern() {
   DCHECK(!has_more());
   // If the result of parsing is a literal string atom, and it has the
   // same length as the input, then the atom is identical to the input.
-  if (result->IsAtom() && result->AsAtom()->length() == in()->length()) {
+  if (result->IsAtom() && result->AsAtom()->length() == in().length()) {
     simple_ = true;
   }
   return result;
@@ -1815,7 +1817,8 @@ bool RegExpParser::Parse(RegExpCompileData* result,
 }
 
 bool RegExpParser::ParseRegExp(Isolate* isolate, Zone* zone,
-                               FlatStringReader* input, JSRegExp::Flags flags,
+                               const String::FlatContent& input,
+                               JSRegExp::Flags flags,
                                RegExpCompileData* result) {
   RegExpParser parser(input, flags, isolate, zone);
   bool success;
@@ -1824,18 +1827,13 @@ bool RegExpParser::ParseRegExp(Isolate* isolate, Zone* zone,
     success = parser.Parse(result, no_gc);
   }
   if (success) {
+    // TODO(solanes, jgruber): We perform heap allocations in
+    // CreateCaptureNameMap and we need to allow them since they are disabled
+    // once FlatContent was created.
+    AllowHeapAllocation gc;
     result->capture_name_map = parser.CreateCaptureNameMap();
   }
   return success;
-}
-
-bool RegExpParser::VerifyRegExpSyntax(Isolate* isolate, Zone* zone,
-                                      FlatStringReader* input,
-                                      JSRegExp::Flags flags,
-                                      RegExpCompileData* result,
-                                      const DisallowHeapAllocation& no_gc) {
-  RegExpParser parser(input, flags, isolate, zone);
-  return parser.Parse(result, no_gc);
 }
 
 RegExpBuilder::RegExpBuilder(Zone* zone, JSRegExp::Flags flags)

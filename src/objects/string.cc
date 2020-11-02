@@ -520,6 +520,15 @@ Handle<Object> String::ToNumber(Isolate* isolate, Handle<String> subject) {
 
 String::FlatContent String::GetFlatContent(
     const DisallowHeapAllocation& no_gc) {
+// Check that this method is called only from the main thread.
+#if DEBUG
+  {
+    Isolate* isolate;
+    // We don't have to check read only strings as those won't move.
+    if (GetIsolateFromHeapObject(*this, &isolate))
+      DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
+  }
+#endif
   USE(no_gc);
   int length = this->length();
   StringShape shape(*this);
@@ -528,7 +537,7 @@ String::FlatContent String::GetFlatContent(
   if (shape.representation_tag() == kConsStringTag) {
     ConsString cons = ConsString::cast(string);
     if (cons.second().length() != 0) {
-      return FlatContent();
+      return FlatContent(no_gc);
     }
     string = cons.first();
     shape = StringShape(string);
@@ -554,7 +563,7 @@ String::FlatContent String::GetFlatContent(
     } else {
       start = ExternalOneByteString::cast(string).GetChars();
     }
-    return FlatContent(start + offset, length);
+    return FlatContent(start + offset, length, no_gc);
   } else {
     DCHECK_EQ(shape.encoding_tag(), kTwoByteStringTag);
     const uc16* start;
@@ -563,7 +572,7 @@ String::FlatContent String::GetFlatContent(
     } else {
       start = ExternalTwoByteString::cast(string).GetChars();
     }
-    return FlatContent(start + offset, length);
+    return FlatContent(start + offset, length, no_gc);
   }
 }
 
@@ -1508,25 +1517,6 @@ uint16_t SlicedString::Get(int index) { return parent().Get(offset() + index); }
 int ExternalString::ExternalPayloadSize() const {
   int length_multiplier = IsTwoByteRepresentation() ? i::kShortSize : kCharSize;
   return length() * length_multiplier;
-}
-
-FlatStringReader::FlatStringReader(Isolate* isolate, Handle<String> str)
-    : Relocatable(isolate), str_(str), length_(str->length()) {
-  PostGarbageCollection();
-}
-
-void FlatStringReader::PostGarbageCollection() {
-  DCHECK(str_->IsFlat());
-  DisallowHeapAllocation no_gc;
-  // This does not actually prevent the vector from being relocated later.
-  String::FlatContent content = str_->GetFlatContent(no_gc);
-  DCHECK(content.IsFlat());
-  is_one_byte_ = content.IsOneByte();
-  if (is_one_byte_) {
-    start_ = content.ToOneByteVector().begin();
-  } else {
-    start_ = content.ToUC16Vector().begin();
-  }
 }
 
 void ConsStringIterator::Initialize(ConsString cons_string, int offset) {
