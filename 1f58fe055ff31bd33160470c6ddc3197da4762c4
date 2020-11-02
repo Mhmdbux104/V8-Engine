@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd6629b_ae562510",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-11-02T18:18:18Z",
+      "side": 1,
+      "message": "Got it, okay that actually simplifies things.",
+      "parentUuid": "7c80ccdf_ee6443d4",
+      "revId": "1f58fe055ff31bd33160470c6ddc3197da4762c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b59cb88_872a5063",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "I was imagining that StartProfiling gets std::shared_ptr\u003cDiscardedSamplesDelegate\u003e as an additional parameter or as part of options.\n\nThen the client can decide whether to couple it to the profiler or not.",
       "parentUuid": "75f2f7cb_6d8be693",
+      "revId": "1f58fe055ff31bd33160470c6ddc3197da4762c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece2610a_14cb9950",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-11-02T18:18:18Z",
+      "side": 1,
+      "message": "Another QQ, in the last review you mentioned these responsibilities for DiscardedSamplesDelegate: \n\n\u0027The implementation of DiscardedSamplesDelegate is responsible for posting the task using v8::Platform and keeping track of whether the task was already posted or not. Additionally the task could keep the shared pointer and safely query whether the profiler was disposed or not. In the latter case the task would become a no-op. \u0027\n\nDoes that mean we\u0027d essentially be passing off these responsibilities to the client, by letting them implement DiscardedSamplesDelegateImpl? Or are we providing them with DiscardedSamplesDelegateImpl as well, with the logic of keeping track of whether the task was posted and profiler was disposed of already implemented for them? The second option seems safer to me (essentially keeping current DiscardedSamplesDelegateImpl object as-is), as it provides us with safeguards that should be the server\u0027s responsibility imo.\n\nCan also provide both - have the Impl in a header file so its accessible, but clients would also be free to extend + pass in their own implementation of DiscardedSamplesDelegate",
+      "parentUuid": "231af7f6_3d33aa5f",
       "revId": "1f58fe055ff31bd33160470c6ddc3197da4762c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

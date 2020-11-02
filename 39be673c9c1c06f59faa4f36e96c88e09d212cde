@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8b2266_d88a5bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460969
+      },
+      "writtenOn": "2020-11-02T18:18:18Z",
+      "side": 1,
+      "message": "Newest version, as well a few questions regarding approach regarding DiscardedSamplesDelegateImpl. \n\nFixed tests, adding and invoking destructor to MockPlatform seems to have stopped it crashing. ",
+      "revId": "39be673c9c1c06f59faa4f36e96c88e09d212cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
