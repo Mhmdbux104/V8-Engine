@@ -23,12 +23,12 @@ function formatSeconds(millis) {
 }
 
 function defineCustomElement(path, generator) {
-  let name = path.substring(path.lastIndexOf("/") + 1, path.length);
+  let name = path.substring(path.lastIndexOf('/') + 1, path.length);
   path = path + '-template.html';
   fetch(path)
-    .then(stream => stream.text())
-    .then(
-      templateText => customElements.define(name, generator(templateText)));
+      .then(stream => stream.text())
+      .then(
+          templateText => customElements.define(name, generator(templateText)));
 }
 
 // DOM Helpers
@@ -150,7 +150,7 @@ function div(classes) {
 class V8CustomElement extends HTMLElement {
   constructor(templateText) {
     super();
-    const shadowRoot = this.attachShadow({ mode: 'open' });
+    const shadowRoot = this.attachShadow({mode: 'open'});
     shadowRoot.innerHTML = templateText;
   }
   $(id) {
@@ -161,12 +161,13 @@ class V8CustomElement extends HTMLElement {
     return this.shadowRoot.querySelectorAll(query);
   }
 
-  div(classes) { return div(classes) }
+  div(classes) {
+    return div(classes)
+  }
 
   table(className) {
     let node = document.createElement('table')
-    if (className) node.classList.add(className)
-    return node;
+    if (className) node.classList.add(className) return node;
   }
 
   td(textOrNode) {
@@ -183,9 +184,10 @@ class V8CustomElement extends HTMLElement {
     return document.createElement('tr');
   }
 
-  removeAllChildren(node) { return removeAllChildren(node); }
+  removeAllChildren(node) {
+    return removeAllChildren(node);
+  }
 }
-
 
 class LazyTable {
   constructor(table, rowData, rowElementCreator) {
@@ -194,7 +196,7 @@ class LazyTable {
     this._rowElementCreator = rowElementCreator;
     const tbody = table.querySelector('tbody');
     table.replaceChild(document.createElement('tbody'), tbody);
-    table.querySelector("tfoot td").onclick = (e) => this._addMoreRows();
+    table.querySelector('tfoot td').onclick = (e) => this._addMoreRows();
     this._addMoreRows();
   }
 
@@ -217,6 +219,13 @@ function delay(time) {
 }
 
 export {
-  defineCustomElement, V8CustomElement, removeAllChildren,
-  $, div, typeToColor, CSSColor, delay, LazyTable,
+  defineCustomElement,
+  V8CustomElement,
+  removeAllChildren,
+  $,
+  div,
+  typeToColor,
+  CSSColor,
+  delay,
+  LazyTable,
 };
