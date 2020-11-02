@@ -16,6 +16,57 @@
       "message": "Alright, I fix the code in base:: and I\u0027m happy with the current CL:\n- weak_ptr is used to keep NativeModule alive (thus destructor might be invoked on background thread - this is *now* ok because CancelAndDetach is a simple atomic store)\n- OperationsBarrier is used to protect accesses to WasmEngine. CancelAndWait blocks, but this was already the case. \nPTAnL?",
       "revId": "8c7e1ce8c19df0ee9783e6f4ca4bfbba92d5a2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77621196_7ed323e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-02T15:03:27Z",
+      "side": 1,
+      "message": "Nice! LGTM from my side, with two comments.",
+      "revId": "8c7e1ce8c19df0ee9783e6f4ca4bfbba92d5a2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082d0578_42fd0303",
+        "filename": "src/tasks/operations-barrier.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-02T15:03:27Z",
+      "side": 1,
+      "message": "This is pretty small, should we move it to the header?",
+      "revId": "8c7e1ce8c19df0ee9783e6f4ca4bfbba92d5a2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523c6e46_5349d878",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2020-11-02T15:03:27Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be simpler to store the engine_barrier_ in a shared_ptr?",
+      "revId": "8c7e1ce8c19df0ee9783e6f4ca4bfbba92d5a2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
