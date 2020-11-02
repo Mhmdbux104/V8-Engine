@@ -864,6 +864,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb7180a_7e181d92",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-02T10:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1127615_26d02e11",
+      "revId": "c24022287f576951eef51c8b9e7ff39f11ab3a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67fe59cf_c1b834b6",

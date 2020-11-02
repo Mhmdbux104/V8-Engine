@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a1efd8_90856d4b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3441,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-02T10:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8a435c1_132d77d0",
+      "range": {
+        "startLine": 3439,
+        "startChar": 6,
+        "endLine": 3441,
+        "endChar": 7
+      },
+      "revId": "7f3815bf4a0877cf954a88cf1a2869ac827fc26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21423170_394c8a5c",
@@ -188,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba11d01_376e93dd",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-02T10:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05bcbcd7_534e7697",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 78
+      },
+      "revId": "7f3815bf4a0877cf954a88cf1a2869ac827fc26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de55b4b2_dc03873d",
@@ -201,6 +249,30 @@
       "writtenOn": "2020-10-23T08:28:16Z",
       "side": 1,
       "message": "Style nit: IndexType maybe? (Shouldn\u0027t type names be CamelCase?)",
+      "range": {
+        "startLine": 369,
+        "startChar": 8,
+        "endLine": 369,
+        "endChar": 18
+      },
+      "revId": "7f3815bf4a0877cf954a88cf1a2869ac827fc26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13028a8_d8d6e210",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-02T10:36:27Z",
+      "side": 1,
+      "message": "done, because this type doesn\u0027t exist anymore after the InternalIndex refactoring.",
+      "parentUuid": "de55b4b2_dc03873d",
       "range": {
         "startLine": 369,
         "startChar": 8,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83e55ae_d8c41fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-02T10:36:27Z",
+      "side": 1,
+      "message": "I rebased this on top of the InternalIndex refactoring and addresses the remaining review comments (as far as they were still applicable).\nI left two comments be maraj@ unresolved, feel free to mark them as resolved if you are fine with the answer.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
