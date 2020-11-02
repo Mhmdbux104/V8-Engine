@@ -85,6 +85,23 @@
       "message": "buttons are the hardest part of my job.",
       "revId": "f3f3b04d2fc1413fa9e03c83bf89c251b2f117a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff257ae4_f5ae30b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-02T19:20:25Z",
+      "side": 1,
+      "message": "FYI leszeks is OOO for the week.",
+      "revId": "f3f3b04d2fc1413fa9e03c83bf89c251b2f117a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
