@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "873aba85_14cba8ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2020-11-02T16:58:52Z",
+      "side": 1,
+      "message": "lgtm\n\nIMO, it may be a little clearer with the named functions, but I\u0027m OK with this too.",
+      "revId": "bcc2fb89fa96553f4543f9819ed0b92f4b39219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
