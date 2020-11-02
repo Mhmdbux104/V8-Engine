@@ -16,6 +16,23 @@
       "message": "Could you please take a look?",
       "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b72b119_1af70322",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2020-11-02T09:51:20Z",
+      "side": 1,
+      "message": "I\u0027m confused, isn\u0027t this already checked in KeyAccumulator::GetKeys ?\n\nIn any case, the fix should go into KeyAccumulator::GetKeys where we handle all case.\nWe should not directly rely on EnumLength() in the code, since there are quite a few cases that are easy to miss.",
+      "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
