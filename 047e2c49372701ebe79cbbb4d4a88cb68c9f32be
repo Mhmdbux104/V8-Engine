@@ -16,6 +16,257 @@
       "message": "I rebased this on top of the InternalIndex refactoring and addresses the remaining review comments (as far as they were still applicable).\nI left two comments be maraj@ unresolved, feel free to mark them as resolved if you are fine with the answer.",
       "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a8e578_c5879c32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8413bb27_41e8edae",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Please remove allocation type parameter from these factory functions to simplify the interface.\nThe idea is to add the AllocationType once we really want to control where we allocate the object. If we don\u0027t need the flexibility then the underlying allocation call can be specialized for the allocation type value and thus be more efficient (see https://bugs.chromium.org/p/v8/issues/detail?id\u003d9714).\nIn this particular case we still have AllocationType parameter on ::Allocate() functions, but let\u0027s clean that up in a follow-up CL as a part of Cleanup Friday.",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa1e342_3db5fd80",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Please add \n  V8_DICT_MODE_PROTOTYPES_BOOL \u0026\u0026 \nto the condition in order to avoid any overheads when new dictionaries are not uses and move the if before the IsNameDictionary() case.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600c561e_8b386de5",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3764,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Please revert this change to make it clear for the reader what\u0027s the type of i.",
+      "range": {
+        "startLine": 3764,
+        "startChar": 7,
+        "endLine": 3764,
+        "endChar": 11
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e7a9f5_2dde77e8",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3931,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099d8c58_63b153d5",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Please add dot in the end ))",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a495a6_69045434",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Please introduce a local enum class CopyKeysMode with meaningfully named values instead of a boolean.",
+      "range": {
+        "startLine": 820,
+        "startChar": 31,
+        "endLine": 820,
+        "endChar": 48
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e02755e_238b0953",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Please add \n  STATIC_ASSERT(Dictionary::kIsOrderedDictionaryType);\nto avoid misuses.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fdce4ce_87c6c71d",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Please add a \n  // TODO(emrich): consider storing keys instead of indices into the array in case of ordered dictionary type.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df18583_6a3ce402",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "It\u0027s fine to use dictionary_entry() instead of this local.",
+      "range": {
+        "startLine": 518,
+        "startChar": 22,
+        "endLine": 518,
+        "endChar": 39
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da88c55_64f5d813",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Please move this block before the if (V8_DICT_MODE_PROTOTYPES_BOOL). I think it would be logically better to invalidate the prototype chains before we start modifying it. Although, both orders should work.",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e700078b_41cf1f88",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "Please use IsKey() in order to ensure consistency of valid key meaning.",
+      "range": {
+        "startLine": 357,
+        "startChar": 6,
+        "endLine": 357,
+        "endChar": 19
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45360f36_3fc2b337",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2020-11-02T14:23:02Z",
+      "side": 1,
+      "message": "(not deleted one).",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
