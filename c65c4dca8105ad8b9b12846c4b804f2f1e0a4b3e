@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f3d3ab_b5af33c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-03T11:03:19Z",
+      "side": 1,
+      "message": "LGTM thanks for figuring out a way to do this without raw Get calls.",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670e2214_0cd60ae4",
@@ -83,6 +100,52 @@
       "side": 1,
       "message": "Offline chat: Toon points out that FlatStringReader integrates with GC through PostGarbageCollection, so there was no bug in the old code.",
       "parentUuid": "670e2214_0cd60ae4",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb04207c_e13fc7c0",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-03T11:03:19Z",
+      "side": 1,
+      "message": "indentation. Also, have this inside the #ifdef DEBUG",
+      "range": {
+        "startLine": 523,
+        "startChar": 2,
+        "endLine": 523,
+        "endChar": 3
+      },
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722a7f8b_89ff6f5b",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2020-11-03T11:03:19Z",
+      "side": 1,
+      "message": "It\u0027s not about them moving, it\u0027s about them being immutable, no?",
+      "range": {
+        "startLine": 527,
+        "startChar": 48,
+        "endLine": 527,
+        "endChar": 68
+      },
       "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
