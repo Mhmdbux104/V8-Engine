@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4281d258_d285913a",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1444625
+      },
+      "writtenOn": "2020-11-03T09:58:55Z",
+      "side": 1,
+      "message": "Hi devsnek,\n\nas I understand you don\u0027t want to continue executing a thread t if there has been some other thread s such that t and s agree on t.pc and the two capture registers they\u0027re currently back referencing (if any). But I don\u0027t think that\u0027s enough:\n* What about other captures that are back referenced? E.g. in\n  \n  /.*(.*)(.*)\\2\\1/\n\nIt matters what the first capture is, even when we\u0027re still back referencing the second one.\n* You also need to incorporate the current index within a back reference into the processed check. An example would be\n\n  /(.*).*\\1/.exec(\"123123\")\n\nHere you could have 2 threads that both capture the initial \"123\", but the part they matched with the second /.*/ differs. A thread that matches e.g. \"12\" for the second /.*/ will fail, whereas a thread that matches \"\" for the second /.*/ will succeed. You can\u0027t know this already, so you have to run both.\n\nI think your approach can be made to work, but I\u0027m not convinced that this would have reasonable performance. First, complexity in time and memory (!) will increase to O(n^{1 + 3k}), where k is the number of backreferences (for each capture, the memoization has to account for at least begin and end registers as well as the current position in the backreference, maybe there\u0027s even more). This is already similar (worse?) than *memoizing* depth-first/backtracking. And second, I would expect that you\u0027ll see the worst case behavior with breadth-first much more often than with depth-first: Most regexps with backreferences (and without probably) are written for a backtracking engine.\n\nIMHO if we want to have some DOS protection for patterns with back references, then we should patch irregexp with support for memoization. But I think even with memoization depth-first you\u0027ll be vulnerable to DOS:\n* If the attacker can craft both pattern and subject, then you\u0027re lost: Afaik there\u0027s no algorithm that\u0027s polynomial in both the size of the pattern and the subject (memoizing depth-first or breadth-first is only polynomial for fixed pattern).\n* Even if you can\u0027t influence the pattern, already a single backreference means that memory and runtime is something like n^3 in the length of the subject string.\n\nIMHO you simply shouldn\u0027t run patterns with backreferences on untrusted input. Maybe in the long run you could have a \"hardened\" version of V8 that simply doesn\u0027t allow these that you can use for server apps or something.",
+      "revId": "1f8e0924c7f9cbafb4fafa4da99e339a17052c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7dc73ca_ca60d699",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 6
