@@ -160,10 +160,14 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<FrameArray> NewFrameArray(int number_of_frames);
 
-  Handle<OrderedHashSet> NewOrderedHashSet();
-  Handle<OrderedHashMap> NewOrderedHashMap();
-  Handle<OrderedNameDictionary> NewOrderedNameDictionary();
+  Handle<NameDictionary> NewNameDictionary(int at_least_space_for);
 
+  Handle<OrderedHashSet> NewOrderedHashSet(
+      int capacity = OrderedHashSet::kInitialCapacity);
+  Handle<OrderedHashMap> NewOrderedHashMap(
+      int capacity = OrderedHashMap::kInitialCapacity);
+  Handle<OrderedNameDictionary> NewOrderedNameDictionary(
+      int capacity = OrderedNameDictionary::kInitialCapacity);
   Handle<SmallOrderedHashSet> NewSmallOrderedHashSet(
       int capacity = kSmallOrderedHashSetMinCapacity,
       AllocationType allocation = AllocationType::kYoung);
