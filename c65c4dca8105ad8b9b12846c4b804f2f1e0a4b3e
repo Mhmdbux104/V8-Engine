@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a41edcd8_b698b3d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:02:01Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "95306a5d_3b990a9a",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "48f0fa8d_3bbd3549",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -104,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "766ead3f_8aae54c7",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:02:01Z",
+      "side": 1,
+      "message": "After offline chat we decided to keep FlatStringReader, and make both FlatStringReader and FlatContent only available in the main thread. Reworked CL regarding that.",
+      "parentUuid": "7ea22c59_61ec4f1d",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb04207c_e13fc7c0",
@@ -117,6 +153,30 @@
       "writtenOn": "2020-11-03T11:03:19Z",
       "side": 1,
       "message": "indentation. Also, have this inside the #ifdef DEBUG",
+      "range": {
+        "startLine": 523,
+        "startChar": 2,
+        "endLine": 523,
+        "endChar": 3
+      },
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9270e6ea_9b413496",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb04207c_e13fc7c0",
       "range": {
         "startLine": 523,
         "startChar": 2,
@@ -150,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "066e4d61_4e676dba",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:02:01Z",
+      "side": 1,
+      "message": "It is about them moving. FlatContent contains raw pointers that could be invalid after GC https://source.chromium.org/chromium/chromium/src/+/master:v8/src/objects/string.h;l\u003d146;drc\u003d03f6029672b24461124ae5e35475c0d6533b3735. Read only strings don\u0027t move and therefore the pointers are safe after a GC.",
+      "parentUuid": "722a7f8b_89ff6f5b",
+      "range": {
+        "startLine": 527,
+        "startChar": 48,
+        "endLine": 527,
+        "endChar": 68
+      },
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14d025c9_5f74537b",
@@ -167,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1fff5e_a6317240",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:02:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14d025c9_5f74537b",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc5d7513_0427368a",
@@ -180,6 +282,24 @@
       "writtenOn": "2020-11-03T06:27:45Z",
       "side": 1,
       "message": "Leftover?",
+      "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382d7361_cbb94ba6",
+        "filename": "src/objects/string.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:02:01Z",
+      "side": 1,
+      "message": "It is used in string.cc for the main thread DCHECK. Moved it over there.",
+      "parentUuid": "dc5d7513_0427368a",
       "revId": "c65c4dca8105ad8b9b12846c4b804f2f1e0a4b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5da1abb_421038c2",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:02:01Z",
+      "side": 0,
+      "message": "Drive-by: Off by one error, remove.",
+      "range": {
+        "startLine": 242,
+        "startChar": 30,
+        "endLine": 242,
+        "endChar": 31
+      },
+      "revId": "bd768bd627c7aa69a1c238328a3fd9b0711dd3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9f47fd56_cd1d15a3",
         "filename": "src/objects/string.cc",
         "patchSetId": 2
@@ -31,6 +54,29 @@
       "writtenOn": "2020-10-30T16:01:35Z",
       "side": 0,
       "message": "Unused, remove.",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 32
+      },
+      "revId": "bd768bd627c7aa69a1c238328a3fd9b0711dd3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4dcce7_e1e9c05d",
+        "filename": "src/regexp/regexp-parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:02:01Z",
+      "side": 0,
+      "message": "Drive-by: unused method, remove.",
       "range": {
         "startLine": 162,
         "startChar": 14,
