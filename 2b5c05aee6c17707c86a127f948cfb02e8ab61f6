@@ -16,6 +16,46 @@
       "message": "Hi Santiago, here is the issue we discussed briefly. This should mitigate the performance issue.\nThanks,\n--Michael\n",
       "revId": "2b5c05aee6c17707c86a127f948cfb02e8ab61f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d44dad_5ad8eb48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:17:39Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "2b5c05aee6c17707c86a127f948cfb02e8ab61f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea5d931_0bb69df0",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2020-11-03T12:17:39Z",
+      "side": 1,
+      "message": "TransitionArray does a similar thing, i.e. acquiring the shared lock if in the background. If it becomes common-place in a several structures we might be better off by creating a helper for that.\nAnother benefit of the guard is not having to worry about A) early returns, B) several return statements, C) having to worry about that `auto return_value` and so on. I know A) and B) don\u0027t apply here but they might apply in some other case :)\n\nNon-actionable for the moment.",
+      "range": {
+        "startLine": 503,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 35
+      },
+      "revId": "2b5c05aee6c17707c86a127f948cfb02e8ab61f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
