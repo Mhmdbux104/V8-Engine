@@ -50,6 +50,24 @@
       "message": "I\u0027m confused, isn\u0027t this already checked in KeyAccumulator::GetKeys ?\n\nIn any case, the fix should go into KeyAccumulator::GetKeys where we handle all case.\nWe should not directly rely on EnumLength() in the code, since there are quite a few cases that are easy to miss.",
       "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36c9bda7_32529677",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2020-11-03T05:32:02Z",
+      "side": 1,
+      "message": "Thanks for your review comment!\nYes, EnumLength() is already checked in KeyAccumulator::GetKeys.\nI understood EnumLength should not be used outside of KeyAccumulator.\n\nI think no property JS Array object is the general case, check whether has property earlier can improve performance when serialize JS Array object.\nI know if the fix goes into KeyAccumulator, general feature changes as KeyAccumulator handle all cases.\nIs below fix reasonable?\n1. Add interface bool KeyAccumulator::HasProperties(Handle\u003cJSArray\u003e object), use EnumLength() to do lightweight check, return whether object has properties.\n2. Call 1 to decide whether do KeyAccumulator collect key and convert key operation.",
+      "parentUuid": "3b72b119_1af70322",
+      "revId": "b331e7ddcb4d636927e1ce51eacbc2774d0c9fa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
