@@ -16,6 +16,24 @@
       "message": "the commit message is not correct, why remove this check, why x64/arm remove this too",
       "revId": "ec6436c33df8b4784516083cb01e364fdc019f71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15524d15_d3782899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2020-11-03T09:10:06Z",
+      "side": 1,
+      "message": "Because the code added in CL 42e8c23 cannot guarantee that the amount is a 5-bit or 6-bit value;",
+      "parentUuid": "67829dba_e47791cc",
+      "revId": "ec6436c33df8b4784516083cb01e364fdc019f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
