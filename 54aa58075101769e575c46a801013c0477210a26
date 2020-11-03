@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e755cb67_d6888ab7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3506,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-03T09:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea4a4bb2_269a91f9",
+      "range": {
+        "startLine": 3502,
+        "startChar": 19,
+        "endLine": 3506,
+        "endChar": 69
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08377ea4_df5a6cb3",
@@ -88,6 +112,30 @@
       "writtenOn": "2020-11-02T21:23:49Z",
       "side": 1,
       "message": "What is this 4? Could we use something like JSCallNode::LastArgumentIndex?",
+      "range": {
+        "startLine": 3509,
+        "startChar": 45,
+        "endLine": 3509,
+        "endChar": 48
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62de325_466d77a7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-03T09:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08377ea4_df5a6cb3",
       "range": {
         "startLine": 3509,
         "startChar": 45,
@@ -123,6 +171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8364236_8c8b00bd",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-03T09:41:24Z",
+      "side": 1,
+      "message": "This should \u0027condense\u0027 the logic from function RepresentationChanger::GetFloat32RepresentationFor() below and return true if MachineRepresentation and Type are such that function doesn\u0027t cause a type error.\nNot sure if I covered all cases, though.",
+      "parentUuid": "801220bb_92bfaf61",
+      "range": {
+        "startLine": 608,
+        "startChar": 28,
+        "endLine": 608,
+        "endChar": 69
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d6d58f6_560b7cfa",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 16
@@ -134,6 +206,30 @@
       "writtenOn": "2020-11-02T21:23:49Z",
       "side": 1,
       "message": "Is this still essentially a JSCall node? If so, you might consider using JSCallNodeBase\u003c\u003e for the index computations. In any case, it would be preferrable to use such wrappers as opposed to manual index magic, at least for new code.",
+      "range": {
+        "startLine": 1879,
+        "startChar": 4,
+        "endLine": 1881,
+        "endChar": 45
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e975d39_529be890",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-03T09:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6d58f6_560b7cfa",
       "range": {
         "startLine": 1879,
         "startChar": 4,
@@ -157,6 +253,30 @@
       "writtenOn": "2020-11-02T21:23:49Z",
       "side": 1,
       "message": "Since this is passed by value anyway, I\u0027m surprised to see a \"const\" here.",
+      "range": {
+        "startLine": 3961,
+        "startChar": 24,
+        "endLine": 3961,
+        "endChar": 29
+      },
+      "revId": "54aa58075101769e575c46a801013c0477210a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27aaa6a_b4388f52",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3961,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2020-11-03T09:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c99120b_29749dd5",
       "range": {
         "startLine": 3961,
         "startChar": 24,
