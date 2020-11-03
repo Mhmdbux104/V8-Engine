@@ -339,6 +339,15 @@ class V8_EXPORT_PRIVATE RepresentationChanger final {
   const Operator* Uint32OverflowOperatorFor(IrOpcode::Value opcode);
   const Operator* Float64OperatorFor(IrOpcode::Value opcode);
 
+  bool CanConvertTaggedIntoWord32Representation(
+      MachineRepresentation output_rep, Type output_type, UseInfo use_info);
+  bool CanConvertTaggedIntoWord64Representation(
+      MachineRepresentation output_rep, Type output_type, UseInfo use_info);
+  bool CanConvertTaggedIntoFloat32Representation(
+      MachineRepresentation output_rep, Type output_type, UseInfo use_info);
+  bool CanConvertTaggedIntoFloat64Representation(
+      MachineRepresentation output_rep, Type output_type, UseInfo use_info);
+
   MachineType TypeForBasePointer(const FieldAccess& access) {
     return access.tag() != 0 ? MachineType::AnyTagged()
                              : MachineType::Pointer();

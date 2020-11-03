@@ -1062,6 +1062,11 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
                               FeedbackSource const& feedback,
                               CallDescriptor* descriptor);
 
+  // Represents the inputs necessary to construct a fast JS->Wasm call.
+  const Operator* JSWasmCall(const wasm::WasmModule* wasm_module,
+                             const wasm::FunctionSig* wasm_signature,
+                             FeedbackSource const& feedback);
+
  private:
   Zone* zone() const { return zone_; }
 
