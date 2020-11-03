@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7dc73ca_ca60d699",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2020-11-03T05:04:29Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure how i should pass along the \"contains backreferences\" flag. I was thinking a new field on JSRegExp, or maybe bytecode[0] could be a special \"flags\" instruction?",
+      "revId": "1f8e0924c7f9cbafb4fafa4da99e339a17052c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
