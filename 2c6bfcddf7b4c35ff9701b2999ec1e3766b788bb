@@ -34,6 +34,24 @@
       "parentUuid": "43b3ab14_4fcfa540",
       "revId": "2c6bfcddf7b4c35ff9701b2999ec1e3766b788bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8e6b92_61336aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2020-11-03T16:09:34Z",
+      "side": 1,
+      "message": "Correct, we don\u0027t run perf benchmarks with simulator builds. The simulator performance only matters for try bot execution times.",
+      "parentUuid": "b16a5815_d1c2d4a7",
+      "revId": "2c6bfcddf7b4c35ff9701b2999ec1e3766b788bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
