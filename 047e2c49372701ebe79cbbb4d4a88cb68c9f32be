@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbeb5592_905beb38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T10:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6db91455_fec5fc5b",
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db491607_954e44b8",
@@ -564,6 +582,30 @@
       "writtenOn": "2020-11-02T14:23:02Z",
       "side": 1,
       "message": "Please use IsKey() in order to ensure consistency of valid key meaning.",
+      "range": {
+        "startLine": 357,
+        "startChar": 6,
+        "endLine": 357,
+        "endChar": 19
+      },
+      "revId": "047e2c49372701ebe79cbbb4d4a88cb68c9f32be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411609dd_7e1a9a25",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1459205
+      },
+      "writtenOn": "2020-11-03T10:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e700078b_41cf1f88",
       "range": {
         "startLine": 357,
         "startChar": 6,
