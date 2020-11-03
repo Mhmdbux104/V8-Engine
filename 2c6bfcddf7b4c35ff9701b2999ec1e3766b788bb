@@ -16,6 +16,24 @@
       "message": "Rubberstamp LGTM (since \"Code is all copy paste\") with the same comment as on the other CL: please verify that this patch is performance neutral on test suite execution times with simulator builds.",
       "revId": "2c6bfcddf7b4c35ff9701b2999ec1e3766b788bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16a5815_d1c2d4a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2020-11-03T02:13:09Z",
+      "side": 1,
+      "message": "arm.debug (with this change)\n13.460, 11.893, 11.890\narm.release (with this change)\n1.672, 1.507, 1.474\n\narm.debug (before)\n13.370, 12.085, 11.895\narm.release (before)\n1.692, 1.442, 1.471\n\nTested with for i in 1 2 3 ; do time \"/usr/bin/python2\" tools/run-tests.py --outdir\u003dout/arm.debug cctest/test-run-wasm-simd/*; done\n\nNo clear regression IMO. Another thought I had was, do we track simulator performance anywhere? I don\u0027t think we run perf benchmarks on simulator (only real ARM devices) righT?",
+      "parentUuid": "43b3ab14_4fcfa540",
+      "revId": "2c6bfcddf7b4c35ff9701b2999ec1e3766b788bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
