@@ -51,6 +51,24 @@
       "message": "So I guess the repro would be to use Object.defineProperty to define a getter that throws? Otherwise LGTM. We should clean up this mess at some point (in the far future) though.",
       "revId": "1bb9b367543b12281a7bb9ef2cdd5f1539d36530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f0b7a2_4fc11161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2020-11-03T09:36:07Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to cause a crash with a throwing getter, or overriding getOwnPropertyDescriptor directly. Landing as-is for now. We already have a tracking bug for the cleanup work.",
+      "parentUuid": "ae1c2057_5ae15fcd",
+      "revId": "1bb9b367543b12281a7bb9ef2cdd5f1539d36530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
